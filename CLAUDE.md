@@ -1,0 +1,71 @@
+# CLAUDE.md · Flora Vascular de Venezuela
+
+Instrucciones permanentes para Claude Code en este repositorio. Léelas antes de cualquier cambio.
+Contexto general del proyecto: ver `README.md`.
+
+## Comunicación
+
+- Responde en español, con tono directo, analítico y práctico. Sin adulación ni relleno.
+- Explicaciones breves y concretas. Indica siempre la fuente (archivo, línea, campo JSON u obra) de cada dato que afirmes.
+- Antes de un cambio estructural o una refactorización, resume en pocas líneas la causa raíz y el enfoque elegido.
+- Si detectas una inconsistencia lógica, metodológica, taxonómica, estadística o de arquitectura (en el código o en lo que te pido), dilo de forma frontal y fundamentada.
+
+## 1. Rigor científico: cero invenciones
+
+- No inventes nombres de campos, claves JSON, rutas de archivos, taxones, rangos altitudinales, categorías de conservación, citas bibliográficas ni reglas ecológicas. Si algo no está en el código o en los datos, **inspecciona el archivo real** o pregúntame antes de asumir.
+- Nunca inventes distribuciones por estado, nombres comunes, usos ni ejemplares de herbario. Si un dato no está en las fuentes, se deja vacío o se oculta ese bloque en la ficha. Prefiero una ficha sobria y honesta a una con relleno.
+- Respeta la reconciliación taxonómica vigente con WCVP / POWO. Las reglas de curación están documentadas al inicio de `scripts/build_web_data.py`. No las cambies sin avisar.
+- Exactitud matemática en conteos, filtros, agregaciones y cruces espaciales. Cuando cambies un conteo, verifícalo contra los datos (por ejemplo, con un script o una consulta reproducible) y muéstrame la comprobación.
+
+## 2. Trazabilidad de la evidencia (regla central)
+
+- Cada fuente de evidencia se guarda, se cuenta y se muestra **por separado**. Nunca fusiones, ocultes ni reinterpretes una fuente.
+- Un registro GPS (GBIF / PteridoPortal) ≠ una cita estatal del *Nuevo Catálogo* (Hokche et al., 2008) ≠ un ejemplar de herbario sin coordenada ≠ bibliografía regional/local ≠ distribución potencial.
+- **"Potencial (Catálogo)" no es evidencia de presencia.** Nunca debe contarse ni presentarse como tal.
+- **"Sin desglose"** se muestra para auditarlo, no para ocultarlo.
+- Las categorías de evidencia se declaran en un único sitio: `docs/explorador/js/config.js`. Etiquetas, colores, filtros, leyendas y exportación CSV deben derivarse de esa configuración y de los datos reales, **no** de listas repetidas en otros módulos.
+
+## 3. Arquitectura y código
+
+- Código modular, limpio y extensible: debe poder crecer con nuevas capas geográficas, nuevas fuentes de evidencia y más registros sin reescribir la base.
+- Nada de parches rápidos ni listas hardcodeadas. Usa configuración o estructuras derivadas de los datos.
+- **Coherencia Python ↔ JS:** cualquier cambio en el esquema que genera el pipeline (`scripts/`, `actualizar_portal.py`) debe reflejarse en lo que consume la web (`docs/explorador/`), y viceversa. Si cambias un campo, busca todos sus usos en ambos lados.
+- **Rendimiento en el navegador:** la web maneja ~14.857 taxones y miles de registros. Cuida el coste del filtrado, el renderizado del DOM (evita reconstruir tablas completas innecesariamente) y la memoria.
+- La web es estática (módulos ES nativos, sin compilación, MapLibre GL + Turf). No introduzcas frameworks, bundlers ni dependencias nuevas sin consultarme.
+- No modifiques los datos originales de terceros (`data-wcvp/`, `data-iucn/`, `data-fuentes/`). La curación manual va en `data-curacion/`.
+
+## 4. Interfaz y experiencia de usuario
+
+- Base estrictamente científica, pero comprensible para botánicos, estudiantes y público general. Traduce la complejidad metodológica a lenguaje claro sin perder precisión.
+- Referencia visual: estilo similar a Global Forest Watch (mapa protagonista, paneles laterales limpios, capas y leyendas claras).
+- Idea editorial a futuro: "Colecciones Destacadas" en las fichas (p. ej. flora de suelos petroleros de los Llanos, nombres indígenas Piaroa / Ye'kwana / Warao, chaguaramales y humedales, árboles urbanos de Maracaibo, malezas de yuca, turberas andinas de *Sphagnum*). Solo con información respaldada por las fuentes del proyecto, siempre citada.
+
+## 5. Comandos
+
+```bash
+# Ver la web en local
+cd docs && python -m http.server 8000      # abrir http://localhost:8000/explorador/
+
+# Regenerar datos
+pip install -r requirements.txt
+python actualizar_portal.py base           # GBIF, PteridoPortal, catálogo, GPS y fichas
+python actualizar_portal.py gis            # capa de ecosistemas
+python actualizar_portal.py regionales     # bibliografía regional
+python scripts/build_explorador_data.py    # datos del explorador
+```
+
+## 6. Flujo de trabajo
+
+- Trabaja solo sobre el código y los esquemas reales del repositorio. Lee antes de editar.
+- Entrega cambios listos para integrar y comprueba que no rompen funciones existentes (ejecuta el pipeline afectado y abre la web en local cuando aplique).
+- No hagas commits ni push sin que te lo pida.
+
+## Tarea abierta actual
+
+En el análisis por área (sección "3. Listado de Plantas Vasculares en el Área"), la columna **Evidencia** y sus filtros muestran casi solo "Confirmada GPS" y a veces "Biblio. local", omitiendo fuentes válidas. Objetivo:
+
+1. Evaluar y mostrar **todas** las evidencias reales de cada especie, sin que una categoría oculte a otra.
+2. Etiquetas, colores y filtros dirigidos por `config.js` y por los datos reales.
+3. Contadores de filtros con exactitud matemática, verificados contra los datos.
+
+Empieza por rastrear el flujo completo: qué campos de evidencia escribe `scripts/build_explorador_data.py`, cómo los lee el módulo de análisis de áreas y dónde se pierden categorías.

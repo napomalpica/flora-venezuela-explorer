@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo Integrado de la Flora Vascular de Venezuela (POWO / WCVP)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b4332'/%3E%3Cpath d='M18 44c2-16 14-26 30-26-2 16-12 26-30 26z' fill='%2374c69d'/%3E%3Cpath d='M18 44c8-8 16-14 26-20' stroke='%230b3b24' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=22" />
+</head>
+<body>
+  <div id="loading-overlay" class="loading-overlay">
+    <div class="loading-box">
+      <div class="spinner"></div>
+      <p>Cargando Catálogo Integrado de la Flora Vascular de Venezuela...</p>
+    </div>
+  </div>
+
+  <div class="app-layout">
+    <!-- BARRA LATERAL DE FILTROS -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>Filtros del Catálogo</h2>
+        <button type="button" id="btn-reset-filters" class="btn-outline-sm">Restablecer</button>
+      </div>
+
+      <!-- 1. Buscador Taxonómico -->
+      <div class="filter-group">
+        <label class="filter-label" for="filter-taxon-input">Buscar Familia, Género, Especie o Sinónimo</label>
+        <div class="autocomplete-wrap">
+          <input type="text" id="filter-taxon-input" class="text-input" placeholder="Ej. Orchidaceae, Cattleya, Espeletia..." autocomplete="off" />
+          <button type="button" id="btn-clear-taxon" class="clear-input-btn hidden" title="Limpiar búsqueda">×</button>
+          <div id="filter-taxon-dropdown" class="autocomplete-list hidden"></div>
+        </div>
+        <div id="active-taxon-chip" class="active-chip hidden"></div>
+      </div>
+
+      <!-- 2. Fuentes / Bases de Datos -->
+      <div class="filter-group">
+        <h3 class="filter-section-title">Bases de Datos y Fuentes</h3>
+        <div class="states-toolbar">
+          <span id="sources-count-label">Todas las fuentes</span>
+          <div>
+            <button type="button" id="btn-sources-all" class="link-btn">Todas</button> ·
+            <button type="button" id="btn-sources-ve" class="link-btn">Con detalle estadal</button>
+          </div>
+        </div>
+        <div id="sources-checklist" class="checklist-scroll checklist-compact"></div>
+
+        <details class="source-notes-details side-dropdown" style="margin-top:8px;">
+          <summary class="side-dropdown-summary">
+            <span>Descripción de las fuentes</span>
+            <span class="dropdown-chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div id="sources-notes-body" class="source-notes-body"></div>
+        </details>
+
+        <details id="other-bib-details" class="other-bib-details side-dropdown">
+          <summary class="other-bib-summary side-dropdown-summary">
+            <span style="display:inline-flex;align-items:center;gap:6px;">
+              <span class="dropdown-chevron" aria-hidden="true">▾</span>
+              <span>Otra bibliografía</span>
+            </span>
+            <span id="other-bib-badge" class="other-bib-badge">0 activas</span>
+          </summary>
+          <div class="other-bib-body">
+            <div class="states-toolbar" style="margin-top:6px;">
+              <span id="other-bib-count-label">0 de 0 obras activas</span>
+              <div>
+                <button type="button" id="btn-other-bib-all" class="link-btn">Todas</button> ·
+                <button type="button" id="btn-other-bib-none" class="link-btn">Ninguna</button>
+              </div>
+            </div>
+            <input type="text" id="other-bib-search" class="text-input other-bib-search" placeholder="Buscar obra, autor o estado..." autocomplete="off" />
+            <div id="other-bib-checklist" class="checklist-scroll other-bib-checklist"></div>
+            <div id="other-bib-status" class="other-bib-status hidden">Integrando obras seleccionadas...</div>
+          </div>
+        </details>
+      </div>
+
+      <!-- 3. Grupos de Plantas Vasculares -->
+      <div class="filter-group">
+        <h3 class="filter-section-title">Grupos de Plantas Vasculares</h3>
+        <div class="states-toolbar">
+          <span id="clades-count-label">Todos los grupos vasculares</span>
+          <button type="button" id="btn-clades-clear" class="link-btn">Limpiar</button>
+        </div>
+        <div id="clades-checklist" class="checklist-scroll checklist-compact"></div>
+      </div>
+
+      <!-- 4. Estatus Biogeográfico -->
+      <div class="filter-group">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+          <h3 class="filter-section-title" style="margin:0;">Estatus Biogeográfico</h3>
+          <button type="button" class="source-info-dot info-popover-btn" data-info-key="biogeo" aria-label="Criterio biogeográfico" title="Ver criterio biogeográfico">i</button>
+        </div>
+        <div class="states-toolbar">
+          <span id="biogeo-count-label">Silvestres (sin cultivadas)</span>
+          <div>
+            <button type="button" id="btn-biogeo-wild" class="link-btn">Silvestres</button> ·
+            <button type="button" id="btn-biogeo-end" class="link-btn">Endémicas</button> ·
+            <button type="button" id="btn-biogeo-all" class="link-btn">Todas</button>
+          </div>
+        </div>
+        <div id="biogeo-checklist" class="checklist-compact">
+          <label class="check-item"><input type="checkbox" class="chk-biogeo" value="0" checked /> <span id="lbl-bio-0">Endémica de Venezuela</span></label>
+          <label class="check-item"><input type="checkbox" class="chk-biogeo" value="1" checked /> <span id="lbl-bio-1">Nativa de Venezuela (No Endémica)</span></label>
+          <label class="check-item"><input type="checkbox" class="chk-biogeo" value="2" checked /> <span id="lbl-bio-2">Introducida / Naturalizada</span></label>
+          <label class="check-item"><input type="checkbox" class="chk-biogeo" value="3" /> <span id="lbl-bio-3">Cultivada</span></label>
+        </div>
+
+        <div id="endemic-sources-panel" class="sub-panel hidden" style="margin-top:8px;">
+          <div style="font-size:11.5px;font-weight:600;color:#0b3b24;margin-bottom:4px;">Fuente del endemismo:</div>
+          <label class="check-item"><input type="checkbox" id="chk-end-cat" checked /> <span id="lbl-end-cat">Hokche et al. (2008)</span></label>
+          <label class="check-item"><input type="checkbox" id="chk-end-lr" checked /> <span id="lbl-end-lr">Huérfano et al. (2020)</span></label>
+          <label class="check-item"><input type="checkbox" id="chk-end-powo" checked /> <span id="lbl-end-powo">Govaerts (2026) — WCVP / POWO</span></label>
+          <div id="endemic-mode-wrap" class="radio-inline" style="margin-top:6px;">
+            <label><input type="radio" name="end-mode" value="union" checked /> En cualquiera</label>
+            <label><input type="radio" name="end-mode" value="strict" /> En todas las marcadas</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Categorías de Conservación -->
+      <div class="filter-group">
+        <h3 class="filter-section-title">Estado de Conservación</h3>
+        <div class="radio-stack">
+          <label class="check-item"><input type="radio" name="threat" value="all" checked /> <span>Todas las especies</span></label>
+          <label class="check-item"><input type="radio" name="threat" value="threatened" /> <span>Filtrar por categoría UICN / Libro Rojo</span></label>
+        </div>
+
+        <div id="threat-sources-panel" class="sub-panel hidden" style="margin-top:8px;">
+          <div class="check-info-row">
+            <label class="check-item"><input type="checkbox" id="chk-th-lr" checked /> <span>Libro Rojo de la Flora (Huérfano et al., 2020)</span></label>
+            <button type="button" class="source-info-dot info-popover-btn" data-info-key="cons-lr" aria-label="Referencia Libro Rojo" title="Ver referencia">i</button>
+          </div>
+          <div class="check-info-row">
+            <label class="check-item"><input type="checkbox" id="chk-th-iucn" checked /> <span>IUCN Red List (IUCN, 2026)</span></label>
+            <button type="button" class="source-info-dot info-popover-btn" data-info-key="cons-iucn" aria-label="Referencia IUCN" title="Ver referencia">i</button>
+          </div>
+          <div id="threat-mode-wrap" class="radio-inline" style="margin-top:6px;">
+            <label><input type="radio" name="th-mode" value="union" checked /> En cualquiera</label>
+            <label><input type="radio" name="th-mode" value="strict" /> En ambas</label>
+          </div>
+          <div id="threat-cat-pills" class="cat-pills-wrap" style="margin-top:8px;"></div>
+        </div>
+      </div>
+
+      <!-- 6. Entidades Federales -->
+      <div class="filter-group">
+        <h3 class="filter-section-title">Entidades Federales (Estados)</h3>
+        <div class="states-toolbar">
+          <span id="states-count-label">24 entidades federales seleccionadas</span>
+          <div>
+            <button type="button" id="btn-states-all" class="link-btn">Todos</button> ·
+            <button type="button" id="btn-states-none" class="link-btn">Ninguno</button>
+          </div>
+        </div>
+        <div id="states-checklist" class="checklist-scroll"></div>
+        <div class="check-info-row" style="margin-top:6px;">
+          <label class="check-item">
+            <input type="checkbox" id="chk-include-no-state" checked />
+            <span id="lbl-include-no-state">Incluir especies sin distribución estadal registrada</span>
+          </label>
+          <button type="button" class="source-info-dot info-popover-btn" data-info-key="no-state" aria-label="Explicación sin estado" title="Más información">i</button>
+        </div>
+      </div>
+
+      <!-- 8. Gradiente de Altitud -->
+      <div class="filter-group">
+        <h3 class="filter-section-title">Gradiente de Altitud</h3>
+        <div class="alt-readout">
+          Rango: <strong id="alt-min-val">0</strong> – <strong id="alt-max-val">5.000</strong> m s.n.m.
+        </div>
+        <div class="dual-range-wrap" id="alt-dual-wrap">
+          <div class="dual-range-track"></div>
+          <div class="dual-range-fill" id="alt-range-fill"></div>
+          <input type="range" id="range-alt-min" class="dual-range-input" min="0" max="5000" step="50" value="0" aria-label="Altitud mínima" />
+          <input type="range" id="range-alt-max" class="dual-range-input" min="0" max="5000" step="50" value="5000" aria-label="Altitud máxima" />
+        </div>
+        <div class="dual-range-scale">
+          <span id="alt-bound-min-lbl">0 m</span>
+          <span id="alt-bound-max-lbl">5.000 m</span>
+        </div>
+        <div id="alt-state-auto-note" class="alt-auto-note hidden"></div>
+        <label class="check-item" style="margin-top:6px;">
+          <input type="checkbox" id="chk-include-no-alt" checked />
+          <span id="lbl-include-no-alt">Incluir especies sin altitud registrada</span>
+        </label>
+      </div>
+
+      <!-- 9. Forma de Vida -->
+      <div class="filter-group">
+        <h3 class="filter-section-title">Forma de Vida</h3>
+        <div class="states-toolbar">
+          <span id="habits-count-label">Todas las formas de vida</span>
+          <button type="button" id="btn-habits-clear" class="link-btn">Limpiar</button>
+        </div>
+        <div id="habits-checklist" class="checklist-scroll checklist-compact"></div>
+      </div>
+
+      <div class="filter-group">
+        <button type="button" id="btn-export-csv" class="btn-primary-full">Descargar datos filtrados (CSV)</button>
+      </div>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-content">
+      <header class="powo-hero">
+        <span class="powo-header-subtitle">Botánica Sistemática, Biogeografía y Conservación de la Flora Venezolana</span>
+        <h1>Catálogo Integrado de la Flora Vascular de Venezuela</h1>
+        <p>
+          Base de datos consolidada de la flora vascular de Venezuela bajo el estándar taxonómico de <strong>Royal Botanic Gardens, Kew (POWO/WCVP)</strong>.
+        </p>
+      </header>
+
+      <!-- NAVEGACIÓN PRINCIPAL POR BOTONES INDEPENDIENTES -->
+      <nav class="main-nav-bar" role="navigation" aria-label="Secciones principales del portal">
+        <button type="button" class="tab-btn active" data-tab="tab-catalogo">Explorador de Flora</button>
+        <button type="button" class="tab-btn" data-tab="tab-dossier">Dossier Taxonómico</button>
+        <button type="button" class="tab-btn" data-tab="tab-conservacion">Conservación y Endemismo</button>
+        <button type="button" class="tab-btn" data-tab="tab-regionales">Catálogos Regionales</button>
+        <button type="button" class="tab-btn tab-btn-featured" data-tab="tab-analizador">Análisis de Área</button>
+        <button type="button" class="tab-btn" data-tab="tab-referencias">Referencias</button>
+      </nav>
+
+      <!-- MÉTRICAS DEL CATÁLOGO (SOLO VISIBLES EN VISTAS DEL CATÁLOGO PRINCIPAL) -->
+      <div id="catalog-metrics-bar" class="sticky-top-shell">
+        <section class="metrics-grid metrics-grid-compact">
+          <div class="metric-card">
+            <div class="metric-title">Especies Válidas</div>
+            <div class="metric-value" id="metric-species">0</div>
+            <div class="metric-sub" id="metric-species-sub">0% válidas</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-title">Familias</div>
+            <div class="metric-value" id="metric-families">0</div>
+            <div class="metric-sub" id="metric-families-sub">de 0 totales</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-title">Géneros</div>
+            <div class="metric-value" id="metric-genera">0</div>
+            <div class="metric-sub" id="metric-genera-sub">de 0 totales</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-title">Endémicas</div>
+            <div class="metric-value" id="metric-endemic">0</div>
+            <div class="metric-sub" id="metric-endemic-sub">Cat: 0 · LR: 0 · POWO: 0</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-title">Amenazadas</div>
+            <div class="metric-value" id="metric-threat">0</div>
+            <div class="metric-sub" id="metric-threat-sub">LR: 0 · IUCN: 0</div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ============================================================== -->
+      <!-- PESTAÑA 1: EXPLORADOR DE FLORA (MAPA + PANEL UNIFICADO)        -->
+      <!-- ============================================================== -->
+      <section id="tab-catalogo" class="tab-panel active">
+        <div class="section-header-row section-header-compact">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <h2 style="margin:0;font-size:18px;">Distribución Geográfica y Gradiente de Altitud</h2>
+            <span id="gis-layer-status" class="gis-badge">Capas vectoriales cargadas</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <button type="button" id="btn-download-map-png" class="btn-outline-sm" title="Descargar imagen PNG del mapa actual con leyenda">Mapa PNG</button>
+            <button type="button" id="btn-download-map-geojson" class="btn-outline-sm" title="Descargar capa vectorial filtrada para QGIS">GeoJSON</button>
+          </div>
+        </div>
+
+        <div class="map-controls-bar map-controls-compact">
+          <div class="control-item">
+            <label for="map-metric">Variable representada en el mapa</label>
+            <select id="map-metric" class="select-input">
+              <option value="richness" selected>Riqueza de Especies por Estado</option>
+              <option value="alt-richness">Riqueza de Especies por Altitud (Franjas 200 m)</option>
+              <option value="endemic">Especies Endémicas (Estados + GPS)</option>
+              <option value="threat">Especies Amenazadas (Estados + GPS)</option>
+              <option value="elevation">Gradiente Topográfico de Altitud (m s.n.m.)</option>
+            </select>
+          </div>
+          <div class="control-item">
+            <label for="map-layer-mode">Geometría visible</label>
+            <select id="map-layer-mode" class="select-input">
+              <option value="hybrid" selected>Híbrido: Estados y Relieve Activo (200 m)</option>
+              <option value="states">Solo Límites Estadales (Polígonos completos)</option>
+            </select>
+          </div>
+          <div class="control-item">
+            <label for="map-basemap">Mapa Base</label>
+            <select id="map-basemap" class="select-input">
+              <option value="esri-satellite-labels" selected>Satélite con Etiquetas (Esri)</option>
+              <option value="esri-satellite">Satélite (Esri)</option>
+              <option value="esri-topo">Topográfico (Esri)</option>
+              <option value="carto-light">Claro Editorial</option>
+              <option value="osm-relief">OpenStreetMap</option>
+              <option value="carto-dark">Oscuro Contraste</option>
+            </select>
+          </div>
+          <div class="control-item control-checkbox">
+            <label class="check-item">
+              <input type="checkbox" id="chk-map-autofit" checked />
+              <span>Auto-encuadrar selección</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="map-wrapper">
+          <div id="main-map" class="map-canvas"></div>
+          <div id="map-legend" class="map-legend"></div>
+        </div>
+
+        <!-- PANEL ÚNICO DE RESULTADOS -->
+        <div class="panel-card catalog-results-panel">
+          <div class="cat-subtabs-bar" role="tablist">
+            <button type="button" class="cat-subtab-btn active" data-catview="cards">
+              Tarjetas de Especies <span class="subtab-count" id="badge-catview-cards">0</span>
+            </button>
+            <button type="button" class="cat-subtab-btn" data-catview="states">
+              Resumen por Estados <span class="subtab-count" id="badge-catview-states">0</span>
+            </button>
+            <button type="button" class="cat-subtab-btn" data-catview="table">
+              Tabla Completa <span class="subtab-count" id="badge-catview-table">0</span>
+            </button>
+            <button type="button" class="cat-subtab-btn" data-catview="synonyms">
+              Sinónimos Vinculados <span class="subtab-count" id="badge-catview-synonyms">0</span>
+            </button>
+          </div>
+
+          <!-- Sub-vista 1: Tarjetas estilo POWO -->
+          <div id="catview-cards" class="cat-subview-panel active">
+            <div class="section-header-row" style="margin-bottom:12px;">
+              <p class="muted-text" id="cards-subtitle" style="margin:0;">Mostrando 0 especies válidas.</p>
+              <div class="pagination-controls">
+                <button type="button" id="btn-prev-page" class="btn-outline-sm">Anterior</button>
+                <span id="page-indicator">Página 1 de 1</span>
+                <button type="button" id="btn-next-page" class="btn-outline-sm">Siguiente</button>
+              </div>
+            </div>
+            <div id="species-cards-grid" class="cards-grid"></div>
+          </div>
+
+          <!-- Sub-vista 2: Resumen por Estados -->
+          <div id="catview-states" class="cat-subview-panel">
+            <h3 id="title-filtered-states" style="margin-bottom:10px;">Entidades Federales con Presencia en el Filtro (0)</h3>
+            <div class="table-scroll table-scroll-lg">
+              <table class="data-table" id="table-map-states">
+                <thead>
+                  <tr>
+                    <th>Entidad Federal</th>
+                    <th style="min-width:210px;">Especies Válidas</th>
+                    <th>Endémicas</th>
+                    <th>Amenazadas</th>
+                    <th>Alt. Máx.</th>
+                    <th>Región Natural</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Sub-vista 3: Tabla Completa con paginación total y clic a ficha -->
+          <div id="catview-table" class="cat-subview-panel">
+            <div class="section-header-row" style="margin-bottom:10px;">
+              <div>
+                <h3 id="title-filtered-plants" style="margin:0;">Especies Válidas dentro del Filtro (0)</h3>
+                <p class="muted-text" id="table-species-subtitle" style="margin:2px 0 0;">Haz clic en cualquier especie para abrir su ficha completa en el Dossier Taxonómico.</p>
+              </div>
+              <div class="table-controls-inline">
+                <input type="text" id="table-species-search" class="text-input" style="width:220px;" placeholder="Filtrar familia o especie..." autocomplete="off" />
+                <select id="table-page-size" class="select-input" style="width:auto;" aria-label="Filas por página">
+                  <option value="50" selected>50 / pág.</option>
+                  <option value="100">100 / pág.</option>
+                  <option value="250">250 / pág.</option>
+                </select>
+                <div class="pagination-controls">
+                  <button type="button" id="btn-table-prev" class="btn-outline-sm">Anterior</button>
+                  <span id="table-page-indicator">Página 1 de 1</span>
+                  <button type="button" id="btn-table-next" class="btn-outline-sm">Siguiente</button>
+                </div>
+              </div>
+            </div>
+            <div class="table-scroll table-scroll-lg">
+              <table class="data-table" id="table-map-species">
+                <thead>
+                  <tr>
+                    <th>Familia</th>
+                    <th>Especie Aceptada (POWO)</th>
+                    <th>Base(s) de Datos</th>
+                    <th>Altitud (m)</th>
+                    <th>Estados</th>
+                    <th>Libro Rojo / IUCN</th>
+                    <th>Enlaces</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Sub-vista 4: Sinónimos vinculados con paginación completa -->
+          <div id="catview-synonyms" class="cat-subview-panel">
+            <div class="section-header-row" style="margin-bottom:10px;">
+              <div>
+                <h3 id="synonyms-compact-title" style="margin:0;">Registro histórico de sinónimos vinculados (0 nombres)</h3>
+                <p class="muted-text" style="margin:2px 0 0;">Referencia nomenclatural · Excluidos de los contadores y estadísticas · Haz clic en la especie aceptada para ver su ficha.</p>
+              </div>
+              <div class="pagination-controls">
+                <button type="button" id="btn-syn-prev" class="btn-outline-sm">Anterior</button>
+                <span id="syn-page-indicator">Página 1 de 1</span>
+                <button type="button" id="btn-syn-next" class="btn-outline-sm">Siguiente</button>
+              </div>
+            </div>
+            <div class="table-scroll table-scroll-lg">
+              <table class="data-table" id="table-synonyms-compact">
+                <thead>
+                  <tr>
+                    <th>Sinónimo / Nombre Histórico</th>
+                    <th>Especie Aceptada (POWO)</th>
+                    <th>Estatus</th>
+                    <th>Fuente(s)</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- PESTAÑA 2: DOSSIER TAXONÓMICO (BUSCADOR + ABECEDARIO A-Z)       -->
+      <!-- ============================================================== -->
+      <section id="tab-dossier" class="tab-panel">
+        <h2>Dossier Taxonómico y de Conservación</h2>
+        <p class="muted-text">Busca por familia, género, especie aceptada o sinónimo histórico, o explora por letra inicial.</p>
+
+        <div class="panel-card">
+          <label class="filter-label" for="dossier-auto-input">Buscador autocompletable (Familia, Género, Especie o Sinónimo):</label>
+          <div class="autocomplete-wrap">
+            <input type="text" id="dossier-auto-input" class="text-input" placeholder="Escribe un nombre válido o un sinónimo histórico..." autocomplete="off" />
+            <div id="dossier-auto-dropdown" class="autocomplete-list hidden"></div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h3>Familias Botánicas</h3>
+          <div id="alphabet-bar" class="alphabet-bar"></div>
+          <p class="hierarchy-subtitle" id="families-letter-label">Familias:</p>
+          <div id="families-btn-grid" class="btn-grid-4"></div>
+        </div>
+
+        <div id="genera-section" class="panel-card hidden">
+          <h3 id="genera-section-title">Géneros</h3>
+          <input type="text" id="filter-genera-input" class="text-input" placeholder="Buscar género dentro de la familia seleccionada..." />
+          <div id="genera-btn-grid" class="btn-grid-4" style="margin-top:12px;"></div>
+        </div>
+
+        <div id="species-section" class="panel-card hidden">
+          <h3 id="species-section-title">Especies</h3>
+          <input type="text" id="filter-species-input" class="text-input" placeholder="Buscar especie dentro del género seleccionado..." />
+          <div id="species-btn-grid" class="btn-grid-4" style="margin-top:12px;"></div>
+        </div>
+
+        <div id="dossier-card-container"></div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- PESTAÑA 3: ESTADO DE CONSERVACIÓN Y ENDEMISMO                  -->
+      <!-- ============================================================== -->
+      <section id="tab-conservacion" class="tab-panel">
+        <h2>Estado de Conservación: Libro Rojo de la Flora Venezolana (Huérfano et al., 2020) vs. IUCN Red List</h2>
+        <p class="muted-text" id="conservation-version-caption"></p>
+
+        <div class="iucn-scale-bar">
+          <span class="iucn-pill" style="background:#111827;">EX · Extinta</span>
+          <span class="iucn-pill" style="background:#4c1d95;">EW · Extinta en Silvestre</span>
+          <span class="iucn-pill" style="background:#6d28d9;">ER · Extinta Regional</span>
+          <span class="iucn-pill" style="background:#b91c1c;">CR · En Peligro Crítico</span>
+          <span class="iucn-pill" style="background:#e11d48;">EN · En Peligro</span>
+          <span class="iucn-pill" style="background:#d97706;">VU · Vulnerable</span>
+          <span class="iucn-pill" style="background:#0f766e;">NT · Casi Amenazada</span>
+          <span class="iucn-pill" style="background:#15803d;">LC · Preocupación Menor</span>
+          <span class="iucn-pill" style="background:#475569;">DD · Datos Insuficientes</span>
+          <span class="iucn-pill" style="background:#64748b;">NE · No Evaluada</span>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-title">Amenazadas (Sin duplicar)</div>
+            <div class="metric-value" id="cons-m-union">0</div>
+            <div class="metric-sub">Solo especies válidas (LR o IUCN)</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-title">Libro Rojo (Huérfano et al., 2020)</div>
+            <div class="metric-value" id="cons-m-lr">0</div>
+            <div class="metric-sub">EX, ER, CR, EN, VU en Venezuela</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-title">IUCN Red List (IUCN, 2026)</div>
+            <div class="metric-value" id="cons-m-iucn">0</div>
+            <div class="metric-sub">EX, EW, CR, EN, VU a nivel global</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-title">Coincidentes en Ambas</div>
+            <div class="metric-value" id="cons-m-both">0</div>
+            <div class="metric-sub">Amenazadas en las dos obras</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-title">Evaluadas en IUCN Red List</div>
+            <div class="metric-value" id="cons-m-eval">0</div>
+            <div class="metric-sub" id="cons-m-eval-sub">LC: 0 | NE: 0</div>
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="panel-card">
+            <h3>Comparación por Categoría: Huérfano et al. (2020) vs. IUCN (2026)</h3>
+            <div id="chart-conservation" class="chart-box"></div>
+          </div>
+          <div class="panel-card">
+            <h3>Definición Oficial de Categorías (UICN)</h3>
+            <ul class="clean-list">
+              <li><strong>Extinta (EX):</strong> No queda ningún individuo vivo conocido a escala mundial.</li>
+              <li><strong>Extinta en Estado Silvestre (EW):</strong> Solo sobrevive en cultivo o fuera de su rango natural.</li>
+              <li><strong>Extinta a Nivel Regional (ER):</strong> Desaparecida en Venezuela, aunque persiste en otros países.</li>
+              <li><strong>En Peligro Crítico (CR):</strong> Riesgo extremadamente alto de extinción en estado silvestre.</li>
+              <li><strong>En Peligro (EN):</strong> Riesgo muy alto de extinción en estado silvestre.</li>
+              <li><strong>Vulnerable (VU):</strong> Riesgo alto de extinción en estado silvestre a mediano plazo.</li>
+              <li><strong>Casi Amenazada (NT):</strong> Próxima a cumplir los umbrales de amenaza.</li>
+              <li><strong>Preocupación Menor (LC):</strong> Evaluada; abundante o de amplia distribución, sin riesgo inmediato.</li>
+              <li><strong>Datos Insuficientes (DD):</strong> Evaluada; sin información suficiente para estimar riesgo.</li>
+              <li><strong>No Evaluada (NE):</strong> Aún no evaluada bajo criterios de esta fuente.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="section-header-row">
+            <h3 id="cons-table-title">Matriz Comparativa de Conservación</h3>
+            <div class="radio-inline">
+              <label><input type="radio" name="cons-table-view" value="evaluated" checked /> Evaluadas (excluye NE en ambas)</label>
+              <label><input type="radio" name="cons-table-view" value="threatened" /> Solo Amenazadas</label>
+              <label><input type="radio" name="cons-table-view" value="all" /> Todas las del filtro</label>
+            </div>
+          </div>
+          <div class="table-scroll table-scroll-lg">
+            <table class="data-table" id="table-conservation">
+              <thead>
+                <tr>
+                  <th>Familia</th>
+                  <th>Especie Aceptada (POWO)</th>
+                  <th>Estatus Biogeográfico y Fuente</th>
+                  <th>Libro Rojo (Huérfano et al., 2020)</th>
+                  <th>IUCN Red List (IUCN, 2026)</th>
+                  <th>Nombre Aceptado en IUCN</th>
+                  <th>Estados</th>
+                  <th>IUCN</th>
+                  <th>POWO</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="note-box">
+          <strong>Referencias de Taxonomía y Conservación:</strong><br />
+          • Govaerts, R. (ed.). (2026). <em>WCVP: World Checklist of Vascular Plants</em>. Royal Botanic Gardens, Kew. <a href="https://doi.org/10.34885/egs6-cp24" target="_blank" rel="noopener">https://doi.org/10.34885/egs6-cp24</a><br />
+          • Huérfano, A., Fedón, I., &amp; Mostacero, J. (eds.). (2020). <em>Libro Rojo de la Flora Venezolana</em> (2.ª ed.). Instituto Experimental Jardín Botánico Dr. Tobías Lasser (UCV) y Ministerio del Poder Popular para el Ecosocialismo, Caracas. ISBN: 978-980-18-1409-2.<br />
+          • IUCN. (2026). <em>The IUCN Red List of Threatened Species</em> [Dataset en GBIF]. Unión Internacional para la Conservación de la Naturaleza. <a href="https://doi.org/10.15468/0qnb58" target="_blank" rel="noopener">https://doi.org/10.15468/0qnb58</a>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- PESTAÑA FINAL: REFERENCIAS BIBLIOGRÁFICAS Y CARTOGRÁFICAS      -->
+      <!-- ============================================================== -->
+      <section id="tab-referencias" class="tab-panel">
+        <div class="section-header-row">
+          <div>
+            <h2>Referencias Bibliográficas y Fuentes Cartográficas</h2>
+            <p class="muted-text">Listado consolidado y estandarizado en formato APA (7.ª edición) de todas las fuentes taxonómicas, de conservación, cartográficas y regionales integradas en este portal.</p>
+          </div>
+        </div>
+
+        <div class="panel-card ref-section-card">
+          <h3>1. Catálogos Nacionales, Estándares Taxonómicos y Conservación</h3>
+          <ol class="ref-apa-list">
+            <li>GBIF.org. (2026). <em>GBIF Occurrence Download (Tracheophyta — Preserved specimens, Venezuela)</em>. Global Biodiversity Information Facility. <a href="https://doi.org/10.15468/dl.ap459n" target="_blank" rel="noopener">https://doi.org/10.15468/dl.ap459n</a></li>
+            <li>Govaerts, R. (Ed.). (2026). <em>WCVP: World Checklist of Vascular Plants</em>. Royal Botanic Gardens, Kew. <a href="https://doi.org/10.34885/egs6-cp24" target="_blank" rel="noopener">https://doi.org/10.34885/egs6-cp24</a></li>
+            <li>Hokche, O., Berry, P. E., &amp; Huber, O. (Eds.). (2008). <em>Nuevo Catálogo de la Flora Vascular de Venezuela</em>. Fundación Instituto Botánico de Venezuela Dr. Tobías Lasser. ISBN: 978-980-6355-07-1.</li>
+            <li>Huérfano, A., Fedón, I., &amp; Mostacero, J. (Eds.). (2020). <em>Libro Rojo de la Flora Venezolana</em> (2.ª ed.). Instituto Experimental Jardín Botánico Dr. Tobías Lasser (UCV) y Ministerio del Poder Popular para el Ecosocialismo. ISBN: 978-980-18-1409-2.</li>
+            <li>IUCN. (2026). <em>The IUCN Red List of Threatened Species</em> [Dataset en GBIF]. International Union for Conservation of Nature. <a href="https://doi.org/10.15468/0qnb58" target="_blank" rel="noopener">https://doi.org/10.15468/0qnb58</a></li>
+            <li>Llamozas, S., Duno de Stefano, R., Meier, W., Riina, R., Stauffer, F., Aymard, G., Huber, O., &amp; Ortiz, R. (Eds.). (2003). <em>Libro Rojo de la Flora Venezolana</em> (1.ª ed.). Provita, Fundación Polar, Fundación Instituto Botánico de Venezuela Dr. Tobías Lasser y Conservación Internacional.</li>
+            <li>PteridoPortal. (2026). <em>Pteridological Collections Consortium — Occurrence dataset for Venezuela</em>. Symbiota. <a href="https://www.pteridoportal.org/" target="_blank" rel="noopener">https://www.pteridoportal.org/</a></li>
+            <li>Rodríguez, J. P., Rojas-Suárez, F., &amp; Giraldo Hernández, D. (Eds.). (2010). <em>Libro Rojo de los Ecosistemas Terrestres de Venezuela</em>. Provita, Shell Venezuela y Lenovo (Venezuela). ISBN: 978-980-6774-01-8.</li>
+          </ol>
+        </div>
+
+        <div class="panel-card ref-section-card">
+          <h3>2. Obras de Síntesis y Bibliografía de Referencia</h3>
+          <ol class="ref-apa-list">
+            <li>Rull, V., Vegas-Vilarrúbia, T., Huber, O., &amp; Señaris, C. (Eds.). (2019). <em>Biodiversity of Pantepui: The Pristine "Lost World" of the Neotropical Guiana Highlands</em>. Academic Press / Elsevier. ISBN: 978-0-12-815591-2.</li>
+            <li>Steyermark, J. A., Berry, P. E., Yatskievych, K., &amp; Holst, B. K. (Eds.). (1995–2005). <em>Flora of the Venezuelan Guayana</em> (Vols. 1–9). Missouri Botanical Garden Press.</li>
+          </ol>
+        </div>
+
+        <div class="panel-card ref-section-card">
+          <h3>3. Capas Cartográficas y Geográficas</h3>
+          <ol class="ref-apa-list">
+            <li>NASA / JPL / SRTM. (2000). <em>Shuttle Radar Topography Mission (SRTM) Digital Elevation Model</em> [Modelo Digital de Elevación procesado en franjas altitudinales de 200 m para Venezuela].</li>
+            <li>Provita. (2017). <em>Áreas Naturales Protegidas de Venezuela (Parques Nacionales, Monumentos Naturales y otras figuras — ABRAE, WGS84)</em> [Capa vectorial GIS]. Provita, Caracas.</li>
+            <li>Rodríguez, J. P., Rojas-Suárez, F., &amp; Giraldo Hernández, D. (Eds.). (2010). <em>Mapa de Unidades de Paisaje y Ecosistemas Terrestres de Venezuela</em> [Capas vectoriales del Libro Rojo de los Ecosistemas Terrestres de Venezuela]. Provita.</li>
+            <li>Sistema Nacional de Cuencas Hidrográficas de Venezuela. (2024). <em>Cuencas Hidrográficas de Venezuela (WGS84)</em> [Capa vectorial GIS].</li>
+          </ol>
+        </div>
+
+        <div class="panel-card ref-section-card">
+          <div class="section-header-row" style="margin-bottom:8px;">
+            <h3 style="margin:0;">4. Catálogos Regionales y Monografías Compiladas</h3>
+            <span id="ref-regionales-count" class="gis-badge">0 obras</span>
+          </div>
+          <p class="muted-text" style="margin:0 0 10px;">Conjunto parcial de inventarios florísticos regionales y revisiones taxonómicas estandarizadas bajo WCVP / POWO (Govaerts, 2026).</p>
+          <ol id="ref-regionales-list" class="ref-apa-list"></ol>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- PESTAÑA 5: CATÁLOGOS REGIONALES Y BIBLIOGRAFÍA COMPLEMENTARIA  -->
+      <!-- ============================================================== -->
+      <section id="tab-regionales" class="tab-panel">
+        <div class="section-header-row">
+          <div>
+            <h2>Exposición y Explorador de Catálogos Regionales</h2>
+            <p class="muted-text">Recorre los inventarios florísticos regionales y monografías compiladas: consulta la introducción de cada obra, su referencia bibliográfica, el mapa del área donde se realizó el levantamiento y su listado de especies.</p>
+          </div>
+          <span id="reg-list-count" class="gis-badge">0 obras</span>
+        </div>
+
+        <div class="reg-sum-banner">
+          <span id="reg-active-sum-badge">0 catálogos sumados al catálogo principal (catálogo base intacto)</span>
+          <button type="button" id="btn-reg-clear-sum" class="btn-outline-sm hidden">Desactivar todos los sumados</button>
+        </div>
+
+        <div class="reg-toolbar">
+          <div class="control-item">
+            <label class="filter-label" for="reg-filter-state">Filtrar por Estado</label>
+            <select id="reg-filter-state" class="select-input"></select>
+          </div>
+          <div class="control-item">
+            <label class="filter-label" for="reg-filter-cat">Categoría de la obra</label>
+            <select id="reg-filter-cat" class="select-input"></select>
+          </div>
+          <div class="control-item">
+            <label class="filter-label" for="reg-filter-search">Buscar obra o localidad</label>
+            <input type="text" id="reg-filter-search" class="text-input" placeholder="Ej. Araya, Cucurital, Sipapo, Erythrina..." />
+          </div>
+        </div>
+
+        <div class="reg-grid">
+          <div id="reg-obras-list" class="reg-list-scroll"></div>
+
+          <div class="panel-card" style="margin:0;">
+            <div class="section-header-row" style="margin-bottom:8px;">
+              <h3 style="margin:0;">Área de Estudio en el Mapa</h3>
+              <select id="reg-map-basemap" class="select-input" style="width:auto;font-size:12px;">
+                <option value="esri-satellite-labels" selected>Satélite con Etiquetas</option>
+                <option value="esri-topo">Topográfico</option>
+                <option value="carto-light">Claro Editorial</option>
+              </select>
+            </div>
+            <div id="regional-map" class="reg-map-canvas"></div>
+            <div id="reg-selected-info" style="margin-top:12px;"></div>
+          </div>
+        </div>
+
+        <div id="reg-detail-panel" class="panel-card hidden" style="margin-top:16px;">
+          <div class="section-header-row">
+            <h3 id="reg-detail-title" style="margin:0;">Especies de la obra</h3>
+            <button type="button" id="btn-reg-export-csv" class="btn-outline-sm">Descargar CSV de esta obra</button>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:10px 0;">
+            <div id="reg-detail-pills" class="pill-toggle-group"></div>
+            <input type="text" id="reg-species-search" class="text-input" style="max-width:300px;" placeholder="Filtrar especie, familia o nota local..." />
+          </div>
+          <div class="table-scroll table-scroll-lg">
+            <table class="data-table" id="table-regional-species">
+              <thead>
+                <tr>
+                  <th>Familia</th>
+                  <th>Especie Aceptada (POWO)</th>
+                  <th>Nombre en la Obra</th>
+                  <th>Estados</th>
+                  <th>Altitud (m)</th>
+                  <th>Aporte al Portal</th>
+                  <th>Notas Locales</th>
+                  <th>POWO</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- PESTAÑA 6: ANÁLISIS DE ÁREA (TIPO GLOBAL FOREST WATCH)         -->
+      <!-- ============================================================== -->
+      <section id="tab-analizador" class="tab-panel">
+        <div class="section-header-row">
+          <div>
+            <h2>Análisis de Área y Diagnóstico Florístico</h2>
+            <p class="muted-text">Dibuja un polígono en el mapa, selecciona un territorio o carga un archivo KML / KMZ / GeoJSON / GPX para generar un informe ambiental y botánico del sitio.</p>
+          </div>
+          <span id="ana-status-banner" class="gis-badge hidden"></span>
+        </div>
+
+        <div class="ana-workspace">
+          <div class="ana-control-rail">
+            <div class="ana-tool-block">
+              <div class="ana-step-badge">1 · Dibujar manualmente</div>
+              <div class="ana-btn-row">
+                <button type="button" id="btn-ana-draw" class="btn-ana-primary">Trazar polígono</button>
+                <button type="button" id="btn-ana-clear" class="btn-outline-sm">Limpiar</button>
+              </div>
+              <div class="ana-btn-row" style="margin-top:6px;">
+                <button type="button" id="btn-ana-finish" class="btn-ana-confirm hidden">Cerrar y analizar</button>
+                <button type="button" id="btn-ana-undo" class="btn-outline-sm hidden">Deshacer punto</button>
+              </div>
+              <div id="ana-draw-hint" class="ana-draw-hint hidden">
+                Haz clic en el mapa para añadir vértices. Haz <strong>doble clic</strong> o pulsa <em>Cerrar y analizar</em> al terminar.
+              </div>
+            </div>
+
+            <div class="ana-tool-block">
+              <div class="ana-step-badge">2 · Subir polígono geográfico</div>
+              <label id="ana-dropzone" class="ana-dropzone" for="ana-file-input">
+                <span class="ana-dropzone-title">Arrastra o selecciona un archivo</span>
+                <span class="ana-dropzone-sub">Formatos: .kml · .kmz · .geojson · .gpx</span>
+                <input type="file" id="ana-file-input" accept=".kml,.kmz,.geojson,.json,.gpx" hidden />
+              </label>
+              <div id="ana-buffer-note" class="alt-auto-note hidden"></div>
+            </div>
+
+            <div class="ana-tool-block">
+              <div class="ana-step-badge">3 · Selección rápida oficial</div>
+              <label class="filter-label" for="ana-select-state">Por Entidad Federal</label>
+              <select id="ana-select-state" class="select-input" style="margin-bottom:8px;"></select>
+
+              <label class="filter-label" for="ana-select-up">Por Unidad de Paisaje</label>
+              <select id="ana-select-up" class="select-input" style="margin-bottom:8px;"></select>
+
+              <label class="filter-label" for="ana-search-anp">Por Áreas Naturales Protegidas (ANP)</label>
+              <input type="text" id="ana-search-anp" class="text-input" style="margin-bottom:5px;" placeholder="Buscar Parque Nacional, Monumento..." autocomplete="off" />
+              <select id="ana-select-anp" class="select-input" style="margin-bottom:8px;"></select>
+
+              <label class="filter-label" for="ana-select-cuenca">Por Cuenca Hidrográfica</label>
+              <select id="ana-select-cuenca" class="select-input"></select>
+<div id="ana-eco-filter-box" class="hidden" style="margin-top:8px;">
+  <label class="filter-label" for="ana-select-eco">Por Formación Vegetal / Cobertura</label>
+  <select id="ana-select-eco" class="select-input"></select>
+</div>
+<div id="ana-alt-filter-box" class="hidden" style="margin-top:10px;padding-top:8px;border-top:1px solid #e2e8f0;">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+    <label class="filter-label" style="margin:0;">Altitud del área</label>
+    <span id="ana-alt-filter-label" style="font-size:12px;font-weight:600;color:#14532d;">0 – 5000 m</span>
+  </div>
+  <div class="ana-dual-range" style="position:relative;height:28px;display:flex;align-items:center;">
+    <div style="position:absolute;left:0;right:0;height:4px;background:#cbd5e1;border-radius:2px;"></div>
+    <div id="ana-alt-track" style="position:absolute;height:4px;background:#166534;border-radius:2px;left:0%;right:0%;"></div>
+    <input type="range" id="ana-alt-min-range" step="50" style="position:absolute;width:100%;pointer-events:none;-webkit-appearance:none;background:none;margin:0;" />
+    <input type="range" id="ana-alt-max-range" step="50" style="position:absolute;width:100%;pointer-events:none;-webkit-appearance:none;background:none;margin:0;" />
+  </div>
+  <style>
+    .ana-dual-range input[type="range"]::-webkit-slider-thumb { pointer-events:auto; -webkit-appearance:none; width:16px; height:16px; border-radius:50%; background:#166534; border:2px solid #fff; box-shadow:0 1px 3px rgba(0,0,0,.3); cursor:pointer; }
+    .ana-dual-range input[type="range"]::-moz-range-thumb { pointer-events:auto; width:16px; height:16px; border-radius:50%; background:#166534; border:2px solid #fff; box-shadow:0 1px 3px rgba(0,0,0,.3); cursor:pointer; }
+  </style>
+</div>
+            </div>
+
+            <div class="ana-tool-block">
+              <div class="ana-step-badge">Capas y parámetros del sitio</div>
+              <label class="filter-label" for="ana-basemap">Mapa Base</label>
+              <select id="ana-basemap" class="select-input" style="margin-bottom:8px;">
+                <option value="esri-satellite-labels" selected>Satélite con Etiquetas (Esri)</option>
+                <option value="esri-topo">Relieve y Topografía (Esri)</option>
+                <option value="carto-light">Claro Editorial (Esri Gris)</option>
+                <option value="osm-relief">OpenStreetMap</option>
+              </select>
+
+              <label class="check-item">
+                <input type="checkbox" id="ana-layer-gps-toggle" checked />
+                <span>Mostrar colectas GPS confirmadas en el mapa</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" id="ana-layer-eco-toggle" />
+                <span>Superponer capa de Ecosistemas (Rodríguez et al., 2010)</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" id="ana-layer-anp-toggle" />
+                <span>Superponer Áreas Naturales Protegidas (ANP)</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" id="ana-layer-cuenca-toggle" />
+                <span>Superponer Cuencas Hidrográficas</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" id="chk-ana-include-no-alt" />
+                <span>Incluir especies sin cota altitudinal en la flora potencial</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="ana-map-stage">
+            <div id="analizador-map" class="ana-map-canvas"></div>
+            <div class="ana-map-floating-legend">
+              <span><i class="dot-swatch" style="background:#06b6d4;"></i> Área analizada</span>
+              <span><i class="dot-swatch" style="background:#f59e0b;"></i> GBIF (GPS)</span>
+              <span><i class="dot-swatch" style="background:#a855f7;"></i> PteridoPortal (GPS)</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="ana-empty-state" class="ana-empty-card">
+          <h3>Selecciona o dibuja un área en el mapa para generar su diagnóstico</h3>
+          <p class="muted-text" style="max-width:720px;margin:6px auto 16px;">
+            El informe cruza tu polígono con el relieve DEM, las Unidades de Paisaje, los Ecosistemas (Rodríguez et al., 2010) y todas las fuentes botánicas del portal separando estrictamente los <strong>3 niveles de evidencia científica</strong>:
+          </p>
+          <div class="ana-evidence-explainer-grid">
+            <div class="ana-ev-card ana-ev-card-gps">
+              <span class="ev-badge ev-gps">Nivel 1 · Confirmada GPS</span>
+              <p>Especímenes de herbario de <strong>GBIF.org (2026)</strong> y <strong>PteridoPortal (2026)</strong> cuyas coordenadas reales caen dentro del polígono.</p>
+            </div>
+            <div class="ana-ev-card ana-ev-card-reg">
+              <span class="ev-badge ev-reg">Nivel 2 · Bibliografía regional</span>
+              <p>Especies citadas en inventarios regionales cuya área de estudio intersecta tu polígono.</p>
+            </div>
+            <div class="ana-ev-card ana-ev-card-pot">
+              <span class="ev-badge ev-pot">Nivel 3 · Flora potencial</span>
+              <p>Especies de <strong>Hokche et al. (2008)</strong> y <strong>Huérfano et al. (2020)</strong> registradas en los mismos estados y cotas altitudinales del sitio.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="ana-report-container" class="hidden">
+          <div class="ana-report-header">
+            <div>
+              <span class="ana-report-kicker">Diagnóstico Territorial y Botánico</span>
+              <h2 id="ana-report-title" style="margin:2px 0 4px;">Informe Florístico y Territorial</h2>
+              <p id="ana-report-subtitle" class="muted-text" style="margin:0;"></p>
+            </div>
+            <div class="ana-report-actions">
+              <button type="button" id="btn-ana-export-csv" class="btn-outline-sm">Descargar informe (CSV)</button>
+              <button type="button" id="btn-ana-print-pdf" class="btn-ana-primary">Imprimir / Guardar PDF</button>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3>1. Perfil Territorial, Unidades de Paisaje y Ecosistemas</h3>
+            <div class="ana-geo-strip">
+              <div class="ana-geo-stat">
+                <span>Superficie (hectáreas)</span>
+                <strong id="ana-area-ha">0 ha</strong>
+              </div>
+              <div class="ana-geo-stat">
+                <span>Superficie (km²)</span>
+                <strong id="ana-area-km2">0 km²</strong>
+              </div>
+              <div class="ana-geo-stat">
+                <span>Perímetro</span>
+                <strong id="ana-perimeter-km">—</strong>
+              </div>
+              <div class="ana-geo-stat">
+                <span>Gradiente Altitudinal (DEM)</span>
+                <strong id="ana-alt-range">0 – 0 m</strong>
+              </div>
+            </div>
+
+            <div class="ana-profile-grid">
+              <div class="ana-profile-box">
+                <div class="ana-profile-label">Entidades Federales intersectadas</div>
+                <div id="ana-states-list" class="ana-chips-wrap"></div>
+              </div>
+              <div class="ana-profile-box">
+                <div class="ana-profile-label">Unidades de Paisaje (Fisiografía)</div>
+                <div id="ana-up-list" class="ana-chips-wrap"></div>
+              </div>
+              <div class="ana-profile-box">
+                <div class="ana-profile-label">Formaciones vegetales y cobertura terrestre — Huber & Oliveira-Miranda (2010)</div>
+                <div id="ana-eco-list" class="ana-chips-wrap"></div>
+              </div>
+              <div class="ana-profile-box">
+                <div class="ana-profile-label">Inventarios Regionales en el área</div>
+                <div id="ana-reg-works-list" class="ana-chips-wrap"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="metrics-grid ana-kpi-grid">
+            <div class="metric-card ana-kpi-gps">
+              <div class="metric-title">Confirmadas en sitio (GPS)</div>
+              <div class="metric-value" id="ana-kpi-confirmed">0</div>
+              <div class="metric-sub" id="ana-kpi-confirmed-sub">0 localidades GPS</div>
+            </div>
+            <div class="metric-card ana-kpi-reg">
+              <div class="metric-title">Citadas en biblio. regional</div>
+              <div class="metric-value" id="ana-kpi-regional">0</div>
+              <div class="metric-sub" id="ana-kpi-regional-sub">0 obras en el área</div>
+            </div>
+            <div class="metric-card ana-kpi-pot">
+              <div class="metric-title">Flora potencial esperada</div>
+              <div class="metric-value" id="ana-kpi-potential">0</div>
+              <div class="metric-sub" id="ana-kpi-potential-sub">Por estado y altitud</div>
+            </div>
+            <div class="metric-card ana-kpi-end">
+              <div class="metric-title">Endémicas de Venezuela</div>
+              <div class="metric-value" id="ana-kpi-endemic">0</div>
+              <div class="metric-sub" id="ana-kpi-endemic-sub">En el informe</div>
+            </div>
+            <div class="metric-card ana-kpi-th">
+              <div class="metric-title">Especies Amenazadas</div>
+              <div class="metric-value" id="ana-kpi-threat">0</div>
+              <div class="metric-sub" id="ana-kpi-threat-sub">Huérfano et al. (2020) | IUCN</div>
+            </div>
+          </div>
+
+          <div id="ana-methodology-explain" class="ana-explain-box"></div>
+
+          <div class="panel-card">
+            <div class="section-header-row" style="margin-bottom:14px;">
+              <div>
+                <h3 style="margin:0;">2. Estadísticas Florísticas y de Conservación del Sitio</h3>
+                <p class="muted-text" style="margin:2px 0 0;">Composición taxonómica, hábitos de crecimiento, procedencia de los datos y estado de amenaza.</p>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <label for="ana-chart-scope" style="font-size:12px;font-weight:600;color:#475569;">Base para gráficos:</label>
+                <select id="ana-chart-scope" class="select-input" style="width:auto;font-size:12px;">
+                  <option value="all" selected>Todas las del informe</option>
+                  <option value="verified">Solo verificadas (GPS + Biblio. regional)</option>
+                  <option value="gps">Solo confirmadas por GPS</option>
+                  <option value="potential">Solo flora potencial (Estado + DEM)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="ana-charts-grid">
+              <div class="ana-chart-card">
+                <h4>Familias Botánicas Predominantes (Top 10)</h4>
+                <div id="ana-chart-families" class="chart-box chart-box-sm"></div>
+              </div>
+              <div class="ana-chart-card">
+                <h4>Proporción por Formas de Vida</h4>
+                <div id="ana-chart-habits" class="chart-box chart-box-sm"></div>
+              </div>
+              <div class="ana-chart-card">
+                <h4>Aporte por Base de Datos y Evidencia</h4>
+                <div id="ana-chart-sources" class="chart-box chart-box-sm"></div>
+              </div>
+              <div class="ana-chart-card">
+                <h4>Categorías de Amenaza (Huérfano et al., 2020 vs. IUCN)</h4>
+                <div id="ana-chart-conservation" class="chart-box chart-box-sm"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="section-header-row">
+              <h3 style="margin:0;">3. Listado de Plantas Vasculares en el Área</h3>
+              <span id="ana-table-count" class="muted-text"></span>
+            </div>
+            <div class="ana-table-toolbar">
+              <div id="ana-evidence-pills" class="pill-toggle-group"></div>
+              <input type="text" id="ana-table-search" class="text-input" style="max-width:300px;" placeholder="Filtrar por familia, especie, obra o categoría..." />
+            </div>
+            <div class="table-scroll table-scroll-lg">
+              <table class="data-table" id="table-analizador-species">
+                <thead>
+                  <tr>
+                    <th>Evidencia</th>
+                    <th>Familia</th>
+                    <th>Especie Aceptada (POWO)</th>
+                    <th>Fuente(s) que la respaldan</th>
+                    <th>Altitud (m)</th>
+                    <th>Libro Rojo / IUCN</th>
+                    <th>POWO</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="ana-biblio-panel" class="panel-card">
+            <div class="section-header-row" style="margin-bottom:8px;">
+              <div>
+                <h3 style="margin:0;">4. Bibliografía Regional Seleccionada para este Diagnóstico</h3>
+                <p id="ana-biblio-summary" class="muted-text" style="margin:3px 0 0;"></p>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" id="btn-ana-bib-all" class="btn-outline-sm">Activar todas</button>
+                <button type="button" id="btn-ana-bib-none" class="btn-outline-sm">Quitar todas</button>
+              </div>
+            </div>
+            <div id="ana-biblio-list" class="ana-biblio-list"></div>
+<div id="ana-carto-refs" class="muted-text" style="margin-top:12px;padding-top:10px;border-top:1px solid #e2e8f0;font-size:12px;line-height:1.45;">
+  <strong>Referencias cartográficas y capas base:</strong> Geoportal de Provita (<a href="https://geoportal.provita.org.ve/" target="_blank" rel="noopener">geoportal.provita.org.ve</a>) · Formaciones vegetales y cobertura terrestre según Huber &amp; Oliveira-Miranda (2010) en Rodríguez et al. (2010), <em>Libro Rojo de los Ecosistemas Terrestres de Venezuela</em>.
+</div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        Desarrollado por Napoleón Hely Malpica Salazar
+      </footer>
+    </main>
+  </div>
+
+  <div id="info-popover" class="info-popover hidden" role="dialog" aria-live="polite">
+    <div class="info-popover-header">
+      <strong id="info-popover-title"></strong>
+      <button type="button" id="info-popover-close" class="info-popover-close" aria-label="Cerrar">×</button>
+    </div>
+    <div id="info-popover-body" class="info-popover-body"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script>
+    if (typeof window.maplibregl === "undefined") {
+      document.write('<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"><\/script>');
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@turf/turf@6.5.0/turf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script src="js/map.js?v=19"></script>
+  <script src="js/app.js?v=22"></script>
+  <script src="js/regionales.js?v=4"></script>
+  <script src="js/analizador.js?v=3"></script>
+</body>
+</html>

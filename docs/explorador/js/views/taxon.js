@@ -1,0 +1,420 @@
+// Ficha de especie (inspirada en POWO): nomenclatura, distribución por fuente,
+// distribución global WCVP, conservación, ecología, bibliografía y sinónimos.
+import { DB, loadJSON, getEvidence, getWcvp, getFichas, getObras, getEcoFlora, getGpsPoints, getPdfCitas } from "../store.js";
+import { evidenceDef, orderedKeys } from "../evidence.js";
+import { STATES, CONS, BASEMAPS, EVIDENCE, REFS, refFull, STATE_LIST_KEYS, EVIDENCE_BY_KEY } from "../config.js";
+import { $, $$, esc, fmt, sciName, consBadge, evBadge, toast, ICONS } from "../ui.js";
+
+let miniMap = null;
+const EV_RAMP = ["#f3f3ee", "#cfe39a", "#97bd3d", "#57891d", "#2e5410", "#1a330a"];
+
+export function destroy() { if (miniMap) { miniMap.remove(); miniMap = null; } }
+export async function update(ctx) { destroy(); await render(document.getElementById("view"), ctx); }
+
+export async function render(root, { args }) {
+  const sp = DB.byId.get(Number(args[0]));
+  if (!sp) { root.innerHTML = `<div class="page"><div class="alert">Especie no encontrada.</div></div>`; return; }
+  document.title = `${sp.name} · Flora de Venezuela`;
+  root.innerHTML = `<div class="page taxon"><div class="panel-loading"><div class="spinner"></div></div></div>`;
+
+  const [ev, wcvp, fichas, obras, eco, pdfc, desc] = await Promise.all([
+    getEvidence(), getWcvp().catch(() => null), getFichas().catch(() => null), getObras(), getEcoFlora().catch(() => null),
+    getPdfCitas(), getDescriptions(sp.id),
+  ]);
+  const pdfRefs = new Map((pdfc?.species[String(sp.id)] || []).map(([obra, hits]) => [obra, hits]));
+  const E = ev.raw.species[String(sp.id)] || {};
+  const W = wcvp?.taxa[String(sp.id)] || null;
+  const F = fichas?.species[String(sp.id)] || {};
+  const M = DB.meta;
+
+  // Matriz estado × evidencia (dirigida por los datos de esta especie)
+  const matrix = new Map();
+  const put = (st, k, v = true) => { if (!matrix.has(st)) matrix.set(st, {}); matrix.get(st)[k] = v; };
+  for (const k of STATE_LIST_KEYS) for (const st of E[k] || []) put(st, k);
+  for (const k of ["gg", "gp"]) for (const [st, n] of Object.entries(E[k] || {})) put(st, k, n);
+  for (const [obra, sts] of E.reg || []) for (const st of sts) { const cur = matrix.get(st)?.reg || []; put(st, "reg", [...cur, obra]); }
+  const evKeys = orderedKeys(new Set([...matrix.values()].flatMap((o) => Object.keys(o))));
+  const states = [...matrix.keys()].sort((a, b) => (STATES[a] || a).localeCompare(STATES[b] || b));
+
+  const endSources = [sp.endCat && "Nuevo Catálogo (Hokche et al. 2008)", sp.endLr && "Libro Rojo (Huérfano et al. 2020)", sp.endPowo && "WCVP (Govaerts et al. 2021)"].filter(Boolean);
+  const powoUrl = sp.powoId ? `https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:${encodeURIComponent(sp.powoId)}` : null;
+  const ipniUrl = sp.powoId ? `https://www.ipni.org/n/${encodeURIComponent(sp.powoId)}` : null;
+  const gbifUrl = `https://www.gbif.org/species/search?q=${encodeURIComponent(sp.name)}`;
+  const tropicosUrl = `https://www.tropicos.org/name/Search?name=${encodeURIComponent(sp.name)}`;
+  const iucnUrl = sp.iuUrl ? `https://www.iucnredlist.org/species/${sp.iuUrl.split("/").map(encodeURIComponent).join("/")}` : null;
+
+  const sections = [
+    ["general", "Información general"],
+    ["descripcion", "Descripción"],
+    ["imagenes", "Imágenes"],
+    ["venezuela", "Distribución en Venezuela"],
+    ["global", "Distribución global"],
+    ["conservacion", "Conservación"],
+    ["ecologia", "Ecología"],
+    ["bibliografia", "Bibliografía regional"],
+    ["sinonimos", `Sinónimos (${sp.synonyms.length})`],
+    ["fuentes", "Fuentes"],
+  ];
+
+  root.innerHTML = `
+  <div class="taxon-hero">
+    <div class="page">
+      <nav class="crumbs" aria-label="Clasificación">
+        <a href="#/especies?clade=${sp.cladeIdx}">${esc(sp.clade)}</a> ›
+        <a href="#/familia/${encodeURIComponent(sp.family)}">${esc(sp.family)}</a> ›
+        <a href="#/especies?genus=${encodeURIComponent(sp.genus)}"><i>${esc(sp.genus)}</i></a>
+      </nav>
+      <h1>${sciName(sp.name)} ${W?.a ? `<span class="author">${esc(W.a)}</span>` : ""}</h1>
+      ${W?.pub ? `<p class="pub">Publicado por primera vez en <em>${esc(W.pub)}</em>${W.yr ? ` (${esc(W.yr)})` : ""}</p>` : ""}
+      <div class="status-line">
+        <span class="pill pill-acc">Nombre aceptado · WCVP (Govaerts et al. 2021)</span>
+        <span class="pill bio-pill bio-${sp.bio}">${esc(M.bio_statuses[sp.bio])}</span>
+        ${sp.lr !== "NE" ? `<span class="pill-c">Libro Rojo ${consBadge(sp.lr, "Libro Rojo (Huérfano et al. 2020)")}</span>` : ""}
+        ${sp.iu !== "NE" ? `<span class="pill-c">UICN ${consBadge(sp.iu, "UICN")}</span>` : ""}
+      </div>
+      ${sp.vern ? `<p class="vern-line">Nombres comunes registrados por la UICN: ${esc(sp.vern)}</p>` : ""}
+    </div>
+    <nav class="taxon-tabs"><div class="page">${sections.map(([id, l]) => `<a href="#sec-${id}" data-sec="${id}">${esc(l)}</a>`).join("")}</div></nav>
+  </div>
+
+  <div class="page taxon-body">
+    <div class="taxon-main">
+      <section id="sec-general" class="t-sec">
+        <h2>Información general</h2>
+        <dl class="facts">
+          <dt>Familia</dt><dd><a href="#/familia/${encodeURIComponent(sp.family)}">${esc(sp.family)}</a></dd>
+          <dt>Género</dt><dd><a href="#/especies?genus=${encodeURIComponent(sp.genus)}"><i>${esc(sp.genus)}</i></a> (${fmt(DB.genera.get(sp.genus).length)} especies en Venezuela)</dd>
+          <dt>Grupo</dt><dd>${esc(sp.clade)}</dd>
+          <dt>Forma de vida</dt><dd>${esc(sp.habit)} <span class="muted">(base del proyecto)</span>${W?.lf ? `<br><span class="muted">WCVP: ${esc(W.lf)}</span>` : ""}</dd>
+          ${W?.cl ? `<dt>Bioma (WCVP)</dt><dd>${esc(W.cl)}</dd>` : ""}
+          <dt>Estatus en Venezuela</dt><dd>${esc(M.bio_statuses[sp.bio])}${endSources.length ? `<br><span class="muted">Endemismo documentado en: ${endSources.map(esc).join(", ")}</span>` : ""}</dd>
+          <dt>Altitud</dt><dd>${altText(sp.altMin, sp.altMax)} <span class="muted">(rango consolidado)</span></dd>
+          ${sp.note ? `<dt>Nota de curación</dt><dd>${esc(sp.note)}</dd>` : ""}
+        </dl>
+      </section>
+
+      <section id="sec-descripcion" class="t-sec">
+        <h2>Descripción</h2>
+        ${descriptionBlock(sp, desc, powoUrl, obras, pdfRefs, pdfc)}
+      </section>
+
+      <section id="sec-imagenes" class="t-sec">
+        <h2>Imágenes</h2>
+        <div id="gbif-gallery" class="gallery"><p class="muted">Buscando imágenes con licencia abierta en GBIF…</p></div>
+      </section>
+
+      <section id="sec-venezuela" class="t-sec">
+        <h2>Distribución en Venezuela</h2>
+        ${!states.length ? `<div class="no-loc"><strong>Sin ubicación precisa en Venezuela.</strong> El taxón está registrado para el país en ${sp.src.map((i) => esc(M.fuentes[i])).join(", ")}, pero ninguna fuente cargada (Nuevo Catálogo de Hokche et al. 2008, GBIF, PteridoPortal ni bibliografía regional) aporta un estado o una coordenada. <a href="#/especies?ubic=no">Ver todas las especies en esta situación</a>.</div>` : ""}
+        <p class="sentence">${states.length ? `Presente en <strong>${fmt(states.length)}</strong> de 24 entidades federales según ${fmt(evKeys.length)} tipo${evKeys.length === 1 ? "" : "s"} de evidencia. Cada columna es un tipo de evidencia distinto y se muestra por separado (p. ej., la coordenada y el estado declarado de un mismo ejemplar de GBIF aparecen en columnas distintas).` : "No hay evidencia estatal desagregada para esta especie."}</p>
+        ${states.length ? `<div class="table-wrap"><table class="ev-matrix">
+          <thead><tr><th>Estado</th>${evKeys.map((k) => { const d = evidenceDef(k); return `<th title="${esc(d.desc)}"><span class="sw" style="background:${d.color}"></span>${esc(d.short)}</th>`; }).join("")}</tr></thead>
+          <tbody>${states.map((st) => `<tr><th><a href="#/mapa?area=estado:${st}&q=${encodeURIComponent(sp.name)}">${esc(STATES[st] || st)}</a></th>${evKeys.map((k) => {
+            const v = matrix.get(st)[k];
+            if (v == null) return "<td></td>";
+            if (k === "reg") return `<td class="yes" title="${esc(v.map((o) => obraCite(obras, o)).join("; "))}">${fmt(v.length)} obra${v.length > 1 ? "s" : ""}</td>`;
+            if (typeof v === "number") return `<td class="yes">${fmt(v)} reg.</td>`;
+            return `<td class="yes">✓</td>`;
+          }).join("")}</tr>`).join("")}</tbody></table></div>` : ""}
+        ${evKeys.includes("res") ? `<p class="note">«${esc(evidenceDef("res").short)}»: ${esc(evidenceDef("res").desc)}</p>` : ""}
+        ${altitudeBySource(F)}
+      </section>
+
+      <section id="sec-global" class="t-sec">
+        <h2>Distribución global</h2>
+        ${W ? globalDist(W, wcvp.areas) : `<p class="muted">Sin datos WCVP cargados.</p>`}
+      </section>
+
+      <section id="sec-conservacion" class="t-sec">
+        <h2>Conservación</h2>
+        <div class="cons-cards">
+          <article class="cons-card">
+            <h3>Libro Rojo de la Flora Venezolana</h3>
+            ${CONS[sp.lr]?.noCode ? `<p class="cons-none">${esc(CONS[sp.lr].label)}</p>` : `<div class="cons-big" style="--c:${CONS[sp.lr]?.color}">${esc(sp.lr)}</div>
+            <p>${esc(CONS[sp.lr]?.label || sp.lr)}</p>`}
+            ${sp.lrExtra ? `<p class="muted">Categoría adicional: ${esc(sp.lrExtra)}</p>` : ""}
+            ${sp.lrTrace ? `<p class="muted">${esc(sp.lrTrace)}</p>` : ""}
+            <p class="cite">${esc(REFS.libroRojo.completa)}</p>
+          </article>
+          <article class="cons-card">
+            <h3>Lista Roja de la UICN</h3>
+            ${CONS[sp.iu]?.noCode ? `<p class="cons-none">${esc(CONS[sp.iu].label)}</p>` : `<div class="cons-big" style="--c:${CONS[sp.iu]?.color}">${esc(sp.iu)}</div>
+            <p>${esc(CONS[sp.iu]?.label || sp.iu)}</p>`}
+            ${sp.iuAcc ? `<p class="muted">Evaluada como: <i>${esc(sp.iuAcc)}</i>${sp.iuTipo ? ` (${esc(sp.iuTipo.toLowerCase())} en UICN)` : ""}</p>` : ""}
+            ${iucnUrl ? `<p><a href="${iucnUrl}" target="_blank" rel="noopener">Ver evaluación en iucnredlist.org ↗</a></p>` : ""}
+            <p class="cite">${esc(refFull("iucn", M))}</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="sec-ecologia" class="t-sec">
+        <h2>Ecología</h2>
+        ${ecologyBlock(sp, F, eco)}
+      </section>
+
+      <section id="sec-bibliografia" class="t-sec">
+        <h2>Bibliografía regional</h2>
+        ${(F.regionales || []).length ? `<ol class="biblio">${F.regionales.map((r) => {
+          const o = obras.get(r.id);
+          return `<li><p>${o ? `${esc(o.cita_completa)}${o.url ? ` <a href="${esc(o.url)}" target="_blank" rel="noopener">Enlace ↗</a>` : ""}` : esc(r.id)}</p>
+            ${pdfRefs.has(r.id) ? `<p class="small">Localizada en ${pageRefs(pdfRefs.get(r.id), pdfc)}</p>` : ""}
+            <p class="muted">Citada como ${r.nombre_obra ? r.nombre_obra.split(/;\s*/).map((n) => sciName(n)).join("; ") : "—"}${r.states?.length ? ` · ${r.states.map((s) => esc(STATES[s] || s)).join(", ")}` : ""}${r.alt_min != null ? ` · ${altText(r.alt_min, r.alt_max)}` : ""}${r.notas ? ` · ${esc(r.notas)}` : ""}</p></li>`;
+        }).join("")}</ol>` : `<p class="muted">La especie no aparece en las ${fmt(obras.size)} obras regionales indexadas.</p>`}
+      </section>
+
+      <section id="sec-sinonimos" class="t-sec">
+        <h2>Sinónimos vinculados</h2>
+        ${sp.synonyms.length ? `<table class="syn-table"><thead><tr><th>Nombre</th><th>Estatus</th><th>Familia original</th><th>Registrado en</th></tr></thead><tbody>
+          ${sp.synonyms.map((s) => `<tr><td>${sciName(s.name)}</td><td>${esc(s.status)}</td><td>${esc(s.origFamily)}</td><td>${s.src.map((i) => esc(M.fuentes[i])).join(", ")}</td></tr>`).join("")}</tbody></table>`
+          : `<p class="muted">Ningún sinónimo de las fuentes nacionales se vincula a este nombre.</p>`}
+      </section>
+
+      <section id="sec-fuentes" class="t-sec">
+        <h2>Fuentes</h2>
+        <p>Registrada para Venezuela en: ${sp.src.map((i) => evBadge(evidenceDef(`src${i}`))).join(" ")}</p>
+        <ul class="links">
+          ${powoUrl ? `<li><a href="${powoUrl}" target="_blank" rel="noopener">Plants of the World Online (POWO) ↗</a> <span class="muted">ID ${esc(sp.powoId)}</span></li>` : ""}
+          ${ipniUrl ? `<li><a href="${ipniUrl}" target="_blank" rel="noopener">IPNI ↗</a></li>` : ""}
+          <li><a href="${gbifUrl}" target="_blank" rel="noopener">GBIF ↗</a></li>
+          <li><a href="${tropicosUrl}" target="_blank" rel="noopener">Tropicos ↗</a></li>
+          ${iucnUrl ? `<li><a href="${iucnUrl}" target="_blank" rel="noopener">UICN ↗</a></li>` : ""}
+        </ul>
+        <p class="cite">Cita sugerida de esta ficha: Flora de Venezuela · Explorador de plantas vasculares. «${esc(sp.name)}». Consultado el ${new Date().toLocaleDateString("es-VE")}.</p>
+      </section>
+    </div>
+
+    <aside class="taxon-side">
+      <div class="side-card">
+        <div id="taxon-map" class="taxon-map"></div>
+        <div class="map-legend-mini">
+          <span>Nº de tipos de evidencia por estado:</span>
+          <div class="ramp sm">${EV_RAMP.slice(1).map((c, i) => `<span style="background:${c}" title="${i + 1}"></span>`).join("")}</div>
+          <div class="ramp-l"><span>1</span><span>${EV_RAMP.length - 1}+</span></div>
+          ${evKeys.some((k) => evidenceDef(k).doubtful) ? `<span class="muted small">Contorno azul discontinuo: el Nuevo Catálogo cita la especie con «?» (registro dudoso); no se cuenta como evidencia.</span>` : ""}
+          <span id="gps-legend" class="muted small"></span>
+        </div>
+      </div>
+      <div class="side-card facts-mini">
+        <div><b>${fmt(states.length)}</b><span>estados</span></div>
+        <div><b>${fmt(Object.values(E.gg || {}).reduce((a, b) => a + b, 0) + Object.values(E.gp || {}).reduce((a, b) => a + b, 0))}</b><span>registros GPS</span></div>
+        <div><b>${fmt((F.regionales || []).length)}</b><span>obras regionales</span></div>
+        <div><b>${fmt(sp.synonyms.length)}</b><span>sinónimos</span></div>
+      </div>
+      <a class="btn-primary block" href="#/mapa?q=${encodeURIComponent(sp.name)}&capas=estados,gps">Abrir en el mapa</a>
+    </aside>
+  </div>`;
+
+  $$(".taxon-tabs a").forEach((a) => a.addEventListener("click", (e) => {
+    e.preventDefault();
+    document.getElementById(`sec-${a.dataset.sec}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }));
+  drawMap(sp, matrix);
+  loadGallery(sp);
+}
+
+// --- Descripciones POWO (opcionales; generadas por scripts/descargar_descripciones_powo.py)
+let descIndex;
+async function getDescriptions(id) {
+  if (descIndex === undefined) descIndex = await loadJSON("descripciones").catch(() => null);
+  if (!descIndex || !new Set(descIndex.ids).has(id)) return null;
+  const b = Math.floor(id / (descIndex.meta.tam_lote || 500));
+  const lot = await loadJSON(`desc_b${b}`, `data/descripciones/b${String(b).padStart(3, "0")}.json`).catch(() => null);
+  return lot ? lot[String(id)] : null;
+}
+
+const DESC_TYPES = {
+  general: "General", "morphology:general": "Morfología general", "morphology:general:habit": "Hábito", habit: "Hábito",
+  "morphology:general:indumentum": "Indumento", "morphology:vegetative": "Partes vegetativas", "morphology:vegetative:leaf": "Hojas", leaf: "Hojas",
+  "morphology:vegetative:stem": "Tallo", "morphology:reproductive": "Partes reproductivas", "morphology:reproductive:inflorescence": "Inflorescencia",
+  inflorescence: "Inflorescencia", "morphology:reproductive:flower": "Flores", flower: "Flores", "morphology:reproductive:fruit": "Frutos", fruit: "Frutos",
+  "morphology:reproductive:seed": "Semillas", seed: "Semillas", habitat: "Hábitat", distribution: "Distribución", use: "Usos", phenology: "Fenología",
+  conservation: "Conservación", diagnostic: "Caracteres diagnósticos", note: "Notas", vernacular: "Nombres comunes",
+};
+const safeHtml = (t) => esc(t).replace(/&lt;(\/?)(i|em|b|strong|sub|sup)&gt;/gi, "<$1$2>");
+
+function descriptionBlock(sp, desc, powoUrl, obras, pdfRefs, pdfc) {
+  const parts = [];
+  if (desc && desc.d.length) {
+    const bySrc = new Map();
+    for (const it of desc.d) { if (!bySrc.has(it.fuente)) bySrc.set(it.fuente, []); bySrc.get(it.fuente).push(it); }
+    for (const [src, items] of bySrc) {
+      const first = items[0];
+      parts.push(`<article class="desc-src">
+        <h3>${esc(src)}</h3>
+        ${first.asTaxon && first.fromSynonym ? `<p class="small muted">Descrita bajo el nombre ${esc(first.asTaxon)}.</p>` : ""}
+        <dl class="desc-dl">${items.map((it) => `<dt>${esc(DESC_TYPES[it.tipo] || it.tipo)}</dt><dd>${safeHtml(it.texto)}</dd>`).join("")}</dl>
+        <p class="cite">Fuente: ${esc(src)}${first.license ? ` · Licencia: ${esc(first.license)}` : ""}${first.rightsHolder ? ` · © ${esc(first.rightsHolder)}` : ""}. Obtenido de Plants of the World Online (POWO), Royal Botanic Gardens, Kew${powoUrl ? ` — <a href="${powoUrl}" target="_blank" rel="noopener">ver en POWO ↗</a>` : ""}. Texto en el idioma original de la fuente.</p>
+      </article>`);
+    }
+  } else {
+    parts.push(`<p class="muted">No hay una descripción morfológica integrada para esta especie.${powoUrl ? ` Puedes consultar su página en <a href="${powoUrl}" target="_blank" rel="noopener">Plants of the World Online ↗</a>.` : ""}</p>`);
+  }
+  // Obras que tratan la especie, con la página del PDF donde aparece
+  // Solo obras de tipo monografía, sinopsis, novedad taxonómica o flora: son las que suelen incluir descripciones.
+  const DESCRIPTIVE = /monograf|sinopsis|novedad|flora|revisi/i;
+  const treated = [...pdfRefs.entries()].map(([obra, hits]) => ({ obra, hits, meta: obras.get(obra) }))
+    .filter((x) => x.meta && (DESCRIPTIVE.test(x.meta.categoria || "") || DESCRIPTIVE.test(x.meta.titulo || "")));
+  if (treated.length) {
+    parts.push(`<h3>Tratamiento taxonómico en obras venezolanas</h3><p class="small muted">Monografías, sinopsis y floras integradas que tratan la especie; la descripción puede consultarse en la página indicada.</p><ul class="plain">${treated.map((x) => `<li><strong>${esc(x.meta.autores)} (${esc(x.meta.anio)}).</strong> ${esc(x.meta.titulo)} — ${pageRefs(x.hits, pdfc)}</li>`).join("")}</ul>`);
+  }
+  return parts.join("");
+}
+
+function pageRefs(hits, pdfc) {
+  const byFile = new Map();
+  for (const [fi, p] of hits) { if (!byFile.has(fi)) byFile.set(fi, []); byFile.get(fi).push(p); }
+  return [...byFile].map(([fi, ps]) => {
+    const f = pdfc.archivos[fi];
+    const fname = f ? f.ruta.split("/").pop() : "";
+    return `p. ${ps.join(", ")} del PDF <span class="muted small" title="${esc(fname)}">(${esc(fname.length > 48 ? fname.slice(0, 45) + "…" : fname)})</span>`;
+  }).join("; ");
+}
+
+// --- Galería GBIF (licencias abiertas; carga diferida, no afecta al resto de la página)
+const LIC = [[/publicdomain\/zero|cc0/i, "CC0"], [/by-nc-sa/i, "CC BY-NC-SA"], [/by-nc-nd/i, "CC BY-NC-ND"], [/by-nc/i, "CC BY-NC"], [/by-sa/i, "CC BY-SA"], [/by-nd/i, "CC BY-ND"], [/licenses\/by|\bcc[- ]by\b/i, "CC BY"]];
+const licLabel = (l) => (LIC.find(([re]) => re.test(String(l || ""))) || [null, null])[1];
+const thumb = (u) => (/inaturalist-open-data|static\.inaturalist/.test(u) ? u.replace(/\/(original|large)\.(jpe?g|png)/i, "/medium.$2") : u);
+
+async function loadGallery(sp) {
+  const box = document.getElementById("gbif-gallery");
+  if (!box) return;
+  const q = (extra) => `https://api.gbif.org/v1/occurrence/search?scientificName=${encodeURIComponent(sp.name)}&mediaType=StillImage&limit=24${extra}`;
+  try {
+    let res = await fetch(q("&country=VE")).then((r) => r.json());
+    let items = collectImages(res, true);
+    if (items.length < 6) {
+      const res2 = await fetch(q("")).then((r) => r.json());
+      const more = collectImages(res2, false).filter((x) => !items.some((y) => y.url === x.url));
+      items = items.concat(more);
+    }
+    items = items.slice(0, 9);
+    if (!document.body.contains(box)) return;
+    if (!items.length) { box.innerHTML = `<p class="muted">GBIF no tiene imágenes con licencia abierta para este nombre.</p>`; return; }
+    box.innerHTML = `<div class="gal-grid">${items.map((it) => `<figure>
+        <a href="${esc(it.link)}" target="_blank" rel="noopener"><img src="${esc(thumb(it.url))}" alt="${esc(sp.name)} — ${esc(it.kind)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"/></a>
+        <figcaption>${esc(it.kind)}${it.ve ? " · Venezuela" : it.country ? ` · ${esc(it.country)}` : ""}<br>© ${esc(it.creator || it.publisher || "autor no indicado")} · ${esc(it.lic)}</figcaption></figure>`).join("")}</div>
+      <p class="cite" id="gal-cite">Imágenes de ocurrencias publicadas en GBIF.org (consulta en vivo), con licencia Creative Commons. Pulsa una imagen para ver el registro original. La identificación corresponde al publicador del registro.</p>`;
+    // Si ninguna imagen llega a cargar (servidor de origen caído), se informa.
+    setTimeout(() => { if (document.body.contains(box) && !box.querySelector("figure")) box.innerHTML = `<p class="muted">Las imágenes de GBIF no pudieron cargarse desde sus servidores de origen.</p>`; }, 9000);
+  } catch (err) {
+    box.innerHTML = `<p class="muted">No se pudo consultar GBIF en este momento.</p>`;
+  }
+}
+
+function collectImages(res, ve) {
+  const out = [];
+  for (const o of res.results || []) {
+    for (const m of o.media || []) {
+      if (m.type !== "StillImage" || !m.identifier) continue;
+      const lic = licLabel(m.license || o.license);
+      if (!lic) continue;
+      out.push({
+        url: m.identifier, lic, creator: m.creator || m.rightsHolder, publisher: m.publisher || o.institutionCode,
+        link: m.references || `https://www.gbif.org/occurrence/${o.key}`, ve, country: o.country,
+        kind: o.basisOfRecord === "PRESERVED_SPECIMEN" ? "Ejemplar de herbario" : o.basisOfRecord === "HUMAN_OBSERVATION" ? "Observación" : "Registro",
+      });
+      if (out.length >= 9) return out;
+    }
+  }
+  return out;
+}
+
+function altText(a, b) {
+  if (a == null && b == null) return "Sin datos";
+  if (a === b || b == null) return `${fmt(a)} m`;
+  return `${fmt(a)}–${fmt(b)} m`;
+}
+
+function obraCite(obras, id) {
+  const o = obras.get(id);
+  return o ? o.cita_corta : id;
+}
+
+function altitudeBySource(F) {
+  const rows = [];
+  const fs = F.fuentes || {};
+  if (fs.gbif && (fs.gbif.alt_min != null)) rows.push(["Ejemplares GBIF (elevación declarada)", fs.gbif.alt_min, fs.gbif.alt_max]);
+  if (fs.pterido && (fs.pterido.alt_min != null)) rows.push(["Ejemplares PteridoPortal (elevación declarada)", fs.pterido.alt_min, fs.pterido.alt_max]);
+  for (const r of F.regionales || []) if (r.alt_min != null) rows.push([`Obra regional: ${r.id}`, r.alt_min, r.alt_max]);
+  if (!rows.length) return "";
+  return `<h3>Altitud por fuente</h3><table class="alt-table"><tbody>${rows.map(([l, a, b]) => `<tr><th>${esc(l)}</th><td>${altText(a, b)}</td></tr>`).join("")}</tbody></table>`;
+}
+
+function globalDist(W, areas) {
+  const group = (list) => {
+    const byRegion = new Map();
+    for (const item of list || []) {
+      const [ai, flag] = Array.isArray(item) ? item : [item, 0];
+      const [code, name, region] = areas[ai];
+      if (!byRegion.has(region)) byRegion.set(region, []);
+      byRegion.get(region).push(`${esc(name)}${flag & 1 ? " <em>(extinta)</em>" : ""}${flag & 2 ? " <em>(dudosa)</em>" : ""}`);
+    }
+    return [...byRegion].sort((a, b) => a[0].localeCompare(b[0])).map(([r, l]) => `<li><strong>${esc(r)}:</strong> ${l.sort().join(", ")}</li>`).join("");
+  };
+  const ven = W.ven || {};
+  const venTxt = Object.entries(ven).map(([c, s]) => `${c === "VEN" ? "Venezuela" : "Antillas venezolanas"}: ${s === "n" ? "nativa" : "introducida"}`).join(" · ");
+  return `
+    ${W.geo ? `<p class="sentence">Área de distribución según WCVP: <strong>${esc(W.geo)}</strong>.</p>` : ""}
+    ${venTxt ? `<p>Estatus WCVP para Venezuela — ${esc(venTxt)}</p>` : `<p class="note">WCVP no lista Venezuela (VEN) ni las Antillas venezolanas (VNA) en la distribución de este taxón.</p>`}
+    ${W.nat?.length ? `<h3>Nativa de (${fmt(W.nat.length)} áreas TDWG)</h3><ul class="dist-list">${group(W.nat)}</ul>` : ""}
+    ${W.int?.length ? `<h3>Introducida en (${fmt(W.int.length)} áreas TDWG)</h3><ul class="dist-list intro">${group(W.int)}</ul>` : ""}
+    <p class="cite">${esc(REFS.wcvp.completa)} Unidades geográficas TDWG de nivel 3.</p>`;
+}
+
+function ecologyBlock(sp, F, eco) {
+  const parts = [];
+  const ecoGps = (F.ecos_gps || []).map((e) => (typeof e === "string" ? e : e.name));
+  const ecoRow = eco?._bySp.get(sp.id);
+  const ecoBib = ecoRow ? ecoRow.b.map((i) => eco.ecosistemas[i]?.name).filter(Boolean) : [];
+  if (ecoGps.length) parts.push(`<h3>Formaciones vegetales con ocurrencias GPS</h3><ul class="tags">${ecoGps.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>`);
+  if (ecoBib.length) parts.push(`<h3>Formaciones vegetales citadas en bibliografía</h3><ul class="tags tags-alt">${ecoBib.map((n) => `<li>${esc(n)}</li>`).join("")}</ul><p class="muted small">Solo se listan las formaciones sin GPS para esta especie (limitación del archivo ecosistemas_flora.json).</p>`);
+  if ((F.ups_gps || []).length) parts.push(`<h3>Unidades de paisaje con ocurrencias GPS</h3><ul class="tags">${F.ups_gps.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>`);
+  return parts.length ? parts.join("") + `<p class="cite">Formaciones vegetales: ${esc(REFS.ecosistemas.completa)}</p>` : `<p class="muted">Sin asignación a formaciones vegetales ni unidades de paisaje.</p>`;
+}
+
+async function drawMap(sp, matrix) {
+  const el = document.getElementById("taxon-map");
+  if (!el || !window.maplibregl) return;
+  const estados = await loadJSON("estados");
+  const fc = { type: "FeatureCollection", features: estados.features.map((f) => {
+    // Solo cuentan las evidencias de presencia: no las de auditoría ni las dudosas
+    const ks = matrix.has(f.properties.id) ? Object.keys(matrix.get(f.properties.id)) : [];
+    const n = ks.filter((k) => !EVIDENCE_BY_KEY[k]?.audit && !EVIDENCE_BY_KEY[k]?.doubtful).length;
+    const hasRes = ks.includes("res");
+    const hasDud = ks.some((k) => EVIDENCE_BY_KEY[k]?.doubtful);
+    return { ...f, properties: { ...f.properties, n, res: hasRes ? 1 : 0, dud: hasDud ? 1 : 0 } };
+  }) };
+  const b = BASEMAPS.claro;
+  miniMap = new maplibregl.Map({
+    container: el,
+    style: { version: 8, sources: { base: { type: "raster", tiles: b.tiles, tileSize: 256, attribution: b.attribution } }, layers: [{ id: "bg", type: "background", paint: { "background-color": "#e9ece4" } }, { id: "base", type: "raster", source: "base" }] },
+    bounds: [[-73.5, 0.6], [-59.6, 12.3]], fitBoundsOptions: { padding: 8 }, attributionControl: { compact: true },
+  });
+  miniMap.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+  miniMap.on("load", async () => {
+    miniMap.addSource("st", { type: "geojson", data: fc });
+    miniMap.addLayer({ id: "st-fill", type: "fill", source: "st", paint: {
+      "fill-color": ["step", ["get", "n"], EV_RAMP[0], 1, EV_RAMP[1], 2, EV_RAMP[2], 3, EV_RAMP[3], 4, EV_RAMP[4], 5, EV_RAMP[5]],
+      "fill-opacity": ["case", [">", ["get", "n"], 0], 0.85, 0.35] } });
+    miniMap.addLayer({ id: "st-res", type: "line", source: "st", filter: ["==", ["get", "res"], 1], paint: { "line-color": "#8a8a8a", "line-width": 2, "line-dasharray": [1, 1] } });
+    miniMap.addLayer({ id: "st-dud", type: "line", source: "st", filter: ["==", ["get", "dud"], 1], paint: { "line-color": EVIDENCE_BY_KEY.catQ?.color || "#9cbde3", "line-width": 2, "line-dasharray": [2, 1] } });
+    miniMap.addLayer({ id: "st-line", type: "line", source: "st", paint: { "line-color": "#fff", "line-width": 0.8 } });
+    const pop = new maplibregl.Popup({ closeButton: false, closeOnClick: false, className: "hover-pop" });
+    miniMap.on("mousemove", "st-fill", (e) => {
+      const p = e.features[0].properties;
+      const ks = matrix.get(p.id) ? orderedKeys(Object.keys(matrix.get(p.id))) : [];
+      pop.setLngLat(e.lngLat).setHTML(`<strong>${esc(STATES[p.id] || p.name)}</strong><br>${ks.length ? ks.map((k) => esc(evidenceDef(k).short)).join(" · ") : "Sin evidencia"}`).addTo(miniMap);
+    });
+    miniMap.on("mouseleave", "st-fill", () => pop.remove());
+    try {
+      const g = await getGpsPoints();
+      const feats = [];
+      for (const [id, lat, lon, src, n] of g.points) if (id === sp.id) feats.push({ type: "Feature", properties: { src, n }, geometry: { type: "Point", coordinates: [lon, lat] } });
+      if (!miniMap) return;
+      miniMap.addSource("pts", { type: "geojson", data: { type: "FeatureCollection", features: feats } });
+      miniMap.addLayer({ id: "pts", type: "circle", source: "pts", paint: { "circle-radius": 3.5, "circle-color": ["match", ["get", "src"], "P", "#138a72", "#e8590c"], "circle-stroke-color": "#fff", "circle-stroke-width": 1 } });
+      const lg = document.getElementById("gps-legend");
+      if (lg) lg.innerHTML = feats.length ? `<span class="dot" style="background:#e8590c"></span> GBIF · <span class="dot" style="background:#138a72"></span> PteridoPortal — ${fmt(feats.length)} coordenadas únicas` : "Sin coordenadas georreferenciadas.";
+    } catch (err) { console.warn(err); }
+  });
+}

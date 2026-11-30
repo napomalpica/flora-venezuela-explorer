@@ -1,0 +1,1033 @@
+// =============================================================================
+// Vista Mapa (inspirada en Global Forest Watch):
+//   carril de grupos | menú de capas/filtros | mapa | leyenda | panel de análisis
+// =============================================================================
+import { LAYERS, LAYER_GROUPS, BASEMAPS, DEFAULT_BASEMAP, STATES, CONS, CONS_ORDER, BIO_COLORS, EVIDENCE, PAGE_SIZE, iucnDownloadDate, consLabel, csvCons } from "../config.js";
+import { DB, loadJSON, getEvidence, getGpsPoints, getEcoFlora, getObras, applyFilters, FILTER_DEFAULTS, filtersActive, norm, multi, toggleValue, matchOne } from "../store.js";
+import { resolveArea, countEvidence, evidenceDef, matchEvidence, orderedKeys } from "../evidence.js";
+import { setQuery } from "../nav.js";
+import { $, $$, esc, fmt, pct, h, sciName, consBadge, evBadge, barList, stackBar, widget, pager, downloadCSV, slug, toast, ICONS } from "../ui.js";
+import { createAnalyzer } from "./mapa_analisis.js";
+import { createRelief } from "./mapa_relieve.js";
+
+let AN = null;
+let REL = null;
+
+const RAMP = ["#eef5dc", "#cfe39a", "#a9cf5e", "#7fb135", "#57891d", "#36600f", "#1f3d07"];
+const AREA_PRIORITY = ["zonas", "anp", "cuencas", "ecosistemas", "estados"];
+const ECO_EXTRA_COLOR = "#cfcfc6";
+
+const S = {
+  map: null,
+  filters: FILTER_DEFAULTS(),
+  active: new Set(),
+  opacity: {},
+  basemap: DEFAULT_BASEMAP,
+  menu: null,              // id de grupo abierto o "filtros"
+  area: { type: "pais", id: "VE", name: "Venezuela" },
+  evMap: null,             // Map sp -> record del área actual
+  evSel: new Set(),
+  evMode: "any",
+  metric: "total",
+  chorKeys: null,          // Set de evidencias usadas en coropleta (null = todas)
+  tab: "resumen",
+  page: 1,
+  listQ: "",
+  sort: "name",
+  filtered: [],
+  filteredIds: new Set(),
+  geo: {},                 // datos geojson cargados por capa
+  ecoFlora: null,
+  obras: null,
+  evidence: null,
+  gpsFC: null,
+  root: null,
+  token: 0,
+  includeNoAlt: false,
+  drawing: false,
+  chartScope: "all",       // alcance de los gráficos en áreas analizadas
+  altLo: "", altHi: "", altKeepNo: true, ecoSel: new Set(),   // filtros del listado
+};
+
+// ---------------------------------------------------------------------------
+export async function render(root, { query }) {
+  S.root = root;
+  readQuery(query);
+  root.innerHTML = `
+  <div class="map-app">
+    <nav class="map-rail" aria-label="Menú del mapa">
+      ${LAYER_GROUPS.map((g) => `<button type="button" data-menu="${g.id}" title="${esc(g.label)}">${ICONS[g.icon]}<span>${esc(g.label)}</span></button>`).join("")}
+      <button type="button" data-menu="filtros" class="rail-filter" title="Filtros taxonómicos">${ICONS.filter}<span>Filtros</span><em id="rail-filter-n" hidden></em></button>
+    </nav>
+    <aside class="map-menu" id="map-menu" hidden></aside>
+    <div class="map-wrap">
+      <div id="map" aria-label="Mapa de Venezuela"></div>
+      <div class="map-loading" id="map-loading"><div class="spinner"></div><span>Cargando capas…</span></div>
+      <div class="legend" id="legend"></div>
+      <div class="map-hint" id="map-hint">Haz clic en un estado o en un polígono de una capa activa para analizar el área</div>
+      <div class="rel-readout" id="rel-readout" hidden></div>
+      <div class="basemap-box" id="basemap-box">
+        <button type="button" class="basemap-btn" id="basemap-btn" aria-expanded="false" aria-controls="basemap-list">${ICONS.basemap}<span>Mapa base: <b id="basemap-cur">${esc(BASEMAPS[S.basemap].label)}</b></span></button>
+        <div class="basemap-list" id="basemap-list" hidden role="radiogroup" aria-label="Mapa base">${Object.entries(BASEMAPS).map(([k, b]) => `<button type="button" role="radio" data-base="${k}" aria-checked="${k === S.basemap}" class="${k === S.basemap ? "on" : ""}">${esc(b.label)}</button>`).join("")}</div>
+      </div>
+    </div>
+    <aside class="data-panel" id="data-panel"><div class="panel-loading"><div class="spinner"></div></div></aside>
+  </div>`;
+
+  bindChrome();
+  const tok = ++S.token;
+  initMap();
+  AN = createAnalyzer({ S, selectArea, renderPanel, renderMenu });
+  REL = createRelief({ S, writeQuery, renderLegend, renderMenu, disableLayer });
+  REL.readQuery(query);
+  try {
+    const [estados, ev, eco, obras] = await Promise.all([
+      loadJSON("estados"), getEvidence(), getEcoFlora(), getObras(),
+    ]);
+    if (tok !== S.token) return;
+    S.geo.estados = estados; S.evidence = ev; S.ecoFlora = eco; S.obras = obras;
+  } catch (err) {
+    $("#data-panel").innerHTML = `<div class="panel-pad"><div class="alert">${esc(err.message)}</div></div>`;
+    return;
+  }
+  recomputeFiltered();
+  await whenMapReady();
+  AN.ensureLayers();
+  for (const id of S.active) await enableLayer(id, false);
+  await REL.restore();
+  $("#map-loading").hidden = true;
+  await selectArea(S.area, { fly: S.area.type !== "pais", fromUrl: true });
+  renderLegend();
+}
+
+// Navegación externa dentro de la misma vista (p. ej. un enlace #/mapa?area=...)
+export async function update({ query }) {
+  if (!S.map || !S.evidence) return;
+  readQuery(query);
+  REL.readQuery(query);
+  recomputeFiltered();
+  for (const id of S.active) await enableLayer(id, false);
+  for (const L of LAYERS) if (!S.active.has(L.id)) setLayerVisibility(L.id, false);
+  await REL.restore();
+  updateChoropleth();
+  if (S.active.has("gps") && S.map.getSource("src-gps")) S.map.getSource("src-gps").setData(buildGpsFC());
+  renderLegend();
+  renderMenu();
+  await selectArea(S.area, { fromUrl: true });
+}
+
+export function destroy() {
+  S.token++;
+  if (REL) REL.destroy();
+  if (S.map) { S.map.remove(); S.map = null; }
+  S.geo = { estados: S.geo.estados };
+  S.gpsFC = null;
+}
+
+// ---------------------------------------------------------------------------
+// URL <-> estado
+function readQuery(q) {
+  S.filters = FILTER_DEFAULTS();
+  for (const k of Object.keys(S.filters)) if (q[k] != null) S.filters[k] = q[k];
+  S.active = new Set((q.capas || LAYERS.filter((l) => l.defaultOn).map((l) => l.id).join(",")).split(",").filter((id) => LAYERS.some((l) => l.id === id)));
+  S.basemap = BASEMAPS[q.base] ? q.base : DEFAULT_BASEMAP;
+  S.metric = q.metrica || "total";
+  S.evMode = ["any", "all", "only"].includes(q.modo) ? q.modo : "any";
+  S.evSel = new Set((q.ev || "").split(",").filter(Boolean));
+  S.chorKeys = q.coro ? new Set(q.coro.split(",")) : null;
+  S.tab = q.tab === "especies" ? "especies" : "resumen";
+  if (q.area) {
+    const [type, ...rest] = q.area.split(":");
+    S.area = { type, id: rest.join(":"), name: "" };
+  } else S.area = { type: "pais", id: "VE", name: "Venezuela" };
+}
+
+function writeQuery() {
+  setQuery({
+    ...S.filters,
+    capas: S.active.size ? [...S.active].join(",") : "ninguna",   // vacío explícito: si no, al recargar volverían las capas por defecto
+    base: S.basemap === DEFAULT_BASEMAP ? "" : S.basemap,
+    metrica: S.metric === "total" ? "" : S.metric,
+    area: S.area.type === "pais" || S.area.type === "custom" ? "" : `${S.area.type}:${S.area.id}`,
+    ev: [...S.evSel].join(","),
+    modo: S.evMode === "any" ? "" : S.evMode,
+    coro: S.chorKeys ? [...S.chorKeys].join(",") : "",
+    tab: S.tab === "resumen" ? "" : S.tab,
+    ...(REL ? REL.query() : {}),
+  });
+}
+
+function recomputeFiltered() {
+  S.filtered = applyFilters(S.filters);
+  S.filteredIds = new Set(S.filtered.map((s) => s.id));
+  const n = Object.values(S.filters).filter((v) => v !== "" && v != null).length;
+  const badge = $("#rail-filter-n");
+  if (badge) { badge.hidden = !n; badge.textContent = n; }
+}
+
+// ---------------------------------------------------------------------------
+// Mapa
+function initMap() {
+  const b = BASEMAPS[S.basemap];
+  S.map = new maplibregl.Map({
+    container: "map",
+    style: {
+      version: 8,
+      sources: { base: baseSource(b), ...(b.labels ? { labels: labelSource(b) } : {}) },
+      layers: [
+        { id: "bg", type: "background", paint: { "background-color": "#dfe3da" } },
+        { id: "base", type: "raster", source: "base" },
+        ...(b.labels ? [{ id: "labels", type: "raster", source: "labels" }] : []),
+      ],
+    },
+    bounds: [[-73.5, 0.5], [-59.5, 12.4]],
+    fitBoundsOptions: { padding: 20 },
+    attributionControl: { compact: true },
+    maxZoom: 15,
+  });
+  // Las capas propias solo necesitan el estilo; no se espera a las teselas del mapa base
+  // (con conexión lenta o teselas bloqueadas el evento «load» puede tardar mucho).
+  S.mapReady = new Promise((res) => {
+    let done = false;
+    const ok = () => { if (!done) { done = true; res(); } };
+    S.map.once("load", ok);
+    S.map.once("style.load", ok);
+    const iv = setInterval(() => { if (!S.map) return clearInterval(iv); if (S.map.isStyleLoaded()) { clearInterval(iv); ok(); } }, 200);
+  });
+  $("#map").dataset.dark = b.dark ? "1" : "";
+  S.map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+  S.map.addControl(new maplibregl.ScaleControl({ unit: "metric" }), "bottom-right");
+  S.map.on("error", (e) => { if (e?.error?.status !== 404) console.warn("Mapa:", e?.error?.message || e); });
+  S.popup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, className: "hover-pop", offset: 8 });
+  S.map.on("click", onMapClick);
+  S.map.on("dblclick", (e) => AN && AN.onDrawDblClick(e));
+  S.map.on("mousemove", onMapHover);
+  S.map.on("mouseout", () => S.popup.remove());
+}
+
+function whenMapReady() {
+  return S.mapReady;
+}
+
+const baseSource = (b) => ({ type: "raster", tiles: b.tiles, tileSize: 256, maxzoom: b.maxzoom || 18, attribution: b.attribution });
+const labelSource = (b) => ({ type: "raster", tiles: b.labels, tileSize: 256, maxzoom: b.maxzoom || 18 });
+
+// Cambio de mapa base: se reemplazan la fuente base (siempre la capa inferior) y,
+// si existe, la de etiquetas (por encima de las capas temáticas). La atribución
+// se actualiza porque cada servicio exige la suya.
+function setBasemap(key) {
+  const b = BASEMAPS[key];
+  if (!b) return;
+  S.basemap = key;
+  const m = S.map;
+  const ids = m.getStyle().layers.map((l) => l.id);
+  const above = ids[ids.indexOf("base") + 1];
+  if (m.getLayer("base")) m.removeLayer("base");
+  if (m.getSource("base")) m.removeSource("base");
+  m.addSource("base", baseSource(b));
+  m.addLayer({ id: "base", type: "raster", source: "base" }, above && above !== "labels" ? above : undefined);
+  if (m.getLayer("labels")) m.removeLayer("labels");
+  if (m.getSource("labels")) m.removeSource("labels");
+  if (b.labels) { m.addSource("labels", labelSource(b)); m.addLayer({ id: "labels", type: "raster", source: "labels" }); }
+  orderLayers();
+  $("#basemap-cur").textContent = b.label;
+  $$("#basemap-list button").forEach((x) => { x.classList.toggle("on", x.dataset.base === key); x.setAttribute("aria-checked", x.dataset.base === key); });
+  $("#map").dataset.dark = b.dark ? "1" : "";
+  writeQuery();
+}
+
+const layerDef = (id) => LAYERS.find((l) => l.id === id);
+
+async function loadLayerGeo(L) {
+  if (S.geo[L.id]) return S.geo[L.id];
+  const gj = await loadJSON(`layer_${L.id}`, L.path);
+  // Índice de feature estable (coincide con la clave usada por el pipeline).
+  gj.features.forEach((f, i) => { f.properties = { ...(f.properties || {}), _i: i }; });
+  S.geo[L.id] = gj;
+  return gj;
+}
+
+async function enableLayer(id, persist = true) {
+  const L = layerDef(id);
+  if (!L) return;
+  S.active.add(id);
+  const m = S.map;
+  if (id === "gps") {
+    await ensureGpsLayer();
+  } else if (!m.getSource(`src-${id}`)) {
+    const gj = id === "estados" ? S.geo.estados : await loadLayerGeo(L);
+    m.addSource(`src-${id}`, { type: "geojson", data: gj, promoteId: id === "estados" ? "id" : "_i" });
+    const before = m.getLayer("gps-pts") ? "gps-pts" : undefined;
+    const op = S.opacity[id] ?? 1;
+    if (id === "estados") {
+      m.addLayer({ id: "estados-fill", type: "fill", source: "src-estados", paint: { "fill-color": ["coalesce", ["feature-state", "color"], "#f3f3ee"], "fill-opacity": 0.78 * op } }, before);
+      m.addLayer({ id: "estados-line", type: "line", source: "src-estados", paint: { "line-color": "#ffffff", "line-width": 1 } }, before);
+    } else if (id === "ecosistemas") {
+      const catByName = Object.fromEntries(S.ecoFlora.ecosistemas.map((e) => [e.name, e.cat]));
+      const expr = ["match", ["get", "ecosistema"]];
+      for (const [name, cat] of Object.entries(catByName)) expr.push(name, CONS[cat]?.color || ECO_EXTRA_COLOR);
+      expr.push(ECO_EXTRA_COLOR);
+      m.addLayer({ id: "ecosistemas-fill", type: "fill", source: "src-ecosistemas", paint: { "fill-color": expr, "fill-opacity": 0.55 * op } }, before);
+      m.addLayer({ id: "ecosistemas-line", type: "line", source: "src-ecosistemas", paint: { "line-color": "#6b6b5f", "line-width": 0.3 } }, before);
+    } else if (id === "anp") {
+      m.addLayer({ id: "anp-fill", type: "fill", source: "src-anp", paint: { "fill-color": "#3f7d20", "fill-opacity": 0.28 * op } }, before);
+      m.addLayer({ id: "anp-line", type: "line", source: "src-anp", paint: { "line-color": "#2c5a14", "line-width": 1.1 } }, before);
+    } else if (id === "cuencas") {
+      m.addLayer({ id: "cuencas-fill", type: "fill", source: "src-cuencas", paint: { "fill-color": "#4a90c2", "fill-opacity": 0.12 * op } }, before);
+      m.addLayer({ id: "cuencas-line", type: "line", source: "src-cuencas", paint: { "line-color": "#2b6f9e", "line-width": 0.9 } }, before);
+    } else if (id === "zonas") {
+      m.addLayer({ id: "zonas-fill", type: "fill", source: "src-zonas", filter: ["==", ["geometry-type"], "Polygon"], paint: { "fill-color": "#c8553d", "fill-opacity": 0.18 * op } }, before);
+      m.addLayer({ id: "zonas-line", type: "line", source: "src-zonas", filter: ["==", ["geometry-type"], "Polygon"], paint: { "line-color": "#a33f2a", "line-width": 1.3, "line-dasharray": [2, 1.5] } }, before);
+      m.addLayer({ id: "zonas-pt", type: "circle", source: "src-zonas", filter: ["==", ["geometry-type"], "Point"], paint: { "circle-color": "#c8553d", "circle-radius": 6, "circle-stroke-color": "#fff", "circle-stroke-width": 1.5 } }, before);
+    }
+    m.addLayer({ id: `${id}-hl`, type: "line", source: `src-${id}`, filter: ["==", ["id"], -999999], paint: { "line-color": "#111", "line-width": 2.6 } });
+  } else {
+    setLayerVisibility(id, true);
+  }
+  if (id === "estados") updateChoropleth();
+  orderLayers();
+  if (persist) { writeQuery(); renderLegend(); renderMenu(); }
+}
+
+function sublayers(id) {
+  const ids = { estados: ["estados-fill", "estados-line", "estados-hl"], ecosistemas: ["ecosistemas-fill", "ecosistemas-line", "ecosistemas-hl"], anp: ["anp-fill", "anp-line", "anp-hl"], cuencas: ["cuencas-fill", "cuencas-line", "cuencas-hl"], zonas: ["zonas-fill", "zonas-line", "zonas-pt", "zonas-hl"], gps: ["gps-pts"] }[id] || [];
+  return ids.filter((l) => S.map && S.map.getLayer(l));
+}
+
+function setLayerVisibility(id, on) {
+  for (const l of sublayers(id)) S.map.setLayoutProperty(l, "visibility", on ? "visible" : "none");
+}
+
+function disableLayer(id) {
+  S.active.delete(id);
+  setLayerVisibility(id, false);
+  writeQuery(); renderLegend(); renderMenu();
+}
+
+function orderLayers() {
+  // Orden de dibujo: estados < ecosistemas < cuencas < anp < zonas < gps < resaltes
+  const order = ["estados", "ecosistemas", "cuencas", "anp", "zonas"];
+  for (const id of order) for (const l of sublayers(id)) if (!l.endsWith("-hl")) S.map.moveLayer(l);
+  for (const l of sublayers("gps")) S.map.moveLayer(l);
+  for (const id of order) if (S.map.getLayer(`${id}-hl`)) S.map.moveLayer(`${id}-hl`);
+  if (REL) REL.raise();
+  if (S.map.getLayer("labels")) S.map.moveLayer("labels");
+  for (const l of ["ana-sel-fill", "ana-sel-line", "ana-hits", "ana-draw-fill", "ana-draw-line", "ana-draw-pt"]) if (S.map.getLayer(l)) S.map.moveLayer(l);
+}
+
+function setOpacity(id, v) {
+  S.opacity[id] = v;
+  const base = { "estados-fill": 0.78, "ecosistemas-fill": 0.55, "anp-fill": 0.28, "cuencas-fill": 0.12, "zonas-fill": 0.18 };
+  for (const l of sublayers(id)) {
+    if (base[l] != null) S.map.setPaintProperty(l, "fill-opacity", base[l] * v);
+    if (l === "gps-pts") S.map.setPaintProperty(l, "circle-opacity", 0.75 * v);
+  }
+}
+
+async function ensureGpsLayer() {
+  const g = await getGpsPoints();
+  S.gpsRaw = g.points;
+  const fc = buildGpsFC();
+  if (!S.map.getSource("src-gps")) {
+    S.map.addSource("src-gps", { type: "geojson", data: fc });
+    S.map.addLayer({
+      id: "gps-pts", type: "circle", source: "src-gps",
+      paint: {
+        "circle-color": ["match", ["get", "src"], "P", "#138a72", "#6c9a1f"],
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, ["min", 4, ["+", 1.2, ["*", 0.25, ["get", "n"]]]], 9, ["min", 9, ["+", 3, ["*", 0.4, ["get", "n"]]]]],
+        "circle-opacity": 0.75 * (S.opacity.gps ?? 1),
+        "circle-stroke-color": "#fff", "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 5, 0, 8, 0.6],
+      },
+    });
+  } else {
+    S.map.getSource("src-gps").setData(fc);
+    setLayerVisibility("gps", true);
+  }
+}
+
+function buildGpsFC() {
+  const ids = S.filteredIds;
+  const all = !filtersActive(S.filters);
+  const feats = [];
+  for (const [sp, lat, lon, src, n] of S.gpsRaw || []) {
+    if (!all && !ids.has(sp)) continue;
+    feats.push({ type: "Feature", properties: { sp, src, n }, geometry: { type: "Point", coordinates: [lon, lat] } });
+  }
+  S.gpsCount = feats.length;
+  return { type: "FeatureCollection", features: feats };
+}
+
+// ---------------------------------------------------------------------------
+// Coropleta por estado (dirigida por las evidencias activas)
+function chorKeysEffective() {
+  return S.chorKeys || new Set(EVIDENCE.filter((e) => e.scopes.includes("estado")).map((e) => e.key));
+}
+
+function stateValues() {
+  const keys = chorKeysEffective();
+  const vals = {};
+  for (const st of Object.keys(STATES)) {
+    const m = S.evidence.byState.get(st) || new Map();
+    let v = 0;
+    for (const [sp, r] of m) {
+      if (!S.filteredIds.has(sp)) continue;
+      let ok = false;
+      for (const k of r.keys) if (keys.has(k)) { ok = true; break; }
+      if (!ok) continue;
+      const s = DB.byId.get(sp);
+      if (S.metric === "endemic" && s.bio !== 0) continue;
+      if (S.metric === "lr" && !s.lrThreat) continue;
+      if (S.metric === "iu" && !s.iuThreat) continue;
+      v++;
+    }
+    vals[st] = v;
+  }
+  return vals;
+}
+
+function breaks(values) {
+  const v = values.filter((x) => x > 0).sort((a, b) => a - b);
+  if (!v.length) return [0];
+  const k = Math.min(RAMP.length, new Set(v).size);
+  const out = [];
+  for (let i = 1; i < k; i++) out.push(v[Math.floor((i / k) * v.length)]);
+  return [...new Set(out)];
+}
+
+function colorFor(v, br) {
+  if (!v) return "#f3f3ee";
+  let i = 0;
+  while (i < br.length && v >= br[i]) i++;
+  const step = RAMP.length / (br.length + 1);
+  return RAMP[Math.min(RAMP.length - 1, Math.round(i * step + step / 2 - 0.5))];
+}
+
+function updateChoropleth() {
+  if (!S.map || !S.map.getSource("src-estados") || !S.evidence) return;
+  const vals = stateValues();
+  const br = breaks(Object.values(vals));
+  S.chor = { vals, br };
+  for (const [st, v] of Object.entries(vals)) {
+    S.map.setFeatureState({ source: "src-estados", id: st }, { v, color: colorFor(v, br) });
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Interacción
+function selectableLayersTop() {
+  return AREA_PRIORITY.filter((id) => S.active.has(id)).flatMap((id) => {
+    const l = id === "zonas" ? ["zonas-fill", "zonas-pt"] : [`${id}-fill`];
+    return l.filter((x) => S.map.getLayer(x)).map((x) => ({ layer: x, id }));
+  });
+}
+
+function featureAt(point) {
+  for (const { layer, id } of selectableLayersTop()) {
+    const f = S.map.queryRenderedFeatures(point, { layers: [layer] })[0];
+    if (f) return { f, id };
+  }
+  return null;
+}
+
+function areaFromFeature(id, f) {
+  const L = layerDef(id);
+  const p = f.properties || {};
+  if (id === "estados") return { type: "estado", id: p.id, name: STATES[p.id] || p.name, props: p, layer: id };
+  return { type: L.areaType, id: String(p._i), name: p[L.nameProp] || p.titulo || p.id_obra || `Polígono ${p._i}`, props: p, layer: id };
+}
+
+function onMapClick(e) {
+  if (AN && AN.onDrawClick(e)) return;
+  if (REL && REL.onClick(e)) return;
+  const hit = featureAt(e.point);
+  if (!hit) return;
+  selectArea(areaFromFeature(hit.id, hit.f));
+}
+
+function onMapHover(e) {
+  if (REL) REL.onHover(e);
+  if (S.drawing) { S.popup.remove(); return; }
+  const hit = featureAt(e.point);
+  S.map.getCanvas().style.cursor = hit ? "pointer" : "";
+  if (!hit) { S.popup.remove(); return; }
+  const a = areaFromFeature(hit.id, hit.f);
+  let extra = "";
+  if (hit.id === "estados" && S.chor) extra = `<b>${fmt(S.chor.vals[a.id])}</b> especies`;
+  if (hit.id === "anp") extra = esc(a.props.categoria || "");
+  if (hit.id === "ecosistemas") { const e2 = S.ecoFlora.ecosistemas.find((x) => x.name === a.name); extra = e2 ? esc(e2.label) : "Sin categoría de riesgo"; }
+  S.popup.setLngLat(e.lngLat).setHTML(`<strong>${esc(a.name)}</strong>${extra ? `<br>${extra}` : ""}`).addTo(S.map);
+}
+
+function highlight(area) {
+  for (const id of ["estados", "ecosistemas", "anp", "cuencas", "zonas"]) {
+    if (!S.map.getLayer(`${id}-hl`)) continue;
+    let flt = ["==", ["id"], -999999];
+    if (area.layer === id || (id === "estados" && area.type === "estado")) flt = ["==", ["id"], id === "estados" ? area.id : Number(area.id)];
+    S.map.setFilter(`${id}-hl`, flt);
+  }
+}
+
+function bboxOf(geom) {
+  let x0 = 180, y0 = 90, x1 = -180, y1 = -90;
+  const walk = (c) => {
+    if (typeof c[0] === "number") { x0 = Math.min(x0, c[0]); x1 = Math.max(x1, c[0]); y0 = Math.min(y0, c[1]); y1 = Math.max(y1, c[1]); }
+    else c.forEach(walk);
+  };
+  walk(geom.coordinates);
+  return [[x0, y0], [x1, y1]];
+}
+
+async function resolveAreaMeta(area) {
+  // Completa nombre/props si el área viene de la URL
+  if (area.type === "pais" || area.type === "custom") return area;
+  if (area.type === "estado") {
+    const f = S.geo.estados.features.find((x) => x.properties.id === area.id);
+    return { ...area, name: STATES[area.id] || area.id, props: f?.properties || {}, layer: "estados", geom: f?.geometry };
+  }
+  const L = LAYERS.find((l) => l.areaType === area.type);
+  if (!L) return { type: "pais", id: "VE", name: "Venezuela" };
+  const gj = await loadLayerGeo(L);
+  const f = gj.features[Number(area.id)];
+  if (!f) return { type: "pais", id: "VE", name: "Venezuela" };
+  return { ...area, layer: L.id, name: f.properties[L.nameProp] || f.properties.id_obra || area.name, props: f.properties, geom: f.geometry };
+}
+
+async function selectArea(area, { fly = true, fromUrl = false, keepSel = false } = {}) {
+  const tok = S.token;
+  area = await resolveAreaMeta(area);
+  if (area.layer && !S.active.has(area.layer)) await enableLayer(area.layer);
+  S.area = area;
+  if (!fromUrl && !keepSel) { S.evSel = new Set(); S.page = 1; S.listQ = ""; S.altLo = ""; S.altHi = ""; S.ecoSel = new Set(); S.chartScope = "all"; }
+  $("#data-panel").innerHTML = `<div class="panel-loading"><div class="spinner"></div></div>`;
+  S.evMap = await resolveArea(area);
+  if (tok !== S.token) return;
+  // Quitar selecciones de evidencia que no existen en esta área
+  const present = new Set([...S.evMap.values()].flatMap((r) => [...r.keys]));
+  S.evSel = new Set([...S.evSel].filter((k) => present.has(k)));
+  highlight(area);
+  AN.showSelection(area);
+  if (fly && area.type === "custom") { const b = area.report.bbox; S.map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: 50, maxZoom: 12, duration: 700 }); }
+  else if (fly && area.geom) S.map.fitBounds(bboxOf(area.geom), { padding: { top: 40, bottom: 40, left: 40, right: 40 }, maxZoom: area.type === "estado" ? 7.2 : 9, duration: 700 });
+  if (area.type === "pais" && fly) S.map.fitBounds([[-73.5, 0.5], [-59.5, 12.4]], { padding: 20, duration: 600 });
+  $("#map-hint").hidden = area.type !== "pais";
+  writeQuery();
+  renderPanel();
+}
+
+// ---------------------------------------------------------------------------
+// Panel de datos (widgets)
+function areaSpecies() {
+  // Especies del área tras filtros taxonómicos (base de todos los contadores de evidencia)
+  const out = [];
+  for (const [id, r] of S.evMap) if (r.keys.size && S.filteredIds.has(id)) out.push(id);
+  return out;
+}
+
+function selectedSpecies(base) {
+  return base.filter((id) => matchEvidence(S.evMap.get(id), S.evSel, S.evMode));
+}
+
+function areaHeader() {
+  const a = S.area;
+  const kick = { custom: "Área analizada", pais: "País", estado: "Estado", anp: "Área natural protegida", cuencas: "Cuenca hidrográfica", ecosistemas: "Formación vegetal", zonas: "Área de estudio de obra regional" }[a.type];
+  const p = a.props || {};
+  const lines = [];
+  if (a.type === "anp") {
+    lines.push([p.categoria, p.acronimo && `(${p.acronimo})`].filter(Boolean).join(" "));
+    if (p.creacion) lines.push(`Creación: ${esc(p.creacion)}${p.norma ? ` · ${esc(p.norma)}` : ""}`);
+    if (p.km2_sig) {
+      const ratio = p.km2_gaceta ? p.km2_gaceta / p.km2_sig : null;
+      const gac = p.km2_gaceta ? (ratio > 0.1 && ratio < 10 ? ` (gaceta: ${fmt(p.km2_gaceta)} km²)` : ` (gaceta según la capa: ${fmt(p.km2_gaceta)} — posible error de unidades en la fuente)`) : "";
+      lines.push(`Superficie SIG: ${fmt(Math.round(p.km2_sig))} km²${gac}`);
+    }
+    if (p.poligonal) lines.push(`Tipo de poligonal: ${esc(p.poligonal)}`);
+    if (p.poligonal === "area envolvente") lines.push(`<span class="note-inline">Polígono envolvente: puede incluir terreno fuera del área protegida, cuyo límite legal sigue una cota. Si existe, la poligonal «limite encima de la cota» del mismo nombre es la representación estricta.</span>`);
+    if (p.fuente) lines.push(`Fuente de la capa: ${esc(p.fuente)}`);
+  } else if (a.type === "cuencas") {
+    if (p["Áreas_km2"]) lines.push(`Superficie: ${fmt(Math.round(p["Áreas_km2"]))} km²`);
+  } else if (a.type === "ecosistemas") {
+    const e = S.ecoFlora.ecosistemas.find((x) => x.name === a.name);
+    if (e) {
+      lines.push(`Riesgo del ecosistema: <span class="pill" style="background:${CONS[e.cat]?.color};color:${["CR", "EN"].includes(e.cat) ? "#fff" : "#222"}">${esc(e.label)}</span>`);
+      if (e.desc) lines.push(esc(e.desc));
+      lines.push(`Altitud de referencia (literatura): ${fmt(e.altMinBook)}–${fmt(e.altMaxBook)} m`);
+    } else lines.push("Sin categoría de riesgo asignada en la fuente.");
+    lines.push(`Fuente: ${esc(S.ecoFlora.meta.source)}`);
+  } else if (a.type === "zonas") {
+    const o = S.obras.get(p.id_obra);
+    if (o) lines.push(esc(o.cita_completa));
+    if (p.precision) lines.push(`Precisión del polígono: ${esc(String(p.precision).replace(/_/g, " "))}`);
+  } else if (a.type === "custom") {
+    const src = { dibujo: "Polígono dibujado en el mapa", archivo: "Archivo subido", estado: "Límite estatal (bandas DEM)", up: "Unidad de paisaje", anp: "Polígono de la capa ANP", cuencas: "Polígono de la capa de cuencas", ecosistemas: "Polígono de formación vegetal", zonas: "Área de estudio de una obra" }[a.source] || "";
+    if (src) lines.push(esc(src));
+    if (a.note) lines.push(`<span class="note-inline">${esc(a.note)}</span>`);
+    lines.push(`<span class="small muted">El área analizada no se guarda en el enlace de la página; puedes descargarla como GeoJSON.</span>`);
+  } else if (a.type === "pais") {
+    lines.push("Escala nacional: la evidencia corresponde a las fuentes que registran cada taxón para Venezuela.");
+  }
+  return `<div class="panel-head">
+    ${a.type !== "pais" ? `<button type="button" class="back-link" id="area-reset">‹ Venezuela</button>` : ""}
+    <span class="kicker">${esc(kick || "")}</span>
+    <h2>${esc(a.name)}</h2>
+    ${lines.map((l) => `<p class="sub">${l}</p>`).join("")}
+    <div class="head-actions">
+      ${a.type === "custom" ? `<button type="button" class="btn-ghost" id="ana-dl-geo">${ICONS.download} Polígono (GeoJSON)</button><button type="button" class="btn-ghost" id="ana-print">Imprimir informe</button>` : ""}
+      ${a.type !== "custom" && a.type !== "pais" ? `<button type="button" class="btn-ghost" id="ana-detail">${ICONS.polygon} Analizar en detalle</button>` : ""}
+    </div>
+  </div>`;
+}
+
+function renderPanel() {
+  const panel = $("#data-panel");
+  const base = areaSpecies();
+  const sel = selectedSpecies(base);
+  const ev = countEvidence(S.evMap, base);
+  const tabs = `<div class="tabs" role="tablist">
+    <button role="tab" data-tab="resumen" class="${S.tab === "resumen" ? "on" : ""}">Resumen</button>
+    <button role="tab" data-tab="especies" class="${S.tab === "especies" ? "on" : ""}">Especies <small>${fmt(sel.length)}</small></button>
+  </div>`;
+  panel.innerHTML = areaHeader() + tabs + `<div class="panel-body" id="panel-body"></div>`;
+  const body = $("#panel-body");
+  const isCustom = S.area.type === "custom";
+  body.innerHTML = (isCustom && S.tab === "resumen" ? AN.kpiNarrative() : "")
+    + evidenceWidget(ev, base.length, sel.length)
+    + (S.tab === "resumen" ? (isCustom ? AN.reportWidgets() : "") + summaryWidgets(scoped(sel), base) : speciesList(sel));
+  bindPanel(panel, sel);
+  AN.bindReport(panel);
+}
+
+function filterSentence() {
+  const f = S.filters, M = DB.meta;
+  const list = (k, fn) => [...(multi(f[k]) || [])].map(fn).join(" o ");
+  const bits = [];
+  if (f.family) bits.push(`de ${list("family", (v) => esc(v))}`);
+  if (f.genus) bits.push(`del género ${list("genus", (v) => `<i>${esc(v)}</i>`)}`);
+  if (f.clade) bits.push(`del grupo ${list("clade", (v) => esc(M.clados[v]))}`);
+  if (f.habit) bits.push(`con forma de vida ${list("habit", (v) => `«${esc(M.habitos[v])}»`)}`);
+  if (f.bio) bits.push(`con estatus ${list("bio", (v) => `«${esc(M.bio_statuses[v])}»`)}`);
+  if (f.lr) bits.push(`en ${list("lr", esc)} del Libro Rojo`);
+  if (f.iu) bits.push(`en ${list("iu", esc)} de la UICN`);
+  if (f.threat) bits.push(`amenazadas (${list("threat", (v) => ({ lr: "Libro Rojo", iu: "UICN", any: "cualquiera" }[v]))})`);
+  if (f.src) bits.push(`registradas en ${list("src", (v) => esc(M.fuentes[v]))}`);
+  if (f.ubic) bits.push(list("ubic", (v) => (v === "no" ? "sin ubicación precisa" : "con ubicación estatal o GPS")));
+  if (f.q) bits.push(`que coinciden con «${esc(f.q)}»`);
+  return bits.length ? ` ${bits.join(", ")}` : "";
+}
+
+function evidenceWidget(ev, baseN, selN) {
+  if (!ev.present.length) {
+    return widget("Evidencia de presencia", `<p class="muted">No hay especies con evidencia en esta área${filterSentence()}.</p>`);
+  }
+  const sumBars = ev.present.reduce((a, k) => a + ev.count[k], 0);
+  const rows = ev.present.map((k) => {
+    const d = evidenceDef(k);
+    const sub = [`solo esta: ${fmt(ev.only[k] || 0)}`];
+    if (ev.records[k]) sub.push(`${fmt(ev.records[k])} reg.`);
+    return { key: k, label: d.short + (d.partial ? "" : ""), value: ev.count[k], color: d.color, sub: sub.join(" · "), labelHtml: `<span title="${esc(d.desc)}">${esc(d.label)}</span>${d.audit ? ' <em class="tag-audit">auditoría</em>' : ""}${d.inferred ? ' <em class="tag-audit">inferencia</em>' : ""}${d.partial ? ' <em class="tag-audit">parcial</em>' : ""}` };
+  });
+  const inferredKeys = ev.present.filter((k) => evidenceDef(k).inferred);
+  let directN = baseN, potN = 0;
+  if (S.area.type === "custom") {
+    const inArea = ["gg", "gp", "rega", "cat", "hg", "hp", "res"];
+    directN = [...S.evMap].filter(([id, r]) => S.filteredIds.has(id) && inArea.some((k) => r.keys.has(k))).length;
+    potN = baseN - directN;
+  }
+  const modes = `<div class="seg" role="group" aria-label="Combinación de evidencias">
+    ${[["any", "Cualquiera"], ["all", "Todas"], ["only", "Exclusivamente"]].map(([m, l]) => `<button type="button" data-mode="${m}" class="${S.evMode === m ? "on" : ""}">${l}</button>`).join("")}</div>`;
+  const notes = [];
+  if (S.area.type === "anp" || S.area.type === "cuencas") notes.push("Para este tipo de área solo existe evidencia por coordenadas: el Catálogo y la bibliografía se refieren a estados, no a estos polígonos.");
+  if (S.area.type === "custom") notes.push(`Las evidencias estatales (Catálogo, herbario con estado declarado) solo se asignan si el área cubre ≥ 98 % del estado. «Potencial» no es evidencia de presencia.`);
+  if (ev.present.includes("ecob")) notes.push("«Bibliografía de la formación» es parcial: el pipeline actual descarta esa evidencia cuando la especie ya tiene GPS en la misma formación.");
+  const body = `
+    ${S.area.type === "custom"
+      ? `<p class="sentence">En <strong>${esc(S.area.name)}</strong> hay <strong>${fmt(directN)}</strong> especies de plantas${filterSentence()} documentadas dentro del área y <strong>${fmt(potN)}</strong> más que solo constan en obras de todo el estado o como potenciales según el Nuevo Catálogo.</p>`
+      : `<p class="sentence">En <strong>${esc(S.area.name)}</strong> hay <strong>${fmt(baseN)}</strong> especies${filterSentence()} con al menos una evidencia de presencia; <strong>${fmt(ev.multi)}</strong> (${pct(ev.multi, baseN)}) tienen más de un tipo de evidencia.</p>`}
+    ${barList(rows, { clickable: true, active: S.evSel, max: baseN })}
+    <div class="ev-foot">
+      ${modes}
+      ${S.evSel.size ? `<span class="ev-sel-n">${fmt(selN)} especies seleccionadas</span><button type="button" class="link" id="ev-clear">Quitar selección</button>` : `<span class="muted small">Pulsa una barra para filtrar la lista y los gráficos.</span>`}
+    </div>
+    ${sumBars > baseN ? `<p class="muted small">Las evidencias no son excluyentes: la suma de las barras (${fmt(sumBars)}) supera el total de especies (${fmt(baseN)}).</p>` : ""}
+    ${notes.map((n) => `<p class="note">${esc(n)}</p>`).join("")}`;
+  return widget("Evidencia de presencia", body, { info: "Cada barra cuenta las especies que tienen ese tipo de evidencia en el área. «solo esta» = especies cuya única evidencia es ese tipo. Los contadores respetan los filtros taxonómicos; la selección de barras filtra la lista y los demás gráficos." });
+}
+
+// Alcance de los gráficos (solo áreas analizadas): todas / con GPS / evidencia directa / potenciales
+const SCOPES = [["all", "Todas las especies"], ["gps", "Confirmadas por GPS"], ["verif", "Con evidencia directa"], ["pot", "Potenciales"]];
+function scoped(sel) {
+  if (S.area.type !== "custom" || S.chartScope === "all") return sel;
+  return sel.filter((id) => {
+    const r = S.evMap.get(id);
+    if (S.chartScope === "gps") return r.keys.has("gg") || r.keys.has("gp");
+    if (S.chartScope === "pot") return r.keys.has("pot");
+    return [...r.keys].some((k) => !evidenceDef(k).inferred);
+  });
+}
+
+function stackedBars(rows, parts) {
+  const mx = Math.max(1, ...rows.map((r) => r.total));
+  return `<ul class="bars stacked clickable fam-bars">${rows.map((r) => `<li data-key="${esc(r.key)}" role="button" tabindex="0">
+    <div class="bar-label">${esc(r.label)}</div>
+    <div class="bar-track">${parts.map((p) => `<div class="bar-fill" style="width:${(r[p.k] / mx) * 100}%;background:${p.c}" title="${esc(p.l)}: ${fmt(r[p.k])}"></div>`).join("")}</div>
+    <div class="bar-val">${fmt(r.total)}<small>${fmt(r.end)} end.</small></div></li>`).join("")}</ul>
+    <div class="mini-legend">${parts.map((p) => `<span><span class="sw" style="background:${p.c}"></span>${esc(p.l)}</span>`).join("")}</div>`;
+}
+
+function summaryWidgets(sel) {
+  const sp = sel.map((id) => DB.byId.get(id));
+  const n = sp.length;
+  const M = DB.meta;
+  const bio = M.bio_statuses.map((label, i) => ({ label, value: sp.filter((s) => s.bio === i).length, color: BIO_COLORS[i] }));
+  const consRows = (field) => CONS_ORDER.map((c) => ({ label: consLabel(c), value: sp.filter((s) => s[field] === c).length, color: CONS[c].color })).filter((r) => r.value);
+  const fam = new Map();
+  for (const s of sp) fam.set(s.family, (fam.get(s.family) || 0) + 1);
+  const famEnd = new Map();
+  for (const s of sp) if (s.bio === 0) famEnd.set(s.family, (famEnd.get(s.family) || 0) + 1);
+  const famRows = [...fam].sort((a, b) => b[1] - a[1]).slice(0, 10).map(([f, v]) => ({ key: f, label: f, total: v, end: famEnd.get(f) || 0, other: v - (famEnd.get(f) || 0) }));
+  const hab = M.habitos.map((label, i) => ({ label, value: sp.filter((s) => s.habitIdx === i).length, color: "#7fb135" })).filter((r) => r.value).sort((a, b) => b.value - a.value);
+  const lrT = sp.filter((s) => s.lrThreat).length;
+  const iuT = sp.filter((s) => s.iuThreat).length;
+
+  let html = S.area.type === "custom" ? `<div class="scope-row widget"><div class="w-body"><label class="small">Alcance de los gráficos: <select class="scope-sel" id="scope-sel">${SCOPES.map(([v, l]) => `<option value="${v}" ${S.chartScope === v ? "selected" : ""}>${l}</option>`).join("")}</select></label> <span class="small muted">${fmt(n)} especies</span></div></div>` : "";
+  html += `<div class="kpi-row">
+      <div><b>${fmt(n)}</b><span>especies</span></div>
+      <div><b>${fmt(fam.size)}</b><span>familias</span></div>
+      <div><b>${fmt(bio[0].value)}</b><span>endémicas</span></div>
+      <div><b>${fmt(lrT)}</b><span>amenazadas LR</span></div>
+    </div>`;
+  html += widget("Estatus biogeográfico", n ? `<p class="sentence">${pct(bio[0].value, n)} de las especies del área son endémicas de Venezuela y ${pct(bio[2].value + bio[3].value, n)} son introducidas o cultivadas.</p>${stackBar(bio)}` : `<p class="muted">Sin especies.</p>`);
+  html += widget("Conservación", n ? `
+      <h4>Libro Rojo de la Flora Venezolana (Huérfano et al. 2020)</h4>${stackBar(consRows("lr"))}
+      <h4>Lista Roja de la UICN (datos descargados el ${esc(iucnDownloadDate(M))})</h4>${stackBar(consRows("iu"))}
+      <p class="muted small">${fmt(lrT)} amenazadas según el Libro Rojo · ${fmt(iuT)} según la UICN. Ambas listas se muestran por separado: sus criterios y alcances geográficos difieren.</p>` : "", { info: "Amenazada = EX, ER, CR, EN o VU (Libro Rojo) y EX, EW, CR, EN o VU (UICN)." });
+  html += widget("Familias con más especies", famRows.length ? stackedBars(famRows, [{ k: "end", l: "Endémicas", c: "#c8553d" }, { k: "other", l: "Nativas, introducidas o cultivadas", c: "#6c9a1f" }]) : "", { info: "Pulsa una familia para añadirla (o quitarla) del filtro taxonómico." });
+  html += widget("Formas de vida", hab.length ? barList(hab, { total: n }) : "");
+  if (S.area.type === "pais" && DB.locatedIds) {
+    const noLoc = sp.filter((s) => !DB.locatedIds.has(s.id));
+    const bySrc = DB.meta.fuentes.map((f, i) => ({ key: String(i), label: f, value: noLoc.filter((s) => s.src.includes(i)).length, color: evidenceDef(`src${i}`).color })).filter((r) => r.value);
+    html += widget("Especies sin ubicación precisa", noLoc.length ? `
+      <p class="sentence"><strong>${fmt(noLoc.length)}</strong> especies${filterSentence()} están registradas para Venezuela pero no tienen estado ni coordenadas en ninguna fuente cargada (${pct(noLoc.length, n)}). ${fmt(noLoc.filter((s) => s.bio === 0).length)} son endémicas.</p>
+      <h4>Fuentes nacionales que las registran</h4>${barList(bySrc, { total: noLoc.length })}
+      <p><a class="btn-ghost" href="#/especies?ubic=no">Ver el listado</a></p>` : `<p class="muted">Todas las especies del filtro tienen ubicación.</p>`,
+      { info: "No aparecen en el mapa por estado. Para las especies que no están en el Nuevo Catálogo se usan GBIF (coordenadas o estado declarado) y la bibliografía regional; si ninguna aporta ubicación, la especie queda en este grupo." });
+  }
+  if (S.area.type === "pais" && S.chor) {
+    const rows = Object.entries(S.chor.vals).sort((a, b) => b[1] - a[1]).map(([st, v]) => ({ key: st, label: STATES[st], value: v, color: colorFor(v, S.chor.br) }));
+    html += widget("Riqueza por estado", barList(rows, { clickable: true }).replace('class="bars clickable"', 'class="bars clickable state-bars"'), { info: "Mismo cálculo que la coropleta: especies con al menos una de las evidencias activas en la leyenda, tras los filtros." });
+  }
+  return html;
+}
+
+function ecoNamesOf(id) {
+  const e = S.ecoFlora?._bySp.get(id);
+  if (!e) return [];
+  return [...e.g, ...e.b].map((i) => S.ecoFlora.ecosistemas[i]?.name).filter(Boolean);
+}
+
+function speciesRows(sel) {
+  const q = norm(S.listQ);
+  let rows = sel.map((id) => ({ sp: DB.byId.get(id), r: S.evMap.get(id) }));
+  if (q) rows = rows.filter(({ sp }) => norm(sp.name).includes(q) || norm(sp.family).includes(q));
+  // Filtro altitudinal (solapamiento del rango de la especie con el intervalo elegido)
+  const lo = S.altLo === "" ? null : Number(S.altLo), hi = S.altHi === "" ? null : Number(S.altHi);
+  if (lo != null || hi != null) {
+    rows = rows.filter(({ sp }) => {
+      if (sp.altMin == null && sp.altMax == null) return S.altKeepNo;
+      const a = sp.altMin ?? sp.altMax, b = sp.altMax ?? sp.altMin;
+      return (hi == null || a <= hi) && (lo == null || b >= lo);
+    });
+  }
+  // Filtro por formación vegetal (GPS o bibliografía de ecosistemas_flora.json), selección múltiple
+  if (S.ecoSel.size) rows = rows.filter(({ sp }) => ecoNamesOf(sp.id).some((n) => S.ecoSel.has(n)));
+  const recs = (r) => (r.n.gg || 0) + (r.n.gp || 0);
+  const cmp = {
+    name: (a, b) => a.sp.name.localeCompare(b.sp.name),
+    family: (a, b) => a.sp.family.localeCompare(b.sp.family) || a.sp.name.localeCompare(b.sp.name),
+    ev: (a, b) => b.r.keys.size - a.r.keys.size || a.sp.name.localeCompare(b.sp.name),
+    rec: (a, b) => recs(b.r) - recs(a.r) || a.sp.name.localeCompare(b.sp.name),
+  }[S.sort];
+  return rows.sort(cmp);
+}
+
+function evBadges(r) {
+  return orderedKeys(r.keys).map((k) => {
+    const d = evidenceDef(k);
+    let extra = "", title = "";
+    if (r.n[k]) extra = fmt(r.n[k]);
+    if (k === "reg" && r.obras.length) {
+      extra = String(r.obras.length);
+      title = `${d.label}: ` + r.obras.map((o) => { const ob = S.obras.get(o); return ob ? ob.cita_corta : o; }).join("; ");
+    }
+    return evBadge(d, extra, title);
+  }).join("");
+}
+
+function speciesList(sel) {
+  const rows = speciesRows(sel);
+  const pages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
+  S.page = Math.min(S.page, pages);
+  const slice = rows.slice((S.page - 1) * PAGE_SIZE, S.page * PAGE_SIZE);
+  const body = `
+    <div class="list-tools">
+      <input type="search" id="list-q" placeholder="Filtrar por nombre o familia" value="${esc(S.listQ)}" />
+      <select id="list-sort" aria-label="Ordenar">
+        ${[["name", "Nombre"], ["family", "Familia"], ["ev", "Nº de evidencias"], ["rec", "Nº de registros GPS"]].map(([v, l]) => `<option value="${v}" ${S.sort === v ? "selected" : ""}>${l}</option>`).join("")}
+      </select>
+      <button type="button" class="btn-ghost" id="csv">${ICONS.download} CSV</button>
+    </div>
+    ${listFilters()}
+    <p class="muted small">${fmt(rows.length)} especies${S.listQ || S.altLo !== "" || S.altHi !== "" || S.ecoSel.size ? " (con filtros del listado)" : ""}.</p>
+    <ol class="sp-list">${slice.map(({ sp, r }) => `
+      <li>
+        <div class="sp-main"><a href="#/taxon/${sp.id}">${sciName(sp.name)}</a> <span class="fam">${esc(sp.family)}</span></div>
+        <div class="sp-meta">${sp.bio === 0 ? '<span class="pill pill-end">Endémica</span>' : sp.bio >= 2 ? `<span class="pill pill-intro">${esc(DB.meta.bio_statuses[sp.bio].split(" /")[0])}</span>` : ""}${sp.lr !== "NE" ? consBadge(sp.lr, "Libro Rojo (Huérfano et al. 2020)") : ""}${sp.iu !== "NE" ? consBadge(sp.iu, "UICN") : ""}</div>
+        <div class="sp-ev">${evBadges(r)}</div>
+        <div class="sp-extra">Altitud: ${sp.altMin == null && sp.altMax == null ? "sin datos" : `${fmt(sp.altMin ?? sp.altMax)}–${fmt(sp.altMax ?? sp.altMin)} m`} · Fuentes: ${sp.src.map((i) => esc(DB.meta.fuentes[i])).join(", ")} · LR: ${esc(sp.lr)} / UICN: ${esc(sp.iu)}</div>
+      </li>`).join("")}</ol>
+    ${pager(S.page, pages)}`;
+  return widget("Listado de plantas vasculares en el área", body);
+}
+
+function listFilters() {
+  const isCustom = S.area.type === "custom";
+  const names = isCustom ? S.area.report.ecos.list.map((e) => e.name).filter((n) => S.ecoFlora?.ecosistemas.some((x) => x.name === n))
+    : (S.ecoFlora?.ecosistemas || []).map((e) => e.name);
+  const ph = isCustom ? [S.area.report.demMin, Math.min(5000, S.area.report.demMax)] : [0, 5000];
+  return `<div class="list-filters">
+    <label>Altitud (m)<span class="alt-in"><input type="number" id="alt-lo" placeholder="${ph[0]}" value="${esc(S.altLo)}" step="50" min="0"/>–<input type="number" id="alt-hi" placeholder="${ph[1]}" value="${esc(S.altHi)}" step="50" min="0"/></span></label>
+    <label class="chk"><input type="checkbox" id="alt-keep" ${S.altKeepNo ? "checked" : ""}/> Conservar especies sin datos de altitud</label>
+    ${names.length ? `<div class="eco-box"><label>Formación vegetal${S.ecoSel.size ? ` · ${S.ecoSel.size}` : ""}</label><div class="facet-scroll">${names.map((n) => `<label class="${S.ecoSel.has(n) ? "on" : ""}"><input type="checkbox" data-eco="${esc(n)}" ${S.ecoSel.has(n) ? "checked" : ""}/><span class="fl">${esc(n)}</span></label>`).join("")}</div></div>` : ""}
+  </div>`;
+}
+
+function exportCSV(sel) {
+  const rows = speciesRows(sel);
+  const present = orderedKeys(new Set(rows.flatMap(({ r }) => [...r.keys])));
+  const header = ["id", "nombre_aceptado", "familia", "genero", "estatus_biogeografico", "libro_rojo_2020", "uicn", "alt_min_m", "alt_max_m", "fuentes_nacionales", "powo_id", "n_evidencias", ...present.map((k) => `ev_${k}`), "registros_gps_gbif", "registros_gps_pterido", "obras_regionales"];
+  const out = rows.map(({ sp, r }) => [
+    sp.id, sp.name, sp.family, sp.genus, DB.meta.bio_statuses[sp.bio], csvCons(sp.lr), csvCons(sp.iu), sp.altMin ?? "", sp.altMax ?? "", sp.src.map((i) => DB.meta.fuentes[i]).join(" | "), sp.powoId, r.keys.size,
+    ...present.map((k) => (r.keys.has(k) ? 1 : 0)), r.n.gg || 0, r.n.gp || 0,
+    r.obras.map((o) => S.obras.get(o)?.cita_completa || o).join(" | "),
+  ]);
+  const meta = [`# Área: ${S.area.name} (${S.area.type})`, `# Filtros: ${JSON.stringify(Object.fromEntries(Object.entries(S.filters).filter(([, v]) => v !== "")))}`, `# Evidencias seleccionadas: ${[...S.evSel].join(",") || "todas"} (modo ${S.evMode})`];
+  downloadCSV(`flora_${slug(S.area.name)}.csv`, header, out);
+  toast(`CSV exportado: ${fmt(out.length)} especies. ${meta[2].replace("# ", "")}`);
+}
+
+function bindPanel(panel, sel) {
+  $("#area-reset", panel)?.addEventListener("click", () => selectArea({ type: "pais", id: "VE", name: "Venezuela" }));
+  $$(".tabs button", panel).forEach((b) => b.addEventListener("click", () => { S.tab = b.dataset.tab; S.page = 1; writeQuery(); renderPanel(); }));
+  const evBars = $(".widget .bars.clickable", panel);
+  evBars?.addEventListener("click", (e) => {
+    const li = e.target.closest("li[data-key]");
+    if (!li) return;
+    const k = li.dataset.key;
+    if (S.evSel.has(k)) S.evSel.delete(k); else S.evSel.add(k);
+    S.page = 1; writeQuery(); renderPanel();
+  });
+  evBars?.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.target.closest("li[data-key]")?.click(); } });
+  $$(".seg button", panel).forEach((b) => b.addEventListener("click", () => { S.evMode = b.dataset.mode; S.page = 1; writeQuery(); renderPanel(); }));
+  $("#ev-clear", panel)?.addEventListener("click", () => { S.evSel.clear(); writeQuery(); renderPanel(); });
+  $(".fam-bars", panel)?.addEventListener("click", (e) => {
+    const li = e.target.closest("li[data-key]"); if (!li) return;
+    S.filters.family = toggleValue(S.filters.family, li.dataset.key); onFiltersChanged();
+  });
+  $(".state-bars", panel)?.addEventListener("click", (e) => {
+    const li = e.target.closest("li[data-key]"); if (!li) return;
+    selectArea({ type: "estado", id: li.dataset.key, name: STATES[li.dataset.key] });
+  });
+  const lq = $("#list-q", panel);
+  lq?.addEventListener("input", () => {
+    S.listQ = lq.value; S.page = 1;
+    const pos = lq.selectionStart;
+    renderPanel();
+    const n = $("#list-q"); n.focus(); n.setSelectionRange(pos, pos);
+  });
+  $("#list-sort", panel)?.addEventListener("change", (e) => { S.sort = e.target.value; renderPanel(); });
+  $("#scope-sel", panel)?.addEventListener("change", (e) => { S.chartScope = e.target.value; renderPanel(); });
+  for (const [id, k] of [["#alt-lo", "altLo"], ["#alt-hi", "altHi"]]) $(id, panel)?.addEventListener("change", (e) => { S[k] = e.target.value; S.page = 1; renderPanel(); });
+  $("#alt-keep", panel)?.addEventListener("change", (e) => { S.altKeepNo = e.target.checked; S.page = 1; renderPanel(); });
+  $$("[data-eco]", panel).forEach((c) => c.addEventListener("change", () => { if (c.checked) S.ecoSel.add(c.dataset.eco); else S.ecoSel.delete(c.dataset.eco); S.page = 1; renderPanel(); }));
+  $("#csv", panel)?.addEventListener("click", () => exportCSV(sel));
+  $$(".pager button", panel).forEach((b) => b.addEventListener("click", () => { S.page = Number(b.dataset.page); renderPanel(); $("#panel-body").scrollTop = 0; }));
+}
+
+// ---------------------------------------------------------------------------
+// Menú lateral, filtros y leyenda
+function bindChrome() {
+  $$(".map-rail button").forEach((b) => b.addEventListener("click", () => {
+    S.menu = S.menu === b.dataset.menu ? null : b.dataset.menu;
+    renderMenu();
+  }));
+  const bl = $("#basemap-list"), bb = $("#basemap-btn");
+  const openList = (on) => { bl.hidden = !on; bb.setAttribute("aria-expanded", on); };
+  bb.addEventListener("click", (e) => { e.stopPropagation(); openList(bl.hidden); });
+  bl.addEventListener("click", (e) => { const b = e.target.closest("button[data-base]"); if (b) { setBasemap(b.dataset.base); openList(false); } });
+  document.addEventListener("click", (e) => { if (!e.target.closest("#basemap-box")) openList(false); });
+}
+
+function renderMenu() {
+  const menu = $("#map-menu");
+  $$(".map-rail button").forEach((b) => b.classList.toggle("on", b.dataset.menu === S.menu));
+  if (!S.menu) { menu.hidden = true; return; }
+  menu.hidden = false;
+  if (S.menu === "filtros") { menu.innerHTML = filtersMenu(); bindFilters(menu); return; }
+  if (S.menu === "relieve") {
+    menu.innerHTML = `<div class="panel-loading"><div class="spinner"></div></div>`;
+    REL.menuHTML().then((html) => { if (S.menu !== "relieve") return; menu.innerHTML = html; REL.bindMenu(menu); });
+    return;
+  }
+  if (S.menu === "analizar") {
+    menu.innerHTML = `<div class="panel-loading"><div class="spinner"></div></div>`;
+    AN.menuHTML().then((html) => { if (S.menu !== "analizar") return; menu.innerHTML = html; AN.bindMenu(menu); });
+    return;
+  }
+  const g = LAYER_GROUPS.find((x) => x.id === S.menu);
+  const ls = LAYERS.filter((l) => l.group === S.menu);
+  menu.innerHTML = `<header><h3>${esc(g.label)}</h3><button type="button" class="icon-btn" data-close>${ICONS.close}</button></header>
+    ${ls.map((l) => `<article class="layer-card">
+      <label class="switch"><input type="checkbox" data-layer="${l.id}" ${S.active.has(l.id) ? "checked" : ""}/><span></span></label>
+      <div><h4>${esc(l.label)}</h4><p>${esc(l.info)}</p><p class="cite">${esc(l.citation)}</p></div>
+    </article>`).join("")}`;
+  menu.querySelector("[data-close]").addEventListener("click", () => { S.menu = null; renderMenu(); });
+  $$("input[data-layer]", menu).forEach((i) => i.addEventListener("change", async () => {
+    if (i.checked) { i.disabled = true; await enableLayer(i.dataset.layer); i.disabled = false; } else disableLayer(i.dataset.layer);
+  }));
+}
+
+// Grupos de filtros de selección múltiple (dirigidos por meta de flora.json)
+function filterGroups() {
+  const M = DB.meta;
+  return [
+    { key: "bio", label: "Estatus biogeográfico", items: M.bio_statuses.map((l, i) => [String(i), l, BIO_COLORS[i]]) },
+    { key: "clade", label: "Grupo", items: M.clados.map((l, i) => [String(i), l]) },
+    { key: "habit", label: "Forma de vida", items: M.habitos.map((l, i) => [String(i), l]) },
+    { key: "threat", label: "Amenaza", items: [["lr", "Amenazada · Libro Rojo (Huérfano et al. 2020)"], ["iu", "Amenazada · UICN"]] },
+    { key: "lr", label: "Libro Rojo de la Flora Venezolana (Huérfano et al. 2020)", items: CONS_ORDER.map((c) => [c, consLabel(c), CONS[c].color]) },
+    { key: "iu", label: "Lista Roja de la UICN", items: CONS_ORDER.map((c) => [c, consLabel(c), CONS[c].color]) },
+    { key: "src", label: "Fuente nacional", items: M.fuentes.map((l, i) => [String(i), l, evidenceDef(`src${i}`).color]) },
+    { key: "ubic", label: "Ubicación en Venezuela", items: [["si", "Con estado o coordenadas"], ["no", "Sin ubicación precisa"]] },
+  ];
+}
+
+function groupCounts(key, items) {
+  const list = applyFilters({ ...S.filters, [key]: "" });
+  const out = Object.fromEntries(items.map(([v]) => [v, 0]));
+  for (const sp of list) for (const [v] of items) if (matchOne(key, v, sp)) out[v]++;
+  return out;
+}
+
+function filtersMenu() {
+  const M = DB.meta;
+  const f = S.filters;
+  const n = S.filtered.length;
+  const famSel = multi(f.family) || new Set();
+  const famCounts = new Map();
+  for (const sp of applyFilters({ ...f, family: "" })) famCounts.set(sp.family, (famCounts.get(sp.family) || 0) + 1);
+  const famList = [...new Set([...famCounts.keys(), ...famSel])].sort((a, b) => (famSel.has(b) - famSel.has(a)) || a.localeCompare(b));
+  return `<header><h3>Filtros taxonómicos</h3><button type="button" class="icon-btn" data-close>${ICONS.close}</button></header>
+    <p class="filter-count"><b>${fmt(n)}</b> de ${fmt(DB.species.length)} especies</p>
+    <div class="filters" id="filters">
+      <label>Texto<input name="q" type="search" value="${esc(f.q)}" placeholder="Nombre, sinónimo, nombre común"/></label>
+      <details class="fgroup" ${famSel.size ? "open" : ""}><summary>Familia${famSel.size ? ` <em>${fmt(famSel.size)}</em>` : ""}</summary>
+        <input type="search" class="facet-filter" id="mf-fam-q" placeholder="Buscar familia"/>
+        <div class="facet-scroll">${famList.map((fam) => `<label class="${famSel.has(fam) ? "on" : ""}" data-fam="${esc(norm(fam))}"><input type="checkbox" data-key="family" value="${esc(fam)}" ${famSel.has(fam) ? "checked" : ""}/><span class="fl">${esc(fam)}</span><b>${fmt(famCounts.get(fam) || 0)}</b></label>`).join("")}</div>
+      </details>
+      ${filterGroups().map((g) => {
+        const cur = multi(f[g.key]) || new Set();
+        const counts = groupCounts(g.key, g.items);
+        const items = g.items.filter(([v]) => counts[v] > 0 || cur.has(v));
+        return `<details class="fgroup" ${cur.size ? "open" : ""}><summary>${esc(g.label)}${cur.size ? ` <em>${fmt(cur.size)}</em>` : ""}</summary>
+          ${items.map(([v, l, c]) => `<label class="${cur.has(v) ? "on" : ""}"><input type="checkbox" data-key="${g.key}" value="${esc(v)}" ${cur.has(v) ? "checked" : ""}/>${c ? `<span class="sw" style="background:${c}"></span>` : ""}<span class="fl">${esc(l)}</span><b>${fmt(counts[v])}</b></label>`).join("")}
+        </details>`;
+      }).join("")}
+      ${f.genus ? `<p class="small">Género: <i>${esc(f.genus.split(",").join(", "))}</i> <button type="button" class="link" data-clear="genus">quitar</button></p>` : ""}
+      <p class="small muted">Dentro de un grupo las opciones se suman («o»); entre grupos se combinan («y»).</p>
+      <button type="button" class="btn-ghost" id="filters-reset">Restablecer filtros</button>
+    </div>`;
+}
+
+function bindFilters(menu) {
+  menu.querySelector("[data-close]").addEventListener("click", () => { S.menu = null; renderMenu(); });
+  let tm;
+  const q = $("input[name=q]", menu);
+  q.addEventListener("input", () => { clearTimeout(tm); tm = setTimeout(() => { S.filters.q = q.value; onFiltersChanged(true); }, 250); });
+  $$("input[type=checkbox][data-key]", menu).forEach((c) => c.addEventListener("change", () => {
+    S.filters[c.dataset.key] = toggleValue(S.filters[c.dataset.key], c.value);
+    const sc = menu.scrollTop;
+    onFiltersChanged();
+    $("#map-menu").scrollTop = sc;
+  }));
+  $("#mf-fam-q", menu)?.addEventListener("input", (e) => {
+    const v = norm(e.target.value);
+    $$("[data-fam]", menu).forEach((l) => { l.hidden = v && !l.dataset.fam.includes(v); });
+  });
+  $("#filters-reset", menu).addEventListener("click", () => { S.filters = FILTER_DEFAULTS(); onFiltersChanged(); });
+  $$("[data-clear]", menu).forEach((b) => b.addEventListener("click", () => { S.filters[b.dataset.clear] = ""; onFiltersChanged(); }));
+}
+
+function onFiltersChanged(keepMenu = false) {
+  recomputeFiltered();
+  S.page = 1;
+  updateChoropleth();
+  if (S.active.has("gps") && S.map.getSource("src-gps")) S.map.getSource("src-gps").setData(buildGpsFC());
+  writeQuery();
+  renderPanel();
+  renderLegend();
+  if (S.menu === "filtros") {
+    if (keepMenu) { const c = $(".filter-count"); if (c) c.innerHTML = `<b>${fmt(S.filtered.length)}</b> de ${fmt(DB.species.length)} especies`; }
+    else renderMenu();
+  }
+}
+
+function renderLegend() {
+  const lg = $("#legend");
+  if (!lg) return;
+  const cards = [];
+  for (const id of ["estados", "gps", "ecosistemas", "anp", "cuencas", "zonas"]) {
+    if (!S.active.has(id)) continue;
+    const L = layerDef(id);
+    let body = "";
+    if (id === "estados" && S.chor) {
+      const br = S.chor.br;
+      const lo = [0, ...br];
+      body = `<div class="lg-metric"><select id="lg-metric">
+          ${[["total", "Todas las especies"], ["endemic", "Endémicas"], ["lr", "Amenazadas (Libro Rojo)"], ["iu", "Amenazadas (UICN)"]].map(([v, l]) => `<option value="${v}" ${S.metric === v ? "selected" : ""}>${l}</option>`).join("")}
+        </select></div>
+        <div class="ramp">${lo.map((b, i) => `<span style="background:${colorFor(b + (i ? 0 : 1), br)}" title="≥ ${fmt(b)}"></span>`).join("")}</div>
+        <div class="ramp-l"><span>${fmt(Math.min(...Object.values(S.chor.vals)))}</span><span>${fmt(Math.max(...Object.values(S.chor.vals)))}</span></div>
+        <details class="lg-ev"><summary>Evidencias consideradas (${chorKeysEffective().size})</summary>
+          ${EVIDENCE.filter((e) => e.scopes.includes("estado")).map((e) => `<label><input type="checkbox" data-chor="${e.key}" ${chorKeysEffective().has(e.key) ? "checked" : ""}/> <span class="sw" style="background:${e.color}"></span>${esc(e.label)}</label>`).join("")}
+        </details>`;
+    } else if (id === "gps") {
+      body = `<ul class="lg-items"><li><span class="dot" style="background:#6c9a1f"></span>GBIF</li><li><span class="dot" style="background:#138a72"></span>PteridoPortal</li></ul><p class="lg-note">${fmt(S.gpsCount || 0)} coordenadas únicas visibles</p>`;
+    } else if (id === "ecosistemas") {
+      body = `<ul class="lg-items">${["CR", "EN", "VU", "NT", "LC"].map((c) => `<li><span class="sq" style="background:${CONS[c].color}"></span>${CONS[c].label}</li>`).join("")}<li><span class="sq" style="background:${ECO_EXTRA_COLOR}"></span>Sin categoría</li></ul>`;
+    } else if (id === "anp") body = `<ul class="lg-items"><li><span class="sq" style="background:#3f7d20;opacity:.6"></span>Área protegida</li></ul>`;
+    else if (id === "cuencas") body = `<ul class="lg-items"><li><span class="sq line" style="border-color:#2b6f9e"></span>Límite de cuenca</li></ul>`;
+    else if (id === "zonas") body = `<ul class="lg-items"><li><span class="sq line dash" style="border-color:#a33f2a"></span>Área de estudio</li></ul>`;
+    cards.push(`<article class="lg-card" data-id="${id}">
+      <header><h4>${esc(L.label)}</h4>
+        <div class="lg-tools"><button type="button" class="info-btn" data-info="${esc(L.info + " · " + L.citation)}">i</button><button type="button" class="icon-btn sm" data-off="${id}" title="Quitar capa">${ICONS.close}</button></div></header>
+      ${body}
+      <label class="opacity">Opacidad<input type="range" min="0" max="1" step="0.05" value="${S.opacity[id] ?? 1}" data-op="${id}"/></label>
+    </article>`);
+  }
+  const relCard = REL ? REL.legendCard() : "";
+  if (relCard) cards.unshift(relCard);
+  lg.innerHTML = cards.length ? `<div class="lg-title">${ICONS.layers} Leyenda</div>${cards.join("")}` : "";
+  lg.hidden = !cards.length;
+  if (relCard) REL.bindLegend(lg);
+  $$("[data-off]", lg).forEach((b) => b.addEventListener("click", () => disableLayer(b.dataset.off)));
+  $$("[data-op]", lg).forEach((r) => r.addEventListener("input", () => setOpacity(r.dataset.op, Number(r.value))));
+  $("#lg-metric", lg)?.addEventListener("change", (e) => { S.metric = e.target.value; updateChoropleth(); writeQuery(); renderLegend(); if (S.area.type === "pais") renderPanel(); });
+  $$("[data-chor]", lg).forEach((c) => c.addEventListener("change", () => {
+    const keys = new Set(chorKeysEffective());
+    if (c.checked) keys.add(c.dataset.chor); else keys.delete(c.dataset.chor);
+    if (!keys.size) { c.checked = true; toast("Debe quedar al menos una evidencia activa."); return; }
+    S.chorKeys = keys;
+    updateChoropleth(); writeQuery(); renderLegend();
+    if (S.area.type === "pais") renderPanel();
+    $("#legend .lg-ev")?.setAttribute("open", "");
+  }));
+}

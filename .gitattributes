@@ -1,0 +1,15 @@
+# =============================================================================
+# .gitattributes — cómo debe tratar Git y GitHub ciertos archivos
+# =============================================================================
+
+# Finales de línea: Windows usa CRLF y Linux/Mac usan LF. Esta línea evita que
+# Git marque todos los archivos como "modificados" solo por esa diferencia.
+* text=auto
+
+# Estadísticas de lenguajes de GitHub (la barra de colores del repositorio):
+# los datos generados y las librerías externas no son código tuyo, así que se
+# excluyen para que la barra refleje tu trabajo real en Python y JavaScript.
+docs/data/**                      linguist-generated
+docs/explorador/data/**           linguist-generated
+docs/explorador/vendor/**         linguist-vendored
+*.geojson                         linguist-generated

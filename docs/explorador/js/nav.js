@@ -1,0 +1,58 @@
+// Navegación compartida: lectura/escritura del hash y autocompletado.
+import { search } from "./store.js";
+import { esc, sciName } from "./ui.js";
+
+export function parseHash() {
+  const raw = location.hash.replace(/^#\/?/, "");
+  const [path, qs = ""] = raw.split("?");
+  const parts = path.split("/").filter(Boolean).map(decodeURIComponent);
+  return { route: parts[0] || "", args: parts.slice(1), query: Object.fromEntries(new URLSearchParams(qs)) };
+}
+
+export function setQuery(query, { replace = true } = {}) {
+  const { route, args } = parseHash();
+  const qs = new URLSearchParams(Object.entries(query).filter(([, v]) => v !== "" && v != null)).toString();
+  const url = `#/${[route, ...args].map(encodeURIComponent).join("/")}${qs ? `?${qs}` : ""}`;
+  if (replace) history.replaceState(null, "", url);
+  else location.hash = url;
+}
+
+// Autocompletado compartido (cabecera y portada)
+export function attachSuggest(input, box, { onPick } = {}) {
+  let items = [], sel = -1;
+  const TYPE = { sp: "Especie", syn: "Sinónimo", vern: "Nombre común", gen: "Género", fam: "Familia" };
+  const go = (it) => {
+    box.hidden = true;
+    if (onPick) onPick(it);
+    if (it.t === "fam") location.hash = `#/familia/${encodeURIComponent(it.label)}`;
+    else if (it.t === "gen") location.hash = `#/especies?genus=${encodeURIComponent(it.label)}`;
+    else location.hash = `#/taxon/${it.sp.id}`;
+    input.blur();
+  };
+  const draw = () => {
+    if (!items.length) { box.hidden = true; return; }
+    box.innerHTML = items.map((it, i) => `<button type="button" class="sg${i === sel ? " sel" : ""}" data-i="${i}">
+      <span class="sg-name">${it.t === "fam" || it.t === "gen" ? esc(it.label) : it.t === "vern" ? esc(it.label) : sciName(it.label)}</span>
+      <span class="sg-meta">${TYPE[it.t]}${it.sp && it.t !== "sp" ? ` → ${sciName(it.sp.name)}` : ""}${it.sp ? ` · ${esc(it.sp.family)}` : ""}</span></button>`).join("")
+      + `<button type="button" class="sg sg-all" data-all="1">Ver todos los resultados para «${esc(input.value)}»</button>`;
+    box.hidden = false;
+  };
+  input.addEventListener("input", () => { items = search(input.value, 10); sel = -1; draw(); });
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown") { sel = Math.min(items.length - 1, sel + 1); draw(); e.preventDefault(); }
+    else if (e.key === "ArrowUp") { sel = Math.max(-1, sel - 1); draw(); e.preventDefault(); }
+    else if (e.key === "Enter") {
+      if (sel >= 0 && items[sel]) go(items[sel]);
+      else if (input.value.trim()) { box.hidden = true; location.hash = `#/especies?q=${encodeURIComponent(input.value.trim())}`; input.blur(); }
+    } else if (e.key === "Escape") box.hidden = true;
+  });
+  box.addEventListener("mousedown", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    e.preventDefault();
+    if (b.dataset.all) { box.hidden = true; location.hash = `#/especies?q=${encodeURIComponent(input.value.trim())}`; return; }
+    go(items[Number(b.dataset.i)]);
+  });
+  input.addEventListener("blur", () => setTimeout(() => (box.hidden = true), 150));
+}
+

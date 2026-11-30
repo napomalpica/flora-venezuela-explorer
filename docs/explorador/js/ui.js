@@ -1,0 +1,131 @@
+// Utilidades de interfaz (sin dependencias).
+import { CONS } from "./config.js";
+
+const NF = new Intl.NumberFormat("es-VE");
+export const fmt = (n) => (n == null || Number.isNaN(n) ? "—" : NF.format(n));
+export const pct = (a, b) => (b ? `${((a / b) * 100).toLocaleString("es-VE", { maximumFractionDigits: 1 })} %` : "—");
+
+export function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+export function h(html) {
+  const t = document.createElement("template");
+  t.innerHTML = html.trim();
+  return t.content.firstElementChild;
+}
+
+export const $ = (sel, root = document) => root.querySelector(sel);
+export const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+
+export function toast(msg, ms = 3200) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.hidden = false;
+  clearTimeout(t._tm);
+  t._tm = setTimeout(() => (t.hidden = true), ms);
+}
+
+// Nombre científico: binomio en cursiva; marcadores infraespecíficos en redonda.
+export function sciName(name) {
+  const parts = String(name).split(" ");
+  return parts.map((p) => (/^(subsp\.|var\.|f\.|×|x)$/.test(p) ? esc(p) : `<i>${esc(p)}</i>`)).join(" ");
+}
+
+export function consBadge(code, scheme) {
+  const c = CONS[code] || CONS.NE;
+  const dark = ["EX", "EW", "ER", "CR", "EN"].includes(code);
+  return `<span class="cons-badge" style="background:${c.color};color:${dark ? "#fff" : "#222"}" title="${esc(scheme)}: ${esc(c.label)}">${esc(code)}</span>`;
+}
+
+export function evBadge(def, extra = "", title = "") {
+  const t = title || `${def.label} — ${def.desc || ""}`;
+  return `<span class="ev-badge${def.audit || def.inferred ? " ev-audit" : ""}" style="--c:${def.color}" title="${esc(t)}"><i></i>${esc(def.short)}${extra ? `<b>${esc(extra)}</b>` : ""}</span>`;
+}
+
+/** Barras horizontales. rows: [{label, value, color, key, sub}] */
+export function barList(rows, { total = null, clickable = false, active = null, max = null } = {}) {
+  const mx = max ?? Math.max(1, ...rows.map((r) => r.value));
+  return `<ul class="bars${clickable ? " clickable" : ""}">${rows.map((r) => {
+    const w = Math.max(0.5, (r.value / mx) * 100);
+    const on = active && active.has(r.key);
+    return `<li${clickable ? ` data-key="${esc(r.key)}" role="button" tabindex="0" aria-pressed="${on ? "true" : "false"}"` : ""} class="${on ? "on" : ""}">
+      <div class="bar-label"><span class="sw" style="background:${r.color || "#97bd3d"}"></span>${r.labelHtml || esc(r.label)}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${w}%;background:${r.color || "#97bd3d"}"></div></div>
+      <div class="bar-val">${fmt(r.value)}${total ? `<small>${pct(r.value, total)}</small>` : ""}${r.sub ? `<small>${r.sub}</small>` : ""}</div>
+    </li>`;
+  }).join("")}</ul>`;
+}
+
+/** Barra apilada 100 % (estatus, conservación). */
+export function stackBar(rows) {
+  const tot = rows.reduce((a, r) => a + r.value, 0) || 1;
+  return `<div class="stack">${rows.filter((r) => r.value > 0).map((r) =>
+    `<span style="width:${(r.value / tot) * 100}%;background:${r.color}" title="${esc(r.label)}: ${fmt(r.value)} (${pct(r.value, tot)})"></span>`).join("")}</div>
+  <ul class="stack-legend">${rows.map((r) => `<li><span class="sw" style="background:${r.color}"></span>${esc(r.label)} <b>${fmt(r.value)}</b></li>`).join("")}</ul>`;
+}
+
+export function widget(title, body, { info = "", id = "", tools = "" } = {}) {
+  return `<section class="widget"${id ? ` id="${id}"` : ""}>
+    <header><h3>${esc(title)}</h3><div class="w-tools">${tools}${info ? `<button class="info-btn" type="button" data-info="${esc(info)}" aria-label="Información">i</button>` : ""}</div></header>
+    <div class="w-body">${body}</div></section>`;
+}
+
+export function pager(page, pages) {
+  if (pages <= 1) return "";
+  const btn = (p, l, dis = false) => `<button type="button" data-page="${p}" ${dis ? "disabled" : ""}>${l}</button>`;
+  return `<div class="pager">${btn(page - 1, "‹ Anterior", page <= 1)}<span>Página ${fmt(page)} de ${fmt(pages)}</span>${btn(page + 1, "Siguiente ›", page >= pages)}</div>`;
+}
+
+export function downloadCSV(filename, header, rows) {
+  const q = (v) => {
+    const s = String(v ?? "");
+    return /[",;\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  };
+  const csv = "﻿" + [header, ...rows].map((r) => r.map(q).join(",")).join("\n");
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+
+export function slug(s) {
+  return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/gi, "_").toLowerCase();
+}
+
+// Popover de información (botones "i" estilo GFW)
+export function bindInfo(root) {
+  root.addEventListener("click", (e) => {
+    const b = e.target.closest(".info-btn");
+    if (!b) return;
+    e.stopPropagation();
+    $$(".info-pop").forEach((p) => p.remove());
+    const pop = h(`<div class="info-pop" role="dialog">${esc(b.dataset.info)}</div>`);
+    document.body.appendChild(pop);
+    const r = b.getBoundingClientRect();
+    const left = Math.min(window.innerWidth - 300, Math.max(8, r.left - 140));
+    pop.style.left = `${left}px`;
+    pop.style.top = `${r.bottom + 8 + window.scrollY}px`;
+    const close = () => { pop.remove(); document.removeEventListener("click", close); };
+    setTimeout(() => document.addEventListener("click", close), 0);
+  });
+}
+
+export const ICONS = {
+  leaf: '<svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15zm0 0l7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  eco: '<svg viewBox="0 0 24 24"><path d="M12 3l5 8h-3l4 6H6l4-6H7z M12 17v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+  shield: '<svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+  water: '<svg viewBox="0 0 24 24"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+  book: '<svg viewBox="0 0 24 24"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z M12 6v14" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+  polygon: '<svg viewBox="0 0 24 24"><path d="M5 7l7-4 7 5-2 10H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="5" cy="7" r="1.6" fill="currentColor"/><circle cx="12" cy="3" r="1.6" fill="currentColor"/><circle cx="19" cy="8" r="1.6" fill="currentColor"/><circle cx="17" cy="18" r="1.6" fill="currentColor"/><circle cx="7" cy="18" r="1.6" fill="currentColor"/></svg>',
+  upload: '<svg viewBox="0 0 24 24"><path d="M12 16V4m-5 5l5-5 5 5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  filter: '<svg viewBox="0 0 24 24"><path d="M4 5h16l-6 7v6l-4 2v-8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+  layers: '<svg viewBox="0 0 24 24"><path d="M12 4l9 5-9 5-9-5z M3 14l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+  close: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  mountain: '<svg viewBox="0 0 24 24"><path d="M2 20l7-12 4 6 3-4 6 10z M8.2 9.4l1.6 2.2 1.4-1.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+  basemap: '<svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+  download: '<svg viewBox="0 0 24 24"><path d="M12 4v11m-5-5l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+};

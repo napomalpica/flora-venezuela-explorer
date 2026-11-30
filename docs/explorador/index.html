@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Flora Vascular de Venezuela · Explorador</title>
+  <meta name="description" content="Explorador botánico y geoespacial de las plantas vasculares de Venezuela: taxonomía reconciliada con WCVP/POWO, conservación, ocurrencias georreferenciadas y bibliografía regional." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="vendor/maplibre-gl.css" />
+  <link rel="stylesheet" href="css/explorador.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/" aria-label="Inicio">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c6 5 9 10 9 15a9 9 0 0 1-18 0c0-5 3-10 9-15z" fill="#97bd3d"/><path d="M16 9v19M16 17l-4-3M16 21l5-4" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+      <span class="brand-text"><strong>Flora de Venezuela</strong><small>Plantas vasculares</small></span>
+    </a>
+    <nav class="mainnav" aria-label="Secciones">
+      <a href="#/mapa" data-nav="mapa">Mapa</a>
+      <a href="#/especies" data-nav="especies">Especies</a>
+      <a href="#/familias" data-nav="familias">Familias</a>
+      <a href="#/fuentes" data-nav="fuentes">Fuentes y método</a>
+    </nav>
+    <div class="top-search" role="search">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="global-search" type="search" placeholder="Buscar especie, sinónimo, género o familia" autocomplete="off" aria-label="Buscar" />
+      <div id="global-suggest" class="suggest" hidden></div>
+    </div>
+  </header>
+
+  <main id="view" tabindex="-1">
+    <div class="boot">
+      <div class="spinner"></div>
+      <p id="boot-msg">Cargando catálogo…</p>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="vendor/maplibre-gl.js"></script>
+  <script src="vendor/turf.min.js" defer></script>
+  <script src="vendor/jszip.min.js" defer></script>
+  <script src="vendor/shp.min.js" defer></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

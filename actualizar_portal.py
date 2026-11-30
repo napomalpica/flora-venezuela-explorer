@@ -1,0 +1,72 @@
+﻿# -*- coding: utf-8 -*-
+"""
+Orquestador maestro del Portal Web Flora de Venezuela.
+
+Uso desde la raíz del proyecto:
+  python actualizar_portal.py regionales   -> Polígonos, compilación, resúmenes y fichas
+  python actualizar_portal.py gis          -> Capa de ecosistemas y fichas GPS
+  python actualizar_portal.py base         -> GBIF, PteridoPortal, flora.json, GPS y fichas
+  python actualizar_portal.py servidor     -> Inicia el servidor local en http://localhost:8000
+"""
+
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+SCRIPTS = ROOT / "scripts"
+
+PIPELINES = {
+    "regionales": [
+        "asignar_poligonos_regionales.py",
+        "compilar_regionales.py",
+        "enriquecer_resumenes_regionales.py",
+        "generar_detalle_fichas.py",
+        "build_explorador_data.py",
+    ],
+    "gis": [
+        "actualizar_capa_ecosistemas.py",
+        "generar_detalle_fichas.py",
+        "build_explorador_data.py",
+    ],
+    "base": [
+        "procesar_gbif.py",
+        "procesar_pteridoportal.py",
+        "build_web_data.py",
+        "generar_ocurrencias_gps.py",
+        "generar_detalle_fichas.py",
+        "build_explorador_data.py",
+    ],
+}
+
+
+def run_step(script_name: str):
+    path = SCRIPTS / script_name
+    if not path.exists():
+        print(f"[AVISO] No se encontró {path}, se omite.")
+        return
+    print(f"\n>>> Ejecutando {script_name}...")
+    res = subprocess.run([sys.executable, str(path)], cwd=str(ROOT))
+    if res.returncode != 0:
+        print(f"\n[ERROR] Falló {script_name} (código {res.returncode}). Proceso detenido.")
+        sys.exit(res.returncode)
+
+
+def main():
+    if len(sys.argv) < 2 or sys.argv[1] not in (*PIPELINES.keys(), "servidor"):
+        print(__doc__)
+        sys.exit(0)
+
+    cmd = sys.argv[1]
+    if cmd == "servidor":
+        print("Iniciando servidor en http://localhost:8000 (Ctrl+C para detener)...")
+        subprocess.run([sys.executable, "-m", "http.server", "8000", "--directory", "docs"], cwd=str(ROOT))
+        return
+
+    for script in PIPELINES[cmd]:
+        run_step(script)
+    print(f"\n[OK] Flujo '{cmd}' completado.")
+
+
+if __name__ == "__main__":
+    main()

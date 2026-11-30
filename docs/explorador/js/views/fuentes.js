@@ -1,0 +1,114 @@
+// Fuentes, definiciones de evidencia y limitaciones conocidas (generado desde config + datos).
+import { DB, getEvidence, loadJSON, getPdfCitas, getObras } from "../store.js";
+import { EVIDENCE, LAYERS, STATES, REFS, refFull } from "../config.js";
+import { evidenceDef } from "../evidence.js";
+import { $, $$, esc, fmt, evBadge, downloadCSV, ICONS } from "../ui.js";
+
+export async function render(root) {
+  root.innerHTML = `<div class="page"><div class="panel-loading"><div class="spinner"></div></div></div>`;
+  const [ev, idx, pdfc, descIdx] = await Promise.all([getEvidence(), getObras(), getPdfCitas(), loadJSON("descripciones").catch(() => null)]);
+  const pdfRes = pdfc?.meta?.resumen || {};
+  const lowPdf = Object.entries(pdfRes).filter(([, r]) => r.especies_citadas && r.localizadas_en_pdf / r.especies_citadas < 0.5);
+  const noLoc = DB.species.filter((s) => !DB.locatedIds.has(s.id)).length;
+  const M = DB.meta;
+  const evCount = {};
+  for (const e of Object.values(ev.raw.species)) for (const k of Object.keys(e)) evCount[k] = (evCount[k] || 0) + 1;
+  const pairs = {};
+  for (const [, m] of ev.byState) for (const r of m.values()) for (const k of r.keys) pairs[k] = (pairs[k] || 0) + 1;
+  const srcCount = M.fuentes.map((_, i) => DB.species.filter((s) => s.src.includes(i)).length);
+  const obras = [...idx.values()].sort((a, b) => a.cita_completa.localeCompare(b.cita_completa, "es"));
+  const m = ev.raw.meta;
+
+  root.innerHTML = `<div class="page prose-page">
+    <header class="page-head"><h1>Fuentes y método</h1>
+      <p class="lead-sm">Este explorador integra varias fuentes sin fusionarlas. Cada dato conserva su origen para que cualquier conteo pueda auditarse.</p></header>
+
+    <nav class="toc">${[["taxonomia", "Base taxonómica"], ["evidencias", "Tipos de evidencia"], ["analizador", "Analizador de áreas"], ["fichas", "Descripciones e imágenes"], ["capas", "Capas geográficas"], ["obras", "Obras regionales"], ["referencias", "Referencias"], ["limitaciones", "Limitaciones conocidas"], ["pipeline", "Regenerar los datos"]].map(([id, l]) => `<a href="#" data-to="${id}">${l}</a>`).join("")}</nav>
+
+    <section id="taxonomia"><h2>Base taxonómica</h2>
+      <p>El catálogo contiene <strong>${fmt(DB.species.length)}</strong> especies aceptadas y <strong>${fmt(DB.synonyms.length)}</strong> sinónimos vinculados. Todos los nombres se reconciliaron con el World Checklist of Vascular Plants (WCVP; Govaerts et al. 2021), consultable en Plants of the World Online (POWO 2026); los sinónimos apuntan a su nombre aceptado y no duplican conteos.</p>
+      <table class="data-table"><thead><tr><th>Fuente nacional (flora.json → meta.fuentes)</th><th>Especies con registro</th></tr></thead><tbody>
+        ${M.fuentes.map((f, i) => `<tr><td>${evBadge(evidenceDef(`src${i}`))}</td><td>${fmt(srcCount[i])}</td></tr>`).join("")}
+      </tbody></table>
+      <p>Distribución por estado y altitud de referencia: Nuevo Catálogo de la Flora Vascular de Venezuela (Hokche et al. 2008). La altitud del Catálogo se toma de la hoja 1 del Excel base con las reglas de limpieza del pipeline del proyecto.</p>
+      <p>Conservación: Libro Rojo de la Flora Venezolana (Huérfano et al. 2020) y Lista Roja de la UICN (UICN 2026; conjunto de datos con fecha ${esc(M.iucn_version || "no indicada")}). Se presentan siempre por separado. Las referencias completas están en <a href="#" data-to="referencias">Referencias</a>.</p>
+      <p>Banderas del pipeline: reconciliación WCVP ${M.wcvp_reconciled ? "activa" : "inactiva"}; filtro neotropical GBIF ${M.gbif_neotropical_filter ? "activo" : "inactivo"}; veto de endemismo por POWO ${M.powo_veto_endemismo ? "activo" : "inactivo"}; enriquecimiento de estados por GPS ${M.gps_state_enrichment ? "activo" : "inactivo"}.</p>
+    </section>
+
+    <section id="evidencias"><h2>Tipos de evidencia de presencia</h2>
+      <p>Una especie puede tener varias evidencias en el mismo estado o polígono. Ninguna oculta a otra. Los nombres, colores y descripciones de esta tabla se generan desde la configuración (<code>js/config.js</code>) y los conteos desde <code>data/evidencia.json</code>.</p>
+      <table class="data-table"><thead><tr><th>Evidencia</th><th>Método</th><th>Ámbito</th><th>Especies</th><th>Pares especie‑estado</th></tr></thead><tbody>
+        ${EVIDENCE.map((e) => `<tr><td>${evBadge(e)}<p class="small">${esc(e.desc)}</p></td><td>${esc(e.method)}</td><td>${e.scopes.map(scopeLabel).join(", ")}</td><td>${evCount[e.key] != null ? fmt(evCount[e.key]) : "—"}</td><td>${pairs[e.key] != null ? fmt(pairs[e.key]) : "—"}</td></tr>`).join("")}
+      </tbody></table>
+      <p class="small muted">Archivos de origen: ${Object.entries(m.fuentes_archivo || {}).map(([k, v]) => `<code>${esc(k)}</code> ← ${esc(v)}`).join(" · ")}. Generado: ${esc(m.generado || "")}. Puntos GPS ubicados en algún estado: ${fmt(m.puntos_gps_en_estados)} de ${fmt(m.puntos_gps_total)}.</p>
+    </section>
+
+    <section id="analizador"><h2>Analizador de áreas</h2>
+      <p>En el mapa, el botón <b>Analizar</b> permite dibujar un polígono, subir un archivo (.kml, .kmz, .geojson, .gpx o shapefile en .zip) o elegir un estado, una unidad de paisaje, un área protegida o una cuenca. Se sigue la metodología del analizador del portal original, en cuatro niveles:</p>
+      <ol class="plain-ol">
+        <li><b>GPS dentro del polígono</b> (GBIF y PteridoPortal por separado).</li>
+        <li><b>Bibliografía regional</b>: obras cuya área de estudio se cruza con el polígono; obras sin polígono que cubren un estado del área con altitud compatible; y revisiones taxonómicas nacionales, desactivadas por defecto. Cada obra muestra la razón de su selección y puede activarse o desactivarse.</li>
+        <li><b>Estado completo</b>: si el área cubre ≥ 98 % de un estado, se suman sus registros estatales (Nuevo Catálogo, Hokche et al. 2008, y ejemplares de herbario con estado declarado).</li>
+        <li><b>Potencial según el Nuevo Catálogo</b>: si el área cubre solo parte de un estado, se proyectan las especies que el Catálogo registra en ese estado y cuyo rango de altitud <i>en el propio Catálogo</i> se solapa con el del área. Las que no tienen otro registro en el área quedan como potenciales. Es una lista de referencia, no presencia verificada.</li>
+      </ol>
+      <p class="small muted">Diferencias con el portal original: las fuentes no se fusionan (cada especie conserva todas sus evidencias); el nivel 3 usa la evidencia estatal desagregada en lugar de los estados consolidados; y las obras territoriales solo aportan las especies que la obra cita en estados del área. Las formaciones vegetales se estiman por muestreo regular de puntos.</p>
+    </section>
+
+    <section id="fichas"><h2>Descripciones e imágenes</h2>
+      <p><b>Descripciones.</b> La columna «Descripción General» del Excel base está vacía. Las descripciones proceden de Plants of the World Online (POWO 2026) y se muestran siempre con la obra original que cita POWO (p. ej., Flora do Brasil). ${descIdx ? `Integradas: ${fmt(descIdx.meta.con_descripcion)} especies con descripción de ${fmt(descIdx.meta.consultadas)} consultadas (${esc(descIdx.meta.generado)}).` : `<span class="note-inline">Aún no se han descargado: ejecute <code>python scripts/descargar_descripciones_powo.py</code>.</span>`}</p>
+      <p>Además, para cada especie se indica en qué página del PDF la tratan las monografías, sinopsis y floras venezolanas integradas (${fmt(Object.keys(pdfRes).length)} obras indexadas). Las páginas son las del archivo PDF, no la paginación impresa.</p>
+      <p><b>Imágenes.</b> Se consultan en vivo en GBIF al abrir una ficha, solo con licencias Creative Commons, mostrando autor, licencia y enlace al registro original. No se almacenan copias.</p>
+    </section>
+
+    <section id="capas"><h2>Capas geográficas</h2>
+      <ul class="plain">${LAYERS.map((l) => `<li><strong>${esc(l.label)}.</strong> ${esc(l.citation)}</li>`).join("")}</ul>
+    </section>
+
+    <section id="obras"><h2>Obras florísticas regionales (${fmt(obras.length)})</h2>
+      <p>Inventarios, catálogos y revisiones indexados en <code>regionales_index.json</code>. Cada cita se verificó contra el PDF de la obra (cabecera, portada o encabezado de página) y se cura en <code>data-curacion/citas_obras.csv</code>; pasa el cursor sobre ⓘ para ver de dónde se tomó. «En base» = nombres que coinciden con una especie aceptada del catálogo.</p>
+      <div class="results-tools"><button type="button" class="btn-ghost" id="obras-csv">${ICONS.download} Descargar tabla</button></div>
+      <div class="table-wrap"><table class="data-table obras"><thead><tr><th>Obra</th><th>Estados</th><th>En base</th><th>Nuevas para el portal</th><th>Polígono</th></tr></thead><tbody>
+        ${obras.map((o) => `<tr><td>${esc(o.cita_completa)}${o.cita_verificacion ? ` <span class="muted" title="Verificación: ${esc(o.cita_verificacion)}">ⓘ</span>` : o.cita_provisional ? ` <span class="note-inline">cita sin verificar</span>` : ""}${o.categoria ? ` <span class="muted">· ${esc(o.categoria)}</span>` : ""}${o.url ? ` <a href="${esc(o.url)}" target="_blank" rel="noopener">↗</a>` : ""}</td>
+          <td>${(o.estados || []).map((s) => esc(STATES[s] || s)).join(", ")}</td><td>${fmt(o.n_en_base)}</td><td>${fmt(o.n_nuevas_para_portal)}</td><td>${o.tiene_poligono ? `<a href="#/mapa?capas=estados,zonas">Sí</a>` : "No"}</td></tr>`).join("")}
+      </tbody></table></div>
+    </section>
+
+    <section id="referencias"><h2>Referencias</h2>
+      <p>Fuentes principales de datos, citadas en el texto como se indica entre paréntesis. Las obras regionales se listan en la sección anterior.</p>
+      <ul class="ref-list">${Object.keys(REFS).map((k) => [k, refFull(k, M)]).sort((a, b) => a[1].localeCompare(b[1], "es")).map(([k, r]) => `<li>${esc(r)} <span class="muted">— en el texto: ${esc(REFS[k].corta)}</span></li>`).join("")}</ul>
+    </section>
+
+    <section id="limitaciones"><h2>Limitaciones conocidas</h2>
+      <ol class="plain-ol">
+        <li><strong>Evidencia del Catálogo en <code>fichas_detalle.json</code>.</strong> En el portal anterior, el bloque <code>cat2008</code> se calculaba como estados consolidados menos los de GBIF/PteridoPortal (o todos, si el resto quedaba vacío), por lo que no reflejaba la distribución original del Catálogo. Este explorador no lo usa: reconstruye la evidencia del Catálogo desde <code>auditoria_taxonomia.csv</code>.</li>
+        <li><strong>Bibliografía de formaciones vegetales.</strong> <code>ecosistemas_flora.json</code> guarda la evidencia bibliográfica solo cuando no hay GPS en la misma formación (<code>b_full − g_set</code>). El contador «${esc(evidenceDef("ecob").short)}» es, por tanto, un mínimo.</li>
+        <li><strong>Residuo sin desglose.</strong> ${fmt(m.pares_residuo)} pares especie‑estado de la distribución consolidada no se explican por ninguna fuente desagregada (la mayoría en Dependencias Federales). Se muestran con la etiqueta de auditoría.</li>
+        <li><strong>Escala de las evidencias.</strong> El Catálogo, los ejemplares con estado declarado y la mayoría de la bibliografía se refieren a estados. En áreas protegidas y cuencas solo hay evidencia por coordenadas.</li>
+        <li><strong>Precisión de coordenadas.</strong> <code>ocurrencias_gps.json</code> redondea a 3 decimales (≈110 m); puntos en el límite entre dos polígonos pueden asignarse a uno u otro.</li>
+        <li><strong>Nombres comunes.</strong> Provienen de la UICN y pueden incluir nombres de otros países.</li>
+        <li><strong>Especies sin ubicación precisa.</strong> ${fmt(noLoc)} especies están registradas para Venezuela, pero ninguna fuente cargada les asigna un estado o una coordenada. Se listan con el filtro <a href="#/especies?ubic=no">«Sin ubicación precisa»</a>.</li>
+        <li><strong>Índice de páginas de los PDF.</strong> ${lowPdf.length ? `Cobertura baja (< 50 %) en: ${lowPdf.map(([o, r]) => `${esc(o)} (${r.localizadas_en_pdf}/${r.especies_citadas})`).join(", ")}; probablemente son PDF escaneados sin capa de texto.` : "Todas las obras tienen buena cobertura."}</li>
+        ${(() => { const inc = obras.filter((o) => (o.estados_sin_poligono || []).length); return inc.length ? `<li><strong>Polígonos de obras incompletos.</strong> En <code>zonas_regionales.geojson</code>, el polígono de estas obras no cubre todos los estados que declaran: ${inc.map((o) => `${esc(o.id_obra)} (falta ${o.estados_sin_poligono.map((x) => esc(STATES[x] || x)).join(", ")})`).join("; ")}. El analizador aplica en esos estados el criterio territorial y lo indica en la razón de selección; conviene corregir los polígonos.</li>` : ""; })()}
+        <li><strong>Términos de uso.</strong> Antes de publicar el sitio, conviene revisar los términos de reutilización de los textos de POWO; las imágenes de GBIF se muestran con la licencia y la autoría de cada registro.</li>
+        <li><strong>Año de la capa de cuencas.</strong> La capa procede del Geoportal de Provita, pero sus metadatos no indican el año de publicación.</li>
+      </ol>
+    </section>
+
+    <section id="pipeline"><h2>Regenerar los datos</h2>
+      <p>Desde la carpeta raíz del proyecto, después de ejecutar el pipeline habitual:</p>
+      <pre><code>python scripts/build_explorador_data.py        # evidencia, capas, WCVP, obras
+python scripts/indexar_pdfs_regionales.py      # páginas de cita en los PDF (requiere pymupdf)
+python scripts/descargar_descripciones_powo.py # descripciones de POWO (reanudable; varias horas)</code></pre>
+      <p>Para servir el sitio en local: <code>cd docs &amp;&amp; python -m http.server</code> y abrir <code>http://localhost:8000/explorador/</code>. Las citas de las obras se editan en <code>data-curacion/citas_obras.csv</code>; la correspondencia obra → PDF, en <code>data-curacion/obras_complemento.csv</code>. Las referencias de las fuentes principales están en <code>js/config.js</code> (REFS).</p>
+    </section>
+  </div>`;
+
+  $$(".toc a", root).forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); document.getElementById(a.dataset.to)?.scrollIntoView({ behavior: "smooth" }); }));
+  $("#obras-csv", root).addEventListener("click", () => downloadCSV("obras_regionales.csv",
+    ["id_obra", "cita_corta", "cita_completa", "verificacion_cita", "categoria", "estados", "n_en_base", "n_nuevas_para_portal", "tiene_poligono", "url"],
+    obras.map((o) => [o.id_obra, o.cita_corta, o.cita_completa, o.cita_verificacion || "", o.categoria, (o.estados || []).join(" "), o.n_en_base, o.n_nuevas_para_portal, o.tiene_poligono ? 1 : 0, o.url])));
+}
+
+function scopeLabel(s) {
+  return { estado: "Estado", anp: "Áreas protegidas", cuencas: "Cuencas", ecosistemas: "Formaciones", zonas: "Áreas de obras" }[s] || s;
+}

@@ -1,0 +1,455 @@
+"""
+Procesador Espacial de Ocurrencias GBIF para Flora Vascular de Venezuela (v2)
+=============================================================================
+Lee el archivo .zip en formato "Simple occurrence data" descargado de GBIF,
+cruza cada coordenada (lon, lat) contra la capa vectorial `altura_estados.geojson`
+(estados + franjas altitudinales DEM de 200 m) SIN requerir librerías GIS externas
+(solo Python estándar + numpy + pandas), aplica filtros de calidad espacial y
+detecta registros cultivados (LIVING_SPECIMEN, establishmentMeans MANAGED/CULTIVATED
+o localidades explícitas de cultivo/jardines botánicos).
+
+Salidas:
+  - data-fuentes/adicionales/gbif_herbario.csv  (para `build_web_data.py`)
+  - data-curacion/auditoria_gbif.csv            (resumen de control de calidad)
+
+Cita oficial de la descarga GBIF:
+  GBIF.org (22 November 2026) GBIF Occurrence Download https://doi.org/10.15468/dl.ap459n
+
+Desarrollado por Napoleón Hely Malpica Salazar
+"""
+
+import os
+import io
+import re
+import csv
+import sys
+import math
+import time
+import json
+import zipfile
+import unicodedata
+from collections import defaultdict, Counter
+import numpy as np
+import pandas as pd
+
+try:
+    csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
+except Exception:
+    pass
+
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+if not os.path.exists(os.path.join(BASE_DIR, "docs")) and os.path.exists(os.path.join(os.getcwd(), "docs")):
+    BASE_DIR = os.getcwd()
+
+DIR_FUENTES = os.path.join(BASE_DIR, "data-fuentes")
+DIR_ADICIONALES = os.path.join(DIR_FUENTES, "adicionales")
+DIR_CURACION = os.path.join(BASE_DIR, "data-curacion")
+
+CANDIDATOS_GEOJSON = [
+    os.path.join(BASE_DIR, "docs", "data", "altura_estados.geojson"),
+    os.path.join(BASE_DIR, "Altura y estados.geojson"),
+    "docs/data/altura_estados.geojson",
+    "Altura y estados.geojson",
+]
+
+# Parámetros de control de calidad espacial
+MAX_UNCERTAINTY_ALT_M = 5000.0
+MAX_UNCERTAINTY_STATE_M = 20000.0
+MAX_ELEV_DEM_DIFF_M = 800.0
+CELL_DEG = 0.25
+
+RANKS_VALIDOS = {"SPECIES", "SUBSPECIES", "VARIETY", "FORM"}
+BASIS_LABELS = {
+    "PRESERVED_SPECIMEN": "GBIF (Herbario)",
+    "LIVING_SPECIMEN": "GBIF (Herbario)",
+    "HUMAN_OBSERVATION": "GBIF (Observaciones)",
+    "MATERIAL_SAMPLE": "GBIF (Herbario)",
+    "OBSERVATION": "GBIF (Observaciones)",
+}
+
+CULT_LOC_RE = re.compile(
+    r"\b(?:jard[ií]n\s+bot[aá]nico|botanical\s+garden|cultivad[ao]s?|cultivated|vivero|invernadero|greenhouse|arboretum|huerto)\b",
+    re.IGNORECASE,
+)
+
+
+def localizar_zip_gbif():
+    prioritarios = [
+        os.path.join(DIR_FUENTES, "gbif_venezuela.zip"),
+        os.path.join(BASE_DIR, "gbif_venezuela.zip"),
+    ]
+    for p in prioritarios:
+        if os.path.exists(p):
+            return p
+
+    if os.path.isdir(DIR_FUENTES):
+        zips = [
+            os.path.join(DIR_FUENTES, f)
+            for f in sorted(os.listdir(DIR_FUENTES))
+            if f.lower().endswith(".zip") and "wcvp" not in f.lower() and "iucn" not in f.lower()
+        ]
+        if zips:
+            return zips[0]
+    return None
+
+
+def mapear_sigla_estado(raw_id, raw_name=""):
+    """Sigla del Nuevo Catálogo (2008) para un polígono de altura_estados.geojson.
+
+    El NOMBRE tiene prioridad sobre el `id`: la capa asigna id "DF" tanto a
+    Distrito Capital como a Dependencias Federales, y "VA" a La Guaira.
+      Dependencias Federales           -> DE
+      Distrito Capital, La Guaira/Vargas -> DF (antiguo Distrito Federal del Catálogo)
+    """
+    n = unicodedata.normalize("NFD", str(raw_name or "")).encode("ascii", "ignore").decode().upper()
+    if "DEPENDENCIAS" in n:
+        return "DE"
+    if "VARGAS" in n or "GUAIRA" in n or "DISTRITO" in n:
+        return "DF"
+    s = str(raw_id or "").strip().upper()
+    if s in ("VA", "DC", "LG"):
+        return "DF"
+    if len(s) == 2 and s.isalpha():
+        return s
+    return s
+
+
+def contar_decimales(raw_str):
+    s = str(raw_str or "").strip()
+    if "." not in s:
+        return 0
+    dec = s.split(".", 1)[1].rstrip("0")
+    return len(dec)
+
+
+class IndiceEspacialDEM:
+    """Índice espacial rápido en cuadrícula sobre `altura_estados.geojson`."""
+
+    def __init__(self, ruta_geojson):
+        t0 = time.time()
+        print(f"Cargando capa vectorial de estados y altitudes: {ruta_geojson}")
+        with open(ruta_geojson, "r", encoding="utf-8") as f:
+            gj = json.load(f)
+
+        has_zero = any(
+            feat.get("properties", {}).get("DN") == 0
+            for feat in gj.get("features", [])
+        )
+
+        self.polys = []
+        self.grid = defaultdict(list)
+
+        for feat in gj.get("features", []):
+            p = feat.get("properties", {})
+            sig = mapear_sigla_estado(p.get("id") or p.get("sigla"), p.get("name") or p.get("nombre"))
+            if not sig:
+                continue
+            dn_raw = p.get("DN", p.get("DM", 0))
+            try:
+                dn = int(float(dn_raw))
+            except (TypeError, ValueError):
+                dn = 0
+
+            if has_zero:
+                alt_min = max(0, dn)
+                alt_max = 5000 if dn >= 4600 else dn + 200
+            else:
+                alt_min = max(0, dn - 200)
+                alt_max = 5000 if dn >= 4600 else max(200, dn)
+
+            geom = feat.get("geometry") or {}
+            gtype = geom.get("type")
+            coords = geom.get("coordinates") or []
+            poly_list = [coords] if gtype == "Polygon" else (coords if gtype == "MultiPolygon" else [])
+
+            for rings in poly_list:
+                if not rings:
+                    continue
+                ext = np.asarray(rings[0], dtype=np.float64)
+                if ext.ndim != 2 or len(ext) < 3:
+                    continue
+                minx, miny = float(ext[:, 0].min()), float(ext[:, 1].min())
+                maxx, maxy = float(ext[:, 0].max()), float(ext[:, 1].max())
+                holes = [
+                    np.asarray(h, dtype=np.float64)
+                    for h in rings[1:]
+                    if len(h) >= 3
+                ]
+                idx = len(self.polys)
+                self.polys.append((sig, alt_min, alt_max, minx, miny, maxx, maxy, ext, holes))
+
+                ix0, ix1 = int(math.floor(minx / CELL_DEG)), int(math.floor(maxx / CELL_DEG))
+                iy0, iy1 = int(math.floor(miny / CELL_DEG)), int(math.floor(maxy / CELL_DEG))
+                for ix in range(ix0, ix1 + 1):
+                    for iy in range(iy0, iy1 + 1):
+                        self.grid[(ix, iy)].append(idx)
+
+        print(
+            f"  Índice espacial listo: {len(self.polys):,} polígonos en "
+            f"{len(self.grid):,} celdas ({time.time() - t0:.1f} s)."
+        )
+
+    @staticmethod
+    def _en_anillo(x, y, ring):
+        x1 = ring[:-1, 0]
+        y1 = ring[:-1, 1]
+        x2 = ring[1:, 0]
+        y2 = ring[1:, 1]
+        cond = (y1 > y) != (y2 > y)
+        if not np.any(cond):
+            return False
+        x1c, y1c, x2c, y2c = x1[cond], y1[cond], x2[cond], y2[cond]
+        x_int = x1c + (y - y1c) * (x2c - x1c) / (y2c - y1c)
+        return bool(np.count_nonzero(x < x_int) & 1)
+
+    def ubicar(self, lon, lat):
+        cands = self.grid.get((int(math.floor(lon / CELL_DEG)), int(math.floor(lat / CELL_DEG))))
+        if not cands:
+            return None
+        for idx in cands:
+            sig, amin, amax, minx, miny, maxx, maxy, ext, holes = self.polys[idx]
+            if lon < minx or lon > maxx or lat < miny or lat > maxy:
+                continue
+            if self._en_anillo(lon, lat, ext):
+                en_hueco = False
+                for h in holes:
+                    if self._en_anillo(lon, lat, h):
+                        en_hueco = True
+                        break
+                if not en_hueco:
+                    return (sig, amin, amax)
+        return None
+
+
+def procesar_gbif():
+    t_inicio = time.time()
+    ruta_zip = localizar_zip_gbif()
+    if not ruta_zip:
+        raise FileNotFoundError(
+            "No se encontró el archivo .zip de GBIF en 'data-fuentes/'. "
+            "Descarga 'Simple occurrence data' de GBIF y guárdalo como 'data-fuentes/gbif_venezuela.zip'."
+        )
+
+    ruta_gj = next((p for p in CANDIDATOS_GEOJSON if os.path.exists(p)), None)
+    if not ruta_gj:
+        raise FileNotFoundError("No se encontró 'docs/data/altura_estados.geojson'.")
+
+    indice = IndiceEspacialDEM(ruta_gj)
+
+    print(f"Leyendo ocurrencias GBIF desde: {ruta_zip}")
+    stats = Counter()
+    agregado = {}
+    cache_coords = {}
+
+    with zipfile.ZipFile(ruta_zip, "r") as zf:
+        csv_names = [n for n in zf.namelist() if n.lower().endswith((".csv", ".txt", ".tsv"))]
+        if not csv_names:
+            raise ValueError("El archivo .zip de GBIF no contiene ningún CSV/TSV.")
+        target_csv = csv_names[0]
+        print(f"  Archivo interno detectado: {target_csv}")
+
+        with zf.open(target_csv) as raw:
+            text_stream = io.TextIOWrapper(raw, encoding="utf-8", errors="ignore", newline="")
+            reader = csv.DictReader(text_stream, delimiter="\t", quoting=csv.QUOTE_NONE)
+
+            for row in reader:
+                stats["filas_totales"] += 1
+
+                occ_st = (row.get("occurrenceStatus") or "PRESENT").strip().upper()
+                if occ_st == "ABSENT":
+                    stats["descartadas_absent"] += 1
+                    continue
+
+                basis = (row.get("basisOfRecord") or "").strip().upper()
+                if basis == "FOSSIL_SPECIMEN":
+                    stats["descartadas_fosil"] += 1
+                    continue
+                fuente = BASIS_LABELS.get(basis, "GBIF (Herbario)")
+
+                # Detectar especímenes cultivados en GBIF (en vez de descartar LIVING_SPECIMEN)
+                est_means = (row.get("establishmentMeans") or "").strip().upper()
+                loc_txt = (row.get("locality") or "").strip()
+                es_cult_row = (
+                    basis == "LIVING_SPECIMEN"
+                    or est_means in ("MANAGED", "CULTIVATED")
+                    or bool(loc_txt and CULT_LOC_RE.search(loc_txt))
+                )
+
+                rank = (row.get("taxonRank") or "").strip().upper()
+                if rank and rank not in RANKS_VALIDOS:
+                    stats["descartadas_sin_especie"] += 1
+                    continue
+
+                sp_name = (row.get("species") or "").strip().strip('"')
+                if not sp_name or " " not in sp_name:
+                    stats["descartadas_sin_especie"] += 1
+                    continue
+
+                fam_name = (row.get("family") or "").strip().strip('"').upper()
+                lat_raw = (row.get("decimalLatitude") or "").strip()
+                lon_raw = (row.get("decimalLongitude") or "").strip()
+
+                try:
+                    lat = float(lat_raw)
+                    lon = float(lon_raw)
+                except (ValueError, TypeError):
+                    stats["descartadas_sin_coords"] += 1
+                    continue
+
+                if not (-90 <= lat <= 90 and -180 <= lon <= 180) or (lat == 0.0 and lon == 0.0):
+                    stats["descartadas_sin_coords"] += 1
+                    continue
+
+                unc_raw = (row.get("coordinateUncertaintyInMeters") or "").strip()
+                unc = None
+                if unc_raw:
+                    try:
+                        unc = float(unc_raw)
+                    except ValueError:
+                        unc = None
+
+                elev_raw = (row.get("elevation") or "").strip()
+                elev_label = None
+                if elev_raw:
+                    try:
+                        ev = float(elev_raw)
+                        if 0.0 <= ev <= 5050.0:
+                            elev_label = int(round(ev))
+                    except ValueError:
+                        elev_label = None
+
+                coord_key = (round(lon, 4), round(lat, 4))
+                if coord_key in cache_coords:
+                    ubic = cache_coords[coord_key]
+                else:
+                    ubic = indice.ubicar(lon, lat)
+                    cache_coords[coord_key] = ubic
+
+                if ubic is None:
+                    stats["fuera_de_poligonos_ve"] += 1
+                    continue
+
+                sigla, dem_min, dem_max = ubic
+                dem_mid = 0.5 * (dem_min + dem_max)
+
+                estado_ok = (unc is None) or (unc <= MAX_UNCERTAINTY_STATE_M)
+                prec_ok = contar_decimales(lat_raw) >= 2 and contar_decimales(lon_raw) >= 2
+                alt_unc_ok = (unc is None) or (unc <= MAX_UNCERTAINTY_ALT_M)
+
+                alt_min_usar = None
+                alt_max_usar = None
+
+                if elev_label is not None:
+                    if abs(elev_label - dem_mid) <= MAX_ELEV_DEM_DIFF_M:
+                        alt_min_usar = elev_label
+                        alt_max_usar = elev_label
+                        stats["altitud_etiqueta_validada"] += 1
+                    else:
+                        stats["descartadas_discordancia_dem"] += 1
+                        continue
+                elif alt_unc_ok and prec_ok:
+                    alt_min_usar = dem_min
+                    alt_max_usar = dem_max
+                    stats["altitud_desde_dem"] += 1
+                else:
+                    stats["sin_altitud_por_baja_precision"] += 1
+
+                if not estado_ok and alt_min_usar is None:
+                    stats["descartadas_alta_incertidumbre"] += 1
+                    continue
+
+                key = (fuente, sp_name)
+                if key not in agregado:
+                    agregado[key] = {
+                        "nombre": sp_name,
+                        "familia": fam_name,
+                        "fuente": fuente,
+                        "estados_wild": set(),
+                        "alts_min_wild": [],
+                        "alts_max_wild": [],
+                        "estados_cult": set(),
+                        "alts_min_cult": [],
+                        "alts_max_cult": [],
+                        "n_wild": 0,
+                        "n_cult": 0,
+                    }
+                ent = agregado[key]
+                if not ent["familia"] and fam_name:
+                    ent["familia"] = fam_name
+
+                if es_cult_row:
+                    ent["n_cult"] += 1
+                    if estado_ok:
+                        ent["estados_cult"].add(sigla)
+                    if alt_min_usar is not None and alt_max_usar is not None:
+                        ent["alts_min_cult"].append(alt_min_usar)
+                        ent["alts_max_cult"].append(alt_max_usar)
+                    stats["registros_cultivados_gbif"] += 1
+                else:
+                    ent["n_wild"] += 1
+                    if estado_ok:
+                        ent["estados_wild"].add(sigla)
+                    if alt_min_usar is not None and alt_max_usar is not None:
+                        ent["alts_min_wild"].append(alt_min_usar)
+                        ent["alts_max_wild"].append(alt_max_usar)
+
+                stats["registros_aceptados"] += 1
+
+    os.makedirs(DIR_ADICIONALES, exist_ok=True)
+    os.makedirs(DIR_CURACION, exist_ok=True)
+
+    filas_salida = []
+    for (fuente, sp_name), ent in sorted(agregado.items()):
+        # Si hay registros silvestres, usamos las cotas/estados silvestres para no contaminar con parques/jardines.
+        # Si TODOS los registros de GBIF son cultivados, exportamos la especie etiquetada como "Cultivada".
+        if ent["n_wild"] > 0:
+            ests = sorted(ent["estados_wild"])
+            amn = min(ent["alts_min_wild"]) if ent["alts_min_wild"] else ""
+            amx = max(ent["alts_max_wild"]) if ent["alts_max_wild"] else ""
+            estatus_origen = ""
+            n_alt = len(ent["alts_min_wild"])
+        else:
+            ests = sorted(ent["estados_cult"])
+            amn = min(ent["alts_min_cult"]) if ent["alts_min_cult"] else ""
+            amx = max(ent["alts_max_cult"]) if ent["alts_max_cult"] else ""
+            estatus_origen = "Cultivada"
+            n_alt = len(ent["alts_min_cult"])
+
+        filas_salida.append({
+            "nombre": ent["nombre"],
+            "familia": ent["familia"],
+            "estados": " ".join(ests),
+            "alt_min": amn,
+            "alt_max": amx,
+            "fuente": ent["fuente"],
+            "estatus_origen": estatus_origen,
+            "registros_gbif": ent["n_wild"] + ent["n_cult"],
+            "registros_con_alt": n_alt,
+        })
+
+    df_out = pd.DataFrame(filas_salida)
+    ruta_salida = os.path.join(DIR_ADICIONALES, "gbif_herbario.csv")
+    df_out.to_csv(ruta_salida, index=False, encoding="utf-8-sig")
+
+    aud_df = pd.DataFrame([{"metrica": k, "valor": v} for k, v in stats.items()])
+    ruta_aud = os.path.join(DIR_CURACION, "auditoria_gbif.csv")
+    aud_df.to_csv(ruta_aud, index=False, encoding="utf-8-sig")
+
+    print("\n================ RESUMEN PROCESAMIENTO GBIF (v2) ================")
+    print(f"Tiempo total: {time.time() - t_inicio:.1f} s | Coordenadas únicas evaluadas: {len(cache_coords):,}")
+    for k, v in stats.items():
+        print(f"  - {k:34s}: {v:,}")
+    print(f"Especies únicas exportadas (antes de reconciliar con POWO): {len(df_out):,}")
+    if len(df_out):
+        con_est = int((df_out["estados"].astype(str).str.len() > 0).sum())
+        con_alt = int((df_out["alt_min"].astype(str).str.len() > 0).sum())
+        solo_cult = int((df_out["estatus_origen"] == "Cultivada").sum())
+        print(f"  - Con al menos 1 estado asignado : {con_est:,}")
+        print(f"  - Con rango altitudinal validado : {con_alt:,}")
+        print(f"  - Marcadas solo como Cultivadas  : {solo_cult:,}")
+    print(f"Archivo listo para compilar: {ruta_salida}")
+    print("Siguiente paso: ejecuta `python scripts/build_web_data.py` para fusionar con el portal.")
+
+
+if __name__ == "__main__":
+    procesar_gbif()

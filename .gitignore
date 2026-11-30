@@ -1,0 +1,69 @@
+# =============================================================================
+# .gitignore — Explorador de la Flora Vascular de Venezuela
+# -----------------------------------------------------------------------------
+# Este archivo le dice a Git qué archivos NO debe guardar ni subir a GitHub.
+# Cada bloque explica el motivo. Regla general:
+#   SÍ se sube  -> el código (Python, JS, CSS, HTML), la curación manual y los
+#                  datos procesados que la web necesita para funcionar.
+#   NO se sube  -> datos originales de terceros (tienen sus propias licencias),
+#                  PDFs con derechos de autor, archivos pesados y temporales.
+# Los datos originales se describen en el README (sección "Cómo reproducir"),
+# para que cualquiera pueda descargarlos de su fuente oficial.
+# =============================================================================
+
+
+# --- 1. Datos originales descargados de terceros -----------------------------
+# GBIF, PteridoPortal, WCVP (Kew) e IUCN se descargan desde sus portales
+# oficiales. Pesan mucho (hasta 88 MB por archivo; GitHub rechaza > 100 MB)
+# y cada fuente tiene sus propios términos de uso y redistribución.
+data-wcvp/
+data-iucn/
+
+# data-fuentes/ contiene datos crudos, PDFs de bibliografía y capas GIS de
+# terceros. Se ignora TODO su contenido, EXCEPTO las tablas de especies que
+# transcribiste a mano desde la bibliografía regional (trabajo propio).
+data-fuentes/*
+!data-fuentes/regionales/
+data-fuentes/regionales/*
+!data-fuentes/regionales/csv/
+!data-fuentes/regionales/catalogo_obras.csv
+
+
+# --- 2. Publicaciones con derechos de autor ----------------------------------
+# PDFs de artículos, monografías y libros. Se citan en el portal, pero no se
+# redistribuyen.
+biblioteca_referencia/
+*.pdf
+*.PDF
+
+
+# --- 3. Copias de seguridad y versiones antiguas -----------------------------
+# Con Git ya no hacen falta: el historial guarda cada versión anterior.
+docs/_backup_*/
+*.bak
+*.zip
+Claude outputs/
+
+
+# --- 4. Cachés y archivos temporales -----------------------------------------
+# Se regeneran solos; no aportan nada al repositorio.
+__pycache__/
+*.py[cod]
+data-curacion/powo_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+
+# --- 5. Archivos del sistema y de editores -----------------------------------
+Thumbs.db
+desktop.ini
+.DS_Store
+~$*
+*.tmp
+.vscode/
+.idea/
+
+# DEM original (pesado; vive fuera del repositorio o aquí, sin versionar)
+data-fuentes/gis/dem/

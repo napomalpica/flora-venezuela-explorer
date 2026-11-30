@@ -1,0 +1,255 @@
+// =============================================================================
+// Carga perezosa y decodificación de datos. Cada recurso se pide una sola vez.
+// El esquema posicional de flora.json está documentado en
+// scripts/build_web_data.py (species_payload) y se decodifica aquí en un único
+// lugar para mantener la coherencia Python ↔ JS.
+// =============================================================================
+import { PATHS, THREAT_LR, THREAT_IUCN, STATES, NATIONAL_SOURCES, STATE_LIST_KEYS } from "./config.js";
+
+const cache = new Map();
+
+export function loadJSON(key, path = PATHS[key]) {
+  if (!cache.has(key)) {
+    cache.set(key, fetch(encodeURI(path)).then((r) => {
+      if (!r.ok) throw new Error(`No se pudo cargar ${path} (${r.status})`);
+      return r.json();
+    }).catch((err) => { cache.delete(key); throw err; }));
+  }
+  return cache.get(key);
+}
+
+export const DB = {
+  meta: null,
+  species: [],          // objetos decodificados
+  byId: new Map(),
+  synonyms: [],
+  genera: new Map(),    // genus -> [sp]
+  families: new Map(),  // family -> [sp]
+  searchIndex: [],      // [{k: texto normalizado, t: tipo, sp, label}]
+  ready: false,
+};
+
+export const norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+
+export async function initCore(onMsg = () => {}) {
+  onMsg("Cargando catálogo taxonómico…");
+  const json = await loadJSON("flora");
+  const M = json.meta;
+  // Etiquetas de fuentes nacionales: se conserva la original del pipeline
+  // (fuentesRaw, clave estable) y se muestra la forma citada (config.NATIONAL_SOURCES).
+  M.fuentesRaw = (M.fuentes || []).slice();
+  M.fuentes = M.fuentesRaw.map((l) => NATIONAL_SOURCES[l]?.label || l);
+  DB.meta = M;
+  DB.species = json.species.map((a) => {
+    const lr = a[7] || "NE";
+    const iu = a[9] || "NE";
+    const sp = {
+      id: a[0],
+      family: M.familias[a[1]],
+      genus: a[2],
+      name: a[3],
+      habit: M.habitos[a[4]],
+      habitIdx: a[4],
+      endCat: a[5] === 1,
+      endLr: a[6] === 1,
+      lr, lrExtra: a[8] || "",
+      iu, iuAcc: a[10] || "", iuTipo: a[11] || "", iuUrl: a[12] || "",
+      altMin: a[13], altMax: a[14],
+      states: Array.isArray(a[15]) ? a[15] : [],
+      note: a[16] || "",
+      cladeIdx: a[17] ?? 0,
+      clade: M.clados[a[17] ?? 0],
+      vern: a[18] || "",
+      powoId: a[19] || "",
+      src: Array.isArray(a[20]) ? a[20] : [],
+      endPowo: a[21] === 1,
+      synCount: a[22] || 0,
+      bio: Number(a[23] ?? 1),
+      lrTrace: a[24] || "",
+      synonyms: [],
+    };
+    sp.endemic = sp.bio === 0;
+    sp.lrThreat = THREAT_LR.includes(lr);
+    sp.iuThreat = THREAT_IUCN.includes(iu);
+    return sp;
+  });
+  for (const sp of DB.species) {
+    DB.byId.set(sp.id, sp);
+    if (!DB.genera.has(sp.genus)) DB.genera.set(sp.genus, []);
+    DB.genera.get(sp.genus).push(sp);
+    if (!DB.families.has(sp.family)) DB.families.set(sp.family, []);
+    DB.families.get(sp.family).push(sp);
+  }
+  DB.synonyms = (json.synonyms || []).map((a) => ({
+    name: a[0], accId: a[1], status: a[2] || "Sinónimo", src: a[3] || [], origFamily: a[4] || "",
+  }));
+  for (const s of DB.synonyms) {
+    const p = DB.byId.get(s.accId);
+    if (p) p.synonyms.push(s);
+  }
+  buildSearchIndex();
+  DB.ready = true;
+  return DB;
+}
+
+function buildSearchIndex() {
+  const idx = [];
+  // Familias y géneros primero: el recorrido de búsqueda se corta al llenar el cupo.
+  for (const f of DB.families.keys()) idx.push({ k: norm(f), t: "fam", label: f });
+  for (const g of DB.genera.keys()) idx.push({ k: norm(g), t: "gen", label: g });
+  for (const sp of DB.species) {
+    idx.push({ k: norm(sp.name), t: "sp", sp, label: sp.name });
+    if (sp.vern) {
+      for (const v of sp.vern.split(/[,;]/)) {
+        const vv = v.trim();
+        if (vv) idx.push({ k: norm(vv), t: "vern", sp, label: vv });
+      }
+    }
+  }
+  for (const s of DB.synonyms) {
+    const sp = DB.byId.get(s.accId);
+    if (sp) idx.push({ k: norm(s.name), t: "syn", sp, label: s.name });
+  }
+  DB.searchIndex = idx;
+}
+
+export function search(q, limit = 12) {
+  const nq = norm(q);
+  if (nq.length < 2) return [];
+  const starts = [], contains = [];
+  for (const e of DB.searchIndex) {
+    const i = e.k.indexOf(nq);
+    if (i === 0) starts.push(e);
+    else if (i > 0) contains.push(e);
+    if (starts.length >= limit * 3) break;
+  }
+  const rank = { fam: 0, gen: 1, sp: 2, syn: 3, vern: 4 };
+  starts.sort((a, b) => rank[a.t] - rank[b.t] || a.k.length - b.k.length);
+  return starts.concat(contains).slice(0, limit);
+}
+
+// -- Recursos secundarios (perezosos) ----------------------------------------
+let evidenceDB = null;
+export async function getEvidence() {
+  if (evidenceDB) return evidenceDB;
+  const ev = await loadJSON("evidencia");
+  // Índices: por estado -> Map(sp -> {keys:Set, gg, gp, reg:[obra]})
+  const byState = new Map(Object.keys(STATES).map((s) => [s, new Map()]));
+  const byObra = new Map();
+  const touch = (st, sp) => {
+    if (!byState.has(st)) byState.set(st, new Map());
+    const m = byState.get(st);
+    if (!m.has(sp)) m.set(sp, { keys: new Set(), n: {}, obras: [] });
+    return m.get(sp);
+  };
+  for (const [sid, e] of Object.entries(ev.species)) {
+    const sp = Number(sid);
+    for (const k of STATE_LIST_KEYS) for (const st of e[k] || []) touch(st, sp).keys.add(k);
+    for (const k of ["gg", "gp"]) for (const [st, n] of Object.entries(e[k] || {})) {
+      const r = touch(st, sp); r.keys.add(k); r.n[k] = (r.n[k] || 0) + n;
+    }
+    for (const [obra, sts] of e.reg || []) {
+      if (!byObra.has(obra)) byObra.set(obra, new Set());
+      byObra.get(obra).add(sp);
+      for (const st of sts) { const r = touch(st, sp); r.keys.add("reg"); r.obras.push(obra); }
+    }
+  }
+  // Especies con alguna ubicación subnacional (estado o coordenada) en cualquier fuente
+  DB.locatedIds = new Set();
+  for (const [, m] of byState) for (const sp of m.keys()) DB.locatedIds.add(sp);
+  evidenceDB = { raw: ev, byState, byObra };
+  return evidenceDB;
+}
+
+export async function getObras() {
+  // data/obras.json = regionales_index.json + correcciones curadas (pipeline del explorador)
+  const idx = await loadJSON("obras").catch(() => loadJSON("regIndex"));
+  const map = new Map();
+  for (const o of idx.obras || []) {
+    // cita_corta / cita_completa vienen verificadas de data-curacion/citas_obras.csv.
+    // Si faltaran (índice antiguo), se construye una forma provisional y se marca.
+    if (!o.cita_corta) { o.cita_corta = `${o.autores} (${o.anio})`; o.cita_provisional = true; }
+    if (!o.cita_completa) o.cita_completa = `${o.autores}. ${o.anio}. ${o.titulo}.`;
+    map.set(o.id_obra, o);
+  }
+  return map;
+}
+
+export async function getGpsPoints() {
+  const g = await loadJSON("gps");
+  return g;
+}
+
+export async function getPdfCitas() { return loadJSON("pdfCitas").catch(() => null); }
+export async function getWcvp() { return loadJSON("wcvp"); }
+export async function getFichas() { return loadJSON("fichas"); }
+export async function getAreasGps() { return loadJSON("areasGps"); }
+export async function getEcoFlora() {
+  const e = await loadJSON("ecoFlora");
+  if (!e._bySp) {
+    e._bySp = new Map(e.speciesEco.map(([sp, g, b]) => [sp, { g, b }]));
+  }
+  return e;
+}
+
+// -- Filtros taxonómicos globales --------------------------------------------
+export const FILTER_DEFAULTS = () => ({
+  q: "", family: "", genus: "", clade: "", habit: "", bio: "", lr: "", iu: "", src: "", threat: "", ubic: "",
+});
+
+// Los filtros admiten VARIOS valores separados por comas (selección múltiple):
+// dentro de un mismo filtro se combinan con «o»; entre filtros distintos, con «y».
+export const multi = (v) => (v === "" || v == null ? null : new Set(String(v).split(",").filter((x) => x !== "")));
+export const toggleValue = (cur, val) => {
+  const s = multi(cur) || new Set();
+  if (s.has(val)) s.delete(val); else s.add(val);
+  return [...s].join(",");
+};
+
+/** ¿La especie cumple un valor concreto de un filtro? (para contar opciones) */
+export function matchOne(key, v, sp) {
+  switch (key) {
+    case "family": return sp.family === v;
+    case "genus": return sp.genus === v;
+    case "clade": return String(sp.cladeIdx) === v;
+    case "habit": return String(sp.habitIdx) === v;
+    case "bio": return String(sp.bio) === v;
+    case "lr": return sp.lr === v;
+    case "iu": return sp.iu === v;
+    case "src": return sp.src.includes(Number(v));
+    case "threat": return v === "lr" ? sp.lrThreat : v === "iu" ? sp.iuThreat : sp.lrThreat || sp.iuThreat;
+    case "ubic": return DB.locatedIds ? (v === "si") === DB.locatedIds.has(sp.id) : true;
+    default: return false;
+  }
+}
+
+export function applyFilters(f, list = DB.species) {
+  const q = norm(f.q);
+  const synHit = q ? new Set(DB.synonyms.filter((s) => norm(s.name).includes(q)).map((s) => s.accId)) : null;
+  const fam = multi(f.family), gen = multi(f.genus), cla = multi(f.clade), hab = multi(f.habit), bio = multi(f.bio);
+  const lr = multi(f.lr), iu = multi(f.iu), src = multi(f.src), thr = multi(f.threat), ubic = multi(f.ubic);
+  return list.filter((sp) => {
+    if (fam && !fam.has(sp.family)) return false;
+    if (gen && !gen.has(sp.genus)) return false;
+    if (cla && !cla.has(String(sp.cladeIdx))) return false;
+    if (hab && !hab.has(String(sp.habitIdx))) return false;
+    if (bio && !bio.has(String(sp.bio))) return false;
+    if (lr && !lr.has(sp.lr)) return false;
+    if (iu && !iu.has(sp.iu)) return false;
+    if (src && !sp.src.some((i) => src.has(String(i)))) return false;
+    if (thr && !((thr.has("lr") && sp.lrThreat) || (thr.has("iu") && sp.iuThreat) || (thr.has("any") && (sp.lrThreat || sp.iuThreat)))) return false;
+    if (ubic && DB.locatedIds) {
+      const loc = DB.locatedIds.has(sp.id);
+      if (!((ubic.has("si") && loc) || (ubic.has("no") && !loc))) return false;
+    }
+    if (q) {
+      const hit = norm(sp.name).includes(q) || norm(sp.family).includes(q) || (sp.vern && norm(sp.vern).includes(q)) || synHit.has(sp.id);
+      if (!hit) return false;
+    }
+    return true;
+  });
+}
+
+export function filtersActive(f) {
+  return Object.entries(f).some(([k, v]) => v !== "" && v != null);
+}

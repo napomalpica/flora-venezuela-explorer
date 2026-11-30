@@ -1,0 +1,290 @@
+# -*- coding: utf-8 -*-
+"""
+Genera docs/data/ocurrencias_gps.json a partir de los archivos Darwin Core locales
+de GBIF (Simple CSV tabulado o occurrence.txt) y PteridoPortal (occurrences.csv),
+vinculando cada coordenada real al ID de especie aceptada en docs/data/flora.json.
+No inventa registros: solo exporta colectas georreferenciadas dentro de Venezuela.
+"""
+
+import csv
+import io
+import json
+import re
+import sys
+import zipfile
+from collections import defaultdict
+from pathlib import Path
+
+csv.field_size_limit(min(sys.maxsize, 2147483647))
+
+ROOT = Path(__file__).resolve().parent.parent
+FLORA_JSON = ROOT / "docs" / "data" / "flora.json"
+OUT_JSON = ROOT / "docs" / "data" / "ocurrencias_gps.json"
+
+VE_LAT_MIN, VE_LAT_MAX = 0.5, 12.8
+VE_LON_MIN, VE_LON_MAX = -73.5, -59.5
+
+RE_INVALID_TAXON = re.compile(r"\b(sp\.|spp\.|cf\.|aff\.|indet\.|x\s)\b", re.IGNORECASE)
+SKIP_DIRS = {".git", ".venv", "venv", "env", "__pycache__", "node_modules", "docs"}
+
+
+def normalize_name(raw: str) -> str:
+    txt = re.sub(r"\s+", " ", str(raw or "").strip())
+    return txt.lower()
+
+
+def extract_binomial(raw: str) -> str:
+    parts = normalize_name(raw).split(" ")
+    if len(parts) >= 2:
+        return f"{parts[0]} {parts[1]}"
+    return ""
+
+
+def detect_delimiter(header_line: str, fallback: str = ",") -> str:
+    """Detecta el delimitador real (los .csv de GBIF suelen ser tabulados '\\t')."""
+    tabs = header_line.count("\t")
+    commas = header_line.count(",")
+    semis = header_line.count(";")
+    if tabs >= 3 and tabs >= commas:
+        return "\t"
+    if commas >= 3:
+        return ","
+    if semis >= 3:
+        return ";"
+    return fallback
+
+
+def load_flora_lookup():
+    with FLORA_JSON.open("r", encoding="utf-8") as f:
+        data = json.load(f)
+
+    exact_to_id = {}
+    binomial_to_id = {}
+
+    for arr in data.get("species", []):
+        sp_id = arr[0]
+        acc_name = arr[3]
+        norm = normalize_name(acc_name)
+        exact_to_id[norm] = sp_id
+        bino = extract_binomial(acc_name)
+        if bino and bino not in binomial_to_id:
+            binomial_to_id[bino] = sp_id
+
+    for arr in data.get("synonyms", []):
+        syn_name = arr[0]
+        acc_id = arr[1]
+        norm = normalize_name(syn_name)
+        if norm not in exact_to_id:
+            exact_to_id[norm] = acc_id
+        bino = extract_binomial(syn_name)
+        if bino and bino not in binomial_to_id:
+            binomial_to_id[bino] = acc_id
+
+    return exact_to_id, binomial_to_id
+
+
+def classify_zip(zip_path: Path):
+    """Inspecciona el interior del ZIP para saber si es GBIF ('G') o PteridoPortal ('P')."""
+    try:
+        with zipfile.ZipFile(zip_path, "r") as zf:
+            names = zf.namelist()
+            low_names = [n.lower() for n in names]
+
+            for orig, low in zip(names, low_names):
+                if low.endswith("occurrence.txt"):
+                    return "G", orig
+
+            for orig, low in zip(names, low_names):
+                if low.endswith("occurrences.csv"):
+                    return "P", orig
+
+            for orig, low in zip(names, low_names):
+                if not (low.endswith(".txt") or low.endswith(".csv")):
+                    continue
+                if any(bad in low for bad in ("meta", "eml", "identif", "image", "multimedia", "rights", "citations")):
+                    continue
+                with zf.open(orig, "r") as raw_f:
+                    head = raw_f.read(4096).decode("utf-8", errors="replace")
+                if "decimalLatitude" in head and ("scientificName" in head or "species" in head):
+                    zip_low = zip_path.name.lower()
+                    src = "P" if ("symb" in zip_low or "pterido" in zip_low) else "G"
+                    return src, orig
+    except Exception:
+        pass
+    return None, None
+
+
+def discover_dwc_sources():
+    candidates = []
+    seen = set()
+
+    for p in ROOT.rglob("*"):
+        if any(part in SKIP_DIRS for part in p.relative_to(ROOT).parts):
+            continue
+        if p.is_file():
+            rp = p.resolve()
+            if rp not in seen:
+                seen.add(rp)
+                candidates.append(p)
+
+    if ROOT.parent.exists():
+        for p in ROOT.parent.iterdir():
+            if p.is_file():
+                rp = p.resolve()
+                if rp not in seen:
+                    seen.add(rp)
+                    candidates.append(p)
+
+    gbif_sources = []
+    pterido_sources = []
+
+    for p in sorted(candidates):
+        low = p.name.lower()
+        if low.endswith(".zip"):
+            src, inner = classify_zip(p)
+            if src == "G":
+                gbif_sources.append((p, inner))
+            elif src == "P":
+                pterido_sources.append((p, inner))
+        elif low == "occurrence.txt":
+            gbif_sources.append((p, None))
+        elif low == "occurrences.csv":
+            pterido_sources.append((p, None))
+
+    return gbif_sources, pterido_sources
+
+
+def match_species_id(row, exact_map, bino_map):
+    candidates = [
+        row.get("species"),
+        row.get("acceptedScientificName"),
+        row.get("scientificName"),
+    ]
+    for raw in candidates:
+        if not raw or RE_INVALID_TAXON.search(raw):
+            continue
+        norm = normalize_name(raw)
+        if norm in exact_map:
+            return exact_map[norm]
+        bino = extract_binomial(raw)
+        if bino in exact_map:
+            return exact_map[bino]
+        if bino in bino_map:
+            return bino_map[bino]
+    return None
+
+
+def parse_dwc_stream(text_stream, delimiter: str, src_code: str, exact_map, bino_map, grid_counts):
+    total_rows = 0
+    matched_rows = 0
+    reader = csv.DictReader(text_stream, delimiter=delimiter)
+
+    for row in reader:
+        total_rows += 1
+        lat_s = row.get("decimalLatitude") or row.get("latitude")
+        lon_s = row.get("decimalLongitude") or row.get("longitude")
+        if not lat_s or not lon_s:
+            continue
+        try:
+            lat = float(lat_s)
+            lon = float(lon_s)
+        except ValueError:
+            continue
+
+        if lat == 0.0 and lon == 0.0:
+            continue
+        if not (VE_LAT_MIN <= lat <= VE_LAT_MAX and VE_LON_MIN <= lon <= VE_LON_MAX):
+            continue
+
+        sp_id = match_species_id(row, exact_map, bino_map)
+        if sp_id is None:
+            continue
+
+        # Agrupación a 3 decimales (~110 m) para mantener precisión local y archivo ligero
+        key = (sp_id, round(lat, 3), round(lon, 3), src_code)
+        grid_counts[key] += 1
+        matched_rows += 1
+
+    return total_rows, matched_rows
+
+
+def process_source(file_path: Path, inner_name, src_code: str, exact_map, bino_map, grid_counts):
+    if inner_name:
+        with zipfile.ZipFile(file_path, "r") as zf:
+            with zf.open(inner_name, "r") as raw_head:
+                header_line = raw_head.readline().decode("utf-8", errors="replace")
+            delim = detect_delimiter(header_line, "\t" if inner_name.lower().endswith(".txt") else ",")
+            delim_lbl = "TAB" if delim == "\t" else repr(delim)
+            print(f"      -> Delimitador detectado: {delim_lbl}")
+            with zf.open(inner_name, "r") as raw_f:
+                stream = io.TextIOWrapper(raw_f, encoding="utf-8", errors="replace", newline="")
+                return parse_dwc_stream(stream, delim, src_code, exact_map, bino_map, grid_counts)
+    else:
+        with file_path.open("r", encoding="utf-8", errors="replace", newline="") as f_head:
+            header_line = f_head.readline()
+        delim = detect_delimiter(header_line, "\t" if file_path.suffix.lower() == ".txt" else ",")
+        delim_lbl = "TAB" if delim == "\t" else repr(delim)
+        print(f"      -> Delimitador detectado: {delim_lbl}")
+        with file_path.open("r", encoding="utf-8", errors="replace", newline="") as stream:
+            return parse_dwc_stream(stream, delim, src_code, exact_map, bino_map, grid_counts)
+
+
+def main():
+    if not FLORA_JSON.exists():
+        print(f"ERROR: No se encontró {FLORA_JSON}")
+        sys.exit(1)
+
+    print("1) Cargando índice taxonómico de docs/data/flora.json...")
+    exact_map, bino_map = load_flora_lookup()
+    print(f"   Nombres indexados (aceptados + sinónimos): {len(exact_map):,}")
+
+    gbif_sources, pterido_sources = discover_dwc_sources()
+    print(f"2) Fuentes detectadas -> GBIF: {[p.name for p, _ in gbif_sources]} | PteridoPortal: {[p.name for p, _ in pterido_sources]}")
+
+    grid_counts = defaultdict(int)
+    stats = {"gbif_rows": 0, "gbif_matched": 0, "pterido_rows": 0, "pterido_matched": 0}
+
+    for fp, inner in gbif_sources:
+        print(f"   Procesando GBIF: {fp.name} ({inner or 'archivo directo'})...")
+        tot, mat = process_source(fp, inner, "G", exact_map, bino_map, grid_counts)
+        stats["gbif_rows"] += tot
+        stats["gbif_matched"] += mat
+        print(f"      Filas leídas: {tot:,} | Colectas GPS emparejadas: {mat:,}")
+
+    for fp, inner in pterido_sources:
+        print(f"   Procesando PteridoPortal: {fp.name} ({inner or 'archivo directo'})...")
+        tot, mat = process_source(fp, inner, "P", exact_map, bino_map, grid_counts)
+        stats["pterido_rows"] += tot
+        stats["pterido_matched"] += mat
+        print(f"      Filas leídas: {tot:,} | Colectas GPS emparejadas: {mat:,}")
+
+    points = [[sp_id, lat, lon, src, cnt] for (sp_id, lat, lon, src), cnt in grid_counts.items()]
+    unique_species = len({p[0] for p in points})
+    gbif_spp = len({p[0] for p in points if p[3] == "G"})
+    pter_spp = len({p[0] for p in points if p[3] == "P"})
+
+    payload = {
+        "meta": {
+            "total_points": len(points),
+            "unique_species": unique_species,
+            "gbif_species": gbif_spp,
+            "pterido_species": pter_spp,
+            "precision_dec": 3,
+            **stats
+        },
+        "points": points
+    }
+
+    OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
+    with OUT_JSON.open("w", encoding="utf-8") as out:
+        json.dump(payload, out, separators=(",", ":"), ensure_ascii=False)
+
+    size_mb = OUT_JSON.stat().st_size / (1024 * 1024)
+    print(f"\nListo -> {OUT_JSON}")
+    print(f"   Localidades GPS deduplicadas: {len(points):,} ({unique_species:,} especies válidas)")
+    print(f"   Desglose: GBIF = {gbif_spp:,} spp. | PteridoPortal = {pter_spp:,} spp.")
+    print(f"   Peso del archivo: {size_mb:.2f} MB")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,156 @@
+// =============================================================================
+// Motor de evidencias por área.
+//
+// Contrato: resolveArea(area) -> Promise<Map<spId, Record>>
+//   Record = { keys: Set<evidenceKey>, n: {key: nº registros}, obras: [id_obra] }
+// Cada resolver solo declara las evidencias que realmente existen en los datos.
+// Ninguna evidencia excluye a otra: una especie acumula todas las suyas.
+//
+// Para añadir un nuevo tipo de área: registrar un resolver en RESOLVERS.
+// Para añadir un nuevo tipo de evidencia: añadirlo a EVIDENCE (config.js) y
+// poblar su clave en el resolver correspondiente.
+// =============================================================================
+import { EVIDENCE, EVIDENCE_BY_KEY, NATIONAL_SOURCE_COLORS, NATIONAL_SOURCES, refFull, FALLBACK_PALETTE } from "./config.js";
+import { DB, getEvidence, getAreasGps, getEcoFlora } from "./store.js";
+import { evidenceFromReport } from "./analisis.js";
+
+const rec = () => ({ keys: new Set(), n: {}, obras: [] });
+
+function addGps(out, layerData) {
+  if (!layerData) return;
+  for (const [src, key] of [["G", "gg"], ["P", "gp"]]) {
+    for (const [sp, n] of layerData[src] || []) {
+      if (!out.has(sp)) out.set(sp, rec());
+      const r = out.get(sp);
+      r.keys.add(key);
+      r.n[key] = (r.n[key] || 0) + n;
+    }
+  }
+}
+
+const RESOLVERS = {
+  // Escala nacional: las "evidencias" son las fuentes declaradas en flora.json
+  // (meta.fuentes). Se generan dinámicamente: si el pipeline añade una fuente,
+  // aparece aquí sin tocar código.
+  async pais() {
+    const out = new Map();
+    for (const sp of DB.species) {
+      const r = rec();
+      for (const i of sp.src) r.keys.add(`src${i}`);
+      out.set(sp.id, r);
+    }
+    return out;
+  },
+
+  async estado(area) {
+    const ev = await getEvidence();
+    const m = ev.byState.get(area.id) || new Map();
+    const out = new Map();
+    for (const [sp, r] of m) out.set(sp, { keys: new Set(r.keys), n: { ...r.n }, obras: [...new Set(r.obras)] });
+    return out;
+  },
+
+  async anp(area) { const g = await getAreasGps(); const out = new Map(); addGps(out, g.anp?.[area.id]); return out; },
+  async cuencas(area) { const g = await getAreasGps(); const out = new Map(); addGps(out, g.cuencas?.[area.id]); return out; },
+
+  async ecosistemas(area) {
+    const [g, eco] = await Promise.all([getAreasGps(), getEcoFlora()]);
+    const out = new Map();
+    addGps(out, g.ecosistemas?.[area.id]);
+    const ecoIdx = eco.ecosistemas.findIndex((e) => e.name === area.name);
+    if (ecoIdx >= 0) {
+      for (const [sp, , b] of eco.speciesEco) {
+        if (b.includes(ecoIdx)) {
+          if (!out.has(sp)) out.set(sp, rec());
+          out.get(sp).keys.add("ecob");
+        }
+      }
+    }
+    return out;
+  },
+
+  async zonas(area) {
+    const [g, ev] = await Promise.all([getAreasGps(), getEvidence()]);
+    const out = new Map();
+    addGps(out, g.zonas?.[area.id]);
+    const obra = area.props?.id_obra;
+    for (const sp of ev.byObra.get(obra) || []) {
+      if (!out.has(sp)) out.set(sp, rec());
+      const r = out.get(sp);
+      r.keys.add("reg");
+      r.obras.push(obra);
+    }
+    return out;
+  },
+};
+
+// Área dibujada, subida o convertida desde una capa (analizador de 4 niveles)
+RESOLVERS.custom = async (area) => evidenceFromReport(area.report, area.opts || {});
+
+export async function resolveArea(area) {
+  const fn = RESOLVERS[area.type];
+  if (!fn) throw new Error(`Tipo de área sin resolver: ${area.type}`);
+  return fn(area);
+}
+
+// Descriptor de un tipo de evidencia (incluye las fuentes nacionales dinámicas).
+export function evidenceDef(key) {
+  if (EVIDENCE_BY_KEY[key]) return EVIDENCE_BY_KEY[key];
+  if (key.startsWith("src")) {
+    const i = Number(key.slice(3));
+    const name = DB.meta.fuentes[i] || key;
+    const raw = (DB.meta.fuentesRaw || [])[i] || name;
+    const ref = NATIONAL_SOURCES[raw]?.ref;
+    return {
+      key, short: name, label: name,
+      color: NATIONAL_SOURCE_COLORS[raw] || FALLBACK_PALETTE[i % FALLBACK_PALETTE.length],
+      method: "Fuente con registro del taxón para Venezuela",
+      desc: `El taxón figura para Venezuela en: ${name}.${ref ? " Referencia: " + refFull(ref, DB.meta) : ""}`,
+    };
+  }
+  return { key, short: key, label: key, color: "#999", desc: "" };
+}
+
+// Orden estable: primero el orden de config, luego las dinámicas.
+export function orderedKeys(keys) {
+  const order = new Map(EVIDENCE.map((e, i) => [e.key, i]));
+  return [...keys].sort((a, b) => {
+    const oa = order.has(a) ? order.get(a) : 100 + Number(a.replace(/\D/g, "") || 0);
+    const ob = order.has(b) ? order.get(b) : 100 + Number(b.replace(/\D/g, "") || 0);
+    return oa - ob;
+  });
+}
+
+/**
+ * Contadores exactos sobre un conjunto de especies (ya filtrado taxonómicamente).
+ * - present: tipos que existen en los datos del área (dirigido por datos).
+ * - count[k]: especies con la evidencia k (no excluyentes entre sí).
+ * - only[k]: especies cuya ÚNICA evidencia es k.
+ * - records[k]: suma de registros (solo tipos con conteo).
+ */
+export function countEvidence(evMap, speciesIds) {
+  const count = {}, only = {}, records = {};
+  let total = 0, multi = 0;
+  for (const id of speciesIds) {
+    const r = evMap.get(id);
+    if (!r || r.keys.size === 0) continue;
+    total++;
+    if (r.keys.size > 1) multi++;
+    for (const k of r.keys) {
+      count[k] = (count[k] || 0) + 1;
+      if (r.n[k]) records[k] = (records[k] || 0) + r.n[k];
+    }
+    if (r.keys.size === 1) { const k = [...r.keys][0]; only[k] = (only[k] || 0) + 1; }
+  }
+  return { present: orderedKeys(Object.keys(count)), count, only, records, total, multi };
+}
+
+/** Filtro por evidencias: mode "any" (al menos una) | "all" (todas) | "only" (exclusivamente esas). */
+export function matchEvidence(r, selected, mode) {
+  if (!selected || selected.size === 0) return true;
+  if (!r) return false;
+  if (mode === "all") { for (const k of selected) if (!r.keys.has(k)) return false; return true; }
+  if (mode === "only") { for (const k of r.keys) if (!selected.has(k)) return false; return [...selected].some((k) => r.keys.has(k)); }
+  for (const k of selected) if (r.keys.has(k)) return true;
+  return false;
+}
