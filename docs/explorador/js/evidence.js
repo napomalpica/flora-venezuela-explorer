@@ -2,7 +2,8 @@
 // Motor de evidencias por área.
 //
 // Contrato: resolveArea(area) -> Promise<Map<spId, Record>>
-//   Record = { keys: Set<evidenceKey>, n: {key: nº registros}, obras: [id_obra] }
+//   Record = { keys: Set<evidenceKey>, n: {key: nº registros}, obras: [id_obra],
+//              obrasBy: {key: [id_obra]} }   (ver newRecord en store.js)
 // Cada resolver solo declara las evidencias que realmente existen en los datos.
 // Ninguna evidencia excluye a otra: una especie acumula todas las suyas.
 //
@@ -11,10 +12,10 @@
 // poblar su clave en el resolver correspondiente.
 // =============================================================================
 import { EVIDENCE, EVIDENCE_BY_KEY, NATIONAL_SOURCE_COLORS, NATIONAL_SOURCES, refFull, FALLBACK_PALETTE } from "./config.js";
-import { DB, getEvidence, getAreasGps, getEcoFlora } from "./store.js";
+import { DB, getEvidence, getAreasGps, getEcoFlora, newRecord, addWork } from "./store.js";
 import { evidenceFromReport } from "./analisis.js";
 
-const rec = () => ({ keys: new Set(), n: {}, obras: [] });
+const rec = newRecord;
 
 function addGps(out, layerData) {
   if (!layerData) return;
@@ -46,7 +47,10 @@ const RESOLVERS = {
     const ev = await getEvidence();
     const m = ev.byState.get(area.id) || new Map();
     const out = new Map();
-    for (const [sp, r] of m) out.set(sp, { keys: new Set(r.keys), n: { ...r.n }, obras: [...new Set(r.obras)] });
+    for (const [sp, r] of m) {
+      const obrasBy = Object.fromEntries(Object.entries(r.obrasBy).map(([k, l]) => [k, [...l]]));
+      out.set(sp, { keys: new Set(r.keys), n: { ...r.n }, obras: [...r.obras], obrasBy });
+    }
     return out;
   },
 
@@ -76,9 +80,7 @@ const RESOLVERS = {
     const obra = area.props?.id_obra;
     for (const sp of ev.byObra.get(obra) || []) {
       if (!out.has(sp)) out.set(sp, rec());
-      const r = out.get(sp);
-      r.keys.add("reg");
-      r.obras.push(obra);
+      addWork(out.get(sp), "reg", obra);
     }
     return out;
   },
@@ -143,6 +145,24 @@ export function countEvidence(evMap, speciesIds) {
     if (r.keys.size === 1) { const k = [...r.keys][0]; only[k] = (only[k] || 0) + 1; }
   }
   return { present: orderedKeys(Object.keys(count)), count, only, records, total, multi };
+}
+
+/**
+ * Clase de presencia de un registro, derivada de config.js (campo presence y
+ * marcas doubtful / inferred), de la más fuerte a la más débil:
+ *   "area" > "territorio" > "dudoso" > "potencial" > "otra".
+ * Cada especie cae en exactamente una clase: los totales por clase suman el total.
+ */
+export const PRESENCE_CLASSES = ["area", "territorio", "dudoso", "potencial", "otra"];
+export function presenceClass(r) {
+  let best = 4;
+  for (const k of r.keys) {
+    const d = EVIDENCE_BY_KEY[k];
+    if (!d) continue;
+    const c = d.presence === "area" ? 0 : d.presence === "territorio" ? 1 : d.doubtful ? 2 : d.inferred ? 3 : 4;
+    if (c < best) best = c;
+  }
+  return PRESENCE_CLASSES[best];
 }
 
 /** Filtro por evidencias: mode "any" (al menos una) | "all" (todas) | "only" (exclusivamente esas). */

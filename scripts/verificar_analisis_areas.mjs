@@ -1,0 +1,134 @@
+// =============================================================================
+// verificar_analisis_areas.mjs
+// -----------------------------------------------------------------------------
+// Verificación reproducible de los conteos de evidencia del analizador de áreas
+// del Explorador (docs/explorador/). Ejecuta los MÓDULOS REALES del navegador
+// (store.js, analisis.js, evidence.js, config.js) en Node, con los datos reales
+// de docs/, y contrasta cada resultado con un recálculo INDEPENDIENTE hecho aquí
+// directamente sobre los JSON (evidencia.json, flora.json).
+//
+// Reglas comprobadas:
+//   R1  Estado completo (selección directa o ≥ 98 %) sin recorte altitudinal:
+//       las claves estatales (cat, catQ, hg, hp, res) son exactamente las de
+//       evidencia.json para ese estado y «pot» no se proyecta desde él.
+//   R2  Polígono parcial o recorte altitudinal: «pot» = especies con «cat» en un
+//       estado parcial, catAlt solapado con el DEM del área y no cultivadas,
+//       MENOS toda especie con alguna evidencia de presencia (config.presence).
+//   R3  Fuentes separadas: cada clave bibliográfica sale solo de sus obras;
+//       los contadores de cada filtro (cualquiera / exclusivamente) coinciden
+//       con las especies que devuelve el filtro; la partición por clase de
+//       presencia suma el total.
+//
+// Uso (desde la raíz del repositorio; Node ≥ 22, sin dependencias):
+//     node scripts/verificar_analisis_areas.mjs
+// Sale con código 1 si alguna comprobación falla.
+// =============================================================================
+import fs from "node:fs";
+import path from "node:path";
+import vm from "node:vm";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const EXP = path.join(REPO, "docs", "explorador");
+
+// --- Entorno mínimo de navegador: turf global y fetch sobre archivos locales ---
+globalThis.window = globalThis;
+vm.runInThisContext(fs.readFileSync(path.join(EXP, "vendor", "turf.min.js"), "utf8"));
+globalThis.fetch = async (url) => {
+  const p = path.resolve(EXP, decodeURI(url));
+  if (!fs.existsSync(p)) return { ok: false, status: 404, json: async () => null };
+  return { ok: true, status: 200, json: async () => JSON.parse(fs.readFileSync(p, "utf8")) };
+};
+const imp = (f) => import(pathToFileURL(path.join(EXP, "js", f)).href);
+const cfg = await imp("config.js");
+const store = await imp("store.js");
+const ana = await imp("analisis.js");
+const evm = await imp("evidence.js");
+await store.initCore();
+await store.getEvidence();
+
+// --- Datos crudos para el recálculo independiente ---
+const RAW = JSON.parse(fs.readFileSync(path.join(EXP, "data", "evidencia.json"), "utf8")).species;
+const FLORA = new Map(JSON.parse(fs.readFileSync(path.join(REPO, "docs", "data", "flora.json"), "utf8")).species.map((a) => [a[0], a]));
+const ZONAS = JSON.parse(fs.readFileSync(path.join(REPO, "docs", "data", "zonas_regionales.geojson"), "utf8"));
+const STATE_KEYS = ["cat", "catQ", "hg", "hp", "res"];
+const rawState = (st, k) => new Set(Object.entries(RAW).filter(([, e]) => (e[k] || []).includes(st)).map(([s]) => Number(s)));
+
+let fails = 0;
+const check = (ok, msg) => { if (!ok) fails++; console.log(`  ${ok ? "OK  " : "FALLA"} ${msg}`); };
+const eqSet = (a, b) => a.size === b.size && [...a].every((x) => b.has(x));
+
+async function runCase(name, feature, opts = {}, { enableRev = false } = {}) {
+  const rep = await ana.analyzeGeometry(feature, opts);
+  const disabled = enableRev ? new Set() : new Set(rep.works.filter((w) => w.type === "rev").map((w) => w.id));
+  const m = await ana.evidenceFromReport(rep, { disabledWorks: disabled });
+  const ids = [...m.keys()].filter((id) => m.get(id).keys.size);
+  const c = evm.countEvidence(m, ids);
+  console.log(`\n== ${name}`);
+  console.log(`   estados: ${rep.states.map((s) => `${s.s} ${s.cov.toFixed(1)} %`).join(", ")} · completos: ${rep.fullStates.join(",") || "—"} · DEM ${rep.demMin}–${rep.demMax} m${rep.crop ? ` · recorte ${rep.crop.lo}–${isFinite(rep.crop.hi) ? rep.crop.hi : "∞"} m` : ""}`);
+  console.log(`   especies: ${c.total} · por evidencia: ${c.present.map((k) => `${k}=${c.count[k]}`).join(" ")}`);
+
+  // R1: claves estatales = evidencia.json en estados completos
+  for (const k of STATE_KEYS) {
+    const exp = new Set(); for (const st of rep.fullStates) for (const sp of rawState(st, k)) exp.add(sp);
+    const got = new Set(ids.filter((id) => m.get(id).keys.has(k)));
+    if (exp.size || got.size) check(eqSet(exp, got), `R1 ${k}: ${got.size} = evidencia.json (${exp.size})`);
+  }
+  if (rep.crop) check(rep.fullStates.length === 0, "R1 con recorte altitudinal ningún estado cuenta como completo");
+  if (rep.crop) check(rep.demMin >= rep.crop.lo && rep.demMax <= Math.min(rep.crop.hi, 5000), `R2 DEM del área (${rep.demMin}–${rep.demMax}) dentro del recorte`);
+
+  // R2: potencial recalculado de forma independiente
+  const partial = rep.states.map((s) => s.s).filter((s) => !rep.fullStates.includes(s));
+  const presence = new Set(cfg.EVIDENCE.filter((e) => e.presence).map((e) => e.key));
+  const expPot = new Set();
+  for (const st of partial) for (const [sid, e] of Object.entries(RAW)) {
+    const id = Number(sid);
+    if (!(e.cat || []).includes(st) || !e.catAlt || FLORA.get(id)?.[23] === 3) continue;
+    if (!(e.catAlt[1] >= rep.demMin && e.catAlt[0] <= rep.demMax)) continue;
+    const r = m.get(id);
+    if (r && [...r.keys].some((k) => presence.has(k))) continue;
+    expPot.add(id);
+  }
+  const gotPot = new Set(ids.filter((id) => m.get(id).keys.has("pot")));
+  check(eqSet(expPot, gotPot), `R2 potencial: ${gotPot.size} = recálculo independiente (${expPot.size})`);
+  const clash = ids.filter((id) => { const r = m.get(id); return r.keys.has("pot") && [...r.keys].some((k) => presence.has(k)); });
+  check(clash.length === 0, `R2 ninguna especie con «pot» tiene otra evidencia de presencia (${clash.length})`);
+  if (!partial.length) check(gotPot.size === 0, "R1 sin estados parciales, «pot» = 0");
+
+  // R3: cada clave bibliográfica sale solo de sus obras activas
+  for (const t of ["rega", "regt", "rev"]) {
+    const exp = new Set(rep.works.filter((w) => w.type === t && !disabled.has(w.id)).flatMap((w) => w.ids));
+    const got = new Set(ids.filter((id) => m.get(id).keys.has(t)));
+    if (exp.size || got.size) check(eqSet(exp, got), `R3 ${t}: ${got.size} = especies de sus obras activas (${exp.size})`);
+    const badWork = ids.filter((id) => (m.get(id).obrasBy[t] || []).some((o) => rep.works.find((w) => w.id === o)?.type !== t));
+    if (got.size) check(badWork.length === 0, `R3 ${t}: obras asociadas solo de tipo ${t}`);
+  }
+  // R3: contadores = resultado de los filtros
+  let okAny = true, okOnly = true;
+  for (const k of c.present) {
+    if (ids.filter((id) => evm.matchEvidence(m.get(id), new Set([k]), "any")).length !== c.count[k]) okAny = false;
+    if (ids.filter((id) => evm.matchEvidence(m.get(id), new Set([k]), "only")).length !== (c.only[k] || 0)) okOnly = false;
+  }
+  check(okAny, "R3 contador de cada barra = especies del filtro «cualquiera»");
+  check(okOnly, "R3 «solo esta» = especies del filtro «exclusivamente»");
+  const part = {}; for (const id of ids) { const k = evm.presenceClass(m.get(id)); part[k] = (part[k] || 0) + 1; }
+  check(Object.values(part).reduce((a, b) => a + b, 0) === c.total, `R3 partición por clase suma el total: ${JSON.stringify(part)}`);
+  return { rep, m, c };
+}
+
+// --- Casos ---------------------------------------------------------------------
+const alt = await ana.getAltitudeLayer();
+const comps = (st) => alt.gj.features.filter((f) => f.properties.s === st);
+const box = (x0, y0, x1, y1) => ({ type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [[[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]]] } });
+const zona = (id) => ({ type: "Feature", properties: {}, geometry: ZONAS.features.find((f) => f.properties.id_obra === id).geometry });
+
+await runCase("Mérida completo (selección directa del estado)", ana.toMultiPolygon(comps("ME")), { fixedState: "ME", components: comps("ME") });
+await runCase("Mérida completo con recorte altitudinal 2.000–3.000 m", ana.toMultiPolygon(comps("ME")), { fixedState: "ME", components: comps("ME"), altRange: [2000, 3000] });
+await runCase("Nueva Esparta por polígono dibujado (≥ 98 %)", box(-64.5, 10.68, -63.7, 11.25));
+await runCase("Polígono parcial en Mérida", box(-71.3, 8.5, -71.0, 8.7));
+await runCase("Polígono parcial en Mérida con revisiones taxonómicas activadas", box(-71.3, 8.5, -71.0, 8.7), {}, { enableRev: true });
+await runCase("Polígono parcial en Mérida con recorte 2.400–3.400 m", box(-71.3, 8.5, -71.0, 8.7), { altRange: [2400, 3400] });
+await runCase("Zona de estudio de Aranguren (2015), chama_seco_aranguren_2015", zona("chama_seco_aranguren_2015"));
+
+console.log(`\n${fails ? `${fails} comprobación(es) FALLIDA(S)` : "Todas las comprobaciones correctas"}.`);
+process.exit(fails ? 1 : 0);

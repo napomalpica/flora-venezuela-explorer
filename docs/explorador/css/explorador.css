@@ -423,6 +423,8 @@ body[data-route="mapa"] { overflow: hidden; }
 .ana-bib label { display: grid; grid-template-columns: 18px 1fr; gap: 8px; cursor: pointer; }
 .ana-bib p { margin: 0 0 2px; }
 .ana-bib-tools { font-size: 12px; margin-bottom: 4px; }
+.crop-row { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; margin-bottom: 6px; }
+.crop-row select { margin-left: 4px; }
 .tag { display: inline-block; font-size: 10px; text-transform: uppercase; letter-spacing: .05em; padding: 1px 6px; border-radius: 2px; font-weight: 600; }
 .tag-rega { background: #fbe9e4; color: #9a3a26; }
 .tag-regt { background: #fdf0e6; color: #a0522d; }

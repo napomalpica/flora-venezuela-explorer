@@ -128,6 +128,17 @@ export function search(q, limit = 12) {
   return starts.concat(contains).slice(0, limit);
 }
 
+// -- Registro de evidencias de una especie en un área -------------------------
+// keys: claves de EVIDENCE presentes · n: nº de registros por clave (GPS) ·
+// obrasBy: obras que sustentan cada clave bibliográfica · obras: unión de obrasBy.
+export const newRecord = () => ({ keys: new Set(), n: {}, obras: [], obrasBy: {} });
+export function addWork(r, key, obra) {
+  r.keys.add(key);
+  const l = r.obrasBy[key] || (r.obrasBy[key] = []);
+  if (!l.includes(obra)) l.push(obra);
+  if (!r.obras.includes(obra)) r.obras.push(obra);
+}
+
 // -- Recursos secundarios (perezosos) ----------------------------------------
 let evidenceDB = null;
 export async function getEvidence() {
@@ -139,7 +150,7 @@ export async function getEvidence() {
   const touch = (st, sp) => {
     if (!byState.has(st)) byState.set(st, new Map());
     const m = byState.get(st);
-    if (!m.has(sp)) m.set(sp, { keys: new Set(), n: {}, obras: [] });
+    if (!m.has(sp)) m.set(sp, newRecord());
     return m.get(sp);
   };
   for (const [sid, e] of Object.entries(ev.species)) {
@@ -151,7 +162,7 @@ export async function getEvidence() {
     for (const [obra, sts] of e.reg || []) {
       if (!byObra.has(obra)) byObra.set(obra, new Set());
       byObra.get(obra).add(sp);
-      for (const st of sts) { const r = touch(st, sp); r.keys.add("reg"); r.obras.push(obra); }
+      for (const st of sts) addWork(touch(st, sp), "reg", obra);
     }
   }
   // Especies con alguna ubicación subnacional (estado o coordenada) en cualquier fuente

@@ -61,17 +61,31 @@ js/store.js      Carga perezosa, decodificación de flora.json, índices y filtr
 js/evidence.js   Resolvers por tipo de área + contadores exactos (count / only / records)
 js/ui.js         Utilidades de interfaz (barras, insignias, CSV, popovers)
 js/nav.js        Hash ↔ estado y autocompletado
-js/analisis.js   Motor del analizador de áreas (4 niveles, lectura KML/KMZ/GeoJSON/GPX/Shapefile)
+js/analisis.js   Motor del analizador de áreas (4 niveles, recorte altitudinal por bandas DEM, lectura KML/KMZ/GeoJSON/GPX/Shapefile)
 js/views/*.js    Portada, mapa (+ mapa_analisis.js, mapa_relieve.js), catálogo, ficha de taxón, familias, fuentes
 ```
 
 ## Añadir una nueva fuente de evidencia
 
 1. Generarla en el pipeline con una clave nueva (p. ej. `herb_local`) dentro de `evidencia.json` o `areas_gps.json`.
-2. Declararla en `EVIDENCE` (`js/config.js`): etiqueta, color, método, descripción y `scopes`.
+2. Declararla en `EVIDENCE` (`js/config.js`): etiqueta, color, método, descripción, `scopes` y `presence` (`"area"` si documenta la presencia dentro del área, `"territorio"` si la documenta en el estado o región sin localizarla en el polígono, ausente si no es evidencia de presencia). `presence` decide qué evidencias excluyen la etiqueta «Potencial (Catálogo)» y cómo se reparte cada especie en el resumen. Si enlaza obras, `works: true`.
 3. Si es de ámbito estatal, añadir su clave al bucle de `getEvidence()` en `store.js`; si es de polígono, poblarla en el resolver correspondiente de `evidence.js`.
 
 Insignias, barras, filtros, leyendas, matriz de la ficha y exportación CSV se generan automáticamente. Un tipo sin registros en un área no se muestra.
+
+## Reglas del analizador de áreas y verificación
+
+- **Estado completo** (selección directa o polígono que cubre ≥ 98 % del estado, sin recorte altitudinal): se incorporan las evidencias estatales de `evidencia.json` (`cat`, `catQ`, `hg`, `hp`, `res`), cada una por separado; ese estado no aporta «Potencial».
+- **Polígono parcial o recorte altitudinal**: «Potencial (Catálogo)» = especies con `cat` en el estado y `catAlt` solapado con el rango DEM del área, excluidas las cultivadas y cualquier especie con una evidencia con `presence` (GPS, bibliografía regional aplicable —incluidas las obras sin polígono—, registros de un estado completo).
+- **Recorte altitudinal**: el área se reduce a las bandas de 200 m de `altitud_up.geojson` dentro del rango; GPS, obras y formaciones se recalculan sobre esa superficie.
+
+Comprobación reproducible con los datos reales (Node ≥ 22, sin dependencias):
+
+```bash
+node scripts/verificar_analisis_areas.mjs
+```
+
+Ejecuta los módulos reales del explorador y contrasta cada conteo con un recálculo independiente sobre los JSON.
 
 ## Añadir una nueva capa de análisis
 
