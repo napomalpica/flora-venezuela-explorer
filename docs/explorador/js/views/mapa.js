@@ -2,9 +2,9 @@
 // Vista Mapa (inspirada en Global Forest Watch):
 //   carril de grupos | menú de capas/filtros | mapa | leyenda | panel de análisis
 // =============================================================================
-import { LAYERS, LAYER_GROUPS, BASEMAPS, DEFAULT_BASEMAP, STATES, CONS, CONS_ORDER, BIO_COLORS, EVIDENCE, PAGE_SIZE, iucnDownloadDate, consLabel, csvCons } from "../config.js";
+import { LAYERS, LAYER_GROUPS, BASEMAPS, DEFAULT_BASEMAP, STATES, CONS, CONS_ORDER, BIO_COLORS, EVIDENCE, PAGE_SIZE, WORK_KEYS, iucnDownloadDate, consLabel, csvCons } from "../config.js";
 import { DB, loadJSON, getEvidence, getGpsPoints, getEcoFlora, getObras, applyFilters, FILTER_DEFAULTS, filtersActive, norm, multi, toggleValue, matchOne } from "../store.js";
-import { resolveArea, countEvidence, evidenceDef, matchEvidence, orderedKeys } from "../evidence.js";
+import { resolveArea, countEvidence, evidenceDef, matchEvidence, orderedKeys, presenceClass } from "../evidence.js";
 import { setQuery } from "../nav.js";
 import { $, $$, esc, fmt, pct, h, sciName, consBadge, evBadge, barList, stackBar, widget, pager, downloadCSV, slug, toast, ICONS } from "../ui.js";
 import { createAnalyzer } from "./mapa_analisis.js";
@@ -625,22 +625,21 @@ function evidenceWidget(ev, baseN, selN) {
     if (ev.records[k]) sub.push(`${fmt(ev.records[k])} reg.`);
     return { key: k, label: d.short + (d.partial ? "" : ""), value: ev.count[k], color: d.color, sub: sub.join(" · "), labelHtml: `<span title="${esc(d.desc)}">${esc(d.label)}</span>${d.audit ? ' <em class="tag-audit">auditoría</em>' : ""}${d.inferred ? ' <em class="tag-audit">inferencia</em>' : ""}${d.partial ? ' <em class="tag-audit">parcial</em>' : ""}` };
   });
-  const inferredKeys = ev.present.filter((k) => evidenceDef(k).inferred);
-  let directN = baseN, potN = 0;
+  // Partición exacta por clase de presencia (config.js → presence): suma = baseN.
+  const byClass = {};
   if (S.area.type === "custom") {
-    const inArea = ["gg", "gp", "rega", "cat", "hg", "hp", "res"];
-    directN = [...S.evMap].filter(([id, r]) => S.filteredIds.has(id) && inArea.some((k) => r.keys.has(k))).length;
-    potN = baseN - directN;
+    for (const [id, r] of S.evMap) if (r.keys.size && S.filteredIds.has(id)) { const c = presenceClass(r); byClass[c] = (byClass[c] || 0) + 1; }
   }
+  const nC = (c) => fmt(byClass[c] || 0);
   const modes = `<div class="seg" role="group" aria-label="Combinación de evidencias">
     ${[["any", "Cualquiera"], ["all", "Todas"], ["only", "Exclusivamente"]].map(([m, l]) => `<button type="button" data-mode="${m}" class="${S.evMode === m ? "on" : ""}">${l}</button>`).join("")}</div>`;
   const notes = [];
   if (S.area.type === "anp" || S.area.type === "cuencas") notes.push("Para este tipo de área solo existe evidencia por coordenadas: el Catálogo y la bibliografía se refieren a estados, no a estos polígonos.");
-  if (S.area.type === "custom") notes.push(`Las evidencias estatales (Catálogo, herbario con estado declarado) solo se asignan si el área cubre ≥ 98 % del estado. «Potencial» no es evidencia de presencia.`);
+  if (S.area.type === "custom") notes.push(`Las evidencias estatales (Catálogo, herbario con estado declarado) solo se asignan si el área cubre ≥ 98 % del estado y no hay recorte altitudinal. «Potencial» no es evidencia de presencia y nunca se asigna a una especie con otra evidencia en el área.`);
   if (ev.present.includes("ecob")) notes.push("«Bibliografía de la formación» es parcial: el pipeline actual descarta esa evidencia cuando la especie ya tiene GPS en la misma formación.");
   const body = `
     ${S.area.type === "custom"
-      ? `<p class="sentence">En <strong>${esc(S.area.name)}</strong> hay <strong>${fmt(directN)}</strong> especies de plantas${filterSentence()} documentadas dentro del área y <strong>${fmt(potN)}</strong> más que solo constan en obras de todo el estado o como potenciales según el Nuevo Catálogo.</p>`
+      ? `<p class="sentence">En <strong>${esc(S.area.name)}</strong> hay <strong>${fmt(baseN)}</strong> especies de plantas${filterSentence()}: <strong>${nC("area")}</strong> documentadas dentro del área, <strong>${nC("territorio")}</strong> citadas solo en obras del estado o la región (sin localidad en el área)${byClass.dudoso ? `, <strong>${nC("dudoso")}</strong> solo con registro dudoso del Catálogo` : ""} y <strong>${nC("potencial")}</strong> potenciales según el Nuevo Catálogo, que no son presencia.</p>`
       : `<p class="sentence">En <strong>${esc(S.area.name)}</strong> hay <strong>${fmt(baseN)}</strong> especies${filterSentence()} con al menos una evidencia de presencia; <strong>${fmt(ev.multi)}</strong> (${pct(ev.multi, baseN)}) tienen más de un tipo de evidencia.</p>`}
     ${barList(rows, { clickable: true, active: S.evSel, max: baseN })}
     <div class="ev-foot">
@@ -754,9 +753,10 @@ function evBadges(r) {
     const d = evidenceDef(k);
     let extra = "", title = "";
     if (r.n[k]) extra = fmt(r.n[k]);
-    if (k === "reg" && r.obras.length) {
-      extra = String(r.obras.length);
-      title = `${d.label}: ` + r.obras.map((o) => { const ob = S.obras.get(o); return ob ? ob.cita_corta : o; }).join("; ");
+    const obras = WORK_KEYS.includes(k) ? r.obrasBy?.[k] || [] : [];
+    if (obras.length) {
+      extra = String(obras.length);
+      title = `${d.label}: ` + obras.map((o) => { const ob = S.obras.get(o); return ob ? ob.cita_corta : o; }).join("; ");
     }
     return evBadge(d, extra, title);
   }).join("");
@@ -794,7 +794,7 @@ function listFilters() {
     : (S.ecoFlora?.ecosistemas || []).map((e) => e.name);
   const ph = isCustom ? [S.area.report.demMin, Math.min(5000, S.area.report.demMax)] : [0, 5000];
   return `<div class="list-filters">
-    <label>Altitud (m)<span class="alt-in"><input type="number" id="alt-lo" placeholder="${ph[0]}" value="${esc(S.altLo)}" step="50" min="0"/>–<input type="number" id="alt-hi" placeholder="${ph[1]}" value="${esc(S.altHi)}" step="50" min="0"/></span></label>
+    <label title="Filtra el listado por el rango de altitud de cada especie. No recorta el área: para eso, usa «Recorte altitudinal» en el informe territorial.">Altitud de la especie (m)<span class="alt-in"><input type="number" id="alt-lo" placeholder="${ph[0]}" value="${esc(S.altLo)}" step="50" min="0"/>–<input type="number" id="alt-hi" placeholder="${ph[1]}" value="${esc(S.altHi)}" step="50" min="0"/></span></label>
     <label class="chk"><input type="checkbox" id="alt-keep" ${S.altKeepNo ? "checked" : ""}/> Conservar especies sin datos de altitud</label>
     ${names.length ? `<div class="eco-box"><label>Formación vegetal${S.ecoSel.size ? ` · ${S.ecoSel.size}` : ""}</label><div class="facet-scroll">${names.map((n) => `<label class="${S.ecoSel.has(n) ? "on" : ""}"><input type="checkbox" data-eco="${esc(n)}" ${S.ecoSel.has(n) ? "checked" : ""}/><span class="fl">${esc(n)}</span></label>`).join("")}</div></div>` : ""}
   </div>`;
@@ -803,11 +803,12 @@ function listFilters() {
 function exportCSV(sel) {
   const rows = speciesRows(sel);
   const present = orderedKeys(new Set(rows.flatMap(({ r }) => [...r.keys])));
-  const header = ["id", "nombre_aceptado", "familia", "genero", "estatus_biogeografico", "libro_rojo_2020", "uicn", "alt_min_m", "alt_max_m", "fuentes_nacionales", "powo_id", "n_evidencias", ...present.map((k) => `ev_${k}`), "registros_gps_gbif", "registros_gps_pterido", "obras_regionales"];
+  const workCols = present.filter((k) => WORK_KEYS.includes(k));
+  const header = ["id", "nombre_aceptado", "familia", "genero", "estatus_biogeografico", "libro_rojo_2020", "uicn", "alt_min_m", "alt_max_m", "fuentes_nacionales", "powo_id", "n_evidencias", ...present.map((k) => `ev_${k}`), "registros_gps_gbif", "registros_gps_pterido", ...workCols.map((k) => `obras_${k}`)];
   const out = rows.map(({ sp, r }) => [
     sp.id, sp.name, sp.family, sp.genus, DB.meta.bio_statuses[sp.bio], csvCons(sp.lr), csvCons(sp.iu), sp.altMin ?? "", sp.altMax ?? "", sp.src.map((i) => DB.meta.fuentes[i]).join(" | "), sp.powoId, r.keys.size,
     ...present.map((k) => (r.keys.has(k) ? 1 : 0)), r.n.gg || 0, r.n.gp || 0,
-    r.obras.map((o) => S.obras.get(o)?.cita_completa || o).join(" | "),
+    ...workCols.map((k) => (r.obrasBy?.[k] || []).map((o) => S.obras.get(o)?.cita_completa || o).join(" | ")),
   ]);
   const meta = [`# Área: ${S.area.name} (${S.area.type})`, `# Filtros: ${JSON.stringify(Object.fromEntries(Object.entries(S.filters).filter(([, v]) => v !== "")))}`, `# Evidencias seleccionadas: ${[...S.evSel].join(",") || "todas"} (modo ${S.evMode})`];
   downloadCSV(`flora_${slug(S.area.name)}.csv`, header, out);

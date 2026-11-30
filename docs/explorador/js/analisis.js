@@ -9,18 +9,21 @@
 //             regt (obra sin polígono: estado + altitud compatibles),
 //             rev  (revisión taxonómica nacional; desactivada por defecto)
 //   Nivel 3 · Estado cubierto ≥ 98 %           → evidencias de lista estatal (STATE_LIST_KEYS)
-//   Nivel 4 · Potencial (estado + altitud)     → pot, solo si no hay evidencia directa
+//   Nivel 4 · Potencial (estado + altitud)     → pot, solo si la especie no tiene NINGUNA
+//             evidencia de presencia en el área (PRESENCE_KEYS, derivadas de config.js)
+//
+// Recorte altitudinal opcional: el área se reduce a las bandas de 200 m del DEM
+// dentro del rango; los estados así recortados cuentan como cobertura parcial.
 //
 // Requiere turf (vendor/turf.min.js).
 // =============================================================================
-import { DB, loadJSON, getEvidence, getGpsPoints, getObras } from "./store.js";
-import { PORTAL, STATE_LIST_KEYS } from "./config.js";
+import { DB, loadJSON, getEvidence, getGpsPoints, getObras, newRecord, addWork } from "./store.js";
+import { PORTAL, STATE_LIST_KEYS, PRESENCE_KEYS } from "./config.js";
 
 export const FULL_COVER_PCT = 98;
-// Evidencias que documentan la presencia DENTRO del área analizada
-// (GPS, estudio de la propia zona, estado cubierto por completo).
-export const IN_AREA_KEYS = ["gg", "gp", "rega", "cat", "hg", "hp", "res"];
 export const BUFFER_KM = 1;
+// Ancho de las bandas altitudinales de data/altitud_up.geojson (propiedades a0/a1).
+export const ALT_BAND_M = 200;
 
 const T = () => window.turf;
 
@@ -215,6 +218,34 @@ async function getZones() {
 }
 
 // ---------------------------------------------------------------------------
+// Recorte altitudinal
+/** Ajusta [lo, hi] a los bordes de banda del DEM. hi = null → sin límite superior. */
+export function snapAltRange([lo, hi]) {
+  const l = lo == null || lo === "" ? 0 : Math.max(0, Math.floor(Number(lo) / ALT_BAND_M) * ALT_BAND_M);
+  const h = hi == null || hi === "" ? Infinity : Math.ceil(Number(hi) / ALT_BAND_M) * ALT_BAND_M;
+  return [l, Math.max(h, l + ALT_BAND_M)];
+}
+// Una banda entra en el recorte si empieza dentro del rango (bordes ya ajustados).
+const bandInRange = (pr, lo, hi) => pr.a0 >= lo && pr.a0 < hi;
+
+/** Intersección del área con las bandas del DEM: una pieza por banda tocada. */
+function clipToBands(parts, bbox, bands) {
+  const out = [];
+  for (const f of bands) {
+    if (!bboxOverlap(bbox, f._bbox)) continue;
+    for (const { p, bb } of parts) {
+      if (!bboxOverlap(bb, f._bbox)) continue;
+      const inter = safe(() => T().intersect(p, f));
+      if (!inter) continue;
+      const a = safe(() => T().area(inter), 0);
+      if (a <= 1) continue;
+      out.push({ type: "Feature", properties: f.properties, geometry: inter.geometry, _area: a, _bbox: T().bbox(inter) });
+    }
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------
 const isRevision = (m) => {
   const cat = String(m.categoria || "").toLowerCase();
   const tit = String(m.titulo || "").toLowerCase();
@@ -234,9 +265,22 @@ export function altCompatible(sp, demMin, demMax, includeNoAlt) {
  * Análisis territorial completo de un Feature (Polygon/MultiPolygon).
  * onProgress(msg) informa de la etapa en curso.
  */
-export async function analyzeGeometry(feature, { fixedState = null, components = null, onProgress = () => {} } = {}) {
+export async function analyzeGeometry(feature, { fixedState = null, components = null, altRange = null, onProgress = () => {} } = {}) {
   const t = T();
   if (!t) throw new Error("No se cargó la librería geométrica (turf).");
+  // 0. Recorte altitudinal (opcional): el área pasa a ser la unión de las bandas en rango.
+  let crop = null;
+  if (altRange) {
+    onProgress("Recortando el área por altitud…");
+    const altL = await getAltitudeLayer();
+    const [lo, hi] = snapAltRange(altRange);
+    const base = components || clipToBands(polysOf(feature), t.bbox(feature), altL.gj.features);
+    const sel = base.filter((f) => bandInRange(f.properties, lo, hi));
+    if (!sel.length) throw new Error(`El área no tiene terreno entre ${lo} y ${isFinite(hi) ? hi : "la cota máxima"} m según las bandas de ${ALT_BAND_M} m del modelo digital de elevación.`);
+    crop = { lo, hi, fullAreaM2: base.reduce((a, f) => a + (f._area || 0), 0) };
+    components = sel;
+    feature = toMultiPolygon(sel, feature.properties || {});
+  }
   const bbox = t.bbox(feature);
   const parts = polysOf(feature);
   const areaM2 = parts.reduce((a, { p }) => a + safe(() => t.area(p), 0), 0);
@@ -263,7 +307,8 @@ export async function analyzeGeometry(feature, { fixedState = null, components =
   if (!isFinite(demMin)) { demMin = 0; demMax = 5000; }
   const states = [...stAreas].map(([s, a]) => ({
     s, areaM2: a, pct: areaM2 ? Math.min(100, (a / areaM2) * 100) : 0,
-    cov: s === fixedState ? 100 : Math.min(100, (a / (alt.stateArea.get(s) || Infinity)) * 100),
+    // Un recorte altitudinal nunca puede dar un estado «completo» por definición.
+    cov: s === fixedState && !crop ? 100 : Math.min(100, (a / (alt.stateArea.get(s) || Infinity)) * 100),
   })).sort((a, b) => b.areaM2 - a.areaM2);
   const ups = [...upAreas.values()].map((u) => ({ ...u, pct: areaM2 ? Math.min(100, (u.areaM2 / areaM2) * 100) : 0 })).sort((a, b) => b.areaM2 - a.areaM2);
   const fullStates = new Set(states.filter((s) => s.cov >= FULL_COVER_PCT).map((s) => s.s));
@@ -362,7 +407,7 @@ export async function analyzeGeometry(feature, { fixedState = null, components =
   const rank = { rega: 0, regt: 1, rev: 2 };
   works.sort((a, b) => rank[a.type] - rank[b.type] || b.ids.length - a.ids.length);
 
-  return { feature, bbox, areaM2, perimKm, demMin, demMax, states, ups, ecos, fullStates: [...fullStates], gps, gpsLocalities: localities, hitFeatures, works };
+  return { feature, bbox, areaM2, perimKm, demMin, demMax, states, ups, ecos, fullStates: [...fullStates], gps, gpsLocalities: localities, hitFeatures, works, crop };
 }
 
 async function sampleEcosystems(feature, bbox, parts) {
@@ -392,23 +437,25 @@ async function sampleEcosystems(feature, bbox, parts) {
 /**
  * Convierte el informe en evidencias por especie (Map sp -> record) según las
  * obras activas y las opciones. Determinista: mismos datos → mismos conteos.
+ * Deja en rep.proj el conjunto proyectado del Nivel 4 (ids por estado) para que
+ * la interfaz lo cuente sobre las especies filtradas.
  */
 export async function evidenceFromReport(rep, { disabledWorks = new Set(), includeNoAlt = false } = {}) {
   const ev = await getEvidence();
   const out = new Map();
-  const rec = (sp) => { if (!out.has(sp)) out.set(sp, { keys: new Set(), n: {}, obras: [] }); return out.get(sp); };
-  // Nivel 1
+  const rec = (sp) => { if (!out.has(sp)) out.set(sp, newRecord()); return out.get(sp); };
+  // Nivel 1: GPS dentro del área
   for (const [sp, e] of rep.gps) {
     const r = rec(sp);
     if (e.G) { r.keys.add("gg"); r.n.gg = e.G; }
     if (e.P) { r.keys.add("gp"); r.n.gp = e.P; }
   }
-  // Nivel 2
+  // Nivel 2: bibliografía regional activa (cada obra con su propia clave)
   for (const w of rep.works) {
     if (disabledWorks.has(w.id)) continue;
-    for (const sp of w.ids) { const r = rec(sp); r.keys.add(w.type); r.obras.push(w.id); }
+    for (const sp of w.ids) addWork(rec(sp), w.type, w.id);
   }
-  // Nivel 3: estados cubiertos ≥ 98 %
+  // Nivel 3: estados cubiertos ≥ 98 % (sin recorte altitudinal)
   for (const st of rep.fullStates) {
     for (const [sp, r0] of ev.byState.get(st) || []) {
       const r = rec(sp);
@@ -416,32 +463,30 @@ export async function evidenceFromReport(rep, { disabledWorks = new Set(), inclu
     }
   }
   // Nivel 4: proyección según el NUEVO CATÁLOGO (2008). Especies que el Catálogo
-  // registra en un estado que el área cubre solo en parte y cuyo rango de altitud
-  // EN EL CATÁLOGO se solapa con el del área. Se cuentan todas (proyección) y se
-  // marcan como «potencial» las que no están documentadas dentro del área
-  // (IN_AREA_KEYS); una cita en una obra de todo el estado no las confirma.
+  // registra (clave «cat», no la distribución consolidada) en un estado cubierto
+  // solo en parte y cuyo rango de altitud EN EL CATÁLOGO (catAlt) se solapa con el
+  // del área. Solo reciben «pot» las que no tienen ninguna evidencia de presencia
+  // en el área (PRESENCE_KEYS: GPS, bibliografía aplicable, estado completo).
   const partial = rep.states.map((s) => s.s).filter((s) => !rep.fullStates.includes(s));
-  const projected = new Set(), projByState = {};
+  const projected = new Set(), byState = {};
   for (const st of partial) {
-    projByState[st] = 0;
+    byState[st] = new Set();
     for (const [sp, r0] of ev.byState.get(st) || []) {
       if (!r0.keys.has("cat")) continue;
       const s = DB.byId.get(sp);
-      if (!s || s.bio === 3) continue;
+      if (!s || s.bio === 3) continue;   // cultivadas: no se proyectan
       const ca = ev.raw.species[String(sp)]?.catAlt;
       const altOk = ca ? ca[1] >= rep.demMin && ca[0] <= rep.demMax : includeNoAlt;
       if (!altOk) continue;
-      projByState[st]++;
+      byState[st].add(sp);
       projected.add(sp);
     }
   }
-  let projConfirmed = 0;
   for (const sp of projected) {
     const r = out.get(sp);
-    if (r && IN_AREA_KEYS.some((k) => r.keys.has(k))) { projConfirmed++; continue; }
-    rec(sp).keys.add("pot");   // puede convivir con «obra de todo el estado» (regt/rev)
+    if (r && PRESENCE_KEYS.some((k) => r.keys.has(k))) continue;
+    rec(sp).keys.add("pot");
   }
-  rep.proj = { states: partial, byState: projByState, total: projected.size, confirmed: projConfirmed, potential: projected.size - projConfirmed, includeNoAlt };
-  for (const r of out.values()) r.obras = [...new Set(r.obras)];
+  rep.proj = { states: partial, byState, ids: projected, includeNoAlt };
   return out;
 }

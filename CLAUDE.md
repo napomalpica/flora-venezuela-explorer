@@ -52,13 +52,16 @@ python actualizar_portal.py base           # GBIF, PteridoPortal, catálogo, GPS
 python actualizar_portal.py gis            # capa de ecosistemas
 python actualizar_portal.py regionales     # bibliografía regional
 python scripts/build_explorador_data.py    # datos del explorador
+
+# Verificar los conteos del analizador de áreas contra los datos reales (Node ≥ 22)
+node scripts/verificar_analisis_areas.mjs
 ```
 
 ## 6. Flujo de trabajo
 
 - Trabaja solo sobre el código y los esquemas reales del repositorio. Lee antes de editar.
 - Entrega cambios listos para integrar y comprueba que no rompen funciones existentes (ejecuta el pipeline afectado y abre la web en local cuando aplique).
-- No hagas commits ni push sin que te lo pida.
+- Puedes hacer commits sin que te lo pida, con mensajes descriptivos en español.
 
 ## Tarea abierta actual
 

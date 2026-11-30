@@ -145,17 +145,24 @@ export const PATHS = {
 
 // ---------------------------------------------------------------------------
 // Tipos de evidencia a escala subnacional (estado o polígono).
-//  key     : clave usada en data/evidencia.json y areas_gps.json
-//  scopes  : en qué tipos de área puede existir
-//  method  : naturaleza metodológica (se muestra en la leyenda)
-//  audit   : true = no es una fuente primaria, sino un control de calidad
+//  key      : clave usada en data/evidencia.json y areas_gps.json
+//  scopes   : en qué tipos de área puede existir
+//  method   : naturaleza metodológica (se muestra en la leyenda)
+//  audit    : true = no es una fuente primaria, sino un control de calidad
+//  presence : qué afirma sobre la presencia en el área seleccionada
+//     "area"       documenta la presencia DENTRO del área (GPS, obra que estudia
+//                  la zona, registro estatal cuando el área cubre ≥ 98 % del estado)
+//     "territorio" documenta la especie en el estado o región que contiene el área,
+//                  sin localizarla dentro del polígono (obra sin polígono propio)
+//     (ausente)    no es evidencia de presencia (registro dudoso, potencial)
+//   Cualquier evidencia con `presence` excluye la etiqueta «Potencial (Catálogo)».
 // ---------------------------------------------------------------------------
 export const EVIDENCE = [
   {
     key: "cat", short: "Nuevo Catálogo", label: "Nuevo Catálogo de la Flora Vascular de Venezuela (Hokche et al. 2008)",
     color: "#2f6fb5", method: "Literatura de referencia nacional",
     desc: "El estado figura en la distribución de la especie según el Nuevo Catálogo de la Flora Vascular de Venezuela (Hokche et al. 2008). La distribución se toma del Excel base del proyecto; las filas cotejadas con el PDF del Catálogo y halladas erróneas se corrigen (data-curacion/correcciones_catalogo.csv, con la página de cada corrección).",
-    scopes: ["estado", "custom"], stateList: true,
+    scopes: ["estado", "custom"], stateList: true, presence: "area",
   },
   {
     key: "catQ", short: "Catálogo · dudoso", label: "Nuevo Catálogo (Hokche et al. 2008) · registro dudoso («?»)",
@@ -167,67 +174,67 @@ export const EVIDENCE = [
     key: "gg", short: "GPS · GBIF", label: "Ocurrencia georreferenciada (GBIF)",
     color: "#6c9a1f", method: "Coordenada dentro del polígono",
     desc: "Al menos un registro de GBIF con coordenadas que caen dentro del área (cruce punto-en-polígono). Se indica el nº de registros.",
-    scopes: ["estado", "anp", "cuencas", "ecosistemas", "zonas", "custom"], counted: true,
+    scopes: ["estado", "anp", "cuencas", "ecosistemas", "zonas", "custom"], counted: true, presence: "area",
   },
   {
     key: "gp", short: "GPS · PteridoPortal", label: "Ocurrencia georreferenciada (PteridoPortal)",
     color: "#138a72", method: "Coordenada dentro del polígono",
     desc: "Al menos un ejemplar de PteridoPortal con coordenadas dentro del área. Se indica el nº de registros.",
-    scopes: ["estado", "anp", "cuencas", "ecosistemas", "zonas", "custom"], counted: true,
+    scopes: ["estado", "anp", "cuencas", "ecosistemas", "zonas", "custom"], counted: true, presence: "area",
   },
   {
     key: "hg", short: "Herbario GBIF", label: "Ejemplar GBIF · estado por coordenada filtrada",
     color: "#d9a21b", method: "Coordenada del ejemplar cruzada con los límites estatales, tras control de calidad",
     desc: "Registro de GBIF no clasificado como observación (ejemplar preservado, vivo, muestra o sin tipo declarado) cuya coordenada cae dentro del estado según la capa de límites estatales del proyecto. En procesar_gbif.py solo cuentan para el estado las coordenadas con incertidumbre ≤ 20 km o sin incertidumbre declarada, y se descartan los registros cuya altitud de etiqueta difiere más de 800 m del DEM. No se usa el estado escrito en la etiqueta (stateProvince). «GPS · GBIF» no aplica esos filtros; por eso ambas evidencias se muestran por separado.",
-    scopes: ["estado", "custom"], stateList: true,
+    scopes: ["estado", "custom"], stateList: true, presence: "area",
   },
   {
     key: "hp", short: "Herbario Pterido", label: "Ejemplar PteridoPortal · estado declarado",
     color: "#a8661c", method: "Estado escrito en la etiqueta del ejemplar",
     desc: "El estado aparece declarado en ejemplares de PteridoPortal. No implica coordenada validada.",
-    scopes: ["estado", "custom"], stateList: true,
+    scopes: ["estado", "custom"], stateList: true, presence: "area",
   },
   {
     key: "reg", short: "Biblio. regional", label: "Bibliografía florística regional",
     color: "#c8553d", method: "Cita en inventario o catálogo regional",
     desc: "La especie (o un sinónimo) aparece citada en una obra florística regional cuya área cubre el estado o polígono. Se listan las obras.",
-    scopes: ["estado", "zonas"],
+    scopes: ["estado", "zonas"], presence: "area", works: true,
   },
   {
     key: "ecob", short: "Biblio. ecosistema*", label: "Bibliografía de la formación vegetal (parcial)",
     color: "#8e5ea2", method: "Asignación bibliográfica a formación vegetal",
     desc: "Asignación a la formación vegetal según Huber & Oliveira-Miranda (2010), en el Libro Rojo de los Ecosistemas Terrestres de Venezuela (Rodríguez et al. 2010), y catálogos regionales. ATENCIÓN: el archivo ecosistemas_flora.json solo conserva esta evidencia cuando NO hay GPS en la misma formación; por tanto este contador subestima la evidencia bibliográfica.",
-    scopes: ["ecosistemas"], partial: true,
+    scopes: ["ecosistemas"], partial: true, presence: "area",
   },
   {
     key: "res", short: "Sin desglose", label: "Estado consolidado sin fuente desagregada",
     color: "#8a8a8a", method: "Control de auditoría",
     desc: "El estado está en la distribución consolidada (flora.json) pero no se explica por ninguna de las fuentes anteriores en los archivos de auditoría. Se muestra para no ocultarlo; requiere revisión.",
-    scopes: ["estado", "custom"], audit: true, stateList: true,
+    scopes: ["estado", "custom"], audit: true, stateList: true, presence: "area",
   },
   // --- Evidencias exclusivas del analizador de áreas (polígonos dibujados o subidos) ---
   {
     key: "rega", short: "Biblio. local", label: "Obra regional cuya área de estudio se cruza con el polígono",
     color: "#c8553d", method: "Intersección del área de estudio de la obra",
     desc: "La especie está citada en una obra regional cuyo polígono o localidad de estudio se cruza con el área analizada (Nivel 2 del analizador original).",
-    scopes: ["custom"],
+    scopes: ["custom"], presence: "area", works: true,
   },
   {
     key: "regt", short: "Biblio. territorial", label: "Obra regional sin polígono (estado + altitud compatibles)",
     color: "#e07b5f", method: "Estado de la cita + rango altitudinal de la obra",
-    desc: "La especie está citada en una obra sin polígono delimitado, para un estado que se cruza con el área, y el rango altitudinal de la obra es compatible con el del área.",
-    scopes: ["custom"],
+    desc: "La especie está citada en una obra sin polígono delimitado, para un estado que se cruza con el área, y el rango altitudinal de la obra es compatible con el del área. Documenta la especie en el estado o región, pero no la localiza dentro del polígono; aun así, la especie deja de figurar como «Potencial».",
+    scopes: ["custom"], presence: "territorio", works: true,
   },
   {
     key: "rev", short: "Revisión taxonómica", label: "Revisión taxonómica nacional (opcional)",
     color: "#b07aa1", method: "Revisión con ejemplares en un estado del área",
-    desc: "Especie tratada en una revisión taxonómica de alcance nacional que la cita en un estado del área y con altitud compatible. Desactivada por defecto, como en el portal original.",
-    scopes: ["custom"],
+    desc: "Especie tratada en una revisión taxonómica de alcance nacional que la cita en un estado del área y con altitud compatible. Desactivada por defecto, como en el portal original. Si se activa, documenta la especie en el estado (no dentro del polígono) y la especie deja de figurar como «Potencial».",
+    scopes: ["custom"], presence: "territorio", works: true,
   },
   {
     key: "pot", short: "Potencial (Catálogo)", label: "Potencial según el Nuevo Catálogo (estado + altitud)",
     color: "#b9b9ae", method: "Proyección: estado + altitud del Catálogo frente a la altitud del área",
-    desc: "NO es evidencia de presencia. El Nuevo Catálogo de la Flora Vascular de Venezuela (Hokche et al. 2008) registra la especie en un estado que el área cubre solo en parte, y el rango de altitud que da el Catálogo para la especie se solapa con el del área. No hay ningún otro registro de la especie dentro del área.",
+    desc: "NO es evidencia de presencia. El Nuevo Catálogo de la Flora Vascular de Venezuela (Hokche et al. 2008) registra la especie en un estado que el área cubre solo en parte (menos del 98 % del estado, o con recorte altitudinal), y el rango de altitud que da el Catálogo para la especie se solapa con el del área. La especie no tiene ninguna otra evidencia en el área: ni GPS, ni bibliografía regional aplicable, ni registro estatal de un estado cubierto por completo.",
     scopes: ["custom"], inferred: true,
   },
 ];
@@ -236,6 +243,26 @@ export const EVIDENCE_BY_KEY = Object.fromEntries(EVIDENCE.map((e) => [e.key, e]
 // (las de recuento, gg/gp, son objetos {estado: nº}; reg es [obra, estados]).
 // Añadir una fuente nueva de este tipo = declarar stateList: true en su entrada.
 export const STATE_LIST_KEYS = EVIDENCE.filter((e) => e.stateList).map((e) => e.key);
+// Evidencias que documentan la presencia DENTRO del área (presence: "area").
+export const IN_AREA_KEYS = EVIDENCE.filter((e) => e.presence === "area").map((e) => e.key);
+// Evidencias reales de presencia (área o territorio). Una especie con cualquiera
+// de ellas nunca lleva la etiqueta «Potencial (Catálogo)».
+export const PRESENCE_KEYS = EVIDENCE.filter((e) => e.presence).map((e) => e.key);
+// Evidencias que enlazan obras bibliográficas (record.obrasBy[key]).
+export const WORK_KEYS = EVIDENCE.filter((e) => e.works).map((e) => e.key);
+
+// Tarjetas de resumen del analizador de áreas. Cada tarjeta cuenta la UNIÓN de
+// especies con alguna de sus claves (nunca suma conteos de claves distintas) y
+// desglosa cada clave por separado. Una clave sin registros en el área no se muestra.
+export const AREA_SUMMARY = [
+  { id: "gps", keys: ["gg", "gp"], color: "#6c9a1f", label: "Especies con registro GPS dentro del área" },
+  { id: "biblio", keys: ["rega", "regt", "rev"], color: "#c8553d", label: "Especies citadas en bibliografía regional aplicable" },
+  { id: "catalogo", keys: ["cat"], color: "#2f6fb5", label: "Especies del Nuevo Catálogo (Hokche et al. 2008) en estados cubiertos por completo" },
+  { id: "herbario", keys: ["hg", "hp"], color: "#d9a21b", label: "Especies con ejemplares de herbario en estados cubiertos por completo" },
+  { id: "dudoso", keys: ["catQ"], color: "#9cbde3", label: "Registros dudosos («?») del Nuevo Catálogo en estados cubiertos" },
+  { id: "auditoria", keys: ["res"], color: "#8a8a8a", label: "Estados consolidados sin fuente desagregada (auditoría)" },
+  { id: "potencial", keys: ["pot"], color: "#b9b9ae", label: "Especies potenciales según el Nuevo Catálogo (no es presencia)" },
+];
 
 // Paleta para fuentes nacionales (meta.fuentes de flora.json). Se asigna por
 // nombre; las fuentes nuevas que aparezcan en los datos reciben un color de la
