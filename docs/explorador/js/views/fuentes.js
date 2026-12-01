@@ -96,7 +96,8 @@ export async function render(root) {
 
     <section id="pipeline"><h2>Regenerar los datos</h2>
       <p>Desde la carpeta raíz del proyecto, después de ejecutar el pipeline habitual:</p>
-      <pre><code>python scripts/build_explorador_data.py        # evidencia, capas, WCVP, obras
+      <pre><code>python scripts/descargar_arboles_endemicos.py  # lista roja de árboles endémicos (GBIF)
+python scripts/build_explorador_data.py        # evidencia, conservación, capas, WCVP, obras
 python scripts/indexar_pdfs_regionales.py      # páginas de cita en los PDF (requiere pymupdf)
 python scripts/descargar_descripciones_powo.py # descripciones de POWO (reanudable; varias horas)</code></pre>
       <p>Para servir el sitio en local: <code>cd docs &amp;&amp; python -m http.server</code> y abrir <code>http://localhost:8000/explorador/</code>. Las citas de las obras se editan en <code>data-curacion/citas_obras.csv</code>; la correspondencia obra → PDF, en <code>data-curacion/obras_complemento.csv</code>. Las referencias de las fuentes principales están en <code>js/config.js</code> (REFS).</p>

@@ -15,7 +15,9 @@ Los módulos ES y `fetch` no funcionan con `file://`; hace falta un servidor (ta
 ## Regenerar datos propios del explorador
 
 ```bash
+python scripts/descargar_arboles_endemicos.py    # lista roja de árboles endémicos (GBIF; ~6 min)
 python scripts/build_explorador_data.py          # obligatorio tras cambiar los datos del portal
+python scripts/build_explorador_data.py --pasos evidencia,obras   # solo algunos pasos
 python scripts/indexar_pdfs_regionales.py        # páginas de cita en los PDF (pip install pymupdf)
 python scripts/descargar_descripciones_powo.py   # descripciones POWO; prueba antes con --limite 50
 ```
@@ -27,13 +29,14 @@ Lee `docs/data/*`, `data-curacion/auditoria_taxonomia.csv` y `data-wcvp/wcvp*.zi
 | Archivo | Contenido |
 |---|---|
 | `estados.geojson` | Límites estatales (disolución de `Altura_UP_estados.geojson`). |
-| `evidencia.json` | Evidencia por especie y estado, separada por fuente: `cat`, `hg`, `hp`, `gg`, `gp`, `reg`, `res`. |
+| `evidencia.json` | Evidencia por especie y estado, separada por fuente: `cat`, `catQ`, `hg`, `hp`, `lrf`, `arb`, `gg`, `gp`, `reg`, `res` (y `catAlt`). |
 | `areas_gps.json` | Especies con GPS dentro de cada polígono (ANP, cuencas, formaciones, zonas de obras). |
 | `wcvp.json` | Autoría, publicación, forma de vida, clima y distribución TDWG del WCVP. |
 | `altitud_up.geojson` | Bandas de 200 m del DEM × estado × unidad de paisaje (base del analizador). |
 | `relieve_estados.json` | Altitud mínima/máxima (con coordenada), media, percentiles e histograma de superficie (10 m) por estado, calculados con el DEM (`build_relieve.py`). |
 | `dem/`, `sombreado/` | Teselas WebP del DEM (elevación + código de estado, sin pérdida) y del sombreado, z4–z10 (`build_relieve.py`). |
 | `obras.json` | Índice de obras con citas corregidas y `estados_sin_poligono`. |
+| `conservacion.json` | Por especie: ficha del Libro Rojo 2020 (`lrf`: categoría, criterios, altitud, página), historia desde 2003 (`lr03`: cambio de categoría con su motivo, eliminación o nombre anterior) y lista de árboles endémicos 2022 (`arb`). Fuentes: `data-curacion/libro_rojo_2020_cambios_2003.csv`, `data-curacion/libro_rojo_2020_fichas_lara.csv`, `data-fuentes/listas_rojas/arboles_endemicos_provita_bgci_2022.csv`. Los nombres que no cruzan con el catálogo quedan en `data-curacion/auditoria_fuentes_conservacion.csv`. |
 | `pdf_citas.json` | Página del PDF donde cada obra cita cada especie (indexar_pdfs_regionales.py). |
 | `descripciones/` | Descripciones de POWO con su fuente, en lotes de 500 especies (descargar_descripciones_powo.py). |
 

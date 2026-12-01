@@ -51,7 +51,7 @@ await store.getEvidence();
 const RAW = JSON.parse(fs.readFileSync(path.join(EXP, "data", "evidencia.json"), "utf8")).species;
 const FLORA = new Map(JSON.parse(fs.readFileSync(path.join(REPO, "docs", "data", "flora.json"), "utf8")).species.map((a) => [a[0], a]));
 const ZONAS = JSON.parse(fs.readFileSync(path.join(REPO, "docs", "data", "zonas_regionales.geojson"), "utf8"));
-const STATE_KEYS = ["cat", "catQ", "hg", "hp", "res"];
+const STATE_KEYS = cfg.STATE_LIST_KEYS;
 const rawState = (st, k) => new Set(Object.entries(RAW).filter(([, e]) => (e[k] || []).includes(st)).map(([s]) => Number(s)));
 
 let fails = 0;
@@ -129,6 +129,9 @@ await runCase("Polígono parcial en Mérida", box(-71.3, 8.5, -71.0, 8.7));
 await runCase("Polígono parcial en Mérida con revisiones taxonómicas activadas", box(-71.3, 8.5, -71.0, 8.7), {}, { enableRev: true });
 await runCase("Polígono parcial en Mérida con recorte 2.400–3.400 m", box(-71.3, 8.5, -71.0, 8.7), { altRange: [2400, 3400] });
 await runCase("Zona de estudio de Aranguren (2015), chama_seco_aranguren_2015", zona("chama_seco_aranguren_2015"));
+{ const r = await runCase("Parque Nacional Guaramacal (obra de Dorr 2014 con polígono)", zona("guaramacal_monocot_dorr_2014"));
+  const w = r.rep.works.find((x) => x.id === "guaramacal_monocot_dorr_2014");
+  check(w?.type === "rega", `Dorr (2014) se aplica como bibliografía local (rega) en su parque: ${w?.type || "no aplicada"}, ${w?.ids.length ?? 0} especies`); }
 
 console.log(`\n${fails ? `${fails} comprobación(es) FALLIDA(S)` : "Todas las comprobaciones correctas"}.`);
 process.exit(fails ? 1 : 0);

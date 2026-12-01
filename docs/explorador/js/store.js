@@ -192,6 +192,8 @@ export async function getGpsPoints() {
 }
 
 export async function getPdfCitas() { return loadJSON("pdfCitas").catch(() => null); }
+// Historia y fuentes de la categoría de amenaza (scripts/build_explorador_data.py → conservacion.json)
+export async function getConservacion() { return loadJSON("conservacion").catch(() => null); }
 export async function getWcvp() { return loadJSON("wcvp"); }
 export async function getFichas() { return loadJSON("fichas"); }
 export async function getAreasGps() { return loadJSON("areasGps"); }

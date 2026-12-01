@@ -1,0 +1,55 @@
+nombre,nombre_publicado,familia,nombre_comun,categoria,criterios,estados,estados_dudosos,alt_min,alt_max,pagina_libro,pagina_pdf_seleccion_lara
+Dicksonia sellowiana,Dicksonia sellowiana (C. Presl) Hook.,Dicksoniaceae,,VU,A2ad,AN AR DF LA ME MI SU TA TR,,1800,3200,194,136
+Equisetum giganteum,Equisetum giganteum L.,Equisetaceae,Cola de caballo,VU,A2d+3d,AR CO DF FA LA ME MI PO TA TR YA,,100,2100,194,136
+Thelypteris straminea,Thelypteris straminea (Baker) C.F. Reed,Thelypteridaceae,,VU,A2ac+3c,AR CA FA LA YA,,200,1400,198,137
+Podocarpus pendulifolius,Podocarpus pendulifolius J.T.Buchholz & N.E.Gray,Podocarpaceae,"Pino Carbón, Pino Hayuco",EN,"A2cd; B1ab(iii,v)",LA ME TA TR,,1400,3000,201,139
+Marsdenia condensiflora,Marsdenia condensiflora S.F. Blake,Apocynaceae,Lechero,VU,A2ac,LA,,0,1000,210,141
+Marsdenia smithii,Marsdenia smithii Morillo,Apocynaceae,Lechero,EX,,LA,,0,500,211,142
+Stenomeria decalepis,Stenomeria decalepis Turez,Apocynaceae,,VU,A2ac,AR BA CA LA PO,,100,1000,212,143
+Oritrophium blepharophyllum,Oritrophium blepharophyllum (S.F. Blake) Cuatrec.,Asteraceae,,VU,A2acd,LA ME TR,,2900,4300,217,144
+Mammillaria columbiana,Mammillaria columbiana Salm-Dyck.,Cactaceae,"Buchito Pelón, Buchito Amarillo, Cardoncito",VU,A2cd,AR FA GU LA ME TA TR,,350,2500,228,145
+Mammillaria mammillaris,Mammillaria mammillaris (L). H. Karst.,Cactaceae,Buchito,VU,A2cd,DE FA LA ME NE PO SU TA,,0,1300,229,146
+Melocactus curvispinus,Melocactus curvispinus Pfeiff.,Cactaceae,"Buche, Pichiguey, Melón de monte",VU,A2ace,LA NE TA TR,,100,1400,230,147
+Opuntia lilae,Opuntia lilae B. Trujillo & M. Ponce,Cactaceae,,VU,A2ac,LA SU,,10,800,231,148
+Subpilocereus mortensenii,Subpilocereus mortensenii (Croizat) Trujillo & Ponce,Cactaceae,,VU,"B1ab(iii,v)",FA LA TR YA,,200,1000,234,149
+Calanthea pulcherrima,Calanthea pulcherrima (Jacq.) Miers,Capparaceae,"Mamita de caballo, Tapara de caballo",CR,"B1ab(iii,v)",LA,,650,700,235,150
+Merremia nervosa,Merremia nervosa Pittier,Convolvulaceae,Bejuco de Playa,VU,"B1ab(ii,iii)",LA YA,,500,1000,246,151
+Drosera cendeensis,Drosera cendeensis Tamayo & Croizat,Droseraceae,"Dictamo real, Dictamo de venado, Yerba de Lucas",CR,"B1b(i,iv,v)c(iv); C2a(i)",LA TR,,2100,3000,247,152
+Apoplanesia cryptopetala,Apoplanesia cryptopetala Pittier,Fabaceae,"Palo de Arco, Curarí, Mata de arco",VU,A2cd,BA FA GU LA,,0,900,253,153
+Caesalpinia mollis,Caesalpinia mollis (Kunth) Spreng,Fabaceae,"Durote, Birote, Virote, Cuaguaro, Laguaro, Cuajuaro",VU,A2acd,AN AR CA DF FA GU LA MI NE SU ZU,,0,300,254,154
+Caesalpinia punctata,Caesalpinia punctata Willd.,Fabaceae,"Granadillo, Ébano, Macle, Quebrahacho",VU,A2acd,AN AR BO CO DF FA GU LA MI NE SU ZU,,0,1000,254,154
+Centrolobium paraense,Centrolobium paraense Tul.,Fabaceae,"Balaustre, Cartán, Birote de montaña",VU,A4acd,AR BO CO GU LA PO ZU,,50,330,256,155
+Geoffroea spinosa,Geoffroea spinosa Jacq.,Fabaceae,"Taque, Jaque, Yaque, Lugua, Almendro, Pasa de Río Negro",VU,A4acd,AP CA DF FA GU LA SU ZU,,15,900,259,156
+Pterocarpus acapulcensis,Pterocarpus acapulcensis Rose,Fabaceae,"Sangre de drago, Drago, Sangregao",VU,A2ad; B1ab(v),AN BA BO CA CO DA DF FA GU LA MI PO TA TR ZU,,90,600,266,157
+Samanea saman,Samanea saman (Jacq.) Merrill,Fabaceae,"Samán, Urero, Carabalí, Cenicero",VU,"A2cd; B1ab(ii,iii,iv,v)",AP AR BA CA CO DF GU LA ME MI NE SU YA ZU,,50,1000,266,157
+Geranium jahnii,Geranium jahnii Standl.,Geraniaceae,,EN,B1ab(iii),LA TR,,3000,3300,271,158
+Lafoensia punicifolia,Lafoensia punicifolia DC.,Lythraceae,,VU,A2ac,LA MI ZU,,500,1300,287,159
+Magnolia venezuelensis,Magnolia venezuelensis (Lozano) Govaerts,Magnoliaceae,,CR,"B1ab(ii,iii,iv)",DF LA,,1300,1900,288,160
+Meriania steyermarkii,Meriania steyermarkii Gleason,Melastomataceae,,CR,"B1ab(iii,v)",LA ME TA TR,,2400,2900,303,161
+Miconia larensis,Miconia larensis Gleason,Melastomataceae,,CR,B1ab(iii),LA TR,,2300,2800,308,162
+Monochaetum discolor,Monochaetum discolor Karst. ex Triana,Melastomataceae,,VU,B1ab(iii),LA ME TR,,2500,3100,311,163
+Cedrela fissilis,Cedrela fissilis Vell.,Meliaceae,Cedro,VU,A2acd,BA BO DA LA,,0,800,315,164
+Schmardaea microphylla,Schmardaea microphylla (Hook.) H. Karst. ex Müll.,Meliaceae,Totumito,VU,"B1ab(iii,v)",LA ME,,1300,2700,316,165
+Condalia buxifolia,Condalia buxifolia Reissek,Rhamnaceae,Caimito negro,EN,"B2ab(iii,iv,v)",FA LA,,580,1250,325,166
+Hymenocallis littoralis,Hymenocallis littoralis (Jacq.) Salisb.,Amaryllidaceae,Lirio,VU,"B2ab(ii,iii)",ME ZU,,,,339,169
+Ceroxylon vogelianum,Ceroxylon vogelianum (Engel) H. Wendl.,Arecaceae,Palma de Cera,EN,A2ac,LA TA TR,,1900,2700,347,170
+Chamaedorea linearis,Chamaedorea linearis (Ruiz & Pav.) Mart.,Arecaceae,,VU,A2ac,LA ME ZU,,1900,2700,348,171
+Euterpe precatoria var. longevaginata,Euterpe precatoria var. longevaginata (Mart.) A.J. Hend.,Arecaceae,Manaca,VU,A2acd,AR BA CA CO DF FA LA MI MO NE SU TA YA ZU,,300,2100,350,172
+Hyospathe pittieri,Hyospathe pittieri Burret,Arecaceae,"Molinillo, San Pablo, Palma de sombra",VU,A2ac,AR CO LA TA YA ZU,,100,1700,352,173
+Wettinia praemorsa,Wettinia praemorsa (Willd.) Wess. Boer,Arecaceae,"Palma prapa, Araque",VU,A2ac,AR CA CO DF FA LA MI TA TR YA ZU,,600,2300,357,174
+Tillandsia amicorum,Tillandsia amicorum I. Ramírez & Bevilacqua,Bromeliaceae,,CR,A2ac,FA LA TR YA,,1100,1600,371,175
+Werauhia cowellii,Werauhia cowellii (Mez & Britton) J.R. Grant,Bromeliaceae,,VU,A2acd,AR FA LA ME,,1300,1500,374,176
+Acineta cryptodonta,Acineta cryptodonta Rchb.f.,Orchidaceae,,VU,A2acd,LA TA TR,,1150,1800,376,177
+Cattleya lueddemanniana,Cattleya lueddemanniana Rchb.f.,Orchidaceae,Flor de mayo,EN,A2ad,CA DF FA LA MI YA,,400,700,384,178
+Cattleya mossiae,Cattleya mossiae Hook.,Orchidaceae,"Flor de mayo, Mayito",EN,A2acd,AN AR CA DF GU LA MI PO TR YA,,900,1700,385,179
+Cattleya percivaliana,Cattleya percivaliana (Rchb.f.) O’Brien,Orchidaceae,"Lirio morado, Flor del libertador, Flor de mayo.",VU,A2ad,LA ME TA TR,,1000,2000,385,179
+Epidendrum stamfordianum,Epidendrum stamfordianum Bateman,Orchidaceae,Folato (Guahibo),VU,A2acd,AM AR BA BO CA DF GU LA MI PO,,100,300,395,180
+Lueddemannia pescatorei,Lueddemannia pescatorei (Lindl.) Linden & Rchb.f.,Orchidaceae,,EN,A2acd,BO CA LA MI,,1200,1800,401,181
+Masdevallia melanoxantha,Masdevallia melanoxantha Linden & Rchb.f.,Orchidaceae,,VU,"A2ad; B2ab(ii,iii,v)",LA,,1100,1650,404,182
+Myrmecophila humboldtii,Myrmecophila humboldtii (Rchb.f.) Rolfe,Orchidaceae,,VU,A2ad,AR CA FA LA ZU,,0,200,408,183
+Psychopsis papilio,Psychopsis papilio (Lindl.) H.G. Jones,Orchidaceae,Mariposa,CR,A2acd,CA DF LA ME MI TR,,800,1200,416,184
+Schlimmia alpina,Schlimmia alpina Rchb.f. & Warsz.,Orchidaceae,,VU,A2acd,AR CA LA TR YA,,1200,1350,417,185
+Aulonemia ximenae,"Aulonemia ximenae L.G. Clark, Judz. & C.D. Tyrrell",Poaceae,Carrizo,VU,"B1ab(iii,v)",LA ME TA TR,,2500,2800,424,186
+Chusquea angustifolia,Chusquea angustifolia (Soderst. & C. Calderón) L.G. Clark,Poaceae,"Carrizo, Chusque",EN,"B1ab(iii,iv)",LA ME TA TR,,2530,3280,425,187
+Chusquea fendleri,Chusquea fendleri Munro,Poaceae,"Carrizo, Chusque",VU,A2ac,AN AR LA ME MI MO SU TR,,2000,2460,425,187
+Renealmia nicolaioides,Renealmia nicolaioides Loes,Zingiberaceae,Conopio,VU,"B1ab(I,iii); C2a(i)",AR LA MI,DF,400,1600,430,188
