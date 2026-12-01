@@ -29,6 +29,16 @@ export const REFS = {
     corta: "Huérfano et al. (2020)",
     completa: "Huérfano, A., I. Fedón & J. Mostacero (eds.). 2020. Libro Rojo de la Flora Venezolana. 2.ª ed. Instituto Experimental Jardín Botánico Dr. Tobías Lasser, Universidad Central de Venezuela, Caracas.",
   },
+  libroRojo2003: {
+    nombre: "Libro Rojo de la Flora Venezolana (1.ª edición)",
+    corta: "Llamozas et al. (2003)",
+    completa: "Llamozas, S., R. Duno de Stefano, W. Meier, R. Riina, F. Stauffer, G. Aymard, O. Huber & R. Ortiz. 2003. Libro Rojo de la Flora Venezolana. Provita, Fundación Polar, Fundación Instituto Botánico de Venezuela Dr. Tobías Lasser, Caracas. ISBN 980-6355-03-2.",
+  },
+  arbolesEndemicos: {
+    nombre: "Lista roja de los árboles endémicos de Venezuela",
+    corta: "Provita & BGCI (2022)",
+    completa: "Provita & Botanic Gardens Conservation International (BGCI). 2022. Lista roja de los árboles endémicos de Venezuela. Versión 1.17. Provita. Checklist dataset https://doi.org/10.15468/vfkuxf, consultado a través de GBIF.org (licencia CC BY 4.0).",
+  },
   iucn: {
     nombre: "Lista Roja de Especies Amenazadas de la UICN",
     corta: "UICN (2026)",
@@ -139,6 +149,7 @@ export const PATHS = {
   wcvp: "data/wcvp.json",
   obras: "data/obras.json",
   pdfCitas: "data/pdf_citas.json",
+  conservacion: "data/conservacion.json",
   // Opcional: generado por scripts/descargar_descripciones_powo.py
   descripciones: "data/descripciones/indice.json",
 };
@@ -207,6 +218,18 @@ export const EVIDENCE = [
     scopes: ["ecosistemas"], partial: true, presence: "area",
   },
   {
+    key: "lrf", short: "Libro Rojo 2020", label: "Ficha del Libro Rojo de la Flora Venezolana (Huérfano et al. 2020)",
+    color: "#b23a48", method: "Estados citados en la ficha de la especie",
+    desc: "El estado aparece en la sección «Distribución y hábitat» de la ficha de la especie en el Libro Rojo de la Flora Venezolana, 2.ª ed. (Huérfano et al. 2020). Por ahora solo están transcritas las fichas de la selección de especies del estado Lara (data-curacion/libro_rojo_2020_fichas_lara.csv, con la página de cada ficha).",
+    scopes: ["estado", "custom"], stateList: true, presence: "area",
+  },
+  {
+    key: "arb", short: "Árboles endémicos 2022", label: "Lista roja de los árboles endémicos de Venezuela (Provita & BGCI 2022)",
+    color: "#4f6d7a", method: "Estados de la evaluación publicada en GBIF",
+    desc: "El estado figura en la distribución de la especie en la Lista roja de los árboles endémicos de Venezuela (Provita & BGCI 2022, DOI 10.15468/vfkuxf), según la evaluación UICN citada para cada especie. Si la fuente solo indica «Venezuela», la especie no se asigna a ningún estado.",
+    scopes: ["estado", "custom"], stateList: true, presence: "area",
+  },
+  {
     key: "res", short: "Sin desglose", label: "Estado consolidado sin fuente desagregada",
     color: "#8a8a8a", method: "Control de auditoría",
     desc: "El estado está en la distribución consolidada (flora.json) pero no se explica por ninguna de las fuentes anteriores en los archivos de auditoría. Se muestra para no ocultarlo; requiere revisión.",
@@ -259,6 +282,7 @@ export const AREA_SUMMARY = [
   { id: "biblio", keys: ["rega", "regt", "rev"], color: "#c8553d", label: "Especies citadas en bibliografía regional aplicable" },
   { id: "catalogo", keys: ["cat"], color: "#2f6fb5", label: "Especies del Nuevo Catálogo (Hokche et al. 2008) en estados cubiertos por completo" },
   { id: "herbario", keys: ["hg", "hp"], color: "#d9a21b", label: "Especies con ejemplares de herbario en estados cubiertos por completo" },
+  { id: "listasRojas", keys: ["lrf", "arb"], color: "#b23a48", label: "Especies citadas en listas rojas con distribución por estado, en estados cubiertos por completo" },
   { id: "dudoso", keys: ["catQ"], color: "#9cbde3", label: "Registros dudosos («?») del Nuevo Catálogo en estados cubiertos" },
   { id: "auditoria", keys: ["res"], color: "#8a8a8a", label: "Estados consolidados sin fuente desagregada (auditoría)" },
   { id: "potencial", keys: ["pot"], color: "#b9b9ae", label: "Especies potenciales según el Nuevo Catálogo (no es presencia)" },

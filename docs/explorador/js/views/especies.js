@@ -1,8 +1,8 @@
 // Catálogo de especies con facetas (conteos exactos, excluyendo la propia faceta).
-import { DB, applyFilters, FILTER_DEFAULTS, getEvidence, multi, toggleValue, norm } from "../store.js";
+import { DB, applyFilters, FILTER_DEFAULTS, getEvidence, getConservacion, multi, toggleValue, norm } from "../store.js";
 import { setQuery } from "../nav.js";
 import { evidenceDef } from "../evidence.js";
-import { CONS, CONS_ORDER, PAGE_SIZE, BIO_COLORS, consLabel, csvCons } from "../config.js";
+import { CONS, CONS_ORDER, PAGE_SIZE, BIO_COLORS, STATE_LIST_KEYS, consLabel, csvCons } from "../config.js";
 import { $, $$, esc, fmt, sciName, consBadge, evBadge, pager, downloadCSV, ICONS } from "../ui.js";
 
 let st = { f: FILTER_DEFAULTS(), page: 1, sort: "name" };
@@ -152,10 +152,28 @@ function bind(res) {
   $("#clear-all", root)?.addEventListener("click", () => { st.f = FILTER_DEFAULTS(); st.page = 1; sync(); draw(); });
   $("#sort", root).addEventListener("change", (e) => { st.sort = e.target.value; sync(); draw(); });
   $$(".pager button", root).forEach((b) => b.addEventListener("click", () => { st.page = Number(b.dataset.page); sync(); draw(); window.scrollTo(0, 0); }));
-  $("#csv", root).addEventListener("click", () => {
+  // CSV para análisis cruzados: una fila por especie; estados y categorías de cada
+  // fuente en columnas separadas (nunca fusionadas). Las columnas de estados salen
+  // de las evidencias de lista estatal declaradas en config.js.
+  $("#csv", root).addEventListener("click", async () => {
     const M = DB.meta;
+    const [ev, cons] = await Promise.all([getEvidence(), getConservacion()]);
+    const E = (s) => ev.raw.species[String(s.id)] || {};
+    const C = (s) => cons?.species[String(s.id)] || {};
+    const gpsSt = (o) => Object.keys(o || {}).sort().join(" ");
     downloadCSV("flora_venezuela_especies.csv",
-      ["id", "nombre_aceptado", "familia", "genero", "grupo", "forma_de_vida", "estatus_biogeografico", "libro_rojo_2020", "uicn", "alt_min_m", "alt_max_m", "estados_consolidados", "fuentes", "powo_id", "n_sinonimos"],
-      res.map((s) => [s.id, s.name, s.family, s.genus, s.clade, s.habit, M.bio_statuses[s.bio], csvCons(s.lr), csvCons(s.iu), s.altMin ?? "", s.altMax ?? "", s.states.join(" "), s.src.map((i) => M.fuentes[i]).join(" | "), s.powoId, s.synCount]));
+      ["id", "nombre_aceptado", "familia", "genero", "grupo", "forma_de_vida", "estatus_biogeografico", "libro_rojo_2020", "uicn", "alt_min_m", "alt_max_m", "estados_consolidados", "fuentes", "powo_id", "n_sinonimos",
+        ...STATE_LIST_KEYS.map((k) => `estados_${k}`), "estados_gps_gbif", "estados_gps_pterido",
+        "lr2020_ficha_categoria", "lr2020_ficha_criterios", "lr2020_ficha_pagina",
+        "lr2003_situacion", "lr2003_categoria", "lr2020_categoria_tabla_cambios", "lr2003_nombre", "lr_cambio_motivo", "lr_cambio_pagina",
+        "arboles_endemicos_2022_categoria", "arboles_endemicos_2022_gbif_key"],
+      res.map((s) => {
+        const e = E(s), c = C(s), f = c.lrf || {}, h = c.lr03 || {}, a = c.arb || {};
+        return [s.id, s.name, s.family, s.genus, s.clade, s.habit, M.bio_statuses[s.bio], csvCons(s.lr), csvCons(s.iu), s.altMin ?? "", s.altMax ?? "", s.states.join(" "), s.src.map((i) => M.fuentes[i]).join(" | "), s.powoId, s.synCount,
+          ...STATE_LIST_KEYS.map((k) => (e[k] || []).join(" ")), gpsSt(e.gg), gpsSt(e.gp),
+          f.c || "", f.cr || "", f.p || "",
+          h.t || "", h.c03 || "", h.c20 || "", h.n03 || "", h.arg || "", h.p || "",
+          a.c || "", a.k || ""];
+      }));
   });
 }

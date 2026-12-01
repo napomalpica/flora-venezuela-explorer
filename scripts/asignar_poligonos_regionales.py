@@ -20,7 +20,9 @@ CUENCAS_GJ = DATA_DIR / "cuencas_hidrograficas.geojson"
 
 # Diccionario opcional para forzar enlaces manuales: "id_obra": ("anp"|"cuenca", "Nombre exacto")
 MAPEO_MANUAL = {
-    # Ejemplo: "guaramacal_monocot_dorr_2014": ("anp", "General Cruz Carrillo (Guaramacal)"),
+    # Dorr (2014) estudia el PN «General Cruz Carrillo en Guaramacal» (215 km², pág. iii del
+    # libro); el título de la obra no repite el nombre oficial de la capa ANP.
+    "guaramacal_monocot_dorr_2014": ("anp", "General Cruz Carrillo en Guaramacal"),
 }
 
 

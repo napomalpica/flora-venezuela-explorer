@@ -1,0 +1,95 @@
+tipo,grupo,nombre_2003,nombre_2020,cat_2003,cat_2020,argumento,pagina_libro
+nombre_actualizado,Pteridófitos,Cnemidaria amabilis,Cyathea amabilis,,,,129
+nombre_actualizado,Pteridófitos,Cnemidaria consimilis,Cyathea consimilis,,,,129
+nombre_actualizado,Pteridófitos,Cnemidaria karsteniana,Cyathea karsteniana,,,,129
+nombre_actualizado,Gimnospermas,Retrophyllum rospigliosii,Decussocarpus rospigliosii,,,,129
+nombre_actualizado,Dicotiledóneas,Unonopsis umbilicata subsp. macrocarpa,Unonopsis costanensis,,,,129
+nombre_actualizado,Dicotiledóneas,Espeletia schultzei,Espeletia schultzii,,,,129
+nombre_actualizado,Dicotiledóneas,Monticalia rex,Pentacalia rex,,,,129
+nombre_actualizado,Dicotiledóneas,Tabebuia donnell-smithii,Roseodendron donnell-smithii,,,,129
+nombre_actualizado,Dicotiledóneas,Capparis valerabella,Colicodendron valerabellum,,,,129
+nombre_actualizado,Dicotiledóneas,Caesalpinia granadillo,Caesalpinia punctata,,,,129
+nombre_actualizado,Dicotiledóneas,Lonchocarpus dipteroneurus,Lonchocarpus pubescens,,,,129
+nombre_actualizado,Dicotiledóneas,Piptadenia pittieri,Pseudopiptadenia pittieri,,,,129
+nombre_actualizado,Dicotiledóneas,Resia ichthyoides subsp. ichthyoides,Resia ichthyoides,,,,129
+nombre_actualizado,Dicotiledóneas,Talauma venezuelensis,Magnolia venezuelensis,,,,129
+nombre_actualizado,Dicotiledóneas,Banisteriopsis acapulcensis var. llanensis,Bronwenia acapulcensis var. llanensis,,,,129
+nombre_actualizado,Dicotiledóneas,Topobea steyermarkii,Blakea steyermarkii,,,,129
+nombre_actualizado,Dicotiledóneas,Trichilia elegans subsp. elegans,Trichilia elegans,,,,129
+nombre_actualizado,Dicotiledóneas,Trichilia maynasiana subsp. maynasiana,Trichilia maynasiana,,,,129
+nombre_actualizado,Monocotiledóneas,Hippeastrum solandriflorum,Hippeastrum elegans,,,,129
+nombre_actualizado,Monocotiledóneas,Aiphanes aculeata,Aiphanes horrida,,,,129
+nombre_actualizado,Monocotiledóneas,Ceroxylon alpinum subsp. alpinum,Ceroxylon alpinum,,,,129
+nombre_actualizado,Monocotiledóneas,Desmoncus polyacanthos var. polyacanthos,Desmoncus polyacanthos,,,,129
+nombre_actualizado,Monocotiledóneas,Geonoma interrupta var. interrupta,Geonoma interrupta,,,,129
+nombre_actualizado,Monocotiledóneas,Geonoma spinescens var. braunii,Geonoma braunii,,,,129
+nombre_actualizado,Monocotiledóneas,Roystonea oleracea var. oleracea,Roystonea oleracea,,,,129
+nombre_actualizado,Monocotiledóneas,Billbergia venezuelana,Billbergia rosea,,,,129
+nombre_actualizado,Monocotiledóneas,Guzmania monostachya,Guzmania monostachia,,,,129
+nombre_actualizado,Monocotiledóneas,Brassia rhizomatosa,Brassia longissima,,,,129
+nombre_actualizado,Monocotiledóneas,Chondrorhyncha flaveola,Chondroscaphe flaveola,,,,129
+nombre_actualizado,Monocotiledóneas,Mormodes convolutum,Mormodes convoluta,,,,129
+nombre_actualizado,Monocotiledóneas,Mormodes vernixium,Mormodes vernixioidea subsp. autanensis,,,,129
+nombre_actualizado,Monocotiledóneas,Odontoglossum triumphans,Oncidium spectatissimum,,,,129
+nombre_actualizado,Monocotiledóneas,Phragmipedium lindleyanum var. kaieteurum,Phragmipedium lindleyanum,,,,129
+nombre_actualizado,Monocotiledóneas,Schomburgkia heidii,Laelia heidii,,,,129
+nombre_actualizado,Monocotiledóneas,Schomburgkia humboldtii,Myrmecophila humboldtii,,,,129
+nombre_actualizado,Monocotiledóneas,Telipogon croesus,Telipogon hausmannianus,,,,129
+nombre_actualizado,Monocotiledóneas,Zygosepalum angustilabium,Weidmannia angustilabia,,,,129
+cambio_categoria,Pteridófitos,Cyathea senilis,Cyathea senilis,VU,NT,Nuevos datos de abundancia y distribución sitúan a estas especies en categorías de menor riesgo,130
+cambio_categoria,Pteridófitos,Cochlidium pumilum,Cochlidium pumilum,VU,LC,Nuevos datos de abundancia y distribución sitúan a estas especies en categorías de menor riesgo,130
+cambio_categoria,Pteridófitos,Plagiogyria semicordata,Plagiogyria semicordata,VU,LC,Nuevos datos de abundancia y distribución sitúan a estas especies en categorías de menor riesgo,130
+cambio_categoria,Gimnospermas,Retrophyllum rospigliosii,Decussocarpus rospigliosii,VU,EN,En la última década el impacto ambiental ha causado estragos visibles en el área de distribución de la especie,130
+cambio_categoria,Gimnospermas,Podocarpus salicifolius,Podocarpus salicifolius,VU,LC,No se cumplen los criterios para mantener a la especie en categoría de amenaza. Su población ha permanecido sin cambios significativos en la última década,130
+cambio_categoria,Dicotiledóneas,Marsdenia robinsonii,Marsdenia robinsonii,EN,CR,En los últimos años se ha observado una disminución muy marcada de individuos en toda la zona de su distribución,130
+cambio_categoria,Dicotiledóneas,Marsdenia smithii,Marsdenia smithii,CR,EX,La especie ya no se encuentra en la naturaleza,130
+cambio_categoria,Dicotiledóneas,Delostoma integrifolium,Delostoma integrifolium,VU,CR,"La calidad del ambiente continúa en creciente deterioro en su zona de distribución, por lo que la disminución de la población sigue en proceso",130
+cambio_categoria,Dicotiledóneas,Drosera cendeensis,Drosera cendeensis,EN,CR,La disminución marcada de su población sigue siendo observada en los estados donde se localiza,130
+cambio_categoria,Dicotiledóneas,Copaifera camibar,Copaifera camibar,VU,EN,El deterioro ambiental exhibido en su zona de distribución ha reducido significativamente el área de ocupación,130
+cambio_categoria,Dicotiledóneas,Enterolobium cyclocarpum,Enterolobium cyclocarpum,VU,LC,No se cumplen los criterios para mantener estas especies en categoría de amenaza. Sus poblaciones han permanecido sin cambios significativos en la última década,130
+cambio_categoria,Dicotiledóneas,Pseudosamanea guachapele,Pseudosamanea guachapele,VU,LC,No se cumplen los criterios para mantener estas especies en categoría de amenaza. Sus poblaciones han permanecido sin cambios significativos en la última década,130
+cambio_categoria,Dicotiledóneas,Vitex capitata,Vitex capitata,VU,EN,"Los factores de amenaza que afectan la sobrevivencia de la especie se han agravado en el tiempo, impidiendo cualquier señal de recuperación de la población",130
+cambio_categoria,Dicotiledóneas,Aniba ferruginea,Aniba ferruginea,CR,LC,Se reportó una subpoblación abundante en el estado Trujillo desarrollándose bajo buenas condiciones ambientales,130
+cambio_categoria,Dicotiledóneas,Aniba venezuelana,Aniba venezuelana,VU,NT,Nuevos datos acerca de su abundancia y distribución sitúan a estas especies en categorías de menor riesgo,130
+cambio_categoria,Dicotiledóneas,Ocotea cymbarum,Ocotea cymbarum,VU,LC,Nuevos datos acerca de su abundancia y distribución sitúan a estas especies en categorías de menor riesgo,130
+cambio_categoria,Dicotiledóneas,Nectandra fulva,Nectandra fulva,EN,VU,La población se ha mantenido sin cambios negativos evidentes en los últimos 8 años,130
+cambio_categoria,Dicotiledóneas,Talauma venezuelensis,Magnolia venezuelensis,EN,CR,La especie no ha sido vista ni registrada en exploraciones de campo en su zona de distribución; se sospecha que podría ya estar extinta en la naturaleza,130
+cambio_categoria,Dicotiledóneas,Topobea steyermarkii,Blakea steyermarkii,EN,CR,Muestreos recientes en el área de distribución señalan una reducción muy marcada de sus individuos,130
+cambio_categoria,Dicotiledóneas,Pentamerista neotropica,Pentamerista neotropica,VU,CR,La especie está severamente amenazada por la destrucción del hábitat; se sospecha que podría ya estar extinta en la naturaleza,130
+cambio_categoria,Monocotiledóneas,Bactris setulosa,Bactris setulosa,VU,LC,Nuevos datos de abundancia y distribución sitúan a estas especies en categorías de menor riesgo,130
+cambio_categoria,Monocotiledóneas,Desmoncus polyacanthos var. polyacanthos,Desmoncus polyacanthos,VU,LC,Nuevos datos de abundancia y distribución sitúan a estas especies en categorías de menor riesgo,130
+cambio_categoria,Monocotiledóneas,Prestoea carderi,Prestoea carderi,VU,EN,El tamaño poblacional de la especie en el país disminuyó drásticamente en la última década debido a la reducción marcada de individuos maduros en la localidad donde se había registrado su mayor abundancia,130
+cambio_categoria,Monocotiledóneas,Aechmea dichlamydea var. dichlamydea,Aechmea dichlamydea var. dichlamydea,CR,NT,Nuevos datos de distribución y extensión del área de ocupación reducen significativamente el riesgo de amenaza de estas especies,130
+cambio_categoria,Monocotiledóneas,Aechmea dichlamydea var. trinitensis,Aechmea dichlamydea var. trinitensis,EN,NT,Nuevos datos de distribución y extensión del área de ocupación reducen significativamente el riesgo de amenaza de estas especies,130
+cambio_categoria,Monocotiledóneas,Aechmea gigantea,Aechmea gigantea,CR,NT,Nuevos datos de distribución y extensión del área de ocupación reducen significativamente el riesgo de amenaza de estas especies,130
+cambio_categoria,Monocotiledóneas,Bromelia humilis,Bromelia humilis,VU,NT,Nuevos datos de distribución y extensión del área de ocupación reducen significativamente el riesgo de amenaza de estas especies,130
+cambio_categoria,Monocotiledóneas,Glomeropitcairnia erectiflora,Glomeropitcairnia erectiflora,VU,NT,Nuevos datos de distribución y extensión del área de ocupación reducen significativamente el riesgo de amenaza de estas especies,130
+cambio_categoria,Monocotiledóneas,Guzmania lingulata,Guzmania lingulata,VU,NT,Nuevos datos de distribución y extensión del área de ocupación reducen significativamente el riesgo de amenaza de estas especies,130
+cambio_categoria,Monocotiledóneas,Guzmania lychnis,Guzmania lychnis,VU,EN,El incremento del impacto ambiental causado por las actividades agropecuarias en su área de distribución determinan su reevaluación a la categoría “EN”,130
+cambio_categoria,Monocotiledóneas,Guzmania monostachya,Guzmania monostachia,VU,NT,Nuevos datos de distribución y extensión del área de ocupación reducen significativamente el riesgo de amenaza de estas especies,130
+cambio_categoria,Monocotiledóneas,Navia arida,Navia arida,VU,NT,Nuevos datos de distribución y extensión del área de ocupación reducen significativamente el riesgo de amenaza de estas especies,131
+cambio_categoria,Monocotiledóneas,Navia saxicola,Navia saxicola,VU,NT,Nuevos datos de distribución y extensión del área de ocupación reducen significativamente el riesgo de amenaza de estas especies,131
+cambio_categoria,Monocotiledóneas,Navia tentaculata,Navia tentaculata,EN,VU,Recientemente se detectó su distribución en áreas donde la especie no es recolectada como recurso biológico,131
+cambio_categoria,Monocotiledóneas,Tillandsia funckiana,Tillandsia funckiana,VU,EN,La situación actual de esta especie cumple con los criterios para la categoría “EN”,131
+cambio_categoria,Monocotiledóneas,Dichorisandra diederichsanae,Dichorisandra diederichsanae,CR,EN,"La población de la especie, aun cuando continúa siendo impactada, se ha mantenido sin cambios significativos en las últimas décadas",131
+cambio_categoria,Monocotiledóneas,Brassia rhizomatosa,Brassia longissima,CR,LC,"Se conocen nuevos datos de distribución y reconocimiento de subpoblaciones en áreas poco intervenidas, por lo que ya no califica como especie amenazada",131
+cambio_categoria,Monocotiledóneas,Chysis aurea,Chysis aurea,EN,CR,Las condiciones de la población en la actualidad se ajustan a los criterios para la asignación de la categoría “CR”,131
+cambio_categoria,Monocotiledóneas,Encyclia cordigera,Encyclia cordigera,VU,NT,La población se ha mantenido sin cambios negativos evidentes en los últimos 8 años,131
+cambio_categoria,Monocotiledóneas,Epidendrum platyotis,Epidendrum platyotis,CR,DD,En la actualidad existe alto grado de incertidumbre en cuanto a la distribución y la identificación de la especie en campo. Se requiere de mayor información para su evaluación,131
+cambio_categoria,Monocotiledóneas,Masdevallia tricolor,Masdevallia tricolor,EN,LC,"Se conocen nuevos datos de distribución en áreas poco intervenidas y de difícil acceso, por lo que ya no califica como especie amenazada",131
+cambio_categoria,Monocotiledóneas,Mormodes convolutum,Mormodes convoluta,EN,CR,Las condiciones de la población en la actualidad se ajustan a los criterios para la asignación de la categoría “CR”,131
+cambio_categoria,Monocotiledóneas,Stanhopea oculata,Stanhopea oculata,VU,LC,"Se conocen nuevos datos en cuanto al incremento de la población en el país y su conservación ex situ, por lo que ya no califica como especie amenazada",131
+eliminada,Monocotiledóneas,Hyospathe elegans,,,,Las poblaciones de estas especies se encuentran fuera de peligro. Se detectó error en la identificación taxonómica en la primera evaluación (2003),131
+eliminada,Monocotiledóneas,Socratea exorrhiza,,,,Las poblaciones de estas especies se encuentran fuera de peligro. Se detectó error en la identificación taxonómica en la primera evaluación (2003),131
+eliminada,Monocotiledóneas,Aechmea aquilega f. alba,,,,La especie descrita es A. aquilega y no se encuentra bajo situación de riesgo de extinción,131
+eliminada,Monocotiledóneas,Aechmea bracteata,,,,Registro dudoso para Venezuela,131
+eliminada,Monocotiledóneas,Vriesea splendens var. formosa,,,,"Estas variedades no son taxonómicamente reconocidas ya que se corresponden con la especie V. splendens, la cual fue debidamente clasificada en esta edición",131
+eliminada,Monocotiledóneas,Vriesea splendens var. splendens,,,,"Estas variedades no son taxonómicamente reconocidas ya que se corresponden con la especie V. splendens, la cual fue debidamente clasificada en esta edición",131
+eliminada,Monocotiledóneas,Heliconia bihai var. lutea,,,,Especies no publicadas,131
+eliminada,Monocotiledóneas,Heliconia villosa var. lutea,,,,Especies no publicadas,131
+eliminada,Monocotiledóneas,Catasetum tapiriceps,,,,La especie es un híbrido por lo que no es contemplado en esta publicación,131
+eliminada,Monocotiledóneas,Lycaste fuscata,,,,Especie no reconocida por los especialistas (identidad dudosa),131
+eliminada,Monocotiledóneas,Lycaste gigantea,,,,La especie no está reportada para Venezuela,131
+eliminada,Monocotiledóneas,Mormodes amazonicum,,,,"Registro dudoso. Se presume que la especie descrita se corresponde con M. buccinator, la cual fue clasificada de forma separada en el 2003 y 2018",131
+eliminada,Monocotiledóneas,Peristeria violacea,,,,Error. La especie descrita es P. cerina y no se encuentra bajo ninguna situación de peligro,131
+eliminada,Monocotiledóneas,Renealmia choroniensis,,,,Error. La especie descrita es R. thysoidea y no se encuentra bajo situación de amenaza,131

@@ -27,6 +27,12 @@ Salidas
               que cae dentro del polígono estatal (punto-en-polígono, Shapely).
      gp    -> PteridoPortal con coordenada: idem, src "P".
      reg   -> Bibliografía regional: obras de docs/data/fichas_detalle.json -> regionales.
+     lrf   -> Libro Rojo de la Flora Venezolana, 2.ª ed. (Huérfano et al. 2020): estados
+              citados en la ficha de la especie (data-curacion/libro_rojo_2020_fichas_lara.csv,
+              transcrito de la selección de fichas para el estado Lara, con página).
+     arb   -> Lista roja de los árboles endémicos de Venezuela (Provita & BGCI 2022, GBIF,
+              DOI 10.15468/vfkuxf): estados de cada evaluación
+              (data-fuentes/listas_rojas/arboles_endemicos_provita_bgci_2022.csv).
      res   -> Residuo de auditoría: estados presentes en flora.json (campo 15) que no se
               explican por ninguna de las fuentes anteriores. Se publica para que no se
               oculte nada y pueda auditarse.
@@ -47,6 +53,17 @@ Salidas
    unidades de paisaje; base del analizador de áreas (misma convención de bandas que
    el portal original).
 
+7. conservacion.json
+   Historia y fuentes de la categoría de amenaza por especie, cada fuente por separado:
+     lr03 -> Libro Rojo 2003 (Llamozas et al. 2003) según las tablas de cambios de la
+             2.ª edición (Huérfano et al. 2020, pp. 129-131): cambio de categoría con su
+             argumento, nombre usado en 2003 o eliminación de la lista
+             (data-curacion/libro_rojo_2020_cambios_2003.csv).
+     lrf  -> ficha del Libro Rojo 2020: categoría, criterios, altitud y página.
+     arb  -> categoría y cita de la evaluación en la lista de árboles endémicos (2022).
+   Los nombres se cruzan con flora.json (nombre aceptado o sinónimo); lo que no cruza
+   se lista en data-curacion/auditoria_fuentes_conservacion.csv.
+
 6. obras.json
    regionales_index.json con citas/URL completadas desde data-curacion/obras_complemento.csv
    y, para cada obra con polígono, `estados_sin_poligono`: estados declarados por la obra
@@ -54,8 +71,10 @@ Salidas
 
 Uso
 ---
-    python scripts/build_explorador_data.py
-(desde la raíz portal_web_flora_venezuela/). Requiere: pandas, shapely>=2.
+    python scripts/build_explorador_data.py                 # todos los pasos
+    python scripts/build_explorador_data.py --pasos evidencia,obras
+(desde la raíz del repositorio). Pasos: estados, evidencia, areas, wcvp, altitud, obras.
+«evidencia» escribe evidencia.json y conservacion.json. Requiere: pandas, shapely>=2.
 """
 from __future__ import annotations
 
@@ -66,6 +85,7 @@ import json
 import sys
 import re
 import time
+import unicodedata
 import zipfile
 from collections import defaultdict
 from pathlib import Path
@@ -229,6 +249,176 @@ def points_by_polygon(points, index: PolyIndex):
 # ---------------------------------------------------------------------------
 # 3. Evidencia por estado
 # ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
+# 2-bis. Fuentes de conservación (Libro Rojo 2003/2020, árboles endémicos 2022)
+# ---------------------------------------------------------------------------
+F_LR_CAMBIOS = CUR / "libro_rojo_2020_cambios_2003.csv"
+F_LR_FICHAS = CUR / "libro_rojo_2020_fichas_lara.csv"
+F_ARBOLES = ROOT / "data-fuentes" / "listas_rojas" / "arboles_endemicos_provita_bgci_2022.csv"
+F_AUDIT_CONS = CUR / "auditoria_fuentes_conservacion.csv"
+
+
+def _sin_acentos(t: str) -> str:
+    t = unicodedata.normalize("NFD", str(t or ""))
+    return "".join(c for c in t if unicodedata.category(c) != "Mn").lower().strip()
+
+
+# Nombre de estado tal como aparece en las fuentes -> sigla del proyecto.
+# DF = Distrito Capital + La Guaira (antiguo Distrito Federal, estado Vargas).
+ESTADO_SIGLA = {_sin_acentos(k): v for k, v in {
+    "Amazonas": "AM", "Anzoátegui": "AN", "Apure": "AP", "Aragua": "AR", "Barinas": "BA",
+    "Bolívar": "BO", "Carabobo": "CA", "Cojedes": "CO", "Delta Amacuro": "DA",
+    "Distrito Capital": "DF", "Distrito Federal": "DF", "La Guaira": "DF", "Vargas": "DF",
+    "Dependencias Federales": "DE", "Falcón": "FA", "Guárico": "GU", "Lara": "LA",
+    "Mérida": "ME", "Miranda": "MI", "Monagas": "MO", "Nueva Esparta": "NE",
+    "Portuguesa": "PO", "Sucre": "SU", "Táchira": "TA", "Trujillo": "TR", "Yaracuy": "YA",
+    "Zulia": "ZU",
+}.items()}
+
+
+def _leer_csv(path: Path):
+    with path.open("r", encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(line for line in f if not line.startswith("#")))
+
+
+class IndiceNombres:
+    """Cruce exacto (sin autores) con flora.json: primero nombre aceptado, luego sinónimo.
+    Un sinónimo que apunta a más de una especie aceptada se declara ambiguo (no se cruza)."""
+
+    def __init__(self, flora):
+        self.acc = {}
+        for s in flora["species"]:
+            self.acc.setdefault(_sin_acentos(s[3]), set()).add(s[0])
+        self.syn = {}
+        for row in flora.get("synonyms") or []:
+            self.syn.setdefault(_sin_acentos(row[0]), set()).add(row[1])
+        self.name = {s[0]: s[3] for s in flora["species"]}
+
+    def buscar(self, *nombres):
+        """Devuelve (id | None, resultado, nombre_usado)."""
+        for n in nombres:
+            k = _sin_acentos(n)
+            if not k:
+                continue
+            ids = self.acc.get(k)
+            if ids and len(ids) == 1:
+                return next(iter(ids)), "aceptado", n
+            ids = self.syn.get(k)
+            if ids and len(ids) == 1:
+                return next(iter(ids)), "sinonimo", n
+            if ids:
+                return None, "ambiguo", n
+        return None, "sin_cruce", nombres[0]
+
+
+def load_conservation_sources(flora, valid_states):
+    """Lee las tres fuentes y devuelve (estados_por_fuente, conservacion, auditoria)."""
+    idx = IndiceNombres(flora)
+    estados = {"lrf": defaultdict(set), "arb": defaultdict(set)}
+    cons = defaultdict(dict)
+    audit = []
+
+    def nombre_fuente(sp, usado):
+        """Nombre con el que la fuente cita la especie, si difiere del aceptado."""
+        return {} if _sin_acentos(usado) == _sin_acentos(idx.name.get(sp, "")) else {"nf": usado}
+
+    def anotar(fuente, nombre, res, sp, extra=""):
+        audit.append({"fuente": fuente, "nombre_fuente": nombre, "resultado": res,
+                      "id": sp if sp is not None else "", "nombre_aceptado": idx.name.get(sp, ""), "nota": extra})
+
+    # Libro Rojo 2020: fichas (selección del estado Lara)
+    if F_LR_FICHAS.exists():
+        for r in _leer_csv(F_LR_FICHAS):
+            sp, res, usado = idx.buscar(r["nombre"])
+            anotar("lrf", r["nombre"], res, sp)
+            if sp is None:
+                continue
+            sts = {s for s in r["estados"].split() if s in valid_states}
+            estados["lrf"][sp] |= sts
+            a0, a1 = r.get("alt_min"), r.get("alt_max")
+            cons[sp]["lrf"] = {
+                "c": r["categoria"], "cr": r["criterios"], "p": int(r["pagina_libro"]),
+                "est": sorted(sts), **({"alt": [int(a0), int(a1)]} if a0 and a1 else {}),
+                **({"dud": r["estados_dudosos"].split()} if r.get("estados_dudosos") else {}),
+                **nombre_fuente(sp, usado),
+            }
+    else:
+        log(f"   [omitido] no existe {F_LR_FICHAS.relative_to(ROOT)}")
+
+    # Libro Rojo 2003 según las tablas de cambios de la 2.ª edición
+    if F_LR_CAMBIOS.exists():
+        filas = _leer_csv(F_LR_CAMBIOS)
+        orden = {"cambio_categoria": 0, "eliminada": 1, "nombre_actualizado": 2}
+        for r in sorted(filas, key=lambda r: orden[r["tipo"]]):
+            sp, res, usado = idx.buscar(r["nombre_2020"], r["nombre_2003"])
+            anotar("lr03", r["nombre_2020"] or r["nombre_2003"], res, sp, r["tipo"])
+            if sp is None or "lr03" in cons[sp]:
+                continue   # un cambio de categoría ya incluye el nombre de 2003
+            e = {"t": {"cambio_categoria": "cambio", "eliminada": "eliminada", "nombre_actualizado": "nombre"}[r["tipo"]],
+                 "p": int(r["pagina_libro"])}
+            if r["tipo"] == "cambio_categoria":
+                e.update({"c03": r["cat_2003"], "c20": r["cat_2020"], "arg": r["argumento"]})
+            if r["tipo"] == "eliminada":
+                e["arg"] = r["argumento"]
+            if r["nombre_2003"] and _sin_acentos(r["nombre_2003"]) != _sin_acentos(idx.name.get(sp, "")):
+                e["n03"] = r["nombre_2003"]
+            if r["nombre_2020"]:
+                e.update(nombre_fuente(sp, r["nombre_2020"]))
+            cons[sp]["lr03"] = e
+    else:
+        log(f"   [omitido] no existe {F_LR_CAMBIOS.relative_to(ROOT)}")
+
+    # Árboles endémicos (Provita & BGCI 2022, vía GBIF)
+    if F_ARBOLES.exists():
+        sin_estado = 0
+        for r in _leer_csv(F_ARBOLES):
+            sp, res, usado = idx.buscar(r["nombre"])
+            anotar("arb", r["nombre"], res, sp)
+            if sp is None:
+                continue
+            sts = set()
+            for e in r["estados"].split(";"):
+                sig = ESTADO_SIGLA.get(_sin_acentos(e))
+                if sig in valid_states:
+                    sts.add(sig)
+                elif e.strip():
+                    sin_estado += 1   # p. ej. «Venezuela»: presencia nacional sin estado
+            estados["arb"][sp] |= sts
+            cons[sp]["arb"] = {"c": r["categoria"], "k": int(r["gbif_key"]), "est": sorted(sts),
+                               "ref": r["fuente_evaluacion"], **nombre_fuente(sp, usado)}
+        if sin_estado:
+            log(f"   árboles endémicos: {sin_estado} localidades sin estado reconocible (se conservan solo como presencia nacional)")
+    else:
+        log(f"   [omitido] no existe {F_ARBOLES.relative_to(ROOT)} (ejecuta scripts/descargar_arboles_endemicos.py)")
+
+    with F_AUDIT_CONS.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["fuente", "nombre_fuente", "resultado", "id", "nombre_aceptado", "nota"])
+        w.writeheader()
+        w.writerows(audit)
+    resumen = defaultdict(lambda: defaultdict(int))
+    for a in audit:
+        resumen[a["fuente"]][a["resultado"]] += 1
+    log("   cruce de nombres (conservación): " + "; ".join(f"{k}: {dict(v)}" for k, v in resumen.items()))
+    return estados, cons
+
+
+def build_conservation(cons):
+    meta = {
+        "generado": time.strftime("%Y-%m-%d %H:%M"),
+        "fuentes_archivo": {
+            "lr03": "data-curacion/libro_rojo_2020_cambios_2003.csv (Huérfano et al. 2020, pp. 129-131)",
+            "lrf": "data-curacion/libro_rojo_2020_fichas_lara.csv (Huérfano et al. 2020, fichas; selección del estado Lara)",
+            "arb": "data-fuentes/listas_rojas/arboles_endemicos_provita_bgci_2022.csv (GBIF, DOI 10.15468/vfkuxf)",
+        },
+    }
+    if F_ARBOLES.exists():
+        with F_ARBOLES.open("r", encoding="utf-8") as f:
+            cab = [line[1:].strip() for line in f if line.startswith("#")]
+        meta["arb_descarga"] = " · ".join(cab)
+    dump_json({"meta": meta, "species": {str(k): v for k, v in sorted(cons.items())}}, OUT / "conservacion.json")
+    log(f"   conservacion.json: {len(cons)} especies")
+
+
 def build_evidence(states_full, flora, fichas, points):
     log("2) Reconstruyendo evidencia estatal por fuente...")
     species = flora["species"]
@@ -236,6 +426,7 @@ def build_evidence(states_full, flora, fichas, points):
     valid_states = set(states_full)
 
     ev = defaultdict(lambda: {"cat": set(), "catQ": set(), "hg": set(), "hp": set(),
+                              "lrf": set(), "arb": set(),
                               "gg": {}, "gp": {}, "reg": [], "res": set()})
 
     # 2a. Registros originales (auditoria_taxonomia.csv)
@@ -262,6 +453,13 @@ def build_evidence(states_full, flora, fichas, points):
                 stats["otras(" + fuentes + ")"] += 1
     log(f"   auditoria_taxonomia: {dict(stats)}")
 
+    # 2a-bis. Listas rojas con distribución estatal (cada una por separado)
+    cons_states, cons = load_conservation_sources(flora, valid_states)
+    for key, by_sp in cons_states.items():
+        for sp, sts in by_sp.items():
+            ev[sp][key] |= sts
+    build_conservation(cons)
+
     # 2b. GPS -> estado (punto en polígono)
     idx = PolyIndex(list(states_full.values()), list(states_full.keys()))
     by_state, placed = points_by_polygon(points, idx)
@@ -284,7 +482,7 @@ def build_evidence(states_full, flora, fichas, points):
     res_pairs = 0
     for s in species:
         e = ev[s[0]]
-        explained = e["cat"] | e["hg"] | e["hp"] | set(e["gg"]) | set(e["gp"])
+        explained = e["cat"] | e["hg"] | e["hp"] | e["lrf"] | e["arb"] | set(e["gg"]) | set(e["gp"])
         for _, sts in e["reg"]:
             explained |= set(sts)
         rest = {x for x in s[15] if x not in explained}
@@ -297,7 +495,7 @@ def build_evidence(states_full, flora, fichas, points):
     for sp, e in ev.items():
         o = {}
         e["catQ"] -= e["cat"]  # si otra fila del Catálogo lo da como firme, prevalece la firme
-        for k in ("cat", "catQ", "hg", "hp", "res"):
+        for k in ("cat", "catQ", "hg", "hp", "lrf", "arb", "res"):
             if e[k]:
                 o[k] = sorted(e[k])
         for k in ("gg", "gp"):
@@ -323,6 +521,8 @@ def build_evidence(states_full, flora, fichas, points):
             "gg": "docs/data/ocurrencias_gps.json (src G) × estados.geojson",
             "gp": "docs/data/ocurrencias_gps.json (src P) × estados.geojson",
             "reg": "docs/data/fichas_detalle.json → regionales",
+            "lrf": "data-curacion/libro_rojo_2020_fichas_lara.csv (Huérfano et al. 2020, fichas)",
+            "arb": "data-fuentes/listas_rojas/arboles_endemicos_provita_bgci_2022.csv (Provita & BGCI 2022, GBIF)",
             "res": "docs/data/flora.json campo 15 menos todas las anteriores",
             "catAlt": "Excel base (Hoja1, Altitud min/max) con la limpieza de build_web_data.py",
         },
@@ -341,6 +541,14 @@ def catalog_altitude(flora):
     envolvente de sus rangos."""
     excel = ROOT / "data-fuentes" / "Base de datos, Plantas vasculares VE.xlsx"
     if not excel.exists():
+        # Sin el Excel (dato de terceros no versionado) se conserva la altitud del
+        # Catálogo ya publicada, para no borrarla al regenerar otras evidencias.
+        prev = OUT / "evidencia.json"
+        if prev.exists():
+            old = load_json(prev)["species"]
+            out = {int(k): v["catAlt"] for k, v in old.items() if "catAlt" in v}
+            log(f"   [aviso] no se encontró el Excel base: se conserva catAlt de la versión publicada ({len(out):,} especies)")
+            return out
         log("   [omitido] no se encontró el Excel base: sin altitud del Catálogo")
         return {}
     sys.path.insert(0, str(ROOT / "scripts"))
@@ -606,17 +814,32 @@ def build_obras(states_full):
 
 
 # ---------------------------------------------------------------------------
+PASOS = ("estados", "evidencia", "areas", "wcvp", "altitud", "obras")
+
+
 def main():
+    import argparse
+    ap = argparse.ArgumentParser(description="Datos del Explorador")
+    ap.add_argument("--pasos", default=",".join(PASOS), help="Lista separada por comas: " + ", ".join(PASOS))
+    pasos = {p.strip() for p in ap.parse_args().pasos.split(",") if p.strip()}
+    if pasos - set(PASOS):
+        sys.exit(f"Pasos desconocidos: {', '.join(sorted(pasos - set(PASOS)))}")
     t0 = time.time()
     flora = load_json(DATA / "flora.json")
-    fichas = load_json(DATA / "fichas_detalle.json")
-    points = load_json(DATA / "ocurrencias_gps.json")["points"]
-    states_full, _ = build_states()
-    build_evidence(states_full, flora, fichas, points)
-    build_area_gps(points)
-    build_wcvp(flora)
-    build_altitude_layer()
-    build_obras(states_full)
+    points = load_json(DATA / "ocurrencias_gps.json")["points"] if pasos & {"evidencia", "areas"} else None
+    states_full = None
+    if pasos & {"estados", "evidencia", "obras"}:
+        states_full, _ = build_states()
+    if "evidencia" in pasos:
+        build_evidence(states_full, flora, load_json(DATA / "fichas_detalle.json"), points)
+    if "areas" in pasos:
+        build_area_gps(points)
+    if "wcvp" in pasos:
+        build_wcvp(flora)
+    if "altitud" in pasos:
+        build_altitude_layer()
+    if "obras" in pasos:
+        build_obras(states_full)
     log(f"Listo en {time.time()-t0:.1f}s")
 
 

@@ -1,6 +1,6 @@
 // Ficha de especie (inspirada en POWO): nomenclatura, distribución por fuente,
 // distribución global WCVP, conservación, ecología, bibliografía y sinónimos.
-import { DB, loadJSON, getEvidence, getWcvp, getFichas, getObras, getEcoFlora, getGpsPoints, getPdfCitas } from "../store.js";
+import { DB, loadJSON, getEvidence, getWcvp, getFichas, getObras, getEcoFlora, getGpsPoints, getPdfCitas, getConservacion } from "../store.js";
 import { evidenceDef, orderedKeys } from "../evidence.js";
 import { STATES, CONS, BASEMAPS, EVIDENCE, REFS, refFull, STATE_LIST_KEYS, EVIDENCE_BY_KEY } from "../config.js";
 import { $, $$, esc, fmt, sciName, consBadge, evBadge, toast, ICONS } from "../ui.js";
@@ -17,10 +17,11 @@ export async function render(root, { args }) {
   document.title = `${sp.name} · Flora de Venezuela`;
   root.innerHTML = `<div class="page taxon"><div class="panel-loading"><div class="spinner"></div></div></div>`;
 
-  const [ev, wcvp, fichas, obras, eco, pdfc, desc] = await Promise.all([
+  const [ev, wcvp, fichas, obras, eco, pdfc, desc, consDB] = await Promise.all([
     getEvidence(), getWcvp().catch(() => null), getFichas().catch(() => null), getObras(), getEcoFlora().catch(() => null),
-    getPdfCitas(), getDescriptions(sp.id),
+    getPdfCitas(), getDescriptions(sp.id), getConservacion(),
   ]);
+  const C = consDB?.species[String(sp.id)] || {};
   const pdfRefs = new Map((pdfc?.species[String(sp.id)] || []).map(([obra, hits]) => [obra, hits]));
   const E = ev.raw.species[String(sp.id)] || {};
   const W = wcvp?.taxa[String(sp.id)] || null;
@@ -134,7 +135,9 @@ export async function render(root, { args }) {
             <p>${esc(CONS[sp.lr]?.label || sp.lr)}</p>`}
             ${sp.lrExtra ? `<p class="muted">Categoría adicional: ${esc(sp.lrExtra)}</p>` : ""}
             ${sp.lrTrace ? `<p class="muted">${esc(sp.lrTrace)}</p>` : ""}
+            ${redBookHistory(sp, C)}
             <p class="cite">${esc(REFS.libroRojo.completa)}</p>
+            ${C.lr03 ? `<p class="cite">${esc(REFS.libroRojo2003.completa)}</p>` : ""}
           </article>
           <article class="cons-card">
             <h3>Lista Roja de la UICN</h3>
@@ -144,6 +147,7 @@ export async function render(root, { args }) {
             ${iucnUrl ? `<p><a href="${iucnUrl}" target="_blank" rel="noopener">Ver evaluación en iucnredlist.org ↗</a></p>` : ""}
             <p class="cite">${esc(refFull("iucn", M))}</p>
           </article>
+          ${C.arb ? endemicTreesCard(C.arb) : ""}
         </div>
       </section>
 
@@ -210,6 +214,46 @@ export async function render(root, { args }) {
   }));
   drawMap(sp, matrix);
   loadGallery(sp);
+}
+
+// --- Conservación: ficha del Libro Rojo 2020, historia desde 2003 y árboles endémicos 2022.
+// Texto llano; cada dato lleva su fuente y página. Nada se muestra si la fuente no lo trae.
+const catTxt = (c) => (CONS[c] ? `${CONS[c].label.toLowerCase()} (${c})` : c);
+const inText = (k) => REFS[k].corta.replace(/\s*\((.*)\)$/, " $1");   // «Huérfano et al. 2020»
+
+function redBookHistory(sp, C) {
+  const out = [];
+  const lr20 = inText("libroRojo"), lr03 = inText("libroRojo2003");
+  const f = C.lrf;
+  if (f) {
+    out.push(`<p>${f.nf ? `Con el nombre ${sciName(f.nf)}, su` : "Su"} ficha en el Libro Rojo la evalúa como <b>${esc(catTxt(f.c))}</b>${f.cr ? `, criterios ${esc(f.cr)}` : ""}${f.alt ? `, entre ${fmt(f.alt[0])} y ${fmt(f.alt[1])} m de altitud` : ""} (${esc(lr20)}, p. ${f.p}).</p>`);
+    if (f.c !== sp.lr) out.push(`<p class="note">La categoría de la ficha (${esc(f.c)}) no coincide con la que la base del proyecto asigna a la especie (${esc(sp.lr)}). Se muestran ambas hasta revisar la capa del Libro Rojo.</p>`);
+  }
+  const h = C.lr03;
+  if (h) {
+    const ref = `${esc(lr20)}, p. ${h.p}`;
+    // Nombre con el que la tabla de cambios cita la especie (si difiere del aceptado)
+    const pre = h.nf ? `Con el nombre ${sciName(h.nf)}, ` : "";
+    const n03 = h.n03 && h.n03 !== h.nf ? ` (entonces como ${sciName(h.n03)})` : "";
+    const cap = (t) => (pre ? t : t.charAt(0).toUpperCase() + t.slice(1));
+    if (h.t === "cambio") out.push(`<p class="small">${pre}${cap(`en la primera edición del Libro Rojo (${esc(lr03)}) figuraba como ${esc(catTxt(h.c03))}${n03}; en la segunda edición pasó a ${esc(catTxt(h.c20))}. Motivo según los autores: «${esc(h.arg)}» (${ref}).`)}</p>`);
+    if (h.t === "eliminada") out.push(`<p class="small">${pre}${cap(`figuraba en la lista de especies amenazadas de la primera edición (${esc(lr03)})${n03}; la segunda edición la retiró de esa lista. Motivo: «${esc(h.arg)}» (${ref}).`)}</p>`);
+    if (h.t === "nombre") out.push(`<p class="small">En la primera edición del Libro Rojo (${esc(lr03)}) se publicó${h.n03 ? ` como ${sciName(h.n03)}` : " con este nombre"}; la segunda edición la cita como ${h.nf ? sciName(h.nf) : "en esta ficha"} (${ref}).</p>`);
+  }
+  return out.join("");
+}
+
+function endemicTreesCard(a) {
+  const c = CONS[a.c];
+  return `<article class="cons-card">
+    <h3>${esc(REFS.arbolesEndemicos.nombre)}</h3>
+    ${c?.noCode || !c ? `<p class="cons-none">${esc(c?.label || "Sin categoría")}</p>` : `<div class="cons-big" style="--c:${c.color}">${esc(a.c)}</div><p>${esc(c.label)}</p>`}
+    ${a.est?.length ? `<p class="muted">Estados: ${a.est.map((s) => esc(STATES[s] || s)).join(", ")}</p>` : `<p class="muted">Sin estado indicado en la fuente (registrada para Venezuela).</p>`}
+    ${a.nf ? `<p class="muted">Evaluada como: ${sciName(a.nf)}</p>` : ""}
+    ${a.ref ? `<p class="small">Evaluación: ${esc(a.ref)}</p>` : ""}
+    <p><a href="https://www.gbif.org/species/${a.k}" target="_blank" rel="noopener">Ver en GBIF ↗</a></p>
+    <p class="cite">${esc(REFS.arbolesEndemicos.completa)}</p>
+  </article>`;
 }
 
 // --- Descripciones POWO (opcionales; generadas por scripts/descargar_descripciones_powo.py)

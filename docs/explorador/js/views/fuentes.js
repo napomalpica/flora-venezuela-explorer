@@ -32,6 +32,7 @@ export async function render(root) {
       </tbody></table>
       <p>Distribución por estado y altitud de referencia: Nuevo Catálogo de la Flora Vascular de Venezuela (Hokche et al. 2008). La altitud del Catálogo se toma de la hoja 1 del Excel base con las reglas de limpieza del pipeline del proyecto.</p>
       <p>Conservación: Libro Rojo de la Flora Venezolana (Huérfano et al. 2020) y Lista Roja de la UICN (UICN 2026; conjunto de datos con fecha ${esc(M.iucn_version || "no indicada")}). Se presentan siempre por separado. Las referencias completas están en <a href="#" data-to="referencias">Referencias</a>.</p>
+      <p>La categoría del Libro Rojo se toma de la lista roja completa publicada en el libro (pp. 81-127; ${fmt(M.libro_rojo_lista?.especies_con_categoria_de_la_lista || 0)} especies del catálogo cruzadas por nombre aceptado, sinónimo o equivalencia publicada en el propio libro). Sustituye a la categoría del Excel base del proyecto, que no incluía las categorías LC ni DD y tenía filas desplazadas; los valores descartados y los nombres de la lista que no cruzan con el catálogo están en <code>data-curacion/auditoria_lista_roja_2020.csv</code>.</p>
       <p>Banderas del pipeline: reconciliación WCVP ${M.wcvp_reconciled ? "activa" : "inactiva"}; filtro neotropical GBIF ${M.gbif_neotropical_filter ? "activo" : "inactivo"}; veto de endemismo por POWO ${M.powo_veto_endemismo ? "activo" : "inactivo"}; enriquecimiento de estados por GPS ${M.gps_state_enrichment ? "activo" : "inactivo"}.</p>
     </section>
 
@@ -96,7 +97,8 @@ export async function render(root) {
 
     <section id="pipeline"><h2>Regenerar los datos</h2>
       <p>Desde la carpeta raíz del proyecto, después de ejecutar el pipeline habitual:</p>
-      <pre><code>python scripts/build_explorador_data.py        # evidencia, capas, WCVP, obras
+      <pre><code>python scripts/descargar_arboles_endemicos.py  # lista roja de árboles endémicos (GBIF)
+python scripts/build_explorador_data.py        # evidencia, conservación, capas, WCVP, obras
 python scripts/indexar_pdfs_regionales.py      # páginas de cita en los PDF (requiere pymupdf)
 python scripts/descargar_descripciones_powo.py # descripciones de POWO (reanudable; varias horas)</code></pre>
       <p>Para servir el sitio en local: <code>cd docs &amp;&amp; python -m http.server</code> y abrir <code>http://localhost:8000/explorador/</code>. Las citas de las obras se editan en <code>data-curacion/citas_obras.csv</code>; la correspondencia obra → PDF, en <code>data-curacion/obras_complemento.csv</code>. Las referencias de las fuentes principales están en <code>js/config.js</code> (REFS).</p>
