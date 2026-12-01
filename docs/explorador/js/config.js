@@ -202,7 +202,7 @@ export const EVIDENCE = [
   {
     key: "cat", short: refCite("catalogo"), label: refName("catalogo"),
     color: "#2f6fb5", method: "Literatura de referencia nacional",
-    desc: `El estado figura en la distribución de la especie según el ${refName("catalogo")}. La distribución se toma del Excel base del proyecto; las filas cotejadas con el PDF del Catálogo y halladas erróneas se corrigen (data-curacion/correcciones_catalogo.csv, con la página de cada corrección).`,
+    desc: `El estado figura en la distribución de la especie según el ${refName("catalogo")}. La distribución se toma del Excel base del proyecto, una transcripción manual del Catálogo hecha por el autor entre 2015 y 2020; las filas cotejadas con el PDF del Catálogo y halladas erróneas se corrigen (data-curacion/correcciones_catalogo.csv, con la página de cada corrección).`,
     scopes: ["estado", "custom"], stateList: true, presence: "area",
   },
   {
