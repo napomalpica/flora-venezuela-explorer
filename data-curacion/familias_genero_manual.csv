@@ -1,0 +1,4 @@
+# Familia de géneros que el Nuevo Catálogo no trata como aceptados (complementa catalogo_2008_generos.csv).
+# Cada fila, comprobada en la WCVP publicada en GBIF (DOI 10.15468/6h8ucr).
+genero,familia,fuente
+Stegosia,POACEAE,"WCVP: Stegosia Lour. es sinónimo de Rottboellia L.f. (Poaceae); consultado 2026-12-01"

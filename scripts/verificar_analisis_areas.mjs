@@ -15,6 +15,7 @@
 //       estado parcial, catAlt (o, si falta, la altitud de respaldo altRef) solapado
 //       con el DEM del área y no cultivadas,
 //       MENOS toda especie con alguna evidencia de presencia (config.presence).
+//   ID  Coherencia de ids: cada derivado lleva el flora_hash de flora.json.
 //   R3  Fuentes separadas: cada clave bibliográfica sale solo de sus obras;
 //       los contadores de cada filtro (cualquiera / exclusivamente) coinciden
 //       con las especies que devuelve el filtro; la partición por clase de
@@ -119,6 +120,24 @@ async function runCase(name, items, recorte = {}, { enableRev = false } = {}) {
   const part = {}; for (const id of ids) { const k = evm.presenceClass(m.get(id)); part[k] = (part[k] || 0) + 1; }
   check(Object.values(part).reduce((a, b) => a + b, 0) === c.total, `R3 partición por clase suma el total: ${JSON.stringify(part)}`);
   return { rep, m, c, ms };
+}
+
+// --- Coherencia de ids: flora_hash de flora.json = el de cada derivado ------------
+// Los ids de flora.json cambian si entran especies; un derivado generado con otro flora.json
+// apunta a especies equivocadas sin fallar. La lista de derivados vive en scripts/flora_hash.py.
+{
+  console.log("\n== Coherencia de ids (flora_hash)");
+  const fh = JSON.parse(fs.readFileSync(path.join(REPO, "docs", "data", "flora.json"), "utf8")).meta?.flora_hash;
+  check(Boolean(fh), `flora.json trae meta.flora_hash (${fh})`);
+  const py = fs.readFileSync(path.join(REPO, "scripts", "flora_hash.py"), "utf8");
+  const lista = [...py.match(/DERIVADOS = \[([\s\S]*?)\]/)[1].matchAll(/"([^"]+)"/g)].map((m) => m[1]);
+  check(lista.length > 0, `derivados declarados en scripts/flora_hash.py: ${lista.length}`);
+  for (const rel of lista) {
+    const p = path.join(REPO, rel);
+    if (!fs.existsSync(p)) { check(false, `${rel} no existe`); continue; }
+    const h = JSON.parse(fs.readFileSync(p, "utf8")).meta?.flora_hash;
+    check(h === fh, `${rel}: flora_hash ${h ?? "(sin sello)"}${h === fh ? "" : " ≠ flora.json → regenerar"}`);
+  }
 }
 
 // --- Casos ---------------------------------------------------------------------

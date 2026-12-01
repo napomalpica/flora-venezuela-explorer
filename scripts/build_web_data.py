@@ -1093,6 +1093,12 @@ def leer_fuente_excel_principal(ruta_excel):
         }
         if corr is not None and not _aplicar_correccion(rec, corr):
             continue  # fila excluida por una corrección revisada
+        # Una sola cota en el Excel = altitud ÚNICA del Catálogo («700 m» transcrito solo en una
+        # columna): [X, X], el mismo criterio que catAlt en build_explorador_data.py; nunca «hasta X».
+        if rec["alt_min"] is None and rec["alt_max"] is not None:
+            rec["alt_min"] = rec["alt_max"]
+        elif rec["alt_max"] is None and rec["alt_min"] is not None:
+            rec["alt_max"] = rec["alt_min"]
         problemas_excel += _validar_fila_excel(rec, row, corr, df.index[i] + 2)
 
         if fuera_cat:
@@ -1105,6 +1111,23 @@ def leer_fuente_excel_principal(ruta_excel):
             "[Excel base] valores imposibles sin corrección revisada en data-curacion/correcciones_catalogo.csv "
             f"({len(problemas_excel)}): " + "; ".join(problemas_excel[:25]))
     return registros_catalogo, registros_solo_lr
+
+
+def _cargar_familias_genero_catalogo():
+    """Familia de cada género según el Catálogo (leída del PDF) más los géneros que el Catálogo no
+    acepta, comprobados en la WCVP (data-curacion/familias_genero_manual.csv)."""
+    out = {}
+    for nombre in ("catalogo_2008_generos.csv", "familias_genero_manual.csv"):
+        p = os.path.join(CARPETA_CURACION, nombre)
+        if os.path.exists(p):
+            with open(p, encoding="utf-8", newline="") as f:
+                for r in csv.DictReader(line for line in f if not line.startswith("#")):
+                    out.setdefault(r["genero"], r["familia"].upper())
+    return out
+
+
+FAMILIA_GENERO_CATALOGO = _cargar_familias_genero_catalogo()
+FAMILIAS_ADICIONALES_CORREGIDAS = []   # (archivo, nombre, familia de la fuente, familia del Catálogo)
 
 
 def leer_fuentes_adicionales():
@@ -1154,6 +1177,14 @@ def leer_fuentes_adicionales():
             fam = str(row[col_fam]).strip().upper() if (col_fam and pd.notna(row[col_fam])) else ""
             fnt = str(row[col_fnt]).strip() if (col_fnt and pd.notna(row[col_fnt])) else fuente_def
             es_gbif = "GBIF" in fnt.upper() or "gbif" in low
+            # Fuente derivada del Catálogo (p. ej. cultivadas, transcrita a mano): si la familia no es
+            # la que el propio Catálogo da al género, se usa la del Catálogo (familia vecina alfabética,
+            # p. ej. ORCHIDACEAE por POACEAE). data-curacion/catalogo_2008_generos.csv, leído del PDF.
+            if "CAT" in fnt.upper() and binom:
+                fam_cat = FAMILIA_GENERO_CATALOGO.get(binom.split()[0])
+                if fam_cat and fam and fam != fam_cat:
+                    FAMILIAS_ADICIONALES_CORREGIDAS.append((fname, binom, fam, fam_cat))
+                    fam = fam_cat
             est_orig = str(row[col_orig]).strip() if (col_orig and pd.notna(row[col_orig])) else ""
             if est_orig.lower() == "nan":
                 est_orig = ""
@@ -2162,6 +2193,10 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
         "synonyms": synonyms_payload,
     }
 
+    # Sello de coherencia de ids: lo copian todos los archivos derivados (scripts/flora_hash.py)
+    from flora_hash import flora_hash
+    payload["meta"]["flora_hash"] = flora_hash(payload)
+
     # Categoría del Libro Rojo 2020 desde la lista completa publicada (ver regla 4)
     import lista_roja_2020
     stats_lista_lr = lista_roja_2020.aplicar(payload, contradice_endemismo=contradice_endemismo, nativa_ven=nativa_ven)
@@ -2188,6 +2223,12 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
         for r in no_aplicadas:
             print(f"  [AVISO] {r['id']} {r['especie_excel']}: {r['resultado']} "
                   "(¿el Excel ya se corrigió o cambió? revisa correcciones_catalogo.csv)")
+    if FAMILIAS_ADICIONALES_CORREGIDAS:
+        ruta_fam = os.path.join(CARPETA_CURACION, "familias_fuentes_adicionales_corregidas.csv")
+        pd.DataFrame(FAMILIAS_ADICIONALES_CORREGIDAS, columns=["archivo", "nombre", "familia_fuente", "familia_catalogo"]
+                     ).to_csv(ruta_fam, index=False, encoding="utf-8-sig")
+        print(f"Familias corregidas con el Catálogo en fuentes adicionales: {len(FAMILIAS_ADICIONALES_CORREGIDAS)} "
+              f"(detalle en {os.path.relpath(ruta_fam, BASE_DIR)})")
     pd.DataFrame(auditoria_lr_rows).to_csv(
         os.path.join(CARPETA_CURACION, "auditoria_libro_rojo.csv"), index=False, encoding="utf-8-sig"
     )

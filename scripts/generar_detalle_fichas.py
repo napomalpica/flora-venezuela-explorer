@@ -26,6 +26,11 @@ import unicodedata
 import zipfile
 from collections import Counter, defaultdict
 from pathlib import Path
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from flora_hash import sellar  # noqa: E402  (sello de coherencia de ids)
 
 try:
     from shapely.geometry import Point, shape
@@ -808,6 +813,7 @@ def main():
         "species": species_out,
     }
 
+    sellar(payload)   # flora_hash del flora.json usado (scripts/flora_hash.py)
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     with OUT_JSON.open("w", encoding="utf-8") as out:
         json.dump(payload, out, separators=(",", ":"), ensure_ascii=False)
