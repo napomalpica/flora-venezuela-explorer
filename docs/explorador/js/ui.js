@@ -52,7 +52,7 @@ export function barList(rows, { total = null, clickable = false, active = null, 
     return `<li${clickable ? ` data-key="${esc(r.key)}" role="button" tabindex="0" aria-pressed="${on ? "true" : "false"}"` : ""} class="${on ? "on" : ""}">
       <div class="bar-label"><span class="sw" style="background:${r.color || "#97bd3d"}"></span>${r.labelHtml || esc(r.label)}</div>
       <div class="bar-track"><div class="bar-fill" style="width:${w}%;background:${r.color || "#97bd3d"}"></div></div>
-      <div class="bar-val">${fmt(r.value)}${total ? `<small>${pct(r.value, total)}</small>` : ""}${r.sub ? `<small>${r.sub}</small>` : ""}</div>
+      <div class="bar-val">${fmt(r.value)}${r.unit ? ` <span class="bar-unit">${esc(r.unit)}</span>` : ""}${total ? `<small>${pct(r.value, total)}</small>` : ""}${r.sub ? `<small>${r.sub}</small>` : ""}</div>
     </li>`;
   }).join("")}</ul>`;
 }
