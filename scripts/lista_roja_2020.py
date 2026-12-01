@@ -1,0 +1,169 @@
+# -*- coding: utf-8 -*-
+"""
+lista_roja_2020.py
+==================
+Capa del Libro Rojo de la Flora Venezolana, 2.ª ed. (Huérfano, Fedón & Mostacero 2020)
+tomada de la LISTA ROJA COMPLETA publicada en el libro (pp. 81-127, «Lista roja por
+categoría de riesgo»), transcrita en data-curacion/libro_rojo_2020_lista_roja.csv.
+
+Motivo: el Excel base del proyecto solo trae columnas EX, ER, CR, EN, VU y NT, y solo
+para unas 480 especies; no incluye LC ni DD y omite especies amenazadas (p. ej.
+Drosera cendeensis, CR). La lista publicada evalúa 5.016 especies vasculares.
+
+Reglas (cero invenciones; todo lo dudoso queda en la auditoría):
+  1. Solo grupos vasculares (pteridófitos, gimnospermas, dicotiledóneas, monocotiledóneas).
+  2. Cruce de nombres con flora.json, en este orden: nombre aceptado exacto; sinónimo
+     que apunta a UNA sola especie aceptada; si el nombre es infraespecífico (var.,
+     subsp., f.), el binomio por las mismas dos vías; por último, la equivalencia de
+     nombres que publica el propio libro (tabla «Actualización de nombres científicos»,
+     p. 129, en data-curacion/libro_rojo_2020_cambios_2003.csv). Un sinónimo ambiguo no
+     se cruza.
+  3. Si varias entradas de la lista caen en la misma especie aceptada, la categoría es
+     la de mayor riesgo (PRIORIDAD) y las demás van a «lr_extra», igual que el pipeline.
+  4. Para toda especie cruzada, la lista publicada SUSTITUYE la categoría del Excel base.
+  5. Una especie con categoría en el Excel base que NO aparece en la lista publicada pasa a
+     NE: el Excel tiene filas desplazadas (p. ej. CR en Drosera cayennensis, cuando el libro
+     da CR a Drosera cendeensis, p. 82). El valor descartado queda en la trazabilidad y en
+     la auditoría (tipo «excel_descartado») para revisarlo a mano.
+  6. Las cultivadas no se excluyen: el libro decide qué evalúa.
+
+Uso:
+  - Desde build_web_data.py: aplicar(payload) antes de escribir flora.json.
+  - Independiente, sobre el flora.json ya publicado:
+        python scripts/lista_roja_2020.py
+"""
+from __future__ import annotations
+
+import csv
+import json
+import os
+import re
+import unicodedata
+from collections import Counter, defaultdict
+
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+LISTA_CSV = os.path.join(BASE_DIR, "data-curacion", "libro_rojo_2020_lista_roja.csv")
+CAMBIOS_CSV = os.path.join(BASE_DIR, "data-curacion", "libro_rojo_2020_cambios_2003.csv")
+AUDIT_CSV = os.path.join(BASE_DIR, "data-curacion", "auditoria_lista_roja_2020.csv")
+FLORA_JSON = os.path.join(BASE_DIR, "docs", "data", "flora.json")
+
+GRUPOS_VASCULARES = {"PTERIDÓFITOS", "GIMNOSPERMAS", "DICOTILEDÓNEAS", "MONOCOTILEDÓNEAS"}
+PRIORIDAD = {"EX": 1, "EW": 2, "ER": 3, "CR": 4, "EN": 5, "VU": 6, "NT": 7, "LC": 8, "DD": 9, "NE": 99}
+REF = "Huérfano et al. 2020"
+# Posiciones en flora.json -> species (ver species_payload en build_web_data.py)
+I_ID, I_NAME, I_LR, I_LR_EXTRA, I_LR_TRACE = 0, 3, 7, 8, 24
+INFRA = re.compile(r"\s+(var\.|subsp\.|f\.)\s+\S+.*$")
+
+
+def _k(t: str) -> str:
+    t = unicodedata.normalize("NFD", str(t or "").replace("×", " "))
+    return re.sub(r"\s+", " ", "".join(c for c in t if unicodedata.category(c) != "Mn")).lower().strip()
+
+
+def leer_lista(path: str = LISTA_CSV):
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        return [r for r in csv.DictReader(f) if r["grupo"] in GRUPOS_VASCULARES]
+
+
+def aplicar(payload: dict, path: str = LISTA_CSV, audit_path: str = AUDIT_CSV) -> Counter:
+    """Aplica la lista a payload["species"] (en el sitio). Devuelve estadísticas."""
+    species = payload["species"]
+    acc = defaultdict(set)
+    for a in species:
+        acc[_k(a[I_NAME])].add(a[I_ID])
+    syn = defaultdict(set)
+    for s in payload.get("synonyms") or []:
+        syn[_k(s[0])].add(s[1])
+    by_id = {a[I_ID]: a for a in species}
+
+    # Equivalencias publicadas por el libro (nombre 2020 -> nombre 2003, p. 129)
+    equiv = {}
+    if os.path.exists(CAMBIOS_CSV):
+        with open(CAMBIOS_CSV, encoding="utf-8-sig", newline="") as f:
+            equiv = {_k(r["nombre_2020"]): r["nombre_2003"] for r in csv.DictReader(f)
+                     if r["tipo"] == "nombre_actualizado" and r["nombre_2020"] and r["nombre_2003"]}
+
+    def buscar(nombre, _eq=True):
+        res = _buscar(nombre)
+        if res[0] is None and _eq and _k(nombre) in equiv:
+            sp, via = _buscar(equiv[_k(nombre)])
+            if sp is not None:
+                return sp, "equivalencia_libro_p129"
+        return res
+
+    def _buscar(nombre):
+        for n, via_infra in ((nombre, False), (INFRA.sub("", nombre), True)):
+            if via_infra and n == nombre:
+                continue
+            k = _k(n)
+            if len(acc.get(k, ())) == 1:
+                return next(iter(acc[k])), "infraespecifico" if via_infra else "aceptado"
+            if len(syn.get(k, ())) == 1:
+                return next(iter(syn[k])), "infraespecifico_sinonimo" if via_infra else "sinonimo"
+            if syn.get(k):
+                return None, "ambiguo"
+        return None, "sin_cruce"
+
+    stats = Counter()
+    audit = []
+    asignadas = defaultdict(list)          # id -> [(categoria, nombre_lista, pagina, via)]
+    for r in leer_lista(path):
+        sp, via = buscar(r["nombre"])
+        stats[f"cruce_{via}"] += 1
+        audit.append({"tipo": "entrada_lista", "nombre_lista": r["nombre"], "categoria_lista": r["categoria"],
+                      "pagina": r["pagina"], "cruce": via, "id": sp if sp is not None else "",
+                      "nombre_aceptado": by_id[sp][I_NAME] if sp is not None else "",
+                      "categoria_excel_base": by_id[sp][I_LR] if sp is not None else ""})
+        if sp is not None:
+            asignadas[sp].append((r["categoria"], r["nombre"], r["pagina"], via))
+
+    for a in species:
+        previa = a[I_LR] or "NE"
+        entradas = asignadas.get(a[I_ID])
+        if entradas:
+            cats = sorted({c for c, *_ in entradas}, key=lambda c: PRIORIDAD.get(c, 99))
+            a[I_LR] = cats[0]
+            a[I_LR_EXTRA] = ",".join(cats[1:])
+            otras = [f"{n} ({c}, p. {p})" for c, n, p, via in entradas if _k(n) != _k(a[I_NAME])]
+            pags = sorted({p for _, _, p, _ in entradas}, key=int)
+            a[I_LR_TRACE] = (f"Lista roja publicada ({REF}, p. {', '.join(pags)})"
+                             + (f"; evaluada como: {'; '.join(otras)}" if otras else ""))
+            stats["especies_con_categoria_de_la_lista"] += 1
+            if previa != a[I_LR]:
+                stats[f"cambio_{previa}->{a[I_LR]}"] += 1
+                stats["especies_que_cambian"] += 1
+        elif previa != "NE":
+            a[I_LR] = "NE"
+            a[I_LR_EXTRA] = ""
+            a[I_LR_TRACE] = (f"El Excel base le asignaba {previa}, pero la especie no figura en la lista "
+                             f"publicada ({REF}); se descarta ese valor (posible fila desplazada)")
+            stats["excel_descartado_no_figura_en_lista"] += 1
+            stats[f"cambio_{previa}->NE"] += 1
+            stats["especies_que_cambian"] += 1
+            audit.append({"tipo": "excel_descartado", "nombre_lista": "", "categoria_lista": "", "pagina": "",
+                          "cruce": "", "id": a[I_ID], "nombre_aceptado": a[I_NAME], "categoria_excel_base": previa})
+
+    with open(audit_path, "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(audit[0]))
+        w.writeheader()
+        w.writerows(audit)
+    payload.setdefault("meta", {})["libro_rojo_lista"] = {
+        "fuente": "data-curacion/libro_rojo_2020_lista_roja.csv (Huérfano et al. 2020, pp. 81-127)",
+        **{k: v for k, v in stats.items() if not k.startswith("cambio_")},
+    }
+    return stats
+
+
+def main():
+    with open(FLORA_JSON, encoding="utf-8") as f:
+        payload = json.load(f)
+    stats = aplicar(payload)
+    with open(FLORA_JSON, "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
+    for k, v in sorted(stats.items(), key=lambda kv: (-kv[1], kv[0])):
+        print(f"  {k:48s} {v:,}")
+    print(f"Auditoría: {os.path.relpath(AUDIT_CSV, BASE_DIR)}")
+
+
+if __name__ == "__main__":
+    main()

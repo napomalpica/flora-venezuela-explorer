@@ -18,6 +18,10 @@ Reglas científicas y de curación:
      conservación y endemismo (igual que IUCN Red List): enriquece especies ya
      respaldadas en los catálogos, registra trazabilidad cuando el cruce es vía
      sinónimo o fusión POWO, y no introduce especies huérfanas sin respaldo florístico.
+     La CATEGORÍA final sale de la lista roja completa publicada en el libro
+     (pp. 81-127; data-curacion/libro_rojo_2020_lista_roja.csv), que sustituye a las
+     columnas EX-NT del Excel base (incompletas y con filas desplazadas). Reglas en
+     scripts/lista_roja_2020.py.
   5. Estatus Biogeográfico en 4 categorías claras (`bio_status`):
        0 = Endémica de Venezuela
        1 = Nativa de Venezuela (No Endémica)
@@ -2107,6 +2111,10 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
         "synonyms": synonyms_payload,
     }
 
+    # Categoría del Libro Rojo 2020 desde la lista completa publicada (ver regla 4)
+    import lista_roja_2020
+    stats_lista_lr = lista_roja_2020.aplicar(payload)
+
     os.makedirs(os.path.dirname(SALIDA_JSON), exist_ok=True)
     with open(SALIDA_JSON, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
@@ -2153,6 +2161,10 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
     print("\nCapa de Conservación — Libro Rojo de Venezuela (2020):")
     for k, v in lr_stats.most_common():
         print(f"  - {k:44s}: {v:,}")
+    print("  Lista roja publicada (pp. 81-127), aplicada sobre la capa anterior:")
+    for k, v in sorted(stats_lista_lr.items(), key=lambda kv: -kv[1]):
+        if not k.startswith("cambio_"):
+            print(f"  - {k:44s}: {v:,}")
     if lr_sin_respaldo:
         print(f"  - Excluidas por no figurar en los 3 catálogos florísticos ({len(lr_sin_respaldo)}):")
         for orig, acc_n, cat in lr_sin_respaldo:

@@ -32,6 +32,7 @@ export async function render(root) {
       </tbody></table>
       <p>Distribución por estado y altitud de referencia: Nuevo Catálogo de la Flora Vascular de Venezuela (Hokche et al. 2008). La altitud del Catálogo se toma de la hoja 1 del Excel base con las reglas de limpieza del pipeline del proyecto.</p>
       <p>Conservación: Libro Rojo de la Flora Venezolana (Huérfano et al. 2020) y Lista Roja de la UICN (UICN 2026; conjunto de datos con fecha ${esc(M.iucn_version || "no indicada")}). Se presentan siempre por separado. Las referencias completas están en <a href="#" data-to="referencias">Referencias</a>.</p>
+      <p>La categoría del Libro Rojo se toma de la lista roja completa publicada en el libro (pp. 81-127; ${fmt(M.libro_rojo_lista?.especies_con_categoria_de_la_lista || 0)} especies del catálogo cruzadas por nombre aceptado, sinónimo o equivalencia publicada en el propio libro). Sustituye a la categoría del Excel base del proyecto, que no incluía las categorías LC ni DD y tenía filas desplazadas; los valores descartados y los nombres de la lista que no cruzan con el catálogo están en <code>data-curacion/auditoria_lista_roja_2020.csv</code>.</p>
       <p>Banderas del pipeline: reconciliación WCVP ${M.wcvp_reconciled ? "activa" : "inactiva"}; filtro neotropical GBIF ${M.gbif_neotropical_filter ? "activo" : "inactivo"}; veto de endemismo por POWO ${M.powo_veto_endemismo ? "activo" : "inactivo"}; enriquecimiento de estados por GPS ${M.gps_state_enrichment ? "activo" : "inactivo"}.</p>
     </section>
 
