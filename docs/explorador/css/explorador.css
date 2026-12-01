@@ -241,6 +241,20 @@ body[data-route="mapa"] { overflow: hidden; }
 .seg button { border: 0; background: #fff; padding: 4px 9px; font-size: 11.5px; cursor: pointer; color: var(--ink-2); border-right: 1px solid var(--line); }
 .seg button:last-child { border-right: 0; }
 .seg button.on { background: var(--dark); color: #fff; }
+/* Combinar fuentes elegidas (panel de evidencia) */
+.combine { display: grid; grid-template-columns: 150px 1fr; gap: 12px; align-items: start; margin: 12px 0 6px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); font-size: 13px; text-align: left; }
+.combine-empty ol, .combine-empty p { text-align: left; }
+.combine-fig svg { width: 100%; height: auto; display: block; }
+.combine-key { font-size: 11px; color: var(--ink-2); margin: 4px 0 0; line-height: 1.35; }
+.combine-key .sw-fill { display: inline-block; width: 10px; height: 10px; background: #6f9a24; opacity: .55; border-radius: 2px; vertical-align: -1px; }
+.combine-q { font-weight: 600; margin: 0 0 6px; }
+.combine-seg { display: flex; flex-direction: column; width: 100%; }
+.combine-seg button { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; padding: 6px 10px; border-right: 0; border-bottom: 1px solid var(--line); text-align: left; }
+.combine-seg button:last-child { border-bottom: 0; }
+.combine-seg button b { margin-left: 10px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.combine-txt { margin: 8px 0 4px; line-height: 1.45; }
+.combine ol { margin: 4px 0 0; padding-left: 18px; }
+@media (max-width: 720px) { .combine { grid-template-columns: 1fr; } .combine-fig { max-width: 180px; } }
 .link { border: 0; background: none; color: var(--green-d); cursor: pointer; padding: 0; font-size: 12.5px; text-decoration: underline; }
 .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-bottom: 12px; }
 .kpi-row div { background: #fff; padding: 10px; text-align: center; }
