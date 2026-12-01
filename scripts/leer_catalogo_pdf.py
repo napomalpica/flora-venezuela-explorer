@@ -115,7 +115,8 @@ def _estados(texto):
     """Primera secuencia de siglas estatales tras la altitud (o tras una frase).
     Dentro de una secuencia se admiten siglas inexistentes del libro («A», «MA», «LI») si
     les sigue otra sigla válida; se devuelven aparte para revisarlas.
-    Devuelve (siglas, nº de secuencias, tokens, índice del token siguiente, siglas raras)."""
+    Devuelve (siglas, nº de secuencias, tokens, índice del token siguiente, siglas raras,
+    índice del primer token de la secuencia)."""
     toks = _tokens(texto)
 
     def es_sigla(t):
@@ -149,11 +150,11 @@ def _estados(texto):
                  lambda p: p.endswith(".")):
         for start, run, raras, fin in runs:
             if cond(toks[start - 1] if start else ""):
-                return run, len(runs), toks, fin, raras
+                return run, len(runs), toks, fin, raras, start
     if runs:
         start, run, raras, fin = runs[0]
-        return run, len(runs), toks, fin, raras
-    return [], 0, toks, len(toks), []
+        return run, len(runs), toks, fin, raras, start
+    return [], 0, toks, len(toks), [], len(toks)
 
 
 def _nombre(cab, texto):
@@ -175,22 +176,36 @@ def _nombre(cab, texto):
 def _entrada(cab, texto, familia, pagina):
     """Una entrada a partir de su texto. Si tras las siglas empieza otra entrada (nombre que el
     PDF no marcó con la tipografía de aceptado), devuelve también ese resto."""
-    run, nruns, toks, fin, raras = _estados(texto)
+    run, nruns, toks, fin, raras, ini = _estados(texto)
     resto = " ".join(toks[fin:])
     propio = " ".join(toks[:fin])          # altitud y «Endémica» solo hasta las siglas de ESTA entrada
     siguiente = resto if (run and NOMBRE.match(resto) and _estados(resto)[0]) else ""
-    alts = [(int(a.replace(".", "")), int((b or a).replace(".", ""))) for a, b in ALT.findall(propio)]
-    if not alts:   # altitud impresa sin «m» justo antes de las siglas (p. ej. «0–600 AR DF»)
-        alts = [(int(a), int(b)) for a, b in re.findall(r"(\d+)[–-](\d+)\s+(?=[A-Z]{2}\??\b)", propio)]
-    alts = [(a, b) for a, b in alts if a <= 6000 and b <= 6000]
+    # altitud: los números entre la última frase («Arbol.», «Endémica.») y las siglas, p. ej.
+    # «1675–2800 (-3400) m» -> 1675–3400 (el libro pone entre paréntesis los extremos raros);
+    # admite «0–600 AR» sin «m». Sin siglas, la última expresión «… m» de la entrada.
+    alt_txt = ""
+    if run:
+        j = ini
+        while j > 0 and not (toks[j - 1].endswith(".") and not re.fullmatch(r"[\d().–\-]+", toks[j - 1])):
+            j -= 1
+        alt_txt = " ".join(toks[j:ini])
+        if not re.search(r"\d", alt_txt) or len(alt_txt) > 40:
+            alt_txt = ""
+    if not alt_txt:
+        m = ALT.findall(propio)
+        alt_txt = " ".join(f"{a} {b}" for a, b in m[-1:])
+    nums = [int(n.replace(".", "")) for n in re.findall(r"\d+(?:\.\d{3})?", alt_txt)]
+    nums = [n for n in nums if n <= 6000]
+    alts = [(min(nums), max(nums))] if nums else []
     e = {
         "nombre": _nombre(cab, texto), "familia": familia, "pagina": pagina,
         "estados": sorted({c for c, q in run if not q}),
         "dudosos": sorted({c for c, q in run if q}),
         "dc": any(c == "DC" for c, _ in run),
         "siglas_raras": raras,
-        "alt_min": min(a for a, _ in alts) if alts else None,
-        "alt_max": max(b for _, b in alts) if alts else None,
+        "alt_min": alts[0][0] if alts else None,
+        "alt_max": alts[0][1] if alts else None,
+        "alt_texto": alt_txt.strip(),
         "endemica": bool(re.search(r"\bEnd[ée]mica\b", propio)),
         "secuencias_siglas": nruns,
         "texto": propio if siguiente else texto,
