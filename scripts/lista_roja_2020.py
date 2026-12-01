@@ -55,6 +55,8 @@ import re
 import unicodedata
 from collections import Counter, defaultdict
 
+from territorio import endemica_wcvp
+
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 LISTA_CSV = os.path.join(BASE_DIR, "data-curacion", "libro_rojo_2020_lista_roja.csv")
 CAMBIOS_CSV = os.path.join(BASE_DIR, "data-curacion", "libro_rojo_2020_cambios_2003.csv")
@@ -85,23 +87,14 @@ def leer_lista(path: str = LISTA_CSV):
 
 
 def contradichas_por_wcvp(path: str = WCVP_JSON):
-    """Ids de especies con distribución nativa en WCVP que NO es «solo Venezuela, nativa y no
-    dudosa»: la misma regla del veto de endemismo de build_web_data.py (has_wcvp_dist_ids y
-    no ven_endemic_ids), leída de docs/explorador/data/wcvp.json. None si no hay archivo."""
+    """Ids de especies con distribución nativa en WCVP que NO es «solo Venezuela (VEN/VNA), nativa
+    y no dudosa»: la misma regla del veto de endemismo de build_web_data.py, leída de
+    docs/explorador/data/wcvp.json (scripts/territorio.py). None si no hay archivo."""
     if not os.path.exists(path):
         return None
     with open(path, encoding="utf-8") as f:
         w = json.load(f)
-    ven = next((i for i, a in enumerate(w["areas"]) if a[0] == "VEN"), None)
-    out = set()
-    for sid, t in w["taxa"].items():
-        nat = t.get("nat") or []
-        if not nat:
-            continue
-        solo_ven = len(nat) == 1 and (nat[0] == ven if isinstance(nat[0], int) else (nat[0][0] == ven and not nat[0][1] & 2))
-        if not solo_ven:
-            out.add(int(sid))
-    return out
+    return {int(sid) for sid, t in w["taxa"].items() if endemica_wcvp(t.get("nat"), w["areas"]) is False}
 
 
 def aplicar(payload: dict, path: str = LISTA_CSV, audit_path: str = AUDIT_CSV, equiv_path: str | None = EQUIV_CSV,
@@ -219,9 +212,9 @@ def aplicar(payload: dict, path: str = LISTA_CSV, audit_path: str = AUDIT_CSV, e
         if os.path.exists(WCVP_JSON):
             with open(WCVP_JSON, encoding="utf-8") as f:
                 for sid, t in json.load(f)["taxa"].items():
-                    v = (t.get("ven") or {}).get("VEN")
+                    v = set((t.get("ven") or {}).values())     # VEN y VNA
                     if v:
-                        nativa_ven[int(sid)] = 1 if v == "n" else 2
+                        nativa_ven[int(sid)] = 1 if "n" in v else 2
     for a in species:
         entradas = asignadas.get(a[I_ID], [])
         base = _k(a[I_NAME])

@@ -1,0 +1,51 @@
+# -*- coding: utf-8 -*-
+"""
+territorio.py
+=============
+Definición única del territorio venezolano en las áreas TDWG (nivel 3) de la WCVP y regla
+de endemismo según WCVP. La usan build_web_data.py, build_explorador_data.py,
+lista_roja_2020.py y notas_endemismo.py.
+
+  - VEN = Venezuela continental; VNA = Antillas Venezolanas (islas venezolanas).
+    En la WCVP, Aruba es ARU y Bonaire/Curaçao son NLA (Netherlands Antilles), así que VNA
+    solo cubre territorio venezolano. Comprobado en el volcado WCVP de GBIF
+    (DOI 10.15468/6h8ucr): Agave arubensis -> ARU; Pavonia cochensis (isla de Coche) -> VNA.
+  - Endémica según WCVP: el conjunto de áreas nativas no está vacío, está contenido en
+    {VEN, VNA} y ninguna lleva la marca location_doubtful.
+"""
+from __future__ import annotations
+
+AREAS_VENEZUELA = frozenset({"VEN", "VNA"})
+FLAG_DUDOSA = 2          # wcvp.json: 1 = extinto en el área, 2 = localidad dudosa
+
+
+def endemica_wcvp(nat, areas) -> bool | None:
+    """nat: lista de wcvp.json ("nat": índice de área o [índice, flags]); areas: wcvp.json["areas"].
+    True si la WCVP la da como nativa solo de Venezuela; False si la registra nativa fuera (o con
+    localidad dudosa); None si la WCVP no tiene distribución nativa para el taxón."""
+    if not nat:
+        return None
+    items = [(x, 0) if isinstance(x, int) else (x[0], x[1]) for x in nat]
+    return all(areas[i][0] in AREAS_VENEZUELA and not fl & FLAG_DUDOSA for i, fl in items)
+
+
+# Nombres en español de las áreas TDWG más frecuentes en las notas (el resto conserva el
+# nombre de la WCVP). Brummitt (2001), World Geographical Scheme for Recording Plant Distributions.
+AREAS_ES = {
+    "VEN": "Venezuela", "VNA": "Antillas Venezolanas", "CLM": "Colombia", "BZN": "Brasil (Norte)",
+    "GUY": "Guyana", "ECU": "Ecuador", "PER": "Perú", "BOL": "Bolivia", "FRG": "Guayana Francesa",
+    "COS": "Costa Rica", "SUR": "Surinam", "PAN": "Panamá", "MXT": "México (Sureste)",
+    "TRT": "Trinidad y Tobago", "BZC": "Brasil (Centro-Oeste)", "GUA": "Guatemala",
+    "MXS": "México (Suroeste)", "MXG": "México (Golfo)", "BZE": "Brasil (Nordeste)", "BLZ": "Belice",
+    "BZL": "Brasil (Sureste)", "HON": "Honduras", "NIC": "Nicaragua", "LEE": "Islas de Sotavento (Antillas Menores)",
+    "WIN": "Islas de Barlovento (Antillas Menores)", "ELS": "El Salvador", "MXE": "México (Noreste)",
+    "MXC": "México (Centro)", "HAI": "Haití", "DOM": "República Dominicana", "CUB": "Cuba",
+    "JAM": "Jamaica", "NLA": "Antillas Neerlandesas (Bonaire y Curaçao)", "MXN": "México (Noroeste)",
+    "BZS": "Brasil (Sur)", "PUE": "Puerto Rico", "AGE": "Argentina (Noreste)", "ARU": "Aruba",
+    "ZAI": "República Democrática del Congo", "IND": "India", "SPA": "España", "POR": "Portugal",
+    "FRA": "Francia", "CHC": "China (Centro-Sur)", "BAH": "Bahamas",
+}
+
+
+def nombre_area(code: str, nombre_wcvp: str) -> str:
+    return AREAS_ES.get(code, nombre_wcvp)

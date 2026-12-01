@@ -89,7 +89,7 @@ export async function render(root, { args }) {
           <dt>Forma de vida</dt><dd>${esc(sp.habit)} <span class="muted">(base del proyecto)</span>${W?.lf ? `<br><span class="muted">WCVP: ${esc(W.lf)}</span>` : ""}</dd>
           ${W?.cl ? `<dt>Bioma (WCVP)</dt><dd>${esc(W.cl)}</dd>` : ""}
           <dt>Estatus en Venezuela</dt><dd>${esc(M.bio_statuses[sp.bio])}${endSources.length ? `<br><span class="muted">Endemismo documentado en: ${endSources.map(esc).join(", ")}</span>` : ""}</dd>
-          <dt>Altitud</dt><dd>${altText(sp.altMin, sp.altMax)} <span class="muted">(rango consolidado)</span></dd>
+          <dt>Altitud</dt><dd>${altText(sp.altMin, sp.altMax)} <span class="muted">(rango consolidado de todas las fuentes; detalle en «Altitud por fuente»)</span></dd>
           ${sp.note ? `<dt>Nota de curación</dt><dd>${esc(sp.note)}</dd>` : ""}
         </dl>
       </section>
@@ -118,7 +118,7 @@ export async function render(root, { args }) {
             return `<td class="yes">✓</td>`;
           }).join("")}</tr>`).join("")}</tbody></table></div>` : ""}
         ${evKeys.includes("res") ? `<p class="note">«${esc(evidenceDef("res").short)}»: ${esc(evidenceDef("res").desc)}</p>` : ""}
-        ${altitudeBySource(F)}
+        ${altitudeBySource(F, E)}
       </section>
 
       <section id="sec-global" class="t-sec">
@@ -162,7 +162,7 @@ export async function render(root, { args }) {
           const o = obras.get(r.id);
           return `<li><p>${o ? `${esc(o.cita_completa)}${o.url ? ` <a href="${esc(o.url)}" target="_blank" rel="noopener">Enlace ↗</a>` : ""}` : esc(r.id)}</p>
             ${pdfRefs.has(r.id) ? `<p class="small">Localizada en ${pageRefs(pdfRefs.get(r.id), pdfc)}</p>` : ""}
-            <p class="muted">Citada como ${r.nombre_obra ? r.nombre_obra.split(/;\s*/).map((n) => sciName(n)).join("; ") : "—"}${r.states?.length ? ` · ${r.states.map((s) => esc(STATES[s] || s)).join(", ")}` : ""}${r.alt_min != null ? ` · ${altText(r.alt_min, r.alt_max)}` : ""}${r.notas ? ` · ${esc(r.notas)}` : ""}</p></li>`;
+            <p class="muted">Citada como ${r.nombre_obra ? r.nombre_obra.split(/;\s*/).map((n) => sciName(n)).join("; ") : "—"}${r.states?.length ? ` · ${r.states.map((s) => esc(STATES[s] || s)).join(", ")}` : ""}${r.alt_min != null || r.alt_max != null ? ` · ${altText(r.alt_min, r.alt_max)}` : ""}${r.notas ? ` · ${esc(r.notas)}` : ""}</p></li>`;
         }).join("")}</ol>` : `<p class="muted">La especie no aparece en las ${fmt(obras.size)} obras regionales indexadas.</p>`}
       </section>
 
@@ -382,6 +382,7 @@ function collectImages(res, ve) {
 
 function altText(a, b) {
   if (a == null && b == null) return "Sin datos";
+  if (a == null) return `Hasta ${fmt(b)} m`;
   if (a === b || b == null) return `${fmt(a)} m`;
   return `${fmt(a)}–${fmt(b)} m`;
 }
@@ -391,12 +392,15 @@ function obraCite(obras, id) {
   return o ? o.cita_corta : id;
 }
 
-function altitudeBySource(F) {
+function altitudeBySource(F, E) {
   const rows = [];
   const fs = F.fuentes || {};
-  if (fs.gbif && (fs.gbif.alt_min != null)) rows.push(["Especímenes GBIF (elevación declarada)", fs.gbif.alt_min, fs.gbif.alt_max]);
-  if (fs.pterido && (fs.pterido.alt_min != null)) rows.push(["Especímenes PteridoPortal (elevación declarada)", fs.pterido.alt_min, fs.pterido.alt_max]);
-  for (const r of F.regionales || []) if (r.alt_min != null) rows.push([`Obra regional: ${r.id}`, r.alt_min, r.alt_max]);
+  // Altitud del Nuevo Catálogo (evidencia.json -> catAlt): es la que usa el analizador de áreas
+  // para la distribución «Potencial (Catálogo)», por eso se muestra aparte y la primera.
+  if (E?.catAlt) rows.push([`${refName("catalogo")} (la que usa el analizador para «Potencial»)`, E.catAlt[0], E.catAlt[1]]);
+  if (fs.gbif && (fs.gbif.alt_min != null || fs.gbif.alt_max != null)) rows.push(["Especímenes GBIF (elevación declarada)", fs.gbif.alt_min, fs.gbif.alt_max]);
+  if (fs.pterido && (fs.pterido.alt_min != null || fs.pterido.alt_max != null)) rows.push(["Especímenes PteridoPortal (elevación declarada)", fs.pterido.alt_min, fs.pterido.alt_max]);
+  for (const r of F.regionales || []) if (r.alt_min != null || r.alt_max != null) rows.push([`Obra regional: ${r.id}`, r.alt_min, r.alt_max]);
   if (!rows.length) return "";
   return `<h3>Altitud por fuente</h3><table class="alt-table"><tbody>${rows.map(([l, a, b]) => `<tr><th>${esc(l)}</th><td>${altText(a, b)}</td></tr>`).join("")}</tbody></table>`;
 }

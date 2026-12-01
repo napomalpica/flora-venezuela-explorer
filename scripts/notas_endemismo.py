@@ -29,6 +29,8 @@ import os
 import re
 from collections import defaultdict
 
+from territorio import AREAS_VENEZUELA, FLAG_DUDOSA, nombre_area
+
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 CAT_CSV = os.path.join(BASE_DIR, "data-curacion", "catalogo_2008_endemicas.csv")
 AUD_TAX = os.path.join(BASE_DIR, "data-curacion", "auditoria_taxonomia.csv")
@@ -42,6 +44,9 @@ NOTAS_VIEJAS = re.compile(r"\s*(\|\s*)?(Reportada históricamente como endémica
 
 def _k(t):
     return re.sub(r"\s+", " ", str(t or "")).strip().lower()
+
+
+INFRA = re.compile(r"\s+(var\.|subsp\.|f\.)\s+\S+.*$")   # misma regla que lista_roja_2020.py
 
 
 def _es_infra(n):
@@ -85,7 +90,7 @@ def endemicas_catalogo(payload, path=CAT_CSV):
     with open(path, encoding="utf-8", newline="") as f:
         for r in csv.DictReader(line for line in f if not line.startswith("#")):
             if _es_infra(r["nombre"]):
-                sid = id_de(" ".join(r["nombre"].split()[:2]))
+                sid = id_de(INFRA.sub("", r["nombre"]))   # conserva híbridos («Catasetum x tapiriceps»)
                 if sid is not None:
                     infra[sid].append((r["nombre"], r["pagina"]))
             else:
@@ -133,12 +138,12 @@ def aplicar(payload, contradice_endemismo, path_cat=CAT_CSV):
         fuera, dudosas = [], []
         for it in nat:
             ai, fl = (it, 0) if isinstance(it, int) else (it[0], it[1])
-            code, nombre = areas[ai][0], areas[ai][1]
-            if code == "VEN":
-                if fl & 2:
-                    dudosas.append("Venezuela")
+            code, nombre = areas[ai][0], nombre_area(areas[ai][0], areas[ai][1])
+            if code in AREAS_VENEZUELA:
+                if fl & FLAG_DUDOSA:
+                    dudosas.append(nombre)
                 continue
-            (dudosas if fl & 2 else fuera).append(nombre)
+            (dudosas if fl & FLAG_DUDOSA else fuera).append(nombre)
         if fuera:
             donde = f"la registra como nativa también en {_lista(fuera[:6])}" + (f" y {len(fuera) - 6} áreas más" if len(fuera) > 6 else "")
         else:
@@ -159,7 +164,7 @@ def aplicar(payload, contradice_endemismo, path_cat=CAT_CSV):
                        "variedad o subespecie": "variedades y subespecies"}[palabra] if plural else palabra
             partes.append(f"{obra} ({ref}, p. {pags}) da como endémica{'s' if plural else ''} de Venezuela "
                           f"{'sus' if plural else 'su'} {palabra} {_lista(rangos)}")
-        nota = (f"Endemismo: {'; '.join(partes)}. Pero POWO/WCVP {donde} (áreas de la WCVP). "
+        nota = (f"Endemismo: {'; '.join(partes)}. Pero POWO/WCVP {donde} (áreas TDWG de la WCVP). "
                 "Siguiendo a POWO, aquí no se cuenta como endémica.")
         a[I_NOTA] = " | ".join(filter(None, [a[I_NOTA], nota]))
         n += 1

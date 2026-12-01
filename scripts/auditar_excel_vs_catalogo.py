@@ -110,6 +110,24 @@ def _norm(n: str) -> str:
     return re.sub(r"\s+", " ", n).strip().lower()
 
 
+def _lev(a: str, b: str) -> int:
+    """Distancia de edición (Levenshtein)."""
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        cur = [i]
+        for j, cb in enumerate(b, 1):
+            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb)))
+        prev = cur
+    return prev[-1]
+
+
+def _casi_igual(k1: str, k2: str, maximo: int = 2) -> bool:
+    """Mismo género y el resto del nombre (epíteto y rango) a distancia de edición <= maximo."""
+    g1, _, r1 = k1.partition(" ")
+    g2, _, r2 = k2.partition(" ")
+    return g1 == g2 and bool(r1) and bool(r2) and _lev(r1, r2) <= maximo
+
+
 def _bin(k: str) -> str:
     return " ".join(k.split()[:2])
 
@@ -168,12 +186,14 @@ def _binomio_excel(f):
     return " ".join(toks)
 
 
-def cargar_correcciones():
+def cargar_correcciones(sin_automaticas=False):
     out = {}
     p = CUR / "correcciones_catalogo.csv"
     if p.exists():
         with p.open(encoding="utf-8-sig", newline="") as f:
             for c in csv.DictReader(f):
+                if sin_automaticas and MARCA_AUTO in (c.get("verificacion") or ""):
+                    continue
                 if c["aplicar"].strip().lower() == "si" and c["fila_excel"].strip().isdigit():
                     out[int(c["fila_excel"])] = c
     return out
@@ -216,6 +236,7 @@ MOTIVO_DUDA = {
     "nombre_no_hallado": "el nombre no está en el Catálogo",
 }
 CORR_CSV = CUR / "correcciones_catalogo.csv"
+MARCA_AUTO = "corrección clara aplicada por decisión del autor"   # en la columna verificacion
 
 
 def proponer_correcciones(propuestas, filas, correcciones):
@@ -229,6 +250,8 @@ def proponer_correcciones(propuestas, filas, correcciones):
     if "endemica_corregida" not in campos:
         campos.insert(campos.index("nombre_corregido"), "endemica_corregida")
     por_id = {r["id"]: r for r in filas_csv}
+    auto_por_fila = {int(r["fila_excel"]): r for r in filas_csv
+                     if MARCA_AUTO in (r.get("verificacion") or "") and r["fila_excel"].strip().isdigit()}
     sig = max(int(r["id"][1:]) for r in filas_csv if re.fullmatch(r"C\d+", r["id"])) + 1
     excel = {f["fila"]: f for f in filas}
     n = 0
@@ -244,7 +267,9 @@ def proponer_correcciones(propuestas, filas, correcciones):
         if "endemismo" in campos_h or any(h["tipo"] == "celda_corrida" for h in hs):
             endem = str(info["endemica"])
         previa = correcciones.get(fila)
-        r = por_id.get(previa["id"]) if previa else None
+        r = por_id.get(previa["id"]) if previa else auto_por_fila.get(fila)
+        if r is not None and r.get("aplicar") != "si":
+            r["aplicar"] = "si"
         if r is None:
             r = {k: "" for k in campos}
             r.update(id=f"C{sig:03d}", accion="corregir", aplicar="si", fila_excel=str(fila), especie_excel=f["especie"],
@@ -260,13 +285,23 @@ def proponer_correcciones(propuestas, filas, correcciones):
                  texto_catalogo=info["texto"],
                  verificacion=(f"Cotejado con el texto del Nuevo Catálogo ({CAT}), p. {info['pagina']}, leído del PDF con "
                                "scripts/leer_catalogo_pdf.py; corrección clara aplicada por decisión del autor (2026-12-01)."))
-        if alt_min:
+        # en las automáticas se reescribe todo (vacío = sin cambio respecto al Excel)
+        if alt_min or not previa:
             r["alt_min_corregida"], r["alt_max_corregida"] = alt_min, alt_max
-        if endem:
+        if endem or not previa:
             r["endemica_corregida"] = endem
         if not previa:
             r["nota"] = "; ".join(EXPLICA[t] for t in tipos)
         n += 1
+    # correcciones automáticas anteriores que ya no son claras: se retiran (no se borran)
+    retiradas = 0
+    for fila, r in auto_por_fila.items():
+        if fila not in propuestas and r.get("aplicar") == "si":
+            r["aplicar"] = "no"
+            r["nota"] = ("Retirada (revisión independiente, 2026-12-01): ya no es una corrección clara "
+                         "con el lector actual del PDF; queda en revision_excel_vs_catalogo.csv. " + (r.get("nota") or ""))
+            retiradas += 1
+    print(f"Correcciones automáticas retiradas (ya no son claras): {retiradas}")
     with CORR_CSV.open("w", encoding="utf-8-sig", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=campos, lineterminator="\n")
         w.writeheader()
@@ -301,7 +336,7 @@ def main():
             b = _bin(k)
             # errata del libro en el binomio de la variedad («Duroia eriopila var.» bajo
             # Duroia eriophila): se asigna a la especie anterior si es casi igual
-            if b not in por_nombre and ultima and difflib.SequenceMatcher(None, b, ultima).ratio() >= 0.9:
+            if b not in por_nombre and ultima and _casi_igual(b, ultima):
                 b = ultima
             hijos[b].append(e)
         else:
@@ -314,6 +349,15 @@ def main():
         excluido[_norm(x["nombre"])].append(x)
         for m in re.finditer(r"=\s*([A-Z][a-zë\-]+ [a-zë\-]+)", x["texto"]):
             excluido[_norm(m.group(1))].append(x)
+
+    powo_ids = defaultdict(set)              # nombre (aceptado o sinónimo en POWO/WCVP) -> ids
+    flora_path = ROOT / "docs" / "data" / "flora.json"
+    if flora_path.exists():
+        fl = json.loads(flora_path.read_text(encoding="utf-8"))
+        for sp in fl["species"]:
+            powo_ids[_norm(sp[3])].add(sp[0])
+        for sy in fl.get("synonyms") or []:
+            powo_ids[_norm(sy[0])].add(sy[1])
 
     def entradas(clave):
         es = por_nombre[clave]
@@ -328,8 +372,16 @@ def main():
         k = _binomio_excel(f)
         if not k:
             return None, False
-        m = difflib.get_close_matches(k, por_genero.get(k.split()[0], []), n=1, cutoff=0.9)
-        return (m[0], True) if m else (None, False)
+        # errata de nombre: mismo género y <= 2 letras de diferencia en el epíteto; el más cercano
+        # y sin empate. Nunca si POWO/WCVP los trata como taxones distintos (regla taxonómica).
+        cands = sorted((_lev(k.partition(" ")[2], c.partition(" ")[2]), c)
+                       for c in por_genero.get(k.split()[0], []) if _casi_igual(k, c))
+        if not cands or (len(cands) > 1 and cands[0][0] == cands[1][0]):
+            return None, False
+        c = cands[0][1]
+        if powo_ids.get(k) and powo_ids.get(c) and not (powo_ids[k] & powo_ids[c]):
+            return None, False
+        return c, True
 
     def otra(v, clave):
         return difflib.SequenceMatcher(None, _bin(_norm(v["nombre"])), _bin(clave)).ratio() < 0.9
@@ -344,7 +396,7 @@ def main():
             out.append((min(nums), max(nums)))
         return out
 
-    correcciones = cargar_correcciones()
+    correcciones = cargar_correcciones(sin_automaticas="--proponer" in sys.argv)
     lr_nombre, lr_aceptado, aceptado_de = cargar_lista_lr()
     filas = leer_excel(excel)
     estados_de_binomio = defaultdict(int)
@@ -503,11 +555,14 @@ def main():
                 c["coherente: sin estados, los tiene otra fila del mismo binomio"] += 1
         elif tx != tc:
             vec = next((v for v in vecinas if set(v["estados"]) | set(v["dudosos"]) == tx and otra(v, clave)), None)
-            if vec and (len(tx) >= 2 or not tc):
+            if not tc:
+                # El Catálogo no imprime siglas: nunca se vacían estados automáticamente (dudosa)
+                tipo = "catalogo_sin_estados"
+                if vec:
+                    notas.append(f"posible fila corrida: coincide con la entrada vecina {vec['nombre']} (p. {vec['pagina']})")
+            elif vec and len(tx) >= 2:
                 tipo = "desfase_fila"
                 notas.append(f"coincide con la entrada vecina {vec['nombre']} (p. {vec['pagina']}): {vec['texto']}")
-            elif not tc:
-                tipo = "catalogo_sin_estados"
             elif agregado and any(set(h["estados"]) | set(h["dudosos"]) == tx for h in ents):
                 tipo = "solo_una_variedad"
             elif tx - tc and tc - tx:
@@ -548,10 +603,11 @@ def main():
             if xr[0] is None and con:
                 tipo = "altitud_falta_excel"
             elif xr[0] is not None and not con:
+                # El Catálogo no imprime altitud: nunca se vacía automáticamente (dudosa)
                 vec = next((v for v in vecinas if v.get("alt_min") is not None and (v["alt_min"], v["alt_max"]) == xr and otra(v, clave)), None)
-                tipo = "altitud_desfase" if vec else "altitud_sin_catalogo"
+                tipo = "altitud_sin_catalogo"
                 if vec:
-                    nota_a.append(f"coincide con la entrada vecina {vec['nombre']} (p. {vec['pagina']}): {vec.get('alt_texto')}")
+                    nota_a.append(f"posible fila corrida: coincide con la entrada vecina {vec['nombre']} (p. {vec['pagina']}): {vec.get('alt_texto')}")
             elif con and xr not in validos:
                 vec = next((v for v in vecinas if v.get("alt_min") is not None and (v["alt_min"], v["alt_max"]) == xr and otra(v, clave)), None)
                 if xr[0] == 0 and full[0] == full[1] == xr[1]:     # patrón sistemático, antes que la coincidencia vecina

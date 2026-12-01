@@ -453,6 +453,11 @@ def construir_trazabilidad_lr(acc_name, lr_entries):
 # ==========================================================================
 # 1. CARGA DEL DICCIONARIO MAESTRO WCVP / POWO (100% PLANTAS VASCULARES)
 # ==========================================================================
+# Territorio venezolano en las áreas TDWG de la WCVP (VEN + VNA): ver scripts/territorio.py
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from territorio import AREAS_VENEZUELA  # noqa: E402
+
+
 class WCVPBackbone:
     def __init__(self, ruta_zip):
         self.ruta_zip = ruta_zip
@@ -471,7 +476,8 @@ class WCVPBackbone:
 
     def cargar(self, nombres_objetivo_set, generos_objetivo_set, familias_objetivo_set):
         print(f"Cargando WCVP/POWO desde: {self.ruta_zip}")
-        native_area_counts = Counter()
+        areas_nativas = defaultdict(set)      # pid -> áreas TDWG nativas (cualquier marca)
+        nativas_dudosas = defaultdict(set)    # pid -> áreas nativas con location_doubtful
 
         with zipfile.ZipFile(self.ruta_zip, "r") as zf:
             with zf.open("wcvp_distribution.csv") as raw:
@@ -486,7 +492,7 @@ class WCVPBackbone:
                     intro = (r.get("introduced") or "0").strip()
                     doubt = (r.get("location_doubtful") or "0").strip()
 
-                    if area == "VEN":
+                    if area in AREAS_VENEZUELA:
                         self.ven_ids.add(pid)
                         if intro == "0" and doubt == "0":
                             self.ven_native_ids.add(pid)
@@ -502,10 +508,15 @@ class WCVPBackbone:
                         ):
                             self.sa_carib_native_ids.add(pid)
                     if intro == "0":
-                        native_area_counts[pid] += 1
+                        areas_nativas[pid].add(area)
+                        if doubt != "0":
+                            nativas_dudosas[pid].add(area)
                         self.has_wcvp_dist_ids.add(pid)
 
-            self.ven_endemic_ids = {pid for pid in self.ven_native_ids if native_area_counts[pid] == 1}
+            # Endémica según WCVP: área nativa no vacía, toda dentro de Venezuela (VEN/VNA) y sin
+            # marca dudosa. La misma regla usan lista_roja_2020.py y notas_endemismo.py.
+            self.ven_endemic_ids = {pid for pid in self.ven_native_ids
+                                    if areas_nativas[pid] <= AREAS_VENEZUELA and not nativas_dudosas[pid]}
 
             with zf.open("wcvp_names.csv") as raw:
                 reader = csv.DictReader(io.TextIOWrapper(raw, encoding="utf-8", errors="ignore"), delimiter="|")
