@@ -47,7 +47,7 @@ BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 LISTA_CSV = os.path.join(BASE_DIR, "data-curacion", "libro_rojo_2020_lista_roja.csv")
 CAMBIOS_CSV = os.path.join(BASE_DIR, "data-curacion", "libro_rojo_2020_cambios_2003.csv")
 EQUIV_CSV = os.path.join(BASE_DIR, "data-curacion", "equivalencias_lista_roja_2020.csv")
-METODOS_EQUIV = {"wcvp_aceptado", "wcvp_sinonimo", "variante_asumida"}
+METODOS_EQUIV = {"wcvp_aceptado", "wcvp_sinonimo", "wcvp_sinonimo_catalogo", "variante_asumida"}
 AUDIT_CSV = os.path.join(BASE_DIR, "data-curacion", "auditoria_lista_roja_2020.csv")
 FLORA_JSON = os.path.join(BASE_DIR, "docs", "data", "flora.json")
 
@@ -60,7 +60,8 @@ INFRA = re.compile(r"\s+(var\.|subsp\.|f\.)\s+\S+.*$")
 
 
 def _k(t: str) -> str:
-    t = unicodedata.normalize("NFD", str(t or "").replace("×", " "))
+    t = re.sub(r"\s+[x×]\s+", " ", str(t or "")).replace("×", " ")   # marca de híbrido («x» o «×»)
+    t = unicodedata.normalize("NFD", t)
     return re.sub(r"\s+", " ", "".join(c for c in t if unicodedata.category(c) != "Mn")).lower().strip()
 
 
@@ -69,7 +70,7 @@ def leer_lista(path: str = LISTA_CSV):
         return [r for r in csv.DictReader(f) if r["grupo"] in GRUPOS_VASCULARES]
 
 
-def aplicar(payload: dict, path: str = LISTA_CSV, audit_path: str = AUDIT_CSV) -> Counter:
+def aplicar(payload: dict, path: str = LISTA_CSV, audit_path: str = AUDIT_CSV, equiv_path: str | None = EQUIV_CSV) -> Counter:
     """Aplica la lista a payload["species"] (en el sitio). Devuelve estadísticas."""
     species = payload["species"]
     acc = defaultdict(set)
@@ -89,8 +90,8 @@ def aplicar(payload: dict, path: str = LISTA_CSV, audit_path: str = AUDIT_CSV) -
 
     # Equivalencias resueltas con POWO/WCVP (nombre del libro -> id del catálogo, con nota)
     equiv_wcvp = {}
-    if os.path.exists(EQUIV_CSV):
-        with open(EQUIV_CSV, encoding="utf-8-sig", newline="") as f:
+    if equiv_path and os.path.exists(equiv_path):
+        with open(equiv_path, encoding="utf-8-sig", newline="") as f:
             for r in csv.DictReader(line for line in f if not line.startswith("#")):
                 if r["metodo"] in METODOS_EQUIV and r["id"] and r.get("decision", "").strip().lower() != "rechazar":
                     equiv_wcvp[_k(r["nombre_libro"])] = (int(r["id"]), r["metodo"], r["nota"])

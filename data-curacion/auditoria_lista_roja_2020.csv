@@ -3360,7 +3360,7 @@ entrada_lista,Miconia chaetodon,DD,117,aceptado,10562,Miconia chaetodon,NE
 entrada_lista,Miconia resimoides,DD,117,aceptado,10769,Miconia resimoides,NE
 entrada_lista,Miconia chapensis,DD,117,aceptado,10565,Miconia chapensis,NE
 entrada_lista,Miconia salebrosa,DD,117,aceptado,10784,Miconia salebrosa,NE
-entrada_lista,Miconia chionophylla,DD,117,powo_variante_asumida,10569,Miconia chionophila,NE
+entrada_lista,Miconia chionophylla,DD,117,sin_cruce,,,
 entrada_lista,Miconia sancti-philippi,DD,117,aceptado,10786,Miconia sancti-philippi,NE
 entrada_lista,Miconia curta subsp. curta,DD,117,infraespecifico,10584,Miconia curta,NE
 entrada_lista,Miconia smaragdina,DD,117,aceptado,10804,Miconia smaragdina,NE
@@ -4374,7 +4374,7 @@ entrada_lista,Calydorea venezolensis,DD,124,aceptado,8581,Calydorea venezolensis
 entrada_lista,Sisyrinchium jamesoni,DD,124,sinonimo,8596,Sisyrinchium jamesonii,NE
 entrada_lista,Cipura rupicola,DD,124,aceptado,8585,Cipura rupicola,NE
 entrada_lista,Trimezia guaricana,DD,124,aceptado,8607,Trimezia guaricana,NE
-entrada_lista,Crocosmia x crocosmiflora,DD,124,sin_cruce,,,
+entrada_lista,Crocosmia x crocosmiflora,DD,124,sinonimo,8586,Crocosmia × crocosmiiflora,NE
 entrada_lista,Trimezia meridensis,DD,124,sinonimo,8610,Trimezia martinicensis,NE
 entrada_lista,Juncus breviculmis,DD,124,aceptado,8637,Juncus breviculmis,NE
 entrada_lista,Juncus tenuis var. platycaulos,DD,124,infraespecifico,8648,Juncus tenuis,NE
