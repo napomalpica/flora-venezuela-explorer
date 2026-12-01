@@ -22,7 +22,7 @@ con su texto literal (p. ej. «= Aloe vera», «cultivada», «registro dudoso (
 No interpreta nada más: si el Catálogo no imprime estados o altitud, quedan vacíos.
 
 Uso:
-  python scripts/leer_catalogo_pdf.py <catalogo.pdf> <salida.json> [--endemicas data-curacion/catalogo_2008_endemicas.csv]
+  python scripts/leer_catalogo_pdf.py <catalogo.pdf> <salida.json> [--endemicas data-curacion/catalogo_2008_endemicas.csv] [--generos data-curacion/catalogo_2008_generos.csv]
 Requiere pymupdf (pip install pymupdf).
 """
 from __future__ import annotations
@@ -306,10 +306,72 @@ def escribir_endemicas(E, path):
     return len(filas)
 
 
+def _lev(a, b):
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        cur = [i]
+        for j, cb in enumerate(b, 1):
+            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb)))
+        prev = cur
+    return prev[-1]
+
+
+def escribir_generos(E, X, path, cuota=0.8, familias_reales=None):
+    """Familia de cada género según el Catálogo, para corregir familias mal transcritas en
+    fuentes derivadas del Catálogo (p. ej. la lista de cultivadas). Se normalizan las erratas
+    del libro en el encabezado («LAMIACAEAE» -> LAMIACEAE: a <= 2 letras de una familia más
+    frecuente) y se usa la familia mayoritaria de las entradas ACEPTADAS del género (o, si no
+    tiene, de las excluidas) solo si reúne al menos `cuota` de ellas."""
+    import csv
+    from collections import Counter, defaultdict
+    tot = Counter(e["familia"] for e in E + X if e["familia"] and re.fullmatch(r"[A-Z]+AE", e["familia"]))
+    # familias reales: las de POWO (flora.json) y las del propio libro con encabezado propio frecuente.
+    # Solo una grafía que NO es familia real se normaliza, a la real más parecida (LAMIACAEAE -> LAMIACEAE;
+    # nunca LAMIACEAE -> LAURACEAE, que son dos familias distintas).
+    reales = set(familias_reales or ())
+    canon = {}
+    for f in tot:
+        if f in reales:
+            canon[f] = f
+            continue
+        cerca = sorted((_lev(f, g), -tot[g], g) for g in tot if g != f and g in reales and _lev(f, g) <= 2)
+        canon[f] = cerca[0][2] if cerca else f
+    filas = []
+    for fuente in (E, X):
+        g = defaultdict(Counter)
+        for e in fuente:
+            if e["familia"] in canon:
+                g[e["nombre"].split()[0]][canon[e["familia"]]] += 1
+        for gen, c in g.items():
+            if any(r[0] == gen for r in filas):
+                continue
+            fam, n = c.most_common(1)[0]
+            if n / sum(c.values()) >= cuota:
+                filas.append((gen, fam, n, sum(c.values()), "aceptadas" if fuente is E else "excluidas"))
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        f.write("# Familia de cada género según el Nuevo Catálogo (Hokche et al., 2008), leída del PDF con "
+                "scripts/leer_catalogo_pdf.py (familia mayoritaria >= 80 % de las entradas; erratas del encabezado normalizadas).\n")
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["genero", "familia", "entradas_familia", "entradas_genero", "base"])
+        w.writerows(sorted(filas))
+    return len(filas)
+
+
 if __name__ == "__main__":
     if len(sys.argv) < 3:
         sys.exit(__doc__)
     E, X = leer(sys.argv[1])
+    if "--generos" in sys.argv:
+        import csv as _csv
+        from pathlib import Path as _P
+        raiz = _P(__file__).resolve().parents[1]
+        reales = set(json.load(open(raiz / "docs" / "data" / "flora.json", encoding="utf-8"))["meta"]["familias"])
+        aud = raiz / "data-curacion" / "auditoria_taxonomia.csv"
+        if aud.exists():   # familias que usa el propio Catálogo (históricas: MIMOSACEAE, ASCLEPIADACEAE…)
+            with open(aud, encoding="utf-8-sig", newline="") as fh:
+                reales |= {r["familia_original"].upper() for r in _csv.DictReader(fh) if r["familia_original"]}
+        n = escribir_generos(E, X, sys.argv[sys.argv.index("--generos") + 1], familias_reales=reales)
+        print(f"géneros con familia según el Catálogo: {n}")
     if "--endemicas" in sys.argv:
         n = escribir_endemicas(E, sys.argv[sys.argv.index("--endemicas") + 1])
         print(f"endémicas según el Catálogo: {n}")

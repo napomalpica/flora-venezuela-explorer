@@ -30,6 +30,9 @@ from shapely.geometry import Point, shape
 from shapely.prepared import prep
 from shapely.strtree import STRtree
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from flora_hash import sellar  # noqa: E402
+
 csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -168,10 +171,13 @@ BINOMIAL_RX = re.compile(r"\b([A-Z][a-z]{2,})\s+([a-z][a-z\-]{2,})\b")
 def load_species_lookup(flora_json_path):
     data = json.loads(flora_json_path.read_text(encoding="utf-8"))
     by_norm = {}
+    by_powo = {}
     valid_ids = set()
     for arr in data.get("species", []):
         sp_id = int(arr[0])
         valid_ids.add(sp_id)
+        if arr[19]:
+            by_powo[str(arr[19])] = sp_id
         name = str(arr[3] or "").strip()
         parts = re.sub(r"[^A-Za-z\- ]", " ", name).split()
         if len(parts) >= 2:
@@ -186,7 +192,7 @@ def load_species_lookup(flora_json_path):
             if key not in by_norm:
                 by_norm[key] = acc_id
 
-    return valid_ids, by_norm
+    return valid_ids, by_norm, by_powo
 
 
 def pick_occurrence_member(zf):
@@ -321,7 +327,7 @@ def extract_species_from_redbook_pdf(by_norm):
     return eco_sp
 
 
-def extract_species_from_regionales(valid_ids):
+def extract_species_from_regionales(valid_ids, by_norm, by_powo):
     """Extrae especies confirmadas en catálogo base desde inventarios regionales especializados."""
     eco_sp = {}
     if not REGIONALES_DIR.exists():
@@ -335,9 +341,13 @@ def extract_species_from_regionales(valid_ids):
         data = json.loads(fp.read_text(encoding="utf-8"))
         sp_ids = set()
         for sp in data.get("species", []):
-            bid = sp.get("baseId")
-            if bid is not None and int(bid) in valid_ids:
-                sp_ids.add(int(bid))
+            # por powoId y nombre, nunca por el «baseId» guardado (ids de flora.json inestables)
+            sid = by_powo.get(str(sp.get("powoId") or ""))
+            if sid is None:
+                parts = re.sub(r"[^A-Za-z\- ]", " ", str(sp.get("name") or "")).split()
+                sid = by_norm.get(f"{parts[0].lower()} {parts[1].lower()}") if len(parts) >= 2 else None
+            if sid is not None and sid in valid_ids:
+                sp_ids.add(sid)
         if sp_ids:
             obras_usadas += 1
             for eco_name in eco_list:
@@ -393,10 +403,10 @@ def main():
     print(f"  Polígonos naturales indexados con STRtree: {len(geoms):,}")
 
     print("2. Cargando catálogo y fuentes de evidencia...")
-    valid_ids, by_norm = load_species_lookup(FLORA_JSON)
+    valid_ids, by_norm, by_powo = load_species_lookup(FLORA_JSON)
     occ_by_sp = collect_occurrence_points(by_norm)
     book_eco_sp = extract_species_from_redbook_pdf(by_norm)
-    reg_eco_sp = extract_species_from_regionales(valid_ids)
+    reg_eco_sp = extract_species_from_regionales(valid_ids, by_norm, by_powo)
 
     print("3. Ejecutando cruce espacial punto-en-polígono (GBIF + PteridoPortal)...")
     gps_by_sp = {}
@@ -482,6 +492,7 @@ def main():
         "speciesEco": species_eco_rows,
     }
 
+    sellar(out_payload)   # flora_hash del flora.json usado (scripts/flora_hash.py)
     OUT_JSON.write_text(json.dumps(out_payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"\n[OK] Generado {OUT_JSON} ({OUT_JSON.stat().st_size/1024:.1f} KB)")
     print(f"  Especies verificadas totales: {len(species_eco_rows):,} (GPS herbario: {len(gps_by_sp):,} | Bibliografía: {len(bib_by_sp):,})")

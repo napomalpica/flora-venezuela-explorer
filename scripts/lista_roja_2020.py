@@ -105,6 +105,7 @@ def aplicar(payload: dict, path: str = LISTA_CSV, audit_path: str = AUDIT_CSV, e
     de wcvp.json). nativa_ven: id -> 1 nativa / 2 introducida en Venezuela según WCVP, para
     recalcular el estatus de una especie que deja de ser endémica."""
     species = payload["species"]
+    stats = Counter()
     acc = defaultdict(set)
     for a in species:
         acc[_k(a[I_NAME])].add(a[I_ID])
@@ -120,13 +121,19 @@ def aplicar(payload: dict, path: str = LISTA_CSV, audit_path: str = AUDIT_CSV, e
             equiv = {_k(r["nombre_2020"]): r["nombre_2003"] for r in csv.DictReader(f)
                      if r["tipo"] == "nombre_actualizado" and r["nombre_2020"] and r["nombre_2003"]}
 
-    # Equivalencias resueltas con POWO/WCVP (nombre del libro -> id del catálogo, con nota)
+    # Equivalencias resueltas con POWO/WCVP (nombre del libro -> especie del catálogo, con nota).
+    # Se cruzan por NOMBRE ACEPTADO, nunca por el «id» guardado: los ids de flora.json cambian
+    # cuando entran especies nuevas (el «id» del CSV es solo informativo).
     equiv_wcvp = {}
     if equiv_path and os.path.exists(equiv_path):
         with open(equiv_path, encoding="utf-8-sig", newline="") as f:
             for r in csv.DictReader(line for line in f if not line.startswith("#")):
-                if r["metodo"] in METODOS_EQUIV and r["id"] and r.get("decision", "").strip().lower() != "rechazar":
-                    equiv_wcvp[_k(r["nombre_libro"])] = (int(r["id"]), r["metodo"], r["nota"])
+                if r["metodo"] in METODOS_EQUIV and r.get("decision", "").strip().lower() != "rechazar":
+                    ids = acc.get(_k(r["nombre_aceptado_catalogo"]), set())
+                    if len(ids) == 1:
+                        equiv_wcvp[_k(r["nombre_libro"])] = (next(iter(ids)), r["metodo"], r["nota"])
+                    else:
+                        stats["equivalencia_sin_especie_por_nombre"] += 1
     notas = {}
 
     def buscar(nombre, _eq=True):
@@ -155,7 +162,6 @@ def aplicar(payload: dict, path: str = LISTA_CSV, audit_path: str = AUDIT_CSV, e
                 return None, "ambiguo"
         return None, "sin_cruce"
 
-    stats = Counter()
     audit = []
     varias = {}
     asignadas = defaultdict(list)          # id -> [(categoria, nombre_lista, pagina, via)]
@@ -193,6 +199,13 @@ def aplicar(payload: dict, path: str = LISTA_CSV, audit_path: str = AUDIT_CSV, e
             if previa != a[I_LR]:
                 stats[f"cambio_{previa}->{a[I_LR]}"] += 1
                 stats["especies_que_cambian"] += 1
+        elif previa != "NE" and (a[I_LR_TRACE] or "").startswith("Lista roja publicada"):
+            # reaplicación sobre un flora.json ya procesado: la categoría venía de un cruce
+            # anterior de la lista que ya no se sostiene (p. ej. id desfasado); vuelve a NE
+            a[I_LR], a[I_LR_EXTRA], a[I_LR_TRACE] = "NE", "", ""
+            stats["retirada_cruce_anterior_de_la_lista"] += 1
+            audit.append({"tipo": "retirada_cruce_anterior", "nombre_lista": "", "categoria_lista": previa, "pagina": "",
+                          "cruce": "", "id": a[I_ID], "nombre_aceptado": a[I_NAME], "categoria_excel_base": ""})
         elif previa != "NE":
             a[I_LR] = "NE"
             a[I_LR_EXTRA] = ""

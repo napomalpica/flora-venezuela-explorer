@@ -27,6 +27,11 @@ import time
 import unicodedata
 from collections import defaultdict
 from pathlib import Path
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from flora_hash import sellar  # noqa: E402  (sello de coherencia de ids)
 
 try:
     import pymupdf as fitz
@@ -131,6 +136,7 @@ def main():
         "species": sp_out,
     }
     dst = OUT / "pdf_citas.json"
+    sellar(data)   # flora_hash del flora.json usado (scripts/flora_hash.py)
     dst.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"-> {dst.relative_to(ROOT)} ({dst.stat().st_size/1e6:.2f} MB) en {time.time()-t0:.1f}s")
 

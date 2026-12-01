@@ -92,6 +92,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from territorio import AREAS_VENEZUELA  # noqa: E402  (territorio venezolano en TDWG: VEN + VNA)
+from flora_hash import sellar  # noqa: E402
 
 try:
     from shapely.geometry import shape, mapping, Point
@@ -121,7 +122,12 @@ def load_json(p: Path):
         return json.load(f)
 
 
+CON_IDS_DE_ESPECIE = {"evidencia.json", "conservacion.json", "wcvp.json", "areas_gps.json"}
+
+
 def dump_json(obj, p: Path) -> None:
+    if p.name in CON_IDS_DE_ESPECIE:
+        sellar(obj)   # flora_hash del flora.json usado: delata desfases de ids (scripts/flora_hash.py)
     with p.open("w", encoding="utf-8") as f:
         json.dump(obj, f, ensure_ascii=False, separators=(",", ":"))
     log(f"   -> {p.relative_to(ROOT)} ({p.stat().st_size/1e6:.2f} MB)")

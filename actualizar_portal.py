@@ -22,11 +22,13 @@ PIPELINES = {
         "compilar_regionales.py",
         "enriquecer_resumenes_regionales.py",
         "generar_detalle_fichas.py",
+        "indexar_pdfs_regionales.py",
         "build_explorador_data.py",
     ],
     "gis": [
         "actualizar_capa_ecosistemas.py",
         "generar_detalle_fichas.py",
+        "procesar_ecosistemas.py",
         "build_explorador_data.py",
     ],
     "base": [
@@ -35,6 +37,10 @@ PIPELINES = {
         "build_web_data.py",
         "generar_ocurrencias_gps.py",
         "generar_detalle_fichas.py",
+        # Derivados que guardan ids de flora.json: se regeneran SIEMPRE tras build_web_data
+        # (los ids cambian si entran especies nuevas; ver scripts/flora_hash.py)
+        "procesar_ecosistemas.py",
+        "indexar_pdfs_regionales.py",
         "build_explorador_data.py",
     ],
 }
