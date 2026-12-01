@@ -45,14 +45,14 @@ export async function render(root) {
     </section>
 
     <section id="analizador"><h2>Analizador de áreas</h2>
-      <p>En el mapa, el botón <b>Analizar</b> permite dibujar un polígono, subir un archivo (.kml, .kmz, .geojson, .gpx o shapefile en .zip) o elegir un estado, una unidad de paisaje, un área protegida o una cuenca. Se sigue la metodología del analizador del portal original, en cuatro niveles:</p>
+      <p>En el mapa, el botón <b>Analizar</b> permite elegir uno o varios territorios (estados, unidades de paisaje, formaciones vegetales, áreas protegidas, cuencas), dibujar un polígono o subir un archivo (.kml, .kmz, .geojson, .gpx o shapefile en .zip). Todo lo elegido se une en una sola zona, que puede recortarse por altitud (bandas de 200 m) y por formación vegetal. Internamente la zona se divide en celdas de estado × unidad de paisaje × banda de altitud × formación vegetal, con su superficie geodésica exacta (<code>data/celdas.json</code>). Se sigue la metodología del analizador del portal original, en cuatro niveles:</p>
       <ol class="plain-ol">
-        <li><b>GPS dentro del polígono</b> (GBIF y PteridoPortal por separado).</li>
+        <li><b>GPS dentro de la zona</b> (GBIF y PteridoPortal por separado).</li>
         <li><b>Bibliografía regional</b>: obras cuya área de estudio se cruza con el polígono; obras sin polígono que cubren un estado del área con altitud compatible; y revisiones taxonómicas nacionales, desactivadas por defecto. Cada obra muestra la razón de su selección y puede activarse o desactivarse.</li>
-        <li><b>Estado completo</b>: si el área cubre ≥ 98 % de un estado, se suman sus registros estatales (${refName("catalogo")}, y especímenes de herbario con estado declarado).</li>
+        <li><b>Estado completo</b>: si la zona cubre ≥ 98 % de un estado y no hay recorte, se suman sus registros estatales (${refName("catalogo")}, y especímenes de herbario con estado declarado).</li>
         <li><b>Potencial según el Nuevo Catálogo de la Flora Vascular de Venezuela</b>: si el área cubre solo parte de un estado, se proyectan las especies que el Catálogo registra en ese estado y cuyo rango de altitud <i>en el propio Catálogo</i> se solapa con el del área. Las que no tienen otro registro en el área quedan como potenciales. Es una lista de referencia, no presencia verificada.</li>
       </ol>
-      <p class="small muted">Diferencias con el portal original: las fuentes no se fusionan (cada especie conserva todas sus evidencias); el nivel 3 usa la evidencia estatal desagregada en lugar de los estados consolidados; y las obras territoriales solo aportan las especies que la obra cita en estados del área. Las formaciones vegetales se estiman por muestreo regular de puntos.</p>
+      <p class="small muted">Diferencias con el portal original: las fuentes no se fusionan (cada especie conserva todas sus evidencias); el nivel 3 usa la evidencia estatal desagregada en lugar de los estados consolidados; y las obras territoriales solo aportan las especies que la obra cita en estados del área. La superficie de cada formación vegetal se calcula exactamente por cruce de capas, no por muestreo. La capa de formaciones tiene solapes entre polígonos (unos 1.490 km²): cada trozo se asigna a una sola formación para no contarlo dos veces (<code>data-curacion/auditoria_solapes_formaciones.csv</code>).</p>
     </section>
 
     <section id="fichas"><h2>Descripciones e imágenes</h2>

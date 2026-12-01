@@ -30,7 +30,7 @@ Contexto general del proyecto: ver `README.md`.
 - Código modular, limpio y extensible: debe poder crecer con nuevas capas geográficas, nuevas fuentes de evidencia y más registros sin reescribir la base.
 - Nada de parches rápidos ni listas hardcodeadas. Usa configuración o estructuras derivadas de los datos.
 - **Coherencia Python ↔ JS:** cualquier cambio en el esquema que genera el pipeline (`scripts/`, `actualizar_portal.py`) debe reflejarse en lo que consume la web (`docs/explorador/`), y viceversa. Si cambias un campo, busca todos sus usos en ambos lados.
-- **Rendimiento en el navegador:** la web maneja ~14.857 taxones y miles de registros. Cuida el coste del filtrado, el renderizado del DOM (evita reconstruir tablas completas innecesariamente) y la memoria.
+- **Rendimiento en el navegador:** la web maneja ~19.500 taxones (flora.json) y miles de registros. Cuida el coste del filtrado, el renderizado del DOM (evita reconstruir tablas completas innecesariamente) y la memoria.
 - La web es estática (módulos ES nativos, sin compilación, MapLibre GL + Turf). No introduzcas frameworks, bundlers ni dependencias nuevas sin consultarme.
 - No modifiques los datos originales de terceros (`data-wcvp/`, `data-iucn/`, `data-fuentes/`). La curación manual va en `data-curacion/`.
 
@@ -63,12 +63,8 @@ node scripts/verificar_analisis_areas.mjs
 - Entrega cambios listos para integrar y comprueba que no rompen funciones existentes (ejecuta el pipeline afectado y abre la web en local cuando aplique).
 - Puedes hacer commits sin que te lo pida, con mensajes descriptivos en español.
 
-## Tarea abierta actual
+## Estado del proyecto
 
-En el análisis por área (sección "3. Listado de Plantas Vasculares en el Área"), la columna **Evidencia** y sus filtros muestran casi solo "Confirmada GPS" y a veces "Biblio. local", omitiendo fuentes válidas. Objetivo:
-
-1. Evaluar y mostrar **todas** las evidencias reales de cada especie, sin que una categoría oculte a otra.
-2. Etiquetas, colores y filtros dirigidos por `config.js` y por los datos reales.
-3. Contadores de filtros con exactitud matemática, verificados contra los datos.
-
-Empieza por rastrear el flujo completo: qué campos de evidencia escribe `scripts/build_explorador_data.py`, cómo los lee el módulo de análisis de áreas y dónde se pierden categorías.
+- **Fase 1 (hecha):** el análisis de áreas vive solo en el Explorador (`docs/explorador/`); evidencias completas, separadas y dirigidas por `config.js` (campo `presence`); conteos verificados con `node scripts/verificar_analisis_areas.mjs`.
+- **Fuentes de conservación (hecho):** categoría del Libro Rojo desde la lista completa publicada (`scripts/lista_roja_2020.py`), historia 2003 → 2020 y árboles endémicos (Provita & BGCI 2022).
+- **Fase 2 (en curso):** zonas combinables, recortes por altitud y formación vegetal sobre celdas precalculadas (`celdas.json`), menú «Analizar» en tres pasos. Pendiente: revisar a mano los nombres sin cruce de `data-curacion/auditoria_lista_roja_2020.csv` y los nombres de fuentes del portal antiguo (`docs/index.html`).

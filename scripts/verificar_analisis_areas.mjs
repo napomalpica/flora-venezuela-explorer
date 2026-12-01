@@ -58,14 +58,16 @@ let fails = 0;
 const check = (ok, msg) => { if (!ok) fails++; console.log(`  ${ok ? "OK  " : "FALLA"} ${msg}`); };
 const eqSet = (a, b) => a.size === b.size && [...a].every((x) => b.has(x));
 
-async function runCase(name, feature, opts = {}, { enableRev = false } = {}) {
-  const rep = await ana.analyzeGeometry(feature, opts);
+async function runCase(name, items, recorte = {}, { enableRev = false } = {}) {
+  const t0 = performance.now();
+  const rep = await ana.analyzeSelection({ items, recorte });
+  const ms = performance.now() - t0;
   const disabled = enableRev ? new Set() : new Set(rep.works.filter((w) => w.type === "rev").map((w) => w.id));
   const m = await ana.evidenceFromReport(rep, { disabledWorks: disabled });
   const ids = [...m.keys()].filter((id) => m.get(id).keys.size);
   const c = evm.countEvidence(m, ids);
-  console.log(`\n== ${name}`);
-  console.log(`   estados: ${rep.states.map((s) => `${s.s} ${s.cov.toFixed(1)} %`).join(", ")} · completos: ${rep.fullStates.join(",") || "—"} · DEM ${rep.demMin}–${rep.demMax} m${rep.crop ? ` · recorte ${rep.crop.lo}–${isFinite(rep.crop.hi) ? rep.crop.hi : "∞"} m` : ""}`);
+  console.log(`\n== ${name}  (${ms.toFixed(0)} ms)`);
+  console.log(`   estados: ${rep.states.map((s) => `${s.s} ${s.cov.toFixed(1)} %`).join(", ")} · completos: ${rep.fullStates.join(",") || "—"} · DEM ${rep.demMin}–${rep.demMax} m · ${(rep.areaM2 / 1e6).toFixed(0)} km²${rep.crop ? ` · recorte ${rep.crop.lo ?? "—"}–${rep.crop.hi == null || !isFinite(rep.crop.hi) ? "∞" : rep.crop.hi} m${rep.crop.formaciones ? `, formaciones ${rep.crop.formaciones}` : ""}` : ""}`);
   console.log(`   especies: ${c.total} · por evidencia: ${c.present.map((k) => `${k}=${c.count[k]}`).join(" ")}`);
 
   // R1: claves estatales = evidencia.json en estados completos
@@ -74,8 +76,9 @@ async function runCase(name, feature, opts = {}, { enableRev = false } = {}) {
     const got = new Set(ids.filter((id) => m.get(id).keys.has(k)));
     if (exp.size || got.size) check(eqSet(exp, got), `R1 ${k}: ${got.size} = evidencia.json (${exp.size})`);
   }
-  if (rep.crop) check(rep.fullStates.length === 0, "R1 con recorte altitudinal ningún estado cuenta como completo");
-  if (rep.crop) check(rep.demMin >= rep.crop.lo && rep.demMax <= Math.min(rep.crop.hi, 5000), `R2 DEM del área (${rep.demMin}–${rep.demMax}) dentro del recorte`);
+  if (rep.crop) check(rep.fullStates.length === 0, "R1 con recorte (altitud o formación) ningún estado cuenta como completo");
+  if (rep.crop?.lo != null) check(rep.demMin >= rep.crop.lo && rep.demMax <= Math.min(rep.crop.hi ?? Infinity, 5000), `R2 DEM del área (${rep.demMin}–${rep.demMax}) dentro del recorte`);
+  if (rep.crop?.formaciones) check(rep.ecos.list.every((e) => rep.crop.formaciones.includes(e.idx)), "R2 con recorte por formación solo quedan las formaciones elegidas");
 
   // R2: potencial recalculado de forma independiente
   const partial = rep.states.map((s) => s.s).filter((s) => !rep.fullStates.includes(s));
@@ -113,25 +116,31 @@ async function runCase(name, feature, opts = {}, { enableRev = false } = {}) {
   check(okOnly, "R3 «solo esta» = especies del filtro «exclusivamente»");
   const part = {}; for (const id of ids) { const k = evm.presenceClass(m.get(id)); part[k] = (part[k] || 0) + 1; }
   check(Object.values(part).reduce((a, b) => a + b, 0) === c.total, `R3 partición por clase suma el total: ${JSON.stringify(part)}`);
-  return { rep, m, c };
+  return { rep, m, c, ms };
 }
 
 // --- Casos ---------------------------------------------------------------------
-const alt = await ana.getAltitudeLayer();
-const comps = (st) => alt.gj.features.filter((f) => f.properties.s === st);
-const box = (x0, y0, x1, y1) => ({ type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [[[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]]] } });
-const zona = (id) => ({ type: "Feature", properties: {}, geometry: ZONAS.features.find((f) => f.properties.id_obra === id).geometry });
+const box = (x0, y0, x1, y1) => ({ tipo: "poligono", id: "caja", nombre: "caja", geom: { type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [[[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]]] } } });
+const zona = (id) => ({ tipo: "poligono", id, nombre: id, geom: { type: "Feature", properties: {}, geometry: ZONAS.features.find((f) => f.properties.id_obra === id).geometry } });
+const { C } = await ana.getCeldas();
+const PARAMO = C.formaciones.findIndex((n) => /param/i.test(n));
 
-await runCase("Mérida completo (selección directa del estado)", ana.toMultiPolygon(comps("ME")), { fixedState: "ME", components: comps("ME") });
-await runCase("Mérida completo con recorte altitudinal 2.000–3.000 m", ana.toMultiPolygon(comps("ME")), { fixedState: "ME", components: comps("ME"), altRange: [2000, 3000] });
-await runCase("Nueva Esparta por polígono dibujado (≥ 98 %)", box(-64.5, 10.68, -63.7, 11.25));
-await runCase("Polígono parcial en Mérida", box(-71.3, 8.5, -71.0, 8.7));
-await runCase("Polígono parcial en Mérida con revisiones taxonómicas activadas", box(-71.3, 8.5, -71.0, 8.7), {}, { enableRev: true });
-await runCase("Polígono parcial en Mérida con recorte 2.400–3.400 m", box(-71.3, 8.5, -71.0, 8.7), { altRange: [2400, 3400] });
-await runCase("Zona de estudio de Aranguren (2015), chama_seco_aranguren_2015", zona("chama_seco_aranguren_2015"));
-{ const r = await runCase("Parque Nacional Guaramacal (obra de Dorr 2014 con polígono)", zona("guaramacal_monocot_dorr_2014"));
+await runCase("Mérida completo (selección directa del estado)", [{ tipo: "estado", id: "ME" }]);
+await runCase("Mérida completo con recorte altitudinal 2.000–3.000 m", [{ tipo: "estado", id: "ME" }], { alt: [2000, 3000] });
+await runCase("Nueva Esparta por polígono dibujado (≥ 98 %)", [box(-64.5, 10.68, -63.7, 11.25)]);
+await runCase("Polígono parcial en Mérida", [box(-71.3, 8.5, -71.0, 8.7)]);
+await runCase("Polígono parcial en Mérida con revisiones taxonómicas activadas", [box(-71.3, 8.5, -71.0, 8.7)], {}, { enableRev: true });
+await runCase("Polígono parcial en Mérida con recorte 2.400–3.400 m", [box(-71.3, 8.5, -71.0, 8.7)], { alt: [2400, 3400] });
+await runCase("Zona de estudio de Aranguren (2015), chama_seco_aranguren_2015", [zona("chama_seco_aranguren_2015")]);
+{ const r = await runCase("Parque Nacional Guaramacal (área protegida)", [{ tipo: "anp", id: "62" }]);
   const w = r.rep.works.find((x) => x.id === "guaramacal_monocot_dorr_2014");
   check(w?.type === "rega", `Dorr (2014) se aplica como bibliografía local (rega) en su parque: ${w?.type || "no aplicada"}, ${w?.ids.length ?? 0} especies`); }
+// Fase 2: territorios combinados y recorte por formación vegetal
+{ const r = await runCase("Lara + PN Guaramacal (territorios combinados)", [{ tipo: "estado", id: "LA" }, { tipo: "anp", id: "62" }]);
+  check(r.rep.fullStates.includes("LA") && !r.rep.fullStates.includes("TR"), "Lara completo; Trujillo (solo el parque) parcial"); }
+await runCase("Mérida, solo páramo, 3.000–4.600 m (recorte por formación y altitud)", [{ tipo: "estado", id: "ME" }], { alt: [3000, null], formaciones: [PARAMO] });
+{ const r = await runCase("Formación vegetal completa (antes ~21 s)", [{ tipo: "formacion", id: "0" }]);
+  check(r.ms < 3000, `se analiza en menos de 3 s (${r.ms.toFixed(0)} ms)`); }
 
 console.log(`\n${fails ? `${fails} comprobación(es) FALLIDA(S)` : "Todas las comprobaciones correctas"}.`);
 process.exit(fails ? 1 : 0);
