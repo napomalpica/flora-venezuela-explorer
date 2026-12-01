@@ -17,7 +17,9 @@ Reglas (cero invenciones; todo lo dudoso queda en la auditoría):
      subsp., f.), el binomio por las mismas dos vías; por último, la equivalencia de
      nombres que publica el propio libro (tabla «Actualización de nombres científicos»,
      p. 129, en data-curacion/libro_rojo_2020_cambios_2003.csv). Un sinónimo ambiguo no
-     se cruza.
+     se cruza. Por último, las equivalencias resueltas con POWO/WCVP
+     (data-curacion/equivalencias_lista_roja_2020.csv, scripts/resolver_nombres_lista_roja.py):
+     sinónimos de WCVP y variantes ortográficas asumidas, siempre con nota.
   3. Si varias entradas de la lista caen en la misma especie aceptada, la categoría es
      la de mayor riesgo (PRIORIDAD) y las demás van a «lr_extra», igual que el pipeline.
   4. Para toda especie cruzada, la lista publicada SUSTITUYE la categoría del Excel base.
@@ -44,6 +46,8 @@ from collections import Counter, defaultdict
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 LISTA_CSV = os.path.join(BASE_DIR, "data-curacion", "libro_rojo_2020_lista_roja.csv")
 CAMBIOS_CSV = os.path.join(BASE_DIR, "data-curacion", "libro_rojo_2020_cambios_2003.csv")
+EQUIV_CSV = os.path.join(BASE_DIR, "data-curacion", "equivalencias_lista_roja_2020.csv")
+METODOS_EQUIV = {"wcvp_aceptado", "wcvp_sinonimo", "variante_asumida"}
 AUDIT_CSV = os.path.join(BASE_DIR, "data-curacion", "auditoria_lista_roja_2020.csv")
 FLORA_JSON = os.path.join(BASE_DIR, "docs", "data", "flora.json")
 
@@ -83,12 +87,26 @@ def aplicar(payload: dict, path: str = LISTA_CSV, audit_path: str = AUDIT_CSV) -
             equiv = {_k(r["nombre_2020"]): r["nombre_2003"] for r in csv.DictReader(f)
                      if r["tipo"] == "nombre_actualizado" and r["nombre_2020"] and r["nombre_2003"]}
 
+    # Equivalencias resueltas con POWO/WCVP (nombre del libro -> id del catálogo, con nota)
+    equiv_wcvp = {}
+    if os.path.exists(EQUIV_CSV):
+        with open(EQUIV_CSV, encoding="utf-8-sig", newline="") as f:
+            for r in csv.DictReader(line for line in f if not line.startswith("#")):
+                if r["metodo"] in METODOS_EQUIV and r["id"] and r.get("decision", "").strip().lower() != "rechazar":
+                    equiv_wcvp[_k(r["nombre_libro"])] = (int(r["id"]), r["metodo"], r["nota"])
+    notas = {}
+
     def buscar(nombre, _eq=True):
         res = _buscar(nombre)
         if res[0] is None and _eq and _k(nombre) in equiv:
             sp, via = _buscar(equiv[_k(nombre)])
             if sp is not None:
                 return sp, "equivalencia_libro_p129"
+        if res[0] is None and _k(nombre) in equiv_wcvp:
+            sp, metodo, nota = equiv_wcvp[_k(nombre)]
+            if sp in by_id:
+                notas[(sp, nombre)] = nota
+                return sp, f"powo_{metodo}"
         return res
 
     def _buscar(nombre):
@@ -125,9 +143,11 @@ def aplicar(payload: dict, path: str = LISTA_CSV, audit_path: str = AUDIT_CSV) -
             a[I_LR] = cats[0]
             a[I_LR_EXTRA] = ",".join(cats[1:])
             otras = [f"{n} ({c}, p. {p})" for c, n, p, via in entradas if _k(n) != _k(a[I_NAME])]
+            nts = [notas[(a[I_ID], n)] for c, n, p, via in entradas if (a[I_ID], n) in notas]
             pags = sorted({p for _, _, p, _ in entradas}, key=int)
             a[I_LR_TRACE] = (f"Lista roja publicada ({REF}, p. {', '.join(pags)})"
-                             + (f"; evaluada como: {'; '.join(otras)}" if otras else ""))
+                             + (f"; evaluada como: {'; '.join(otras)}" if otras else "")
+                             + (f". {' '.join(nts)}" if nts else ""))
             stats["especies_con_categoria_de_la_lista"] += 1
             if previa != a[I_LR]:
                 stats[f"cambio_{previa}->{a[I_LR]}"] += 1
