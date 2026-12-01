@@ -557,13 +557,16 @@ def build_evidence(states_full, flora, fichas, points):
             "res": "docs/data/flora.json campo 15 menos todas las anteriores",
             "catAlt": "Excel base (Hoja1, Altitud min/max) con la limpieza de build_web_data.py",
             "altRef": ("Altitud de RESPALDO solo para especies con estados del Catálogo y sin altitud del "
-                       "Catálogo: [mín, máx, «gbif»] (rango GBIF validado contra el DEM, fichas_detalle.json) o "
+                       "Catálogo: [mín, máx, «gbif»] (rango GBIF validado contra el DEM, con al menos 2 ejemplares; fichas_detalle.json) o "
                        "[mín, máx, «reg», [obras]] (bibliografía regional). Nunca sustituye a catAlt."),
         },
         "altitud_respaldo": dict(n_ref),
     }
     log(f"   altitud de respaldo (sin altitud del Catálogo): {dict(n_ref)}")
     dump_json({"meta": meta, "species": out}, OUT / "evidencia.json")
+
+
+MIN_EJEMPLARES_GBIF = 2
 
 
 def altitud_respaldo(ficha):
@@ -573,7 +576,9 @@ def altitud_respaldo(ficha):
     con su fuente para mostrarla siempre como tal; nunca se mezcla con catAlt."""
     g = (ficha.get("fuentes") or {}).get("gbif") or {}
     a0, a1 = g.get("alt_min"), g.get("alt_max")
-    if a0 is not None or a1 is not None:
+    # al menos MIN_EJEMPLARES_GBIF ejemplares: uno solo puede ser un error de georreferencia
+    # (decisión del autor, 2026-12-01); si no, se pasa a la bibliografía regional
+    if (a0 is not None or a1 is not None) and (g.get("gps_count") or 0) >= MIN_EJEMPLARES_GBIF:
         a0, a1 = (a0 if a0 is not None else a1), (a1 if a1 is not None else a0)
         return [int(a0), int(a1), "gbif"]
     obras = [r for r in ficha.get("regionales") or [] if r.get("alt_min") is not None or r.get("alt_max") is not None]
