@@ -1991,8 +1991,7 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
         amn, amx = conjugar_rango_altitud(x["pares_alt"])
         ests = sorted(x["estados"])
         notas_list = list(x["notas"])
-        if vetada_este:
-            notas_list.append("Reportada históricamente como endémica en fuentes nacionales, pero POWO/WCVP registra distribución fuera de Venezuela (reclasificada como no endémica).")
+        # Especies con veto: la nota la escribe scripts/notas_endemismo.py (obra, página y áreas WCVP)
         nota = " | ".join(notas_list)
         src_idxs = sorted(fuente_to_idx[f] for f in x["fuentes"] if f in fuente_to_idx)
         syn_names = sorted(set(x["sinonimos_nombres"]))
@@ -2126,6 +2125,9 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
     # Categoría del Libro Rojo 2020 desde la lista completa publicada (ver regla 4)
     import lista_roja_2020
     stats_lista_lr = lista_roja_2020.aplicar(payload, contradice_endemismo=contradice_endemismo, nativa_ven=nativa_ven)
+    # Endemismo que POWO contradice: nota con la obra, la página y las áreas WCVP (POWO manda)
+    import notas_endemismo
+    notas_endemismo.aplicar(payload, contradice_endemismo)
 
     os.makedirs(os.path.dirname(SALIDA_JSON), exist_ok=True)
     with open(SALIDA_JSON, "w", encoding="utf-8") as f:

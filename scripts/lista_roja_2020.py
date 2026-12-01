@@ -36,8 +36,9 @@ Reglas (cero invenciones; todo lo dudoso queda en la auditoría):
      publicada, nunca de la columna «Endemica LR» del Excel. Cuenta el asterisco de una
      entrada del mismo taxón (mismo nombre o sinónimo en POWO); el de una variedad o
      subespecie no hace endémica a la especie (queda en la auditoría como
-     «endemica_solo_infra»). Se respeta el veto de POWO de build_web_data.py: si WCVP
-     registra distribución nativa fuera de Venezuela, no se marca. El estatus
+     «endemica_solo_infra»). POWO manda (decisión del autor): si WCVP registra distribución
+     nativa fuera de Venezuela, no se marca, y scripts/notas_endemismo.py deja en la ficha
+     una nota con la obra y la página que la citan como endémica y las áreas de la WCVP. El estatus
      biogeográfico (campo bio_status) se recalcula con la misma regla del pipeline.
 
 Uso:
@@ -68,8 +69,7 @@ REF = "Huérfano et al., 2020"   # cita APA entre paréntesis (ver REFS.libroRoj
 # Posiciones en flora.json -> species (ver species_payload en build_web_data.py)
 I_ID, I_END_CAT, I_END_LR, I_NAME, I_LR, I_LR_EXTRA, I_NOTA, I_END_POWO, I_BIO, I_LR_TRACE = 0, 5, 6, 3, 7, 8, 16, 21, 23, 24
 WCVP_JSON = os.path.join(BASE_DIR, "docs", "explorador", "data", "wcvp.json")
-NOTA_VETO = ("Reportada históricamente como endémica en fuentes nacionales, pero POWO/WCVP registra "
-             "distribución fuera de Venezuela (reclasificada como no endémica).")
+
 INFRA = re.compile(r"\s+(var\.|subsp\.|f\.)\s+\S+.*$")
 
 
@@ -232,15 +232,18 @@ def aplicar(payload: dict, path: str = LISTA_CSV, audit_path: str = AUDIT_CSV, e
         libro = any(propias)
         if not libro and infra and any(infra):
             stats["endemica_solo_infra"] += 1
+            payload.setdefault("_endemica_libro_infra", {})[a[I_ID]] = [
+                (n, p) for c, n, p, via in entradas if es_infra(n) and endemica_de[(a[I_ID], n, p)]]
             audit.append({"tipo": "endemica_solo_infra", "nombre_lista": "; ".join(n for c, n, p, v in entradas),
                           "categoria_lista": "", "pagina": "", "cruce": "", "id": a[I_ID],
                           "nombre_aceptado": a[I_NAME], "categoria_excel_base": ""})
         vetada = libro and a[I_ID] in contradice_endemismo
         nuevo = 1 if (libro and not vetada) else 0
+        if libro:   # páginas del «*», para la nota de endemismo (scripts/notas_endemismo.py)
+            payload.setdefault("_endemica_libro", {})[a[I_ID]] = sorted(
+                {p for c, n, p, via in entradas if not es_infra(n) and endemica_de[(a[I_ID], n, p)]}, key=int)
         if vetada:
             stats["endemica_libro_vetada_por_powo"] += 1
-            if NOTA_VETO not in (a[I_NOTA] or ""):
-                a[I_NOTA] = " | ".join(filter(None, [a[I_NOTA], NOTA_VETO]))
         if nuevo != a[I_END_LR]:
             stats[f"endemica_lr_{a[I_END_LR]}->{nuevo}"] += 1
         a[I_END_LR] = nuevo
@@ -272,6 +275,8 @@ def main():
     with open(FLORA_JSON, encoding="utf-8") as f:
         payload = json.load(f)
     stats = aplicar(payload)
+    import notas_endemismo   # nota en las especies que POWO no da como endémicas (POWO manda)
+    stats["notas_endemismo_vetado"] = notas_endemismo.aplicar(payload, contradichas_por_wcvp() or set())
     with open(FLORA_JSON, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
     for k, v in sorted(stats.items(), key=lambda kv: (-kv[1], kv[0])):
