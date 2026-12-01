@@ -400,7 +400,7 @@ function altitudeBySource(F, E, obras) {
   if (E?.catAlt) rows.push([`${refName("catalogo")} (la que usa el analizador para «Potencial»)`, E.catAlt[0], E.catAlt[1]]);
   else if (E?.altRef) {
     const [a0, a1, f, ids] = E.altRef;
-    const de = f === "gbif" ? "ejemplares de GBIF (validada con el modelo de elevación)" : `bibliografía regional (${(ids || []).map((id) => obraCite(obras, id)).join("; ")})`;
+    const de = f === "gbif" ? "ejemplares de GBIF (al menos 2, validada con el modelo de elevación)" : `bibliografía regional (${(ids || []).map((id) => obraCite(obras, id)).join("; ")})`;
     rows.push([`Sin altitud en el ${refName("catalogo")}: respaldo para «Potencial» tomado de ${de}`, a0, a1]);
   }
   if (fs.gbif && (fs.gbif.alt_min != null || fs.gbif.alt_max != null)) rows.push(["Especímenes GBIF (elevación declarada)", fs.gbif.alt_min, fs.gbif.alt_max]);

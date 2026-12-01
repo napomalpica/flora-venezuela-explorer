@@ -464,6 +464,7 @@ class WCVPBackbone:
         self.ven_ids = set()
         self.ven_native_ids = set()
         self.ven_introduced_ids = set()
+        self.introducida_en = defaultdict(set)   # pid -> áreas venezolanas (VEN/VNA) donde WCVP la da introducida
         self.ven_endemic_ids = set()
         self.has_wcvp_dist_ids = set()
         self.sa_ids = set()
@@ -498,6 +499,7 @@ class WCVPBackbone:
                             self.ven_native_ids.add(pid)
                         elif intro == "1":
                             self.ven_introduced_ids.add(pid)
+                            self.introducida_en[pid].add(area)
                     if cont == "SOUTHERN AMERICA":
                         self.sa_ids.add(pid)
                         if (
@@ -1998,6 +2000,7 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
     bio_counts = Counter()
     vetos_powo_count = 0
     contradice_endemismo = set()     # ids con veto de POWO, para lista_roja_2020 (regla 7)
+    notas_cultivada_vna = 0          # cultivadas del Catálogo naturalizadas en VNA según WCVP (nota en ficha)
     nativa_ven = {}                  # id -> 1 nativa / 2 introducida en Venezuela (WCVP)
 
     for idx_num, x in enumerate(lista_validas):
@@ -2062,6 +2065,15 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
         amn, amx = conjugar_rango_altitud(x["pares_alt"])
         ests = sorted(x["estados"])
         notas_list = list(x["notas"])
+        # Cultivada según el Catálogo, pero WCVP la registra introducida (naturalizada) SOLO en las
+        # Antillas Venezolanas: POWO manda (Introducida / Naturalizada) y la ficha lo explica
+        # (decisión del autor, 2026-12-01).
+        if (bio_status == 2 and x["marcado_cultivada"] and not x["marcado_introducida"]
+                and backbone.introducida_en.get(acc_id) == {"VNA"}):
+            notas_list.append("Estatus: el Nuevo Catálogo (Hokche et al., 2008) la da como cultivada; POWO/WCVP la "
+                              "registra como introducida (naturalizada) en las Antillas Venezolanas. Siguiendo a POWO, "
+                              "figura como Introducida / Naturalizada.")
+            notas_cultivada_vna += 1
         # Especies con veto: la nota la escribe scripts/notas_endemismo.py (obra, página y áreas WCVP)
         nota = " | ".join(notas_list)
         src_idxs = sorted(fuente_to_idx[f] for f in x["fuentes"] if f in fuente_to_idx)
@@ -2277,6 +2289,7 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
     for label in BIO_STATUS_LIST:
         print(f"  - {label:36s}: {bio_counts[label]:,}")
     print(f"  - Endemismos nacionales vetados por POWO (presentes fuera de VEN): {vetos_powo_count:,}")
+    print(f"  - Cultivadas del Catálogo naturalizadas en las Antillas Venezolanas (WCVP), con nota: {notas_cultivada_vna:,}")
 
     if registros_gbif:
         print("\nControl biogeográfico GBIF:")

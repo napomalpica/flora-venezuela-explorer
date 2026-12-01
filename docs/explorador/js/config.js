@@ -287,7 +287,7 @@ export const EVIDENCE = [
   {
     key: "pot", short: "Potencial (Catálogo)", label: `Potencial según el ${refName("catalogo")} (estado + altitud)`,
     color: "#b9b9ae", method: "Proyección: estado del Catálogo + altitud del Catálogo (o de respaldo, GBIF/bibliografía) frente a la altitud del área",
-    desc: `NO es evidencia de presencia. El ${refName("catalogo")} registra la especie en un estado que el área cubre solo en parte (menos del 98 % del estado, o con recorte altitudinal), y el rango de altitud que da el Catálogo para la especie se solapa con el del área. Si el Catálogo no da altitud, se usa una altitud de respaldo declarada: la de los ejemplares de GBIF (validada con el modelo de elevación) o, si no hay, la de la bibliografía regional; la ficha indica cuál. La especie no tiene ninguna otra evidencia en el área: ni GPS, ni bibliografía regional aplicable, ni registro estatal de un estado cubierto por completo.`,
+    desc: `NO es evidencia de presencia. El ${refName("catalogo")} registra la especie en un estado que el área cubre solo en parte (menos del 98 % del estado, o con recorte altitudinal), y el rango de altitud que da el Catálogo para la especie se solapa con el del área. Si el Catálogo no da altitud, se usa una altitud de respaldo declarada: la de los ejemplares de GBIF (al menos 2, validada con el modelo de elevación) o, si no hay, la de la bibliografía regional; la ficha indica cuál. La especie no tiene ninguna otra evidencia en el área: ni GPS, ni bibliografía regional aplicable, ni registro estatal de un estado cubierto por completo.`,
     scopes: ["custom"], inferred: true,
   },
 ];
