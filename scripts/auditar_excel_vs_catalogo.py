@@ -2,30 +2,41 @@
 """
 auditar_excel_vs_catalogo.py
 ============================
-Compara, fila a fila, el Excel base (transcripción manual del Nuevo Catálogo hecha por el
-autor, 2015-2020) con el PDF del Nuevo Catálogo de la Flora Vascular de Venezuela
-(Hokche, Berry & Huber, 2008), que es la FUENTE PRINCIPAL.
+Cotejo, FILA A FILA, del Excel base (transcripción manual hecha por el autor entre 2015 y
+2020) con sus dos fuentes impresas, que son las que mandan:
 
-Lado Excel: filas «Nuevo Catálogo (2008)» de data-curacion/auditoria_taxonomia.csv
-(nombre tal como está en el Excel, estados firmes y dudosos YA CON las correcciones de
-data-curacion/correcciones_catalogo.csv aplicadas).
-Lado Catálogo: entradas aceptadas leídas con scripts/leer_catalogo_pdf.py.
+  - Nuevo Catálogo de la Flora Vascular de Venezuela (Hokche, Berry & Huber, 2008):
+    columnas Especie, Estados, Altitud min/max y Endemica. Se lee el PDF con
+    scripts/leer_catalogo_pdf.py (dicotiledóneas y monocotiledóneas, igual que el Excel).
+  - Libro Rojo de la Flora Venezolana, 2.ª ed. (Huérfano et al., 2020), lista roja
+    publicada (pp. 81-127) transcrita en data-curacion/libro_rojo_2020_lista_roja.csv:
+    columnas EX, ER, CR, EN, VU, NT y Endemica LR.
 
-NO corrige nada. Escribe data-curacion/revision_excel_vs_catalogo.csv con una columna
-`decision` vacía para que el autor decida cada caso.
+NO corrige nada. Escribe data-curacion/revision_excel_vs_catalogo.csv: un hallazgo por
+línea, con la fila del Excel, el campo, el valor del Excel, el de la fuente, la página y
+el texto literal de la fuente, y una columna `decision` vacía para el autor.
 
-Alcance: el PDF cubre dicotiledóneas y monocotiledóneas; los helechos y las gimnospermas
-no están en él y no se auditan aquí. La altitud y el endemismo de cada fila no se comparan:
-el Excel no está en el repositorio y lo que guarda el pipeline está agregado por especie.
+Las correcciones ya revisadas de data-curacion/correcciones_catalogo.csv se aplican antes
+de comparar (no se vuelven a listar si ya cuadran con el PDF).
+
+Criterios (los mismos que sigue el propio Excel en la mayoría de los casos):
+  - Una especie con variedades/subespecies se compara con la UNIÓN de todas (el Excel suma
+    las variedades en el 89 % de los casos).
+  - «DC» en el Catálogo es errata por DF. «probablemente XX» cuenta como dudoso («?»).
+  - Altitud: el Catálogo pone entre paréntesis los extremos raros («1675–2800 (-3400) m»);
+    vale tanto 1675–2800 como 1675–3400.
+  - Libro Rojo: el Excel solo tenía columnas EX a NT; que le falten LC o DD no es un error.
 
 Uso:
-  python scripts/auditar_excel_vs_catalogo.py <catalogo.pdf | entradas.json>
+  python scripts/auditar_excel_vs_catalogo.py <catalogo.pdf | entradas.json> [excel.xlsx]
+  (por defecto, el Excel en data-fuentes/Base de datos, Plantas vasculares VE.xlsx)
 """
 from __future__ import annotations
 
 import csv
 import difflib
 import json
+import math
 import re
 import sys
 import unicodedata
@@ -36,231 +47,462 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 CUR = ROOT / "data-curacion"
 OUT = CUR / "revision_excel_vs_catalogo.csv"
-REF = "Hokche et al., 2008"
+EXCEL = ROOT / "data-fuentes" / "Base de datos, Plantas vasculares VE.xlsx"
+LISTA_LR = CUR / "libro_rojo_2020_lista_roja.csv"
+CAT = "Hokche et al., 2008"
+LR = "Huérfano et al., 2020"
 SIGLAS = set("AM AN AP AR BA BO CA CO DA DE DF FA GU LA ME MI MO NE PO SU TA TR YA ZU".split())
+COLS_LR = ["EX", "ER", "CR", "EN", "VU", "NT"]
+AMENAZA = {"EX": 1, "EW": 2, "ER": 3, "CR": 4, "EN": 5, "VU": 6, "NT": 7, "LC": 8, "DD": 9}
+GRUPOS_VASC = {"DICOTILEDÓNEAS", "MONOCOTILEDÓNEAS"}
 
-# Orden de la revisión: primero lo más probable de ser un error de transcripción
-TIPOS = {
-    "desfase_fila": "El Excel tiene los estados de una entrada vecina del Catálogo (fila corrida).",
-    "dudoso_sin_marca": "El Catálogo marca la sigla con «?» (registro dudoso); el Excel la da como firme.",
-    "dudoso_de_mas": "El Excel marca «?» una sigla que el Catálogo da como firme.",
-    "excel_sin_estados": "El Excel no tiene estados; el Catálogo sí los imprime.",
-    "estado_de_mas": "El Excel tiene estados que el Catálogo no da a esta especie.",
-    "estado_falta": "Al Excel le faltan estados que el Catálogo sí da.",
-    "estados_distintos": "El Excel tiene estados de más y le faltan otros.",
-    "solo_una_variedad": "El Excel copia los estados de una sola variedad/subespecie; el Catálogo da más en las otras.",
-    "catalogo_sin_estados": "El Catálogo no imprime estados para esta entrada; el Excel sí tiene.",
-    "nombre_excluido_en_catalogo": "El Catálogo solo cita el nombre en «Sinónimos y nombres excluidos» (sinónimo, cultivada, registro dudoso…); no es una especie aceptada del Catálogo.",
-    "nombre_es_sinonimo_en_catalogo": "El Catálogo cita el nombre del Excel como sinónimo dentro de otra entrada (nombre_catalogo), pero el Excel le da estados.",
-    "nombre_no_hallado": "El nombre del Excel no aparece en el PDF (ni como aceptado, ni como sinónimo, ni como excluido).",
-    "errata_nombre_excel": "El nombre del Excel tiene una errata respecto al Catálogo (los estados coinciden).",
-}
+# (campo, tipo, explicación) en el orden de la revisión: primero lo más probable de ser error
+TIPOS = [
+    ("celda", "celda_corrida", "La celda tiene un valor que no corresponde a esa columna (dato desplazado)."),
+    ("celda", "altitud_invertida", "Altitud mínima mayor que la máxima."),
+    ("celda", "altitud_x10", "Altitud imposible (> 5.100 m): probablemente un cero de más."),
+    ("estados", "desfase_fila", "El Excel tiene los estados de una entrada vecina del Catálogo (fila corrida)."),
+    ("altitud", "altitud_desfase", "El Excel tiene la altitud de una entrada vecina del Catálogo (fila corrida)."),
+    ("libro_rojo", "lr_no_en_lista", "El Excel da una categoría del Libro Rojo a un nombre que no está en la lista publicada."),
+    ("libro_rojo", "lr_categoria_distinta", "La categoría del Excel no es la de la lista publicada del Libro Rojo."),
+    ("estados", "dudoso_sin_marca", "El Catálogo marca la sigla con «?» o «probablemente»; el Excel la da como firme."),
+    ("estados", "dudoso_de_mas", "El Excel marca «?» una sigla que el Catálogo da como firme."),
+    ("estados", "sigla_no_valida", "La celda Estados del Excel tiene algo que no es una sigla de estado."),
+    ("estados", "excel_sin_estados", "El Excel no tiene estados; el Catálogo sí los imprime."),
+    ("estados", "estado_de_mas", "El Excel tiene estados que el Catálogo no da a esta especie."),
+    ("estados", "estado_falta", "Al Excel le faltan estados que el Catálogo sí da."),
+    ("estados", "estados_distintos", "El Excel tiene estados de más y le faltan otros."),
+    ("estados", "solo_una_variedad", "El Excel copia los estados de una sola variedad/subespecie; el Catálogo da más en las otras."),
+    ("estados", "catalogo_sin_estados", "El Catálogo no imprime estados para esta entrada; el Excel sí tiene."),
+    ("altitud", "altitud_unica_con_cero", "El Catálogo da una sola altitud (X m); el Excel guarda 0–X, lo que extiende la especie hasta el nivel del mar."),
+    ("altitud", "altitud_distinta", "La altitud del Excel no es la del Catálogo."),
+    ("altitud", "altitud_solo_una_variedad", "El Excel copia la altitud de una sola variedad/subespecie."),
+    ("altitud", "altitud_falta_excel", "El Excel no tiene altitud; el Catálogo sí la da."),
+    ("altitud", "altitud_sin_catalogo", "El Excel tiene altitud; el Catálogo no imprime ninguna."),
+    ("endemismo", "endemica_falta_excel", "El Catálogo dice «Endémica»; el Excel no la marca."),
+    ("endemismo", "endemica_de_mas", "El Excel la marca endémica; el Catálogo no dice «Endémica»."),
+    ("endemismo", "endemica_solo_variedad", "El Excel marca endémica la especie, pero el Catálogo solo da «Endémica» a alguna variedad."),
+    ("endemica_lr", "endemica_lr_de_mas", "El Excel marca «Endemica LR», pero la lista del Libro Rojo no la da como endémica."),
+    ("endemica_lr", "endemica_lr_falta", "La lista del Libro Rojo la da como endémica; el Excel (que sí tiene su categoría) no lo marca."),
+    ("libro_rojo", "lr_falta_en_excel", "La lista publicada da una categoría EX–NT; el Excel no la tiene."),
+    ("nombre", "nombre_excluido_en_catalogo", "El Catálogo solo cita el nombre en «Sinónimos y nombres excluidos»; el Excel le da estados."),
+    ("nombre", "nombre_es_sinonimo_en_catalogo", "El Catálogo cita el nombre como sinónimo dentro de otra entrada; el Excel le da estados."),
+    ("nombre", "nombre_no_hallado", "El nombre no aparece en el PDF (ni como aceptado, ni como sinónimo, ni como excluido)."),
+    ("nombre", "errata_nombre_excel", "El nombre del Excel tiene una errata respecto al Catálogo."),
+]
+EXPLICA = {t: e for _, t, e in TIPOS}
+ORDEN = {t: i for i, (_, t, _) in enumerate(TIPOS)}
+CAMPO = {t: c for c, t, _ in TIPOS}
 
 
 def _norm(n: str) -> str:
-    """Forma comparable de un nombre: minúsculas, sin signos sueltos ni «×»."""
-    n = "".join(ch for ch in unicodedata.normalize("NFD", n) if unicodedata.category(ch) != "Mn")   # «Diploön»
+    """Forma comparable de un nombre: sin diacríticos, signos sueltos, «×»/«x» ni mayúsculas."""
+    n = "".join(ch for ch in unicodedata.normalize("NFD", str(n)) if unicodedata.category(ch) != "Mn")
     n = re.sub(r"\[[^\]]*\]", " ", n)                               # «[“Befaria”]»
-    n = re.sub(r"[()“”\"',;:]", " ", n).replace("×", " ").replace("–", "-")
+    n = re.sub(r"[()“”\"',;:*]", " ", n).replace("×", " ").replace("–", "-")
     n = re.sub(r"(?<=\s)x(?=\s)", " ", f" {n} ")                       # marca de híbrido «x»
     n = re.sub(r"\b(aff|cf)\.?\s", r"\1. ", n)
     n = re.sub(r"\s(var|subsp|ssp|f)\.?\s", lambda m: f" {'subsp' if m.group(1) == 'ssp' else m.group(1)}. ", f" {n} ")
     return re.sub(r"\s+", " ", n).strip().lower()
 
 
-def cargar_excel():
-    filas, vistos = [], set()
+def _bin(k: str) -> str:
+    return " ".join(k.split()[:2])
+
+
+def _num(v):
+    """Número de una celda de altitud; None si vacía; la cadena original si no es número."""
+    if v is None or (isinstance(v, float) and math.isnan(v)) or str(v).strip() == "":
+        return None
+    try:
+        return int(round(float(str(v).strip())))
+    except ValueError:
+        return str(v).strip()
+
+
+def _siglas(v):
+    """(firmes, dudosos, raros) de una celda Estados del Excel («DA?» = dudoso)."""
+    if v is None or (isinstance(v, float) and math.isnan(v)):
+        return set(), set(), []
+    toks = [t for t in re.split(r"[\s,;|/]+", str(v).upper().strip()) if t]
+    firmes = {t for t in toks if t in SIGLAS}
+    dud = {t[:-1] for t in toks if t.endswith("?") and t[:-1] in SIGLAS} - firmes
+    raros = [t for t in toks if t.rstrip("?") not in SIGLAS]
+    return firmes, dud, raros
+
+
+def _fmt(firmes, dud=()):
+    return " ".join(sorted(firmes)) + ("".join(f" {d}?" for d in sorted(dud)))
+
+
+def leer_excel(path):
+    import pandas as pd
+    df = pd.read_excel(path, sheet_name="Hoja1")
+    filas = []
+    for i, r in df.iterrows():
+        esp = "" if pd.isna(r["Especie"]) else " ".join(str(r["Especie"]).split())
+        gen = "" if pd.isna(r.get("Genero ")) else str(r.get("Genero ")).strip()
+        filas.append({
+            "fila": i + 2, "familia": "" if pd.isna(r["Familia"]) else str(r["Familia"]).strip(),
+            "genero": gen, "especie": esp, "estados": r["Estados"],
+            "alt_min": _num(r["Altitud min"]), "alt_max": _num(r["Altitud max"]),
+            "endemica": r["Endemica"], "endemica_lr": r["Endemica LR"],
+            "lr": [c for c in COLS_LR if c in df.columns and pd.notna(r[c]) and str(r[c]).strip() not in ("", "0", "0.0")],
+            "fuera": pd.notna(r.get("PLANTA FUERA DEL CATALOGO")) and float(r.get("PLANTA FUERA DEL CATALOGO") or 0) == 1.0,
+        })
+    return filas
+
+
+def _binomio_excel(f):
+    """Nombre del Excel con el género reparado con la columna Genero («usticia» -> Justicia)."""
+    toks = _norm(f["especie"]).split()
+    g = f["genero"].lower()
+    if toks and g and toks[0] != g and g.endswith(toks[0]):
+        toks[0] = g
+    return " ".join(toks)
+
+
+def cargar_correcciones():
+    out = {}
+    p = CUR / "correcciones_catalogo.csv"
+    if p.exists():
+        with p.open(encoding="utf-8-sig", newline="") as f:
+            for c in csv.DictReader(f):
+                if c["aplicar"].strip().lower() == "si" and c["fila_excel"].strip().isdigit():
+                    out[int(c["fila_excel"])] = c
+    return out
+
+
+def cargar_lista_lr():
+    por_nombre = defaultdict(list)
+    with LISTA_LR.open(encoding="utf-8-sig", newline="") as f:
+        for r in csv.DictReader(f):
+            if r["grupo"] not in GRUPOS_VASC:
+                continue
+            k = _norm(r["nombre"])
+            por_nombre[k].append(r)
+            if len(k.split()) > 2:
+                por_nombre[_bin(k)].append(r)     # una variedad evaluada cuenta para su especie
+    # vía nombre aceptado (POWO): cruce ya resuelto por scripts/lista_roja_2020.py
+    por_aceptado = defaultdict(list)
+    aud = CUR / "auditoria_lista_roja_2020.csv"
+    lista = {(r["nombre"], r["pagina"]): r for rs in por_nombre.values() for r in rs}
+    if aud.exists():
+        with aud.open(encoding="utf-8-sig", newline="") as f:
+            for a in csv.DictReader(f):
+                if a["tipo"] == "entrada_lista" and a["nombre_aceptado"] and (a["nombre_lista"], a["pagina"]) in lista:
+                    por_aceptado[_norm(a["nombre_aceptado"])].append(lista[(a["nombre_lista"], a["pagina"])])
+    aceptado_de = {}
     with (CUR / "auditoria_taxonomia.csv").open(encoding="utf-8-sig", newline="") as f:
         for r in csv.DictReader(f):
-            if not r["fuentes"].startswith("Nuevo Cat") or r["nombre_excel"] in vistos:
-                continue
-            vistos.add(r["nombre_excel"])
-            filas.append(r)
-    return filas
+            if r["fuentes"].startswith("Nuevo Cat") or r["fuentes"].startswith("Libro Rojo"):
+                aceptado_de.setdefault(_norm(r["nombre_excel"]), _norm(r["nombre_aceptado_powo"]))
+    return por_nombre, por_aceptado, aceptado_de
 
 
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     src = Path(sys.argv[1])
+    excel = Path(sys.argv[2]) if len(sys.argv) > 2 else EXCEL
     if src.suffix.lower() == ".pdf":
         from leer_catalogo_pdf import leer
         E, X = leer(str(src))
     else:
         d = json.loads(src.read_text(encoding="utf-8"))
         E, X = d["aceptados"], d["excluidos"]
-    excluido = defaultdict(list)          # nombre excluido, o nombre al que remite «= …»
-    for x in X:
-        excluido[_norm(x["nombre"])].append(x)
-        for m in re.finditer(r"=\s*([A-Z][a-zë\-]+ [a-zë\-]+)", x["texto"]):
-            excluido[_norm(m.group(1))].append(x)
-    texto_de = {i: e["texto"] for i, e in enumerate(E)}
 
-    # índice de entradas del Catálogo
+    # --- índices del Catálogo --------------------------------------------------------
     por_nombre = defaultdict(list)
     for i, e in enumerate(E):
         e["i"] = i
         por_nombre[_norm(e["nombre"])].append(e)
     hijos = defaultdict(list)                       # binomio -> entradas infraespecíficas
-    ultima_especie = None
+    ultima = None
     for e in E:
-        p = e["nombre"].split()
-        if len(p) > 2:
-            b = _norm(" ".join(p[:2]))
-            # errata del libro en el binomio de la variedad (p. ej. «Duroia eriopila var.» bajo
-            # Duroia eriophila): se asigna a la especie inmediatamente anterior si es casi igual
-            if b not in por_nombre and ultima_especie and difflib.SequenceMatcher(None, b, ultima_especie).ratio() >= 0.9:
-                b = ultima_especie
+        k = _norm(e["nombre"])
+        if len(k.split()) > 2:
+            b = _bin(k)
+            # errata del libro en el binomio de la variedad («Duroia eriopila var.» bajo
+            # Duroia eriophila): se asigna a la especie anterior si es casi igual
+            if b not in por_nombre and ultima and difflib.SequenceMatcher(None, b, ultima).ratio() >= 0.9:
+                b = ultima
             hijos[b].append(e)
         else:
-            ultima_especie = _norm(e["nombre"])
-    familias_pdf = {e["familia"] for e in E}
+            ultima = k
     por_genero = defaultdict(list)
     for k in por_nombre:
         por_genero[k.split()[0]].append(k)
+    excluido = defaultdict(list)                    # nombre excluido, o nombre al que remite «= …»
+    for x in X:
+        excluido[_norm(x["nombre"])].append(x)
+        for m in re.finditer(r"=\s*([A-Z][a-zë\-]+ [a-zë\-]+)", x["texto"]):
+            excluido[_norm(m.group(1))].append(x)
 
-    def estados_objetivo(clave):
-        """Estados del Catálogo para comparar con una fila del Excel. Para una especie con
-        variedades o subespecies, la unión de todas (el Excel las agrega a nivel de especie)."""
-        es = por_nombre[clave] + (hijos[clave] if len(clave.split()) == 2 else [])
-        firmes, dud = set(), set()
-        for e in es:
-            firmes |= set(e["estados"]); dud |= set(e["dudosos"])
-        # «DC» es errata del Catálogo por DF (Distrito Federal)
-        firmes = {"DF" if x == "DC" else x for x in firmes}
-        dud = {"DF" if x == "DC" else x for x in dud}
-        return firmes, dud - firmes, len(es) > len(por_nombre[clave])
+    def entradas(clave):
+        es = por_nombre[clave]
+        if len(clave.split()) == 2 and hijos.get(clave):
+            return es + hijos[clave], True
+        return es, False
 
-    def buscar(r):
-        cands = [r["nombre_excel"], r["binomio_limpio"]]
-        # si el nombre crudo trae un rango infraespecífico, probar con su forma normalizada
-        for c in cands:
-            k = _norm(c)
+    def buscar(f):
+        for k in (_norm(f["especie"]), _binomio_excel(f)):
             if k in por_nombre:
-                return k, k != _norm(r["nombre_excel"])
-        k = _norm(r["nombre_excel"])
-        gen = _norm(r["binomio_limpio"]).split()[0] if r["binomio_limpio"] else k.split()[0]
-        m = difflib.get_close_matches(k, por_genero.get(gen, []), n=1, cutoff=0.9)
-        if not m and r["binomio_limpio"]:
-            m = difflib.get_close_matches(_norm(r["binomio_limpio"]), por_genero.get(gen, []), n=1, cutoff=0.9)
+                return k, k != _norm(f["especie"]) and not k.startswith(_norm(f["especie"]))
+        k = _binomio_excel(f)
+        if not k:
+            return None, False
+        m = difflib.get_close_matches(k, por_genero.get(k.split()[0], []), n=1, cutoff=0.9)
         return (m[0], True) if m else (None, False)
 
+    def otra(v, clave):
+        return difflib.SequenceMatcher(None, _bin(_norm(v["nombre"])), _bin(clave)).ratio() < 0.9
+
+    def alt_rangos(e):
+        """[(min, max) completo, (min, max) sin extremos entre paréntesis] de una entrada."""
+        if e.get("alt_min") is None:
+            return []
+        out = [(e["alt_min"], e["alt_max"])]
+        nums = [int(n) for n in re.findall(r"\d+", re.sub(r"\([^)]*\)", " ", e.get("alt_texto", "")))]
+        if nums:
+            out.append((min(nums), max(nums)))
+        return out
+
+    correcciones = cargar_correcciones()
+    lr_nombre, lr_aceptado, aceptado_de = cargar_lista_lr()
+    filas = leer_excel(excel)
+    estados_de_binomio = defaultdict(int)
+    for f in filas:
+        if any(_siglas(f["estados"])[:2]):
+            estados_de_binomio[_bin(_binomio_excel(f))] += 1
+
     salida, c = [], Counter()
-    filas = cargar_excel()
-    excel_estados = {r["nombre_excel"]: (r["estados"] + r["estados_dudosos"]).strip() for r in filas}
-    excel_por_binomio = defaultdict(list)
-    for r in filas:
-        excel_por_binomio[" ".join(_norm(r["nombre_excel"]).split()[:2])].append(r["nombre_excel"])
-    for r in filas:
-        a = set(r["estados"].split())
-        ad = set(r["estados_dudosos"].split())
-        clave, errata = buscar(r)
-        base = {
-            "nombre_excel": r["nombre_excel"], "nombre_catalogo": "", "familia": r["familia_original"],
-            "pagina_catalogo": "", "estados_excel": " ".join(sorted(a)), "dudosos_excel": " ".join(sorted(ad)),
-            "estados_catalogo": "", "dudosos_catalogo": "", "de_mas_en_excel": "", "faltan_en_excel": "",
-            "variedades_sumadas": "", "correccion_previa": r["correccion_catalogo"], "nota_catalogo": "",
-            "texto_catalogo": "",
-        }
+
+    def hallazgo(f, tipo, valor_excel="", valor_fuente="", fuente="", pagina="", nombre_fuente="",
+                 nota="", texto="", corr=""):
+        c[f"{CAMPO[tipo]}: {tipo}"] += 1
+        salida.append({
+            "fila_excel": f["fila"], "campo": CAMPO[tipo], "tipo": tipo, "explicacion": EXPLICA[tipo],
+            "nombre_excel": f["especie"], "familia": f["familia"], "valor_excel": valor_excel,
+            "valor_fuente": valor_fuente, "fuente": fuente, "pagina_fuente": pagina,
+            "nombre_en_fuente": nombre_fuente, "nota": nota, "correccion_previa": corr,
+            "texto_fuente": texto,
+        })
+
+    for n, f in enumerate(filas):
+        corr = correcciones.get(f["fila"])
+        cid = corr["id"] if corr else ""
+
+        # ---------- celdas imposibles (lo que build_web_data.py hoy «parchea») ----------
+        end = f["endemica"]
+        if not (end is None or (isinstance(end, float) and math.isnan(end)) or end in (0, 1, 0.0, 1.0)):
+            hallazgo(f, "celda_corrida", f"Endemica = {end}", nota="Endemica solo admite 0 o 1. "
+                     "Hoy el pipeline lo reinterpreta (build_web_data.py, «mask_shift»/«mask_psy»).")
+        for col, v in (("Altitud min", f["alt_min"]), ("Altitud max", f["alt_max"])):
+            if isinstance(v, str):
+                hallazgo(f, "celda_corrida", f"{col} = «{v}»", nota="Texto en una columna numérica.")
+            elif isinstance(v, int) and v > 5100:
+                hallazgo(f, "altitud_x10", f"{col} = {v}", nota="Hoy el pipeline lo divide por 10.")
+        if isinstance(f["alt_min"], int) and isinstance(f["alt_max"], int) and f["alt_min"] > f["alt_max"]:
+            hallazgo(f, "altitud_invertida", f"{f['alt_min']}–{f['alt_max']}", nota="Hoy el pipeline los intercambia.")
+
+        # ---------- Libro Rojo (lista publicada) ----------
+        k_lr = _norm(f["especie"])
+        ent_lr = lr_nombre.get(k_lr) or lr_nombre.get(_bin(_binomio_excel(f))) or []
+        via = "nombre"
+        if not ent_lr and aceptado_de.get(k_lr):
+            ent_lr, via = lr_aceptado.get(aceptado_de[k_lr], []), "nombre aceptado en POWO"
+        cat_lista = min((r["categoria"] for r in ent_lr), key=lambda x: AMENAZA.get(x, 99), default="")
+        pags = ", ".join(sorted({r["pagina"] for r in ent_lr}, key=int))
+        txt_lr = " | ".join(f"{r['nombre_publicado']}: {r['categoria']}{' (endémica)' if r['endemica'] == '1' else ''}, p. {r['pagina']}" for r in ent_lr)
+        cat_x = min(f["lr"], key=lambda x: AMENAZA[x], default="")
+
+        def pista_lr(cats):
+            for j in range(max(0, n - 3), min(len(filas), n + 4)):
+                if j == n:
+                    continue
+                v = filas[j]
+                rs = lr_nombre.get(_norm(v["especie"])) or []
+                hit = [r for r in rs if r["categoria"] in cats]
+                if hit:
+                    return f"posible fila corrida: el libro da {hit[0]['categoria']} a {v['especie']} (fila {v['fila']} del Excel; p. {hit[0]['pagina']})"
+            return ""
+
+        if cat_x and not ent_lr:
+            hallazgo(f, "lr_no_en_lista", " ".join(f["lr"]), "", LR, nota=pista_lr(f["lr"]))
+        elif cat_x and cat_x != cat_lista:
+            hallazgo(f, "lr_categoria_distinta", " ".join(f["lr"]), cat_lista, LR, pags,
+                     nota=f"cruce por {via}" + (f"; {pista_lr(f['lr'])}" if pista_lr(f["lr"]) else ""), texto=txt_lr)
+        elif not cat_x and cat_lista in COLS_LR:
+            hallazgo(f, "lr_falta_en_excel", "", cat_lista, LR, pags, nota=f"cruce por {via}", texto=txt_lr)
+        end_lr_x = str(f["endemica_lr"]).strip() in ("1", "1.0")
+        if ent_lr and (cat_x or end_lr_x):
+            end_lista = any(r["endemica"] == "1" for r in ent_lr)
+            if end_lr_x and not end_lista:
+                hallazgo(f, "endemica_lr_de_mas", "1", "0", LR, pags, texto=txt_lr)
+            elif end_lista and not end_lr_x:
+                hallazgo(f, "endemica_lr_falta", "vacío" if str(f["endemica_lr"]) == "nan" else str(f["endemica_lr"]), "1", LR, pags, texto=txt_lr)
+
+        if f["fuera"] or not f["especie"]:
+            continue          # filas del Libro Rojo que no están en el Catálogo
+
+        # ---------- nombre ----------
+        a, ad, raros = _siglas(f["estados"])
+        if corr and corr["accion"] == "corregir" and corr["estados_corregidos"].strip():
+            a, ad = set(corr["estados_corregidos"].split()), set(corr["estados_dudosos"].split())
+        if raros:
+            hallazgo(f, "sigla_no_valida", str(f["estados"]), nota=f"no son siglas: {' '.join(raros)}", corr=cid)
+        clave, errata = buscar(f)
         if clave is None:
-            k = _norm(r["binomio_limpio"] or r["nombre_excel"])
-            bin_ = " ".join((r["binomio_limpio"] or r["nombre_excel"]).split()[:2])
-            sin = [E[i] for i, t in texto_de.items() if bin_ and f" {bin_} " in f" {t} "] if k not in excluido else []
+            k = _binomio_excel(f)
+            sin = [e for e in E if f" {_bin(k)} " in f" {_norm(e['texto'])} "] if k not in excluido else []
             if k in excluido:
-                x = excluido[k][0]
-                base.update(nombre_catalogo=x["nombre"], pagina_catalogo=x["pagina"],
-                            texto_catalogo=" || ".join(f"{y['familia']}, p. {y['pagina']}: {y['texto']}" for y in excluido[k]))
                 en_nota = {t.rstrip("?.,;") for y in excluido[k] for t in y["texto"].replace(",", " ").split()
                            if t.rstrip("?.,;") in SIGLAS}
-                if (a or ad) and (a | ad) == en_nota:   # «cultivada en ME»: el Excel copia la nota
-                    c["nombre_excluido_en_catalogo (estados = los de la nota «cultivada en…»: coherente)"] += 1
-                elif a or ad:            # solo interesa si el Excel le da estados
-                    c["nombre_excluido_en_catalogo (con estados en el Excel)"] += 1
-                    salida.append({"tipo": "nombre_excluido_en_catalogo", **base})
+                if (a or ad) and (a | ad) != en_nota:
+                    x = excluido[k][0]
+                    hallazgo(f, "nombre_excluido_en_catalogo", _fmt(a, ad), "", CAT, x["pagina"], x["nombre"],
+                             texto=" || ".join(f"{y['familia']}, p. {y['pagina']}: {y['texto']}" for y in excluido[k]))
                 else:
-                    c["nombre_excluido_en_catalogo (sin estados: coherente)"] += 1
-            elif sin and not (a or ad):    # sinónimo sin estados en el Excel: coherente
-                c["nombre_es_sinonimo_en_catalogo (sin estados: coherente)"] += 1
-            elif sin:
+                    c["coherente: nombre excluido en el Catálogo"] += 1
+            elif sin and (a or ad):
                 e = sin[0]
-                base.update(nombre_catalogo=e["nombre"], pagina_catalogo=e["pagina"],
-                            estados_catalogo=" ".join(e["estados"]), dudosos_catalogo=" ".join(e["dudosos"]),
-                            texto_catalogo=e["texto"])
-                c["nombre_es_sinonimo_en_catalogo (con estados en el Excel)"] += 1
-                salida.append({"tipo": "nombre_es_sinonimo_en_catalogo", **base})
-            elif r["familia_original"].upper() in familias_pdf:
-                c["nombre_no_hallado"] += 1
-                salida.append({"tipo": "nombre_no_hallado", **base})
+                hallazgo(f, "nombre_es_sinonimo_en_catalogo", _fmt(a, ad), _fmt(e["estados"], e["dudosos"]), CAT,
+                         e["pagina"], e["nombre"], texto=e["texto"])
+            elif sin:
+                c["coherente: sinónimo en el Catálogo, sin estados en el Excel"] += 1
             else:
-                c["fuera_del_pdf (familia no incluida en este PDF)"] += 1
+                hallazgo(f, "nombre_no_hallado", _fmt(a, ad))
             continue
+        ents, agregado = entradas(clave)
         e0 = por_nombre[clave][0]
-        b, bd, agregado = estados_objetivo(clave)
-        base.update(nombre_catalogo=e0["nombre"], pagina_catalogo=e0["pagina"],
-                    estados_catalogo=" ".join(sorted(b)), dudosos_catalogo=" ".join(sorted(bd)),
-                    variedades_sumadas="sí" if agregado else "",
-                    texto_catalogo=" || ".join(x["texto"] for x in por_nombre[clave] + (hijos[clave] if agregado else [])))
-        ents = por_nombre[clave] + (hijos[clave] if agregado else [])
+        texto_cat = " || ".join(x["texto"] for x in ents)
+        if errata:
+            hallazgo(f, "errata_nombre_excel", f["especie"], e0["nombre"], CAT, e0["pagina"], e0["nombre"])
+        vecinas = [E[j] for j in range(max(0, e0["i"] - 3), min(len(E), e0["i"] + 4)) if j != e0["i"]]
+
+        # ---------- estados ----------
+        b, bd = set(), set()
+        for x in ents:
+            b |= set(x["estados"]); bd |= set(x["dudosos"])
+        b = {"DF" if s == "DC" else s for s in b}
+        bd = {"DF" if s == "DC" else s for s in bd} - b
         notas = [f"el libro imprime siglas inexistentes: {' '.join(x['siglas_raras'])} ({x['nombre']})" for x in ents if x.get("siglas_raras")]
         notas += [f"el libro imprime «DC» (errata por DF) en {x['nombre']}" for x in ents if x.get("dc")]
-        base["nota_catalogo"] = "; ".join(notas)
-        todo_x, todo_c = a | ad, b | bd
-        vecinas = [E[j] for j in range(max(0, e0["i"] - 3), min(len(E), e0["i"] + 4)) if j != e0["i"]]
-        otra = lambda v: difflib.SequenceMatcher(None, " ".join(_norm(v["nombre"]).split()[:2]),
-                                                 " ".join(clave.split()[:2])).ratio() < 0.9
-        if todo_x == todo_c and ad == bd:
-            c["coincide"] += 1
-            if errata:
-                c["errata_nombre_excel"] += 1
-                salida.append({"tipo": "errata_nombre_excel", **base})
-            continue
-        if todo_x == todo_c:                         # mismas siglas; difiere solo la marca «?»
+        if agregado:
+            notas.append("especie con variedades: se compara con la suma de todas")
+        tx, tc = a | ad, b | bd
+        tipo = None
+        if tx == tc and ad != bd:
             tipo = "dudoso_sin_marca" if (bd & a) else "dudoso_de_mas"
-        elif not todo_x:
-            if any(excel_estados.get(n) for n in excel_por_binomio[" ".join(clave.split()[:2])] if n != r["nombre_excel"]):
-                c["excel_sin_estados (los tiene otra fila del mismo binomio: coherente)"] += 1
-                continue
-            tipo = "excel_sin_estados"
-        else:
-            # ¿fila corrida? el Excel coincide exactamente con una entrada vecina (±3) del Catálogo
-            vec = next((v for v in vecinas if set(v["estados"]) | set(v["dudosos"]) == todo_x and otra(v)), None)
-            if vec and (len(todo_x) >= 2 or not todo_c):
+        elif tx != tc and not tx:
+            if estados_de_binomio[_bin(clave)] == 0:
+                tipo = "excel_sin_estados"
+            else:
+                c["coherente: sin estados, los tiene otra fila del mismo binomio"] += 1
+        elif tx != tc:
+            vec = next((v for v in vecinas if set(v["estados"]) | set(v["dudosos"]) == tx and otra(v, clave)), None)
+            if vec and (len(tx) >= 2 or not tc):
                 tipo = "desfase_fila"
-                base["texto_catalogo"] += f" || [entrada vecina: {vec['nombre']}, p. {vec['pagina']}: {vec['texto']}]"
-            elif not todo_c:
+                notas.append(f"coincide con la entrada vecina {vec['nombre']} (p. {vec['pagina']}): {vec['texto']}")
+            elif not tc:
                 tipo = "catalogo_sin_estados"
-            elif agregado and any(set(h["estados"]) | set(h["dudosos"]) == todo_x
-                                  for h in por_nombre[clave] + hijos[clave]):
+            elif agregado and any(set(h["estados"]) | set(h["dudosos"]) == tx for h in ents):
                 tipo = "solo_una_variedad"
-            elif todo_x - todo_c and todo_c - todo_x:
+            elif tx - tc and tc - tx:
                 tipo = "estados_distintos"
-            elif todo_x - todo_c:
+            elif tx - tc:
                 tipo = "estado_de_mas"
             else:
                 tipo = "estado_falta"
-        base.update(de_mas_en_excel=" ".join(sorted(todo_x - todo_c)), faltan_en_excel=" ".join(sorted(todo_c - todo_x)))
-        if tipo in ("estado_de_mas", "estados_distintos") and len(todo_x - todo_c) >= 2:
-            # pista: ¿los estados de más son de una entrada vecina? (posible mezcla de filas)
-            pista = next((v for v in vecinas if (todo_x - todo_c) <= (set(v["estados"]) | set(v["dudosos"])) and otra(v)), None)
-            if pista:
-                base["nota_catalogo"] = "; ".join(filter(None, [base["nota_catalogo"],
-                    f"los estados de más están en la entrada vecina {pista['nombre']} (p. {pista['pagina']})"]))
-        c[tipo] += 1
-        salida.append({"tipo": tipo, **base})
+            if tipo in ("estado_de_mas", "estados_distintos") and len(tx - tc) >= 2:
+                p = next((v for v in vecinas if (tx - tc) <= (set(v["estados"]) | set(v["dudosos"])) and otra(v, clave)), None)
+                if p:
+                    notas.append(f"los estados de más están en la entrada vecina {p['nombre']} (p. {p['pagina']})")
+            if tipo not in ("desfase_fila",):
+                notas.insert(0, " · ".join(filter(None, [f"de más en el Excel: {' '.join(sorted(tx - tc))}" if tx - tc else "",
+                                                         f"faltan en el Excel: {' '.join(sorted(tc - tx))}" if tc - tx else ""])))
+        if tipo:
+            hallazgo(f, tipo, _fmt(a, ad), _fmt(b, bd), CAT, e0["pagina"], e0["nombre"], "; ".join(filter(None, notas)),
+                     texto_cat, cid)
+        else:
+            c["coherente: estados"] += 1
 
-    orden = {t: i for i, t in enumerate(TIPOS)}
-    salida.sort(key=lambda s: (orden[s["tipo"]], s["familia"], s["nombre_excel"]))
-    campos = ["tipo", "explicacion"] + [k for k in salida[0] if k != "tipo"] + ["decision", "nota_autor"]
-    with OUT.open("w", encoding="utf-8-sig", newline="") as f:
-        f.write(f"# Revisión del Excel base contra el Nuevo Catálogo ({REF}), fuente principal. "
-                f"Generado por scripts/auditar_excel_vs_catalogo.py. Columna «decision»: corregir | mantener | revisar.\n")
-        w = csv.DictWriter(f, fieldnames=campos)
+        # ---------- altitud ----------
+        xmin, xmax = f["alt_min"], f["alt_max"]
+        if corr and corr["accion"] == "corregir" and (corr["alt_min_corregida"] or corr["alt_max_corregida"]):
+            xmin = None if corr["alt_min_corregida"] == "vacio" else int(corr["alt_min_corregida"] or xmin or 0)
+            xmax = None if corr["alt_max_corregida"] == "vacio" else int(corr["alt_max_corregida"] or xmax or 0)
+        if not (isinstance(xmin, str) or isinstance(xmax, str)):
+            if isinstance(xmin, int) and isinstance(xmax, int) and xmin > xmax:
+                xmin, xmax = xmax, xmin     # ya listado como altitud_invertida
+            xr = (xmin if xmin is not None else xmax, xmax if xmax is not None else xmin)
+            con = [x for x in ents if x.get("alt_min") is not None]
+            if con:
+                full = (min(x["alt_min"] for x in con), max(x["alt_max"] for x in con))
+                sin_ext = [r[-1] for r in map(alt_rangos, con)]
+                validos = {full, (min(r[0] for r in sin_ext), max(r[1] for r in sin_ext))}
+            vx = "" if xr[0] is None else (f"{xr[0]}" if xr[0] == xr[1] else f"{xr[0]}–{xr[1]}")
+            vc = "" if not con else (f"{full[0]}" if full[0] == full[1] else f"{full[0]}–{full[1]}")
+            textos_alt = "; ".join(f"{x['nombre']}: {x.get('alt_texto') or '—'}" for x in ents)
+            tipo = None
+            nota_a = []
+            if xr[0] is None and con:
+                tipo = "altitud_falta_excel"
+            elif xr[0] is not None and not con:
+                vec = next((v for v in vecinas if v.get("alt_min") is not None and (v["alt_min"], v["alt_max"]) == xr and otra(v, clave)), None)
+                tipo = "altitud_desfase" if vec else "altitud_sin_catalogo"
+                if vec:
+                    nota_a.append(f"coincide con la entrada vecina {vec['nombre']} (p. {vec['pagina']}): {vec.get('alt_texto')}")
+            elif con and xr not in validos:
+                vec = next((v for v in vecinas if v.get("alt_min") is not None and (v["alt_min"], v["alt_max"]) == xr and otra(v, clave)), None)
+                if xr[0] == 0 and full[0] == full[1] == xr[1]:     # patrón sistemático, antes que la coincidencia vecina
+                    tipo = "altitud_unica_con_cero"
+                elif vec:
+                    tipo = "altitud_desfase"
+                    nota_a.append(f"coincide con la entrada vecina {vec['nombre']} (p. {vec['pagina']}): {vec.get('alt_texto')}")
+                elif agregado and any(xr in alt_rangos(x) for x in con):
+                    tipo = "altitud_solo_una_variedad"
+                else:
+                    tipo = "altitud_distinta"
+            if tipo:
+                hallazgo(f, tipo, vx, vc, CAT, e0["pagina"], e0["nombre"], "; ".join(nota_a + [f"Catálogo: {textos_alt}"]),
+                         texto_cat, cid)
+            else:
+                c["coherente: altitud"] += 1
+
+        # ---------- endemismo (Catálogo) ----------
+        if end in (0, 1, 0.0, 1.0) or end is None or (isinstance(end, float) and math.isnan(end)):
+            ex = end in (1, 1.0)
+            if agregado and not any(x["endemica"] for x in por_nombre[clave]):
+                ends = [x["endemica"] for x in hijos[clave] if x["estados"] or x["dudosos"] or x.get("alt_min") is not None]
+                ec = "todas" if ends and all(ends) else ("alguna" if any(ends) else "no")
+            else:
+                ec = "todas" if any(x["endemica"] for x in por_nombre[clave]) else "no"
+            if ex and ec == "no":
+                hallazgo(f, "endemica_de_mas", "1", "no dice «Endémica»", CAT, e0["pagina"], e0["nombre"], texto=texto_cat)
+            elif not ex and ec == "todas":
+                hallazgo(f, "endemica_falta_excel", "0" if end in (0, 0.0) else "vacío", "Endémica", CAT, e0["pagina"],
+                         e0["nombre"], texto=texto_cat)
+            elif ex and ec == "alguna":
+                hallazgo(f, "endemica_solo_variedad", "1", "solo alguna variedad", CAT, e0["pagina"], e0["nombre"], texto=texto_cat)
+            else:
+                c["coherente: endemismo"] += 1
+
+    salida.sort(key=lambda s: (ORDEN[s["tipo"]], s["fila_excel"]))
+    campos = list(salida[0]) + ["decision", "nota_autor"]
+    with OUT.open("w", encoding="utf-8-sig", newline="") as fh:
+        fh.write(f"# Revisión del Excel base contra sus fuentes impresas: Nuevo Catálogo ({CAT}) y lista roja "
+                 f"publicada ({LR}). Generado por scripts/auditar_excel_vs_catalogo.py. "
+                 "Columna «decision»: corregir | mantener | revisar.\n")
+        w = csv.DictWriter(fh, fieldnames=campos, lineterminator="\n")
         w.writeheader()
         for s in salida:
-            w.writerow({**s, "explicacion": TIPOS[s["tipo"]], "decision": "", "nota_autor": ""})
-    for k, v in sorted(c.items(), key=lambda kv: -kv[1]):
-        print(f"  {k:52s} {v:,}")
-    print(f"-> {OUT.relative_to(ROOT)} ({len(salida)} filas para revisar)")
+            w.writerow({**s, "decision": "", "nota_autor": ""})
+    print(f"Filas del Excel: {len(filas):,}")
+    for k, v in sorted(c.items()):
+        print(f"  {k:70s} {v:,}")
+    print(f"-> {OUT.relative_to(ROOT)} ({len(salida)} hallazgos)")
 
 
 if __name__ == "__main__":
