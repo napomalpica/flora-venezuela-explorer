@@ -118,7 +118,7 @@ export async function render(root, { args }) {
             return `<td class="yes">✓</td>`;
           }).join("")}</tr>`).join("")}</tbody></table></div>` : ""}
         ${evKeys.includes("res") ? `<p class="note">«${esc(evidenceDef("res").short)}»: ${esc(evidenceDef("res").desc)}</p>` : ""}
-        ${altitudeBySource(F, E)}
+        ${altitudeBySource(F, E, obras)}
       </section>
 
       <section id="sec-global" class="t-sec">
@@ -392,15 +392,20 @@ function obraCite(obras, id) {
   return o ? o.cita_corta : id;
 }
 
-function altitudeBySource(F, E) {
+function altitudeBySource(F, E, obras) {
   const rows = [];
   const fs = F.fuentes || {};
   // Altitud del Nuevo Catálogo (evidencia.json -> catAlt): es la que usa el analizador de áreas
   // para la distribución «Potencial (Catálogo)», por eso se muestra aparte y la primera.
   if (E?.catAlt) rows.push([`${refName("catalogo")} (la que usa el analizador para «Potencial»)`, E.catAlt[0], E.catAlt[1]]);
+  else if (E?.altRef) {
+    const [a0, a1, f, ids] = E.altRef;
+    const de = f === "gbif" ? "ejemplares de GBIF (validada con el modelo de elevación)" : `bibliografía regional (${(ids || []).map((id) => obraCite(obras, id)).join("; ")})`;
+    rows.push([`Sin altitud en el ${refName("catalogo")}: respaldo para «Potencial» tomado de ${de}`, a0, a1]);
+  }
   if (fs.gbif && (fs.gbif.alt_min != null || fs.gbif.alt_max != null)) rows.push(["Especímenes GBIF (elevación declarada)", fs.gbif.alt_min, fs.gbif.alt_max]);
   if (fs.pterido && (fs.pterido.alt_min != null || fs.pterido.alt_max != null)) rows.push(["Especímenes PteridoPortal (elevación declarada)", fs.pterido.alt_min, fs.pterido.alt_max]);
-  for (const r of F.regionales || []) if (r.alt_min != null || r.alt_max != null) rows.push([`Obra regional: ${r.id}`, r.alt_min, r.alt_max]);
+  for (const r of F.regionales || []) if (r.alt_min != null || r.alt_max != null) rows.push([`Obra regional: ${obraCite(obras, r.id)}`, r.alt_min, r.alt_max]);
   if (!rows.length) return "";
   return `<h3>Altitud por fuente</h3><table class="alt-table"><tbody>${rows.map(([l, a, b]) => `<tr><th>${esc(l)}</th><td>${altText(a, b)}</td></tr>`).join("")}</tbody></table>`;
 }
