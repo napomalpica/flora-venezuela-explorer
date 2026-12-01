@@ -132,6 +132,21 @@ def fix(geom):
 
 
 def round_coords(obj, nd=4):
+    """Redondea coordenadas. Acepta listas de coordenadas o un diccionario de geometría
+    GeoJSON (antes los diccionarios se devolvían sin redondear). En una colección de
+    geometrías conserva solo las partes poligonales."""
+    if isinstance(obj, dict):
+        if obj.get("type") == "GeometryCollection":
+            polys = []
+            for g in obj.get("geometries", []):
+                if g["type"] == "Polygon":
+                    polys.append(g["coordinates"])
+                elif g["type"] == "MultiPolygon":
+                    polys.extend(g["coordinates"])
+            return {"type": "MultiPolygon", "coordinates": round_coords(polys, nd)}
+        if "coordinates" in obj:
+            return {**obj, "coordinates": round_coords(obj["coordinates"], nd)}
+        return obj
     if isinstance(obj, (list, tuple)):
         if obj and isinstance(obj[0], (int, float)):
             return [round(obj[0], nd), round(obj[1], nd)]
@@ -717,17 +732,18 @@ def short_up(s: str) -> str:
     return re.sub(r"^(Subregi[oó]n|Regi[oó]n)\s+[A-Z](\.\d+)*\.?\s*", "", str(s or "")).strip()
 
 
-def build_altitude_layer():
-    log("5) Capa de bandas altitudinales por estado y unidad de paisaje...")
+def altitude_bands():
+    """Bandas de Altura_UP_estados.geojson como [(propiedades, geometría a resolución completa)].
+    Propiedades: s (sigla), a0/a1 (m), u (unidad de paisaje), r (región)."""
     gj = load_json(DATA / "Altura_UP_estados.geojson")
     has_zero = any((f["properties"].get("DN") == 0) for f in gj["features"])
-    feats = []
+    out = []
     for ft in gj["features"]:
         p = ft["properties"]
         dn = p.get("DN")
         if dn is None:
             continue
-        g = fix(ft["geometry"]).simplify(ALT_SIMPLIFY_TOL, preserve_topology=True)
+        g = fix(ft["geometry"])
         if g.is_empty:
             continue
         # Misma convención que el portal original (map.js, preprocessAltitudeGeoJSON)
@@ -735,11 +751,141 @@ def build_altitude_layer():
             a0, a1 = (4600, 9999) if dn >= 4600 else (max(0, dn), max(0, dn) + 200)
         else:
             a0, a1 = (max(0, dn - 200), 9999) if dn >= 4600 else (max(0, dn - 200), max(200, dn))
-        feats.append({"type": "Feature", "properties": {
-            "s": state_code(p), "a0": a0, "a1": a1,
-            "u": short_up(p.get("Subregión")), "r": short_up(p.get("Región")).split(".")[0].strip(),
-        }, "geometry": round_coords(mapping(g))})
+        out.append(({"s": state_code(p), "a0": a0, "a1": a1,
+                     "u": short_up(p.get("Subregión")), "r": short_up(p.get("Región")).split(".")[0].strip()}, g))
+    return out
+
+
+def build_altitude_layer():
+    log("5) Capa de bandas altitudinales por estado y unidad de paisaje...")
+    feats = []
+    for props, g in altitude_bands():
+        g = g.simplify(ALT_SIMPLIFY_TOL, preserve_topology=True)
+        if g.is_empty:
+            continue
+        feats.append({"type": "Feature", "properties": props, "geometry": round_coords(mapping(g))})
     dump_json({"type": "FeatureCollection", "features": feats}, OUT / "altitud_up.geojson")
+
+
+# ---------------------------------------------------------------------------
+# 5-bis. Celdas de análisis: estado × unidad de paisaje × banda de 200 m × formación
+# ---------------------------------------------------------------------------
+CELL_SIMPLIFY_TOL = 0.003   # grados (~330 m), solo para dibujar y cruzar polígonos dibujados
+
+
+def build_celdas(points):
+    """Base del analizador de áreas. Cada celda = banda altitudinal (estado, unidad de
+    paisaje, 200 m) ∩ formación vegetal (Huber & Oliveira-Miranda 2010). Superficies
+    geodésicas (WGS84) calculadas con la geometría completa. Escribe:
+      celdas.json      índice ligero: celdas, superficies, piezas de ANP/cuencas/zonas
+                       por celda y celda de cada punto GPS (alineada con ocurrencias_gps.json)
+      celdas_geo.json  geometría simplificada de las celdas (solo para polígonos dibujados
+                       o subidos y para dibujar un recorte en el mapa)
+    La capa de formaciones tiene solapes entre polígonos: cada trozo se asigna a la
+    PRIMERA formación de la capa que lo contiene (sin contar dos veces la superficie);
+    los solapes se listan en data-curacion/auditoria_solapes_formaciones.csv."""
+    from shapely import STRtree as _Tree
+    from shapely.geometry import Point as _P
+    try:
+        from pyproj import Geod
+    except ImportError:  # pragma: no cover
+        sys.exit("Falta pyproj (pip install pyproj) para las superficies geodésicas")
+    geod = Geod(ellps="WGS84")
+    area = lambda g: abs(geod.geometry_area_perimeter(g)[0]) if not g.is_empty else 0.0
+
+    log("5-bis) Celdas de análisis (banda × formación vegetal)...")
+    bands = altitude_bands()
+    eco_gj = load_json(DATA / "Altura_ecosistemas_estados_web.geojson")
+    names, eco_geoms = [], []
+    for ft in eco_gj["features"]:
+        nm = (ft["properties"].get("ecosistema") or ft["properties"].get("FV_VE") or "").strip()
+        if nm not in names:
+            names.append(nm)
+            eco_geoms.append(fix(ft["geometry"]))
+        else:   # mismo nombre en varias piezas: se unen
+            k = names.index(nm)
+            eco_geoms[k] = unary_union([eco_geoms[k], fix(ft["geometry"])])
+    # Formaciones disjuntas (orden de la capa) + auditoría de solapes
+    disj, acc, solapes = [], None, []
+    for k, g in enumerate(eco_geoms):
+        if acc is not None and g.intersects(acc):
+            ov = g.intersection(acc)
+            if area(ov) > 1e4:
+                for j in range(k):
+                    a = area(g.intersection(eco_geoms[j])) if g.intersects(eco_geoms[j]) else 0
+                    if a > 1e4:
+                        solapes.append({"formacion": names[k], "solapa_con": names[j], "km2": round(a / 1e6, 2), "asignado_a": names[j]})
+            g = g.difference(acc)
+        disj.append(g)
+        acc = g if acc is None else unary_union([acc, g])
+    with (CUR / "auditoria_solapes_formaciones.csv").open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["formacion", "solapa_con", "km2", "asignado_a"], lineterminator="\n")
+        w.writeheader(); w.writerows(solapes)
+    log(f"   solapes entre formaciones: {len(solapes)} pares, {sum(x['km2'] for x in solapes):.0f} km² (auditoría en data-curacion/)")
+
+    tree_e = _Tree(disj)
+    cells, geoms = [], []
+    for props, b in bands:
+        used = None
+        for j in sorted(int(x) for x in tree_e.query(b)):
+            if not b.intersects(disj[j]):
+                continue
+            g = b.intersection(disj[j])
+            a = area(g)
+            if a < 1e3:
+                continue
+            cells.append([props["s"], props["u"], props["a0"], props["a1"], j, round(a)]); geoms.append(g)
+        rest = b.difference(acc)
+        a = area(rest)
+        if a >= 1e3:
+            cells.append([props["s"], props["u"], props["a0"], props["a1"], -1, round(a)]); geoms.append(rest)
+    log(f"   {len(cells):,} celdas · {sum(c[5] for c in cells) / 1e6:,.0f} km²"
+        f" (sin formación asignada: {sum(c[5] for c in cells if c[4] < 0) / 1e6:,.0f} km²)")
+    tree_c = _Tree(geoms)
+
+    def pieces(geom):
+        out = []
+        for i in sorted(int(x) for x in tree_c.query(geom)):
+            if geoms[i].intersects(geom):
+                a = area(geoms[i].intersection(geom))
+                if a >= 1e3:
+                    out.append([i, round(a)])
+        return out
+
+    capas = {}
+    for key, fname in (("anp", "parques_nacionales.geojson"), ("cuencas", "cuencas_hidrograficas.geojson")):
+        gj = load_json(DATA / fname)
+        capas[key] = {str(i): pieces(fix(ft["geometry"])) for i, ft in enumerate(gj["features"]) if ft.get("geometry")}
+        log(f"   {key}: {len(capas[key])} polígonos repartidos en celdas")
+    zonas = {}
+    for i, ft in enumerate(load_json(DATA / "zonas_regionales.geojson")["features"]):
+        g = ft.get("geometry")
+        if not g:
+            continue
+        if g["type"] in ("Point", "MultiPoint"):
+            pts = [g["coordinates"]] if g["type"] == "Point" else g["coordinates"]
+            zonas[str(i)] = {"puntos": sorted({int(c) for x, y in pts for c in tree_c.query(_P(x, y), predicate="intersects")})}
+        else:
+            zg = fix(g)
+            zonas[str(i)] = {"area": round(area(zg)), "celdas": pieces(zg)}
+    # Celda de cada punto GPS (misma posición que en ocurrencias_gps.json → points)
+    pts = [_P(p[2], p[1]) for p in points]
+    pi, ci = tree_c.query(pts, predicate="intersects")
+    pcell = [-1] * len(points)
+    for a, b in zip(pi.tolist(), ci.tolist()):
+        if pcell[a] < 0:
+            pcell[a] = b
+    log(f"   puntos GPS asignados a una celda: {sum(1 for c in pcell if c >= 0):,}/{len(points):,}")
+    dump_json({
+        "meta": {"generado": time.strftime("%Y-%m-%d %H:%M"), "n_puntos_gps": len(points),
+                 "campos_celda": ["estado", "unidad_paisaje", "alt_min", "alt_max", "formacion (índice; -1 = sin formación)", "superficie_m2"],
+                 "fuentes": "Altura_UP_estados.geojson × Altura_ecosistemas_estados_web.geojson (Geoportal de Provita; Huber & Oliveira-Miranda 2010)"},
+        "formaciones": names, "celdas": cells, "anp": capas["anp"], "cuencas": capas["cuencas"],
+        "zonas": zonas, "gps_celda": pcell,
+    }, OUT / "celdas.json")
+    feats = [{"type": "Feature", "properties": {"c": i}, "geometry": round_coords(mapping(g.simplify(CELL_SIMPLIFY_TOL, preserve_topology=True)), nd=3)}
+             for i, g in enumerate(geoms)]
+    dump_json({"type": "FeatureCollection", "features": feats}, OUT / "celdas_geo.json")
 
 
 # ---------------------------------------------------------------------------
@@ -814,7 +960,7 @@ def build_obras(states_full):
 
 
 # ---------------------------------------------------------------------------
-PASOS = ("estados", "evidencia", "areas", "wcvp", "altitud", "obras")
+PASOS = ("estados", "evidencia", "areas", "wcvp", "altitud", "celdas", "obras")
 
 
 def main():
@@ -826,7 +972,7 @@ def main():
         sys.exit(f"Pasos desconocidos: {', '.join(sorted(pasos - set(PASOS)))}")
     t0 = time.time()
     flora = load_json(DATA / "flora.json")
-    points = load_json(DATA / "ocurrencias_gps.json")["points"] if pasos & {"evidencia", "areas"} else None
+    points = load_json(DATA / "ocurrencias_gps.json")["points"] if pasos & {"evidencia", "areas", "celdas"} else None
     states_full = None
     if pasos & {"estados", "evidencia", "obras"}:
         states_full, _ = build_states()
@@ -838,6 +984,8 @@ def main():
         build_wcvp(flora)
     if "altitud" in pasos:
         build_altitude_layer()
+    if "celdas" in pasos:
+        build_celdas(points)
     if "obras" in pasos:
         build_obras(states_full)
     log(f"Listo en {time.time()-t0:.1f}s")
