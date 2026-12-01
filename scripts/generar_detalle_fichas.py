@@ -422,18 +422,22 @@ def extract_regional_row_fields(r, species_base, exact_map, bino_map, powo_map):
     if not isinstance(r, dict):
         return None
 
+    # El «baseId» de las obras compiladas es el id de flora.json CUANDO se compilaron: si después
+    # flora.json gana especies, los ids se corren. Por eso se cruza primero por powoId (estable),
+    # luego por nombre, y el baseId solo se acepta si la especie con ese id tiene el mismo nombre.
     sp_id = None
-    bid = r.get("baseId") if "baseId" in r else r.get("base_id")
-    if bid is not None and bid in species_base:
-        sp_id = bid
-
     powo_id = str(r.get("powoId") or r.get("powo_id") or "").strip()
-    if sp_id is None and powo_id:
+    if powo_id:
         sp_id = powo_map.get(powo_id)
 
     name_val = r.get("name") or r.get("nombre_aceptado") or r.get("especie") or r.get("scientific_name") or ""
     if sp_id is None and name_val:
         sp_id = exact_map.get(norm_taxon(name_val)) or bino_map.get(extract_binomial(name_val))
+
+    bid = r.get("baseId") if "baseId" in r else r.get("base_id")
+    if sp_id is None and bid is not None and bid in species_base and name_val and \
+            norm_taxon(species_base[bid]["name"]) == norm_taxon(name_val):
+        sp_id = bid
 
     raw_orig = r.get("origNames") or r.get("origName") or r.get("nombre_obra") or r.get("nombre_original") or ""
     if isinstance(raw_orig, list):
@@ -632,6 +636,7 @@ def main():
         obras_list = raw_idx if isinstance(raw_idx, list) else (raw_idx.get("obras") or raw_idx.get("catalogos") or [])
 
         total_reg_links = 0
+        desfasados = 0          # filas cuyo baseId guardado ya no apunta a la especie de ese nombre
         for meta in obras_list:
             oid = meta.get("id_obra")
             if not oid:
@@ -664,6 +669,10 @@ def main():
 
             seen_in_obra = set()
             for r in sp_rows:
+                bid = r.get("baseId") if isinstance(r, dict) else None
+                if bid is not None and (bid not in species_base or
+                                        norm_taxon(species_base[bid]["name"]) != norm_taxon(r.get("name") or "")):
+                    desfasados += 1
                 parsed = extract_regional_row_fields(r, species_base, exact_map, bino_map, powo_map)
                 if not parsed:
                     continue
@@ -683,6 +692,9 @@ def main():
                 total_reg_links += 1
 
         log(f"   Obras regionales indexadas: {len(obras_dict)} | Especies con citas regionales: {len(regionales_by_sp):,} ({total_reg_links:,} menciones)")
+        if desfasados:
+            log(f"   [aviso] {desfasados:,} filas de las obras traen un baseId desfasado (flora.json cambió desde que se "
+                "compilaron); se cruzan por powoId/nombre, pero conviene ejecutar `python actualizar_portal.py regionales`.")
     else:
         log("4) No se encontró docs/data/regionales_index.json.")
 

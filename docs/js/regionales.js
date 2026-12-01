@@ -400,6 +400,22 @@
     },
 
     _renderSelectedTable() {
+      // Id actual de la especie de la obra: el «baseId» guardado al compilar puede estar desfasado
+      // si flora.json ganó especies después; se resuelve por powoId y nombre (como app.js).
+      const api0 = window.FloraPortalAPI;
+      if (!this._idx && api0 && api0.allSpecies?.length) {
+        this._idx = { powo: new Map(), name: new Map() };
+        for (const sp of api0.allSpecies) {
+          if (sp.powoId) this._idx.powo.set(String(sp.powoId), sp.id);
+          this._idx.name.set(String(sp.name || "").toLowerCase(), sp.id);
+        }
+      }
+      const idx = this._idx;
+      const resolverEspecie = (s) => {
+        if (!idx) return null;
+        const id = (s.powoId && idx.powo.get(String(s.powoId))) ?? idx.name.get(String(s.name || "").toLowerCase());
+        return id === undefined ? null : id;
+      };
       const work = this.cacheById.get(this.selectedId);
       if (!work) return;
       const { meta, species } = work;
@@ -461,9 +477,10 @@
           s.baseId === null || s.baseId === undefined
             ? `<span class="reg-badge-new" title="Nombre válido en POWO (Govaerts, 2026), no registrado en las bases generales del portal; proviene de esta obra regional.">No citada en base</span>`
             : `<span class="muted-text">En bases generales</span>`;
+        const spId = resolverEspecie(s);
         const nameCell =
-          s.baseId !== null && s.baseId !== undefined
-            ? `<button type="button" class="species-link-btn" data-open-species-id="${s.baseId}"><em>${esc(s.name)}</em></button>`
+          spId !== null
+            ? `<button type="button" class="species-link-btn" data-open-species-id="${spId}"><em>${esc(s.name)}</em></button>`
             : `<em>${esc(s.name)}</em>`;
         const powoUrl = api ? api.getPowoUrl({ name: s.name, powoId: s.powoId }) : "#";
 
