@@ -22,7 +22,7 @@ con su texto literal (p. ej. «= Aloe vera», «cultivada», «registro dudoso (
 No interpreta nada más: si el Catálogo no imprime estados o altitud, quedan vacíos.
 
 Uso:
-  python scripts/leer_catalogo_pdf.py <catalogo.pdf> <salida.json>
+  python scripts/leer_catalogo_pdf.py <catalogo.pdf> <salida.json> [--endemicas data-curacion/catalogo_2008_endemicas.csv]
 Requiere pymupdf (pip install pymupdf).
 """
 from __future__ import annotations
@@ -274,10 +274,27 @@ def leer(pdf_path):
     return entradas, excluidos
 
 
+def escribir_endemicas(E, path):
+    """Nombres que el Catálogo da como «Endémica», con familia y página: es lo que usa el
+    pipeline para citar el Catálogo en la nota de endemismo (scripts/notas_endemismo.py)."""
+    import csv
+    filas = sorted({(e["nombre"], e["familia"], e["pagina"]) for e in E if e["endemica"]})
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        f.write("# Entradas que el Nuevo Catálogo (Hokche et al., 2008) da como «Endémica», leídas del PDF "
+                "con scripts/leer_catalogo_pdf.py. pagina = página impresa.\n")
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["nombre", "familia", "pagina"])
+        w.writerows(filas)
+    return len(filas)
+
+
 if __name__ == "__main__":
     if len(sys.argv) < 3:
         sys.exit(__doc__)
     E, X = leer(sys.argv[1])
+    if "--endemicas" in sys.argv:
+        n = escribir_endemicas(E, sys.argv[sys.argv.index("--endemicas") + 1])
+        print(f"endémicas según el Catálogo: {n}")
     with open(sys.argv[2], "w", encoding="utf-8") as f:
         json.dump({"aceptados": E, "excluidos": X}, f, ensure_ascii=False, indent=0)
     print(f"entradas aceptadas: {len(E)} | sin estados: {sum(not e['estados'] and not e['dudosos'] for e in E)}"
