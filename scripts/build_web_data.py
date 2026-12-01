@@ -1013,7 +1013,11 @@ def leer_fuente_excel_principal(ruta_excel):
         binom = extraer_binomio_limpio(row["Especie"], row["Genero "])
         fuera_cat = pd.to_numeric(row.get("PLANTA FUERA DEL CATALOGO", 0), errors="coerce") == 1.0
         end_cat = 1 if pd.to_numeric(row.get("Endemica", 0), errors="coerce") == 1.0 else 0
-        end_lr = 1 if pd.to_numeric(row.get("Endemica LR", 0), errors="coerce") == 1.0 else 0
+        # «Endemica LR» del Excel solo indica que la fila es del Libro Rojo (tiene_lr). El
+        # endemismo del Libro Rojo NO se toma de aquí: sale del «*» de la lista publicada
+        # (scripts/lista_roja_2020.py, regla 7), que es la fuente principal.
+        end_lr_excel = 1 if pd.to_numeric(row.get("Endemica LR", 0), errors="coerce") == 1.0 else 0
+        end_lr = 0
 
         lr_activas = []
         for c in cats_lr_orden:
@@ -1025,7 +1029,7 @@ def leer_fuente_excel_principal(ruta_excel):
                     pass
         lr_code = lr_activas[0] if lr_activas else "NE"
         lr_extra = lr_activas[1:] if len(lr_activas) > 1 else []
-        tiene_lr = bool(fuera_cat or end_lr == 1 or lr_code != "NE")
+        tiene_lr = bool(fuera_cat or end_lr_excel == 1 or lr_code != "NE")
         estados_firmes, estados_dudosos = separar_estados_dudosos(row.get("Estados", ""))
 
         rec = {
@@ -1922,6 +1926,8 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
     validas_csv_rows = []
     bio_counts = Counter()
     vetos_powo_count = 0
+    contradice_endemismo = set()     # ids con veto de POWO, para lista_roja_2020 (regla 7)
+    nativa_ven = {}                  # id -> 1 nativa / 2 introducida en Venezuela (WCVP)
 
     for idx_num, x in enumerate(lista_validas):
         acc_id = x["acc_id"]
@@ -1933,6 +1939,12 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
             and (acc_id not in backbone.ven_endemic_ids)
         )
         vetada_este = False
+        if powo_contradice_endemismo:
+            contradice_endemismo.add(idx_num)
+        if acc_id in backbone.ven_native_ids:
+            nativa_ven[idx_num] = 1
+        elif acc_id in backbone.ven_introduced_ids:
+            nativa_ven[idx_num] = 2
         if powo_contradice_endemismo:
             if x["end_cat_raw"] == 1 or x["end_lr_raw"] == 1:
                 vetos_powo_count += 1
@@ -2113,7 +2125,7 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
 
     # Categoría del Libro Rojo 2020 desde la lista completa publicada (ver regla 4)
     import lista_roja_2020
-    stats_lista_lr = lista_roja_2020.aplicar(payload)
+    stats_lista_lr = lista_roja_2020.aplicar(payload, contradice_endemismo=contradice_endemismo, nativa_ven=nativa_ven)
 
     os.makedirs(os.path.dirname(SALIDA_JSON), exist_ok=True)
     with open(SALIDA_JSON, "w", encoding="utf-8") as f:
