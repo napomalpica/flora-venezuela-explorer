@@ -29,10 +29,17 @@ export const REFS = {
     corta: "Hokche et al. (2008)",
     completa: "Hokche, O., Berry, P. E., & Huber, O. (Eds.). (2008). Nuevo Catálogo de la Flora Vascular de Venezuela. Fundación Instituto Botánico de Venezuela Dr. Tobías Lasser, Caracas. 859 pp.",
   },
+  // WCVP: se citan por separado el artículo metodológico (Govaerts et al., 2021) y la
+  // base de datos de Kew (Govaerts, 2026; DOI 10.34885/egs6-cp24, verificado por el autor).
   wcvp: {
     nombre: "World Checklist of Vascular Plants", sigla: "WCVP",
     corta: "Govaerts et al. (2021)",
     completa: "Govaerts, R., Nic Lughadha, E., Black, N., Turner, R., & Paton, A. (2021). The World Checklist of Vascular Plants, a continuously updated resource for exploring global plant diversity. Scientific Data, 8, 215. https://doi.org/10.1038/s41597-021-00997-6",
+  },
+  wcvpDatos: {
+    nombre: "WCVP: World Checklist of Vascular Plants (base de datos)",
+    corta: "Govaerts (2026)",
+    completa: "Govaerts, R. (ed.) (2026). WCVP: World Checklist of Vascular Plants. Royal Botanic Gardens, Kew. https://doi.org/10.34885/egs6-cp24",
   },
   powo: {
     nombre: "Plants of the World Online", sigla: "POWO",

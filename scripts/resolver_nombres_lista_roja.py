@@ -42,7 +42,8 @@ Reglas (decididas por el autor del proyecto; POWO/WCVP manda):
 
 Salida: data-curacion/equivalencias_lista_roja_2020.csv (una fila por nombre), que
 scripts/lista_roja_2020.py usa como último paso del cruce. Revisable a mano: la
-columna «decision» puede ponerse en «rechazar» para anular una fila.
+columna «decision» puede ponerse en «rechazar» para anular una fila. Al volver a
+ejecutar el script, las decisiones ya escritas se CONSERVAN (por nombre del libro).
 
 Uso:  python scripts/resolver_nombres_lista_roja.py      (requiere acceso a api.gbif.org)
 """
@@ -269,6 +270,13 @@ def main():
             row.update(metodo="sin_resolver", nota=f"{P}«{q}» no está en POWO/WCVP ni hay un nombre parecido en el catálogo.")
         rows.append(row)
         print(f"{row['metodo']:24s} {n}  →  {row['nombre_aceptado_catalogo'] or row['aceptado_wcvp'] or '—'}")
+    # Conservar las decisiones manuales de una ejecución anterior
+    if OUT.exists():
+        with OUT.open(encoding="utf-8") as f:
+            prev = {r["nombre_libro"]: r.get("decision", "") for r in csv.DictReader(l for l in f if not l.startswith("#"))}
+        for row in rows:
+            if prev.get(row["nombre_libro"]):
+                row["decision"] = prev[row["nombre_libro"]]
     with OUT.open("w", encoding="utf-8", newline="") as f:
         f.write(f"# Resuelto con WCVP (Govaerts 2026, DOI 10.15468/6h8ucr) vía api.gbif.org el {date.today().isoformat()}\n")
         w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
