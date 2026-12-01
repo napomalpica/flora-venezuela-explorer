@@ -1,7 +1,7 @@
 import { DB } from "../store.js";
 import { attachSuggest } from "../nav.js";
 import { $, esc, fmt, pct, stackBar, sciName, barList } from "../ui.js";
-import { BIO_COLORS } from "../config.js";
+import { BIO_COLORS, refName } from "../config.js";
 
 export async function render(root) {
   const S = DB.species;
@@ -20,7 +20,7 @@ export async function render(root) {
     <div class="hero-inner">
       <p class="eyebrow">Explorador botánico y geoespacial</p>
       <h1>Plantas vasculares de Venezuela</h1>
-      <p class="lead">${fmt(S.length)} especies aceptadas según la World Checklist of Vascular Plants (Govaerts et al. 2021; POWO 2026), integradas con el Nuevo Catálogo de la Flora Vascular de Venezuela (Hokche et al. 2008), el Libro Rojo de la Flora Venezolana (Huérfano et al. 2020), la Lista Roja de la UICN, ocurrencias georreferenciadas de GBIF y PteridoPortal y bibliografía florística regional.</p>
+      <p class="lead">${fmt(S.length)} especies aceptadas según la ${refName("wcvp")} y ${refName("powo")}, integradas con el ${refName("catalogo")}, el ${refName("libroRojo")}, la Lista Roja de la UICN, ocurrencias georreferenciadas de GBIF y PteridoPortal y bibliografía florística regional.</p>
       <div class="hero-search" role="search">
         <input id="hero-q" type="search" placeholder="Escribe un nombre científico, sinónimo, nombre común, género o familia" autocomplete="off" aria-label="Buscar en la flora" />
         <button id="hero-go" type="button">Buscar</button>
@@ -34,7 +34,7 @@ export async function render(root) {
     <a class="kpi" href="#/especies"><b>${fmt(S.length)}</b><span>especies aceptadas</span></a>
     <a class="kpi" href="#/especies?bio=0"><b>${fmt(bio[0].value)}</b><span>endémicas de Venezuela</span></a>
     <a class="kpi" href="#/familias"><b>${fmt(DB.families.size)}</b><span>familias · ${fmt(DB.genera.size)} géneros</span></a>
-    <a class="kpi" href="#/especies?threat=lr"><b>${fmt(lrT)}</b><span>amenazadas según el Libro Rojo (Huérfano et al. 2020)</span></a>
+    <a class="kpi" href="#/especies?threat=lr"><b>${fmt(lrT)}</b><span>amenazadas según el ${refName("libroRojo")}</span></a>
     <a class="kpi" href="#/especies?threat=iu"><b>${fmt(iuT)}</b><span>amenazadas según la Lista Roja de la UICN</span></a>
     <a class="kpi" href="#/fuentes"><b>${fmt(DB.synonyms.length)}</b><span>sinónimos vinculados</span></a>
   </section>

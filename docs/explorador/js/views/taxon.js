@@ -2,7 +2,7 @@
 // distribución global WCVP, conservación, ecología, bibliografía y sinónimos.
 import { DB, loadJSON, getEvidence, getWcvp, getFichas, getObras, getEcoFlora, getGpsPoints, getPdfCitas, getConservacion } from "../store.js";
 import { evidenceDef, orderedKeys } from "../evidence.js";
-import { STATES, CONS, BASEMAPS, EVIDENCE, REFS, refFull, STATE_LIST_KEYS, EVIDENCE_BY_KEY } from "../config.js";
+import { STATES, CONS, BASEMAPS, EVIDENCE, REFS, refFull, STATE_LIST_KEYS, EVIDENCE_BY_KEY, refName, refIn } from "../config.js";
 import { $, $$, esc, fmt, sciName, consBadge, evBadge, toast, ICONS } from "../ui.js";
 
 let miniMap = null;
@@ -37,7 +37,7 @@ export async function render(root, { args }) {
   const evKeys = orderedKeys(new Set([...matrix.values()].flatMap((o) => Object.keys(o))));
   const states = [...matrix.keys()].sort((a, b) => (STATES[a] || a).localeCompare(STATES[b] || b));
 
-  const endSources = [sp.endCat && "Nuevo Catálogo (Hokche et al. 2008)", sp.endLr && "Libro Rojo (Huérfano et al. 2020)", sp.endPowo && "WCVP (Govaerts et al. 2021)"].filter(Boolean);
+  const endSources = [sp.endCat && `${refName("catalogo")}`, sp.endLr && `${refName("libroRojo")}`, sp.endPowo && `${refName("wcvp")}`].filter(Boolean);
   const powoUrl = sp.powoId ? `https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:${encodeURIComponent(sp.powoId)}` : null;
   const ipniUrl = sp.powoId ? `https://www.ipni.org/n/${encodeURIComponent(sp.powoId)}` : null;
   const gbifUrl = `https://www.gbif.org/species/search?q=${encodeURIComponent(sp.name)}`;
@@ -68,9 +68,9 @@ export async function render(root, { args }) {
       <h1>${sciName(sp.name)} ${W?.a ? `<span class="author">${esc(W.a)}</span>` : ""}</h1>
       ${W?.pub ? `<p class="pub">Publicado por primera vez en <em>${esc(W.pub)}</em>${W.yr ? ` (${esc(W.yr)})` : ""}</p>` : ""}
       <div class="status-line">
-        <span class="pill pill-acc">Nombre aceptado · WCVP (Govaerts et al. 2021)</span>
+        <span class="pill pill-acc">Nombre aceptado · ${refName("wcvp")}</span>
         <span class="pill bio-pill bio-${sp.bio}">${esc(M.bio_statuses[sp.bio])}</span>
-        ${sp.lr !== "NE" ? `<span class="pill-c">Libro Rojo ${consBadge(sp.lr, "Libro Rojo (Huérfano et al. 2020)")}</span>` : ""}
+        ${sp.lr !== "NE" ? `<span class="pill-c">Libro Rojo ${consBadge(sp.lr, `${refName("libroRojo")}`)}</span>` : ""}
         ${sp.iu !== "NE" ? `<span class="pill-c">UICN ${consBadge(sp.iu, "UICN")}</span>` : ""}
       </div>
       ${sp.vern ? `<p class="vern-line">Nombres comunes registrados por la UICN: ${esc(sp.vern)}</p>` : ""}
@@ -106,8 +106,8 @@ export async function render(root, { args }) {
 
       <section id="sec-venezuela" class="t-sec">
         <h2>Distribución en Venezuela</h2>
-        ${!states.length ? `<div class="no-loc"><strong>Sin ubicación precisa en Venezuela.</strong> El taxón está registrado para el país en ${sp.src.map((i) => esc(M.fuentes[i])).join(", ")}, pero ninguna fuente cargada (Nuevo Catálogo de Hokche et al. 2008, GBIF, PteridoPortal ni bibliografía regional) aporta un estado o una coordenada. <a href="#/especies?ubic=no">Ver todas las especies en esta situación</a>.</div>` : ""}
-        <p class="sentence">${states.length ? `Presente en <strong>${fmt(states.length)}</strong> de 24 entidades federales según ${fmt(evKeys.length)} tipo${evKeys.length === 1 ? "" : "s"} de evidencia. Cada columna es un tipo de evidencia distinto y se muestra por separado (p. ej., la coordenada y el estado declarado de un mismo ejemplar de GBIF aparecen en columnas distintas).` : "No hay evidencia estatal desagregada para esta especie."}</p>
+        ${!states.length ? `<div class="no-loc"><strong>Sin ubicación precisa en Venezuela.</strong> El taxón está registrado para el país en ${sp.src.map((i) => esc(M.fuentes[i])).join(", ")}, pero ninguna fuente cargada (${esc(refName("catalogo"))}, GBIF, PteridoPortal ni bibliografía regional) aporta un estado o una coordenada. <a href="#/especies?ubic=no">Ver todas las especies en esta situación</a>.</div>` : ""}
+        <p class="sentence">${states.length ? `Presente en <strong>${fmt(states.length)}</strong> de 24 entidades federales según ${fmt(evKeys.length)} tipo${evKeys.length === 1 ? "" : "s"} de evidencia. Cada columna es un tipo de evidencia distinto y se muestra por separado (p. ej., la coordenada y el estado declarado de un mismo espécimen de GBIF aparecen en columnas distintas).` : "No hay evidencia estatal desagregada para esta especie."}</p>
         ${states.length ? `<div class="table-wrap"><table class="ev-matrix">
           <thead><tr><th>Estado</th>${evKeys.map((k) => { const d = evidenceDef(k); return `<th title="${esc(d.desc)}"><span class="sw" style="background:${d.color}"></span>${esc(d.short)}</th>`; }).join("")}</tr></thead>
           <tbody>${states.map((st) => `<tr><th><a href="#/mapa?area=estado:${st}&q=${encodeURIComponent(sp.name)}">${esc(STATES[st] || st)}</a></th>${evKeys.map((k) => {
@@ -194,7 +194,7 @@ export async function render(root, { args }) {
           <span>Nº de tipos de evidencia por estado:</span>
           <div class="ramp sm">${EV_RAMP.slice(1).map((c, i) => `<span style="background:${c}" title="${i + 1}"></span>`).join("")}</div>
           <div class="ramp-l"><span>1</span><span>${EV_RAMP.length - 1}+</span></div>
-          ${evKeys.some((k) => evidenceDef(k).doubtful) ? `<span class="muted small">Contorno azul discontinuo: el Nuevo Catálogo cita la especie con «?» (registro dudoso); no se cuenta como evidencia.</span>` : ""}
+          ${evKeys.some((k) => evidenceDef(k).doubtful) ? `<span class="muted small">Contorno azul discontinuo: el Nuevo Catálogo de la Flora Vascular de Venezuela cita la especie con «?» (registro dudoso); no se cuenta como evidencia.</span>` : ""}
           <span id="gps-legend" class="muted small"></span>
         </div>
       </div>
@@ -219,7 +219,7 @@ export async function render(root, { args }) {
 // --- Conservación: ficha del Libro Rojo 2020, historia desde 2003 y árboles endémicos 2022.
 // Texto llano; cada dato lleva su fuente y página. Nada se muestra si la fuente no lo trae.
 const catTxt = (c) => (CONS[c] ? `${CONS[c].label.toLowerCase()} (${c})` : c);
-const inText = (k) => REFS[k].corta.replace(/\s*\((.*)\)$/, " $1");   // «Huérfano et al. 2020»
+const inText = refIn;   // «Huérfano et al., 2020» (para «(…, p. 247)»)
 
 function redBookHistory(sp, C) {
   const out = [];
@@ -377,8 +377,8 @@ function obraCite(obras, id) {
 function altitudeBySource(F) {
   const rows = [];
   const fs = F.fuentes || {};
-  if (fs.gbif && (fs.gbif.alt_min != null)) rows.push(["Ejemplares GBIF (elevación declarada)", fs.gbif.alt_min, fs.gbif.alt_max]);
-  if (fs.pterido && (fs.pterido.alt_min != null)) rows.push(["Ejemplares PteridoPortal (elevación declarada)", fs.pterido.alt_min, fs.pterido.alt_max]);
+  if (fs.gbif && (fs.gbif.alt_min != null)) rows.push(["Especímenes GBIF (elevación declarada)", fs.gbif.alt_min, fs.gbif.alt_max]);
+  if (fs.pterido && (fs.pterido.alt_min != null)) rows.push(["Especímenes PteridoPortal (elevación declarada)", fs.pterido.alt_min, fs.pterido.alt_max]);
   for (const r of F.regionales || []) if (r.alt_min != null) rows.push([`Obra regional: ${r.id}`, r.alt_min, r.alt_max]);
   if (!rows.length) return "";
   return `<h3>Altitud por fuente</h3><table class="alt-table"><tbody>${rows.map(([l, a, b]) => `<tr><th>${esc(l)}</th><td>${altText(a, b)}</td></tr>`).join("")}</tbody></table>`;

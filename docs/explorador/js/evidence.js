@@ -104,7 +104,7 @@ export function evidenceDef(key) {
     const raw = (DB.meta.fuentesRaw || [])[i] || name;
     const ref = NATIONAL_SOURCES[raw]?.ref;
     return {
-      key, short: name, label: name,
+      key, short: NATIONAL_SOURCES[raw]?.short || name, label: name,
       color: NATIONAL_SOURCE_COLORS[raw] || FALLBACK_PALETTE[i % FALLBACK_PALETTE.length],
       method: "Fuente con registro del taxón para Venezuela",
       desc: `El taxón figura para Venezuela en: ${name}.${ref ? " Referencia: " + refFull(ref, DB.meta) : ""}`,

@@ -1,6 +1,6 @@
 // Fuentes, definiciones de evidencia y limitaciones conocidas (generado desde config + datos).
 import { DB, getEvidence, loadJSON, getPdfCitas, getObras } from "../store.js";
-import { EVIDENCE, LAYERS, STATES, REFS, refFull } from "../config.js";
+import { EVIDENCE, LAYERS, STATES, REFS, refFull, refIn, refName } from "../config.js";
 import { evidenceDef } from "../evidence.js";
 import { $, $$, esc, fmt, evBadge, downloadCSV, ICONS } from "../ui.js";
 
@@ -26,12 +26,12 @@ export async function render(root) {
     <nav class="toc">${[["taxonomia", "Base taxonómica"], ["evidencias", "Tipos de evidencia"], ["analizador", "Analizador de áreas"], ["fichas", "Descripciones e imágenes"], ["capas", "Capas geográficas"], ["obras", "Obras regionales"], ["referencias", "Referencias"], ["limitaciones", "Limitaciones conocidas"], ["pipeline", "Regenerar los datos"]].map(([id, l]) => `<a href="#" data-to="${id}">${l}</a>`).join("")}</nav>
 
     <section id="taxonomia"><h2>Base taxonómica</h2>
-      <p>El catálogo contiene <strong>${fmt(DB.species.length)}</strong> especies aceptadas y <strong>${fmt(DB.synonyms.length)}</strong> sinónimos vinculados. Todos los nombres se reconciliaron con el World Checklist of Vascular Plants (WCVP; Govaerts et al. 2021), consultable en Plants of the World Online (POWO 2026); los sinónimos apuntan a su nombre aceptado y no duplican conteos.</p>
+      <p>El catálogo contiene <strong>${fmt(DB.species.length)}</strong> especies aceptadas y <strong>${fmt(DB.synonyms.length)}</strong> sinónimos vinculados. Todos los nombres se reconciliaron con el ${refName("wcvp")}, consultable en ${refName("powo")}; los sinónimos apuntan a su nombre aceptado y no duplican conteos.</p>
       <table class="data-table"><thead><tr><th>Fuente nacional (flora.json → meta.fuentes)</th><th>Especies con registro</th></tr></thead><tbody>
         ${M.fuentes.map((f, i) => `<tr><td>${evBadge(evidenceDef(`src${i}`))}</td><td>${fmt(srcCount[i])}</td></tr>`).join("")}
       </tbody></table>
-      <p>Distribución por estado y altitud de referencia: Nuevo Catálogo de la Flora Vascular de Venezuela (Hokche et al. 2008). La altitud del Catálogo se toma de la hoja 1 del Excel base con las reglas de limpieza del pipeline del proyecto.</p>
-      <p>Conservación: Libro Rojo de la Flora Venezolana (Huérfano et al. 2020) y Lista Roja de la UICN (UICN 2026; conjunto de datos con fecha ${esc(M.iucn_version || "no indicada")}). Se presentan siempre por separado. Las referencias completas están en <a href="#" data-to="referencias">Referencias</a>.</p>
+      <p>Distribución por estado y altitud de referencia: ${refName("catalogo")}. La altitud del Catálogo se toma de la hoja 1 del Excel base con las reglas de limpieza del pipeline del proyecto.</p>
+      <p>Conservación: ${refName("libroRojo")} y Lista Roja de la UICN (${refIn("iucn")}; conjunto de datos con fecha ${esc(M.iucn_version || "no indicada")}). Se presentan siempre por separado. Las referencias completas están en <a href="#" data-to="referencias">Referencias</a>.</p>
       <p>La categoría del Libro Rojo se toma de la lista roja completa publicada en el libro (pp. 81-127; ${fmt(M.libro_rojo_lista?.especies_con_categoria_de_la_lista || 0)} especies del catálogo cruzadas por nombre aceptado, sinónimo o equivalencia publicada en el propio libro). Sustituye a la categoría del Excel base del proyecto, que no incluía las categorías LC ni DD y tenía filas desplazadas; los valores descartados y los nombres de la lista que no cruzan con el catálogo están en <code>data-curacion/auditoria_lista_roja_2020.csv</code>.</p>
       <p>Banderas del pipeline: reconciliación WCVP ${M.wcvp_reconciled ? "activa" : "inactiva"}; filtro neotropical GBIF ${M.gbif_neotropical_filter ? "activo" : "inactivo"}; veto de endemismo por POWO ${M.powo_veto_endemismo ? "activo" : "inactivo"}; enriquecimiento de estados por GPS ${M.gps_state_enrichment ? "activo" : "inactivo"}.</p>
     </section>
@@ -49,14 +49,14 @@ export async function render(root) {
       <ol class="plain-ol">
         <li><b>GPS dentro del polígono</b> (GBIF y PteridoPortal por separado).</li>
         <li><b>Bibliografía regional</b>: obras cuya área de estudio se cruza con el polígono; obras sin polígono que cubren un estado del área con altitud compatible; y revisiones taxonómicas nacionales, desactivadas por defecto. Cada obra muestra la razón de su selección y puede activarse o desactivarse.</li>
-        <li><b>Estado completo</b>: si el área cubre ≥ 98 % de un estado, se suman sus registros estatales (Nuevo Catálogo, Hokche et al. 2008, y ejemplares de herbario con estado declarado).</li>
-        <li><b>Potencial según el Nuevo Catálogo</b>: si el área cubre solo parte de un estado, se proyectan las especies que el Catálogo registra en ese estado y cuyo rango de altitud <i>en el propio Catálogo</i> se solapa con el del área. Las que no tienen otro registro en el área quedan como potenciales. Es una lista de referencia, no presencia verificada.</li>
+        <li><b>Estado completo</b>: si el área cubre ≥ 98 % de un estado, se suman sus registros estatales (${refName("catalogo")}, y especímenes de herbario con estado declarado).</li>
+        <li><b>Potencial según el Nuevo Catálogo de la Flora Vascular de Venezuela</b>: si el área cubre solo parte de un estado, se proyectan las especies que el Catálogo registra en ese estado y cuyo rango de altitud <i>en el propio Catálogo</i> se solapa con el del área. Las que no tienen otro registro en el área quedan como potenciales. Es una lista de referencia, no presencia verificada.</li>
       </ol>
       <p class="small muted">Diferencias con el portal original: las fuentes no se fusionan (cada especie conserva todas sus evidencias); el nivel 3 usa la evidencia estatal desagregada en lugar de los estados consolidados; y las obras territoriales solo aportan las especies que la obra cita en estados del área. Las formaciones vegetales se estiman por muestreo regular de puntos.</p>
     </section>
 
     <section id="fichas"><h2>Descripciones e imágenes</h2>
-      <p><b>Descripciones.</b> La columna «Descripción General» del Excel base está vacía. Las descripciones proceden de Plants of the World Online (POWO 2026) y se muestran siempre con la obra original que cita POWO (p. ej., Flora do Brasil). ${descIdx ? `Integradas: ${fmt(descIdx.meta.con_descripcion)} especies con descripción de ${fmt(descIdx.meta.consultadas)} consultadas (${esc(descIdx.meta.generado)}).` : `<span class="note-inline">Aún no se han descargado: ejecute <code>python scripts/descargar_descripciones_powo.py</code>.</span>`}</p>
+      <p><b>Descripciones.</b> La columna «Descripción General» del Excel base está vacía. Las descripciones proceden de ${refName("powo")} y se muestran siempre con la obra original que cita POWO (p. ej., Flora do Brasil). ${descIdx ? `Integradas: ${fmt(descIdx.meta.con_descripcion)} especies con descripción de ${fmt(descIdx.meta.consultadas)} consultadas (${esc(descIdx.meta.generado)}).` : `<span class="note-inline">Aún no se han descargado: ejecute <code>python scripts/descargar_descripciones_powo.py</code>.</span>`}</p>
       <p>Además, para cada especie se indica en qué página del PDF la tratan las monografías, sinopsis y floras venezolanas integradas (${fmt(Object.keys(pdfRes).length)} obras indexadas). Las páginas son las del archivo PDF, no la paginación impresa.</p>
       <p><b>Imágenes.</b> Se consultan en vivo en GBIF al abrir una ficha, solo con licencias Creative Commons, mostrando autor, licencia y enlace al registro original. No se almacenan copias.</p>
     </section>
@@ -84,7 +84,7 @@ export async function render(root) {
         <li><strong>Evidencia del Catálogo en <code>fichas_detalle.json</code>.</strong> En el portal anterior, el bloque <code>cat2008</code> se calculaba como estados consolidados menos los de GBIF/PteridoPortal (o todos, si el resto quedaba vacío), por lo que no reflejaba la distribución original del Catálogo. Este explorador no lo usa: reconstruye la evidencia del Catálogo desde <code>auditoria_taxonomia.csv</code>.</li>
         <li><strong>Bibliografía de formaciones vegetales.</strong> <code>ecosistemas_flora.json</code> guarda la evidencia bibliográfica solo cuando no hay GPS en la misma formación (<code>b_full − g_set</code>). El contador «${esc(evidenceDef("ecob").short)}» es, por tanto, un mínimo.</li>
         <li><strong>Residuo sin desglose.</strong> ${fmt(m.pares_residuo)} pares especie‑estado de la distribución consolidada no se explican por ninguna fuente desagregada (la mayoría en Dependencias Federales). Se muestran con la etiqueta de auditoría.</li>
-        <li><strong>Escala de las evidencias.</strong> El Catálogo, los ejemplares con estado declarado y la mayoría de la bibliografía se refieren a estados. En áreas protegidas y cuencas solo hay evidencia por coordenadas.</li>
+        <li><strong>Escala de las evidencias.</strong> El Catálogo, los especímenes con estado declarado y la mayoría de la bibliografía se refieren a estados. En áreas protegidas y cuencas solo hay evidencia por coordenadas.</li>
         <li><strong>Precisión de coordenadas.</strong> <code>ocurrencias_gps.json</code> redondea a 3 decimales (≈110 m); puntos en el límite entre dos polígonos pueden asignarse a uno u otro.</li>
         <li><strong>Nombres comunes.</strong> Provienen de la UICN y pueden incluir nombres de otros países.</li>
         <li><strong>Especies sin ubicación precisa.</strong> ${fmt(noLoc)} especies están registradas para Venezuela, pero ninguna fuente cargada les asigna un estado o una coordenada. Se listan con el filtro <a href="#/especies?ubic=no">«Sin ubicación precisa»</a>.</li>
