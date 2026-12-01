@@ -21,7 +21,11 @@ Reglas (cero invenciones; todo lo dudoso queda en la auditoría):
      (data-curacion/equivalencias_lista_roja_2020.csv, scripts/resolver_nombres_lista_roja.py):
      sinónimos de WCVP y variantes ortográficas asumidas, siempre con nota.
   3. Si varias entradas de la lista caen en la misma especie aceptada, la categoría es
-     la de mayor riesgo (PRIORIDAD) y las demás van a «lr_extra», igual que el pipeline.
+     la de mayor amenaza (PRIORIDAD) y las demás van a «lr_extra», igual que el pipeline.
+     Si esas entradas tienen categorías distintas, el detalle (nombre evaluado, categoría,
+     página y relación con la especie: misma especie, variedad/subespecie o sinónimo) se
+     guarda en flora.json → meta.libro_rojo_lista.varias_evaluaciones, para explicarlo
+     en la ficha.
   4. Para toda especie cruzada, la lista publicada SUSTITUYE la categoría del Excel base.
   5. Una especie con categoría en el Excel base que NO aparece en la lista publicada pasa a
      NE: el Excel tiene filas desplazadas (p. ej. CR en Drosera cayennensis, cuando el libro
@@ -125,6 +129,7 @@ def aplicar(payload: dict, path: str = LISTA_CSV, audit_path: str = AUDIT_CSV, e
 
     stats = Counter()
     audit = []
+    varias = {}
     asignadas = defaultdict(list)          # id -> [(categoria, nombre_lista, pagina, via)]
     for r in leer_lista(path):
         sp, via = buscar(r["nombre"])
@@ -143,6 +148,11 @@ def aplicar(payload: dict, path: str = LISTA_CSV, audit_path: str = AUDIT_CSV, e
             cats = sorted({c for c, *_ in entradas}, key=lambda c: PRIORIDAD.get(c, 99))
             a[I_LR] = cats[0]
             a[I_LR_EXTRA] = ",".join(cats[1:])
+            if len(cats) > 1:   # evaluaciones con categorías distintas: se guarda el detalle para la ficha
+                base = _k(a[I_NAME])
+                rel = lambda n: "misma" if _k(n) == base else "infra" if _k(INFRA.sub("", n)) == base else "sinonimo"
+                varias[str(a[I_ID])] = sorted(([n, c, int(p), rel(n)] for c, n, p, via in entradas),
+                                              key=lambda e: (PRIORIDAD.get(e[1], 99), e[2]))
             otras = [f"{n} ({c}, p. {p})" for c, n, p, via in entradas if _k(n) != _k(a[I_NAME])]
             nts = [notas[(a[I_ID], n)] for c, n, p, via in entradas if (a[I_ID], n) in notas]
             pags = sorted({p for _, _, p, _ in entradas}, key=int)
@@ -171,6 +181,8 @@ def aplicar(payload: dict, path: str = LISTA_CSV, audit_path: str = AUDIT_CSV, e
     payload.setdefault("meta", {})["libro_rojo_lista"] = {
         "fuente": "data-curacion/libro_rojo_2020_lista_roja.csv (Huérfano et al. 2020, pp. 81-127)",
         **{k: v for k, v in stats.items() if not k.startswith("cambio_")},
+        # id -> [[nombre evaluado, categoría, página, relación: misma | infra | sinonimo]]
+        "varias_evaluaciones": varias,
     }
     return stats
 

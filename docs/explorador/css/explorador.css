@@ -604,3 +604,5 @@ body[data-route="mapa"] { overflow: hidden; }
 .ana-menu .ana-step h4 { color: var(--ink); margin-top: 0; }
 .ana-menu .form-list label { flex-direction: row; align-items: baseline; gap: 6px; }
 .ana-menu .ter-alt label { display: inline-flex; flex-direction: row; align-items: center; gap: 6px; }
+.multi-eval p { margin: 0 0 4px; }
+.multi-eval ul { margin: 2px 0 6px; padding-left: 18px; font-size: 12.5px; }
