@@ -101,7 +101,7 @@ Hace falta un servidor local porque los navegadores bloquean la carga de datos d
    | `data-iucn/iucn-latest.zip` | Descarga de la Lista Roja de la UICN |
    | `data-fuentes/gbif_venezuela.zip` | Descarga de GBIF en formato *Simple occurrence data* |
    | `.zip` Darwin Core de PteridoPortal (se pasa con `--zip`) | PteridoPortal |
-   | `data-fuentes/Base de datos, Plantas vasculares VE.xlsx` | _Base de partida: origen por documentar_ |
+   | `data-fuentes/Base de datos, Plantas vasculares VE.xlsx` | Transcripción manual del *Nuevo Catálogo de la Flora Vascular de Venezuela* (Hokche et al., 2008), hecha por el autor del proyecto entre 2015 y 2020. Puede contener errores de transcripción: los hallados al cotejarla con el PDF del Catálogo se corrigen en `data-curacion/correcciones_catalogo.csv`, con la página de cada corrección. |
    | `data-fuentes/gis/` | Capas de formaciones vegetales, áreas protegidas y cuencas (Geoportal de Provita) |
 
 3. Ejecutar el orquestador:
