@@ -133,7 +133,7 @@ export async function render(root, { args }) {
             <h3>Libro Rojo de la Flora Venezolana</h3>
             ${CONS[sp.lr]?.noCode ? `<p class="cons-none">${esc(CONS[sp.lr].label)}</p>` : `<div class="cons-big" style="--c:${CONS[sp.lr]?.color}">${esc(sp.lr)}</div>
             <p>${esc(CONS[sp.lr]?.label || sp.lr)}</p>`}
-            ${sp.lrExtra ? `<p class="muted">Categoría adicional: ${esc(sp.lrExtra)}</p>` : ""}
+            ${multiEval(sp) || (sp.lrExtra ? `<p class="muted">Categoría adicional: ${esc(sp.lrExtra)}</p>` : "")}
             ${sp.lrTrace ? `<p class="muted">${esc(sp.lrTrace)}</p>` : ""}
             ${redBookHistory(sp, C)}
             <p class="cite">${esc(REFS.libroRojo.completa)}</p>
@@ -220,6 +220,23 @@ export async function render(root, { args }) {
 // Texto llano; cada dato lleva su fuente y página. Nada se muestra si la fuente no lo trae.
 const catTxt = (c) => (CONS[c] ? `${CONS[c].label.toLowerCase()} (${c})` : c);
 const inText = refIn;   // «Huérfano et al., 2020» (para «(…, p. 247)»)
+
+// Especie evaluada en el Libro Rojo bajo varios nombres con categorías distintas
+// (flora.json → meta.libro_rojo_lista.varias_evaluaciones, escrito por lista_roja_2020.py).
+// Se usa la categoría de mayor amenaza y se explica el porqué.
+function multiEval(sp) {
+  const ev = DB.meta.libro_rojo_lista?.varias_evaluaciones?.[String(sp.id)];
+  if (!ev?.length) return "";
+  const kinds = new Set(ev.map((e) => e[3]));
+  const why = [kinds.has("sinonimo") && "con nombres que POWO considera sinónimos de esta especie",
+    kinds.has("infra") && "como variedades o subespecies distintas"].filter(Boolean).join(" y ");
+  const rel = (n, k) => (k === "sinonimo" ? " (sinónimo en POWO)" : k === "infra" ? (/ subsp\. /.test(n) ? " (subespecie)" : / var\. /.test(n) ? " (variedad)" : / f\. /.test(n) ? " (forma)" : "") : "");
+  return `<div class="note multi-eval">
+    <p><b>Esta especie tiene más de una evaluación en el Libro Rojo.</b> El libro la evaluó por separado ${why}, con categorías distintas:</p>
+    <ul>${ev.map(([n, c, p, k]) => `<li>${sciName(n)}${rel(n, k)}: ${esc(catTxt(c))}, p. ${p}</li>`).join("")}</ul>
+    <p>Aquí se usa la de mayor amenaza: <b>${esc(catTxt(sp.lr))}</b> (${esc(inText("libroRojo"))}).</p>
+  </div>`;
+}
 
 function redBookHistory(sp, C) {
   const out = [];
