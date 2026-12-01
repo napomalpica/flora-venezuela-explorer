@@ -271,6 +271,12 @@ def proponer_correcciones(propuestas, filas, correcciones):
             endem = str(info["endemica"])
         solo_familia = campos_h == {"familia"}
         previa = correcciones.get(fila)
+        if previa and MARCA_AUTO not in (previa.get("verificacion") or ""):
+            # corrección MANUAL del autor: nunca se reescribe; solo se le añade la familia clara
+            if "familia" in campos_h:
+                por_id[previa["id"]]["familia_corregida"] = info["familia"]
+                n += 1
+            continue
         r = por_id.get(previa["id"]) if previa else auto_por_fila.get(fila)
         if r is not None and r.get("aplicar") != "si":
             r["aplicar"] = "si"
@@ -562,6 +568,7 @@ def main():
             "errata_libro": any(x.get("siglas_raras") or x.get("dc") or x.get("alt_rara") for x in ents),
             "entrada_repetida": len(por_nombre[clave]) > 1, "errata_nombre": errata,
             "familia": fam_c, "familia_powo": fam_p, "familia_excel": fam_x,
+            "corr_manual": cid if (corr and MARCA_AUTO not in (corr.get("verificacion") or "")) else "",
         }
         notas = [f"el libro imprime siglas inexistentes: {' '.join(x['siglas_raras'])} ({x['nombre']})" for x in ents if x.get("siglas_raras")]
         notas += [f"el libro imprime «DC» (errata por DF) en {x['nombre']}" for x in ents if x.get("dc")]
@@ -694,6 +701,8 @@ def main():
                 m.append("varias filas del Excel corresponden a esta misma entrada del Catálogo")
             if info["errata_nombre"] and any(h["campo"] != "nombre" for h in datos):
                 m.append("el nombre del Excel no es idéntico al del Catálogo y además difieren los datos")
+            if info["corr_manual"] and any(h["campo"] != "nombre" for h in datos):
+                m.append(f"difiere de tu corrección manual {info['corr_manual']}: decide tú (no se cambia sola)")
             # la familia se decide aparte: POWO manda, el Catálogo es la fuente de la transcripción
             if fams and not info["familia_powo"]:
                 mf.append("familia: el nombre no cruza con POWO, no se puede confirmar cuál es la correcta")

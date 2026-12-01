@@ -12,7 +12,8 @@
 //       las claves estatales (cat, catQ, hg, hp, res) son exactamente las de
 //       evidencia.json para ese estado y «pot» no se proyecta desde él.
 //   R2  Polígono parcial o recorte altitudinal: «pot» = especies con «cat» en un
-//       estado parcial, catAlt solapado con el DEM del área y no cultivadas,
+//       estado parcial, catAlt (o, si falta, la altitud de respaldo altRef) solapado
+//       con el DEM del área y no cultivadas,
 //       MENOS toda especie con alguna evidencia de presencia (config.presence).
 //   R3  Fuentes separadas: cada clave bibliográfica sale solo de sus obras;
 //       los contadores de cada filtro (cualquiera / exclusivamente) coinciden
@@ -86,8 +87,9 @@ async function runCase(name, items, recorte = {}, { enableRev = false } = {}) {
   const expPot = new Set();
   for (const st of partial) for (const [sid, e] of Object.entries(RAW)) {
     const id = Number(sid);
-    if (!(e.cat || []).includes(st) || !e.catAlt || FLORA.get(id)?.[23] === 3) continue;
-    if (!(e.catAlt[1] >= rep.demMin && e.catAlt[0] <= rep.demMax)) continue;
+    const alt = e.catAlt || (e.altRef ? e.altRef.slice(0, 2) : null);
+    if (!(e.cat || []).includes(st) || !alt || FLORA.get(id)?.[23] === 3) continue;
+    if (!(alt[1] >= rep.demMin && alt[0] <= rep.demMax)) continue;
     const r = m.get(id);
     if (r && [...r.keys].some((k) => presence.has(k))) continue;
     expPot.add(id);

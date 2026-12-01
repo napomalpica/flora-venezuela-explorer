@@ -285,6 +285,14 @@ const isRevision = (m) => {
   return /^(revisi[oó]n|taxonom[ií]a|la familia|el g[eé]nero|contribuciones al estudio sistem[aá]tico|primer reporte|novedades taxon[oó]micas|notas sobre la naturalizaci[oó]n|sinopsis|especies venezolanas del g[eé]nero)/.test(tit);
 };
 
+/** Rango de altitud para el «Potencial»: el del Catálogo (catAlt) o, si falta, el de
+ *  respaldo (altRef = [mín, máx, «gbif»|«reg», obras?]). null si no hay ninguno. */
+export function altitudPotencial(E) {
+  if (E?.catAlt) return E.catAlt;
+  if (E?.altRef) return [E.altRef[0], E.altRef[1]];
+  return null;
+}
+
 export function altCompatible(sp, demMin, demMax, includeNoAlt) {
   const hasMin = sp.altMin != null, hasMax = sp.altMax != null;
   if (!hasMin && !hasMax) return includeNoAlt;
@@ -581,19 +589,23 @@ export async function evidenceFromReport(rep, { disabledWorks = new Set(), inclu
   // Nivel 4: proyección según el NUEVO CATÁLOGO (2008). Especies que el Catálogo
   // registra (clave «cat», no la distribución consolidada) en un estado cubierto
   // solo en parte y cuyo rango de altitud EN EL CATÁLOGO (catAlt) se solapa con el
-  // del área. Solo reciben «pot» las que no tienen ninguna evidencia de presencia
+  // del área. Si el Catálogo no da altitud, se usa la de RESPALDO (altRef: GBIF o
+  // bibliografía regional, con su fuente; decisión del autor, 2026-12-01).
+  // Solo reciben «pot» las que no tienen ninguna evidencia de presencia
   // en el área (PRESENCE_KEYS: GPS, bibliografía aplicable, estado completo).
   const partial = rep.states.map((s) => s.s).filter((s) => !rep.fullStates.includes(s));
-  const projected = new Set(), byState = {};
+  const projected = new Set(), byState = {}, conRespaldo = new Set();
   for (const st of partial) {
     byState[st] = new Set();
     for (const [sp, r0] of ev.byState.get(st) || []) {
       if (!r0.keys.has("cat")) continue;
       const s = DB.byId.get(sp);
       if (!s || s.bio === 3) continue;   // cultivadas: no se proyectan
-      const ca = ev.raw.species[String(sp)]?.catAlt;
+      const E = ev.raw.species[String(sp)];
+      const ca = altitudPotencial(E);
       const altOk = ca ? ca[1] >= rep.demMin && ca[0] <= rep.demMax : includeNoAlt;
       if (!altOk) continue;
+      if (!E?.catAlt && E?.altRef) conRespaldo.add(sp);
       byState[st].add(sp);
       projected.add(sp);
     }
@@ -603,6 +615,6 @@ export async function evidenceFromReport(rep, { disabledWorks = new Set(), inclu
     if (r && PRESENCE_KEYS.some((k) => r.keys.has(k))) continue;
     rec(sp).keys.add("pot");
   }
-  rep.proj = { states: partial, byState, ids: projected, includeNoAlt };
+  rep.proj = { states: partial, byState, ids: projected, includeNoAlt, conRespaldo };
   return out;
 }

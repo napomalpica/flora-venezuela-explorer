@@ -223,7 +223,7 @@ export function createAnalyzer(ctx) {
         ${sum ? refineHTML(z, sum) : ""}
         <button type="button" class="btn-primary block" id="ana-go" ${z.items.length ? "" : "disabled"}>Analizar esta zona</button>
         <details class="method"><summary>Opciones avanzadas y método</summary>
-          <label class="chk"><input type="checkbox" id="ana-noalt" ${S.includeNoAlt ? "checked" : ""}/> Incluir en «potencial» las especies sin altitud en el Catálogo</label>
+          <label class="chk"><input type="checkbox" id="ana-noalt" ${S.includeNoAlt ? "checked" : ""}/> Incluir en «potencial» las especies sin altitud (ni del Catálogo ni de respaldo)</label>
           ${methodHTML()}</details>
       </div>`;
   }

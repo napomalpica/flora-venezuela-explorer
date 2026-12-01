@@ -87,7 +87,7 @@ import re
 import time
 import unicodedata
 import zipfile
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -510,6 +510,8 @@ def build_evidence(states_full, flora, fichas, points):
     log(f"   residuo (estados de flora.json sin fuente desagregada): {res_pairs} pares especie-estado")
 
     out = {}
+    fichas_sp = (fichas or {}).get("species", {})
+    n_ref = Counter()
     for sp, e in ev.items():
         o = {}
         e["catQ"] -= e["cat"]  # si otra fila del Catálogo lo da como firme, prevalece la firme
@@ -523,6 +525,11 @@ def build_evidence(states_full, flora, fichas, points):
             o["reg"] = e["reg"]
         if sp in cat_alt:
             o["catAlt"] = cat_alt[sp]
+        elif o.get("cat"):
+            ref = altitud_respaldo(fichas_sp.get(str(sp)) or {})
+            if ref:
+                o["altRef"] = ref
+                n_ref[ref[2]] += 1
         if o:
             out[str(sp)] = o
     meta = {
@@ -543,9 +550,31 @@ def build_evidence(states_full, flora, fichas, points):
             "arb": "data-fuentes/listas_rojas/arboles_endemicos_provita_bgci_2022.csv (Provita & BGCI 2022, GBIF)",
             "res": "docs/data/flora.json campo 15 menos todas las anteriores",
             "catAlt": "Excel base (Hoja1, Altitud min/max) con la limpieza de build_web_data.py",
+            "altRef": ("Altitud de RESPALDO solo para especies con estados del Catálogo y sin altitud del "
+                       "Catálogo: [mín, máx, «gbif»] (rango GBIF validado contra el DEM, fichas_detalle.json) o "
+                       "[mín, máx, «reg», [obras]] (bibliografía regional). Nunca sustituye a catAlt."),
         },
+        "altitud_respaldo": dict(n_ref),
     }
+    log(f"   altitud de respaldo (sin altitud del Catálogo): {dict(n_ref)}")
     dump_json({"meta": meta, "species": out}, OUT / "evidencia.json")
+
+
+def altitud_respaldo(ficha):
+    """Altitud de respaldo (decisión del autor, 2026-12-01) para una especie que el Catálogo
+    cita en algún estado pero sin altitud: primero GBIF (rango ya validado contra el DEM en
+    procesar_gbif.py), si no la bibliografía regional (envolvente de sus obras). Se guarda
+    con su fuente para mostrarla siempre como tal; nunca se mezcla con catAlt."""
+    g = (ficha.get("fuentes") or {}).get("gbif") or {}
+    a0, a1 = g.get("alt_min"), g.get("alt_max")
+    if a0 is not None or a1 is not None:
+        a0, a1 = (a0 if a0 is not None else a1), (a1 if a1 is not None else a0)
+        return [int(a0), int(a1), "gbif"]
+    obras = [r for r in ficha.get("regionales") or [] if r.get("alt_min") is not None or r.get("alt_max") is not None]
+    if obras:
+        vals = [v for r in obras for v in (r.get("alt_min"), r.get("alt_max")) if v is not None]
+        return [int(min(vals)), int(max(vals)), "reg", sorted({r["id"] for r in obras})]
+    return None
 
 
 # ---------------------------------------------------------------------------
