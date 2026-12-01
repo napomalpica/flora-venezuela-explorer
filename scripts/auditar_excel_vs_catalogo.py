@@ -28,7 +28,11 @@ Criterios (los mismos que sigue el propio Excel en la mayoría de los casos):
   - Libro Rojo: el Excel solo tenía columnas EX a NT; que le falten LC o DD no es un error.
 
 Uso:
-  python scripts/auditar_excel_vs_catalogo.py <catalogo.pdf | entradas.json> [excel.xlsx]
+  python scripts/auditar_excel_vs_catalogo.py <catalogo.pdf | entradas.json> [excel.xlsx] [--proponer] [--con-libro-rojo]
+    --proponer        escribe en data-curacion/correcciones_catalogo.csv las correcciones CLARAS
+                      (decisión del autor, 2026-12-01: corregir con el Catálogo lo claro y dejarle lo dudoso)
+    --con-libro-rojo  incluye en la revisión las columnas del Libro Rojo del Excel (solo informativo:
+                      la web usa la lista publicada)
   (por defecto, el Excel en data-fuentes/Base de datos, Plantas vasculares VE.xlsx)
 """
 from __future__ import annotations
@@ -144,6 +148,8 @@ def leer_excel(path):
         gen = "" if pd.isna(r.get("Genero ")) else str(r.get("Genero ")).strip()
         filas.append({
             "fila": i + 2, "familia": "" if pd.isna(r["Familia"]) else str(r["Familia"]).strip(),
+            "estados_crudos": None if pd.isna(r["Estados"]) else r["Estados"],
+            "alt_crudo": (_num(r["Altitud min"]), _num(r["Altitud max"])),
             "genero": gen, "especie": esp, "estados": r["Estados"],
             "alt_min": _num(r["Altitud min"]), "alt_max": _num(r["Altitud max"]),
             "endemica": r["Endemica"], "endemica_lr": r["Endemica LR"],
@@ -200,11 +206,81 @@ def cargar_lista_lr():
     return por_nombre, por_aceptado, aceptado_de
 
 
+CAMPOS_CORREGIBLES = {"estados", "altitud", "endemismo", "celda", "nombre"}
+# hallazgos que por sí solos impiden corregir automáticamente (el autor decide)
+MOTIVO_DUDA = {
+    "catalogo_sin_estados": "el Catálogo no imprime estados para esta entrada",
+    "altitud_sin_catalogo": "el Catálogo no imprime altitud para esta entrada",
+    "nombre_excluido_en_catalogo": "el Catálogo solo cita el nombre entre los excluidos",
+    "nombre_es_sinonimo_en_catalogo": "el Catálogo trata el nombre como sinónimo de otra especie",
+    "nombre_no_hallado": "el nombre no está en el Catálogo",
+}
+CORR_CSV = CUR / "correcciones_catalogo.csv"
+
+
+def proponer_correcciones(propuestas, filas, correcciones):
+    """Escribe en correcciones_catalogo.csv una corrección por fila clara, con los estados,
+    la altitud y el endemismo que da el Catálogo. Si la fila ya tenía corrección, la actualiza
+    (mismo id). Devuelve el nº de filas escritas."""
+    with CORR_CSV.open(encoding="utf-8-sig", newline="") as fh:
+        rd = csv.DictReader(fh)
+        campos = list(rd.fieldnames)
+        filas_csv = list(rd)
+    if "endemica_corregida" not in campos:
+        campos.insert(campos.index("nombre_corregido"), "endemica_corregida")
+    por_id = {r["id"]: r for r in filas_csv}
+    sig = max(int(r["id"][1:]) for r in filas_csv if re.fullmatch(r"C\d+", r["id"])) + 1
+    excel = {f["fila"]: f for f in filas}
+    n = 0
+    for fila, (info, hs) in sorted(propuestas.items()):
+        if not hs:
+            continue
+        f = excel[fila]
+        tipos = sorted({h["tipo"] for h in hs}, key=lambda t: ORDEN[t])
+        campos_h = {h["campo"] for h in hs}
+        alt_min = alt_max = endem = ""
+        if campos_h & {"altitud", "celda"}:
+            alt_min, alt_max = (str(info["alt"][0]), str(info["alt"][1])) if info["alt"] else ("vacio", "vacio")
+        if "endemismo" in campos_h or any(h["tipo"] == "celda_corrida" for h in hs):
+            endem = str(info["endemica"])
+        previa = correcciones.get(fila)
+        r = por_id.get(previa["id"]) if previa else None
+        if r is None:
+            r = {k: "" for k in campos}
+            r.update(id=f"C{sig:03d}", accion="corregir", aplicar="si", fila_excel=str(fila), especie_excel=f["especie"],
+                     estados_excel_actual=" ".join(str(f["estados_crudos"]).split()) if f["estados_crudos"] is not None else "",
+                     alt_excel_actual=f"{f['alt_crudo'][0] if f['alt_crudo'][0] is not None else ''}–{f['alt_crudo'][1] if f['alt_crudo'][1] is not None else ''}")
+            sig += 1
+            filas_csv.append(r)
+            por_id[r["id"]] = r
+        else:
+            r["nota"] = (r.get("nota") or "") + " Actualizada con la lectura completa del PDF."
+        r.update(tipo_error=" ".join(tipos), estados_corregidos=" ".join(info["estados"]),
+                 estados_dudosos=" ".join(info["dudosos"]), pagina_catalogo=str(info["pagina"]),
+                 texto_catalogo=info["texto"],
+                 verificacion=(f"Cotejado con el texto del Nuevo Catálogo ({CAT}), p. {info['pagina']}, leído del PDF con "
+                               "scripts/leer_catalogo_pdf.py; corrección clara aplicada por decisión del autor (2026-12-01)."))
+        if alt_min:
+            r["alt_min_corregida"], r["alt_max_corregida"] = alt_min, alt_max
+        if endem:
+            r["endemica_corregida"] = endem
+        if not previa:
+            r["nota"] = "; ".join(EXPLICA[t] for t in tipos)
+        n += 1
+    with CORR_CSV.open("w", encoding="utf-8-sig", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=campos, lineterminator="\n")
+        w.writeheader()
+        for r in filas_csv:
+            w.writerow({k: r.get(k, "") for k in campos})
+    return n
+
+
 def main():
-    if len(sys.argv) < 2:
+    pos = [x for x in sys.argv[1:] if not x.startswith("--")]
+    if not pos:
         sys.exit(__doc__)
-    src = Path(sys.argv[1])
-    excel = Path(sys.argv[2]) if len(sys.argv) > 2 else EXCEL
+    src = Path(pos[0])
+    excel = Path(pos[1]) if len(pos) > 1 else EXCEL
     if src.suffix.lower() == ".pdf":
         from leer_catalogo_pdf import leer
         E, X = leer(str(src))
@@ -289,9 +365,23 @@ def main():
             "texto_fuente": texto,
         })
 
+    pdfinfo = {}                  # fila -> lo que dice el Catálogo (para proponer la corrección)
     for n, f in enumerate(filas):
         corr = correcciones.get(f["fila"])
         cid = corr["id"] if corr else ""
+        # valores efectivos: los del Excel con la corrección revisada ya aplicada (igual que
+        # _aplicar_correccion de build_web_data.py)
+        estados_ef = f["estados"]
+        if corr and corr["accion"] == "corregir":
+            estados_ef = " ".join(corr["estados_corregidos"].split() + [d + "?" for d in corr["estados_dudosos"].split()])
+            for campo, k in (("alt_min_corregida", "alt_min"), ("alt_max_corregida", "alt_max")):
+                v = (corr.get(campo) or "").strip().lower()
+                if v == "vacio":
+                    f[k] = None
+                elif v:
+                    f[k] = int(v)
+            if (corr.get("endemica_corregida") or "").strip() in ("0", "1"):
+                f["endemica"] = int(corr["endemica_corregida"])
 
         # ---------- celdas imposibles (lo que build_web_data.py hoy «parchea») ----------
         end = f["endemica"]
@@ -347,9 +437,7 @@ def main():
             continue          # filas del Libro Rojo que no están en el Catálogo
 
         # ---------- nombre ----------
-        a, ad, raros = _siglas(f["estados"])
-        if corr and corr["accion"] == "corregir" and corr["estados_corregidos"].strip():
-            a, ad = set(corr["estados_corregidos"].split()), set(corr["estados_dudosos"].split())
+        a, ad, raros = _siglas(estados_ef)
         if raros:
             hallazgo(f, "sigla_no_valida", str(f["estados"]), nota=f"no son siglas: {' '.join(raros)}", corr=cid)
         clave, errata = buscar(f)
@@ -387,6 +475,19 @@ def main():
             b |= set(x["estados"]); bd |= set(x["dudosos"])
         b = {"DF" if s == "DC" else s for s in b}
         bd = {"DF" if s == "DC" else s for s in bd} - b
+        con_alt = [x for x in ents if x.get("alt_min") is not None]
+        if agregado and not any(x["endemica"] for x in por_nombre[clave]):
+            _ends = [x["endemica"] for x in hijos[clave] if x["estados"] or x["dudosos"] or x.get("alt_min") is not None]
+            ec_fila = 1 if _ends and all(_ends) else 0
+        else:
+            ec_fila = 1 if any(x["endemica"] for x in por_nombre[clave]) else 0
+        pdfinfo[f["fila"]] = {
+            "clave": clave, "estados": sorted(b), "dudosos": sorted(bd),
+            "alt": (min(x["alt_min"] for x in con_alt), max(x["alt_max"] for x in con_alt)) if con_alt else None,
+            "endemica": ec_fila, "pagina": e0["pagina"], "nombre": e0["nombre"], "texto": texto_cat,
+            "errata_libro": any(x.get("siglas_raras") or x.get("dc") or x.get("alt_rara") for x in ents),
+            "entrada_repetida": len(por_nombre[clave]) > 1, "errata_nombre": errata,
+        }
         notas = [f"el libro imprime siglas inexistentes: {' '.join(x['siglas_raras'])} ({x['nombre']})" for x in ents if x.get("siglas_raras")]
         notas += [f"el libro imprime «DC» (errata por DF) en {x['nombre']}" for x in ents if x.get("dc")]
         if agregado:
@@ -430,9 +531,6 @@ def main():
 
         # ---------- altitud ----------
         xmin, xmax = f["alt_min"], f["alt_max"]
-        if corr and corr["accion"] == "corregir" and (corr["alt_min_corregida"] or corr["alt_max_corregida"]):
-            xmin = None if corr["alt_min_corregida"] == "vacio" else int(corr["alt_min_corregida"] or xmin or 0)
-            xmax = None if corr["alt_max_corregida"] == "vacio" else int(corr["alt_max_corregida"] or xmax or 0)
         if not (isinstance(xmin, str) or isinstance(xmax, str)):
             if isinstance(xmin, int) and isinstance(xmax, int) and xmin > xmax:
                 xmin, xmax = xmax, xmin     # ya listado como altitud_invertida
@@ -488,6 +586,56 @@ def main():
                 hallazgo(f, "endemica_solo_variedad", "1", "solo alguna variedad", CAT, e0["pagina"], e0["nombre"], texto=texto_cat)
             else:
                 c["coherente: endemismo"] += 1
+
+    # ---------- ¿corrección clara o dudosa? (decisión del autor: corregir con el Catálogo
+    # todo lo claro y dejarle solo lo dudoso) ----------
+    por_fila = defaultdict(list)
+    for h in salida:
+        por_fila[h["fila_excel"]].append(h)
+    filas_por_clave = Counter(i["clave"] for i in pdfinfo.values())
+    motivos, propuestas = {}, {}
+    for fila, hs in por_fila.items():
+        datos = [h for h in hs if h["campo"] in CAMPOS_CORREGIBLES]
+        if not datos:
+            continue
+        info = pdfinfo.get(fila)
+        m = []
+        if info is None:
+            m.append("el nombre no se encuentra como entrada aceptada del Catálogo")
+        else:
+            m += [MOTIVO_DUDA[h["tipo"]] for h in datos if h["tipo"] in MOTIVO_DUDA]
+            if any(h["tipo"] == "sigla_no_valida" for h in datos) and not (info["estados"] or info["dudosos"]):
+                m.append("la celda Estados del Excel tiene texto que no es una sigla y el Catálogo no imprime estados")
+            if info["errata_libro"]:
+                m.append("el propio Catálogo tiene una errata en esta entrada (sigla inexistente, «DC» o altitud imposible)")
+            if info["entrada_repetida"]:
+                m.append("el nombre aparece dos veces como entrada del Catálogo")
+            if filas_por_clave[info["clave"]] > 1:
+                m.append("varias filas del Excel corresponden a esta misma entrada del Catálogo")
+            if info["errata_nombre"] and any(h["campo"] != "nombre" for h in datos):
+                m.append("el nombre del Excel no es idéntico al del Catálogo y además difieren los datos")
+        corregibles = [h for h in datos if h["campo"] != "nombre"]
+        if m:
+            motivos[fila] = "; ".join(dict.fromkeys(m))
+        elif corregibles:
+            propuestas[fila] = (info, corregibles)
+    for h in salida:
+        h["motivo_revision"] = (motivos.get(h["fila_excel"]) or
+                                ("informativo: la web ya no usa esta columna del Excel (usa la lista publicada)"
+                                 if h["campo"] in ("libro_rojo", "endemica_lr") else
+                                 "errata de nombre: la web ya la resuelve con POWO/WCVP; corrígela en el Excel si quieres"
+                                 if h["tipo"] == "errata_nombre_excel" else ""))
+    if "--proponer" in sys.argv:
+        n = proponer_correcciones(propuestas, filas, correcciones)
+        print(f"Correcciones claras escritas en data-curacion/correcciones_catalogo.csv: {n} filas del Excel")
+        print("Vuelve a ejecutar el script sin --proponer para ver solo lo que queda por revisar.")
+        return
+    # la revisión deja solo lo que necesita al autor (lo claro ya está en correcciones_catalogo.csv)
+    salida = [h for h in salida if h["fila_excel"] not in propuestas or h["campo"] not in CAMPOS_CORREGIBLES]
+    if "--con-libro-rojo" not in sys.argv:
+        salida = [h for h in salida if h["campo"] not in ("libro_rojo", "endemica_lr")]
+    c = Counter(f"{h['campo']}: {h['tipo']}" for h in salida) + Counter({k: v for k, v in c.items() if k.startswith("coherente")})
+    c["pendiente: corrección clara aún no escrita (usa --proponer)"] = len(propuestas)
 
     salida.sort(key=lambda s: (ORDEN[s["tipo"]], s["fila_excel"]))
     campos = list(salida[0]) + ["decision", "nota_autor"]
