@@ -621,9 +621,10 @@ function evidenceWidget(ev, baseN, selN) {
   const sumBars = ev.present.reduce((a, k) => a + ev.count[k], 0);
   const rows = ev.present.map((k) => {
     const d = evidenceDef(k);
-    const sub = [`solo esta: ${fmt(ev.only[k] || 0)}`];
-    if (ev.records[k]) sub.push(`${fmt(ev.records[k])} reg.`);
-    return { key: k, label: d.short + (d.partial ? "" : ""), value: ev.count[k], color: d.color, sub: sub.join(" · "), labelHtml: `<span title="${esc(d.desc)}">${esc(d.label)}</span>${d.audit ? ' <em class="tag-audit">auditoría</em>' : ""}${d.inferred ? ' <em class="tag-audit">inferencia</em>' : ""}${d.partial ? ' <em class="tag-audit">parcial</em>' : ""}` };
+    const n1 = ev.only[k] || 0;
+    const sub = [`${fmt(n1)} ${n1 === 1 ? "solo tiene" : "solo tienen"} esta fuente`];
+    if (ev.records[k]) sub.push(`${fmt(ev.records[k])} registros`);
+    return { key: k, label: d.short + (d.partial ? "" : ""), value: ev.count[k], unit: ev.count[k] === 1 ? "planta" : "plantas", color: d.color, sub: sub.join(" · "), labelHtml: `<span title="${esc(d.desc)}">${esc(d.label)}</span>${d.audit ? ' <em class="tag-audit">auditoría</em>' : ""}${d.inferred ? ' <em class="tag-audit">inferencia</em>' : ""}${d.partial ? ' <em class="tag-audit">parcial</em>' : ""}` };
   });
   // Partición exacta por clase de presencia (config.js → presence): suma = baseN.
   const byClass = {};
@@ -640,7 +641,8 @@ function evidenceWidget(ev, baseN, selN) {
   const body = `
     ${S.area.type === "custom"
       ? `<p class="sentence">En <strong>${esc(S.area.name)}</strong> hay <strong>${fmt(baseN)}</strong> especies de plantas${filterSentence()}: <strong>${nC("area")}</strong> documentadas dentro del área, <strong>${nC("territorio")}</strong> citadas solo en obras del estado o la región (sin localidad en el área)${byClass.dudoso ? `, <strong>${nC("dudoso")}</strong> solo con registro dudoso del Catálogo` : ""} y <strong>${nC("potencial")}</strong> potenciales según el Nuevo Catálogo, que no son presencia.</p>`
-      : `<p class="sentence">En <strong>${esc(S.area.name)}</strong> hay <strong>${fmt(baseN)}</strong> especies${filterSentence()} con al menos una evidencia de presencia; <strong>${fmt(ev.multi)}</strong> (${pct(ev.multi, baseN)}) tienen más de un tipo de evidencia.</p>`}
+      : `<p class="sentence">En <strong>${esc(S.area.name)}</strong> hay <strong>${fmt(baseN)}</strong> plantas (especies)${filterSentence()} registradas por al menos una fuente; <strong>${fmt(ev.multi)}</strong> (${pct(ev.multi, baseN)}) aparecen en más de una fuente.</p>`}
+    <p class="muted small">Cada barra indica cuántas plantas registra esa fuente en el área. Debajo, cuántas de ellas aparecen <b>solo</b> en esa fuente y en ninguna otra.</p>
     ${barList(rows, { clickable: true, active: S.evSel, max: baseN })}
     <div class="ev-foot">
       ${modes}
@@ -648,7 +650,7 @@ function evidenceWidget(ev, baseN, selN) {
     </div>
     ${sumBars > baseN ? `<p class="muted small">Las evidencias no son excluyentes: la suma de las barras (${fmt(sumBars)}) supera el total de especies (${fmt(baseN)}).</p>` : ""}
     ${notes.map((n) => `<p class="note">${esc(n)}</p>`).join("")}`;
-  return widget("Evidencia de presencia", body, { info: "Cada barra cuenta las especies que tienen ese tipo de evidencia en el área. «solo esta» = especies cuya única evidencia es ese tipo. Los contadores respetan los filtros taxonómicos; la selección de barras filtra la lista y los demás gráficos." });
+  return widget("Evidencia de presencia", body, { info: "Cada barra cuenta las plantas (especies) que tienen ese tipo de evidencia en el área. «Solo tienen esta fuente» = plantas cuya única evidencia en el área es ese tipo: si se quitara esa fuente, desaparecerían de la lista. Los contadores respetan los filtros taxonómicos; la selección de barras filtra la lista y los demás gráficos." });
 }
 
 // Alcance de los gráficos (solo áreas analizadas): todas / con GPS / evidencia directa / potenciales
