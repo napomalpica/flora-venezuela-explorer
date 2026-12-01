@@ -877,6 +877,7 @@ def cargar_correcciones_catalogo():
     Columnas usadas: id, accion (corregir|renombrar|excluir), aplicar (si|no), fila_excel,
     especie_excel, estados_excel_actual, estados_corregidos, estados_dudosos,
     alt_min_corregida, alt_max_corregida ("vacio" = el Catálogo no da altitud),
+    endemica_corregida (0 | 1 | vacío = sin cambio; «Endémica» según el Catálogo),
     nombre_corregido, pagina_catalogo. Un error de formato detiene el proceso.
     """
     if not os.path.exists(ARCHIVO_CORRECCIONES_CATALOGO):
@@ -896,6 +897,8 @@ def cargar_correcciones_catalogo():
             v = (c.get(campo) or "").strip().lower()
             if v and v != "vacio" and not v.isdigit():
                 raise ValueError(f"[Correcciones] {cid}: {campo} debe ser un entero o «vacio»")
+        if (c.get("endemica_corregida") or "").strip() not in ("", "0", "1"):
+            raise ValueError(f"[Correcciones] {cid}: endemica_corregida debe ser 0, 1 o vacío")
         if accion == "renombrar" and not (c.get("nombre_corregido") or "").strip():
             raise ValueError(f"[Correcciones] {cid}: «renombrar» exige nombre_corregido")
     return filas
@@ -952,6 +955,9 @@ def _aplicar_correccion(rec, c):
             rec[destino] = None
         elif v:
             rec[destino] = int(v)
+    v = (c.get("endemica_corregida") or "").strip()
+    if v in ("0", "1"):
+        rec["end_cat"] = int(v)
     return True
 
 

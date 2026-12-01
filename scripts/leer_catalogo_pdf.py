@@ -189,11 +189,13 @@ def _entrada(cab, texto, familia, pagina):
         while j > 0 and not (toks[j - 1].endswith(".") and not re.fullmatch(r"[\d().–\-]+", toks[j - 1])):
             j -= 1
         alt_txt = " ".join(toks[j:ini])
-        if not re.search(r"\d", alt_txt) or len(alt_txt) > 40:
+        # solo es altitud un texto de cifras, guiones, paréntesis y «m» (no una cita «2: 199. 1807.»)
+        if not re.fullmatch(r"[\d\s–\-()]*\d[\d\s–\-()]*(m\.?)?", alt_txt.strip()) or len(alt_txt) > 40:
             alt_txt = ""
     if not alt_txt:
         m = ALT.findall(propio)
         alt_txt = " ".join(f"{a} {b}" for a, b in m[-1:])
+    alt_txt = re.sub(r"\b(\d{1,2}) (\d{3})\b", r"\1\2", alt_txt)        # miles con espacio: «4 530» = 4530
     nums = [int(n.replace(".", "")) for n in re.findall(r"\d+(?:\.\d{3})?", alt_txt)]
     nums = [n for n in nums if n <= 6000]
     alts = [(min(nums), max(nums))] if nums else []
@@ -206,6 +208,8 @@ def _entrada(cab, texto, familia, pagina):
         "alt_min": alts[0][0] if alts else None,
         "alt_max": alts[0][1] if alts else None,
         "alt_texto": alt_txt.strip(),
+        # errata del libro: mínimo impreso mayor que el máximo, o más de 5.000 m (techo de Venezuela)
+        "alt_rara": bool(alts) and (alts[0][1] > 5000 or (len(nums) >= 2 and nums[0] > nums[1])),
         "endemica": bool(re.search(r"\bEnd[ée]mica\b", propio)),
         "secuencias_siglas": nruns,
         "texto": propio if siguiente else texto,
