@@ -12,8 +12,11 @@
 //   Nivel 4 · Potencial (estado + altitud)     → pot, solo si la especie no tiene NINGUNA
 //             evidencia de presencia en el área (PRESENCE_KEYS, derivadas de config.js)
 //
-// Recorte altitudinal opcional: el área se reduce a las bandas de 200 m del DEM
-// dentro del rango; los estados así recortados cuentan como cobertura parcial.
+// El área es una SELECCIÓN de territorios combinables (estados, unidades de paisaje,
+// formaciones vegetales, áreas protegidas, cuencas, polígonos dibujados o subidos),
+// expresada en celdas de análisis (estado × unidad de paisaje × banda de 200 m ×
+// formación vegetal; data/celdas.json). Recortes opcionales por altitud y por
+// formación vegetal: los estados recortados cuentan como cobertura parcial.
 //
 // Requiere turf (vendor/turf.min.js).
 // =============================================================================
@@ -199,15 +202,6 @@ export async function getAltitudeLayer() {
   return altCache;
 }
 
-let ecoCache = null;
-async function getEcoLayer() {
-  if (ecoCache) return ecoCache;
-  const gj = await loadJSON("layer_ecosistemas", PORTAL + "Altura_ecosistemas_estados_web.geojson");
-  for (const f of gj.features) f._bbox = T().bbox(f);
-  ecoCache = gj;
-  return gj;
-}
-
 let zonesCache = null;
 async function getZones() {
   if (zonesCache) return zonesCache;
@@ -215,6 +209,61 @@ async function getZones() {
   for (const f of gj.features) { f._bbox = T().bbox(f); f._area = /Polygon/.test(f.geometry.type) ? safe(() => T().area(f), 0) : 0; }
   zonesCache = gj;
   return gj;
+}
+
+// ---------------------------------------------------------------------------
+// Celdas de análisis (scripts/build_explorador_data.py → build_celdas):
+// estado × unidad de paisaje × banda de 200 m × formación vegetal, con superficie
+// geodésica exacta. Todo análisis es un conjunto de celdas (enteras o en parte).
+let cellsCache = null;
+export async function getCeldas() {
+  if (cellsCache) return cellsCache;
+  const C = await loadJSON("celdas", "data/celdas.json");
+  const by = (f) => { const m = new Map(); C.celdas.forEach((c, i) => { const k = f(c); if (!m.has(k)) m.set(k, []); m.get(k).push(i); }); return m; };
+  const stateArea = new Map();
+  for (const c of C.celdas) stateArea.set(c[0], (stateArea.get(c[0]) || 0) + c[5]);
+  cellsCache = { C, byState: by((c) => c[0]), byUp: by((c) => c[1]), byForm: by((c) => c[4]), stateArea };
+  return cellsCache;
+}
+let cellsGeo = null;
+async function getCeldasGeo() {   // solo para polígonos dibujados o subidos, y para dibujar un recorte
+  if (cellsGeo) return cellsGeo;
+  const gj = await loadJSON("celdas_geo", "data/celdas_geo.json");
+  for (const f of gj.features) f._bbox = T().bbox(f);
+  cellsGeo = gj;
+  return gj;
+}
+const layerCache = new Map();
+async function layerGeo(tipo) {
+  if (layerCache.has(tipo)) return layerCache.get(tipo);
+  const path = { anp: PORTAL + "parques_nacionales.geojson", cuencas: PORTAL + "cuencas_hidrograficas.geojson", formacion: PORTAL + "Altura_ecosistemas_estados_web.geojson", estado: "data/estados.geojson" }[tipo];
+  const gj = await loadJSON(`layer_${tipo}`, path);
+  layerCache.set(tipo, gj);
+  return gj;
+}
+
+// Tipos de territorio que se pueden elegir (y combinar) en el analizador.
+export const TERRITORY_TYPES = {
+  estado: { label: "Estado", plural: "Estados" },
+  up: { label: "Unidad de paisaje", plural: "Unidades de paisaje" },
+  formacion: { label: "Formación vegetal", plural: "Formaciones vegetales" },
+  anp: { label: "Área protegida", plural: "Áreas protegidas" },
+  cuencas: { label: "Cuenca hidrográfica", plural: "Cuencas hidrográficas" },
+  poligono: { label: "Polígono", plural: "Polígonos" },
+};
+
+/** Catálogo buscable: [{tipo, id, nombre, sub}] (sin polígonos dibujados). */
+export async function territoryCatalog(STATES) {
+  const { C, byUp } = await getCeldas();
+  const [anp, cu] = await Promise.all([layerGeo("anp"), layerGeo("cuencas")]);
+  const km2 = (ids) => ids.reduce((a, i) => a + C.celdas[i][5], 0) / 1e6;
+  const out = [];
+  for (const [s, nm] of Object.entries(STATES)) out.push({ tipo: "estado", id: s, nombre: nm });
+  for (const [u, ids] of byUp) if (u) out.push({ tipo: "up", id: u, nombre: u, sub: `${Math.round(km2(ids)).toLocaleString("es-VE")} km²` });
+  C.formaciones.forEach((n, i) => out.push({ tipo: "formacion", id: String(i), nombre: n }));
+  anp.features.forEach((f, i) => { if (C.anp[String(i)]) out.push({ tipo: "anp", id: String(i), nombre: f.properties.nombre, sub: [f.properties.categoria, f.properties.poligonal === "area envolvente" ? "envolvente" : ""].filter(Boolean).join(" · ") }); });
+  cu.features.forEach((f, i) => { if (C.cuencas[String(i)]) out.push({ tipo: "cuencas", id: String(i), nombre: f.properties.Nombre }); });
+  return out;
 }
 
 // ---------------------------------------------------------------------------
@@ -226,24 +275,7 @@ export function snapAltRange([lo, hi]) {
   return [l, Math.max(h, l + ALT_BAND_M)];
 }
 // Una banda entra en el recorte si empieza dentro del rango (bordes ya ajustados).
-const bandInRange = (pr, lo, hi) => pr.a0 >= lo && pr.a0 < hi;
-
-/** Intersección del área con las bandas del DEM: una pieza por banda tocada. */
-function clipToBands(parts, bbox, bands) {
-  const out = [];
-  for (const f of bands) {
-    if (!bboxOverlap(bbox, f._bbox)) continue;
-    for (const { p, bb } of parts) {
-      if (!bboxOverlap(bb, f._bbox)) continue;
-      const inter = safe(() => T().intersect(p, f));
-      if (!inter) continue;
-      const a = safe(() => T().area(inter), 0);
-      if (a <= 1) continue;
-      out.push({ type: "Feature", properties: f.properties, geometry: inter.geometry, _area: a, _bbox: T().bbox(inter) });
-    }
-  }
-  return out;
-}
+const bandInRange = (a0, lo, hi) => a0 >= lo && a0 < hi;
 
 // ---------------------------------------------------------------------------
 const isRevision = (m) => {
@@ -262,104 +294,214 @@ export function altCompatible(sp, demMin, demMax, includeNoAlt) {
 }
 
 /**
- * Análisis territorial completo de un Feature (Polygon/MultiPolygon).
- * onProgress(msg) informa de la etapa en curso.
+ * Análisis de una SELECCIÓN de territorios (combinables) con recortes opcionales.
+ *   sel = { items: [{ tipo, id, nombre, geom? }], recorte: { alt: [lo, hi] | null, formaciones: [índice] | null } }
+ * Tipos: estado, up, formacion (celdas enteras), anp, cuencas (piezas precalculadas),
+ * poligono (dibujado o subido: se cruza con celdas_geo.json en el navegador).
+ * Devuelve el informe que usan evidenceFromReport y la interfaz.
  */
-export async function analyzeGeometry(feature, { fixedState = null, components = null, altRange = null, onProgress = () => {} } = {}) {
+async function collectCells(items, onProgress = () => {}) {
   const t = T();
   if (!t) throw new Error("No se cargó la librería geométrica (turf).");
-  // 0. Recorte altitudinal (opcional): el área pasa a ser la unión de las bandas en rango.
-  let crop = null;
-  if (altRange) {
-    onProgress("Recortando el área por altitud…");
-    const altL = await getAltitudeLayer();
-    const [lo, hi] = snapAltRange(altRange);
-    const base = components || clipToBands(polysOf(feature), t.bbox(feature), altL.gj.features);
-    const sel = base.filter((f) => bandInRange(f.properties, lo, hi));
-    if (!sel.length) throw new Error(`El área no tiene terreno entre ${lo} y ${isFinite(hi) ? hi : "la cota máxima"} m según las bandas de ${ALT_BAND_M} m del modelo digital de elevación.`);
-    crop = { lo, hi, fullAreaM2: base.reduce((a, f) => a + (f._area || 0), 0) };
-    components = sel;
-    feature = toMultiPolygon(sel, feature.properties || {});
-  }
-  const bbox = t.bbox(feature);
-  const parts = polysOf(feature);
-  const areaM2 = parts.reduce((a, { p }) => a + safe(() => t.area(p), 0), 0);
-  const perimKm = components ? null : parts.reduce((a, { p }) => a + safe(() => t.length(t.polygonToLine(p), { units: "kilometers" }), 0), 0);
+  const { C, byState, byUp, byForm } = await getCeldas();
+  const cellArea = (i) => C.celdas[i][5];
+  onProgress("Reuniendo los territorios elegidos…");
 
-  // 1. Estados, unidades de paisaje y rango DEM
-  onProgress("Cruzando con estados, unidades de paisaje y bandas de altitud…");
-  const alt = await getAltitudeLayer();
-  const stAreas = new Map(), upAreas = new Map();
-  let demMin = Infinity, demMax = -Infinity;
-  // Si el área se compone de bandas de la propia capa (estado o unidad de paisaje),
-  // no hace falta intersecar: se usan directamente sus propiedades.
-  const altFeats = components || alt.gj.features;
-  for (const f of altFeats) {
-    if (!components && !bboxOverlap(bbox, f._bbox)) continue;
-    const hit = components ? f._area : interArea(parts, f, f._bbox);
-    if (hit <= 1) continue;
-    const pr = f.properties;
-    stAreas.set(pr.s, (stAreas.get(pr.s) || 0) + hit);
-    if (pr.u) upAreas.set(pr.u, { name: pr.u, region: pr.r, areaM2: (upAreas.get(pr.u)?.areaM2 || 0) + hit });
-    demMin = Math.min(demMin, pr.a0);
-    demMax = Math.max(demMax, pr.a1 >= 9999 ? 5000 : pr.a1);
-  }
-  if (!isFinite(demMin)) { demMin = 0; demMax = 5000; }
-  const states = [...stAreas].map(([s, a]) => ({
-    s, areaM2: a, pct: areaM2 ? Math.min(100, (a / areaM2) * 100) : 0,
-    // Un recorte altitudinal nunca puede dar un estado «completo» por definición.
-    cov: s === fixedState && !crop ? 100 : Math.min(100, (a / (alt.stateArea.get(s) || Infinity)) * 100),
-  })).sort((a, b) => b.areaM2 - a.areaM2);
-  const ups = [...upAreas.values()].map((u) => ({ ...u, pct: areaM2 ? Math.min(100, (u.areaM2 / areaM2) * 100) : 0 })).sort((a, b) => b.areaM2 - a.areaM2);
-  const fullStates = new Set(states.filter((s) => s.cov >= FULL_COVER_PCT).map((s) => s.s));
-
-  // 2. Formaciones vegetales (muestreo regular de puntos dentro del polígono)
-  onProgress("Estimando formaciones vegetales…");
-  const ecos = await sampleEcosystems(feature, bbox, parts);
-
-  // 3. GPS dentro del polígono
-  onProgress("Buscando ocurrencias georreferenciadas dentro del área…");
-  const g = await getGpsPoints();
-  const gps = new Map();
-  const hitFeatures = [];
-  const cache = new Map();
-  let localities = 0;
-  for (const [sp, lat, lon, src, n] of g.points) {
-    if (lon < bbox[0] || lon > bbox[2] || lat < bbox[1] || lat > bbox[3]) continue;
-    const k = `${lat}|${lon}`;
-    let isIn = cache.get(k);
-    if (isIn === undefined) { isIn = inside(parts, lon, lat); cache.set(k, isIn); }
-    if (!isIn) continue;
-    localities++;
-    const e = gps.get(sp) || { G: 0, P: 0 };
-    e[src === "P" ? "P" : "G"] += n || 1;
-    gps.set(sp, e);
-    if (hitFeatures.length < 5000) hitFeatures.push({ type: "Feature", properties: { sp, src, n }, geometry: { type: "Point", coordinates: [lon, lat] } });
-  }
-
-  // 4. Bibliografía regional
-  onProgress("Seleccionando bibliografía regional aplicable…");
-  const [ev, obras, zones] = await Promise.all([getEvidence(), getObras(), getZones()]);
-  const stSet = new Set(states.map((s) => s.s));
-  const withGeom = new Set(), spatialHit = new Set(), fullCover = new Set();
-  const hitArea = new Map();
-  for (const z of zones.features) {
-    const oid = z.properties.id_obra;
-    if (!oid) continue;
-    withGeom.add(oid);
-    if (!bboxOverlap(bbox, z._bbox)) continue;
-    if (z.geometry.type === "Point" || z.geometry.type === "MultiPoint") {
-      const pts = z.geometry.type === "Point" ? [z.geometry.coordinates] : z.geometry.coordinates;
-      if (pts.some((c) => inside(parts, c[0], c[1]))) { spatialHit.add(oid); fullCover.add(oid); }
-    } else {
-      const a = interArea(parts, z, z._bbox);
-      if (a > 1) { spatialHit.add(oid); hitArea.set(oid, (hitArea.get(oid) || 0) + a); }
+  // 1. Celdas de cada territorio. sel.cells: celda → { whole, area, parts:[índice de ítem] }
+  const cells = new Map();
+  const partialGeoms = [];   // [{ idx, parts:[{p, bb}] }] de ítems que cubren celdas en parte
+  const addWhole = (i) => cells.set(i, { whole: true, area: cellArea(i), parts: [] });
+  const addPiece = (i, a, k) => {
+    const cur = cells.get(i);
+    if (cur?.whole) return;
+    if (a >= 0.995 * cellArea(i)) { addWhole(i); return; }
+    if (!cur) cells.set(i, { whole: false, area: a, parts: [k], pieces: [a] });
+    else { cur.parts.push(k); cur.pieces.push(a); cur.area = Math.min(cellArea(i), cur.area + a); cur.overlap = true; }
+  };
+  const display = [];
+  let perimKm = null, outsideM2 = 0;   // superficie de territorios parciales fuera de la capa de estados
+  for (const [k, it] of items.entries()) {
+    if (it.tipo === "estado") {
+      (byState.get(it.id) || []).forEach(addWhole);
+      const f = (await layerGeo("estado")).features.find((x) => x.properties.id === it.id);
+      if (f) display.push(f);
+    } else if (it.tipo === "up") {
+      (byUp.get(it.id) || []).forEach(addWhole);
+      const alt = await getAltitudeLayer();
+      const m = toMultiPolygon(alt.gj.features.filter((f) => f.properties.u === it.id));
+      if (m) display.push(m);
+    } else if (it.tipo === "formacion") {
+      (byForm.get(Number(it.id)) || []).forEach(addWhole);
+      const gj = await layerGeo("formacion");
+      const m = toMultiPolygon(gj.features.filter((f) => (f.properties.ecosistema || f.properties.FV_VE) === C.formaciones[Number(it.id)]));
+      if (m) display.push(m);
+    } else if (it.tipo === "anp" || it.tipo === "cuencas") {
+      const f = (await layerGeo(it.tipo)).features[Number(it.id)];
+      let inCells = 0;
+      for (const [i, a] of C[it.tipo][String(it.id)] || []) { addPiece(i, a, k); inCells += a; }
+      if (f) {
+        const feat = { type: "Feature", properties: {}, geometry: f.geometry };
+        display.push(feat); partialGeoms.push({ idx: k, parts: polysOf(feat), bb: t.bbox(feat) });
+        outsideM2 += Math.max(0, safe(() => t.area(feat), 0) - inCells);
+      }
+    } else if (it.tipo === "poligono") {
+      onProgress("Cruzando el polígono con las celdas de análisis…");
+      const geo = await getCeldasGeo();
+      const parts = polysOf(it.geom);
+      const bb = t.bbox(it.geom);
+      let inCells = 0;
+      for (const f of geo.features) {
+        if (!bboxOverlap(bb, f._bbox)) continue;
+        const a = interArea(parts, f, f._bbox);
+        if (a > 1) { addPiece(f.properties.c, a, k); inCells += a; }
+      }
+      display.push(it.geom);
+      partialGeoms.push({ idx: k, parts, bb });
+      outsideM2 += Math.max(0, parts.reduce((a, { p }) => a + safe(() => t.area(p), 0), 0) - inCells);
+      if (items.length === 1) perimKm = parts.reduce((a, { p }) => a + safe(() => t.length(t.polygonToLine(p), { units: "kilometers" }), 0), 0);
     }
   }
-  for (const z of zones.features) {
-    const oid = z.properties.id_obra;
-    if (z._area > 0 && (hitArea.get(oid) || 0) / z._area >= FULL_COVER_PCT / 100) fullCover.add(oid);
+  if (!cells.size && !partialGeoms.length) throw new Error("Los territorios elegidos no se cruzan con la capa de estados de referencia (por ejemplo, zona marina o fuera del territorio cubierto).");
+  return { cells, partialGeoms, display, perimKm, outsideM2 };
+}
+
+/** Resumen rápido de una selección, sin analizar: superficie, rango de altitud y
+ *  formaciones vegetales presentes (para el paso «Afinar» del menú). */
+export async function selectionSummary(items) {
+  const { C } = await getCeldas();
+  const { cells, outsideM2 } = await collectCells(items);
+  const fo = new Map();
+  let a = 0, lo = Infinity, hi = -Infinity;
+  for (const [i, c] of cells) {
+    const [, , a0, a1, e] = C.celdas[i];
+    a += c.area; lo = Math.min(lo, a0); hi = Math.max(hi, a1 >= 9999 ? 5000 : a1);
+    fo.set(e, (fo.get(e) || 0) + c.area);
   }
+  return {
+    areaM2: a, outsideM2, alt: isFinite(lo) ? [lo, hi] : null,
+    formaciones: [...fo].map(([e, m2]) => ({ idx: e, name: e >= 0 ? C.formaciones[e] : "Sin formación asignada", areaM2: m2, pct: a ? (m2 / a) * 100 : 0 })).sort((x, y) => y.areaM2 - x.areaM2),
+  };
+}
+
+export async function analyzeSelection(sel, { onProgress = () => {} } = {}) {
+  const t = T();
+  const { C, stateArea } = await getCeldas();
+  const { cells, partialGeoms, display, perimKm, outsideM2 } = await collectCells(sel.items, onProgress);
+
+  // 2. Recortes (altitud y formación vegetal)
+  const rc = sel.recorte || {};
+  const altR = rc.alt ? snapAltRange(rc.alt) : null;
+  const formR = rc.formaciones?.length ? new Set(rc.formaciones.map(Number)) : null;
+  const fullAreaM2 = [...cells.values()].reduce((a, c) => a + c.area, 0);
+  const keep = (i) => {
+    const c = C.celdas[i];
+    return (!altR || bandInRange(c[2], altR[0], altR[1])) && (!formR || formR.has(c[4]));
+  };
+  for (const i of [...cells.keys()]) if (!keep(i)) cells.delete(i);
+  const anyCrop = !!(altR || formR);
+  if (!cells.size && anyCrop) throw new Error("Con esos recortes no queda superficie: el área no tiene terreno en esa altitud o formación vegetal.");
+  const areaM2 = [...cells.values()].reduce((a, c) => a + c.area, 0);
+  const cropped = areaM2 < fullAreaM2 - 1;
+  const crop = cropped ? { lo: altR?.[0] ?? null, hi: altR?.[1] ?? null, formaciones: formR ? [...formR] : null, fullAreaM2 } : null;
+
+  // 3. Estados, unidades de paisaje, formaciones y rango DEM (superficies exactas)
+  const stA = new Map(), upA = new Map(), foA = new Map();
+  let demMin = Infinity, demMax = -Infinity, overlap = false;
+  for (const [i, c] of cells) {
+    const [s, u, a0, a1, e] = C.celdas[i];
+    stA.set(s, (stA.get(s) || 0) + c.area);
+    if (u) upA.set(u, (upA.get(u) || 0) + c.area);
+    foA.set(e, (foA.get(e) || 0) + c.area);
+    demMin = Math.min(demMin, a0); demMax = Math.max(demMax, a1 >= 9999 ? 5000 : a1);
+    if (c.overlap) overlap = true;
+  }
+  if (!isFinite(demMin)) { demMin = 0; demMax = 5000; }
+  const pct = (a) => (areaM2 ? Math.min(100, (a / areaM2) * 100) : 0);
+  const upRegion = new Map(); (await getAltitudeLayer()).gj.features.forEach((f) => upRegion.set(f.properties.u, f.properties.r));
+  const states = [...stA].map(([s, a]) => ({ s, areaM2: a, pct: pct(a), cov: Math.min(100, (a / stateArea.get(s)) * 100) })).sort((a, b) => b.areaM2 - a.areaM2);
+  // Un recorte nunca da un estado «completo»: el estado ya no está entero en el análisis.
+  const fullStates = cropped ? [] : states.filter((s) => s.cov >= FULL_COVER_PCT).map((s) => s.s);
+  const ups = [...upA].map(([name, a]) => ({ name, region: upRegion.get(name), areaM2: a, pct: pct(a) })).sort((a, b) => b.areaM2 - a.areaM2);
+  const ecos = { exact: true, n: null, list: [...foA].map(([e, a]) => ({ idx: e, name: e >= 0 ? C.formaciones[e] : "Sin formación asignada", areaM2: a, pct: pct(a) })).sort((a, b) => b.areaM2 - a.areaM2) };
+
+  // 4. GPS: la celda de cada punto viene precalculada; en celdas parciales se comprueba
+  // además que el punto caiga dentro del territorio (punto en polígono, sin el borde).
+  onProgress("Buscando ocurrencias georreferenciadas dentro del área…");
+  const g = await getGpsPoints();
+  if (C.gps_celda.length !== g.points.length) throw new Error("celdas.json no corresponde a ocurrencias_gps.json: ejecuta scripts/build_explorador_data.py --pasos celdas.");
+  const pg = new Map(partialGeoms.map((x) => [x.idx, x.parts]));
+  const gps = new Map(), hitFeatures = [], cache = new Map();
+  let localities = 0;
+  // Puntos fuera de toda celda (mar, frontera): solo cuentan si caen dentro de un
+  // territorio parcial (área protegida, cuenca, polígono) y no hay recorte, como antes.
+  const outside = !anyCrop ? partialGeoms : [];
+  for (let n = 0; n < g.points.length; n++) {
+    const ci = C.gps_celda[n];
+    const [sp, lat, lon, src, cnt] = g.points[n];
+    const c = ci >= 0 ? cells.get(ci) : outside.some((x) => lon >= x.bb[0] && lon <= x.bb[2] && lat >= x.bb[1] && lat <= x.bb[3] && inside(x.parts, lon, lat)) ? { whole: true } : null;
+    if (!c) continue;
+    if (!c.whole) {
+      const key = `${lat}|${lon}|${c.parts.join(",")}`;
+      let ok = cache.get(key);
+      if (ok === undefined) { ok = c.parts.some((k) => inside(pg.get(k), lon, lat)); cache.set(key, ok); }
+      if (!ok) continue;
+    }
+    localities++;
+    const e = gps.get(sp) || { G: 0, P: 0 };
+    e[src === "P" ? "P" : "G"] += cnt || 1;
+    gps.set(sp, e);
+    if (hitFeatures.length < 5000) hitFeatures.push({ type: "Feature", properties: { sp, src, n: cnt }, geometry: { type: "Point", coordinates: [lon, lat] } });
+  }
+
+  // 5. Bibliografía regional: zonas de estudio de las obras cruzadas por celdas
+  onProgress("Seleccionando bibliografía regional aplicable…");
+  const [ev, obras, zones] = await Promise.all([getEvidence(), getObras(), getZones()]);
+  const withGeom = new Set(), spatialHit = new Set(), fullCover = new Set(), hitArea = new Map(), zoneArea = new Map();
+  zones.features.forEach((z, zi) => {
+    const oid = z.properties.id_obra;
+    if (!oid) return;
+    withGeom.add(oid);
+    const Z = C.zonas[String(zi)];
+    if (!Z) return;
+    if (Z.puntos) {   // localidad puntual: dentro si su celda está y, en celda parcial, si el punto cae en el territorio
+      const pts = z.geometry.type === "Point" ? [z.geometry.coordinates] : z.geometry.coordinates;
+      const hit = Z.puntos.some((ci) => { const c = cells.get(ci); return c && (c.whole || pts.some((q) => c.parts.some((k) => inside(pg.get(k), q[0], q[1])))); });
+      if (hit) { spatialHit.add(oid); fullCover.add(oid); }
+      return;
+    }
+    zoneArea.set(oid, (zoneArea.get(oid) || 0) + Z.area);
+    for (const [ci, a] of Z.celdas) {
+      const c = cells.get(ci);
+      if (!c) continue;
+      // Celda entera: superficie exacta zona∩celda. Celda parcial: hay cruce si la zona toca
+      // el territorio; la superficie se acota por la de la pieza (aproximación conservadora).
+      let s = 0;
+      if (c.whole) s = a;
+      else if (c.parts.some((k) => pg.get(k).some(({ p }) => safe(() => t.booleanIntersects(p, z), false)))) s = Math.min(a, c.area);
+      if (s > 1) { spatialHit.add(oid); hitArea.set(oid, (hitArea.get(oid) || 0) + s); }
+    }
+  });
+  for (const [oid, a] of hitArea) if (zoneArea.get(oid) > 0 && a / zoneArea.get(oid) >= FULL_COVER_PCT / 100) fullCover.add(oid);
+  const works = applicableWorks({ obras, ev, withGeom, spatialHit, fullCover, stSet: new Set(states.map((s) => s.s)), demMin, demMax });
+
+  // 6. Geometría para el mapa: territorios elegidos (y, con recorte, celdas que quedan)
+  let feature = toMultiPolygon(display);
+  if (cropped) {
+    onProgress("Dibujando el recorte…");
+    const geo = await getCeldasGeo();
+    const kept = [];
+    for (const [i, c] of cells) {
+      const f = geo.features[i];
+      if (c.whole) kept.push(f);
+      else for (const k of c.parts) for (const { p, bb } of pg.get(k)) if (bboxOverlap(bb, f._bbox)) { const x = safe(() => t.intersect(p, f)); if (x) kept.push(x); }
+    }
+    feature = toMultiPolygon(kept) || feature;
+  }
+  const bbox = t.bbox(feature);
+  return { sel, feature, bbox, areaM2, outsideM2: anyCrop ? 0 : outsideM2, perimKm, demMin, demMax, states, ups, ecos, fullStates, gps, gpsLocalities: localities, hitFeatures, works, crop, overlap, nCells: cells.size };
+}
+
+function applicableWorks({ obras, ev, withGeom, spatialHit, fullCover, stSet, demMin, demMax }) {
   const fmtAlt = (v) => (v >= 4600 ? "4.600+" : v.toLocaleString("es-VE"));
   const works = [];
   for (const [oid, meta] of obras) {
@@ -387,7 +529,6 @@ export async function analyzeGeometry(feature, { fixedState = null, components =
       }
     }
     if (!type) continue;
-    // Especies de la obra aplicables al área
     const ids = [];
     for (const sp of ev.byObra.get(oid) || []) {
       if (type === "rega") { ids.push(sp); continue; }
@@ -406,32 +547,7 @@ export async function analyzeGeometry(feature, { fixedState = null, components =
   }
   const rank = { rega: 0, regt: 1, rev: 2 };
   works.sort((a, b) => rank[a.type] - rank[b.type] || b.ids.length - a.ids.length);
-
-  return { feature, bbox, areaM2, perimKm, demMin, demMax, states, ups, ecos, fullStates: [...fullStates], gps, gpsLocalities: localities, hitFeatures, works, crop };
-}
-
-async function sampleEcosystems(feature, bbox, parts) {
-  const t = T();
-  const eco = await getEcoLayer();
-  const cand = eco.features.filter((f) => bboxOverlap(bbox, f._bbox));
-  if (!cand.length) return { list: [], n: 0 };
-  // Rejilla regular: ~1.500 celdas sobre el bbox; se cuentan las que caen dentro del área.
-  const target = 1500;
-  const w = bbox[2] - bbox[0], hgt = bbox[3] - bbox[1];
-  const step = Math.max(Math.sqrt((w * hgt) / target), 1e-5);
-  const counts = new Map();
-  let n = 0;
-  for (let x = bbox[0] + step / 2; x < bbox[2]; x += step) {
-    for (let y = bbox[1] + step / 2; y < bbox[3]; y += step) {
-      if (!inside(parts, x, y)) continue;
-      n++;
-      for (const f of cand) {
-        if (x < f._bbox[0] || x > f._bbox[2] || y < f._bbox[1] || y > f._bbox[3]) continue;
-        if (safe(() => t.booleanPointInPolygon([x, y], f), false)) { const k = f.properties.ecosistema || f.properties.FV_VE; counts.set(k, (counts.get(k) || 0) + 1); break; }
-      }
-    }
-  }
-  return { list: [...counts].map(([name, c]) => ({ name, pct: n ? (c / n) * 100 : 0 })).sort((a, b) => b.pct - a.pct), n };
+  return works;
 }
 
 /**

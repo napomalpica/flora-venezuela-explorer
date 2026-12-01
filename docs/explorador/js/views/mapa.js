@@ -97,12 +97,14 @@ export async function render(root, { query }) {
   await REL.restore();
   $("#map-loading").hidden = true;
   await selectArea(S.area, { fly: S.area.type !== "pais", fromUrl: true });
+  if (S.zonaQ) await AN.runFromQuery(S.zonaQ);
   renderLegend();
 }
 
 // Navegación externa dentro de la misma vista (p. ej. un enlace #/mapa?area=...)
 export async function update({ query }) {
   if (!S.map || !S.evidence) return;
+  const prevArea = S.area;
   readQuery(query);
   REL.readQuery(query);
   recomputeFiltered();
@@ -113,6 +115,13 @@ export async function update({ query }) {
   if (S.active.has("gps") && S.map.getSource("src-gps")) S.map.getSource("src-gps").setData(buildGpsFC());
   renderLegend();
   renderMenu();
+  const zq = S.zonaQ, cur = prevArea.type === "custom" ? AN.zoneQuery(prevArea) : {};
+  if (zq) {
+    const same = zq.zona === cur.zona && zq.alt === (cur.alt || "") && zq.fv === (cur.fv || "");
+    if (same) { S.area = prevArea; await selectArea(prevArea, { fromUrl: true, keepSel: true, fly: false }); }   // misma zona: no se recalcula
+    else await AN.runFromQuery(zq);
+    return;
+  }
   await selectArea(S.area, { fromUrl: true });
 }
 
@@ -136,6 +145,8 @@ function readQuery(q) {
   S.evSel = new Set((q.ev || "").split(",").filter(Boolean));
   S.chorKeys = q.coro ? new Set(q.coro.split(",")) : null;
   S.tab = q.tab === "especies" ? "especies" : "resumen";
+  // Zona analizada compartible por enlace (territorios + recortes; sin polígonos dibujados)
+  S.zonaQ = q.zona ? { zona: q.zona, alt: q.alt || "", fv: q.fv || "" } : null;
   if (q.area) {
     const [type, ...rest] = q.area.split(":");
     S.area = { type, id: rest.join(":"), name: "" };
@@ -153,6 +164,7 @@ function writeQuery() {
     modo: S.evMode === "any" ? "" : S.evMode,
     coro: S.chorKeys ? [...S.chorKeys].join(",") : "",
     tab: S.tab === "resumen" ? "" : S.tab,
+    ...(S.area.type === "custom" && AN ? AN.zoneQuery(S.area) : {}),
     ...(REL ? REL.query() : {}),
   });
 }
@@ -561,7 +573,9 @@ function areaHeader() {
     const src = { dibujo: "Polígono dibujado en el mapa", archivo: "Archivo subido", estado: "Límite estatal (bandas DEM)", up: "Unidad de paisaje", anp: "Polígono de la capa ANP", cuencas: "Polígono de la capa de cuencas", ecosistemas: "Polígono de formación vegetal", zonas: "Área de estudio de una obra" }[a.source] || "";
     if (src) lines.push(esc(src));
     if (a.note) lines.push(`<span class="note-inline">${esc(a.note)}</span>`);
-    lines.push(`<span class="small muted">El área analizada no se guarda en el enlace de la página; puedes descargarla como GeoJSON.</span>`);
+    lines.push(a.zona && !a.zona.items.some((x) => x.tipo === "poligono")
+      ? `<span class="small muted">Esta zona y sus recortes quedan guardados en el enlace de la página: puedes copiarlo para volver a este análisis o compartirlo.</span>`
+      : `<span class="small muted">La zona incluye un polígono dibujado o subido, que no se guarda en el enlace de la página; puedes descargarlo como GeoJSON.</span>`);
   } else if (a.type === "pais") {
     lines.push("Escala nacional: la evidencia corresponde a las fuentes que registran cada taxón para Venezuela.");
   }

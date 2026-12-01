@@ -32,7 +32,9 @@ Lee `docs/data/*`, `data-curacion/auditoria_taxonomia.csv` y `data-wcvp/wcvp*.zi
 | `evidencia.json` | Evidencia por especie y estado, separada por fuente: `cat`, `catQ`, `hg`, `hp`, `lrf`, `arb`, `gg`, `gp`, `reg`, `res` (y `catAlt`). |
 | `areas_gps.json` | Especies con GPS dentro de cada polígono (ANP, cuencas, formaciones, zonas de obras). |
 | `wcvp.json` | Autoría, publicación, forma de vida, clima y distribución TDWG del WCVP. |
-| `altitud_up.geojson` | Bandas de 200 m del DEM × estado × unidad de paisaje (base del analizador). |
+| `altitud_up.geojson` | Bandas de 200 m del DEM × estado × unidad de paisaje (dibujo de unidades de paisaje). |
+| `celdas.json` | Base del analizador: celdas estado × unidad de paisaje × banda de 200 m × formación vegetal con superficie geodésica exacta; piezas de cada área protegida, cuenca y zona de obra por celda; y celda de cada punto de `ocurrencias_gps.json` (misma posición). |
+| `celdas_geo.json` | Geometría simplificada (~300 m) de las celdas. Solo se descarga al dibujar o subir un polígono, o para dibujar un recorte. |
 | `relieve_estados.json` | Altitud mínima/máxima (con coordenada), media, percentiles e histograma de superficie (10 m) por estado, calculados con el DEM (`build_relieve.py`). |
 | `dem/`, `sombreado/` | Teselas WebP del DEM (elevación + código de estado, sin pérdida) y del sombreado, z4–z10 (`build_relieve.py`). |
 | `obras.json` | Índice de obras con citas corregidas y `estados_sin_poligono`. |
@@ -80,7 +82,8 @@ Insignias, barras, filtros, leyendas, matriz de la ficha y exportación CSV se g
 
 - **Estado completo** (selección directa o polígono que cubre ≥ 98 % del estado, sin recorte altitudinal): se incorporan las evidencias estatales de `evidencia.json` (`cat`, `catQ`, `hg`, `hp`, `res`), cada una por separado; ese estado no aporta «Potencial».
 - **Polígono parcial o recorte altitudinal**: «Potencial (Catálogo)» = especies con `cat` en el estado y `catAlt` solapado con el rango DEM del área, excluidas las cultivadas y cualquier especie con una evidencia con `presence` (GPS, bibliografía regional aplicable —incluidas las obras sin polígono—, registros de un estado completo).
-- **Recorte altitudinal**: el área se reduce a las bandas de 200 m de `altitud_up.geojson` dentro del rango; GPS, obras y formaciones se recalculan sobre esa superficie.
+- **Zona**: uno o varios territorios combinables (estados, unidades de paisaje, formaciones vegetales, áreas protegidas, cuencas, polígonos dibujados o subidos), expresados en celdas de `celdas.json`. Las zonas sin polígonos propios se guardan en el enlace (`#/mapa?zona=estado:LA|anp:62&alt=1000-3600&fv=5,10`).
+- **Recortes** (opcionales): por altitud (bandas de 200 m) y por formación vegetal; GPS, obras y formaciones se recalculan sobre las celdas que quedan. Con recorte, ningún estado cuenta como completo.
 
 Comprobación reproducible con los datos reales (Node ≥ 22, sin dependencias):
 

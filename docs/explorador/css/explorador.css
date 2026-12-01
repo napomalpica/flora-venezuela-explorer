@@ -439,8 +439,6 @@ body[data-route="mapa"] { overflow: hidden; }
 .ana-bib label { display: grid; grid-template-columns: 18px 1fr; gap: 8px; cursor: pointer; }
 .ana-bib p { margin: 0 0 2px; }
 .ana-bib-tools { font-size: 12px; margin-bottom: 4px; }
-.crop-row { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; margin-bottom: 6px; }
-.crop-row select { margin-left: 4px; }
 .tag { display: inline-block; font-size: 10px; text-transform: uppercase; letter-spacing: .05em; padding: 1px 6px; border-radius: 2px; font-weight: 600; }
 .tag-rega { background: #fbe9e4; color: #9a3a26; }
 .tag-regt { background: #fdf0e6; color: #a0522d; }
@@ -561,3 +559,48 @@ body[data-route="mapa"] { overflow: hidden; }
 .rel-readout { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 3; background: rgba(43,43,43,.88); color: #fff; font-size: 12.5px; padding: 5px 10px; border-radius: 12px; pointer-events: none; white-space: nowrap; }
 .rel-readout[hidden] { display: none; }
 .rel-readout small { display: block; font-size: 10px; opacity: .75; text-align: center; }
+
+/* ---------------------------------------------------------------------------
+   Analizar una zona: pasos, buscador de territorios, deslizante de altitud
+   --------------------------------------------------------------------------- */
+.ana-step { padding: 10px 0 12px; border-bottom: 1px solid var(--line); }
+.ana-step h4 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 13.5px; text-transform: none; letter-spacing: 0; }
+.step-n { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--green-d); color: #fff; font-size: 11.5px; font-weight: 700; flex: none; }
+.ter-search { position: relative; }
+.ter-search input { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--radius); font: inherit; font-size: 13px; }
+.ter-search input:focus { outline: 2px solid var(--green); border-color: var(--green-d); }
+.ter-sug { position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 2px); background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); max-height: 300px; overflow: auto; }
+.ter-sug button { display: grid; grid-template-columns: auto 1fr; column-gap: 6px; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--line); padding: 6px 10px; cursor: pointer; font: inherit; font-size: 12.5px; }
+.ter-sug button small { grid-column: 2; color: var(--muted); font-size: 11px; }
+.ter-sug button:hover, .ter-sug button.sel { background: #f2f7e6; }
+.ter-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; }
+.ter-chip { display: inline-flex; align-items: center; gap: 4px; background: #eef5dc; border: 1px solid #cfe0a6; border-radius: 14px; padding: 3px 4px 3px 9px; font-size: 12.5px; }
+.ter-chip button { border: 0; background: none; cursor: pointer; font-size: 12px; color: var(--ink-2); padding: 0 5px; border-radius: 50%; }
+.ter-chip button:hover { background: #d9e8b5; }
+.widget .ter-chip { padding-right: 9px; }
+.ter-alt { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 10px 0 2px; }
+.ter-alt .btn-ghost { cursor: pointer; }
+.ter-alt label.over { outline: 2px dashed var(--green-d); }
+.alt-range { margin: 8px 0 4px; }
+.alt-range-val { margin: 0 0 4px; font-size: 13px; }
+.dual { position: relative; height: 26px; }
+.dual-track { position: absolute; left: 8px; right: 8px; top: 11px; height: 4px; background: var(--line); border-radius: 2px; }
+.dual-fill { position: absolute; top: 0; bottom: 0; background: var(--green-d); border-radius: 2px; }
+.dual input[type=range] { position: absolute; left: 0; width: 100%; top: 4px; margin: 0; background: none; pointer-events: none; -webkit-appearance: none; appearance: none; height: 18px; }
+.dual input[type=range]::-webkit-slider-thumb { pointer-events: auto; -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 2px solid var(--green-dd); cursor: grab; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+.dual input[type=range]::-moz-range-thumb { pointer-events: auto; width: 15px; height: 15px; border-radius: 50%; background: #fff; border: 2px solid var(--green-dd); cursor: grab; }
+.dual input[type=range]::-webkit-slider-runnable-track { background: none; }
+.dual input[type=range]::-moz-range-track { background: none; }
+.dual input[type=range]:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--green); outline-offset: 2px; }
+.dual-ends { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
+.form-pick { margin-top: 10px; }
+.form-list { list-style: none; margin: 4px 0 0; padding: 0; max-height: 220px; overflow: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+.form-list li { border-bottom: 1px solid var(--line); }
+.form-list li:last-child { border-bottom: 0; }
+.form-list label { display: flex; align-items: baseline; gap: 6px; padding: 5px 8px; font-size: 12.5px; cursor: pointer; }
+.form-list label span { flex: 1; }
+#ana-go { margin-top: 12px; }
+#ana-go:disabled { opacity: .45; cursor: not-allowed; }
+.ana-menu .ana-step h4 { color: var(--ink); margin-top: 0; }
+.ana-menu .form-list label { flex-direction: row; align-items: baseline; gap: 6px; }
+.ana-menu .ter-alt label { display: inline-flex; flex-direction: row; align-items: center; gap: 6px; }

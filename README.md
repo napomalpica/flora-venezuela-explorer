@@ -15,7 +15,7 @@ Venezuela es uno de los países con mayor diversidad de plantas del mundo, pero 
 
 Este proyecto:
 
-1. **Reúne** esas fuentes para unos **14.857 taxones** de plantas vasculares.
+1. **Reúne** esas fuentes para unas **19.500 especies aceptadas** de plantas vasculares (19.469 en `docs/data/flora.json`).
 2. **Unifica los nombres científicos** contra el estándar mundial (WCVP / POWO, Royal Botanic Gardens, Kew). Así, una misma especie que aparece con nombres diferentes en distintas fuentes se reconoce como una sola.
 3. **Cruza todo en el espacio**: estados, áreas protegidas, cuencas, formaciones vegetales y altitud.
 4. **Lo muestra en una web** que cualquier persona puede usar, desde un botánico hasta un estudiante, y que siempre deja ver **de dónde sale cada dato**.
