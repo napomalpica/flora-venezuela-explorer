@@ -2,7 +2,7 @@
 // Vista Mapa (inspirada en Global Forest Watch):
 //   carril de grupos | menú de capas/filtros | mapa | leyenda | panel de análisis
 // =============================================================================
-import { LAYERS, LAYER_GROUPS, BASEMAPS, DEFAULT_BASEMAP, STATES, CONS, CONS_ORDER, BIO_COLORS, EVIDENCE, PAGE_SIZE, WORK_KEYS, iucnDownloadDate, consLabel, csvCons } from "../config.js";
+import { LAYERS, LAYER_GROUPS, BASEMAPS, DEFAULT_BASEMAP, STATES, CONS, CONS_ORDER, BIO_COLORS, EVIDENCE, PAGE_SIZE, WORK_KEYS, iucnDownloadDate, consLabel, csvCons, refName } from "../config.js";
 import { DB, loadJSON, getEvidence, getGpsPoints, getEcoFlora, getObras, applyFilters, FILTER_DEFAULTS, filtersActive, norm, multi, toggleValue, matchOne } from "../store.js";
 import { resolveArea, countEvidence, evidenceDef, matchEvidence, orderedKeys, presenceClass } from "../evidence.js";
 import { setQuery } from "../nav.js";
@@ -640,7 +640,7 @@ function evidenceWidget(ev, baseN, selN) {
   if (ev.present.includes("ecob")) notes.push("«Bibliografía de la formación» es parcial: el pipeline actual descarta esa evidencia cuando la especie ya tiene GPS en la misma formación.");
   const body = `
     ${S.area.type === "custom"
-      ? `<p class="sentence">En <strong>${esc(S.area.name)}</strong> hay <strong>${fmt(baseN)}</strong> especies de plantas${filterSentence()}: <strong>${nC("area")}</strong> documentadas dentro del área, <strong>${nC("territorio")}</strong> citadas solo en obras del estado o la región (sin localidad en el área)${byClass.dudoso ? `, <strong>${nC("dudoso")}</strong> solo con registro dudoso del Catálogo` : ""} y <strong>${nC("potencial")}</strong> potenciales según el Nuevo Catálogo, que no son presencia.</p>`
+      ? `<p class="sentence">En <strong>${esc(S.area.name)}</strong> hay <strong>${fmt(baseN)}</strong> especies de plantas${filterSentence()}: <strong>${nC("area")}</strong> documentadas dentro del área, <strong>${nC("territorio")}</strong> citadas solo en obras del estado o la región (sin localidad en el área)${byClass.dudoso ? `, <strong>${nC("dudoso")}</strong> solo con registro dudoso del Catálogo` : ""} y <strong>${nC("potencial")}</strong> potenciales según el Nuevo Catálogo de la Flora Vascular de Venezuela, que no son presencia.</p>`
       : `<p class="sentence">En <strong>${esc(S.area.name)}</strong> hay <strong>${fmt(baseN)}</strong> plantas (especies)${filterSentence()} registradas por al menos una fuente; <strong>${fmt(ev.multi)}</strong> (${pct(ev.multi, baseN)}) aparecen en más de una fuente.</p>`}
     <p class="muted small">Cada barra indica cuántas plantas registra esa fuente en el área. Debajo, cuántas de ellas aparecen <b>solo</b> en esa fuente y en ninguna otra.</p>
     ${barList(rows, { clickable: true, active: S.evSel, max: baseN })}
@@ -698,7 +698,7 @@ function summaryWidgets(sel) {
     </div>`;
   html += widget("Estatus biogeográfico", n ? `<p class="sentence">${pct(bio[0].value, n)} de las especies del área son endémicas de Venezuela y ${pct(bio[2].value + bio[3].value, n)} son introducidas o cultivadas.</p>${stackBar(bio)}` : `<p class="muted">Sin especies.</p>`);
   html += widget("Conservación", n ? `
-      <h4>Libro Rojo de la Flora Venezolana (Huérfano et al. 2020)</h4>${stackBar(consRows("lr"))}
+      <h4>${refName("libroRojo")}</h4>${stackBar(consRows("lr"))}
       <h4>Lista Roja de la UICN (datos descargados el ${esc(iucnDownloadDate(M))})</h4>${stackBar(consRows("iu"))}
       <p class="muted small">${fmt(lrT)} amenazadas según el Libro Rojo · ${fmt(iuT)} según la UICN. Ambas listas se muestran por separado: sus criterios y alcances geográficos difieren.</p>` : "", { info: "Amenazada = EX, ER, CR, EN o VU (Libro Rojo) y EX, EW, CR, EN o VU (UICN)." });
   html += widget("Familias con más especies", famRows.length ? stackedBars(famRows, [{ k: "end", l: "Endémicas", c: "#c8553d" }, { k: "other", l: "Nativas, introducidas o cultivadas", c: "#6c9a1f" }]) : "", { info: "Pulsa una familia para añadirla (o quitarla) del filtro taxonómico." });
@@ -710,7 +710,7 @@ function summaryWidgets(sel) {
       <p class="sentence"><strong>${fmt(noLoc.length)}</strong> especies${filterSentence()} están registradas para Venezuela pero no tienen estado ni coordenadas en ninguna fuente cargada (${pct(noLoc.length, n)}). ${fmt(noLoc.filter((s) => s.bio === 0).length)} son endémicas.</p>
       <h4>Fuentes nacionales que las registran</h4>${barList(bySrc, { total: noLoc.length })}
       <p><a class="btn-ghost" href="#/especies?ubic=no">Ver el listado</a></p>` : `<p class="muted">Todas las especies del filtro tienen ubicación.</p>`,
-      { info: "No aparecen en el mapa por estado. Para las especies que no están en el Nuevo Catálogo se usan GBIF (coordenadas o estado declarado) y la bibliografía regional; si ninguna aporta ubicación, la especie queda en este grupo." });
+      { info: "No aparecen en el mapa por estado. Para las especies que no están en el Nuevo Catálogo de la Flora Vascular de Venezuela se usan GBIF (coordenadas o estado declarado) y la bibliografía regional; si ninguna aporta ubicación, la especie queda en este grupo." });
   }
   if (S.area.type === "pais" && S.chor) {
     const rows = Object.entries(S.chor.vals).sort((a, b) => b[1] - a[1]).map(([st, v]) => ({ key: st, label: STATES[st], value: v, color: colorFor(v, S.chor.br) }));
@@ -782,7 +782,7 @@ function speciesList(sel) {
     <ol class="sp-list">${slice.map(({ sp, r }) => `
       <li>
         <div class="sp-main"><a href="#/taxon/${sp.id}">${sciName(sp.name)}</a> <span class="fam">${esc(sp.family)}</span></div>
-        <div class="sp-meta">${sp.bio === 0 ? '<span class="pill pill-end">Endémica</span>' : sp.bio >= 2 ? `<span class="pill pill-intro">${esc(DB.meta.bio_statuses[sp.bio].split(" /")[0])}</span>` : ""}${sp.lr !== "NE" ? consBadge(sp.lr, "Libro Rojo (Huérfano et al. 2020)") : ""}${sp.iu !== "NE" ? consBadge(sp.iu, "UICN") : ""}</div>
+        <div class="sp-meta">${sp.bio === 0 ? '<span class="pill pill-end">Endémica</span>' : sp.bio >= 2 ? `<span class="pill pill-intro">${esc(DB.meta.bio_statuses[sp.bio].split(" /")[0])}</span>` : ""}${sp.lr !== "NE" ? consBadge(sp.lr, `${refName("libroRojo")}`) : ""}${sp.iu !== "NE" ? consBadge(sp.iu, "UICN") : ""}</div>
         <div class="sp-ev">${evBadges(r)}</div>
         <div class="sp-extra">Altitud: ${sp.altMin == null && sp.altMax == null ? "sin datos" : `${fmt(sp.altMin ?? sp.altMax)}–${fmt(sp.altMax ?? sp.altMin)} m`} · Fuentes: ${sp.src.map((i) => esc(DB.meta.fuentes[i])).join(", ")} · LR: ${esc(sp.lr)} / UICN: ${esc(sp.iu)}</div>
       </li>`).join("")}</ol>
@@ -905,8 +905,8 @@ function filterGroups() {
     { key: "bio", label: "Estatus biogeográfico", items: M.bio_statuses.map((l, i) => [String(i), l, BIO_COLORS[i]]) },
     { key: "clade", label: "Grupo", items: M.clados.map((l, i) => [String(i), l]) },
     { key: "habit", label: "Forma de vida", items: M.habitos.map((l, i) => [String(i), l]) },
-    { key: "threat", label: "Amenaza", items: [["lr", "Amenazada · Libro Rojo (Huérfano et al. 2020)"], ["iu", "Amenazada · UICN"]] },
-    { key: "lr", label: "Libro Rojo de la Flora Venezolana (Huérfano et al. 2020)", items: CONS_ORDER.map((c) => [c, consLabel(c), CONS[c].color]) },
+    { key: "threat", label: "Amenaza", items: [["lr", `Amenazada · ${refName("libroRojo")}`], ["iu", "Amenazada · UICN"]] },
+    { key: "lr", label: `${refName("libroRojo")}`, items: CONS_ORDER.map((c) => [c, consLabel(c), CONS[c].color]) },
     { key: "iu", label: "Lista Roja de la UICN", items: CONS_ORDER.map((c) => [c, consLabel(c), CONS[c].color]) },
     { key: "src", label: "Fuente nacional", items: M.fuentes.map((l, i) => [String(i), l, evidenceDef(`src${i}`).color]) },
     { key: "ubic", label: "Ubicación en Venezuela", items: [["si", "Con estado o coordenadas"], ["no", "Sin ubicación precisa"]] },

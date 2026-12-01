@@ -2,7 +2,7 @@
 import { DB, applyFilters, FILTER_DEFAULTS, getEvidence, getConservacion, multi, toggleValue, norm } from "../store.js";
 import { setQuery } from "../nav.js";
 import { evidenceDef } from "../evidence.js";
-import { CONS, CONS_ORDER, PAGE_SIZE, BIO_COLORS, STATE_LIST_KEYS, consLabel, csvCons } from "../config.js";
+import { CONS, CONS_ORDER, PAGE_SIZE, BIO_COLORS, STATE_LIST_KEYS, consLabel, csvCons, refName } from "../config.js";
 import { $, $$, esc, fmt, sciName, consBadge, evBadge, pager, downloadCSV, ICONS } from "../ui.js";
 
 let st = { f: FILTER_DEFAULTS(), page: 1, sort: "name" };
@@ -12,8 +12,8 @@ const FACETS = [
   { key: "bio", label: "Estatus biogeográfico", values: () => DB.meta.bio_statuses.map((l, i) => [String(i), l]), get: (s) => String(s.bio), color: (v) => BIO_COLORS[v] },
   { key: "clade", label: "Grupo", values: () => DB.meta.clados.map((l, i) => [String(i), l]), get: (s) => String(s.cladeIdx) },
   { key: "habit", label: "Forma de vida", values: () => DB.meta.habitos.map((l, i) => [String(i), l]), get: (s) => String(s.habitIdx) },
-  { key: "threat", label: "Amenaza", values: () => [["lr", "Amenazada · Libro Rojo (Huérfano et al. 2020)"], ["iu", "Amenazada · UICN"], ["any", "Amenazada · cualquiera"]], test: (s, v) => (v === "lr" ? s.lrThreat : v === "iu" ? s.iuThreat : s.lrThreat || s.iuThreat) },
-  { key: "lr", label: "Libro Rojo de la Flora Venezolana (Huérfano et al. 2020)", values: () => CONS_ORDER.map((c) => [c, consLabel(c)]), get: (s) => s.lr, color: (v) => CONS[v]?.color },
+  { key: "threat", label: "Amenaza", values: () => [["lr", `Amenazada · ${refName("libroRojo")}`], ["iu", "Amenazada · UICN"], ["any", "Amenazada · cualquiera"]], test: (s, v) => (v === "lr" ? s.lrThreat : v === "iu" ? s.iuThreat : s.lrThreat || s.iuThreat) },
+  { key: "lr", label: `${refName("libroRojo")}`, values: () => CONS_ORDER.map((c) => [c, consLabel(c)]), get: (s) => s.lr, color: (v) => CONS[v]?.color },
   { key: "iu", label: "Lista Roja de la UICN", values: () => CONS_ORDER.map((c) => [c, consLabel(c)]), get: (s) => s.iu, color: (v) => CONS[v]?.color },
   { key: "ubic", label: "Ubicación en Venezuela", values: () => [["si", "Con estado o coordenadas"], ["no", "Sin ubicación precisa (solo registro nacional)"]], test: (s, v) => DB.locatedIds && (v === "si" ? DB.locatedIds.has(s.id) : !DB.locatedIds.has(s.id)) },
   { key: "src", label: "Fuente nacional", values: () => DB.meta.fuentes.map((l, i) => [String(i), l]), test: (s, v) => s.src.includes(Number(v)) },
@@ -126,7 +126,7 @@ function row(s) {
   return `<li class="result">
     <div class="r-name"><a href="#/taxon/${s.id}">${sciName(s.name)}</a>${s.vern ? ` <span class="vern">${esc(s.vern.split(/[,;]/)[0])}</span>` : ""}</div>
     <div class="r-meta"><a href="#/familia/${encodeURIComponent(s.family)}">${esc(s.family)}</a> · ${esc(s.habit)} · <span class="bio bio-${s.bio}">${esc(bio)}</span>${s.synCount ? ` · ${fmt(s.synCount)} sinónimo${s.synCount > 1 ? "s" : ""}` : ""}</div>
-    <div class="r-badges">${s.lr !== "NE" ? consBadge(s.lr, "Libro Rojo (Huérfano et al. 2020)") : ""}${s.iu !== "NE" ? consBadge(s.iu, "UICN") : ""}${s.src.map((i) => evBadge(evidenceDef(`src${i}`))).join("")}</div>
+    <div class="r-badges">${s.lr !== "NE" ? consBadge(s.lr, refName("libroRojo")) : ""}${s.iu !== "NE" ? consBadge(s.iu, "UICN") : ""}${s.src.map((i) => evBadge(evidenceDef(`src${i}`))).join("")}</div>
   </li>`;
 }
 

@@ -13,86 +13,98 @@ export const PORTAL = (typeof window !== "undefined" && window.FLORA_PORTAL_DATA
 
 // ---------------------------------------------------------------------------
 // Referencias bibliográficas de las fuentes principales. Es la ÚNICA fuente de
-// verdad para citarlas en la interfaz: «corta» va en el texto, «completa» en
-// las listas de referencias. Las obras regionales se citan desde data/obras.json
-// (campos cita_corta / cita_completa, curados en data-curacion/citas_obras.csv).
-// No añadir datos (páginas, ISBN, DOI) que no se hayan verificado.
+// verdad para nombrarlas y citarlas en la interfaz (estilo APA):
+//   nombre   : nombre correcto de la obra o base de datos
+//   sigla    : sigla habitual (opcional), «WCVP»
+//   corta    : cita narrativa, «Hokche et al. (2008)»
+//   completa : referencia completa (listas de referencias)
+// Usar las funciones refCite / refParen / refName / refFull en vez de escribir
+// el nombre o la cita a mano. Las obras regionales se citan desde data/obras.json
+// (data-curacion/citas_obras.csv). No añadir datos (páginas, ISBN, DOI) que no se
+// hayan verificado.
 // ---------------------------------------------------------------------------
 export const REFS = {
   catalogo: {
     nombre: "Nuevo Catálogo de la Flora Vascular de Venezuela",
     corta: "Hokche et al. (2008)",
-    completa: "Hokche, O., P. E. Berry & O. Huber (eds.). 2008. Nuevo Catálogo de la Flora Vascular de Venezuela. Fundación Instituto Botánico de Venezuela Dr. Tobías Lasser, Caracas.",
-  },
-  libroRojo: {
-    nombre: "Libro Rojo de la Flora Venezolana",
-    corta: "Huérfano et al. (2020)",
-    completa: "Huérfano, A., I. Fedón & J. Mostacero (eds.). 2020. Libro Rojo de la Flora Venezolana. 2.ª ed. Instituto Experimental Jardín Botánico Dr. Tobías Lasser, Universidad Central de Venezuela, Caracas.",
-  },
-  libroRojo2003: {
-    nombre: "Libro Rojo de la Flora Venezolana (1.ª edición)",
-    corta: "Llamozas et al. (2003)",
-    completa: "Llamozas, S., R. Duno de Stefano, W. Meier, R. Riina, F. Stauffer, G. Aymard, O. Huber & R. Ortiz. 2003. Libro Rojo de la Flora Venezolana. Provita, Fundación Polar, Fundación Instituto Botánico de Venezuela Dr. Tobías Lasser, Caracas. ISBN 980-6355-03-2.",
-  },
-  arbolesEndemicos: {
-    nombre: "Lista roja de los árboles endémicos de Venezuela",
-    corta: "Provita & BGCI (2022)",
-    completa: "Provita & Botanic Gardens Conservation International (BGCI). 2022. Lista roja de los árboles endémicos de Venezuela. Versión 1.17. Provita. Checklist dataset https://doi.org/10.15468/vfkuxf, consultado a través de GBIF.org (licencia CC BY 4.0).",
-  },
-  iucn: {
-    nombre: "Lista Roja de Especies Amenazadas de la UICN",
-    corta: "UICN (2026)",
-    completa: "IUCN. 2026. The IUCN Red List of Threatened Species. https://www.iucnredlist.org. Datos descargados el {iucn_fecha}.",
+    completa: "Hokche, O., Berry, P. E., & Huber, O. (Eds.). (2008). Nuevo Catálogo de la Flora Vascular de Venezuela. Fundación Instituto Botánico de Venezuela Dr. Tobías Lasser, Caracas. 859 pp.",
   },
   wcvp: {
-    nombre: "World Checklist of Vascular Plants (WCVP)",
+    nombre: "World Checklist of Vascular Plants", sigla: "WCVP",
     corta: "Govaerts et al. (2021)",
-    completa: "Govaerts, R., E. Nic Lughadha, N. Black, R. Turner & A. Paton. 2021. The World Checklist of Vascular Plants, a continuously updated resource for exploring global plant diversity. Scientific Data 8: 215. https://doi.org/10.1038/s41597-021-00997-6",
+    completa: "Govaerts, R., Nic Lughadha, E., Black, N., Turner, R., & Paton, A. (2021). The World Checklist of Vascular Plants, a continuously updated resource for exploring global plant diversity. Scientific Data, 8, 215. https://doi.org/10.1038/s41597-021-00997-6",
   },
   powo: {
-    nombre: "Plants of the World Online (POWO)",
+    nombre: "Plants of the World Online", sigla: "POWO",
     corta: "POWO (2026)",
-    completa: "POWO. 2026. Plants of the World Online. Facilitated by the Royal Botanic Gardens, Kew. https://powo.science.kew.org/",
+    completa: "POWO. (2026). Plants of the World Online. Facilitated by the Royal Botanic Gardens, Kew. https://powo.science.kew.org/",
   },
   gbif: {
-    nombre: "GBIF",
+    nombre: "Global Biodiversity Information Facility", sigla: "GBIF",
     corta: "GBIF.org (2026)",
-    completa: "GBIF.org. 2026. GBIF Occurrence Download, clave 0007594-261118162104854. https://www.gbif.org (el DOI de la descarga no figura en los archivos del proyecto).",
+    // DOI verificado en la API de GBIF: corresponde a la descarga 0007594-261118162104854 (22-11-2026)
+    completa: "GBIF.org. (2026). GBIF Occurrence Download (especímenes de herbario de Venezuela). https://doi.org/10.15468/dl.ap459n",
   },
   pterido: {
     nombre: "PteridoPortal",
     corta: "PteridoPortal (2026)",
-    completa: "Biodiversity occurrence data published by: PteridoPortal (accessed through the PteridoPortal Portal, https://pteridoportal.org/portal, 2026-11-23).",
+    completa: "PteridoPortal. (2026). Pteridological Collections Consortium — Occurrence dataset for Venezuela. Symbiota. https://pteridoportal.org/portal (consultado el 23 de noviembre de 2026).",
+  },
+  pteridoArticulo: {
+    nombre: "The PteridoPortal (artículo descriptivo del portal)",
+    corta: "Rothfels et al. (2025)",
+    completa: "Rothfels, C. J., Lee, J., Sundue, M. A., et al. (2025). The PteridoPortal: A publicly accessible collection of over three million records of extant and extinct pteridophytes. Applications in Plant Sciences, 13(2), e70003. https://doi.org/10.1002/aps3.70003",
+  },
+  libroRojo: {
+    nombre: "Libro Rojo de la Flora Venezolana, 2.ª edición",
+    corta: "Huérfano et al. (2020)",
+    completa: "Huérfano, A., Fedón, I., & Mostacero, J. (Eds.). (2020). Libro Rojo de la Flora Venezolana (2.ª ed.). Instituto Experimental Jardín Botánico Dr. Tobías Lasser, Universidad Central de Venezuela, Caracas. ISBN: 978-980-18-1409-2.",
+  },
+  libroRojo2003: {
+    nombre: "Libro Rojo de la Flora Venezolana, 1.ª edición",
+    corta: "Llamozas et al. (2003)",
+    completa: "Llamozas, S., Duno de Stefano, R., Meier, W., Riina, R., Stauffer, F., Aymard, G., Huber, O., & Ortiz, R. (2003). Libro Rojo de la Flora Venezolana. Provita, Fundación Polar y Fundación Instituto Botánico de Venezuela Dr. Tobías Lasser, Caracas. ISBN: 980-6355-03-2.",
+  },
+  iucn: {
+    nombre: "Lista Roja de Especies Amenazadas de la UICN",
+    corta: "UICN (2026)",
+    // «Version 2026-1» indicada por el autor del proyecto; la fecha de descarga sale de flora.json
+    completa: "IUCN. (2026). The IUCN Red List of Threatened Species. Version 2026-1. https://www.iucnredlist.org (datos descargados el {iucn_fecha}).",
+  },
+  arbolesEndemicos: {
+    nombre: "Lista roja de los árboles endémicos de Venezuela",
+    corta: "Provita & BGCI (2022)",
+    completa: "Provita & Botanic Gardens Conservation International (BGCI). (2022). Lista roja de los árboles endémicos de Venezuela (versión 1.17) [Checklist dataset]. Provita. https://doi.org/10.15468/vfkuxf (consultado a través de GBIF.org; licencia CC BY 4.0).",
   },
   ecosistemas: {
-    nombre: "Ambientes terrestres de Venezuela",
+    nombre: "Ambientes terrestres (Libro Rojo de los Ecosistemas Terrestres de Venezuela)",
     corta: "Huber & Oliveira-Miranda (2010)",
-    completa: "Huber, O. & M. A. Oliveira-Miranda. 2010. Ambientes terrestres. Pp. 29-89 en: J. P. Rodríguez, F. Rojas-Suárez & D. Giraldo Hernández (eds.). Libro Rojo de los Ecosistemas Terrestres de Venezuela. Provita, Shell Venezuela, Lenovo (Venezuela), Caracas.",
+    completa: "Huber, O., & Oliveira-Miranda, M. A. (2010). Ambientes terrestres. En J. P. Rodríguez, F. Rojas-Suárez & D. Giraldo Hernández (Eds.), Libro Rojo de los Ecosistemas Terrestres de Venezuela (pp. 29–89). Provita, Shell Venezuela y Lenovo (Venezuela), Caracas.",
   },
   libroRojoEco: {
     nombre: "Libro Rojo de los Ecosistemas Terrestres de Venezuela",
     corta: "Rodríguez et al. (2010)",
-    completa: "Rodríguez, J. P., F. Rojas-Suárez & D. Giraldo Hernández (eds.). 2010. Libro Rojo de los Ecosistemas Terrestres de Venezuela. Provita, Shell Venezuela, Lenovo (Venezuela), Caracas. 324 pp.",
+    completa: "Rodríguez, J. P., Rojas-Suárez, F., & Giraldo Hernández, D. (Eds.). (2010). Libro Rojo de los Ecosistemas Terrestres de Venezuela. Provita, Shell Venezuela y Lenovo (Venezuela), Caracas. 324 pp.",
   },
   srtm: {
     nombre: "Modelo digital de elevación SRTM (1″)",
     corta: "USGS (2014)",
-    completa: "U.S. Geological Survey (USGS). 2014. Modelo digital de elevación de Venezuela de la misión SRTM (febrero de 2000), 1 arcosegundo (≈30 m). Capa ModelodeElevacion_SRTM_WGS84, Geoportal de Provita.",
+    completa: "U.S. Geological Survey (USGS). (2014). Modelo digital de elevación de Venezuela de la misión SRTM (febrero de 2000), 1 arcosegundo (≈30 m). Capa ModelodeElevacion_SRTM_WGS84, Geoportal de Provita.",
   },
   provitaEstados: {
     nombre: "Límites estatales y modelo digital de elevación",
     corta: "Geoportal de Provita",
-    completa: "Provita. Geoportal de Provita: límites estatales de Venezuela y modelo digital de elevación (capa combinada Altura_UP_estados). Año de publicación no indicado en los metadatos disponibles.",
+    completa: "Provita. (s. f.). Geoportal de Provita: límites estatales de Venezuela y modelo digital de elevación (capa combinada Altura_UP_estados). Año de publicación no indicado en los metadatos disponibles.",
   },
   provitaANP: {
     nombre: "Áreas naturales protegidas",
     corta: "Provita (2017)",
-    completa: "Provita. 2017. Áreas naturales protegidas de Venezuela (capa ANP). Geoportal de Provita.",
+    completa: "Provita. (2017). Áreas naturales protegidas de Venezuela (capa ANP). Geoportal de Provita.",
   },
   provitaCuencas: {
     nombre: "Cuencas hidrográficas",
     corta: "Geoportal de Provita (s. f.)",
-    completa: "Provita. s. f. Cuencas hidrográficas de Venezuela (capa 241115_Cuencas_hidrograficas_WGS84). Geoportal de Provita. Año de publicación no indicado en los metadatos disponibles.",
+    completa: "Provita. (s. f.). Cuencas hidrográficas de Venezuela (capa 241115_Cuencas_hidrograficas_WGS84). Geoportal de Provita. Año de publicación no indicado en los metadatos disponibles.",
   },
 };
 
@@ -103,8 +115,7 @@ export function refFull(key, meta = {}) {
 }
 
 // flora.json → meta.iucn_version guarda la FECHA DE DESCARGA de los datos de la
-// UICN (AAAA-MM-DD), no el número de versión de la Lista Roja (p. ej. «2025-2»),
-// que no se registró. Se muestra como fecha de descarga.
+// UICN (AAAA-MM-DD). Se muestra como fecha de descarga.
 export function iucnDownloadDate(meta = {}) {
   const v = meta.iucn_version;
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || "");
@@ -113,28 +124,40 @@ export function iucnDownloadDate(meta = {}) {
   return `${Number(m[3])} de ${mes} de ${m[1]}`;
 }
 
-// Forma "Nombre de la obra (Autor et al., año)" para frases en lenguaje llano.
-export function refNamed(key) {
+// Formas de cita (APA) derivadas de REFS:
+//   refCite("catalogo")  → «Hokche et al. (2008)»               (narrativa)
+//   refParen("catalogo") → «(Hokche et al., 2008)»              (entre paréntesis)
+//   refName("catalogo")  → «Nuevo Catálogo de la Flora Vascular de Venezuela (Hokche et al., 2008)»
+//   refName("wcvp")      → «World Checklist of Vascular Plants (WCVP; Govaerts et al., 2021)»
+//   refIn("catalogo")    → «Hokche et al., 2008»                (para «(…, p. 82)»)
+export const refCite = (key) => REFS[key]?.corta || "";
+export const refIn = (key) => refCite(key).replace(/\s*\((.*)\)$/, ", $1");
+export const refParen = (key) => `(${refIn(key)})`;
+export const refName = (key) => {
   const r = REFS[key];
-  return r ? `${r.nombre} (${r.corta.replace(/\s*\((.*)\)$/, " $1")})` : "";
-}
+  const cita = refIn(key);
+  const sigla = r?.sigla && !cita.startsWith(r.sigla) ? `${r.sigla}; ` : "";   // evita «POWO; POWO, 2026»
+  return r ? `${r.nombre} (${sigla}${cita})` : "";
+};
+export const refNamed = refName;   // compatibilidad
 
-// Etiquetas legibles de las fuentes nacionales de flora.json (meta.fuentes).
-// La clave es la etiqueta tal como la escribe el pipeline; si aparece una
-// fuente nueva sin entrada aquí, se muestra su etiqueta original.
+// Etiquetas de las fuentes nacionales de flora.json (meta.fuentes). La clave es la
+// etiqueta tal como la escribe el pipeline; «label» se usa en leyendas y barras,
+// «short» en insignias. Si aparece una fuente nueva sin entrada, se muestra su
+// etiqueta original.
 export const NATIONAL_SOURCES = {
-  "Nuevo Catálogo (2008)": { label: "Nuevo Catálogo · Hokche et al. (2008)", ref: "catalogo" },
-  "WCVP / POWO (Kew)": { label: "WCVP · Govaerts et al. (2021)", ref: "wcvp" },
-  "GBIF (Herbario)": { label: "GBIF · ejemplares de herbario", ref: "gbif" },
-  "PteridoPortal (Herbario)": { label: "PteridoPortal · ejemplares de herbario", ref: "pterido" },
+  "Nuevo Catálogo (2008)": { label: refName("catalogo"), short: refCite("catalogo"), ref: "catalogo" },
+  "WCVP / POWO (Kew)": { label: refName("wcvp"), short: `WCVP ${refParen("wcvp")}`, ref: "wcvp" },
+  "GBIF (Herbario)": { label: `GBIF · especímenes de herbario ${refParen("gbif")}`, short: "GBIF · herbario", ref: "gbif" },
+  "PteridoPortal (Herbario)": { label: `PteridoPortal · especímenes de herbario ${refParen("pterido")}`, short: "PteridoPortal · herbario", ref: "pterido" },
 };
 
 // Compatibilidad con módulos que aún usan CITAS
 export const CITAS = {
   catalogo: REFS.catalogo.completa,
-  catalogoCorta: refNamed("catalogo"),
+  catalogoCorta: refName("catalogo"),
   dem: "límites estatales y modelo digital de elevación del Geoportal de Provita",
-  gps: "GBIF.org 2026; PteridoPortal 2026",
+  gps: `${refIn("gbif")}; ${refIn("pterido")}`,
 };
 
 export const PATHS = {
@@ -170,39 +193,39 @@ export const PATHS = {
 // ---------------------------------------------------------------------------
 export const EVIDENCE = [
   {
-    key: "cat", short: "Nuevo Catálogo", label: "Nuevo Catálogo de la Flora Vascular de Venezuela (Hokche et al. 2008)",
+    key: "cat", short: refCite("catalogo"), label: refName("catalogo"),
     color: "#2f6fb5", method: "Literatura de referencia nacional",
-    desc: "El estado figura en la distribución de la especie según el Nuevo Catálogo de la Flora Vascular de Venezuela (Hokche et al. 2008). La distribución se toma del Excel base del proyecto; las filas cotejadas con el PDF del Catálogo y halladas erróneas se corrigen (data-curacion/correcciones_catalogo.csv, con la página de cada corrección).",
+    desc: `El estado figura en la distribución de la especie según el ${refName("catalogo")}. La distribución se toma del Excel base del proyecto; las filas cotejadas con el PDF del Catálogo y halladas erróneas se corrigen (data-curacion/correcciones_catalogo.csv, con la página de cada corrección).`,
     scopes: ["estado", "custom"], stateList: true, presence: "area",
   },
   {
-    key: "catQ", short: "Catálogo · dudoso", label: "Nuevo Catálogo (Hokche et al. 2008) · registro dudoso («?»)",
+    key: "catQ", short: `${refCite("catalogo")} · dudoso`, label: `${refName("catalogo")} · registro dudoso («?»)`,
     color: "#9cbde3", method: "Literatura de referencia nacional, con signo de duda",
-    desc: "El Nuevo Catálogo cita la especie en este estado con un signo de interrogación (p. ej. «FA?»): los autores consideraron el registro dudoso. NO se cuenta como presencia confirmada ni entra en la distribución consolidada de la especie; se muestra para que el dato sea visible y auditable.",
+    desc: "El Nuevo Catálogo de la Flora Vascular de Venezuela cita la especie en este estado con un signo de interrogación (p. ej. «FA?»): los autores consideraron el registro dudoso. NO se cuenta como presencia confirmada ni entra en la distribución consolidada de la especie; se muestra para que el dato sea visible y auditable.",
     scopes: ["estado", "custom"], stateList: true, doubtful: true,
   },
   {
-    key: "gg", short: "GPS · GBIF", label: "Ocurrencia georreferenciada (GBIF)",
+    key: "gg", short: "GPS · GBIF", label: `Ocurrencia georreferenciada · GBIF ${refParen("gbif")}`,
     color: "#6c9a1f", method: "Coordenada dentro del polígono",
     desc: "Al menos un registro de GBIF con coordenadas que caen dentro del área (cruce punto-en-polígono). Se indica el nº de registros.",
     scopes: ["estado", "anp", "cuencas", "ecosistemas", "zonas", "custom"], counted: true, presence: "area",
   },
   {
-    key: "gp", short: "GPS · PteridoPortal", label: "Ocurrencia georreferenciada (PteridoPortal)",
+    key: "gp", short: "GPS · PteridoPortal", label: `Ocurrencia georreferenciada · PteridoPortal ${refParen("pterido")}`,
     color: "#138a72", method: "Coordenada dentro del polígono",
-    desc: "Al menos un ejemplar de PteridoPortal con coordenadas dentro del área. Se indica el nº de registros.",
+    desc: "Al menos un espécimen de PteridoPortal con coordenadas dentro del área. Se indica el nº de registros.",
     scopes: ["estado", "anp", "cuencas", "ecosistemas", "zonas", "custom"], counted: true, presence: "area",
   },
   {
-    key: "hg", short: "Herbario GBIF", label: "Ejemplar GBIF · estado por coordenada filtrada",
-    color: "#d9a21b", method: "Coordenada del ejemplar cruzada con los límites estatales, tras control de calidad",
-    desc: "Registro de GBIF no clasificado como observación (ejemplar preservado, vivo, muestra o sin tipo declarado) cuya coordenada cae dentro del estado según la capa de límites estatales del proyecto. En procesar_gbif.py solo cuentan para el estado las coordenadas con incertidumbre ≤ 20 km o sin incertidumbre declarada, y se descartan los registros cuya altitud de etiqueta difiere más de 800 m del DEM. No se usa el estado escrito en la etiqueta (stateProvince). «GPS · GBIF» no aplica esos filtros; por eso ambas evidencias se muestran por separado.",
+    key: "hg", short: "Herbario · GBIF", label: `Espécimen de herbario · GBIF ${refParen("gbif")} · estado por coordenada filtrada`,
+    color: "#d9a21b", method: "Coordenada del espécimen cruzada con los límites estatales, tras control de calidad",
+    desc: "Registro de GBIF no clasificado como observación (espécimen preservado, vivo, muestra o sin tipo declarado) cuya coordenada cae dentro del estado según la capa de límites estatales del proyecto. En procesar_gbif.py solo cuentan para el estado las coordenadas con incertidumbre ≤ 20 km o sin incertidumbre declarada, y se descartan los registros cuya altitud de etiqueta difiere más de 800 m del DEM. No se usa el estado escrito en la etiqueta (stateProvince). «GPS · GBIF» no aplica esos filtros; por eso ambas evidencias se muestran por separado.",
     scopes: ["estado", "custom"], stateList: true, presence: "area",
   },
   {
-    key: "hp", short: "Herbario Pterido", label: "Ejemplar PteridoPortal · estado declarado",
-    color: "#a8661c", method: "Estado escrito en la etiqueta del ejemplar",
-    desc: "El estado aparece declarado en ejemplares de PteridoPortal. No implica coordenada validada.",
+    key: "hp", short: "Herbario · PteridoPortal", label: `Espécimen de herbario · PteridoPortal ${refParen("pterido")} · estado declarado`,
+    color: "#a8661c", method: "Estado escrito en la etiqueta del espécimen",
+    desc: "El estado aparece declarado en especímenes de herbario de PteridoPortal. No implica coordenada validada.",
     scopes: ["estado", "custom"], stateList: true, presence: "area",
   },
   {
@@ -214,19 +237,19 @@ export const EVIDENCE = [
   {
     key: "ecob", short: "Biblio. ecosistema*", label: "Bibliografía de la formación vegetal (parcial)",
     color: "#8e5ea2", method: "Asignación bibliográfica a formación vegetal",
-    desc: "Asignación a la formación vegetal según Huber & Oliveira-Miranda (2010), en el Libro Rojo de los Ecosistemas Terrestres de Venezuela (Rodríguez et al. 2010), y catálogos regionales. ATENCIÓN: el archivo ecosistemas_flora.json solo conserva esta evidencia cuando NO hay GPS en la misma formación; por tanto este contador subestima la evidencia bibliográfica.",
+    desc: `Asignación a la formación vegetal según ${refCite("ecosistemas")}, en el ${refName("libroRojoEco")}, y catálogos regionales. ATENCIÓN: el archivo ecosistemas_flora.json solo conserva esta evidencia cuando NO hay GPS en la misma formación; por tanto este contador subestima la evidencia bibliográfica.`,
     scopes: ["ecosistemas"], partial: true, presence: "area",
   },
   {
-    key: "lrf", short: "Libro Rojo 2020", label: "Ficha del Libro Rojo de la Flora Venezolana (Huérfano et al. 2020)",
+    key: "lrf", short: refCite("libroRojo"), label: `Ficha del ${refName("libroRojo")}`,
     color: "#b23a48", method: "Estados citados en la ficha de la especie",
-    desc: "El estado aparece en la sección «Distribución y hábitat» de la ficha de la especie en el Libro Rojo de la Flora Venezolana, 2.ª ed. (Huérfano et al. 2020). Por ahora solo están transcritas las fichas de la selección de especies del estado Lara (data-curacion/libro_rojo_2020_fichas_lara.csv, con la página de cada ficha).",
+    desc: `El estado aparece en la sección «Distribución y hábitat» de la ficha de la especie en el ${refName("libroRojo")}. Por ahora solo están transcritas las fichas de la selección de especies del estado Lara (data-curacion/libro_rojo_2020_fichas_lara.csv, con la página de cada ficha).`,
     scopes: ["estado", "custom"], stateList: true, presence: "area",
   },
   {
-    key: "arb", short: "Árboles endémicos 2022", label: "Lista roja de los árboles endémicos de Venezuela (Provita & BGCI 2022)",
+    key: "arb", short: refCite("arbolesEndemicos"), label: refName("arbolesEndemicos"),
     color: "#4f6d7a", method: "Estados de la evaluación publicada en GBIF",
-    desc: "El estado figura en la distribución de la especie en la Lista roja de los árboles endémicos de Venezuela (Provita & BGCI 2022, DOI 10.15468/vfkuxf), según la evaluación UICN citada para cada especie. Si la fuente solo indica «Venezuela», la especie no se asigna a ningún estado.",
+    desc: `El estado figura en la distribución de la especie en la Lista roja de los árboles endémicos de Venezuela ${refParen("arbolesEndemicos")}, según la evaluación UICN citada para cada especie. Si la fuente solo indica «Venezuela», la especie no se asigna a ningún estado.`,
     scopes: ["estado", "custom"], stateList: true, presence: "area",
   },
   {
@@ -250,14 +273,14 @@ export const EVIDENCE = [
   },
   {
     key: "rev", short: "Revisión taxonómica", label: "Revisión taxonómica nacional (opcional)",
-    color: "#b07aa1", method: "Revisión con ejemplares en un estado del área",
+    color: "#b07aa1", method: "Revisión con especímenes en un estado del área",
     desc: "Especie tratada en una revisión taxonómica de alcance nacional que la cita en un estado del área y con altitud compatible. Desactivada por defecto, como en el portal original. Si se activa, documenta la especie en el estado (no dentro del polígono) y la especie deja de figurar como «Potencial».",
     scopes: ["custom"], presence: "territorio", works: true,
   },
   {
-    key: "pot", short: "Potencial (Catálogo)", label: "Potencial según el Nuevo Catálogo (estado + altitud)",
+    key: "pot", short: "Potencial (Catálogo)", label: `Potencial según el ${refName("catalogo")} (estado + altitud)`,
     color: "#b9b9ae", method: "Proyección: estado + altitud del Catálogo frente a la altitud del área",
-    desc: "NO es evidencia de presencia. El Nuevo Catálogo de la Flora Vascular de Venezuela (Hokche et al. 2008) registra la especie en un estado que el área cubre solo en parte (menos del 98 % del estado, o con recorte altitudinal), y el rango de altitud que da el Catálogo para la especie se solapa con el del área. La especie no tiene ninguna otra evidencia en el área: ni GPS, ni bibliografía regional aplicable, ni registro estatal de un estado cubierto por completo.",
+    desc: `NO es evidencia de presencia. El ${refName("catalogo")} registra la especie en un estado que el área cubre solo en parte (menos del 98 % del estado, o con recorte altitudinal), y el rango de altitud que da el Catálogo para la especie se solapa con el del área. La especie no tiene ninguna otra evidencia en el área: ni GPS, ni bibliografía regional aplicable, ni registro estatal de un estado cubierto por completo.`,
     scopes: ["custom"], inferred: true,
   },
 ];
@@ -280,12 +303,12 @@ export const WORK_KEYS = EVIDENCE.filter((e) => e.works).map((e) => e.key);
 export const AREA_SUMMARY = [
   { id: "gps", keys: ["gg", "gp"], color: "#6c9a1f", label: "Especies con registro GPS dentro del área" },
   { id: "biblio", keys: ["rega", "regt", "rev"], color: "#c8553d", label: "Especies citadas en bibliografía regional aplicable" },
-  { id: "catalogo", keys: ["cat"], color: "#2f6fb5", label: "Especies del Nuevo Catálogo (Hokche et al. 2008) en estados cubiertos por completo" },
-  { id: "herbario", keys: ["hg", "hp"], color: "#d9a21b", label: "Especies con ejemplares de herbario en estados cubiertos por completo" },
+  { id: "catalogo", keys: ["cat"], color: "#2f6fb5", label: `Especies del ${refName("catalogo")} en estados cubiertos por completo` },
+  { id: "herbario", keys: ["hg", "hp"], color: "#d9a21b", label: "Especies con especímenes de herbario (GBIF, PteridoPortal) en estados cubiertos por completo" },
   { id: "listasRojas", keys: ["lrf", "arb"], color: "#b23a48", label: "Especies citadas en listas rojas con distribución por estado, en estados cubiertos por completo" },
-  { id: "dudoso", keys: ["catQ"], color: "#9cbde3", label: "Registros dudosos («?») del Nuevo Catálogo en estados cubiertos" },
+  { id: "dudoso", keys: ["catQ"], color: "#9cbde3", label: `Registros dudosos («?») del ${refName("catalogo")} en estados cubiertos` },
   { id: "auditoria", keys: ["res"], color: "#8a8a8a", label: "Estados consolidados sin fuente desagregada (auditoría)" },
-  { id: "potencial", keys: ["pot"], color: "#b9b9ae", label: "Especies potenciales según el Nuevo Catálogo (no es presencia)" },
+  { id: "potencial", keys: ["pot"], color: "#b9b9ae", label: `Especies potenciales según el ${refName("catalogo")} (no es presencia)` },
 ];
 
 // Paleta para fuentes nacionales (meta.fuentes de flora.json). Se asigna por
