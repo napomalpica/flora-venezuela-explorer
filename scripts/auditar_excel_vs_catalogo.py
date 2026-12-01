@@ -89,6 +89,7 @@ TIPOS = [
     ("endemica_lr", "endemica_lr_de_mas", "El Excel marca «Endemica LR», pero la lista del Libro Rojo no la da como endémica."),
     ("endemica_lr", "endemica_lr_falta", "La lista del Libro Rojo la da como endémica; el Excel (que sí tiene su categoría) no lo marca."),
     ("libro_rojo", "lr_falta_en_excel", "La lista publicada da una categoría EX–NT; el Excel no la tiene."),
+    ("familia", "familia_distinta", "La familia del Excel no es la del Catálogo; POWO respalda la del Catálogo (o la reclasifica)."),
     ("nombre", "nombre_excluido_en_catalogo", "El Catálogo solo cita el nombre en «Sinónimos y nombres excluidos»; el Excel le da estados."),
     ("nombre", "nombre_es_sinonimo_en_catalogo", "El Catálogo cita el nombre como sinónimo dentro de otra entrada; el Excel le da estados."),
     ("nombre", "nombre_no_hallado", "El nombre no aparece en el PDF (ni como aceptado, ni como sinónimo, ni como excluido)."),
@@ -226,7 +227,7 @@ def cargar_lista_lr():
     return por_nombre, por_aceptado, aceptado_de
 
 
-CAMPOS_CORREGIBLES = {"estados", "altitud", "endemismo", "celda", "nombre"}
+CAMPOS_CORREGIBLES = {"estados", "altitud", "endemismo", "celda", "nombre", "familia"}
 # hallazgos que por sí solos impiden corregir automáticamente (el autor decide)
 MOTIVO_DUDA = {
     "catalogo_sin_estados": "el Catálogo no imprime estados para esta entrada",
@@ -249,6 +250,8 @@ def proponer_correcciones(propuestas, filas, correcciones):
         filas_csv = list(rd)
     if "endemica_corregida" not in campos:
         campos.insert(campos.index("nombre_corregido"), "endemica_corregida")
+    if "familia_corregida" not in campos:
+        campos.insert(campos.index("nombre_corregido"), "familia_corregida")
     por_id = {r["id"]: r for r in filas_csv}
     auto_por_fila = {int(r["fila_excel"]): r for r in filas_csv
                      if MARCA_AUTO in (r.get("verificacion") or "") and r["fila_excel"].strip().isdigit()}
@@ -266,13 +269,15 @@ def proponer_correcciones(propuestas, filas, correcciones):
             alt_min, alt_max = (str(info["alt"][0]), str(info["alt"][1])) if info["alt"] else ("vacio", "vacio")
         if "endemismo" in campos_h or any(h["tipo"] == "celda_corrida" for h in hs):
             endem = str(info["endemica"])
+        solo_familia = campos_h == {"familia"}
         previa = correcciones.get(fila)
         r = por_id.get(previa["id"]) if previa else auto_por_fila.get(fila)
         if r is not None and r.get("aplicar") != "si":
             r["aplicar"] = "si"
+            r["nota"] = re.sub(r"^Retirada \([^)]*\): .*?revision_excel_vs_catalogo\.csv\. ", "", r.get("nota") or "")
         if r is None:
             r = {k: "" for k in campos}
-            r.update(id=f"C{sig:03d}", accion="corregir", aplicar="si", fila_excel=str(fila), especie_excel=f["especie"],
+            r.update(id=f"C{sig:03d}", accion="familia" if solo_familia else "corregir", aplicar="si", fila_excel=str(fila), especie_excel=f["especie"],
                      estados_excel_actual=" ".join(str(f["estados_crudos"]).split()) if f["estados_crudos"] is not None else "",
                      alt_excel_actual=f"{f['alt_crudo'][0] if f['alt_crudo'][0] is not None else ''}–{f['alt_crudo'][1] if f['alt_crudo'][1] is not None else ''}")
             sig += 1
@@ -280,8 +285,12 @@ def proponer_correcciones(propuestas, filas, correcciones):
             por_id[r["id"]] = r
         else:
             r["nota"] = (r.get("nota") or "") + " Actualizada con la lectura completa del PDF."
-        r.update(tipo_error=" ".join(tipos), estados_corregidos=" ".join(info["estados"]),
-                 estados_dudosos=" ".join(info["dudosos"]), pagina_catalogo=str(info["pagina"]),
+        if r["accion"] == "familia" and not solo_familia:
+            r["accion"] = "corregir"
+        if r["accion"] != "familia":
+            r.update(estados_corregidos=" ".join(info["estados"]), estados_dudosos=" ".join(info["dudosos"]))
+        r["familia_corregida"] = info["familia"] if "familia" in campos_h else (r.get("familia_corregida") if previa else "")
+        r.update(tipo_error=" ".join(tipos), pagina_catalogo=str(info["pagina"]),
                  texto_catalogo=info["texto"],
                  verificacion=(f"Cotejado con el texto del Nuevo Catálogo ({CAT}), p. {info['pagina']}, leído del PDF con "
                                "scripts/leer_catalogo_pdf.py; corrección clara aplicada por decisión del autor (2026-12-01)."))
@@ -350,6 +359,11 @@ def main():
         for m in re.finditer(r"=\s*([A-Z][a-zë\-]+ [a-zë\-]+)", x["texto"]):
             excluido[_norm(m.group(1))].append(x)
 
+    familia_powo = {}                        # nombre del Excel -> familia aceptada en POWO (pipeline)
+    with (CUR / "auditoria_taxonomia.csv").open(encoding="utf-8-sig", newline="") as fh:
+        for r in csv.DictReader(fh):
+            if r["fuentes"].startswith("Nuevo Cat"):
+                familia_powo.setdefault(r["nombre_excel"], r["familia_aceptada_powo"].upper())
     powo_ids = defaultdict(set)              # nombre (aceptado o sinónimo en POWO/WCVP) -> ids
     flora_path = ROOT / "docs" / "data" / "flora.json"
     if flora_path.exists():
@@ -434,6 +448,8 @@ def main():
                     f[k] = int(v)
             if (corr.get("endemica_corregida") or "").strip() in ("0", "1"):
                 f["endemica"] = int(corr["endemica_corregida"])
+        if corr and (corr.get("familia_corregida") or "").strip():
+            f["familia"] = corr["familia_corregida"].strip()
 
         # ---------- celdas imposibles (lo que build_web_data.py hoy «parchea») ----------
         end = f["endemica"]
@@ -516,6 +532,12 @@ def main():
             continue
         ents, agregado = entradas(clave)
         e0 = por_nombre[clave][0]
+        # ---------- familia (POWO manda; el Catálogo es la fuente del Excel) ----------
+        fam_x, fam_c = f["familia"].upper(), (e0["familia"] or "").upper()
+        fam_p = familia_powo.get(f["especie"], "")
+        if re.fullmatch(r"[A-Z]+AE", fam_c) and fam_x != fam_c:
+            hallazgo(f, "familia_distinta", fam_x, fam_c, CAT, e0["pagina"], e0["nombre"],
+                     nota=f"familia en POWO: {fam_p or '—'}", corr=cid)
         texto_cat = " || ".join(x["texto"] for x in ents)
         if errata:
             hallazgo(f, "errata_nombre_excel", f["especie"], e0["nombre"], CAT, e0["pagina"], e0["nombre"])
@@ -539,6 +561,7 @@ def main():
             "endemica": ec_fila, "pagina": e0["pagina"], "nombre": e0["nombre"], "texto": texto_cat,
             "errata_libro": any(x.get("siglas_raras") or x.get("dc") or x.get("alt_rara") for x in ents),
             "entrada_repetida": len(por_nombre[clave]) > 1, "errata_nombre": errata,
+            "familia": fam_c, "familia_powo": fam_p, "familia_excel": fam_x,
         }
         notas = [f"el libro imprime siglas inexistentes: {' '.join(x['siglas_raras'])} ({x['nombre']})" for x in ents if x.get("siglas_raras")]
         notas += [f"el libro imprime «DC» (errata por DF) en {x['nombre']}" for x in ents if x.get("dc")]
@@ -649,13 +672,14 @@ def main():
     for h in salida:
         por_fila[h["fila_excel"]].append(h)
     filas_por_clave = Counter(i["clave"] for i in pdfinfo.values())
-    motivos, propuestas = {}, {}
+    motivos, propuestas, propuestos = {}, {}, set()   # propuestos: id() de los hallazgos ya corregibles
     for fila, hs in por_fila.items():
-        datos = [h for h in hs if h["campo"] in CAMPOS_CORREGIBLES]
-        if not datos:
+        datos = [h for h in hs if h["campo"] in CAMPOS_CORREGIBLES and h["campo"] != "familia"]
+        fams = [h for h in hs if h["campo"] == "familia"]
+        if not datos and not fams:
             continue
         info = pdfinfo.get(fila)
-        m = []
+        m, mf = [], []          # dudas de los datos (estados, altitud, endemismo) / de la familia
         if info is None:
             m.append("el nombre no se encuentra como entrada aceptada del Catálogo")
         else:
@@ -670,13 +694,20 @@ def main():
                 m.append("varias filas del Excel corresponden a esta misma entrada del Catálogo")
             if info["errata_nombre"] and any(h["campo"] != "nombre" for h in datos):
                 m.append("el nombre del Excel no es idéntico al del Catálogo y además difieren los datos")
-        corregibles = [h for h in datos if h["campo"] != "nombre"]
-        if m:
-            motivos[fila] = "; ".join(dict.fromkeys(m))
-        elif corregibles:
-            propuestas[fila] = (info, corregibles)
+            # la familia se decide aparte: POWO manda, el Catálogo es la fuente de la transcripción
+            if fams and not info["familia_powo"]:
+                mf.append("familia: el nombre no cruza con POWO, no se puede confirmar cuál es la correcta")
+            elif fams and info["familia_powo"] == info["familia_excel"]:
+                mf.append("familia: POWO coincide con el Excel y no con el Catálogo")
+        ok = ([h for h in datos if h["campo"] != "nombre"] if not m else []) + (fams if (info and not mf) else [])
+        if m or mf:
+            motivos[fila] = {"datos": "; ".join(dict.fromkeys(m)), "familia": "; ".join(dict.fromkeys(mf))}
+        if ok:
+            propuestas[fila] = (info, ok)
+            propuestos.update(id(h) for h in ok)
     for h in salida:
-        h["motivo_revision"] = (motivos.get(h["fila_excel"]) or
+        mot = motivos.get(h["fila_excel"]) or {}
+        h["motivo_revision"] = ((mot.get("familia") if h["campo"] == "familia" else mot.get("datos")) or
                                 ("informativo: la web ya no usa esta columna del Excel (usa la lista publicada)"
                                  if h["campo"] in ("libro_rojo", "endemica_lr") else
                                  "errata de nombre: la web ya la resuelve con POWO/WCVP; corrígela en el Excel si quieres"
@@ -687,7 +718,7 @@ def main():
         print("Vuelve a ejecutar el script sin --proponer para ver solo lo que queda por revisar.")
         return
     # la revisión deja solo lo que necesita al autor (lo claro ya está en correcciones_catalogo.csv)
-    salida = [h for h in salida if h["fila_excel"] not in propuestas or h["campo"] not in CAMPOS_CORREGIBLES]
+    salida = [h for h in salida if id(h) not in propuestos]
     if "--con-libro-rojo" not in sys.argv:
         salida = [h for h in salida if h["campo"] not in ("libro_rojo", "endemica_lr")]
     c = Counter(f"{h['campo']}: {h['tipo']}" for h in salida) + Counter({k: v for k, v in c.items() if k.startswith("coherente")})

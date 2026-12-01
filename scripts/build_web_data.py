@@ -875,7 +875,7 @@ def cargar_overrides_manuales():
 # ==========================================================================
 # Informe de la última lectura del Excel: una fila por corrección, con su resultado.
 INFORME_CORRECCIONES_CATALOGO = []
-ACCIONES_CORRECCION = ("corregir", "renombrar", "excluir")
+ACCIONES_CORRECCION = ("corregir", "renombrar", "excluir", "familia")   # «familia»: solo familia_corregida
 
 
 def _celda_texto(v):
@@ -889,6 +889,8 @@ def cargar_correcciones_catalogo():
     especie_excel, estados_excel_actual, estados_corregidos, estados_dudosos,
     alt_min_corregida, alt_max_corregida ("vacio" = el Catálogo no da altitud),
     endemica_corregida (0 | 1 | vacío = sin cambio; «Endémica» según el Catálogo),
+    familia_corregida (familia del Catálogo cuando el Excel la transcribió mal; se aplica antes del
+    cruce con WCVP porque la familia desempata homónimos y acota la búsqueda de erratas),
     nombre_corregido, pagina_catalogo. Un error de formato detiene el proceso.
     """
     if not os.path.exists(ARCHIVO_CORRECCIONES_CATALOGO):
@@ -910,6 +912,8 @@ def cargar_correcciones_catalogo():
                 raise ValueError(f"[Correcciones] {cid}: {campo} debe ser un entero o «vacio»")
         if (c.get("endemica_corregida") or "").strip() not in ("", "0", "1"):
             raise ValueError(f"[Correcciones] {cid}: endemica_corregida debe ser 0, 1 o vacío")
+        if accion == "familia" and not (c.get("familia_corregida") or "").strip():
+            raise ValueError(f"[Correcciones] {cid}: «familia» exige familia_corregida")
         if accion == "renombrar" and not (c.get("nombre_corregido") or "").strip():
             raise ValueError(f"[Correcciones] {cid}: «renombrar» exige nombre_corregido")
     return filas
@@ -972,6 +976,31 @@ def _aplicar_correccion(rec, c):
     return True
 
 
+TECHO_ALTITUD_M = 5000      # techo único de Venezuela (Pico Bolívar ≈ 4.978 m)
+
+
+def _validar_fila_excel(rec, row, corr, fila):
+    """Valores imposibles que quedan tras aplicar la corrección revisada de la fila (si la hay).
+    Devuelve una lista de textos; vacía si la fila es válida."""
+    out = []
+    c = corr or {}
+    end = pd.to_numeric(row.get("Endemica"), errors="coerce")
+    if pd.notna(end) and end not in (0, 1) and (c.get("endemica_corregida") or "").strip() not in ("0", "1"):
+        out.append(f"fila {fila}: Endemica = {row.get('Endemica')}")
+    tiene_alt_corr = bool((c.get("alt_min_corregida") or "").strip() or (c.get("alt_max_corregida") or "").strip())
+    for col in ("Altitud min", "Altitud max"):
+        v = row.get(col)
+        if pd.notna(v) and str(v).strip() and pd.isna(pd.to_numeric(v, errors="coerce")) and not tiene_alt_corr:
+            out.append(f"fila {fila}: {col} = «{v}» (texto)")
+    a, b = rec.get("alt_min"), rec.get("alt_max")
+    for nombre, v in (("mínima", a), ("máxima", b)):
+        if v is not None and not (0 <= v <= TECHO_ALTITUD_M):
+            out.append(f"fila {fila}: altitud {nombre} {v} m fuera de 0–{TECHO_ALTITUD_M} m")
+    if a is not None and b is not None and a > b:
+        out.append(f"fila {fila}: altitud mínima {a} > máxima {b}")
+    return out
+
+
 def _cols_correccion(rec):
     """Columnas de trazabilidad de la corrección para auditoria_taxonomia.csv."""
     return {"estados_dudosos": " ".join(rec.get("estados_dudosos") or []),
@@ -996,29 +1025,16 @@ def leer_fuente_excel_principal(ruta_excel):
     # Se empareja ANTES de las limpiezas de abajo, sobre los valores tal como están en el Excel
     correcciones_por_indice = _emparejar_correcciones(df, cargar_correcciones_catalogo())
 
-    mask_shift = pd.to_numeric(df["Endemica"], errors="coerce") == 50.0
-    for idx in df[mask_shift].index:
-        df.loc[idx, "Estados"] = str(df.loc[idx, "Altitud max"])
-        df.loc[idx, "Altitud max"] = df.loc[idx, "Altitud min"]
-        df.loc[idx, "Altitud min"] = 50.0
-        df.loc[idx, "Endemica"] = 0.0
-
-    mask_psy = pd.to_numeric(df["Endemica"], errors="coerce") == 1000.0
-    for idx in df[mask_psy].index:
-        df.loc[idx, "Altitud min"] = 1000.0
-        df.loc[idx, "Endemica"] = 0.0
-
+    # Sin parches silenciosos: los valores imposibles del Excel (Endemica distinta de 0/1, texto en
+    # una altitud, altitud fuera de 0–5.000 m, mínimo > máximo) deben llevar una corrección revisada
+    # en correcciones_catalogo.csv; si no, _validar_fila_excel detiene el pipeline.
     bloque = df["Unnamed: 9"].ffill().fillna("DICOTILEDÓNEAS").astype(str) if "Unnamed: 9" in df.columns else pd.Series(["DICOTILEDÓNEAS"] * len(df))
     clados_raw = np.where(bloque.str.contains("MONOCOT", case=False, na=False), 1, 0)
     es_no_nativa_bloque = bloque.str.contains("NO NATIV", case=False, na=False).to_numpy()
 
-    alt_min = pd.to_numeric(df["Altitud min"], errors="coerce")
-    alt_max = pd.to_numeric(df["Altitud max"], errors="coerce")
-    alt_min = np.where(alt_min > 5000, np.round(alt_min / 10.0), alt_min)
-    alt_max = np.where(alt_max > 5100, np.round(alt_max / 10.0), alt_max)
-    swap = (alt_min > alt_max) & (~np.isnan(alt_min)) & (~np.isnan(alt_max))
-    alt_min_c = np.where(swap, alt_max, alt_min)
-    alt_max_c = np.where(swap, alt_min, alt_max)
+    alt_min_c = pd.to_numeric(df["Altitud min"], errors="coerce").to_numpy(dtype=float)
+    alt_max_c = pd.to_numeric(df["Altitud max"], errors="coerce").to_numpy(dtype=float)
+    problemas_excel = []
 
     cats_lr_orden = ["EX", "ER", "CR", "EN", "VU", "NT"]
     registros_catalogo = []
@@ -1027,6 +1043,9 @@ def leer_fuente_excel_principal(ruta_excel):
     for i in range(len(df)):
         row = df.iloc[i]
         fam = str(row["Familia"]).strip().upper() if pd.notna(row["Familia"]) else "SIN FAMILIA"
+        corr = correcciones_por_indice.get(df.index[i])
+        if corr is not None and (corr.get("familia_corregida") or "").strip():
+            fam = corr["familia_corregida"].strip().upper()   # antes del hábito, el clado y el cruce
         binom = extraer_binomio_limpio(row["Especie"], row["Genero "])
         fuera_cat = pd.to_numeric(row.get("PLANTA FUERA DEL CATALOGO", 0), errors="coerce") == 1.0
         end_cat = 1 if pd.to_numeric(row.get("Endemica", 0), errors="coerce") == 1.0 else 0
@@ -1072,15 +1091,19 @@ def leer_fuente_excel_principal(ruta_excel):
             "estados_dudosos": estados_dudosos,
             "correccion_catalogo": "",
         }
-        corr = correcciones_por_indice.get(df.index[i])
         if corr is not None and not _aplicar_correccion(rec, corr):
             continue  # fila excluida por una corrección revisada
+        problemas_excel += _validar_fila_excel(rec, row, corr, df.index[i] + 2)
 
         if fuera_cat:
             registros_solo_lr.append(rec)
         else:
             registros_catalogo.append(rec)
 
+    if problemas_excel:
+        raise ValueError(
+            "[Excel base] valores imposibles sin corrección revisada en data-curacion/correcciones_catalogo.csv "
+            f"({len(problemas_excel)}): " + "; ".join(problemas_excel[:25]))
     return registros_catalogo, registros_solo_lr
 
 
