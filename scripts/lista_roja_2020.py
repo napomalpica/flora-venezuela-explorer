@@ -32,6 +32,13 @@ Reglas (cero invenciones; todo lo dudoso queda en la auditoría):
      da CR a Drosera cendeensis, p. 82). El valor descartado queda en la trazabilidad y en
      la auditoría (tipo «excel_descartado») para revisarlo a mano.
   6. Las cultivadas no se excluyen: el libro decide qué evalúa.
+  7. Endemismo del Libro Rojo (campo end_lr): sale SOLO del asterisco («*») de la lista
+     publicada, nunca de la columna «Endemica LR» del Excel. Cuenta el asterisco de una
+     entrada del mismo taxón (mismo nombre o sinónimo en POWO); el de una variedad o
+     subespecie no hace endémica a la especie (queda en la auditoría como
+     «endemica_solo_infra»). Se respeta el veto de POWO de build_web_data.py: si WCVP
+     registra distribución nativa fuera de Venezuela, no se marca. El estatus
+     biogeográfico (campo bio_status) se recalcula con la misma regla del pipeline.
 
 Uso:
   - Desde build_web_data.py: aplicar(payload) antes de escribir flora.json.
@@ -59,7 +66,10 @@ GRUPOS_VASCULARES = {"PTERIDÓFITOS", "GIMNOSPERMAS", "DICOTILEDÓNEAS", "MONOCO
 PRIORIDAD = {"EX": 1, "EW": 2, "ER": 3, "CR": 4, "EN": 5, "VU": 6, "NT": 7, "LC": 8, "DD": 9, "NE": 99}
 REF = "Huérfano et al., 2020"   # cita APA entre paréntesis (ver REFS.libroRojo en config.js)
 # Posiciones en flora.json -> species (ver species_payload en build_web_data.py)
-I_ID, I_NAME, I_LR, I_LR_EXTRA, I_LR_TRACE = 0, 3, 7, 8, 24
+I_ID, I_END_CAT, I_END_LR, I_NAME, I_LR, I_LR_EXTRA, I_NOTA, I_END_POWO, I_BIO, I_LR_TRACE = 0, 5, 6, 3, 7, 8, 16, 21, 23, 24
+WCVP_JSON = os.path.join(BASE_DIR, "docs", "explorador", "data", "wcvp.json")
+NOTA_VETO = ("Reportada históricamente como endémica en fuentes nacionales, pero POWO/WCVP registra "
+             "distribución fuera de Venezuela (reclasificada como no endémica).")
 INFRA = re.compile(r"\s+(var\.|subsp\.|f\.)\s+\S+.*$")
 
 
@@ -74,8 +84,33 @@ def leer_lista(path: str = LISTA_CSV):
         return [r for r in csv.DictReader(f) if r["grupo"] in GRUPOS_VASCULARES]
 
 
-def aplicar(payload: dict, path: str = LISTA_CSV, audit_path: str = AUDIT_CSV, equiv_path: str | None = EQUIV_CSV) -> Counter:
-    """Aplica la lista a payload["species"] (en el sitio). Devuelve estadísticas."""
+def contradichas_por_wcvp(path: str = WCVP_JSON):
+    """Ids de especies con distribución nativa en WCVP que NO es «solo Venezuela, nativa y no
+    dudosa»: la misma regla del veto de endemismo de build_web_data.py (has_wcvp_dist_ids y
+    no ven_endemic_ids), leída de docs/explorador/data/wcvp.json. None si no hay archivo."""
+    if not os.path.exists(path):
+        return None
+    with open(path, encoding="utf-8") as f:
+        w = json.load(f)
+    ven = next((i for i, a in enumerate(w["areas"]) if a[0] == "VEN"), None)
+    out = set()
+    for sid, t in w["taxa"].items():
+        nat = t.get("nat") or []
+        if not nat:
+            continue
+        solo_ven = len(nat) == 1 and (nat[0] == ven if isinstance(nat[0], int) else (nat[0][0] == ven and not nat[0][1] & 2))
+        if not solo_ven:
+            out.add(int(sid))
+    return out
+
+
+def aplicar(payload: dict, path: str = LISTA_CSV, audit_path: str = AUDIT_CSV, equiv_path: str | None = EQUIV_CSV,
+            contradice_endemismo: set | None = None, nativa_ven: dict | None = None) -> Counter:
+    """Aplica la lista a payload["species"] (en el sitio). Devuelve estadísticas.
+
+    contradice_endemismo: ids con veto de POWO (lo pasa build_web_data.py; si es None se lee
+    de wcvp.json). nativa_ven: id -> 1 nativa / 2 introducida en Venezuela según WCVP, para
+    recalcular el estatus de una especie que deja de ser endémica."""
     species = payload["species"]
     acc = defaultdict(set)
     for a in species:
@@ -131,6 +166,7 @@ def aplicar(payload: dict, path: str = LISTA_CSV, audit_path: str = AUDIT_CSV, e
     audit = []
     varias = {}
     asignadas = defaultdict(list)          # id -> [(categoria, nombre_lista, pagina, via)]
+    endemica_de = {}                       # (id, nombre_lista, pagina) -> «*» en la lista
     for r in leer_lista(path):
         sp, via = buscar(r["nombre"])
         stats[f"cruce_{via}"] += 1
@@ -140,6 +176,7 @@ def aplicar(payload: dict, path: str = LISTA_CSV, audit_path: str = AUDIT_CSV, e
                       "categoria_excel_base": by_id[sp][I_LR] if sp is not None else ""})
         if sp is not None:
             asignadas[sp].append((r["categoria"], r["nombre"], r["pagina"], via))
+            endemica_de[(sp, r["nombre"], r["pagina"])] = r["endemica"] == "1"
 
     for a in species:
         previa = a[I_LR] or "NE"
@@ -174,13 +211,57 @@ def aplicar(payload: dict, path: str = LISTA_CSV, audit_path: str = AUDIT_CSV, e
             audit.append({"tipo": "excel_descartado", "nombre_lista": "", "categoria_lista": "", "pagina": "",
                           "cruce": "", "id": a[I_ID], "nombre_aceptado": a[I_NAME], "categoria_excel_base": previa})
 
+    # ---- Endemismo del Libro Rojo: solo el «*» de la lista publicada (regla 7) ----
+    if contradice_endemismo is None:
+        contradice_endemismo = contradichas_por_wcvp() or set()
+    if nativa_ven is None:
+        nativa_ven = {}
+        if os.path.exists(WCVP_JSON):
+            with open(WCVP_JSON, encoding="utf-8") as f:
+                for sid, t in json.load(f)["taxa"].items():
+                    v = (t.get("ven") or {}).get("VEN")
+                    if v:
+                        nativa_ven[int(sid)] = 1 if v == "n" else 2
+    for a in species:
+        entradas = asignadas.get(a[I_ID], [])
+        base = _k(a[I_NAME])
+        # mismo taxón: el nombre aceptado o un sinónimo SIN rango infraespecífico
+        es_infra = lambda n: INFRA.sub("", n) != n and _k(n) != base
+        propias = [endemica_de[(a[I_ID], n, p)] for c, n, p, via in entradas if not es_infra(n)]
+        infra = [endemica_de[(a[I_ID], n, p)] for c, n, p, via in entradas if es_infra(n)]
+        libro = any(propias)
+        if not libro and infra and any(infra):
+            stats["endemica_solo_infra"] += 1
+            audit.append({"tipo": "endemica_solo_infra", "nombre_lista": "; ".join(n for c, n, p, v in entradas),
+                          "categoria_lista": "", "pagina": "", "cruce": "", "id": a[I_ID],
+                          "nombre_aceptado": a[I_NAME], "categoria_excel_base": ""})
+        vetada = libro and a[I_ID] in contradice_endemismo
+        nuevo = 1 if (libro and not vetada) else 0
+        if vetada:
+            stats["endemica_libro_vetada_por_powo"] += 1
+            if NOTA_VETO not in (a[I_NOTA] or ""):
+                a[I_NOTA] = " | ".join(filter(None, [a[I_NOTA], NOTA_VETO]))
+        if nuevo != a[I_END_LR]:
+            stats[f"endemica_lr_{a[I_END_LR]}->{nuevo}"] += 1
+        a[I_END_LR] = nuevo
+        # estatus biogeográfico con la regla de build_web_data.py (0 = endémica)
+        endemica = a[I_END_CAT] == 1 or a[I_END_LR] == 1 or a[I_END_POWO] == 1
+        if endemica and a[I_BIO] != 0:
+            stats[f"bio_status_{a[I_BIO]}->0"] += 1
+            a[I_BIO] = 0
+        elif not endemica and a[I_BIO] == 0:
+            nb = nativa_ven.get(a[I_ID], 1)
+            stats[f"bio_status_0->{nb}"] += 1
+            a[I_BIO] = nb
+    stats["endemicas_libro_rojo"] = sum(1 for a in species if a[I_END_LR] == 1)
+
     with open(audit_path, "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(audit[0]))
         w.writeheader()
         w.writerows(audit)
     payload.setdefault("meta", {})["libro_rojo_lista"] = {
         "fuente": "data-curacion/libro_rojo_2020_lista_roja.csv (Huérfano et al. 2020, pp. 81-127)",
-        **{k: v for k, v in stats.items() if not k.startswith("cambio_")},
+        **{k: v for k, v in stats.items() if not k.startswith(("cambio_", "endemica_lr_", "bio_status_"))},
         # id -> [[nombre evaluado, categoría, página, relación: misma | infra | sinonimo]]
         "varias_evaluaciones": varias,
     }
