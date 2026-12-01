@@ -590,7 +590,7 @@ function renderPanel() {
   const body = $("#panel-body");
   const isCustom = S.area.type === "custom";
   body.innerHTML = (isCustom && S.tab === "resumen" ? AN.kpiNarrative() : "")
-    + evidenceWidget(ev, base.length, sel.length)
+    + evidenceWidget(ev, base.length, sel.length, base)
     + (S.tab === "resumen" ? (isCustom ? AN.reportWidgets() : "") + summaryWidgets(scoped(sel), base) : speciesList(sel));
   bindPanel(panel, sel);
   AN.bindReport(panel);
@@ -614,7 +614,78 @@ function filterSentence() {
   return bits.length ? ` ${bits.join(", ")}` : "";
 }
 
-function evidenceWidget(ev, baseN, selN) {
+// ---------------------------------------------------------------------------
+// Combinar las fuentes elegidas (barras pulsadas): tres modos, explicados con
+// un diagrama de círculos y con el nº de plantas que da cada uno.
+//   any  · «Al menos una»   → tiene alguna de las fuentes elegidas (y quizá otras)
+//   all  · «Todas a la vez» → tiene todas las fuentes elegidas (y quizá otras)
+//   only · «Solo estas»     → tiene alguna de las elegidas y NINGUNA otra fuente
+// La lógica de filtrado está en evidence.js (matchEvidence).
+const COMBINE = [
+  ["any", "Al menos una", "Con esta fuente"],
+  ["all", "Todas a la vez", null],
+  ["only", "Solo estas", "Solo esta fuente"],
+];
+const joinNames = (arr, conj) => (arr.length < 2 ? arr.join("") : `${arr.slice(0, -1).join(", ")} ${conj} ${arr[arr.length - 1]}`);
+const cut = (t, n = 22) => (t.length > n ? t.slice(0, n - 1) + "…" : t);
+
+/** Diagrama: A (y B) = fuentes elegidas; O = otras fuentes. Zona coloreada = plantas que se muestran. */
+function combineSvg(keys, mode) {
+  const col = "#6f9a24", lab = (k) => esc(cut(evidenceDef(k).short));
+  const two = keys.length >= 2;
+  const A = two ? [72, 46, 36] : [86, 52, 40], B = [124, 46, 36], O = two ? [98, 92, 32] : [150, 52, 40];
+  const c = ([x, y, r], extra = "") => `<circle cx="${x}" cy="${y}" r="${r}" ${extra}/>`;
+  let fill = "";
+  if (mode === "all" && two) fill = `<clipPath id="cmb-a">${c(A)}</clipPath>${c(B, `fill="${col}" fill-opacity=".55" clip-path="url(#cmb-a)"`)}`;
+  else if (mode === "only") fill = `<mask id="cmb-m"><rect width="200" height="140" fill="#000"/>${c(A, 'fill="#fff"')}${two ? c(B, 'fill="#fff"') : ""}${c(O, 'fill="#000"')}</mask><rect width="200" height="140" fill="${col}" fill-opacity=".55" mask="url(#cmb-m)"/>`;
+  else if (mode) fill = `<mask id="cmb-u"><rect width="200" height="140" fill="#000"/>${c(A, 'fill="#fff"')}${two ? c(B, 'fill="#fff"') : ""}</mask><rect width="200" height="140" fill="${col}" fill-opacity=".55" mask="url(#cmb-u)"/>`;   // unión, tono uniforme
+  const ring = `fill="none" stroke="#3e5f12" stroke-width="1.4"`;
+  const more = keys.length > 2 ? ` (+${keys.length - 2})` : "";
+  return `<svg viewBox="0 0 200 140" role="img" aria-label="Diagrama de la combinación de fuentes">
+    ${fill}
+    ${c(A, ring)}${two ? c(B, ring) : ""}${c(O, 'fill="none" stroke="#8a8a83" stroke-width="1.2" stroke-dasharray="4 3"')}
+    <text x="${two ? 40 : 52}" y="${two ? 6 : 8}" font-size="9.5" fill="#333">A</text>
+    ${two ? `<text x="152" y="6" font-size="9.5" fill="#333">B${more}</text>` : ""}
+    <text x="${two ? 98 : 150}" y="${two ? 136 : 106}" font-size="9" fill="#8a8a83" text-anchor="middle">otras fuentes</text>
+  </svg>
+  <p class="combine-key">${keys.length ? `<b>A</b> = ${lab(keys[0])}${two ? `<br><b>B</b> = ${keys.slice(1).map(lab).join(" · ")}` : ""}<br>` : ""}<span class="sw-fill"></span> plantas que se muestran</p>`;
+}
+
+function combinePanel(base) {
+  const keys = orderedKeys(S.evSel);
+  if (!keys.length) {
+    return `<div class="combine combine-empty">
+      <div class="combine-fig">${combineSvg([], null)}</div>
+      <div><p><b>Filtrar por fuente, en dos pasos</b></p>
+      <ol><li><b>Pulsa una o varias barras</b> de arriba para elegir las fuentes que te interesan.</li>
+      <li>Aquí aparecerán botones para decidir <b>cómo combinarlas</b>: plantas con al menos una de ellas, con todas a la vez o solo con esas fuentes.</li></ol></div></div>`;
+  }
+  const n = Object.fromEntries(COMBINE.map(([m]) => [m, base.filter((id) => matchEvidence(S.evMap.get(id), S.evSel, m)).length]));
+  const one = keys.length === 1;
+  const mode = one && S.evMode === "all" ? "any" : S.evMode;
+  const names = keys.map((k) => `«${esc(evidenceDef(k).short)}»`);
+  const area = esc(S.area.name);
+  const N = (m) => `<b>${fmt(n[m])} ${n[m] === 1 ? "planta" : "plantas"}</b>`;
+  const text = {
+    any: one ? `Se muestran las ${N("any")} que registra ${names[0]} en ${area}. Pueden tener además otras fuentes.`
+      : `Se muestran las ${N("any")} registradas por ${joinNames(names, "o")} en ${area}: basta con una de ellas. Pueden tener además otras fuentes.`,
+    all: `Se muestran las ${N("all")} registradas a la vez por ${joinNames(names, "y")} en ${area}. Son las más respaldadas: varias fuentes coinciden. Pueden tener además otras fuentes.`,
+    only: one ? `Se muestran las ${N("only")} que <b>solo</b> registra ${names[0]} en ${area}: ninguna otra fuente las registra. Si se quitara esa fuente, desaparecerían de la lista.`
+      : `Se muestran las ${N("only")} cuyas únicas fuentes son ${joinNames(names, "y/o")} en ${area}: ninguna otra fuente las registra.`,
+  }[mode];
+  const buttons = COMBINE.filter(([m, , l1]) => !one || l1).map(([m, l, l1]) =>
+    `<button type="button" data-mode="${m}" class="${mode === m ? "on" : ""}" aria-pressed="${mode === m}">${esc(one ? l1 : l)} <b>${fmt(n[m])}</b></button>`).join("");
+  return `<div class="combine">
+    <div class="combine-fig">${combineSvg(keys, mode)}</div>
+    <div>
+      <p class="combine-q">${one ? "¿Qué plantas de esta fuente quieres ver?" : `¿Cómo combinar las ${keys.length} fuentes elegidas?`}</p>
+      <div class="seg combine-seg" role="group" aria-label="Combinación de fuentes">${buttons}</div>
+      <p class="combine-txt">${text}</p>
+      <p class="small"><button type="button" class="link" id="ev-clear">Quitar selección</button>${one ? ` · <span class="muted">Elige otra barra para combinar varias fuentes.</span>` : ""}</p>
+    </div></div>`;
+}
+
+function evidenceWidget(ev, baseN, selN, base) {
   if (!ev.present.length) {
     return widget("Evidencia de presencia", `<p class="muted">No hay especies con evidencia en esta área${filterSentence()}.</p>`);
   }
@@ -632,8 +703,6 @@ function evidenceWidget(ev, baseN, selN) {
     for (const [id, r] of S.evMap) if (r.keys.size && S.filteredIds.has(id)) { const c = presenceClass(r); byClass[c] = (byClass[c] || 0) + 1; }
   }
   const nC = (c) => fmt(byClass[c] || 0);
-  const modes = `<div class="seg" role="group" aria-label="Combinación de evidencias">
-    ${[["any", "Cualquiera"], ["all", "Todas"], ["only", "Exclusivamente"]].map(([m, l]) => `<button type="button" data-mode="${m}" class="${S.evMode === m ? "on" : ""}">${l}</button>`).join("")}</div>`;
   const notes = [];
   if (S.area.type === "anp" || S.area.type === "cuencas") notes.push("Para este tipo de área solo existe evidencia por coordenadas: el Catálogo y la bibliografía se refieren a estados, no a estos polígonos.");
   if (S.area.type === "custom") notes.push(`Las evidencias estatales (Catálogo, herbario con estado declarado) solo se asignan si el área cubre ≥ 98 % del estado y no hay recorte altitudinal. «Potencial» no es evidencia de presencia y nunca se asigna a una especie con otra evidencia en el área.`);
@@ -642,15 +711,12 @@ function evidenceWidget(ev, baseN, selN) {
     ${S.area.type === "custom"
       ? `<p class="sentence">En <strong>${esc(S.area.name)}</strong> hay <strong>${fmt(baseN)}</strong> especies de plantas${filterSentence()}: <strong>${nC("area")}</strong> documentadas dentro del área, <strong>${nC("territorio")}</strong> citadas solo en obras del estado o la región (sin localidad en el área)${byClass.dudoso ? `, <strong>${nC("dudoso")}</strong> solo con registro dudoso del Catálogo` : ""} y <strong>${nC("potencial")}</strong> potenciales según el Nuevo Catálogo de la Flora Vascular de Venezuela, que no son presencia.</p>`
       : `<p class="sentence">En <strong>${esc(S.area.name)}</strong> hay <strong>${fmt(baseN)}</strong> plantas (especies)${filterSentence()} registradas por al menos una fuente; <strong>${fmt(ev.multi)}</strong> (${pct(ev.multi, baseN)}) aparecen en más de una fuente.</p>`}
-    <p class="muted small">Cada barra indica cuántas plantas registra esa fuente en el área. Debajo, cuántas de ellas aparecen <b>solo</b> en esa fuente y en ninguna otra.</p>
+    <p class="muted small">Cada barra indica cuántas plantas registra esa fuente en el área. Debajo, cuántas de ellas aparecen <b>solo</b> en esa fuente y en ninguna otra. Pulsa una barra para filtrar la lista y los gráficos por esa fuente.</p>
     ${barList(rows, { clickable: true, active: S.evSel, max: baseN })}
-    <div class="ev-foot">
-      ${modes}
-      ${S.evSel.size ? `<span class="ev-sel-n">${fmt(selN)} especies seleccionadas</span><button type="button" class="link" id="ev-clear">Quitar selección</button>` : `<span class="muted small">Pulsa una barra para filtrar la lista y los gráficos.</span>`}
-    </div>
+    ${combinePanel(base)}
     ${sumBars > baseN ? `<p class="muted small">Las evidencias no son excluyentes: la suma de las barras (${fmt(sumBars)}) supera el total de especies (${fmt(baseN)}).</p>` : ""}
     ${notes.map((n) => `<p class="note">${esc(n)}</p>`).join("")}`;
-  return widget("Evidencia de presencia", body, { info: "Cada barra cuenta las plantas (especies) que tienen ese tipo de evidencia en el área. «Solo tienen esta fuente» = plantas cuya única evidencia en el área es ese tipo: si se quitara esa fuente, desaparecerían de la lista. Los contadores respetan los filtros taxonómicos; la selección de barras filtra la lista y los demás gráficos." });
+  return widget("Evidencia de presencia", body, { info: "Cada barra cuenta las plantas (especies) que tienen ese tipo de evidencia en el área. «Solo tienen esta fuente» = plantas cuya única evidencia en el área es ese tipo: si se quitara esa fuente, desaparecerían de la lista. Al pulsar barras, el recuadro de abajo permite combinarlas: «Al menos una» (A o B), «Todas a la vez» (A y B) o «Solo estas» (A y/o B, sin ninguna otra fuente). Los contadores respetan los filtros taxonómicos; la selección filtra la lista y los demás gráficos." });
 }
 
 // Alcance de los gráficos (solo áreas analizadas): todas / con GPS / evidencia directa / potenciales
