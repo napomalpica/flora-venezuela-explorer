@@ -38,6 +38,10 @@ NOMBRE = re.compile(r"^(×\s*)?([A-Z][a-zë\-]+)\s+(?:\[[^\]]*\]\s*)?((?:[x×]\s
                     r"(?:\s+(var\.|subsp\.|f\.)\s+([a-zëñ\-–]+))?")
 ALT = re.compile(r"(\d[\d.]*)\s*(?:[–-]\s*(\d[\d.]*))?\s*m\b")
 CODE_TOK = re.compile(r"^([A-Z]{2})(\?)?[,;.]?$")
+HABITO = re.compile(r"\b(Hierba|Arbusto|Arbol|Árbol|Sufr[uú]tice|Subarbusto|Liana|Bejuco|Trepadora|"
+                    r"Enredadera|Par[aá]sita|Hemipar[aá]sita|Palma|Ep[ií]fita|Hemiep[ií]fita)\b")
+# inicio de otra entrada: «Género epíteto Autor» o «Género epíteto (Autor)»
+NUEVA_ENTRADA = re.compile(r"(?<=\s)[A-Z][a-zë]+ [a-zëñ][a-zëñ\-]{2,} (?:\(|[A-Z][A-Za-zë]*\.)")
 MARGEN_X = 110          # x0 por debajo de esto = primera columna (donde van los encabezados de familia)
 CABECERA_Y = 66         # y1 por debajo de esto = cabecera de página
 ANCHO_COL = 167         # ancho de columna (pt): x0 de las columnas 48/215/382 o 72/239/406
@@ -176,10 +180,21 @@ def _nombre(cab, texto):
 def _entrada(cab, texto, familia, pagina):
     """Una entrada a partir de su texto. Si tras las siglas empieza otra entrada (nombre que el
     PDF no marcó con la tipografía de aceptado), devuelve también ese resto."""
+    texto = re.sub(r"\b(\d{1,2}) (\d{3})\b", r"\1\2", texto)   # miles con espacio: «4 530 m» = 4530 m
     run, nruns, toks, fin, raras, ini = _estados(texto)
     resto = " ".join(toks[fin:])
     propio = " ".join(toks[:fin])          # altitud y «Endémica» solo hasta las siglas de ESTA entrada
     siguiente = resto if (run and NOMBRE.match(resto) and _estados(resto)[0]) else ""
+    if not run:
+        # Sin siglas estatales (p. ej. orquídeas con solo códigos de hábitat «A B»): si tras la
+        # frase de hábito empieza otra entrada cuyo nombre el PDF no marcó como aceptado, se corta
+        # ahí (Cyrtochilum falcipetalum / C. grandiflorum, p. 759).
+        h = HABITO.search(texto)
+        m = NUEVA_ENTRADA.search(texto, h.end()) if h else None
+        if m:
+            propio, siguiente = texto[:m.start()].strip(), texto[m.start():].strip()
+            texto = propio
+            run, nruns, toks, fin, raras, ini = _estados(texto)
     # altitud: los números entre la última frase («Arbol.», «Endémica.») y las siglas, p. ej.
     # «1675–2800 (-3400) m» -> 1675–3400 (el libro pone entre paréntesis los extremos raros);
     # admite «0–600 AR» sin «m». Sin siglas, la última expresión «… m» de la entrada.
@@ -194,8 +209,7 @@ def _entrada(cab, texto, familia, pagina):
             alt_txt = ""
     if not alt_txt:
         m = ALT.findall(propio)
-        alt_txt = " ".join(f"{a} {b}" for a, b in m[-1:])
-    alt_txt = re.sub(r"\b(\d{1,2}) (\d{3})\b", r"\1\2", alt_txt)        # miles con espacio: «4 530» = 4530
+        alt_txt = " ".join(f"{a}–{b}" if b else a for a, b in m[-1:])      # nunca unir con espacio
     nums = [int(n.replace(".", "")) for n in re.findall(r"\d+(?:\.\d{3})?", alt_txt)]
     nums = [n for n in nums if n <= 6000]
     alts = [(min(nums), max(nums))] if nums else []

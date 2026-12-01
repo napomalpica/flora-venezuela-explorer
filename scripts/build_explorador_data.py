@@ -90,6 +90,9 @@ import zipfile
 from collections import defaultdict
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from territorio import AREAS_VENEZUELA  # noqa: E402  (territorio venezolano en TDWG: VEN + VNA)
+
 try:
     from shapely.geometry import shape, mapping, Point
     from shapely.ops import unary_union
@@ -701,7 +704,7 @@ def build_wcvp(flora):
             flag |= 2
         item = ai if flag == 0 else [ai, flag]
         (intro if r.get("introduced") == "1" else nat)[sp].append(item)
-        if code in ("VEN", "VNA"):
+        if code in AREAS_VENEZUELA:
             ven.setdefault(sp, {})[code] = "i" if r.get("introduced") == "1" else "n"
     for sp, t in taxa.items():
         if nat.get(sp):
