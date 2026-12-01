@@ -1,0 +1,270 @@
+# -*- coding: utf-8 -*-
+"""
+leer_catalogo_pdf.py
+====================
+Lector ESTRUCTURAL del PDF del Nuevo Catálogo de la Flora Vascular de Venezuela
+(Hokche, Berry & Huber, 2008). Usa la maquetación del libro, no heurísticas de texto:
+
+  - Página a dos columnas de texto más un margen izquierdo con los encabezados de
+    familia («FAMILIA / Revisada por…», «Sinónimos y nombres excluidos», «Referencias
+    de interés»). Cada encabezado del margen abre una franja horizontal; dentro de la
+    franja se lee la columna 1 y luego la 2.
+  - Tipografía: Frutiger ~8.8 pt = nombre ACEPTADO (abre una entrada); Frutiger ~11 pt =
+    género; Veljovic = resto (autores, sinónimos en cursiva, hábito, altitud, estados).
+  - Solo cuentan como entradas los nombres de la parte de aceptados; los de «Sinónimos y
+    nombres excluidos» se devuelven aparte y nunca aportan estados.
+
+Para cada entrada aceptada devuelve: nombre, familia, página impresa, texto literal,
+estados (siglas firmes), dudosos (siglas con «?» o precedidas de «probablemente»), altitud mínima y máxima (m) y si el
+Catálogo la da como «Endémica». Aparte, los nombres de «Sinónimos y nombres excluidos»
+con su texto literal (p. ej. «= Aloe vera», «cultivada», «registro dudoso (VEN)»).
+
+No interpreta nada más: si el Catálogo no imprime estados o altitud, quedan vacíos.
+
+Uso:
+  python scripts/leer_catalogo_pdf.py <catalogo.pdf> <salida.json>
+Requiere pymupdf (pip install pymupdf).
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+
+CODES = set("AM AN AP AR BA BO CA CO DA DE DF FA GU LA ME MI MO NE PO SU TA TR YA ZU DC".split())
+# binomio; admite híbrido («Catasetum x tapiriceps», «× »), «aff.»/«cf.» y la grafía alternativa
+# entre corchetes del libro («Bejaria [“Befaria”] neblinensis»)
+NOMBRE = re.compile(r"^(×\s*)?([A-Z][a-zë\-]+)\s+(?:\[[^\]]*\]\s*)?((?:[x×]\s+|(?:aff|cf)\.\s*)?[a-zëñ][a-zëñ\-–]+)"
+                    r"(?:\s+(var\.|subsp\.|f\.)\s+([a-zëñ\-–]+))?")
+ALT = re.compile(r"(\d[\d.]*)\s*(?:[–-]\s*(\d[\d.]*))?\s*m\b")
+CODE_TOK = re.compile(r"^([A-Z]{2})(\?)?[,;.]?$")
+MARGEN_X = 110          # x0 por debajo de esto = primera columna (donde van los encabezados de familia)
+CABECERA_Y = 66         # y1 por debajo de esto = cabecera de página
+ANCHO_COL = 167         # ancho de columna (pt): x0 de las columnas 48/215/382 o 72/239/406
+FAMILIA = re.compile(r"^([A-ZÁÉÍÓÚ]{5,})(\s*\([A-ZÁÉÍÓÚ]+\))?$")   # «ARECACEAE (PALMAE)»
+
+
+def _lineas_pagina(page):
+    """Líneas del cuerpo en orden de lectura: (texto, fuente, tamaño, es_encabezado, x0).
+
+    Se ordena LÍNEA a línea (no por bloques: pymupdf a veces junta en un bloque líneas de dos
+    columnas). Columna = posición fija del libro (tres columnas de ANCHO_COL); franja =
+    encabezados de familia de la primera columna."""
+    d = page.get_text("dict")
+    items = []                      # (x0, y0, texto, fuente, tamaño, es_encabezado)
+    for b in d["blocks"]:
+        if b.get("type") != 0 or b["bbox"][3] < CABECERA_Y:
+            continue
+        enc = False
+        for ln in b["lines"]:
+            spans = [s for s in ln["spans"] if s["text"].strip()]
+            if not spans or ln["bbox"][3] < CABECERA_Y:
+                continue
+            t = "".join(s["text"] for s in ln["spans"]).rstrip()
+            x0, y0 = ln["bbox"][0], ln["bbox"][1]
+            # un encabezado empieza en una línea de familia en mayúsculas de la primera columna y
+            # sigue en las líneas siguientes del mismo bloque («Revisada por», «Sinónimos…»)
+            if x0 < MARGEN_X and FAMILIA.match(t.strip()):
+                enc = True
+            elif x0 >= MARGEN_X:
+                enc = False
+            items.append((x0, y0, t, spans[0]["font"], spans[0]["size"], enc))
+    # tres columnas de 167 pt; empiezan en x≈48 (página par, número a la izquierda) o x≈72 (impar)
+    num_izq = any(b["bbox"][3] < CABECERA_Y and b["bbox"][0] < 100 and re.fullmatch(r"\s*\d{1,3}\s*", "".join(
+        s["text"] for l in b.get("lines", []) for s in l["spans"])) for b in d["blocks"] if b.get("type") == 0)
+    off = 48 if num_izq else 72
+    colde = lambda x: max(0, min(2, int((x - off + 10) // ANCHO_COL)))
+    breaks = sorted(it[1] for it in items if it[5] and FAMILIA.match(it[2].strip()))
+    tramo = lambda y: sum(1 for b in breaks if y >= b - 1)
+    items.sort(key=lambda it: (tramo(it[1]), colde(it[0]), round(it[1]), it[0]))
+    return [(t, f, s, enc, x0) for x0, y0, t, f, s, enc in items]
+
+
+def _pagina_impresa(page):
+    d = page.get_text("blocks")
+    nums = [int(t) for b in d if b[6] == 0 and b[3] < CABECERA_Y
+            for t in re.findall(r"\b(\d{1,3})\b", b[4]) if 100 <= int(t) <= 900]
+    return nums[0] if nums else None
+
+
+def _unir(lineas):
+    txt = ""
+    for l in lineas:
+        l = l.strip()
+        if txt.endswith("-") and re.search(r"[a-záéíóúñü]-$", txt) and re.match(r"^[a-záéíóúñü]", l):
+            txt = txt[:-1] + l
+        else:
+            txt = (txt + " " + l) if txt else l
+    return txt
+
+
+def _tokens(texto):
+    """Tokens para leer siglas, deshaciendo erratas tipográficas del libro: «DF.MI», «TAYA», «SUTA»."""
+    t = re.sub(r"\b([A-Z]{2})\.([A-Z]{2})\b", r"\1 \2", texto.replace(",", " "))
+    out = []
+    for tok in t.split():
+        m = re.fullmatch(r"([A-Z]{2})([A-Z]{2})(\??)", tok)
+        if m and m.group(1) in CODES and m.group(2) in CODES:
+            out += [m.group(1), m.group(2) + m.group(3)]
+        else:
+            out.append(tok)
+    return out
+
+
+def _estados(texto):
+    """Primera secuencia de siglas estatales tras la altitud (o tras una frase).
+    Dentro de una secuencia se admiten siglas inexistentes del libro («A», «MA», «LI») si
+    les sigue otra sigla válida; se devuelven aparte para revisarlas.
+    Devuelve (siglas, nº de secuencias, tokens, índice del token siguiente, siglas raras)."""
+    toks = _tokens(texto)
+
+    def es_sigla(t):
+        m = CODE_TOK.match(t)
+        # «DC.» / «DC,» con signo detrás es De Candolle (autor), no una sigla
+        return bool(m and m.group(1) in CODES and not (m.group(1) == "DC" and t[-1:] in ".,;"))
+
+    runs, i = [], 0
+    while i < len(toks):
+        if not es_sigla(toks[i]):
+            i += 1
+            continue
+        start, run, raras = i, [], []
+        while i < len(toks):
+            if es_sigla(toks[i]):
+                m = CODE_TOK.match(toks[i])
+                run.append((m.group(1), bool(m.group(2))))
+            elif toks[i] == "probablemente" and i + 1 < len(toks) and es_sigla(toks[i + 1]):
+                # «AM probablemente BO»: el libro lo da como probable; se trata como dudoso («?»)
+                m = CODE_TOK.match(toks[i + 1])
+                run.append((m.group(1), True))
+                i += 1
+            elif re.fullmatch(r"[A-Z]{1,2}\??", toks[i]) and i + 1 < len(toks) and es_sigla(toks[i + 1]):
+                raras.append(toks[i])
+            else:
+                break
+            i += 1
+        runs.append((start, run, raras, i))
+    # prioridad: tras la altitud («… m AR BO», «0–600 AR»); si no hay, tras un punto («Endémica. BO»)
+    for cond in (lambda p: p == "m" or p.endswith("m") or re.match(r"^[\d–\-()]+$", p),
+                 lambda p: p.endswith(".")):
+        for start, run, raras, fin in runs:
+            if cond(toks[start - 1] if start else ""):
+                return run, len(runs), toks, fin, raras
+    if runs:
+        start, run, raras, fin = runs[0]
+        return run, len(runs), toks, fin, raras
+    return [], 0, toks, len(toks), []
+
+
+def _nombre(cab, texto):
+    """Nombre aceptado: binomio de las líneas en Frutiger + último rango infraespecífico del inicio."""
+    cab = re.sub(r"([a-zë])(var\.|subsp\.)\s", r"\1 \2 ", cab)
+    m = NOMBRE.match(cab)
+    nombre = f"{m.group(2)} {m.group(3)}"
+    # el último rango antes de la primera coma (admite «subsp. X var. Y» y autor intercalado,
+    # p. ej. «Guatteria duckeana R.E.FR. var. subcordata»; «var.» puede ir en otra tipografía o
+    # sin punto; «susp.» y «subp.» son erratas del libro)
+    ini = re.sub(r"([a-zë])(var\.|subsp\.)\s", r"\1 \2 ", texto).split(",")[0][:120]
+    infra = re.findall(r"\s(var|subsp|susp|subp|f)\.?\s+([a-zëñ][a-zëñ\-–]+)", ini)
+    if infra:
+        rango = {"susp": "subsp", "subp": "subsp"}.get(infra[-1][0], infra[-1][0])
+        nombre += f" {rango}. {infra[-1][1]}"
+    return nombre
+
+
+def _entrada(cab, texto, familia, pagina):
+    """Una entrada a partir de su texto. Si tras las siglas empieza otra entrada (nombre que el
+    PDF no marcó con la tipografía de aceptado), devuelve también ese resto."""
+    run, nruns, toks, fin, raras = _estados(texto)
+    resto = " ".join(toks[fin:])
+    propio = " ".join(toks[:fin])          # altitud y «Endémica» solo hasta las siglas de ESTA entrada
+    siguiente = resto if (run and NOMBRE.match(resto) and _estados(resto)[0]) else ""
+    alts = [(int(a.replace(".", "")), int((b or a).replace(".", ""))) for a, b in ALT.findall(propio)]
+    if not alts:   # altitud impresa sin «m» justo antes de las siglas (p. ej. «0–600 AR DF»)
+        alts = [(int(a), int(b)) for a, b in re.findall(r"(\d+)[–-](\d+)\s+(?=[A-Z]{2}\??\b)", propio)]
+    alts = [(a, b) for a, b in alts if a <= 6000 and b <= 6000]
+    e = {
+        "nombre": _nombre(cab, texto), "familia": familia, "pagina": pagina,
+        "estados": sorted({c for c, q in run if not q}),
+        "dudosos": sorted({c for c, q in run if q}),
+        "dc": any(c == "DC" for c, _ in run),
+        "siglas_raras": raras,
+        "alt_min": min(a for a, _ in alts) if alts else None,
+        "alt_max": max(b for _, b in alts) if alts else None,
+        "endemica": bool(re.search(r"\bEnd[ée]mica\b", propio)),
+        "secuencias_siglas": nruns,
+        "texto": propio if siguiente else texto,
+    }
+    return e, siguiente
+
+
+def leer(pdf_path):
+    import pymupdf
+    doc = pymupdf.open(pdf_path)
+    entradas, excluidos, familia, seccion = [], [], None, "aceptados"
+    cur = None
+    pagina_prev = None
+
+    def cerrar():
+        nonlocal cur
+        if cur:
+            texto, cab = _unir(cur["lineas"]), _unir(cur["frut"])
+            while texto:
+                e, texto = _entrada(cab, texto, cur["familia"], cur["pagina"])
+                entradas.append(e)
+                cab = texto
+        cur = None
+
+    for page in doc:
+        pag = _pagina_impresa(page) or ((pagina_prev + 1) if pagina_prev else None)
+        pagina_prev = pag
+        for t, font, size, margen, x0 in _lineas_pagina(page):
+            s = t.strip()
+            if margen:
+                m = FAMILIA.match(s)
+                if m:
+                    cerrar()
+                    familia, seccion = m.group(1), "aceptados"   # «Revisada por», «Revisada y completada por»…
+                elif re.match(r"^Sin[oó]nimos y nombres", s):  # el libro trae erratas: «Sinonimos», «escluidos»
+                    seccion = "sinonimos"
+                elif re.match(r"^Referencias de inter", s, re.I):
+                    seccion = "referencias"
+                continue
+            if "Frutiger" in font and size > 10:          # género
+                cerrar()
+                continue
+            if "Frutiger" in font and seccion == "aceptados":
+                m = NOMBRE.match(s)
+                if m:
+                    cerrar()
+                    cur = {"familia": familia, "pagina": pag, "lineas": [s], "frut": [s], "en_nombre": True}
+                    continue
+            if cur and seccion == "aceptados":
+                cur["lineas"].append(s)
+                if cur["en_nombre"] and "Frutiger" in font:
+                    cur["frut"].append(s)
+                else:
+                    cur["en_nombre"] = False
+            elif seccion == "sinonimos":
+                # «Sinónimos y nombres excluidos»: una línea por nombre («= aceptado», «cultivada»,
+                # «registro dudoso (VEN)»…); las líneas que no empiezan por nombre la continúan
+                cerrar()
+                m = NOMBRE.match(s)
+                if m and not s.startswith(("=", "(")):
+                    excluidos.append({"nombre": f"{m.group(2)} {m.group(3)}", "familia": familia,
+                                      "pagina": pag, "texto": s})
+                elif excluidos and excluidos[-1]["familia"] == familia:
+                    excluidos[-1]["texto"] = _unir([excluidos[-1]["texto"], s])
+    cerrar()
+    return entradas, excluidos
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 3:
+        sys.exit(__doc__)
+    E, X = leer(sys.argv[1])
+    with open(sys.argv[2], "w", encoding="utf-8") as f:
+        json.dump({"aceptados": E, "excluidos": X}, f, ensure_ascii=False, indent=0)
+    print(f"entradas aceptadas: {len(E)} | sin estados: {sum(not e['estados'] and not e['dudosos'] for e in E)}"
+          f" | con varias secuencias de siglas: {sum(e['secuencias_siglas'] > 1 for e in E)}"
+          f" | nombres en «Sinónimos y nombres excluidos»: {len(X)}")
