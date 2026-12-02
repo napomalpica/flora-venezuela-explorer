@@ -1,0 +1,75 @@
+# -*- coding: utf-8 -*-
+"""
+altitud_obras.py
+================
+Rango de altitud CURADO de obras regionales cuyo artículo no da altitud (o la da mal).
+Sustituye a alt_min/alt_max de data-fuentes/regionales/catalogo_obras.csv, que no se toca.
+
+data-curacion/altitud_obras.csv
+  id_obra, alt_min, alt_max, fuente, nota
+  fuente: «articulo» (página citada en nota) | «dem_poligono» (calculado del modelo de elevación
+  sobre el polígono de la obra en zonas_regionales.geojson, sin las franjas de borde con menos
+  del 2 % de su superficie: misma regla que las formaciones vegetales, BORDE_FORMACION_PCT).
+
+Uso:
+  python scripts/altitud_obras.py --calcular <id_obra>   # imprime el rango dem_poligono
+Lo leen scripts/compilar_regionales.py (rango por defecto de la obra) y, a través de él,
+las fichas, el índice de obras y el analizador del explorador.
+"""
+from __future__ import annotations
+
+import csv
+import json
+import sys
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+ARCHIVO = ROOT / "data-curacion" / "altitud_obras.csv"
+CELDAS = ROOT / "docs" / "explorador" / "data" / "celdas.json"
+BORDE_PCT = 2   # = BORDE_FORMACION_PCT de docs/explorador/js/analisis.js
+
+
+def cargar() -> dict:
+    if not ARCHIVO.exists():
+        return {}
+    out = {}
+    with ARCHIVO.open(encoding="utf-8-sig", newline="") as fh:
+        for r in csv.DictReader(fh):
+            a0, a1 = int(r["alt_min"]), int(r["alt_max"])
+            if a0 > a1:
+                raise ValueError(f"altitud_obras.csv: {r['id_obra']} con alt_min > alt_max")
+            if r["fuente"] not in ("articulo", "dem_poligono"):
+                raise ValueError(f"altitud_obras.csv: fuente no válida «{r['fuente']}» en {r['id_obra']}")
+            out[r["id_obra"]] = {"alt_min": a0, "alt_max": a1, "fuente": r["fuente"], "nota": r.get("nota", "")}
+    return out
+
+
+def calcular(id_obra: str):
+    """Rango del polígono de la obra según las celdas (franjas de 200 m), sin bordes < 2 %."""
+    C = json.loads(CELDAS.read_text(encoding="utf-8"))
+    zi = C["zonas_ids"].index(id_obra)
+    Z = C["zonas"][str(zi)]
+    if "celdas" not in Z:
+        raise ValueError(f"{id_obra}: su zona es una localidad puntual, sin superficie")
+    bandas = Counter()
+    for ci, a in Z["celdas"]:
+        c = C["celdas"][ci]
+        bandas[(c[2], c[3])] += a
+    bs = sorted(bandas.items())
+    tot = sum(a for _, a in bs)
+    i, j = 0, len(bs) - 1
+    while i < j and bs[i][1] / tot * 100 < BORDE_PCT:
+        i += 1
+    while j > i and bs[j][1] / tot * 100 < BORDE_PCT:
+        j -= 1
+    omit = sum(a for k, (_, a) in enumerate(bs) if k < i or k > j)
+    return bs[i][0][0], bs[j][0][1], tot, omit
+
+
+if __name__ == "__main__":
+    if len(sys.argv) == 3 and sys.argv[1] == "--calcular":
+        lo, hi, tot, omit = calcular(sys.argv[2])
+        print(f"{sys.argv[2]}: {lo}–{hi} m (polígono {tot / 1e6:,.0f} km²; bordes omitidos {omit / 1e6:,.0f} km², {100 * omit / tot:.1f} %)")
+    else:
+        sys.exit(__doc__)
