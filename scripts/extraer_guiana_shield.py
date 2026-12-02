@@ -43,6 +43,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import re
 from collections import Counter
 from pathlib import Path
@@ -52,6 +53,9 @@ import pymupdf
 ROOT = Path(__file__).resolve().parents[1]
 SALIDA = ROOT / "data-fuentes" / "regionales" / "csv" / "guiana_shield_venezuela_funk_2007.csv"
 REVISION = ROOT / "data-curacion" / "guiana_shield_revision.csv"
+
+# PDF con el que se verificaron las decisiones de guiana_shield_revision.csv (584 págs.)
+SHA256_VERIFICADO = "9a568e61cc031c8adbabb2249d228300918d6ff6669ae7176212b71759450f58"
 
 VEN = ("AM", "BO", "DA")
 RE_COD = re.compile(r"^(AM|BO|DA|GU|SU|FG)(\?)?$")
@@ -64,10 +68,45 @@ COLS_REV = ["pagina", "nombre_original", "codigos_leidos_en_su_linea", "motivo",
 COLS_OUT = ["nombre_original", "estados", "alt_min", "alt_max", "notas"]
 
 
+GAP_PALABRA = 0.25    # separación entre letras (en tamaños de letra) que marca un espacio
+
+
+def palabras(page):
+    """Palabras (x0, y0, x1, y1, texto) reconstruidas desde las LETRAS del PDF (rawdict).
+    No se usa page.get_text("words"): su agrupación de letras cambia entre versiones de PyMuPDF
+    (p. ej. «Glea son», «Cord ia»), y el resultado debe ser el mismo en cualquier equipo.
+    Regla fija: hay espacio si el PDF trae un carácter de espacio o si el hueco entre dos letras
+    de la misma línea supera GAP_PALABRA × tamaño de letra. Probado: con esta regla la salida es
+    idéntica a la verificada con PyMuPDF 1.28.6 (10.812 nombres; revisión de 231)."""
+    out = []
+    # TEXT_INHIBIT_SPACES: sin espacios sintéticos de MuPDF (heurística que varía entre versiones);
+    # solo cuentan los espacios del propio PDF y la regla de hueco de aquí.
+    flags = (pymupdf.TEXTFLAGS_RAWDICT | pymupdf.TEXT_INHIBIT_SPACES) & ~pymupdf.TEXT_PRESERVE_IMAGES
+    for b in page.get_text("rawdict", flags=flags)["blocks"]:
+        for l in b.get("lines", []):
+            letras = [(ch["bbox"], ch["c"], sp["size"]) for sp in l["spans"] for ch in sp["chars"]]
+            letras.sort(key=lambda t: t[0][0])
+            cur = None
+            for (x0, y0, x1, y1), c, size in letras:
+                if c.isspace():
+                    if cur:
+                        out.append(tuple(cur)); cur = None
+                    continue
+                if cur and x0 - cur[2] > GAP_PALABRA * size:
+                    out.append(tuple(cur)); cur = None
+                if cur:
+                    cur[2] = max(cur[2], x1); cur[1] = min(cur[1], y0); cur[3] = max(cur[3], y1); cur[4] += c
+                else:
+                    cur = [x0, y0, x1, y1, c]
+            if cur:
+                out.append(tuple(cur))
+    return out
+
+
 def lineas(page):
     """Agrupa las palabras de la página en líneas por coordenada y."""
     out = []
-    for w in sorted(page.get_text("words"), key=lambda w: (round(w[1], 1), w[0])):
+    for w in sorted(palabras(page), key=lambda w: (round(w[1], 1), w[0])):
         if out and abs(out[-1][0] - w[1]) <= TOL_Y:
             out[-1][1].append(w)
         else:
@@ -175,6 +214,10 @@ def main():
     ap.add_argument("--revision", type=Path, default=REVISION)
     a = ap.parse_args()
 
+    huella = hashlib.sha256(a.pdf.read_bytes()).hexdigest()
+    if huella != SHA256_VERIFICADO:
+        print(f"ATENCIÓN: este PDF no es el verificado (sha256 {huella[:12]}… ≠ {SHA256_VERIFICADO[:12]}…). "
+              "Las páginas y decisiones de la revisión se comprobaron con otro archivo: revise el resultado.")
     paginas = leer_paginas(a.pdf)
     # Página desalineada: fila de códigos en una línea vacía, de continuación o de sinónimo
     malas = {p: [(t, c) for t, c, tipo in filas if c and tipo in ("otro", "sinonimo")] for p, filas in paginas.items()}
