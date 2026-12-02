@@ -21,7 +21,7 @@
 // Requiere turf (vendor/turf.min.js).
 // =============================================================================
 import { DB, loadJSON, getEvidence, getGpsPoints, getObras, newRecord, addWork } from "./store.js";
-import { PORTAL, STATE_LIST_KEYS, PRESENCE_KEYS } from "./config.js";
+import { PORTAL, STATE_LIST_KEYS, PRESENCE_KEYS, STATE_CONFIRM_KEYS } from "./config.js";
 
 export const FULL_COVER_PCT = 98;
 export const BUFFER_KM = 1;
@@ -513,6 +513,34 @@ export async function analyzeSelection(sel, { onProgress = () => {} } = {}) {
   return { sel, feature, bbox, areaM2, outsideM2: anyCrop ? 0 : outsideM2, perimKm, demMin, demMax, states, ups, ecos, fullStates, gps, gpsLocalities: localities, hitFeatures, works, crop, overlap, nCells: cells.size };
 }
 
+// Obras de varios estados que NO desglosan por especie (todas sus especies llevan los mismos
+// estados que la obra): no sabemos en cuál de esos estados está cada especie.
+const _sinDesglose = new Map();
+function sinDesglosePorEspecie(oid, meta, ev) {
+  if (_sinDesglose.has(oid)) return _sinDesglose.get(oid);
+  const est = new Set(meta.estados || []);
+  let r = est.size > 1;
+  if (r) for (const sp of ev.byObra.get(oid) || []) {
+    const rec = (ev.raw.species[String(sp)]?.reg || []).find((x) => x[0] === oid);
+    const sts = rec ? rec[1] : [];
+    if (sts.length && (sts.length !== est.size || sts.some((x) => !est.has(x)))) { r = false; break; }
+  }
+  _sinDesglose.set(oid, r);
+  return r;
+}
+
+// ¿Otra fuente sitúa la especie en alguno de esos estados? (config.STATE_CONFIRM_KEYS)
+function confirmadaEnEstados(E, estados) {
+  if (!E) return false;
+  for (const k of STATE_CONFIRM_KEYS) {
+    const v = E[k];
+    if (!v) continue;
+    const sts = Array.isArray(v) ? v : Object.keys(v);
+    if (sts.some((s) => estados.has(s))) return true;
+  }
+  return false;
+}
+
 function applicableWorks({ obras, ev, withGeom, spatialHit, fullCover, stSet, demMin, demMax }) {
   const fmtAlt = (v) => (v >= 4600 ? "4.600+" : v.toLocaleString("es-VE"));
   const works = [];
@@ -542,8 +570,22 @@ function applicableWorks({ obras, ev, withGeom, spatialHit, fullCover, stSet, de
     }
     if (!type) continue;
     const ids = [];
+    // Obra sin desglose por especie (criterio territorial): solo las especies que otra fuente
+    // registra en el estado del área, y con altitud compatible (Catálogo o respaldo; si no, la
+    // consolidada). Decisión del autor (2026-12-02): no se lista la obra completa.
+    const acotar = type !== "rega" && sinDesglosePorEspecie(oid, meta, ev);
+    const estadosArea = acotar ? new Set([...(withGeom.has(oid) ? meta.estados_sin_poligono || [] : meta.estados || [])].filter((s) => stSet.has(s))) : null;
+    let descartadas = 0;
     for (const sp of ev.byObra.get(oid) || []) {
       if (type === "rega") { ids.push(sp); continue; }
+      if (acotar) {
+        const E = ev.raw.species[String(sp)];
+        const alt = altitudPotencial(E);
+        const altOk = alt ? alt[1] >= demMin && alt[0] <= demMax : altCompatible(DB.byId.get(sp) || {}, demMin, demMax, true);
+        if (!confirmadaEnEstados(E, estadosArea) || !altOk) { descartadas++; continue; }
+        ids.push(sp);
+        continue;
+      }
       const regRec = (ev.raw.species[String(sp)]?.reg || []).find((r) => r[0] === oid);
       const spStates = regRec && regRec[1].length ? regRec[1] : (meta.estados || []);
       const allowedSt = withGeom.has(oid) ? new Set(meta.estados_sin_poligono || []) : null;
@@ -555,7 +597,8 @@ function applicableWorks({ obras, ev, withGeom, spatialHit, fullCover, stSet, de
       ids.push(sp);
     }
     if (!ids.length) continue;
-    works.push({ id: oid, meta, type, reason, ids, fullyCovered: fullCover.has(oid) });
+    if (acotar) reason += ` La obra no indica en qué estado está cada especie: solo se cuentan las ${ids.length.toLocaleString("es-VE")} que otra fuente (Catálogo, herbario o GPS) registra en ${[...estadosArea].join(", ")} con altitud compatible; quedan fuera ${descartadas.toLocaleString("es-VE")}.`;
+    works.push({ id: oid, meta, type, reason, ids, fullyCovered: fullCover.has(oid), acotada: acotar, descartadas });
   }
   const rank = { rega: 0, regt: 1, rev: 2 };
   works.sort((a, b) => rank[a.type] - rank[b.type] || b.ids.length - a.ids.length);
