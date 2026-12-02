@@ -590,9 +590,24 @@ function defaultEvSel() {
   return new Set([...present].filter((k) => (S.area.type === "pais" ? /^src\d+$/.test(k) : DEFAULT_EV_KEYS.includes(k))));
 }
 
+// ¿La selección de fuentes es la de por defecto?
+function esSeleccionDefecto() {
+  const def = defaultEvSel();
+  return S.evMode !== "only" && def.size === S.evSel.size && [...def].every((k) => S.evSel.has(k));
+}
+// «Todas las fuentes a la vez» solo tiene sentido al COMPARAR unas pocas fuentes elegidas por el
+// lector (decisión del autor, 2026-12-02): selección distinta de la de por defecto y de 2 a 4
+// fuentes. En cualquier otro caso la lista es la unión («alguna»).
+const COMPARAR_MAX = 4;
+function puedeComparar() { return !esSeleccionDefecto() && S.evSel.size >= 2 && S.evSel.size <= COMPARAR_MAX; }
+function modoEfectivo() {
+  if (S.evMode === "only") return "only";
+  return S.evMode === "all" && puedeComparar() ? "all" : "any";
+}
+
 function selectedSpecies(base) {
   if (!S.evSel.size) return [];   // ninguna fuente marcada: lista vacía (el lector las desmarcó todas)
-  return base.filter((id) => matchEvidence(S.evMap.get(id), S.evSel, S.evMode));
+  return base.filter((id) => matchEvidence(S.evMap.get(id), S.evSel, modoEfectivo()));
 }
 
 // Formación del Libro Rojo para un nombre de la capa (con los alias de procesar_ecosistemas.py)
@@ -726,8 +741,7 @@ const plantas = (n) => `${fmt(n)} ${n === 1 ? "planta" : "plantas"}`;
 
 function filterPanel(base) {
   const keys = orderedKeys(S.evSel);
-  const def = defaultEvSel();
-  const isDef = def.size === S.evSel.size && [...def].every((k) => S.evSel.has(k)) && S.evMode !== "only";
+  const isDef = esSeleccionDefecto();
   const tools = [
     `<button type="button" class="btn-ghost" data-tab-go="especies">Ver la lista de plantas</button>`,
     !isDef ? `<button type="button" class="link" id="ev-base">Volver a las fuentes por defecto</button>` : "",
@@ -737,16 +751,18 @@ function filterPanel(base) {
   const count = (m) => base.filter((id) => matchEvidence(S.evMap.get(id), S.evSel, m)).length;
   const names = keys.map((k) => `<b>${esc(evidenceDef(k).short)}</b>`);
   const one = keys.length === 1;
-  const mode = S.evMode === "only" ? "only" : one ? "any" : S.evMode;
+  const mode = modoEfectivo();
   const n = count(mode);
   const what = {
     any: one ? `registradas por ${names[0]}` : `registradas por <u>alguna</u> de las fuentes marcadas`,
     all: `registradas <u>a la vez</u> por ${joinNames(names, "y")}`,
     only: one ? `registradas <u>únicamente</u> por ${names[0]} (ninguna otra fuente las registra)` : `registradas <u>únicamente</u> por ${joinNames(names, "y/o")}`,
   }[mode];
-  const choice = !one && mode !== "only" ? `
+  // Comparar: solo con 2–4 fuentes elegidas a mano (puedeComparar)
+  const choice = puedeComparar() && mode !== "only" ? `
+    <p class="filter-q">Estás comparando ${keys.length} fuentes. ¿Quieres ver solo las plantas que registran <b>todas a la vez</b>?</p>
     <div class="filter-opts" role="radiogroup">
-      ${[["any", "Plantas con <b>alguna</b> de las fuentes marcadas"], ["all", "Plantas con <b>todas</b> las fuentes marcadas a la vez"]].map(([m, l]) =>
+      ${[["any", `Plantas de <b>cualquiera</b> de estas ${keys.length} fuentes`], ["all", `Plantas confirmadas por <b>las ${keys.length} a la vez</b>`]].map(([m, l]) =>
         `<button type="button" role="radio" data-mode="${m}" aria-checked="${mode === m}" class="${mode === m ? "on" : ""}"><span class="dot"></span><span>${l}</span><b>${fmt(count(m))}</b></button>`).join("")}
     </div>` : "";
   return `<div class="filter-box">
@@ -971,7 +987,7 @@ function exportCSV(sel) {
     ...present.map((k) => (r.keys.has(k) ? 1 : 0)), r.n.gg || 0, r.n.gp || 0,
     ...workCols.map((k) => (r.obrasBy?.[k] || []).map((o) => S.obras.get(o)?.cita_completa || o).join(" | ")),
   ]);
-  const meta = [`# Área: ${S.area.name} (${S.area.type})`, `# Filtros: ${JSON.stringify(Object.fromEntries(Object.entries(S.filters).filter(([, v]) => v !== "")))}`, `# Evidencias seleccionadas: ${[...S.evSel].join(",") || "todas"} (modo ${S.evMode})`];
+  const meta = [`# Área: ${S.area.name} (${S.area.type})`, `# Filtros: ${JSON.stringify(Object.fromEntries(Object.entries(S.filters).filter(([, v]) => v !== "")))}`, `# Evidencias seleccionadas: ${[...S.evSel].join(",") || "ninguna"} (modo ${modoEfectivo()})`];
   downloadCSV(`flora_${slug(S.area.name)}.csv`, header, out);
   toast(`CSV exportado: ${fmt(out.length)} especies. ${meta[2].replace("# ", "")}`);
 }
@@ -991,7 +1007,8 @@ function bindPanel(panel, sel) {
     const li = e.target.closest("li[data-key]");
     if (!li) return;
     const k = li.dataset.key;
-    if (S.evMode === "only") { S.evMode = "any"; S.evSel = defaultEvSel(); }   // salir de «solo esta fuente»
+    if (S.evMode === "only") S.evSel = defaultEvSel();   // salir de «solo esta fuente»
+    S.evMode = "any";   // al cambiar las fuentes, «todas a la vez» se elige de nuevo a propósito
     if (S.evSel.has(k)) S.evSel.delete(k); else S.evSel.add(k);
     S.page = 1; writeQuery(); renderPanel();
   });
