@@ -479,16 +479,24 @@ export async function analyzeSelection(sel, { onProgress = () => {} } = {}) {
     if (C.zonas_ids && C.zonas_ids[zi] !== oid) { console.warn(`celdas.json desfasado respecto a zonas_regionales.geojson (posición ${zi}: ${oid})`); return; }
     const Z = C.zonas[String(zi)];
     if (!Z) return;
+    // El área de estudio de una obra es su polígono DENTRO de su rango de altitud declarado
+    // (catalogo_obras.csv → alt_min/alt_max): solo cuentan las celdas cuya franja de 200 m lo
+    // toca. Un inventario de bosque inundable a 80–150 m no documenta herbazales tepuyanos
+    // aunque su polígono aproximado incluya una montaña (decisión del autor, 2026-12-02).
+    const meta = obras.get(oid) || {};
+    const zMin = meta.alt_min != null && meta.alt_min !== "" && !isNaN(meta.alt_min) ? Number(meta.alt_min) : null;
+    const zMax = meta.alt_max != null && meta.alt_max !== "" && !isNaN(meta.alt_max) ? Number(meta.alt_max) : null;
+    const enRango = (ci) => { const c = C.celdas[ci]; return (zMin === null || c[3] > zMin) && (zMax === null || c[2] <= zMax); };
     if (Z.puntos) {   // localidad puntual: dentro si su celda está y, en celda parcial, si el punto cae en el territorio
       const pts = z.geometry.type === "Point" ? [z.geometry.coordinates] : z.geometry.coordinates;
-      const hit = Z.puntos.some((ci) => { const c = cells.get(ci); return c && (c.whole || pts.some((q) => c.parts.some((k) => inside(pg.get(k), q[0], q[1])))); });
+      const hit = Z.puntos.some((ci) => { const c = cells.get(ci); return c && enRango(ci) && (c.whole || pts.some((q) => c.parts.some((k) => inside(pg.get(k), q[0], q[1])))); });
       if (hit) { spatialHit.add(oid); fullCover.add(oid); }
       return;
     }
-    zoneArea.set(oid, (zoneArea.get(oid) || 0) + Z.area);
+    zoneArea.set(oid, (zoneArea.get(oid) || 0) + Z.celdas.reduce((x, [ci, a]) => x + (enRango(ci) ? a : 0), 0));
     for (const [ci, a] of Z.celdas) {
       const c = cells.get(ci);
-      if (!c) continue;
+      if (!c || !enRango(ci)) continue;
       // Celda entera: superficie exacta zona∩celda. Celda parcial: hay cruce si la zona toca
       // el territorio; la superficie se acota por la de la pieza (aproximación conservadora).
       let s = 0;
