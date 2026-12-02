@@ -578,7 +578,7 @@ function applicableWorks({ obras, ev, withGeom, spatialHit, fullCover, stSet, de
     // consolidada). Decisión del autor (2026-12-02): no se lista la obra completa.
     const acotar = type !== "rega" && sinDesglosePorEspecie(oid, meta, ev);
     const estadosArea = acotar ? new Set([...(withGeom.has(oid) ? meta.estados_sin_poligono || [] : meta.estados || [])].filter((s) => stSet.has(s))) : null;
-    let descartadas = 0;
+    let descartadas = 0, fueraAlt = 0;
     for (const sp of ev.byObra.get(oid) || []) {
       if (type === "rega") { ids.push(sp); continue; }
       if (acotar) {
@@ -596,12 +596,22 @@ function applicableWorks({ obras, ev, withGeom, spatialHit, fullCover, stSet, de
       if (type === "rev") {
         const s = DB.byId.get(sp);
         if (s && !altCompatible(s, demMin, demMax, true)) continue;
+      } else {
+        // Bibliografía regional sin localidad en el área: además del estado, la ALTITUD DE LA
+        // ESPECIE debe ser compatible con la del área (Catálogo o respaldo; si no, la
+        // consolidada; sin ningún dato, se mantiene). El rango de la obra entera no basta: el
+        // Guiana Shield (0–2.994 m) metería plantas de tepuy en un polígono de tierras bajas.
+        const E = ev.raw.species[String(sp)];
+        const alt = altitudPotencial(E);
+        const altOk = alt ? alt[1] >= demMin && alt[0] <= demMax : altCompatible(DB.byId.get(sp) || {}, demMin, demMax, true);
+        if (!altOk) { fueraAlt++; continue; }
       }
       ids.push(sp);
     }
     if (!ids.length) continue;
+    if (fueraAlt) reason += ` Se omiten ${fueraAlt.toLocaleString("es-VE")} especies de la obra cuya altitud (Catálogo o respaldo) no coincide con la del área.`;
     if (acotar) reason += ` La obra no indica en qué estado está cada especie: solo se cuentan las ${ids.length.toLocaleString("es-VE")} que otra fuente (Catálogo, herbario o GPS) registra en ${[...estadosArea].join(", ")} con altitud compatible; quedan fuera ${descartadas.toLocaleString("es-VE")}.`;
-    works.push({ id: oid, meta, type, reason, ids, fullyCovered: fullCover.has(oid), acotada: acotar, descartadas });
+    works.push({ id: oid, meta, type, reason, ids, fullyCovered: fullCover.has(oid), acotada: acotar, descartadas, fueraAlt });
   }
   const rank = { rega: 0, regt: 1, rev: 2 };
   works.sort((a, b) => rank[a.type] - rank[b.type] || b.ids.length - a.ids.length);

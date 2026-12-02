@@ -16,6 +16,7 @@
 //       con el DEM del área y no cultivadas,
 //       MENOS toda especie con alguna evidencia de presencia (config.presence).
 //   ID  Coherencia de ids: cada derivado lleva el flora_hash de flora.json.
+//   R6  Bibliografía regional sin localidad: estado de la especie en la obra + altitud de la especie.
 //   ZO  celdas.json y areas_gps.json llevan el orden de zonas_regionales.geojson (zonas_ids).
 //   R4  GPS: en polígonos dibujados/subidos, las especies con GPS son exactamente las que
 //       tienen algún punto dentro del polígono (recálculo con Turf).
@@ -115,6 +116,25 @@ async function runCase(name, items, recorte = {}, { enableRev = false } = {}) {
     const badWork = ids.filter((id) => (m.get(id).obrasBy[t] || []).some((o) => rep.works.find((w) => w.id === o)?.type !== t));
     if (got.size) check(badWork.length === 0, `R3 ${t}: obras asociadas solo de tipo ${t}`);
   }
+  // R6: bibliografía regional sin localidad (regt, con desglose por especie): estado de la especie
+  // en la obra ∩ estados del área permitidos, y altitud de la especie compatible con la del área.
+  for (const w of rep.works.filter((x) => x.type === "regt" && !x.acotada)) {
+    const permitidos = new Set(w.meta.tiene_poligono ? (w.meta.estados_sin_poligono || []) : (w.meta.estados || []));
+    const est = new Set(rep.states.map((x) => x.s).filter((x) => permitidos.has(x)));
+    const exp = new Set();
+    for (const [sid, e] of Object.entries(RAW)) {
+      const rr = (e.reg || []).find((r) => r[0] === w.id);
+      if (!rr) continue;
+      const sts = rr[1].length ? rr[1] : (w.meta.estados || []);
+      if (!sts.some((x) => est.has(x))) continue;
+      const alt = e.catAlt || (e.altRef ? e.altRef.slice(0, 2) : null);
+      const f = FLORA.get(Number(sid));
+      const altOk = alt ? alt[1] >= rep.demMin && alt[0] <= rep.demMax
+        : (f?.[13] == null && f?.[14] == null) || ((f?.[14] ?? Infinity) >= rep.demMin && (f?.[13] ?? -Infinity) <= rep.demMax);
+      if (altOk) exp.add(Number(sid));
+    }
+    check(eqSet(exp, new Set(w.ids)), `R6 ${w.id}: ${w.ids.length} especies = recálculo (estado de la obra + altitud de la especie) (${exp.size})`);
+  }
   // R5: obras de varios estados sin desglose por especie (p. ej. Flora de los Llanos): solo las
   // especies que otra fuente (config.STATE_CONFIRM_KEYS) sitúa en un estado del área, con
   // altitud compatible (catAlt o altRef; si no hay, la consolidada de flora.json).
@@ -195,6 +215,9 @@ const PARAMO = C.formaciones.findIndex((n) => /param/i.test(n));
 await runCase("Mérida completo (selección directa del estado)", [{ tipo: "estado", id: "ME" }]);
 await runCase("Mérida completo con recorte altitudinal 2.000–3.000 m", [{ tipo: "estado", id: "ME" }], { alt: [2000, 3000] });
 await runCase("Nueva Esparta por polígono dibujado (≥ 98 %)", [box(-64.5, 10.68, -63.7, 11.25)]);
+{ const r = await runCase("Polígono de tierras bajas en Bolívar (Guiana Shield con altitud por especie)", [box(-64.6, 7.4, -63.6, 8.0)]);
+  const w = r.rep.works.find((x) => x.id === "guiana_shield_venezuela_funk_2007");
+  check(w && w.fueraAlt > 0, `el Guiana Shield omite especies fuera de la altitud del área (${w?.fueraAlt ?? 0}) y cuenta ${w?.ids.length ?? 0}`); }
 await runCase("Polígono parcial en Mérida", [box(-71.3, 8.5, -71.0, 8.7)]);
 { const r = await runCase("Polígono dibujado que cruza varios estados (Apure, Bolívar, Amazonas…)", [box(-68.6, 5.6, -64.0, 8.3)]);
   check(r.rep.states.length >= 4 && r.rep.fullStates.length === 0, `el polígono reconoce todos los estados que cruza (${r.rep.states.map((s) => s.s).join(", ")}), ninguno completo`);
