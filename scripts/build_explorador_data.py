@@ -1043,6 +1043,8 @@ def main():
         build_celdas(points)
     if "obras" in pasos:
         build_obras(states_full)
+        import altitud_formaciones   # rangos de altitud de las formaciones según la bibliografía
+        log(f"   formaciones con altitud de la bibliografía: {len(altitud_formaciones.generar())}")
     log(f"Listo en {time.time()-t0:.1f}s")
 
 

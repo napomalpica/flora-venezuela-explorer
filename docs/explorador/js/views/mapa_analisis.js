@@ -179,7 +179,7 @@ export function createAnalyzer(ctx) {
       const notes = [];
       if (report.outsideM2 > 1e6) notes.push(`${fmt(Math.round(report.outsideM2 / 1e6))} km² de la zona quedan fuera de la capa de estados de referencia (mar, otro país o Guayana Esequiba, que la capa no incluye): allí solo se cuentan los GPS y las obras con polígono.`);
       if (zona.items.some((x) => x.tipo === "anp" && x.envolvente)) notes.push("Incluye un polígono envolvente de la capa de áreas protegidas: puede abarcar terreno fuera del límite legal, que sigue una cota.");
-      for (const b of report.crop?.bordes || []) notes.push(`Altitud: ${bordeText(b)}.`);
+      for (const b of report.crop?.bordes || []) notes.push(`Altitud de la formación: ${bordeCorto(b)}.`);
       if (report.overlap) notes.push("Algunos territorios elegidos se solapan entre sí: en esa parte la superficie se calcula sin contarla dos veces, de forma aproximada.");
       const all = (await selectionSummary(sel.items)).formaciones;
       const kept = zona.formaciones ? new Set(zona.formaciones) : null;
@@ -412,13 +412,24 @@ export function createAnalyzer(ctx) {
         ? `sin ${fuera.length === 1 ? "la formación" : "las formaciones"} ${fuera.join(", ")}`
         : `solo ${dentro.length === 1 ? "la formación" : "las formaciones"} ${dentro.join(", ")}`);
     }
-    for (const b of c.bordes || []) C.push(bordeText(b));
+    for (const b of c.bordes || []) C.push(bordeCorto(b));
     return C.join(" · ");
   }
-  // Bordes de altitud omitidos en una formación (analisis.js → bordesFormacion)
-  function bordeText(b) {
-    const tramos = [b.lo > b.demLo ? `${fmt(b.demLo)}–${fmt(b.lo)} m` : "", b.hi < b.demHi ? `${fmt(b.hi)}–${fmt(b.demHi)} m` : ""].filter(Boolean).join(" y ");
-    return `${esc(b.name)} entre ${fmt(b.lo)} y ${fmt(b.hi)} m (se omiten sus bordes de ${tramos}: ${fmt(Math.round(b.omitidoM2 / 1e6))} km², franjas con menos del ${BORDE_FORMACION_PCT} % de su superficie, probables imprecisiones del mapa; para incluirlas, fija la altitud en «Afinar»)`;
+  // Altitud de una formación (analisis.js → bordesFormacion). Texto plano: se escapa al usarlo.
+  const citaPag = (b) => /\)$/.test(b.cita) ? b.cita.replace(/\)$/, `, p. ${b.pagina})`) : `${b.cita}, p. ${b.pagina}`;   // «Huber (1988, p. 45)»
+  function bordeCorto(b) {
+    return `${b.name} entre ${fmt(b.lo)} y ${fmt(b.hi)} m (${b.modo === "bibliografia" ? `según ${citaPag(b)}` : "sin los bordes del mapa"})`;
+  }
+  // Explicación en lenguaje llano de lo que se deja fuera
+  function bordeExplica(b) {
+    const nombre = b.name.toLowerCase();
+    const km2 = fmt(Math.max(1, Math.round(b.omitidoM2 / 1e6)));
+    const tramos = [b.demLo < b.lo ? `por debajo de ${fmt(b.lo)} m` : "", b.demHi > b.hi ? `por encima de ${fmt(b.hi)} m` : ""].filter(Boolean).join(" y ");
+    const fuera = b.omitidoM2 > 0;
+    if (b.modo === "bibliografia") {
+      return `Según ${citaPag(b)}, los ${nombre} crecen entre ${fmt(b.lo)} y ${fmt(b.hi)} m de altitud.${fuera ? ` El mapa de formaciones marca ${km2} km² de ${nombre} ${tramos}: se dejan fuera porque probablemente son errores del mapa.` : ""} Si quieres incluirlos, cambia la altitud en «Afinar».`;
+    }
+    return `Se dejan fuera ${km2} km² que el mapa marca como ${nombre} ${tramos}: son menos del ${BORDE_FORMACION_PCT} % de la formación y probablemente errores del mapa. Si quieres incluirlos, cambia la altitud en «Afinar».`;
   }
   function zoneWidget() {
     const z = S.area.zona, rep = S.area.report;
@@ -467,7 +478,10 @@ export function createAnalyzer(ctx) {
     const stName = (s) => esc(STATES[s] || s);
     const full = rep.fullStates.map(stName);
     const altTxt = `entre ${fmt(rep.demMin)} y ${rep.demMax >= 4600 ? "más de 4.600" : fmt(rep.demMax)} m`;
-    const statesTxt = rep.states.map((s) => `${stName(s.s)} (${fmt(Math.round(s.pct))} % del área)`).join(", ");
+    const stL = rep.states.map((s) => `${stName(s.s)} (${fmt(Math.round(s.pct))} %)`);
+    const statesTxt = stL.length > 1 ? `${stL.slice(0, -1).join(", ")} y ${stL[stL.length - 1]}` : stL[0] || "";
+    const sup = (m2) => m2 >= 1e6 ? `${fmt(Math.round(m2 / 1e6))} km²` : `${fmt(Math.round(m2 / 1e4))} ha`;
+    const soloBordes = rep.crop && rep.crop.lo == null && rep.crop.hi == null && !rep.crop.formaciones && rep.crop.bordes;
     const gps = withKeys(["gg", "gp"]), bibLocal = withKeys(["rega"]), bibTerr = withKeys(["regt", "rev"]), bibPot = withKeys(["regp", "revp"]);
     const pj = rep.proj || { states: [], byState: {}, ids: new Set() };
     const projF = [...pj.ids].filter((id) => S.filteredIds.has(id));
@@ -496,7 +510,7 @@ export function createAnalyzer(ctx) {
     <p class="small muted">Todas las cifras son números de especies de plantas vasculares (helechos, gimnospermas y plantas con flor). Una misma especie puede aparecer en varias tarjetas; dentro de cada tarjeta se cuenta una sola vez.</p>`;
 
     const parts = [];
-    parts.push(`<p><strong>Dónde está el área.</strong> Ocupa ${fmt(Math.round(rep.areaM2 / 1e4))} ha en ${statesTxt || "una zona sin estado asignado"}${rep.ups[0] ? `, sobre todo en la unidad de paisaje ${esc(rep.ups[0].name)}` : ""}. Su altitud está ${altTxt} (${esc(CITAS.dem)}).${rep.crop ? ` Se analiza solo una parte de la zona elegida: ${esc(cropText(rep))} (${fmt(Math.round(rep.crop.fullAreaM2 / 1e4))} ha sin recortar).` : ""}</p>`);
+    parts.push(`<p><strong>Dónde está el área.</strong> Ocupa ${sup(rep.areaM2)} en ${statesTxt || "una zona sin estado asignado"}${rep.ups[0] ? `, sobre todo en la unidad de paisaje ${esc(rep.ups[0].name)}` : ""}, ${altTxt} de altitud (${esc(CITAS.dem)}).${soloBordes ? rep.crop.bordes.map((b) => ` ${esc(bordeExplica(b))}`).join("") : rep.crop ? ` Se analiza solo una parte de la zona elegida: ${esc(cropText(rep))} (${sup(rep.crop.fullAreaM2)} sin recortar).` : ""}</p>`);
     parts.push(`<p><strong>Plantas registradas dentro del área.</strong> ${gps.length ? `${fmt(gps.length)} especies tienen al menos un espécimen de herbario u observación con coordenadas que caen dentro del área (${esc(CITAS.gps)}). Es la evidencia más directa de presencia.` : "No hay especímenes con coordenadas dentro del área en GBIF ni en PteridoPortal."}</p>`);
     if (wLocal.length) parts.push(`<p><strong>Plantas citadas en estudios de esta zona.</strong> ${fmt(bibLocal.length)} especies aparecen en ${wLocal.length === 1 ? "el inventario" : "los inventarios"} ${wLocal.map(cite).join("; ")}, cuya zona de estudio se cruza con el área.</p>`);
     if (wTerr.length) parts.push(`<p><strong>Bibliografía regional sin localidad en el área.</strong> ${wTerr.map(cite).join("; ")} no ${wTerr.length === 1 ? "tiene" : "tienen"} un área de estudio delimitada en nuestros datos: dicen en qué estado está cada especie, no dónde. Es el mismo tipo de dato que el Catálogo y se trata igual: ${bibTerr.length ? `<strong>${fmt(bibTerr.length)}</strong> especies citadas en un estado que el área cubre por completo cuentan como presencia` : "ningún estado citado está cubierto por completo"}; ${bibPot.length ? `<strong>${fmt(bibPot.length)}</strong> citadas en estados cubiertos solo en parte, sin otra evidencia, son <strong>potenciales</strong> (estado + altitud de la especie)` : "no quedan especies potenciales por esta vía"}.</p>`);

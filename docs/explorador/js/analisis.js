@@ -410,9 +410,12 @@ export async function selectionSummary(items) {
   };
 }
 
-/** Por formación: rango [lo, hi] tras quitar en cada extremo las franjas de 200 m con menos de
- *  BORDE_FORMACION_PCT % de su superficie, y superficie omitida. */
-function bordesFormacion(cells, C) {
+/** Por formación: rango de altitud que se analiza y superficie que se deja fuera.
+ *  - Si la bibliografía da el rango de la formación (data/formaciones_alt.json, con cita y
+ *    página), se usa ese: quedan las franjas de 200 m que lo tocan (modo «bibliografia»).
+ *  - Si no, se quitan en cada extremo las franjas con menos de BORDE_FORMACION_PCT % de su
+ *    superficie (modo «bordes»). */
+function bordesFormacion(cells, C, altLit = {}) {
   const porForm = new Map();
   for (const [i, c] of cells) {
     const [, , a0, a1, e] = C.celdas[i];
@@ -428,8 +431,17 @@ function bordesFormacion(cells, C) {
     let i = 0, j = bandas.length - 1;
     while (i < j && (bandas[i].area / total) * 100 < BORDE_FORMACION_PCT) i++;
     while (j > i && (bandas[j].area / total) * 100 < BORDE_FORMACION_PCT) j--;
+    const demLo = bandas[0].a0, demHi = bandas[bandas.length - 1].a1;
+    const lit = altLit[C.formaciones[e]];
+    if (lit) {
+      const dentro = (a0, a1) => a1 > lit.alt_min && a0 < lit.alt_max;
+      const omitidoM2 = bandas.filter((b) => !dentro(b.a0, b.a1)).reduce((x, b) => x + b.area, 0);
+      out.set(e, { modo: "bibliografia", lo: lit.alt_min, hi: lit.alt_max, cita: lit.cita, pagina: lit.pagina, dentro, omitidoM2, totalM2: total, demLo, demHi });
+      continue;
+    }
+    const lo = bandas[i].a0, hi = bandas[j].a1;
     const omitidoM2 = bandas.filter((b, k) => k < i || k > j).reduce((x, b) => x + b.area, 0);
-    out.set(e, { lo: bandas[i].a0, hi: bandas[j].a1, omitidoM2, totalM2: total, demLo: bandas[0].a0, demHi: bandas[bandas.length - 1].a1 });
+    out.set(e, { modo: "bordes", lo, hi, dentro: (a0, a1) => a0 >= lo && a1 <= hi, omitidoM2, totalM2: total, demLo, demHi });
   }
   return out;
 }
@@ -445,10 +457,12 @@ export async function analyzeSelection(sel, { onProgress = () => {} } = {}) {
   const formR = rc.formaciones?.length ? new Set(rc.formaciones.map(Number)) : null;
   const fullAreaM2 = [...cells.values()].reduce((a, c) => a + c.area, 0);
   // Bordes de altitud de las formaciones (solo si la zona son formaciones y no hay altitud fijada)
-  const bordes = !altR && sel.items.length && sel.items.every((it) => it.tipo === "formacion") ? bordesFormacion(cells, C) : null;
+  const soloFormaciones = !altR && sel.items.length && sel.items.every((it) => it.tipo === "formacion");
+  const altLit = soloFormaciones ? (await loadJSON("formaciones_alt", "data/formaciones_alt.json").catch(() => null))?.formaciones || {} : {};
+  const bordes = soloFormaciones ? bordesFormacion(cells, C, altLit) : null;
   const keep = (i) => {
     const c = C.celdas[i];
-    if (bordes) { const b = bordes.get(c[4]); if (b && (c[2] < b.lo || c[3] > b.hi)) return false; }
+    if (bordes) { const b = bordes.get(c[4]); if (b && !b.dentro(c[2], c[3])) return false; }
     return (!altR || bandInRange(c[2], altR[0], altR[1])) && (!formR || formR.has(c[4]));
   };
   for (const i of [...cells.keys()]) if (!keep(i)) cells.delete(i);
