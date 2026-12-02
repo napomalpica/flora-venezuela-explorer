@@ -301,6 +301,10 @@ export const IN_AREA_KEYS = EVIDENCE.filter((e) => e.presence === "area").map((e
 // Evidencias reales de presencia (área o territorio). Una especie con cualquiera
 // de ellas nunca lleva la etiqueta «Potencial (Catálogo)».
 export const PRESENCE_KEYS = EVIDENCE.filter((e) => e.presence).map((e) => e.key);
+// Evidencias que CONFIRMAN una especie en un estado concreto (presencia por estado, ni dudosa ni
+// de auditoría): se usan para acotar las obras regionales que no dicen en qué estado está cada
+// especie (p. ej. Flora de los Llanos: la obra cubre 7 estados, pero no los desglosa por especie).
+export const STATE_CONFIRM_KEYS = EVIDENCE.filter((e) => e.presence === "area" && !e.doubtful && !e.audit && (e.stateList || e.counted)).map((e) => e.key);
 // Evidencias que enlazan obras bibliográficas (record.obrasBy[key]).
 export const WORK_KEYS = EVIDENCE.filter((e) => e.works).map((e) => e.key);
 

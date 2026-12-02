@@ -18,6 +18,8 @@
 //   ID  Coherencia de ids: cada derivado lleva el flora_hash de flora.json.
 //   R4  GPS: en polígonos dibujados/subidos, las especies con GPS son exactamente las que
 //       tienen algún punto dentro del polígono (recálculo con Turf).
+//   R5  Obras de varios estados sin desglose por especie: solo especies confirmadas en un
+//       estado del área por otra fuente y con altitud compatible.
 //   R3  Fuentes separadas: cada clave bibliográfica sale solo de sus obras;
 //       los contadores de cada filtro (cualquiera / exclusivamente) coinciden
 //       con las especies que devuelve el filtro; la partición por clase de
@@ -111,6 +113,25 @@ async function runCase(name, items, recorte = {}, { enableRev = false } = {}) {
     if (exp.size || got.size) check(eqSet(exp, got), `R3 ${t}: ${got.size} = especies de sus obras activas (${exp.size})`);
     const badWork = ids.filter((id) => (m.get(id).obrasBy[t] || []).some((o) => rep.works.find((w) => w.id === o)?.type !== t));
     if (got.size) check(badWork.length === 0, `R3 ${t}: obras asociadas solo de tipo ${t}`);
+  }
+  // R5: obras de varios estados sin desglose por especie (p. ej. Flora de los Llanos): solo las
+  // especies que otra fuente (config.STATE_CONFIRM_KEYS) sitúa en un estado del área, con
+  // altitud compatible (catAlt o altRef; si no hay, la consolidada de flora.json).
+  for (const w of rep.works.filter((x) => x.acotada)) {
+    // obras con polígono: el criterio territorial solo vale en los estados que su polígono no cubre
+    const permitidos = w.meta.tiene_poligono ? (w.meta.estados_sin_poligono || []) : (w.meta.estados || []);
+    const est = new Set(rep.states.map((x) => x.s).filter((x) => permitidos.includes(x)));
+    const exp = new Set();
+    for (const [sid, e] of Object.entries(RAW)) {
+      if (!(e.reg || []).some((r) => r[0] === w.id)) continue;
+      const conf = cfg.STATE_CONFIRM_KEYS.some((k) => e[k] && (Array.isArray(e[k]) ? e[k] : Object.keys(e[k])).some((x) => est.has(x)));
+      const alt = e.catAlt || (e.altRef ? e.altRef.slice(0, 2) : null);
+      const f = FLORA.get(Number(sid));
+      const altOk = alt ? alt[1] >= rep.demMin && alt[0] <= rep.demMax
+        : (f?.[13] == null && f?.[14] == null) || ((f?.[14] ?? Infinity) >= rep.demMin && (f?.[13] ?? -Infinity) <= rep.demMax);
+      if (conf && altOk) exp.add(Number(sid));
+    }
+    check(eqSet(exp, new Set(w.ids)), `R5 ${w.id}: ${w.ids.length} especies = recálculo (estado confirmado por otra fuente + altitud) (${exp.size})`);
   }
   // R3: contadores = resultado de los filtros
   let okAny = true, okOnly = true;
