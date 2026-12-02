@@ -635,3 +635,18 @@ body[data-route="mapa"] { overflow: hidden; }
 
 /* Signo de híbrido con nota (ui.js → sciName) */
 abbr.hib { text-decoration: underline dotted; text-underline-offset: 2px; cursor: help; font-style: normal; }
+
+/* «Fuentes y método»: cifras de cabecera, dibujos y listas */
+.kpis-met { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 14px; max-width: 900px; }
+.kpis-met div { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; }
+.kpis-met b { display: block; font-size: 22px; font-weight: 400; color: var(--green-dd); }
+.kpis-met span { font-size: 12.5px; color: var(--ink-2); }
+.diagrama { margin: 14px 0 10px; }
+.diagrama svg { width: 100%; height: auto; max-width: 820px; display: block; }
+.diagrama figcaption { font-size: 12.5px; color: var(--muted); margin-top: 6px; max-width: 820px; }
+.diagrama .d-t { font: 500 14px var(--font); fill: #333; }
+.diagrama .d-s { font: 400 12.5px var(--font); fill: #555; }
+.diagrama .d-tag { font: 600 12px var(--font); }
+.plain-list { padding-left: 18px; margin: 6px 0 10px; }
+.plain-list li { margin-bottom: 6px; }
+.prose-page section h3 { font-size: 15px; margin-top: 14px; }
