@@ -632,3 +632,6 @@ body[data-route="mapa"] { overflow: hidden; }
 .eco-list .eco-cat { font-size: 10px; border-radius: 6px; padding: 0 5px; }
 .eco-list .eco-only { font-size: 11px; }
 .lg-eco { max-height: 220px; overflow: auto; }
+
+/* Signo de híbrido con nota (ui.js → sciName) */
+abbr.hib { text-decoration: underline dotted; text-underline-offset: 2px; cursor: help; font-style: normal; }

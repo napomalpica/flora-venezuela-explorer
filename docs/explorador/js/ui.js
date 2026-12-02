@@ -26,10 +26,19 @@ export function toast(msg, ms = 3200) {
   t._tm = setTimeout(() => (t.hidden = true), ms);
 }
 
-// Nombre científico: binomio en cursiva; marcadores infraespecíficos en redonda.
+// Nombre científico: binomio en cursiva; marcadores infraespecíficos en redonda. El signo «×»
+// (híbrido, Código Internacional de Nomenclatura) lleva una nota: delante del género = híbrido
+// entre dos géneros (notogénero); delante del epíteto = híbrido entre dos especies (notoespecie).
+export const HIBRIDO_TXT = {
+  g: "Híbrido entre dos géneros: el signo «×» delante del género indica un notogénero.",
+  s: "Híbrido entre dos especies: el signo «×» delante del epíteto indica una notoespecie.",
+};
 export function sciName(name) {
   const parts = String(name).split(" ");
-  return parts.map((p) => (/^(subsp\.|var\.|f\.|×|x)$/.test(p) ? esc(p) : `<i>${esc(p)}</i>`)).join(" ");
+  return parts.map((p, i) => {
+    if (p === "×") return `<abbr class="hib" title="${esc(i === 0 ? HIBRIDO_TXT.g : HIBRIDO_TXT.s)}">×</abbr>`;
+    return /^(subsp\.|var\.|f\.|x)$/.test(p) ? esc(p) : `<i>${esc(p)}</i>`;
+  }).join(" ");
 }
 
 export function consBadge(code, scheme) {

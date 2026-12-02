@@ -710,8 +710,11 @@ def build_wcvp(flora):
 
     taxa = {}
     pnid_to_sp = {}
+    formula_genero = {}   # notogéneros: «Brassica × Mutarda» (hybrid_formula de la fila del género)
     rd = csv.DictReader(open_wcvp_member(zf, names_member), delimiter="|")
     for r in rd:
+        if r.get("taxon_rank") == "Genus" and r.get("genus_hybrid") and r.get("hybrid_formula"):
+            formula_genero[r["genus"]] = r["hybrid_formula"].strip()
         pid = r.get("powo_id") or r.get("ipni_id")
         sp = wanted.get(pid)
         if sp is None or r.get("taxon_status") != "Accepted":
@@ -728,6 +731,11 @@ def build_wcvp(flora):
             "cl": bioma(r.get("climate_description") or ""),
             "geo": (r.get("geographic_area") or "").strip(),
             "rk": (r.get("taxon_rank") or "").strip(),
+            # Híbridos (signo «×» del nombre): «g» = notogénero (× delante del género), «s» =
+            # notoespecie (× delante del epíteto); hf = padres según la WCVP (hybrid_formula)
+            "hy": "g" if (r.get("genus_hybrid") or "").strip() else "s" if (r.get("species_hybrid") or "").strip() else "",
+            "hf": (r.get("hybrid_formula") or "").strip(),
+            "_gen": (r.get("genus") or "").strip(),
         }
     log(f"   taxones aceptados emparejados: {len(taxa):,}/{len(wanted):,}")
 
@@ -760,6 +768,9 @@ def build_wcvp(flora):
         if code in AREAS_VENEZUELA:
             ven.setdefault(sp, {})[code] = "i" if r.get("introduced") == "1" else "n"
     for sp, t in taxa.items():
+        gen = t.pop("_gen", "")
+        if t.get("hy") == "g" and not t.get("hf"):
+            t["hfg"] = formula_genero.get(gen, "")   # sin fórmula propia: la del notogénero
         if nat.get(sp):
             t["nat"] = nat[sp]
         if intro.get(sp):
