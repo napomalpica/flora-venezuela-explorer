@@ -19,7 +19,7 @@
 //   R6  Bibliografía regional sin localidad: estado de la especie en la obra + altitud de la especie;
 //       presencia (regt) solo en estados cubiertos por completo, potencial (regp) en el resto.
 //   R7  Aporte propio de la bibliografía: citada en un estado del área donde el Catálogo no la registra.
-//   R8  Formaciones: se omiten las franjas de altitud de borde (< BORDE_FORMACION_PCT % de su superficie).
+//   R8  Formaciones: altitud de la bibliografía (formaciones_alt.json) o, si no la hay, sin bordes < BORDE_FORMACION_PCT %.
 //   R9  Superficie fuera de la capa de estados: solo la real (mar, otro país), no las rendijas de las celdas simplificadas.
 //   ZO  celdas.json y areas_gps.json llevan el orden de zonas_regionales.geojson (zonas_ids).
 //   R4  GPS: en polígonos dibujados/subidos, las especies con GPS son exactamente las que
@@ -250,19 +250,31 @@ await runCase("Nueva Esparta por polígono dibujado (≥ 98 %)", [box(-64.5, 10.
   check(r.rep.outsideM2 < 1e6, `R9 superficie «fuera de la capa de estados» de un polígono interior: ${(r.rep.outsideM2 / 1e6).toFixed(2)} km² (< 1 km²; se mide contra estados.geojson, no contra las celdas simplificadas)`);
   const m = await runCase("Polígono en la costa de Falcón (incluye mar)", [box(-69.8, 11.3, -69.0, 11.8)]);
   check(m.rep.outsideM2 > 1000e6, `R9 el mar sí cuenta como fuera: ${(m.rep.outsideM2 / 1e6).toFixed(0)} km²`); }
-{ const fi = C.formaciones.indexOf("Herbazales tepuyanos");
-  const r = await runCase("Formación «Herbazales tepuyanos» (bordes de altitud < 2 % omitidos)", [{ tipo: "formacion", id: String(fi), nombre: "Herbazales tepuyanos" }]);
-  // Recálculo independiente: franjas de la formación por superficie; se quitan los extremos < 2 %.
-  const bandas = new Map();
-  for (const c of C.celdas) if (c[4] === fi) bandas.set(c[2], { a0: c[2], a1: c[3], area: (bandas.get(c[2])?.area || 0) + c[5] });
-  const bs = [...bandas.values()].sort((x, y) => x.a0 - y.a0), tot = bs.reduce((x, b) => x + b.area, 0);
-  let i = 0, j = bs.length - 1;
-  while (i < j && bs[i].area / tot * 100 < ana.BORDE_FORMACION_PCT) i++;
-  while (j > i && bs[j].area / tot * 100 < ana.BORDE_FORMACION_PCT) j--;
-  check(r.rep.demMin === bs[i].a0 && r.rep.demMax === bs[j].a1, `R8 bordes de la formación: DEM ${r.rep.demMin}–${r.rep.demMax} m = recálculo ${bs[i].a0}–${bs[j].a1} m (formación completa ${bs[0].a0}–${bs[bs.length - 1].a1} m)`);
-  check(!r.rep.works.some((w) => w.id === "sipapo_camaripano_2003"), "R8 un inventario de 80–150 m (río Sipapo) no se aplica a los herbazales tepuyanos");
-  const r2 = await runCase("Herbazales tepuyanos con altitud fijada por el usuario (0–3.000 m)", [{ tipo: "formacion", id: String(fi), nombre: "Herbazales tepuyanos" }], { alt: [0, 3000] });
-  check(r2.rep.demMin === bs[0].a0 && !r2.rep.crop?.bordes, "R8 si el usuario fija la altitud, no se omiten bordes"); }
+{ const LIT = JSON.parse(fs.readFileSync(path.join(EXP, "data", "formaciones_alt.json"), "utf8")).formaciones;
+  const banda = (fi) => { const m = new Map(); for (const c of C.celdas) if (c[4] === fi) m.set(c[2], { a0: c[2], a1: c[3], area: (m.get(c[2])?.area || 0) + c[5] }); return [...m.values()].sort((x, y) => x.a0 - y.a0); };
+  // R8a: formación con rango de la bibliografía (Huber 1988, p. 45): quedan las franjas que lo tocan
+  for (const nombre of ["Herbazales tepuyanos", "Arbustales tepuyanos"]) {
+    const fi = C.formaciones.indexOf(nombre), lit = LIT[nombre];
+    const r = await runCase(`Formación «${nombre}» (altitud de la bibliografía)`, [{ tipo: "formacion", id: String(fi), nombre }]);
+    const bs = banda(fi).filter((b) => b.a1 > lit.alt_min && b.a0 < lit.alt_max);
+    const area = bs.reduce((x, b) => x + b.area, 0);
+    check(r.rep.demMin === bs[0].a0 && r.rep.demMax === bs[bs.length - 1].a1 && Math.abs(r.rep.areaM2 - area) < 1e6,
+      `R8 ${nombre}: ${r.rep.demMin}–${r.rep.demMax} m y ${(r.rep.areaM2 / 1e6).toFixed(0)} km² = recálculo con ${lit.alt_min}–${lit.alt_max} m (${lit.cita}, p. ${lit.pagina}): ${bs[0].a0}–${bs[bs.length - 1].a1} m, ${(area / 1e6).toFixed(0)} km²`);
+    if (nombre === "Herbazales tepuyanos") check(!r.rep.works.some((w) => w.id === "sipapo_camaripano_2003"), "R8 un inventario de 80–150 m (río Sipapo) no se aplica a los herbazales tepuyanos");
+  }
+  // R8b: formación sin rango de la bibliografía: regla de bordes (< BORDE_FORMACION_PCT %)
+  const sinLit = C.formaciones.find((n) => !LIT[n] && n === "Bosques nublados") || C.formaciones.find((n) => !LIT[n]);
+  { const fi = C.formaciones.indexOf(sinLit);
+    const r = await runCase(`Formación «${sinLit}» (sin rango de la bibliografía: bordes < 2 %)`, [{ tipo: "formacion", id: String(fi), nombre: sinLit }]);
+    const bs = banda(fi), tot = bs.reduce((x, b) => x + b.area, 0);
+    let i = 0, j = bs.length - 1;
+    while (i < j && bs[i].area / tot * 100 < ana.BORDE_FORMACION_PCT) i++;
+    while (j > i && bs[j].area / tot * 100 < ana.BORDE_FORMACION_PCT) j--;
+    check(r.rep.demMin === bs[i].a0 && r.rep.demMax === bs[j].a1, `R8 ${sinLit}: ${r.rep.demMin}–${r.rep.demMax} m = recálculo ${bs[i].a0}–${bs[j].a1} m`); }
+  // R8c: si el usuario fija la altitud, manda la suya
+  const fh = C.formaciones.indexOf("Herbazales tepuyanos");
+  const r2 = await runCase("Herbazales tepuyanos con altitud fijada por el usuario (0–3.000 m)", [{ tipo: "formacion", id: String(fh), nombre: "Herbazales tepuyanos" }], { alt: [0, 3000] });
+  check(r2.rep.demMin === banda(fh)[0].a0 && !r2.rep.crop?.bordes, "R8 si el usuario fija la altitud, no se aplica la de la bibliografía ni los bordes"); }
 { const r = await runCase("Polígono de tierras bajas en Bolívar (Guiana Shield con altitud por especie)", [box(-64.6, 7.4, -63.6, 8.0)]);
   const w = r.rep.works.find((x) => x.id === "guiana_shield_venezuela_funk_2007");
   check(w && w.fueraAlt > 0, `el Guiana Shield omite especies fuera de la altitud del área (${w?.fueraAlt ?? 0}) y cuenta ${(w?.ids.length ?? 0) + (w?.potIds.length ?? 0)}`);

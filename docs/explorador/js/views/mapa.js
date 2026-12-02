@@ -81,11 +81,12 @@ export async function render(root, { query }) {
   REL = createRelief({ S, writeQuery, renderLegend, renderMenu, disableLayer });
   REL.readQuery(query);
   try {
-    const [estados, ev, eco, obras] = await Promise.all([
+    const [estados, ev, eco, obras, formAlt] = await Promise.all([
       loadJSON("estados"), getEvidence(), getEcoFlora(), getObras(),
+      loadJSON("formaciones_alt", "data/formaciones_alt.json").catch(() => null),
     ]);
     if (tok !== S.token) return;
-    S.geo.estados = estados; S.evidence = ev; S.ecoFlora = eco; S.obras = obras;
+    S.geo.estados = estados; S.evidence = ev; S.ecoFlora = eco; S.obras = obras; S.formAlt = formAlt?.formaciones || {};
   } catch (err) {
     $("#data-panel").innerHTML = `<div class="panel-pad"><div class="alert">${esc(err.message)}</div></div>`;
     return;
@@ -563,7 +564,12 @@ function areaHeader() {
     if (e) {
       lines.push(`Riesgo del ecosistema: <span class="pill" style="background:${CONS[e.cat]?.color};color:${["CR", "EN"].includes(e.cat) ? "#fff" : "#222"}">${esc(e.label)}</span>`);
       if (e.desc) lines.push(esc(e.desc));
-      lines.push(`Altitud de referencia (literatura): ${fmt(e.altMinBook)}–${fmt(e.altMaxBook)} m`);
+      // Rango de la bibliografía con cita y página (data-curacion/altitud_formaciones.csv); si no
+      // lo hay, el aproximado de procesar_ecosistemas.py, marcado como tal.
+      const lit = S.formAlt?.[a.name];
+      lines.push(lit
+        ? `Altitud según la bibliografía: ${fmt(lit.alt_min)}–${fmt(lit.alt_max)} m (${esc(/\)$/.test(lit.cita) ? lit.cita.replace(/\)$/, `, p. ${lit.pagina})`) : `${lit.cita}, p. ${lit.pagina}`)})`
+        : `Altitud de referencia aproximada: ${fmt(e.altMinBook)}–${fmt(e.altMaxBook)} m (sin página verificada)`);
     } else lines.push("Sin categoría de riesgo asignada en la fuente.");
     lines.push(`Fuente: ${esc(S.ecoFlora.meta.source)}`);
   } else if (a.type === "zonas") {
