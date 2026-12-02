@@ -1,0 +1,430 @@
+nivel,clave,nombre_es
+3,ABT,Alberta
+3,AFG,Afganistán
+3,AGE,Argentina Nordeste
+3,AGS,Argentina Sur
+3,AGW,Argentina Noroeste
+3,ALA,Alabama
+3,ALB,Albania
+3,ALD,Aldabra
+3,ALG,Argelia
+3,ALT,Altái
+3,ALU,Islas Aleutianas
+3,AMU,Amur
+3,AND,Islas Andamán
+3,ANG,Angola
+3,ANT,Antártida
+3,ARI,Arizona
+3,ARK,Arkansas
+3,ARU,Aruba
+3,ASC,Ascensión
+3,ASK,Alaska
+3,ASP,Islas Ámsterdam y San Pablo
+3,ASS,Assam
+3,ATP,Islas Antípodas
+3,AUT,Austria
+3,AZO,Azores
+3,BAH,Bahamas
+3,BAL,Baleares
+3,BAN,Bangladés
+3,BEN,Benín
+3,BER,Bermudas
+3,BGM,Bélgica
+3,BIS,Archipiélago Bismarck
+3,BKN,Burkina Faso
+3,BLR,Bielorrusia
+3,BLT,Países bálticos
+3,BLZ,Belice
+3,BOL,Bolivia
+3,BOR,Borneo
+3,BOT,Botsuana
+3,BRC,Columbia Británica
+3,BRY,Buriatia
+3,BUL,Bulgaria
+3,BUR,Burundi
+3,BZC,Brasil Centro-Oeste
+3,BZE,Brasil Nordeste
+3,BZL,Brasil Sudeste
+3,BZN,Brasil Norte
+3,BZS,Brasil Sur
+3,CAB,Cabinda
+3,CAF,República Centroafricana
+3,CAL,California
+3,CAY,Islas Caimán
+3,CBD,Camboya
+3,CGS,Archipiélago de Chagos
+3,CHA,Chad
+3,CHC,China Centro-Sur
+3,CHH,Hainan
+3,CHI,Mongolia Interior
+3,CHM,Manchuria
+3,CHN,China Centro-Norte
+3,CHQ,Qinghai
+3,CHS,China Sudeste
+3,CHT,Tíbet
+3,CHX,Sinkiang
+3,CKI,Islas Cocos (Keeling)
+3,CLC,Chile Central
+3,CLM,Colombia
+3,CLN,Chile Norte
+3,CLS,Chile Sur
+3,CMN,Camerún
+3,CNT,Connecticut
+3,CNY,Islas Canarias
+3,COL,Colorado
+3,COM,Comoras
+3,CON,Congo
+3,COO,Islas Cook
+3,COR,Córcega
+3,COS,Costa Rica
+3,CPI,Islas del Pacífico centroamericano
+3,CPP,Provincias del Cabo
+3,CPV,Franja de Caprivi
+3,CRL,Islas Carolinas
+3,CRZ,Islas Crozet
+3,CTA,Chitá
+3,CTM,Islas Chatham
+3,CUB,Cuba
+3,CVI,Cabo Verde
+3,CYP,Chipre
+3,CZE,Chequia y Eslovaquia
+3,DEL,Delaware
+3,DEN,Dinamarca
+3,DJI,Yibuti
+3,DOM,República Dominicana
+3,DSV,Islas Desventuradas
+3,EAI,Islas del Egeo oriental
+3,EAS,Isla de Pascua
+3,ECU,Ecuador
+3,EGY,Egipto
+3,EHM,Himalaya oriental
+3,ELS,El Salvador
+3,EQG,Guinea Ecuatorial
+3,ERI,Eritrea
+3,ETH,Etiopía
+3,FAL,Islas Malvinas
+3,FIJ,Fiyi
+3,FIN,Finlandia
+3,FLA,Florida
+3,FOR,Islas Feroe
+3,FRA,Francia
+3,FRG,Guayana Francesa
+3,GAB,Gabón
+3,GAL,Galápagos
+3,GAM,Gambia
+3,GEO,Georgia (Cáucaso)
+3,GER,Alemania
+3,GGI,Islas del golfo de Guinea
+3,GHA,Ghana
+3,GIL,Islas Gilbert
+3,GNB,Guinea-Bisáu
+3,GNL,Groenlandia
+3,GRB,Gran Bretaña
+3,GRC,Grecia
+3,GST,Estados del golfo Pérsico
+3,GUA,Guatemala
+3,GUI,Guinea
+3,GUY,Guyana
+3,HAI,Haití
+3,HAW,Hawái
+3,HBI,Islas Howland y Baker
+3,HMD,Islas Heard y McDonald
+3,HON,Honduras
+3,HUN,Hungría
+3,ICE,Islandia
+3,IDA,Idaho
+3,ILL,Illinois
+3,IND,India
+3,INI,Indiana
+3,IOW,Iowa
+3,IRE,Irlanda
+3,IRK,Irkutsk
+3,IRN,Irán
+3,IRQ,Irak
+3,ITA,Italia
+3,IVO,Costa de Marfil
+3,JAM,Jamaica
+3,JAP,Japón
+3,JAW,Java
+3,JNF,Islas Juan Fernández
+3,KAM,Kamchatka
+3,KAN,Kansas
+3,KAZ,Kazajistán
+3,KEG,Kerguelen
+3,KEN,Kenia
+3,KER,Islas Kermadec
+3,KGZ,Kirguistán
+3,KHA,Jabárovsk
+3,KOR,Corea
+3,KRA,Krasnoyarsk
+3,KRI,Creta
+3,KRY,Crimea
+3,KTY,Kentucky
+3,KUR,Islas Kuriles
+3,KUW,Kuwait
+3,KZN,Islas Volcano (Kazan-retto)
+3,LAB,Labrador
+3,LAO,Laos
+3,LBR,Liberia
+3,LBS,Líbano y Siria
+3,LBY,Libia
+3,LDV,Islas Laquedivas
+3,LEE,Islas de Sotavento (Antillas Menores)
+3,LES,Lesoto
+3,LIN,Islas de la Línea
+3,LOU,Luisiana
+3,LSI,Islas menores de la Sonda
+3,MAG,Magadán
+3,MAI,Maine
+3,MAN,Manitoba
+3,MAQ,Isla Macquarie
+3,MAS,Massachusetts
+3,MAU,Mauricio
+3,MCI,Islas del canal de Mozambique
+3,MCS,Isla Marcus
+3,MDG,Madagascar
+3,MDR,Madeira
+3,MDV,Maldivas
+3,MIC,Míchigan
+3,MIN,Minnesota
+3,MLI,Malí
+3,MLW,Malaui
+3,MLY,Malaya
+3,MNT,Montana
+3,MOL,Molucas
+3,MON,Mongolia
+3,MOR,Marruecos
+3,MOZ,Mozambique
+3,MPE,Islas Marion y Príncipe Eduardo
+3,MRN,Islas Marianas
+3,MRQ,Islas Marquesas
+3,MRS,Islas Marshall
+3,MRY,Maryland
+3,MSI,Misisipi
+3,MSO,Misuri
+3,MTN,Mauritania
+3,MXC,México Centro
+3,MXE,México Nordeste
+3,MXG,México Golfo
+3,MXI,Islas mexicanas del Pacífico
+3,MXN,México Noroeste
+3,MXS,México Suroeste
+3,MXT,México Sudeste
+3,MYA,Birmania (Myanmar)
+3,NAM,Namibia
+3,NAT,KwaZulu-Natal
+3,NBR,Nuevo Brunswick
+3,NCA,Carolina del Norte
+3,NCB,Islas Nicobar
+3,NCS,Cáucaso Norte
+3,NDA,Dakota del Norte
+3,NEB,Nebraska
+3,NEP,Nepal
+3,NET,Países Bajos
+3,NEV,Nevada
+3,NFK,Isla Norfolk
+3,NFL,Terranova
+3,NGA,Nigeria
+3,NGR,Níger
+3,NIC,Nicaragua
+3,NLA,Antillas Neerlandesas
+3,NNS,Islas Nansei
+3,NOR,Noruega
+3,NRU,Nauru
+3,NSC,Nueva Escocia
+3,NSW,Nueva Gales del Sur
+3,NTA,Territorio del Norte
+3,NUE,Niue
+3,NUN,Nunavut
+3,NWC,Nueva Caledonia
+3,NWG,Nueva Guinea
+3,NWH,Nuevo Hampshire
+3,NWJ,Nueva Jersey
+3,NWM,Nuevo México
+3,NWT,Territorios del Noroeste
+3,NWY,Nueva York
+3,NZN,Nueva Zelanda Norte
+3,NZS,Nueva Zelanda Sur
+3,OFS,Estado Libre
+3,OGA,Islas Ogasawara
+3,OHI,Ohio
+3,OKL,Oklahoma
+3,OMA,Omán
+3,ONT,Ontario
+3,ORE,Oregón
+3,PAK,Pakistán
+3,PAL,Palestina
+3,PAN,Panamá
+3,PAR,Paraguay
+3,PEI,Isla del Príncipe Eduardo
+3,PEN,Pensilvania
+3,PER,Perú
+3,PHI,Filipinas
+3,PHX,Islas Fénix
+3,PIT,Islas Pitcairn
+3,POL,Polonia
+3,POR,Portugal
+3,PRM,Primorie
+3,PUE,Puerto Rico
+3,QLD,Queensland
+3,QUE,Quebec
+3,REU,Reunión
+3,RHO,Rhode Island
+3,ROD,Rodrigues
+3,ROM,Rumania
+3,RUC,Rusia europea central
+3,RUE,Rusia europea oriental
+3,RUN,Rusia europea septentrional
+3,RUS,Rusia europea meridional
+3,RUW,Rusia europea noroccidental
+3,RWA,Ruanda
+3,SAK,Sajalín
+3,SAM,Samoa
+3,SAR,Cerdeña
+3,SAS,Saskatchewan
+3,SAU,Arabia Saudita
+3,SCA,Carolina del Sur
+3,SCI,Islas de la Sociedad
+3,SCS,Mar de la China Meridional
+3,SCZ,Islas Santa Cruz
+3,SDA,Dakota del Sur
+3,SEL,Islas Salvajes
+3,SEN,Senegal
+3,SEY,Seychelles
+3,SGE,Georgia del Sur
+3,SIC,Sicilia
+3,SIE,Sierra Leona
+3,SIN,Sinaí
+3,SOA,Australia Meridional
+3,SOC,Socotra
+3,SOL,Islas Salomón
+3,SOM,Somalia
+3,SPA,España
+3,SRL,Sri Lanka
+3,SSA,Islas Sandwich del Sur
+3,STH,Santa Elena
+3,SUD,Sudán y Sudán del Sur
+3,SUL,Célebes (Sulawesi)
+3,SUM,Sumatra
+3,SUR,Surinam
+3,SVA,Svalbard
+3,SWC,Caribe suroccidental
+3,SWE,Suecia
+3,SWI,Suiza
+3,SWZ,Esuatini
+3,TAI,Taiwán
+3,TAN,Tanzania
+3,TAS,Tasmania
+3,TCI,Islas Turcas y Caicos
+3,TCS,Transcaucasia
+3,TDC,Tristán de Acuña
+3,TEN,Tennessee
+3,TEX,Texas
+3,THA,Tailandia
+3,TKM,Turkmenistán
+3,TOG,Togo
+3,TOK,Tokelau y Manihiki
+3,TON,Tonga
+3,TRT,Trinidad y Tobago
+3,TUA,Tuamotu
+3,TUB,Islas Australes (Tubuai)
+3,TUE,Turquía europea
+3,TUN,Túnez
+3,TUR,Turquía
+3,TUV,Tuvalu
+3,TVA,Tuvá
+3,TVL,Provincias del Norte (Sudáfrica)
+3,TZK,Tayikistán
+3,UGA,Uganda
+3,UKR,Ucrania
+3,URU,Uruguay
+3,UTA,Utah
+3,UZB,Uzbekistán
+3,VAN,Vanuatu
+3,VEN,Venezuela
+3,VER,Vermont
+3,VIC,Victoria
+3,VIE,Vietnam
+3,VNA,Antillas Venezolanas
+3,VRG,Virginia
+3,WAK,Isla Wake
+3,WAL,Wallis y Futuna
+3,WAS,Washington
+3,WAU,Australia Occidental
+3,WDC,Distrito de Columbia
+3,WHM,Himalaya occidental
+3,WIN,Islas de Barlovento (Antillas Menores)
+3,WIS,Wisconsin
+3,WSA,Sahara Occidental
+3,WSB,Siberia Occidental
+3,WVA,Virginia Occidental
+3,WYO,Wyoming
+3,XMS,Isla de Navidad
+3,YAK,Yakutia
+3,YEM,Yemen
+3,YUG,Península Balcánica noroccidental
+3,YUK,Yukón
+3,ZAI,República Democrática del Congo
+3,ZAM,Zambia
+3,ZIM,Zimbabue
+2,Antarctic Continent,Continente antártico
+2,Arabian Peninsula,Península arábiga
+2,Australia,Australia
+2,Brazil,Brasil
+2,Caribbean,Caribe
+2,Caucasus,Cáucaso
+2,Central America,Centroamérica
+2,Central Asia,Asia central
+2,China,China
+2,East Tropical Africa,África tropical oriental
+2,Eastern Asia,Asia oriental
+2,Eastern Canada,Canadá oriental
+2,Eastern Europe,Europa oriental
+2,Indian Subcontinent,Subcontinente indio
+2,Indo-China,Indochina
+2,Macaronesia,Macaronesia
+2,Malesia,Malesia
+2,Mexico,México
+2,Middle Atlantic Ocean,Atlántico medio
+2,Middle Europe,Europa central
+2,Mongolia,Mongolia
+2,New Zealand,Nueva Zelanda
+2,North-Central Pacific,Pacífico centro-norte
+2,North-Central U.S.A.,EE. UU. centro-norte
+2,Northeast Tropical Africa,África tropical nororiental
+2,Northeastern U.S.A.,EE. UU. nororiental
+2,Northern Africa,África septentrional
+2,Northern Europe,Europa septentrional
+2,Northern South America,Norte de Sudamérica
+2,Northwestern Pacific,Pacífico noroccidental
+2,Northwestern U.S.A.,EE. UU. noroccidental
+2,Papuasia,Papuasia
+2,Russian Far East,Lejano Oriente ruso
+2,Siberia,Siberia
+2,South Tropical Africa,África tropical meridional
+2,South-Central Pacific,Pacífico centro-sur
+2,South-Central U.S.A.,EE. UU. centro-sur
+2,Southeastern Europe,Europa suroriental
+2,Southeastern U.S.A.,EE. UU. suroriental
+2,Southern Africa,África austral
+2,Southern South America,Sur de Sudamérica
+2,Southwestern Europe,Europa suroccidental
+2,Southwestern Pacific,Pacífico suroccidental
+2,Southwestern U.S.A.,EE. UU. suroccidental
+2,Subantarctic Islands,Islas subantárticas
+2,Subarctic America,América subártica
+2,West Tropical Africa,África tropical occidental
+2,West-Central Tropical Africa,África tropical centro-occidental
+2,Western Asia,Asia occidental
+2,Western Canada,Canadá occidental
+2,Western Indian Ocean,Océano Índico occidental
+2,Western South America,Oeste de Sudamérica
+1,AFRICA,África
+1,ANTARCTICA,Antártida
+1,ASIA-TEMPERATE,Asia templada
+1,ASIA-TROPICAL,Asia tropical
+1,AUSTRALASIA,Australasia
+1,EUROPE,Europa
+1,NORTHERN AMERICA,Norteamérica
+1,PACIFIC,Pacífico
+1,SOUTHERN AMERICA,"Sudamérica, Centroamérica y Caribe"

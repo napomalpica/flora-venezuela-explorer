@@ -3,7 +3,7 @@
 //   menú «Analizar» (dibujar, subir archivo, selección rápida), herramienta de
 //   dibujo, capas de selección/hallazgos y widgets del informe territorial.
 // =============================================================================
-import { STATES, CONS, CITAS, AREA_SUMMARY, refFull, refName, refCite } from "../config.js";
+import { STATES, CONS, CITAS, AREA_SUMMARY, refFull, refName, refCite, refIn, consLabel } from "../config.js";
 import { DB } from "../store.js";
 import { analyzeSelection, selectionSummary, territoryCatalog, getCeldas, TERRITORY_TYPES, citaPagina, readUploadedFile, normalizeUpload, FULL_COVER_PCT, ALT_BAND_M, BORDE_FORMACION_PCT } from "../analisis.js";
 import { evidenceDef, presenceClass } from "../evidence.js";
@@ -371,6 +371,7 @@ export function createAnalyzer(ctx) {
     const ha = rep.areaM2 / 1e4, km2 = rep.areaM2 / 1e6;
     const altTxt = `${fmt(rep.demMin)}–${rep.demMax >= 4600 ? "4.600+" : fmt(rep.demMax)} m`;
     const ecoCat = new Map((S.ecoFlora?.ecosistemas || []).map((e) => [e.name, e]));
+    for (const [alias, canon] of Object.entries(S.ecoFlora?.meta.alias || {})) if (ecoCat.has(canon)) ecoCat.set(alias, ecoCat.get(canon));
     let html = zoneWidget();
     html += widget("Informe territorial", `
       <div class="kpi-row">
@@ -382,7 +383,7 @@ export function createAnalyzer(ctx) {
       <h4>Estados</h4>
       ${rep.states.length ? `<ul class="ana-list">${rep.states.map((s) => `<li><span>${esc(STATES[s.s] || s.s)}</span><span>${fmt(Math.round(s.pct * 10) / 10)} % de la zona${rep.fullStates.includes(s.s) ? ` · <b class="tag-full">estado cubierto (${fmt(Math.round(s.cov))} %)</b>` : ` · cubre ${fmt(Math.round(s.cov * 10) / 10)} % del estado`}</span></li>`).join("")}</ul>` : `<p class="muted">La zona no se cruza con ningún estado de la capa de referencia.</p>`}
       ${rep.ups.length ? `<h4>Unidades de paisaje</h4><ul class="ana-list">${rep.ups.slice(0, 12).map((u) => `<li><span>${esc(u.name)}${u.region ? ` <small class="muted">(${esc(u.region)})</small>` : ""}</span><span>${fmt(Math.round(u.pct * 10) / 10)} %</span></li>`).join("")}</ul>` : ""}
-      ${rep.ecos.list.length ? `<h4>Formaciones vegetales</h4><ul class="ana-list">${rep.ecos.list.map((e) => { const c = ecoCat.get(e.name); return `<li><span>${c ? `<span class="sw" style="background:${CONS[c.cat]?.color}"></span>` : `<span class="sw" style="background:#cfcfc6"></span>`}${esc(e.name)}${c ? ` <small class="muted">${esc(c.cat)}</small>` : ""}</span><span>${fmt(Math.round(e.areaM2 / 1e6))} km² · ${fmt(Math.round(e.pct * 10) / 10)} %</span></li>`; }).join("")}</ul>` : ""}
+      ${rep.ecos.list.length ? `<h4>Formaciones vegetales</h4><ul class="ana-list">${rep.ecos.list.map((e) => { const c = ecoCat.get(e.name); return `<li><span>${c ? `<span class="sw" style="background:${CONS[c.cat]?.color}"></span>` : `<span class="sw" style="background:#cfcfc6"></span>`}${esc(e.name)}${c ? ` <small class="muted" title="${esc(consLabel(c.cat))} (${esc(refIn("ecoFichas"))}, ${/[–,]/.test(c.catPagina) ? "pp." : "p."} ${esc(c.catPagina)})">${esc(c.cat)}</small>` : ""}</span><span>${fmt(Math.round(e.areaM2 / 1e6))} km² · ${fmt(Math.round(e.pct * 10) / 10)} %</span></li>`; }).join("")}</ul>` : ""}
     `, { info: "Superficies geodésicas exactas, calculadas por celdas (estado × unidad de paisaje × banda de 200 m × formación vegetal). En polígonos dibujados o subidos, el cruce con las celdas usa su geometría simplificada (~300 m)." });
 
     const works = rep.works;

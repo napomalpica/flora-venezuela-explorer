@@ -88,6 +88,21 @@ export const REFS = {
     corta: "Huber & Oliveira-Miranda (2010)",
     completa: "Huber, O., & Oliveira-Miranda, M. A. (2010). Ambientes terrestres. En J. P. Rodríguez, F. Rojas-Suárez & D. Giraldo Hernández (Eds.), Libro Rojo de los Ecosistemas Terrestres de Venezuela (pp. 29–89). Provita, Shell Venezuela y Lenovo (Venezuela), Caracas.",
   },
+  ecoFichas: {
+    nombre: "Fichas de las formaciones vegetales (Libro Rojo de los Ecosistemas Terrestres de Venezuela)",
+    corta: "Oliveira-Miranda et al. (2010)",
+    completa: "Oliveira-Miranda, M. A., Huber, O., Rodríguez, J. P., Rojas-Suárez, F., De Oliveira-Miranda, R., Hernández-Montilla, M., & Zambrano-Martínez, S. (2010). Riesgo de eliminación de los ecosistemas terrestres de Venezuela. En J. P. Rodríguez, F. Rojas-Suárez & D. Giraldo Hernández (Eds.), Libro Rojo de los Ecosistemas Terrestres de Venezuela (pp. 109–235). Provita, Shell Venezuela y Lenovo (Venezuela), Caracas.",
+  },
+  tdwg: {
+    nombre: "World Geographical Scheme for Recording Plant Distributions (TDWG)",
+    corta: "Brummitt (2001)",
+    completa: "Brummitt, R. K. (2001). World Geographical Scheme for Recording Plant Distributions (2.ª ed.). Hunt Institute for Botanical Documentation, Pittsburgh.",
+  },
+  huber1988: {
+    nombre: "Vegetación y flora de Pantepui, Región Guayana",
+    corta: "Huber (1988)",
+    completa: "Huber, O. (1988). Vegetación y flora de Pantepui, Región Guayana. Acta Botanica Brasilica, 1(2, supl.), 41–52.",
+  },
   libroRojoEco: {
     nombre: "Libro Rojo de los Ecosistemas Terrestres de Venezuela",
     corta: "Rodríguez et al. (2010)",
@@ -244,9 +259,9 @@ export const EVIDENCE = [
     scopes: ["estado", "zonas"], presence: "area", works: true,
   },
   {
-    key: "ecob", short: "Biblio. ecosistema*", label: "Bibliografía de la formación vegetal (parcial)",
-    color: "#8e5ea2", method: "Asignación bibliográfica a formación vegetal",
-    desc: `Asignación a la formación vegetal según ${refCite("ecosistemas")}, en el ${refName("libroRojoEco")}, y catálogos regionales. ATENCIÓN: el archivo ecosistemas_flora.json solo conserva esta evidencia cuando NO hay GPS en la misma formación; por tanto este contador subestima la evidencia bibliográfica.`,
+    key: "ecob", short: "Biblio. formación*", label: "Citada para la formación en la bibliografía (mínimo)",
+    color: "#8e5ea2", method: "Especie nombrada en la descripción o la ficha de la formación, o en un inventario de esa formación",
+    desc: `La especie aparece nombrada al describir la formación en el ${refName("libroRojoEco")} (${refCite("ecosistemas")}; ${refCite("ecoFichas")}) o en un inventario regional hecho en esa formación. Solo se cuenta cuando la especie no tiene ya un registro GPS en la misma formación, así que la cifra es un mínimo.`,
     scopes: ["ecosistemas"], partial: true, presence: "area",
   },
   {
@@ -381,8 +396,8 @@ export const LAYERS = [
     id: "ecosistemas", group: "ecosistemas", areaType: "ecosistemas", selectable: true, defaultOn: false,
     label: "Formaciones vegetales",
     path: PORTAL + "Altura_ecosistemas_estados_web.geojson", nameProp: "ecosistema",
-    citation: "Huber & Oliveira-Miranda (2010), en Rodríguez et al. (eds.) (2010), Libro Rojo de los Ecosistemas Terrestres de Venezuela; categorías de riesgo de esa misma obra.",
-    info: "Formaciones vegetales de Venezuela. El color indica la categoría de riesgo del ecosistema cuando existe.",
+    citation: "Mapa: Huber & Oliveira-Miranda (2010). Categoría de riesgo: Oliveira-Miranda et al. (2010). Ambos en Rodríguez et al. (eds., 2010), Libro Rojo de los Ecosistemas Terrestres de Venezuela.",
+    info: "Las 20 formaciones vegetales naturales de Venezuela. El color indica su riesgo de desaparecer a escala nacional según el Libro Rojo. Haz clic en una para ver su descripción, altitud y plantas.",
   },
   {
     id: "anp", group: "conservacion", areaType: "anp", selectable: true, defaultOn: false,

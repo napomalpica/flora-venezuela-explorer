@@ -2,13 +2,12 @@
 // Vista Mapa (inspirada en Global Forest Watch):
 //   carril de grupos | menú de capas/filtros | mapa | leyenda | panel de análisis
 // =============================================================================
-import { LAYERS, LAYER_GROUPS, BASEMAPS, DEFAULT_BASEMAP, STATES, CONS, CONS_ORDER, BIO_COLORS, EVIDENCE, PAGE_SIZE, WORK_KEYS, iucnDownloadDate, consLabel, csvCons, refName } from "../config.js";
+import { LAYERS, LAYER_GROUPS, BASEMAPS, DEFAULT_BASEMAP, STATES, CONS, CONS_ORDER, BIO_COLORS, EVIDENCE, PAGE_SIZE, WORK_KEYS, iucnDownloadDate, consLabel, csvCons, refName, REFS } from "../config.js";
 import { DB, loadJSON, getEvidence, getGpsPoints, getEcoFlora, getObras, applyFilters, FILTER_DEFAULTS, filtersActive, norm, multi, toggleValue, matchOne } from "../store.js";
 import { resolveArea, countEvidence, evidenceDef, matchEvidence, orderedKeys, presenceClass } from "../evidence.js";
 import { setQuery } from "../nav.js";
 import { $, $$, esc, fmt, pct, h, sciName, consBadge, evBadge, barList, stackBar, widget, pager, downloadCSV, slug, toast, ICONS } from "../ui.js";
 import { createAnalyzer } from "./mapa_analisis.js";
-import { citaPagina } from "../analisis.js";
 import { createRelief } from "./mapa_relieve.js";
 
 let AN = null;
@@ -278,6 +277,7 @@ async function enableLayer(id, persist = true) {
       m.addLayer({ id: "estados-line", type: "line", source: "src-estados", paint: { "line-color": "#ffffff", "line-width": 1 } }, before);
     } else if (id === "ecosistemas") {
       const catByName = Object.fromEntries(S.ecoFlora.ecosistemas.map((e) => [e.name, e.cat]));
+      for (const [alias, canon] of Object.entries(S.ecoFlora.meta.alias || {})) if (catByName[canon]) catByName[alias] = catByName[canon];
       const expr = ["match", ["get", "ecosistema"]];
       for (const [name, cat] of Object.entries(catByName)) expr.push(name, CONS[cat]?.color || ECO_EXTRA_COLOR);
       expr.push(ECO_EXTRA_COLOR);
@@ -469,7 +469,7 @@ function onMapHover(e) {
   let extra = "";
   if (hit.id === "estados" && S.chor) extra = `<b>${fmt(S.chor.vals[a.id])}</b> especies`;
   if (hit.id === "anp") extra = esc(a.props.categoria || "");
-  if (hit.id === "ecosistemas") { const e2 = S.ecoFlora.ecosistemas.find((x) => x.name === a.name); extra = e2 ? esc(e2.label) : "Sin categoría de riesgo"; }
+  if (hit.id === "ecosistemas") { const e2 = ecoInfo(a.name); extra = e2 ? `Riesgo: ${esc(consLabel(e2.cat))}` : "Sin categoría de riesgo"; }
   S.popup.setLngLat(e.lngLat).setHTML(`<strong>${esc(a.name)}</strong>${extra ? `<br>${extra}` : ""}`).addTo(S.map);
 }
 
@@ -542,6 +542,12 @@ function selectedSpecies(base) {
   return base.filter((id) => matchEvidence(S.evMap.get(id), S.evSel, S.evMode));
 }
 
+// Formación del Libro Rojo para un nombre de la capa (con los alias de procesar_ecosistemas.py)
+function ecoInfo(name) {
+  const canon = S.ecoFlora?.meta.alias?.[name] || name;
+  return S.ecoFlora?.ecosistemas.find((x) => x.name === canon) || null;
+}
+
 function areaHeader() {
   const a = S.area;
   const kick = { custom: "Área analizada", pais: "País", estado: "Estado", anp: "Área natural protegida", cuencas: "Cuenca hidrográfica", ecosistemas: "Formación vegetal", zonas: "Área de estudio de obra regional" }[a.type];
@@ -561,18 +567,22 @@ function areaHeader() {
   } else if (a.type === "cuencas") {
     if (p["Áreas_km2"]) lines.push(`Superficie: ${fmt(Math.round(p["Áreas_km2"]))} km²`);
   } else if (a.type === "ecosistemas") {
-    const e = S.ecoFlora.ecosistemas.find((x) => x.name === a.name);
+    // Todo con cita y página del Libro Rojo de los Ecosistemas Terrestres (2010):
+    // data-curacion/formaciones_libro_rojo.csv (riesgo y descripción) y altitud_formaciones.csv (altitud).
+    const pag = (p) => `${/[–,-]/.test(p) ? "pp." : "p."} ${p}`;
+    const paren = (cita, p) => `(${cita.replace(/\s*\((.*)\)$/, ", $1")}, ${pag(p)})`;   // «(Huber & Oliveira-Miranda, 2010, p. 49)»
+    const e = ecoInfo(a.name);
     if (e) {
-      lines.push(`Riesgo del ecosistema: <span class="pill" style="background:${CONS[e.cat]?.color};color:${["CR", "EN"].includes(e.cat) ? "#fff" : "#222"}">${esc(e.label)}</span>`);
-      if (e.desc) lines.push(esc(e.desc));
-      // Rango de la bibliografía con cita y página (data-curacion/altitud_formaciones.csv); si no
-      // lo hay, el aproximado de procesar_ecosistemas.py, marcado como tal.
-      const lit = S.formAlt?.[a.name];
+      if (e.name !== a.name) lines.push(`<span class="muted">En el libro forma parte de «${esc(e.name)}».</span>`);
+      if (e.desc) lines.push(`${esc(e.desc)} <span class="muted">${esc(paren(REFS.ecosistemas.corta, e.descPagina))}</span>`);
+      lines.push(`<b>Riesgo de desaparecer en Venezuela:</b> <span class="pill" style="background:${CONS[e.cat]?.color};color:${["CR", "EN"].includes(e.cat) ? "#fff" : "#222"}">${esc(consLabel(e.cat))}</span> <span class="muted">${esc(paren(REFS.ecoFichas.corta, e.catPagina))}</span>
+        <details class="small"><summary>Qué dice el libro</summary>${esc(e.catCita)}${e.criterio ? ` Criterio: ${esc(e.criterio)}.` : ""}</details>`);
+      const lit = S.formAlt?.[a.name] || S.formAlt?.[e.name];
       lines.push(lit
-        ? `Altitud según la bibliografía: ${lit.alt_max == null ? `desde ${fmt(lit.alt_min)} m (sin límite superior en la fuente)` : `${fmt(lit.alt_min)}–${fmt(lit.alt_max)} m`} (${esc(citaPagina(lit.cita, lit.pagina))})`
-        : `Altitud de referencia aproximada: ${fmt(e.altMinBook)}–${fmt(e.altMaxBook)} m (sin página verificada)`);
-    } else lines.push("Sin categoría de riesgo asignada en la fuente.");
-    lines.push(`Fuente: ${esc(S.ecoFlora.meta.source)}`);
+        ? `<b>Altitud:</b> ${lit.alt_max == null ? `por encima de ${fmt(lit.alt_min)} m` : `de ${fmt(lit.alt_min)} a ${fmt(lit.alt_max)} m`} <span class="muted">${esc(paren(lit.cita, lit.pagina))}</span>`
+        : `<b>Altitud:</b> el libro no la indica. Al analizar la formación se usa la del mapa, sin sus extremos más escasos.`);
+    } else lines.push("Esta zona del mapa no es una formación vegetal natural, así que no tiene categoría de riesgo.");
+    lines.push(`<span class="small muted">Fuente: ${esc(refName("libroRojoEco"))}.</span>`);
   } else if (a.type === "zonas") {
     const o = S.obras.get(p.id_obra);
     if (o) lines.push(esc(o.cita_completa));
@@ -591,7 +601,7 @@ function areaHeader() {
     ${a.type !== "pais" ? `<button type="button" class="back-link" id="area-reset">‹ Venezuela</button>` : ""}
     <span class="kicker">${esc(kick || "")}</span>
     <h2>${esc(a.name)}</h2>
-    ${lines.map((l) => `<p class="sub">${l}</p>`).join("")}
+    ${lines.map((l) => `<div class="sub">${l}</div>`).join("")}
     <div class="head-actions">
       ${a.type === "custom" ? `<button type="button" class="btn-ghost" id="ana-dl-geo">${ICONS.download} Polígono (GeoJSON)</button><button type="button" class="btn-ghost" id="ana-print">Imprimir informe</button>` : ""}
       ${a.type !== "custom" && a.type !== "pais" ? `<button type="button" class="btn-ghost" id="ana-detail">${ICONS.polygon} Analizar en detalle</button>` : ""}

@@ -86,8 +86,8 @@ export async function render(root, { args }) {
           <dt>Familia</dt><dd><a href="#/familia/${encodeURIComponent(sp.family)}">${esc(sp.family)}</a></dd>
           <dt>Género</dt><dd><a href="#/especies?genus=${encodeURIComponent(sp.genus)}"><i>${esc(sp.genus)}</i></a> (${fmt(DB.genera.get(sp.genus).length)} especies en Venezuela)</dd>
           <dt>Grupo</dt><dd>${esc(sp.clade)}</dd>
-          <dt>Forma de vida</dt><dd>${esc(sp.habit)} <span class="muted">(base del proyecto)</span>${W?.lf ? `<br><span class="muted">WCVP: ${esc(W.lf)}</span>` : ""}</dd>
-          ${W?.cl ? `<dt>Bioma (WCVP)</dt><dd>${esc(W.cl)}</dd>` : ""}
+          <dt>Forma de vida</dt><dd>${esc(sp.habit)} <span class="muted">(base del proyecto)</span>${W?.lf ? `<br><span class="muted">Según WCVP: ${esc(W.lf)}</span>` : ""}</dd>
+          ${W?.cl ? `<dt>Clima donde vive</dt><dd>${esc(W.cl)} <span class="muted">(según WCVP)</span></dd>` : ""}
           <dt>Estatus en Venezuela</dt><dd>${esc(M.bio_statuses[sp.bio])}${endSources.length ? `<br><span class="muted">Endemismo documentado en: ${endSources.map(esc).join(", ")}</span>` : ""}</dd>
           <dt>Altitud</dt><dd>${altText(sp.altMin, sp.altMax)} <span class="muted">(rango consolidado de todas las fuentes; detalle en «Altitud por fuente»)</span></dd>
           ${sp.note ? `<dt>Nota de curación</dt><dd>${esc(sp.note)}</dd>` : ""}
@@ -419,16 +419,16 @@ function globalDist(W, areas) {
       if (!byRegion.has(region)) byRegion.set(region, []);
       byRegion.get(region).push(`${esc(name)}${flag & 1 ? " <em>(extinta)</em>" : ""}${flag & 2 ? " <em>(dudosa)</em>" : ""}`);
     }
-    return [...byRegion].sort((a, b) => a[0].localeCompare(b[0])).map(([r, l]) => `<li><strong>${esc(r)}:</strong> ${l.sort().join(", ")}</li>`).join("");
+    return [...byRegion].sort((a, b) => a[0].localeCompare(b[0], "es")).map(([r, l]) => `<li><strong>${esc(r)}:</strong> ${l.sort((a, b) => a.localeCompare(b, "es")).join(", ")}</li>`).join("");
   };
   const ven = W.ven || {};
-  const venTxt = Object.entries(ven).map(([c, s]) => `${c === "VEN" ? "Venezuela" : "Antillas venezolanas"}: ${s === "n" ? "nativa" : "introducida"}`).join(" · ");
+  const venTxt = Object.entries(ven).map(([c, s]) => `${s === "n" ? "nativa" : "introducida"} en ${c === "VEN" ? "Venezuela" : "las Antillas venezolanas"}`).join(" e ");
   return `
-    ${W.geo ? `<p class="sentence">Área de distribución según WCVP: <strong>${esc(W.geo)}</strong>.</p>` : ""}
-    ${venTxt ? `<p>Estatus WCVP para Venezuela — ${esc(venTxt)}</p>` : `<p class="note">WCVP no lista Venezuela (VEN) ni las Antillas venezolanas (VNA) en la distribución de este taxón.</p>`}
-    ${W.nat?.length ? `<h3>Nativa de (${fmt(W.nat.length)} áreas TDWG)</h3><ul class="dist-list">${group(W.nat)}</ul>` : ""}
-    ${W.int?.length ? `<h3>Introducida en (${fmt(W.int.length)} áreas TDWG)</h3><ul class="dist-list intro">${group(W.int)}</ul>` : ""}
-    <p class="cite">${esc(REFS.wcvp.completa)} Unidades geográficas TDWG de nivel 3.</p>`;
+    ${W.geo ? `<details class="small"><summary>Resumen de la distribución en WCVP (texto original, en inglés)</summary>${esc(W.geo)}</details>` : ""}
+    ${venTxt ? `<p>Según WCVP, es ${esc(venTxt)}.</p>` : `<p class="note">WCVP no lista Venezuela (VEN) ni las Antillas venezolanas (VNA) en la distribución de este taxón.</p>`}
+    ${W.nat?.length ? `<h3>Nativa en ${fmt(W.nat.length)} ${W.nat.length === 1 ? "región" : "regiones"} del mundo</h3><ul class="dist-list">${group(W.nat)}</ul>` : ""}
+    ${W.int?.length ? `<h3>Introducida en ${fmt(W.int.length)} ${W.int.length === 1 ? "región" : "regiones"} del mundo</h3><ul class="dist-list intro">${group(W.int)}</ul>` : ""}
+    <p class="cite">${esc(REFS.wcvp.completa)} Regiones del esquema geográfico TDWG, nivel 3 (${esc(refIn("tdwg"))}), con sus nombres en español.</p>`;
 }
 
 function ecologyBlock(sp, F, eco) {
@@ -436,10 +436,10 @@ function ecologyBlock(sp, F, eco) {
   const ecoGps = (F.ecos_gps || []).map((e) => (typeof e === "string" ? e : e.name));
   const ecoRow = eco?._bySp.get(sp.id);
   const ecoBib = ecoRow ? ecoRow.b.map((i) => eco.ecosistemas[i]?.name).filter(Boolean) : [];
-  if (ecoGps.length) parts.push(`<h3>Formaciones vegetales con ocurrencias GPS</h3><ul class="tags">${ecoGps.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>`);
-  if (ecoBib.length) parts.push(`<h3>Formaciones vegetales citadas en bibliografía</h3><ul class="tags tags-alt">${ecoBib.map((n) => `<li>${esc(n)}</li>`).join("")}</ul><p class="muted small">Solo se listan las formaciones sin GPS para esta especie (limitación del archivo ecosistemas_flora.json).</p>`);
-  if ((F.ups_gps || []).length) parts.push(`<h3>Unidades de paisaje con ocurrencias GPS</h3><ul class="tags">${F.ups_gps.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>`);
-  return parts.length ? parts.join("") + `<p class="cite">Formaciones vegetales: ${esc(REFS.ecosistemas.completa)}</p>` : `<p class="muted">Sin asignación a formaciones vegetales ni unidades de paisaje.</p>`;
+  if (ecoGps.length) parts.push(`<h3>Formaciones vegetales donde hay registros con coordenadas</h3><ul class="tags">${ecoGps.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>`);
+  if (ecoBib.length) parts.push(`<h3>Otras formaciones vegetales donde la cita la bibliografía</h3><ul class="tags tags-alt">${ecoBib.map((n) => `<li>${esc(n)}</li>`).join("")}</ul><p class="muted small">La especie aparece nombrada en la descripción de la formación en el ${esc(refName("libroRojoEco"))} o en un inventario hecho en ella. No se repiten las formaciones de la lista anterior.</p>`);
+  if ((F.ups_gps || []).length) parts.push(`<h3>Unidades de paisaje donde hay registros con coordenadas</h3><ul class="tags">${F.ups_gps.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>`);
+  return parts.length ? parts.join("") + `<p class="cite">Formaciones vegetales: ${esc(REFS.ecosistemas.completa)} ${esc(REFS.ecoFichas.completa)}</p>` : `<p class="muted">Sin asignación a formaciones vegetales ni unidades de paisaje.</p>`;
 }
 
 async function drawMap(sp, matrix) {
