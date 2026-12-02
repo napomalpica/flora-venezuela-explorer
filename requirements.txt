@@ -8,7 +8,7 @@ pandas          # tablas y cruces de catálogos (build_web_data.py, procesar_gbi
 numpy           # cálculo numérico
 shapely>=2      # cruces punto-en-polígono (build_explorador_data.py exige v2)
 geopandas       # conversión de capas GIS (convertir_gis_web.py, actualizar_capa_ecosistemas.py)
-pymupdf         # lectura de PDFs de bibliografía regional (extraer_pdf_regional.py y otros)
+pymupdf==2.1    # lectura de PDFs de bibliografía regional (extraer_pdf_regional.py y otros)
 # Relieve (scripts/build_relieve.py)
 rasterio
 pyproj
