@@ -721,6 +721,13 @@ function areaHeader() {
 
 function renderPanel() {
   const panel = $("#data-panel");
+  // Misma área y misma pestaña: se conserva la posición del panel (no salta arriba al marcar
+  // una fuente o cambiar el orden). Otra área u otra pestaña: se empieza arriba.
+  const clave = `${S.area.type}|${S.area.id}|${S.area.name}|${S.tab}`;
+  const prevBody = $("#panel-body");
+  const mantener = prevBody && S.panelClave === clave;
+  const top = mantener ? prevBody.scrollTop : 0, winTop = window.scrollY;
+  S.panelClave = clave;
   const base = areaSpecies();
   const sel = selectedSpecies(base);
   const ev = countEvidence(S.evMap, base);
@@ -739,6 +746,7 @@ function renderPanel() {
     + (S.tab === "resumen" ? (isCustom ? AN.reportWidgets() : "") + summaryWidgets(scoped(sel), base) : speciesList(sel));
   bindPanel(panel, sel);
   AN.bindReport(panel);
+  if (mantener) { $("#panel-body").scrollTop = top; window.scrollTo(0, winTop); }
 }
 
 function filterSentence() {
@@ -976,9 +984,10 @@ function speciesList(sel) {
   const body = `
     <div class="list-tools">
       <input type="search" id="list-q" placeholder="Filtrar por nombre o familia" value="${esc(S.listQ)}" />
-      <select id="list-sort" aria-label="Ordenar">
-        ${[["name", "Nombre"], ["family", "Familia"], ["ev", "Nº de evidencias"], ["rec", "Nº de registros GPS"]].map(([v, l]) => `<option value="${v}" ${S.sort === v ? "selected" : ""}>${l}</option>`).join("")}
-      </select>
+      <label class="sort-lbl">Ordenar por
+      <select id="list-sort" aria-label="Ordenar la lista por">
+        ${[["name", "Nombre científico (A–Z)"], ["family", "Familia (A–Z)"], ["ev", "Registrada por más fuentes"], ["rec", "Más registros con coordenadas"]].map(([v, l]) => `<option value="${v}" ${S.sort === v ? "selected" : ""}>${l}</option>`).join("")}
+      </select></label>
       <button type="button" class="btn-ghost" id="csv">${ICONS.download} CSV</button>
     </div>
     ${listFilters()}
