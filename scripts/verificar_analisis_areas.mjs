@@ -21,6 +21,8 @@
 //   R7  Aporte propio de la bibliografía: citada en un estado del área donde el Catálogo no la registra.
 //   R8  Formaciones: altitud de la bibliografía (formaciones_alt.json) o, si no la hay, sin bordes < BORDE_FORMACION_PCT %.
 //   R9  Superficie fuera de la capa de estados: solo la real (mar, otro país), no las rendijas de las celdas simplificadas.
+//   R11 Perfil del área (descripción de paisaje y vegetación): sus superficies por formación, unidad de
+//       paisaje y franja de altitud suman la del área y coinciden con un recálculo directo de celdas.json.
 //   R10 Libro Rojo de los Ecosistemas («lre»): en una formación, exactamente las especies que nombra
 //       al describirla (ecosistemas_flora.json → libroRojo); fuera de las formaciones, ninguna.
 //   ZO  celdas.json y areas_gps.json llevan el orden de zonas_regionales.geojson (zonas_ids).
@@ -274,6 +276,21 @@ await runCase("Nueva Esparta por polígono dibujado (≥ 98 %)", [box(-64.5, 10.
     while (i < j && bs[i].area / tot * 100 < ana.BORDE_FORMACION_PCT) i++;
     while (j > i && bs[j].area / tot * 100 < ana.BORDE_FORMACION_PCT) j--;
     check(r.rep.demMin === bs[i].a0 && r.rep.demMax === bs[j].a1, `R8 ${sinLit}: ${r.rep.demMin}–${r.rep.demMax} m = recálculo ${bs[i].a0}–${bs[j].a1} m`); }
+  // R11: perfil del área = recálculo directo sobre celdas.json (estado entero: todas sus celdas)
+  for (const st of ["GU", "ME"]) {
+    const pf = await ana.perfilTerritorio([{ tipo: "estado", id: st }]);
+    const celdas = C.celdas.filter((c) => c[0] === st);
+    const tot = celdas.reduce((x, c) => x + c[5], 0);
+    const porForm = new Map(); for (const c of celdas) porForm.set(c[4], (porForm.get(c[4]) || 0) + c[5]);
+    const porUp = new Map(); for (const c of celdas) if (c[1]) porUp.set(c[1], (porUp.get(c[1]) || 0) + c[5]);
+    const suma = (l) => l.reduce((x, y) => x + y.m2, 0);
+    check(Math.abs(pf.areaM2 - tot) < 1e6 && Math.abs(suma(pf.formaciones) - tot) < 1e6 && Math.abs(suma(pf.bandas) - tot) < 1e6,
+      `R11 ${st}: perfil ${(pf.areaM2 / 1e6).toFixed(0)} km² = celdas ${(tot / 1e6).toFixed(0)} km² (formaciones y franjas suman lo mismo)`);
+    check(pf.formaciones.every((f) => Math.abs(f.m2 - (porForm.get(f.idx) || 0)) < 1e5) && pf.ups.every((u) => Math.abs(u.m2 - (porUp.get(u.name) || 0)) < 1e5),
+      `R11 ${st}: superficie de cada formación y unidad de paisaje = recálculo directo (${pf.formaciones.length} formaciones, ${pf.ups.length} unidades)`);
+  }
+  { const r = await runCase("Formación «Bosques deciduos» (perfil del informe)", [{ tipo: "formacion", id: String(C.formaciones.indexOf("Bosques deciduos")), nombre: "Bosques deciduos" }]);
+    check(Math.abs(r.rep.perfil.areaM2 - r.rep.areaM2) < 1e6, `R11 el perfil de una zona analizada usa la superficie del informe tras el recorte (${(r.rep.perfil.areaM2 / 1e6).toFixed(0)} km²)`); }
   // R10: Libro Rojo de los Ecosistemas («lre») por formación
   { const ECO = JSON.parse(fs.readFileSync(path.join(REPO, "docs", "data", "ecosistemas_flora.json"), "utf8"));
     for (const nombre of ["Bosques deciduos", "Arbustales y herbazales parameros"]) {
