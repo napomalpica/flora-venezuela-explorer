@@ -1,27 +1,77 @@
 nombre_original,estados,alt_min,alt_max,notas
-Cleome parviflora,BO,350,380,
-Duguetia calycina,BO,350,380,
-Guazuma ulmifolia,BO,350,380,
-Gustavia augusta,BO,350,380,
-Heliconia bihai,BO,350,380,
-Inga alba,BO,350,380,
-Inga thibaudiana subsp. thibaudiana,BO,350,380,
-Licania densiflora,BO,350,380,
-Ludwigia latifolia,BO,350,380,
-Mabea taquari,BO,350,380,
-Miconia alternans,BO,350,380,
-Panicum pilosum,BO,350,380,
-Pentaclethra macroloba,BO,350,380,
-Pharus virescens,BO,350,380,
-Philodendron samayense,BO,350,380,
-Piper piscatorum,BO,350,380,
-Piranhea longepedunculata,BO,350,380,
-Qualea dinizii,BO,350,380,
-Quiina guianensis,BO,350,380,
-Rinorea riana,BO,350,380,
-Sabal mauritiiformis,BO,350,380,
-Senna quinquangulata,BO,350,380,
-Solanum extensum,BO,350,380,
-Spondias mombin,BO,350,380,
-Stemmadenia grandiflora,BO,350,380,
-Stylogyne micrantha,BO,350,380,
+Spondias mombin L.,BO,,,"Díaz et al. 2010, p. 16 (Anexo 1, Anacardiaceae)"
+Duguetia calycina Benoist,BO,,,"Díaz et al. 2010, p. 16 (Anexo 1, Annonaceae)"
+Aspidosperma marcgravianum,BO,,,"Díaz et al. 2010, p. 16 (Anexo 1, Apocynaceae)"
+Aspidosperma sp.,BO,,,"Díaz et al. 2010, p. 16 (Anexo 1, Apocynaceae)"
+Stemmadenia grandiflora,BO,,,"Díaz et al. 2010, p. 16 (Anexo 1, Apocynaceae)"
+Philodendron samayense,BO,,,"Díaz et al. 2010, p. 16 (Anexo 1, Araceae)"
+Attalea maripa (Aubl.) Mart.,BO,,,"Díaz et al. 2010, p. 17 (Anexo 1, Arecaceae)"
+Bactris sp.,BO,,,"Díaz et al. 2010, p. 17 (Anexo 1, Arecaceae)"
+Sabal mauritiiformis,BO,,,"Díaz et al. 2010, p. 17 (Anexo 1, Arecaceae)"
+Clytostoma binatum,BO,,,"Díaz et al. 2010, p. 17 (Anexo 1, Bignoniaceae)"
+Tabebuia capitata (Bureau,BO,,,"Díaz et al. 2010, p. 17 (Anexo 1, Bignoniaceae)"
+Ceiba pentandra (L.) Gaertn.,BO,,,"Díaz et al. 2010, p. 17 (Anexo 1, Bombacaceae)"
+Cordia bicolor A.DC.,BO,,,"Díaz et al. 2010, p. 17 (Anexo 1, Boraginaceae)"
+Cordia sp.,BO,,,"Díaz et al. 2010, p. 17 (Anexo 1, Boraginaceae)"
+Protium sp.,BO,,,"Díaz et al. 2010, p. 17 (Anexo 1, Burseraceae)"
+Tetragastris sp.,BO,,,"Díaz et al. 2010, p. 17 (Anexo 1, Burseraceae)"
+Trattinnickia sp.,BO,,,"Díaz et al. 2010, p. 17 (Anexo 1, Burseraceae)"
+Bauhinia guianensis Aubl.,BO,,,"Díaz et al. 2010, p. 17 (Anexo 1, Caesalpiniaceae)"
+Brownea coccinea Jacq.,BO,,,"Díaz et al. 2010, p. 17 (Anexo 1, Caesalpiniaceae)"
+Senna quinquangulata,BO,,,"Díaz et al. 2010, p. 17 (Anexo 1, Caesalpiniaceae)"
+Cleome parviflora Kunth,BO,,,"Díaz et al. 2010, p. 17 (Anexo 1, Capparaceae)"
+Licania densiflora Kleinhoonte,BO,,,"Díaz et al. 2010, p. 18 (Anexo 1, Chrysobalanaceae)"
+Calophyllum sp.,BO,,,"Díaz et al. 2010, p. 18 (Anexo 1, Clusiaceae)"
+Terminalia sp.,BO,,,"Díaz et al. 2010, p. 18 (Anexo 1, Combretaceae)"
+Doliocarpus sp.,BO,,,"Díaz et al. 2010, p. 18 (Anexo 1, Dilleniaceae)"
+Acalypha macrostachya Jacq.,BO,,,"Díaz et al. 2010, p. 18 (Anexo 1, Euphorbiaceae)"
+Acidoton nicaraguensis,BO,,,"Díaz et al. 2010, p. 18 (Anexo 1, Euphorbiaceae)"
+Croton megalodendron Müll.Arg.,BO,,,"Díaz et al. 2010, p. 18 (Anexo 1, Euphorbiaceae)"
+Mabea taquari Aubl.,BO,,,"Díaz et al. 2010, p. 18 (Anexo 1, Euphorbiaceae)"
+Piranhea longepedunculata Jabl.,BO,,,"Díaz et al. 2010, p. 18 (Anexo 1, Euphorbiaceae)"
+Cajanus cajan (L.) Millsp.,BO,,,"Díaz et al. 2010, p. 18 (Anexo 1, Fabaceae)"
+Clathrotropis brachypetala,BO,,,"Díaz et al. 2010, p. 18 (Anexo 1, Fabaceae)"
+Lonchocarpus sp.,BO,,,"Díaz et al. 2010, p. 18 (Anexo 1, Fabaceae)"
+Swartzia sp.,BO,,,"Díaz et al. 2010, p. 18 (Anexo 1, Fabaceae)"
+Casearia sp.,BO,,,"Díaz et al. 2010, p. 18 (Anexo 1, Flacourtiaceae)"
+Heliconia bihai (L.) L.,BO,,,"Díaz et al. 2010, p. 18 (Anexo 1, Heliconiaceae)"
+Eschweilera decolorans Sandwith,BO,,,"Díaz et al. 2010, p. 18 (Anexo 1, Lecythidaceae)"
+Gustavia augusta L.,BO,,,"Díaz et al. 2010, p. 18 (Anexo 1, Lecythidaceae)"
+Ctenanthe compressa,BO,,,"Díaz et al. 2010, p. 19 (Anexo 1, Marantaceae)"
+Miconia alternans Naudin,BO,,,"Díaz et al. 2010, p. 19 (Anexo 1, Melastomataceae)"
+Carapa guianensis Aubl.,BO,,,"Díaz et al. 2010, p. 19 (Anexo 1, Meliaceae)"
+Guarea sp.,BO,,,"Díaz et al. 2010, p. 19 (Anexo 1, Meliaceae)"
+Trichillia sp.,BO,,,"Díaz et al. 2010, p. 19 (Anexo 1, Meliaceae)"
+Inga alba (Sw.) Willd.,BO,,,"Díaz et al. 2010, p. 19 (Anexo 1, Mimosaceae)"
+Inga sp.,BO,,,"Díaz et al. 2010, p. 19 (Anexo 1, Mimosaceae)"
+Inga thibaudiana DC.,BO,,,"Díaz et al. 2010, p. 19 (Anexo 1, Mimosaceae)"
+Pentaclethra macroloba,BO,,,"Díaz et al. 2010, p. 19 (Anexo 1, Mimosaceae)"
+Pithecellobium sp.,BO,,,"Díaz et al. 2010, p. 19 (Anexo 1, Mimosaceae)"
+Clarisia racemosa Ruiz & Pav.,BO,,,"Díaz et al. 2010, p. 19 (Anexo 1, Moraceae)"
+Stylogyne micrantha (Kunth) Mez,BO,,,"Díaz et al. 2010, p. 19 (Anexo 1, Myrsinaceae)"
+Eugenia cf. pseudopsidium Jacq.,BO,,,"Díaz et al. 2010, p. 19 (Anexo 1, Myrtaceae)"
+Neea bernardii Steyerm.,BO,,,"Díaz et al. 2010, p. 19 (Anexo 1, Nyctaginaceae)"
+Ludwigia latifolia (Benth.) H.Hara,BO,,,"Díaz et al. 2010, p. 20 (Anexo 1, Onagraceae)"
+Piper piscatorum Trel. & Yunck.,BO,,,"Díaz et al. 2010, p. 20 (Anexo 1, Piperaceae)"
+Olyra sp.,BO,,,"Díaz et al. 2010, p. 20 (Anexo 1, Poaceae)"
+Panicum pilosum Sw.,BO,,,"Díaz et al. 2010, p. 20 (Anexo 1, Poaceae)"
+Pharus virescens Döll,BO,,,"Díaz et al. 2010, p. 20 (Anexo 1, Poaceae)"
+Streptogyne americana C.E.Hubb.,BO,,,"Díaz et al. 2010, p. 20 (Anexo 1, Poaceae)"
+Coccoloba fallax Lindau,BO,,,"Díaz et al. 2010, p. 20 (Anexo 1, Polygonaceae)"
+Adiantum cajennense Willd.,BO,,,"Díaz et al. 2010, p. 20 (Anexo 1, Pteridaceae)"
+Adiantum latifolium Lam.,BO,,,"Díaz et al. 2010, p. 20 (Anexo 1, Pteridaceae)"
+Quiina guianensis Crueb.,BO,,,"Díaz et al. 2010, p. 20 (Anexo 1, Quiinaceae)"
+Borreria hispida Spruce,BO,,,"Díaz et al. 2010, p. 20 (Anexo 1, Rubiaceae)"
+Angostura pentagyna,BO,,,"Díaz et al. 2010, p. 20 (Anexo 1, Rutaceae)"
+Zanthoxylum sp.,BO,,,"Díaz et al. 2010, p. 20 (Anexo 1, Rutaceae)"
+Matayba sp.,BO,,,"Díaz et al. 2010, p. 20 (Anexo 1, Sapindaceae)"
+Toulicia sp.,BO,,,"Díaz et al. 2010, p. 20 (Anexo 1, Sapindaceae)"
+Chrysophylum argenteum Jacq.,BO,,,"Díaz et al. 2010, p. 20 (Anexo 1, Sapotaceae)"
+Pouteria sp.,BO,,,"Díaz et al. 2010, p. 20 (Anexo 1, Sapotaceae)"
+Solanum extensum Bitter,BO,,,"Díaz et al. 2010, p. 20 (Anexo 1, Solanaceae)"
+Guazuma ulmifolia Lam.,BO,,,"Díaz et al. 2010, p. 20 (Anexo 1, Sterculiaceae)"
+Thelypteris sp.,BO,,,"Díaz et al. 2010, p. 21 (Anexo 1, Thelypteridaceae)"
+Apeiba aspera Aubl.,BO,,,"Díaz et al. 2010, p. 21 (Anexo 1, Tiliaceae)"
+Vitex sp.,BO,,,"Díaz et al. 2010, p. 21 (Anexo 1, Verbenaceae)"
+Rinorea riana Kuntze,BO,,,"Díaz et al. 2010, p. 21 (Anexo 1, Violaceae)"
+Qualea dinizii Ducke,BO,,,"Díaz et al. 2010, p. 21 (Anexo 1, Vochysiaceae)"
