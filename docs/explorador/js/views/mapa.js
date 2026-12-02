@@ -450,6 +450,7 @@ function areaFromFeature(id, f) {
 
 function onMapClick(e) {
   if (AN && AN.onDrawClick(e)) return;
+  if (AN && AN.onZoneClick(e)) return;   // zona en preparación: no cambiar el panel
   if (REL && REL.onClick(e)) return;
   const hit = featureAt(e.point);
   if (!hit) return;

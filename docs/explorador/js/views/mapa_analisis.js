@@ -22,6 +22,9 @@ export function createAnalyzer(ctx) {
     m.addSource("ana-sel", { type: "geojson", data: empty });
     m.addSource("ana-hits", { type: "geojson", data: empty });
     m.addSource("ana-draw", { type: "geojson", data: empty });
+    m.addSource("ana-zona", { type: "geojson", data: empty });   // zona en preparación (antes de analizar)
+    m.addLayer({ id: "ana-zona-fill", type: "fill", source: "ana-zona", paint: { "fill-color": "#97bd3d", "fill-opacity": 0.22 } });
+    m.addLayer({ id: "ana-zona-line", type: "line", source: "ana-zona", paint: { "line-color": "#3e5f12", "line-width": 2.6 } });
     m.addLayer({ id: "ana-sel-fill", type: "fill", source: "ana-sel", paint: { "fill-color": "#f2c94c", "fill-opacity": 0.12 } });
     m.addLayer({ id: "ana-sel-line", type: "line", source: "ana-sel", paint: { "line-color": "#111", "line-width": 2.4, "line-dasharray": [3, 1.5] } });
     m.addLayer({ id: "ana-hits", type: "circle", source: "ana-hits", paint: { "circle-radius": 3.6, "circle-color": ["match", ["get", "src"], "P", "#138a72", "#e8590c"], "circle-stroke-color": "#fff", "circle-stroke-width": 0.8 } });
@@ -31,7 +34,7 @@ export function createAnalyzer(ctx) {
   }
 
   function raise() {
-    for (const id of ["ana-sel-fill", "ana-sel-line", "ana-hits", "ana-draw-fill", "ana-draw-line", "ana-draw-pt"]) if (S.map.getLayer(id)) S.map.moveLayer(id);
+    for (const id of ["ana-zona-fill", "ana-zona-line", "ana-sel-fill", "ana-sel-line", "ana-hits", "ana-draw-fill", "ana-draw-line", "ana-draw-pt"]) if (S.map.getLayer(id)) S.map.moveLayer(id);
   }
 
   function showSelection(area) {
@@ -40,6 +43,32 @@ export function createAnalyzer(ctx) {
     S.map.getSource("ana-sel").setData({ type: "FeatureCollection", features: isCustom ? [area.geom] : [] });
     S.map.getSource("ana-hits").setData({ type: "FeatureCollection", features: isCustom ? area.report.hitFeatures : [] });
     raise();
+  }
+
+  // Zona en preparación: lo que se ha añadido (polígonos dibujados o subidos y estados) queda
+  // marcado en el mapa hasta que se analiza o se quita, para que se vea qué se va a analizar.
+  function showDraft() {
+    if (!S.map) return;
+    ensureLayers();
+    const feats = [];
+    for (const it of S.zona?.items || []) {
+      if (it.geom) feats.push(it.geom);
+      else if (it.tipo === "estado") {
+        const f = S.geo?.estados?.features?.find((x) => x.properties.id === it.id);
+        if (f) feats.push(f);
+      }
+    }
+    S.map.getSource("ana-zona").setData({ type: "FeatureCollection", features: feats });
+    raise();
+  }
+  function clearDraft() { if (S.map?.getSource("ana-zona")) S.map.getSource("ana-zona").setData({ type: "FeatureCollection", features: [] }); }
+
+  // Con la zona en preparación y el menú abierto, un clic en el mapa no cambia el panel (antes
+  // seleccionaba el estado bajo el cursor y parecía que el análisis «marcaba un solo estado»).
+  function onZoneClick() {
+    if (draw.active || S.menu !== "analizar" || !S.zona?.items.length) return false;
+    toast("La zona está marcada en el mapa. Pulsa «Analizar esta zona» (abajo en el menú) o añade más territorios.", 5000);
+    return true;
   }
 
   // ---------------------------------------------------------------- dibujo
@@ -138,6 +167,7 @@ export function createAnalyzer(ctx) {
   // ---------------------------------------------------------------- ejecutar
   async function run(zona = draft()) {
     S.menu = null; ctx.renderMenu();
+    clearDraft();   // el área analizada pasa a la capa de selección (contorno discontinuo)
     const panel = $("#data-panel");
     panel.innerHTML = `<div class="panel-loading"><div class="spinner"></div><p id="ana-progress">Preparando el análisis…</p></div>`;
     const tok = S.token;
@@ -221,7 +251,10 @@ export function createAnalyzer(ctx) {
           <p class="small muted">Archivos: .kml, .kmz, .geojson, .gpx o shapefile en .zip (coordenadas WGS84).</p>
         </section>
         ${sum ? refineHTML(z, sum) : ""}
-        <button type="button" class="btn-primary block" id="ana-go" ${z.items.length ? "" : "disabled"}>Analizar esta zona</button>
+        <div class="ana-go-bar">
+          ${z.items.length ? `<p class="small">Zona: <b>${esc(zoneName(z.items))}</b>${sum ? ` · ${fmt(Math.round(sum.areaM2 / 1e6))} km²` : ""} <span class="muted">(marcada en el mapa)</span></p>` : ""}
+          <button type="button" class="btn-primary block" id="ana-go" ${z.items.length ? "" : "disabled"}>Analizar esta zona</button>
+        </div>
         <details class="method"><summary>Opciones avanzadas y método</summary>
           <label class="chk"><input type="checkbox" id="ana-noalt" ${S.includeNoAlt ? "checked" : ""}/> Incluir en «potencial» las especies sin altitud (ni del Catálogo ni de respaldo)</label>
           ${methodHTML()}</details>
@@ -258,6 +291,7 @@ export function createAnalyzer(ctx) {
 
   function bindMenu(menu) {
     const z = draft();
+    showDraft();
     menu.querySelector("[data-close]").addEventListener("click", () => { S.menu = null; ctx.renderMenu(); });
     $("#ana-draw", menu).addEventListener("click", () => { S.menu = null; ctx.renderMenu(); startDraw(); });
     const fi = $("#ana-file", menu), dz = $("#ana-drop", menu);
@@ -474,5 +508,5 @@ export function createAnalyzer(ctx) {
     return widget("Indicadores del área", cards) + widget("Lectura e interpretación", `<div class="narrative">${parts.join("")}</div>`);
   }
 
-  return { kpiNarrative, ensureLayers, showSelection, onDrawClick, onDrawDblClick, menuHTML, bindMenu, reportWidgets, bindReport, runFromLayerArea, runFromQuery, zoneQuery, isDrawing: () => draw.active };
+  return { kpiNarrative, ensureLayers, showSelection, onDrawClick, onDrawDblClick, onZoneClick, menuHTML, bindMenu, reportWidgets, bindReport, runFromLayerArea, runFromQuery, zoneQuery, isDrawing: () => draw.active };
 }
