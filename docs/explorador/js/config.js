@@ -55,7 +55,7 @@ export const REFS = {
   pterido: {
     nombre: "PteridoPortal",
     corta: "PteridoPortal (2026)",
-    completa: "PteridoPortal. (2026). Pteridological Collections Consortium — Occurrence dataset for Venezuela. Symbiota. https://pteridoportal.org/portal (consultado el 23 de noviembre de 2026).",
+    completa: "PteridoPortal. (2026). Pteridological Collections Consortium: Occurrence dataset for Venezuela. Symbiota. https://pteridoportal.org/portal (consultado el 23 de noviembre de 2026).",
   },
   pteridoArticulo: {
     nombre: "The PteridoPortal (artículo descriptivo del portal)",
