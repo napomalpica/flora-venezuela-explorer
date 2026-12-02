@@ -94,29 +94,66 @@ ECO_ALT_BOOK_APROX = {
     "Herbazales litorales": [0, 50],
 }
 
-# Páginas impresas de cada ficha en el Libro Rojo de los Ecosistemas Terrestres (2010)
-# (índice 0-based en el PDF = página impresa - 2)
+# Libro Rojo de los Ecosistemas Terrestres (2010): dónde se describe cada formación.
+# El paso de página impresa a página del PDF NO es fijo (las láminas de mapas no llevan número:
+# cap. I pp. 44–57 → PDF = impresa + 1; fichas → PDF = impresa − 1): lo calcula
+# indice_paginas_impresas() leyendo el número impreso de cada página.
+#
+# Fichas (cap. III, Oliveira-Miranda et al. 2010): páginas completas. Las fichas conjuntas del libro
+# (palmas + pantano, espinosos + litorales, arbustales + herbazales tepuyanos) cuentan para ambas.
 ECO_PDF_PRINTED_PAGES = {
-    "Bosques siempreverdes per se": [(44, 45), (124, 129)],
-    "Bosques nublados": [(45, 45), (130, 135)],
-    "Bosques de palmas": [(45, 45), (136, 142)],
-    "Bosques de pantano": [(45, 46), (136, 142)],
-    "Bosques de manglares": [(46, 46), (54, 54), (143, 149)],
-    "Bosques semideciduos": [(46, 46), (150, 155)],
-    "Bosques deciduos": [(46, 46), (156, 163)],
-    "Bosques ribereños": [(47, 47), (164, 170)],
-    "Arbustales siempreverdes per se": [(48, 48), (171, 175)],
-    "Arbustales espinosos": [(49, 49), (176, 183)],
-    "Arbustales litorales": [(49, 49), (55, 55), (176, 183)],
-    "Arbustales ribereños": [(49, 49), (184, 187)],
-    "Arbustales y herbazales parameros": [(48, 48), (50, 50), (188, 192)],
-    "Arbustales tepuyanos": [(49, 49), (193, 199)],
-    "Herbazales tepuyanos": [(51, 51), (193, 199)],
-    "Sabanas abiertas": [(50, 50), (200, 205)],
-    "Sabanas arbustivas y/o arboladas": [(50, 50), (206, 210)],
-    "Herbazales de pantano": [(50, 50), (211, 215)],
-    "Herbazales arbustivos sobre arena": [(50, 50), (66, 66), (216, 219)],
-    "Herbazales litorales": [(51, 51), (55, 55), (220, 224)],
+    "Bosques siempreverdes per se": [(124, 129)],
+    "Bosques nublados": [(130, 135)],
+    "Bosques de palmas": [(136, 142)],
+    "Bosques de pantano": [(136, 142)],
+    "Bosques de manglares": [(143, 149)],
+    "Bosques semideciduos": [(150, 155)],
+    "Bosques deciduos": [(156, 163)],
+    "Bosques ribereños": [(164, 170)],
+    "Arbustales siempreverdes per se": [(171, 175)],
+    "Arbustales espinosos": [(176, 183)],
+    "Arbustales litorales": [(176, 183)],
+    "Arbustales ribereños": [(184, 187)],
+    "Arbustales y herbazales parameros": [(188, 192)],
+    "Arbustales tepuyanos": [(193, 199)],
+    "Herbazales tepuyanos": [(193, 199)],
+    "Sabanas abiertas": [(200, 205)],
+    "Sabanas arbustivas y/o arboladas": [(206, 210)],
+    "Herbazales de pantano": [(211, 215)],
+    "Herbazales arbustivos sobre arena": [(216, 219)],
+    "Herbazales litorales": [(220, 224)],
+}
+
+# Descripción general (cap. I, Huber & Oliveira-Miranda 2010): una página trata varias formaciones,
+# así que solo cuenta el párrafo de cada una: (página inicial, página final, texto con que empieza,
+# texto con que termina —sin incluirlo—; "" = hasta el final de la página final). Textos literales
+# del libro; si no se encuentran, el proceso se detiene.
+ECO_PDF_SEGMENTOS_CAP1 = {
+    "Bosques siempreverdes per se": [(45, 45, "a) Bosques siempreverdes per se:", "b) Bosques nublados:")],
+    "Bosques nublados": [(45, 45, "b) Bosques nublados:", "c) Bosques de palmas:")],
+    "Bosques de palmas": [(45, 45, "c) Bosques de palmas:", "d) Bosques de pantano:")],
+    "Bosques de pantano": [(45, 46, "d) Bosques de pantano:", "e) Bosques de manglares:")],
+    "Bosques de manglares": [(46, 46, "e) Bosques de manglares:", "2. Bosques semideciduos"),
+                             (54, 54, "En los sitios más húmedos", "")],
+    "Bosques semideciduos": [(46, 46, "2. Bosques semideciduos", "3. Bosques deciduos")],
+    "Bosques deciduos": [(46, 46, "3. Bosques deciduos", "Foto 4.")],
+    "Bosques ribereños": [(47, 47, "4. Bosques ribereños", "Foto 6.")],
+    "Arbustales siempreverdes per se": [(48, 48, "a) Arbustales siempreverdes per se:", "b) Arbustales parameros:")],
+    "Arbustales y herbazales parameros": [(48, 48, "b) Arbustales parameros:", "Foto 9."),
+                                          (50, 50, "c) Herbazales parameros:", "d) Herbazales de pantano:")],
+    "Arbustales tepuyanos": [(49, 49, "c) Arbustales tepuyanos:", "6. Arbustales espinosos")],
+    "Arbustales espinosos": [(49, 49, "6. Arbustales espinosos", "7. Arbustales ribereños")],
+    "Arbustales litorales": [(49, 49, "Un subtipo de arbustales espinosos", "7. Arbustales ribereños"),
+                             (55, 55, "La mayoría de las costas venezolanas", "De igual forma, los palmares introducidos")],
+    "Arbustales ribereños": [(49, 49, "7. Arbustales ribereños", "")],
+    "Sabanas abiertas": [(50, 50, "a) Sabanas abiertas:", "b) Sabanas arbustivas")],
+    "Sabanas arbustivas y/o arboladas": [(50, 50, "b) Sabanas arbustivas y/o arboladas:", "c) Herbazales parameros:")],
+    "Herbazales de pantano": [(50, 50, "d) Herbazales de pantano:", "e) Herbazales arbustivos sobre arena:")],
+    "Herbazales arbustivos sobre arena": [(50, 50, "e) Herbazales arbustivos sobre arena:", "Foto 13."),
+                                          (66, 66, "Una característica sobresaliente", "Por otra parte")],
+    "Herbazales tepuyanos": [(51, 51, "f) Herbazales tepuyanos:", "g) Herbazales litorales:")],
+    "Herbazales litorales": [(51, 51, "g) Herbazales litorales:", "Foto 15."),
+                             (55, 55, "Otro tipo de vegetación característico", "La mayoría de las costas venezolanas")],
 }
 
 # Catálogos regionales especializados del portal cuyo ecosistema es explícito e inequívoco
@@ -299,6 +336,24 @@ def collect_occurrence_points(by_norm):
     return occ_by_sp
 
 
+def indice_paginas_impresas(doc):
+    """{página impresa: índice 0-based en el PDF}, leído del número impreso en la cabecera o el pie
+    de cada página. Una página sin número se asigna solo si sus vecinas numeradas tienen el mismo
+    desfase (misma tirada sin láminas intercaladas); si no, queda fuera y se avisa al pedirla."""
+    desfase = {}
+    for i in range(len(doc)):
+        lineas = [l.strip() for l in doc[i].get_text().splitlines() if l.strip()]
+        nums = {int(l) - i for l in lineas[:3] + lineas[-2:] if re.fullmatch(r"\d{1,3}", l)}
+        if len(nums) == 1:
+            desfase[i] = nums.pop()
+    numeradas = sorted(desfase)
+    for a, b in zip(numeradas, numeradas[1:]):
+        if desfase[a] == desfase[b]:
+            for i in range(a + 1, b):
+                desfase[i] = desfase[a]
+    return {i + d: i for i, d in desfase.items()}
+
+
 def extract_species_from_redbook_pdf(by_norm):
     """Extrae especies vasculares de flora.json citadas explícitamente en cada ficha del Libro Rojo (2010)."""
     eco_sp = {}
@@ -307,18 +362,34 @@ def extract_species_from_redbook_pdf(by_norm):
         return eco_sp
 
     doc = pymupdf.open(PDF_ECO)
-    n_pages = len(doc)
-    for eco_name, ranges in ECO_PDF_PRINTED_PAGES.items():
+    indice = indice_paginas_impresas(doc)
+    pedidas = {p for rs in ECO_PDF_PRINTED_PAGES.values() for a, b in rs for p in range(a, b + 1)}
+    pedidas |= {p for segs in ECO_PDF_SEGMENTOS_CAP1.values() for a, b, _, _ in segs for p in range(a, b + 1)}
+    faltan = sorted(pedidas - set(indice))
+    if faltan:
+        raise ValueError(f"Libro Rojo de Ecosistemas: no se localizan en el PDF las páginas impresas {faltan}")
+
+    def texto(p0, p1):
+        t = " ".join(doc[indice[p]].get_text() for p in range(p0, p1 + 1)).replace("\xad", "")   # guion blando
+        return re.sub(r"\s+", " ", re.sub(r"-\s*\n\s*", "", t))
+
+    def especies(txt, found):
+        for m in BINOMIAL_RX.finditer(txt):
+            sp_id = by_norm.get(f"{m.group(1).lower()} {m.group(2).lower()}")
+            if sp_id:
+                found.add(sp_id)
+
+    for eco_name in ECO_PDF_PRINTED_PAGES.keys() | ECO_PDF_SEGMENTOS_CAP1.keys():
         found = set()
-        for p_start, p_end in ranges:
-            idx0 = max(0, p_start - 2)
-            idx1 = min(n_pages - 1, p_end - 2)
-            for pi in range(idx0, idx1 + 1):
-                txt = re.sub(r"-\s*\n\s*", "", doc[pi].get_text())
-                for m in BINOMIAL_RX.finditer(txt):
-                    sp_id = by_norm.get(f"{m.group(1).lower()} {m.group(2).lower()}")
-                    if sp_id:
-                        found.add(sp_id)
+        for p_start, p_end in ECO_PDF_PRINTED_PAGES.get(eco_name, []):
+            especies(texto(p_start, p_end), found)
+        for p_start, p_end, ini, fin in ECO_PDF_SEGMENTOS_CAP1.get(eco_name, []):
+            t = texto(p_start, p_end)
+            i = t.find(ini)
+            j = t.find(fin, i + len(ini)) if fin else len(t)
+            if i < 0 or j < 0:
+                raise ValueError(f"Libro Rojo de Ecosistemas, {eco_name}: no se encuentra «{ini if i < 0 else fin}» en pp. {p_start}–{p_end}")
+            especies(t[i:j], found)
         if found:
             eco_sp[eco_name] = found
     doc.close()
