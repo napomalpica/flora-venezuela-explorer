@@ -694,5 +694,15 @@ export async function evidenceFromReport(rep, { disabledWorks = new Set(), inclu
     }
   }
   rep.proj = { states: partial, byState, ids: projected, includeNoAlt, conRespaldo };
+  // Aporte propio de la bibliografía: especies que una obra sin localidad sitúa en un estado del
+  // área donde el Nuevo Catálogo NO las registra («cat» de evidencia.json). Se separan las que son
+  // presencia (estado cubierto por completo: regt/rev) de las potenciales (regp/revp).
+  const catEn = (sp, sts) => (ev.raw.species[String(sp)]?.cat || []).some((s) => sts.includes(s));
+  const soloBiblio = { area: new Set(), pot: new Set() };
+  for (const [sp, r] of out) {
+    if ((r.keys.has("regt") || r.keys.has("rev")) && !catEn(sp, rep.fullStates)) soloBiblio.area.add(sp);
+    if ((r.keys.has("regp") || r.keys.has("revp")) && !catEn(sp, partial)) soloBiblio.pot.add(sp);
+  }
+  rep.soloBiblio = soloBiblio;
   return out;
 }

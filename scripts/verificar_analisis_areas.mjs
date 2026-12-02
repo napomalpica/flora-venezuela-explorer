@@ -18,6 +18,7 @@
 //   ID  Coherencia de ids: cada derivado lleva el flora_hash de flora.json.
 //   R6  Bibliografía regional sin localidad: estado de la especie en la obra + altitud de la especie;
 //       presencia (regt) solo en estados cubiertos por completo, potencial (regp) en el resto.
+//   R7  Aporte propio de la bibliografía: citada en un estado del área donde el Catálogo no la registra.
 //   ZO  celdas.json y areas_gps.json llevan el orden de zonas_regionales.geojson (zonas_ids).
 //   R4  GPS: en polígonos dibujados/subidos, las especies con GPS son exactamente las que
 //       tienen algún punto dentro del polígono (recálculo con Turf).
@@ -126,6 +127,17 @@ async function runCase(name, items, recorte = {}, { enableRev = false } = {}) {
     if (exp.size || got.size) check(eqSet(exp, got), `R3 ${k}: ${got.size} = potenciales de sus obras sin otra presencia (${exp.size})`);
     const clashB = [...got].filter((id) => [...m.get(id).keys].some((x) => presence.has(x)));
     if (got.size) check(clashB.length === 0, `R3 ${k}: ninguna especie potencial tiene evidencia de presencia (${clashB.length})`);
+  }
+  // R7: aporte propio de la bibliografía = especies con regt/rev (o regp/revp) cuyo «cat» no
+  // incluye ningún estado completo (o parcial) del área. Recálculo independiente desde RAW.
+  {
+    const parc = rep.states.map((x) => x.s).filter((x) => !rep.fullStates.includes(x));
+    const catEn = (id, sts) => (RAW[String(id)]?.cat || []).some((x) => sts.includes(x));
+    const has = (id, ks) => ks.some((k) => m.get(id).keys.has(k));
+    const expA = new Set(ids.filter((id) => has(id, ["regt", "rev"]) && !catEn(id, rep.fullStates)));
+    const expP = new Set(ids.filter((id) => has(id, ["regp", "revp"]) && !catEn(id, parc)));
+    check(eqSet(expA, rep.soloBiblio.area) && eqSet(expP, rep.soloBiblio.pot),
+      `R7 aporte propio de la bibliografía: ${rep.soloBiblio.area.size} documentadas + ${rep.soloBiblio.pot.size} potenciales = recálculo (${expA.size} + ${expP.size})`);
   }
   // R6: bibliografía regional sin localidad (regt, con desglose por especie): estado de la especie
   // en la obra ∩ estados del área permitidos, y altitud de la especie compatible con la del área.
