@@ -375,8 +375,9 @@ def extract_species_from_redbook_pdf(by_norm):
 def extract_species_from_regionales(valid_ids, by_norm, by_powo):
     """Extrae especies confirmadas en catálogo base desde inventarios regionales especializados."""
     eco_sp = {}
+    por_obra = {}   # {formación: {obra: set(especies)}}: cada inventario por separado, para citarlo
     if not REGIONALES_DIR.exists():
-        return eco_sp
+        return eco_sp, por_obra
 
     obras_usadas = 0
     for obra_id, eco_list in REGIONAL_TO_ECO.items():
@@ -397,10 +398,11 @@ def extract_species_from_regionales(valid_ids, by_norm, by_powo):
             obras_usadas += 1
             for eco_name in eco_list:
                 eco_sp.setdefault(eco_name, set()).update(sp_ids)
+                por_obra.setdefault(eco_name, {})[obra_id] = sp_ids
 
     total_unique = len({sid for s in eco_sp.values() for sid in s})
     print(f"  Inventarios regionales especializados ({obras_usadas} obras): {total_unique:,} especies únicas")
-    return eco_sp
+    return eco_sp, por_obra
 
 
 def main():
@@ -440,7 +442,7 @@ def main():
     valid_ids, by_norm, by_powo = load_species_lookup(FLORA_JSON)
     occ_by_sp = collect_occurrence_points(by_norm)
     book_eco_sp = extract_species_from_redbook_pdf(by_norm)
-    reg_eco_sp = extract_species_from_regionales(valid_ids, by_norm, by_powo)
+    reg_eco_sp, reg_por_obra = extract_species_from_regionales(valid_ids, by_norm, by_powo)
 
     print("3. Ejecutando cruce espacial punto-en-polígono (GBIF + PteridoPortal)...")
     gps_by_sp = {}
@@ -520,6 +522,11 @@ def main():
             "alias": {k: v for k, v in FV_CANONICAL_MAP.items() if k != v},
         },
         "ecosistemas": ecosistemas_meta,
+        # Fuentes bibliográficas COMPLETAS por formación, cada una por separado (sin descontar el GPS):
+        #   libroRojo: especies que el Libro Rojo de los Ecosistemas nombra al describir la formación
+        #   inventarios: {obra regional hecha en esa formación (REGIONAL_TO_ECO): especies}
+        "libroRojo": {n: sorted(book_eco_sp.get(n, ())) for n in eco_names_sorted if book_eco_sp.get(n)},
+        "inventarios": {n: {o: sorted(ids) for o, ids in sorted(reg_por_obra[n].items())} for n in eco_names_sorted if reg_por_obra.get(n)},
         "speciesEco": species_eco_rows,
     }
 

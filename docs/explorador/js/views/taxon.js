@@ -2,7 +2,7 @@
 // distribución global WCVP, conservación, ecología, bibliografía y sinónimos.
 import { DB, loadJSON, getEvidence, getWcvp, getFichas, getObras, getEcoFlora, getGpsPoints, getPdfCitas, getConservacion } from "../store.js";
 import { evidenceDef, orderedKeys } from "../evidence.js";
-import { STATES, CONS, BASEMAPS, EVIDENCE, REFS, refFull, STATE_LIST_KEYS, EVIDENCE_BY_KEY, refName, refIn } from "../config.js";
+import { STATES, CONS, BASEMAPS, EVIDENCE, REFS, refFull, STATE_LIST_KEYS, EVIDENCE_BY_KEY, refName, refIn, refCite } from "../config.js";
 import { $, $$, esc, fmt, sciName, consBadge, evBadge, toast, ICONS } from "../ui.js";
 
 let miniMap = null;
@@ -153,7 +153,7 @@ export async function render(root, { args }) {
 
       <section id="sec-ecologia" class="t-sec">
         <h2>Ecología</h2>
-        ${ecologyBlock(sp, F, eco)}
+        ${ecologyBlock(sp, F, eco, obras)}
       </section>
 
       <section id="sec-bibliografia" class="t-sec">
@@ -431,13 +431,20 @@ function globalDist(W, areas) {
     <p class="cite">${esc(REFS.wcvp.completa)} Regiones del esquema geográfico TDWG, nivel 3 (${esc(refIn("tdwg"))}), con sus nombres en español.</p>`;
 }
 
-function ecologyBlock(sp, F, eco) {
+function ecologyBlock(sp, F, eco, obras) {
   const parts = [];
   const ecoGps = (F.ecos_gps || []).map((e) => (typeof e === "string" ? e : e.name));
-  const ecoRow = eco?._bySp.get(sp.id);
-  const ecoBib = ecoRow ? ecoRow.b.map((i) => eco.ecosistemas[i]?.name).filter(Boolean) : [];
+  // Bibliografía por formación, cada fuente con su nombre (ecosistemas_flora.json → libroRojo, inventarios)
+  const ecoBib = [];
+  const nombres = new Set([...(eco?.libroRojo ? Object.keys(eco.libroRojo) : []), ...(eco?.inventarios ? Object.keys(eco.inventarios) : [])]);
+  for (const n of [...nombres].sort((a, b) => a.localeCompare(b, "es"))) {
+    const fuentes = [];
+    if ((eco.libroRojo?.[n] || []).includes(sp.id)) fuentes.push(`Libro Rojo de los Ecosistemas (${refIn("ecosistemas")}; ${refIn("ecoFichas")})`);
+    for (const [o, ids] of Object.entries(eco.inventarios?.[n] || {})) if (ids.includes(sp.id)) fuentes.push(obras?.get(o)?.cita_corta || o);
+    if (fuentes.length) ecoBib.push({ n, fuentes });
+  }
   if (ecoGps.length) parts.push(`<h3>Formaciones vegetales donde hay registros con coordenadas</h3><ul class="tags">${ecoGps.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>`);
-  if (ecoBib.length) parts.push(`<h3>Otras formaciones vegetales donde la cita la bibliografía</h3><ul class="tags tags-alt">${ecoBib.map((n) => `<li>${esc(n)}</li>`).join("")}</ul><p class="muted small">La especie aparece nombrada en la descripción de la formación en el ${esc(refName("libroRojoEco"))} o en un inventario hecho en ella. No se repiten las formaciones de la lista anterior.</p>`);
+  if (ecoBib.length) parts.push(`<h3>Formaciones vegetales donde la cita la bibliografía</h3><ul class="dist-list">${ecoBib.map(({ n, fuentes }) => `<li><strong>${esc(n)}:</strong> ${esc(fuentes.join("; "))}</li>`).join("")}</ul><p class="muted small">«Libro Rojo de los Ecosistemas»: la especie aparece nombrada al describir la formación (descripción general o ficha) en el ${esc(refName("libroRojoEco"))}. Las demás son inventarios regionales hechos en esa formación.</p>`);
   if ((F.ups_gps || []).length) parts.push(`<h3>Unidades de paisaje donde hay registros con coordenadas</h3><ul class="tags">${F.ups_gps.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>`);
   return parts.length ? parts.join("") + `<p class="cite">Formaciones vegetales: ${esc(REFS.ecosistemas.completa)} ${esc(REFS.ecoFichas.completa)}</p>` : `<p class="muted">Sin asignación a formaciones vegetales ni unidades de paisaje.</p>`;
 }

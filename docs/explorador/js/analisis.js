@@ -21,7 +21,7 @@
 //
 // Requiere turf (vendor/turf.min.js).
 // =============================================================================
-import { DB, loadJSON, getEvidence, getGpsPoints, getObras, newRecord, addWork } from "./store.js";
+import { DB, loadJSON, getEvidence, getGpsPoints, getObras, getEcoFlora, newRecord, addWork } from "./store.js";
 import { PORTAL, STATE_LIST_KEYS, PRESENCE_KEYS, STATE_CONFIRM_KEYS } from "./config.js";
 
 export const FULL_COVER_PCT = 98;
@@ -720,6 +720,16 @@ export async function evidenceFromReport(rep, { disabledWorks = new Set(), inclu
   for (const w of rep.works) {
     if (disabledWorks.has(w.id)) continue;
     for (const sp of w.ids) addWork(rec(sp), w.type, w.id);
+  }
+  // Nivel 2b: si la zona son formaciones vegetales, las especies que el Libro Rojo de los
+  // Ecosistemas nombra al describirlas (config.js → «lre»; ecosistemas_flora.json → libroRojo).
+  const items = rep.sel?.items || [];
+  if (items.length && items.every((it) => it.tipo === "formacion")) {
+    const eco = await getEcoFlora();
+    for (const it of items) {
+      const canon = eco.meta.alias?.[it.nombre] || it.nombre;
+      for (const sp of eco.libroRojo?.[canon] || []) rec(sp).keys.add("lre");
+    }
   }
   // Nivel 3: estados cubiertos ≥ 98 % (sin recorte altitudinal)
   for (const st of rep.fullStates) {

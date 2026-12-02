@@ -111,6 +111,11 @@ button { font-family: inherit; }
 .bars.clickable li { cursor: pointer; }
 .bars.clickable li:hover { background: #f4f8ea; }
 .bars li.on { background: #eaf2d6; box-shadow: inset 3px 0 0 var(--green-d); }
+.bars .chk-box { display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; margin-right: 6px; border: 1.5px solid #9a9a8c; border-radius: 3px; font-size: 11px; line-height: 1; color: #fff; vertical-align: -2px; flex: none; }
+.bars li.on .chk-box { background: var(--green-d); border-color: var(--green-d); }
+.bars.checks li:not(.on) .bar-fill { opacity: .35; }
+.bars .bar-works { display: block; font-size: 11px; color: var(--muted); margin-top: 1px; }
+.tag-base { font-style: normal; font-size: 10px; background: #e5eef8; color: #2f5f93; border-radius: 6px; padding: 0 5px; margin-left: 3px; }
 .bar-label { font-size: 12.5px; display: flex; align-items: center; min-width: 0; }
 .bar-label > span:not(.sw), .bar-label a { overflow: hidden; text-overflow: ellipsis; }
 .bar-track { height: 10px; background: #f0f0ea; border-radius: 2px; overflow: hidden; }
@@ -611,3 +616,19 @@ body[data-route="mapa"] { overflow: hidden; }
 .ana-menu .ter-alt label { display: inline-flex; flex-direction: row; align-items: center; gap: 6px; }
 .multi-eval p { margin: 0 0 4px; }
 .multi-eval ul { margin: 2px 0 6px; padding-left: 18px; font-size: 12.5px; }
+
+/* Selector de formaciones vegetales (menú de la capa) */
+.eco-sel { padding: 10px 16px 16px; border-top: 1px solid #e6e6df; }
+.eco-sel h4 { margin: 4px 0 8px; font-size: 14px; }
+.eco-sel .seg { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+.eco-sel .seg button { border: 1px solid #c9c9bd; background: #fff; border-radius: 12px; padding: 2px 10px; font-size: 12px; cursor: pointer; }
+.eco-sel .seg button.on { background: var(--green-d); border-color: var(--green-d); color: #fff; }
+.eco-list { list-style: none; margin: 0; padding: 0; }
+.eco-list li { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 6px; padding: 3px 0; font-size: 12.5px; }
+.eco-list li.off .eco-go { color: var(--muted); }
+.eco-list label { display: flex; align-items: center; gap: 4px; cursor: pointer; }
+.eco-list .sq { width: 13px; height: 13px; border-radius: 2px; display: inline-block; border: 1px solid rgba(0,0,0,.15); }
+.eco-list .eco-go { text-align: left; }
+.eco-list .eco-cat { font-size: 10px; border-radius: 6px; padding: 0 5px; }
+.eco-list .eco-only { font-size: 11px; }
+.lg-eco { max-height: 220px; overflow: auto; }

@@ -44,13 +44,13 @@ export function evBadge(def, extra = "", title = "") {
 }
 
 /** Barras horizontales. rows: [{label, value, color, key, sub}] */
-export function barList(rows, { total = null, clickable = false, active = null, max = null } = {}) {
+export function barList(rows, { total = null, clickable = false, active = null, max = null, check = false } = {}) {
   const mx = max ?? Math.max(1, ...rows.map((r) => r.value));
-  return `<ul class="bars${clickable ? " clickable" : ""}">${rows.map((r) => {
+  return `<ul class="bars${clickable ? " clickable" : ""}${check ? " checks" : ""}">${rows.map((r) => {
     const w = Math.max(0.5, (r.value / mx) * 100);
     const on = active && active.has(r.key);
     return `<li${clickable ? ` data-key="${esc(r.key)}" role="button" tabindex="0" aria-pressed="${on ? "true" : "false"}"` : ""} class="${on ? "on" : ""}">
-      <div class="bar-label"><span class="sw" style="background:${r.color || "#97bd3d"}"></span>${r.labelHtml || esc(r.label)}</div>
+      <div class="bar-label">${check ? `<span class="chk-box" aria-hidden="true">${on ? "✓" : ""}</span>` : ""}<span class="sw" style="background:${r.color || "#97bd3d"}"></span>${r.labelHtml || esc(r.label)}</div>
       <div class="bar-track"><div class="bar-fill" style="width:${w}%;background:${r.color || "#97bd3d"}"></div></div>
       <div class="bar-val">${fmt(r.value)}${r.unit ? ` <span class="bar-unit">${esc(r.unit)}</span>` : ""}${total ? `<small>${pct(r.value, total)}</small>` : ""}${r.sub ? `<small>${r.sub}</small>` : ""}</div>
     </li>`;

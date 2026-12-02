@@ -21,6 +21,8 @@
 //   R7  Aporte propio de la bibliografía: citada en un estado del área donde el Catálogo no la registra.
 //   R8  Formaciones: altitud de la bibliografía (formaciones_alt.json) o, si no la hay, sin bordes < BORDE_FORMACION_PCT %.
 //   R9  Superficie fuera de la capa de estados: solo la real (mar, otro país), no las rendijas de las celdas simplificadas.
+//   R10 Libro Rojo de los Ecosistemas («lre»): en una formación, exactamente las especies que nombra
+//       al describirla (ecosistemas_flora.json → libroRojo); fuera de las formaciones, ninguna.
 //   ZO  celdas.json y areas_gps.json llevan el orden de zonas_regionales.geojson (zonas_ids).
 //   R4  GPS: en polígonos dibujados/subidos, las especies con GPS son exactamente las que
 //       tienen algún punto dentro del polígono (recálculo con Turf).
@@ -272,6 +274,18 @@ await runCase("Nueva Esparta por polígono dibujado (≥ 98 %)", [box(-64.5, 10.
     while (i < j && bs[i].area / tot * 100 < ana.BORDE_FORMACION_PCT) i++;
     while (j > i && bs[j].area / tot * 100 < ana.BORDE_FORMACION_PCT) j--;
     check(r.rep.demMin === bs[i].a0 && r.rep.demMax === bs[j].a1, `R8 ${sinLit}: ${r.rep.demMin}–${r.rep.demMax} m = recálculo ${bs[i].a0}–${bs[j].a1} m`); }
+  // R10: Libro Rojo de los Ecosistemas («lre») por formación
+  { const ECO = JSON.parse(fs.readFileSync(path.join(REPO, "docs", "data", "ecosistemas_flora.json"), "utf8"));
+    for (const nombre of ["Bosques deciduos", "Arbustales y herbazales parameros"]) {
+      const fi = C.formaciones.indexOf(nombre);
+      const r = await runCase(`Formación «${nombre}» (Libro Rojo de los Ecosistemas)`, [{ tipo: "formacion", id: String(fi), nombre }]);
+      const exp = new Set(ECO.libroRojo[nombre] || []);
+      const got = new Set([...r.m.keys()].filter((id) => r.m.get(id).keys.has("lre")));
+      check(exp.size > 0 && eqSet(exp, got), `R10 ${nombre}: ${got.size} especies «lre» = libroRojo (${exp.size})`);
+      check([...got].every((id) => !r.m.get(id).keys.has("pot")), `R10 ${nombre}: ninguna especie del Libro Rojo queda como potencial`);
+    }
+    const est = await runCase("Mérida (no es formación: sin «lre»)", [{ tipo: "estado", id: "ME" }]);
+    check(![...est.m.values()].some((x) => x.keys.has("lre")), "R10 un estado no recibe «lre»"); }
   // R8c: si el usuario fija la altitud, manda la suya
   const fh = C.formaciones.indexOf("Herbazales tepuyanos");
   const r2 = await runCase("Herbazales tepuyanos con altitud fijada por el usuario (0–3.000 m)", [{ tipo: "formacion", id: String(fh), nombre: "Herbazales tepuyanos" }], { alt: [0, 3000] });

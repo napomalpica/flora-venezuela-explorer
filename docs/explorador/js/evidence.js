@@ -61,14 +61,11 @@ const RESOLVERS = {
     const [g, eco] = await Promise.all([getAreasGps(), getEcoFlora()]);
     const out = new Map();
     addGps(out, g.ecosistemas?.[area.id]);
-    const ecoIdx = eco.ecosistemas.findIndex((e) => e.name === area.name);
-    if (ecoIdx >= 0) {
-      for (const [sp, , b] of eco.speciesEco) {
-        if (b.includes(ecoIdx)) {
-          if (!out.has(sp)) out.set(sp, rec());
-          out.get(sp).keys.add("ecob");
-        }
-      }
+    // Especies que el Libro Rojo de los Ecosistemas nombra al describir la formación (config.js → lre)
+    const canon = eco.meta.alias?.[area.name] || area.name;
+    for (const sp of eco.libroRojo?.[canon] || []) {
+      if (!out.has(sp)) out.set(sp, rec());
+      out.get(sp).keys.add("lre");
     }
     return out;
   },
