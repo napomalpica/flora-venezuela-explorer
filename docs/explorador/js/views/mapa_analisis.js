@@ -5,7 +5,7 @@
 // =============================================================================
 import { STATES, CONS, CITAS, AREA_SUMMARY, refFull, refName, refCite } from "../config.js";
 import { DB } from "../store.js";
-import { analyzeSelection, selectionSummary, territoryCatalog, getCeldas, TERRITORY_TYPES, readUploadedFile, normalizeUpload, FULL_COVER_PCT, ALT_BAND_M, BORDE_FORMACION_PCT } from "../analisis.js";
+import { analyzeSelection, selectionSummary, territoryCatalog, getCeldas, TERRITORY_TYPES, citaPagina, readUploadedFile, normalizeUpload, FULL_COVER_PCT, ALT_BAND_M, BORDE_FORMACION_PCT } from "../analisis.js";
 import { evidenceDef, presenceClass } from "../evidence.js";
 import { $, $$, esc, fmt, widget, toast, downloadCSV, slug, ICONS } from "../ui.js";
 
@@ -416,19 +416,28 @@ export function createAnalyzer(ctx) {
     return C.join(" · ");
   }
   // Altitud de una formación (analisis.js → bordesFormacion). Texto plano: se escapa al usarlo.
-  const citaPag = (b) => /\)$/.test(b.cita) ? b.cita.replace(/\)$/, `, p. ${b.pagina})`) : `${b.cita}, p. ${b.pagina}`;   // «Huber (1988, p. 45)»
+  const citaPag = (b) => citaPagina(b.cita, b.pagina);
+  const rangoTxt = (b) => b.hi == null ? `por encima de ${fmt(b.lo)} m` : `entre ${fmt(b.lo)} y ${fmt(b.hi)} m`;   // hi = null: sin techo
   function bordeCorto(b) {
-    return `${b.name} entre ${fmt(b.lo)} y ${fmt(b.hi)} m (${b.modo === "bibliografia" ? `según ${citaPag(b)}` : "sin los bordes del mapa"})`;
+    return `${b.name} ${rangoTxt(b)} (${b.modo === "bibliografia" ? `según ${citaPag(b)}` : "sin los bordes del mapa"})`;
   }
   // Explicación en lenguaje llano de lo que se deja fuera
   function bordeExplica(b, rep) {
     const nombre = b.name.toLowerCase();
     const km2 = fmt(Math.max(1, Math.round(b.omitidoM2 / 1e6)));
-    const tramos = [b.demLo < b.lo ? `por debajo de ${fmt(b.lo)} m` : "", b.demHi > b.hi ? `por encima de ${fmt(b.hi)} m` : ""].filter(Boolean).join(" y ");
+    const art = /as$/.test(b.name.split(" ")[0]) ? "las" : "los";   // «las sabanas abiertas», «los bosques nublados»
+    // Con rango de la bibliografía, los tramos omitidos se nombran por las franjas que quedan (keptLo/keptHi)
+    const lo = b.keptLo ?? b.lo, hi = b.keptHi === undefined ? b.hi : (b.hi == null ? null : Math.min(b.keptHi, 5000));
+    const tramos = [b.demLo < lo ? `por debajo de ${fmt(lo)} m` : "", hi != null && b.demHi > hi ? `por encima de ${fmt(hi)} m` : ""].filter(Boolean).join(" y ");
     const fuera = b.omitidoM2 > 0;
     if (b.modo === "bibliografia") {
-      const terreno = rep ? ` En esta zona, el terreno de la formación dentro de ese rango va de ${fmt(rep.demMin)} a ${fmt(rep.demMax)} m.` : "";
-      return `Según ${citaPag(b)}, los ${nombre} crecen entre ${fmt(b.lo)} y ${fmt(b.hi)} m de altitud.${terreno}${fuera ? ` El mapa de formaciones marca ${km2} km² de ${nombre} ${tramos}: se dejan fuera porque probablemente son errores del mapa.` : ""} Si quieres incluirlos, cambia la altitud en «Afinar».`;
+      // Las celdas van en franjas de 200 m: si una franja cruza un límite del libro, entra entera.
+      const sobra = rep && (rep.demMin < b.lo || (b.hi != null && rep.demMax > b.hi));
+      const igual = rep && rep.demMin === b.lo && rep.demMax === b.hi;
+      const terreno = !rep || igual ? ""
+        : sobra ? ` Como el mapa de altitud va en franjas de ${fmt(ALT_BAND_M)} m, se analizan las que tocan ese rango: de ${fmt(rep.demMin)} a ${fmt(rep.demMax)} m.`
+        : ` En esta zona, el terreno de la formación dentro de ese rango va de ${fmt(rep.demMin)} a ${fmt(rep.demMax)} m.`;
+      return `Según ${citaPag(b)}, ${art} ${nombre} crecen ${rangoTxt(b)} de altitud.${terreno}${fuera ? ` El mapa de formaciones marca ${km2} km² de ${nombre} ${tramos}: se dejan fuera porque quedan fuera del rango que da la bibliografía. Si quieres incluirlos, cambia la altitud en «Afinar».` : ""}`;
     }
     return `Se dejan fuera ${km2} km² que el mapa marca como ${nombre} ${tramos}: son menos del ${BORDE_FORMACION_PCT} % de la formación y probablemente errores del mapa. Si quieres incluirlos, cambia la altitud en «Afinar».`;
   }

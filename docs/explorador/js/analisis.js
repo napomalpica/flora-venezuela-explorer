@@ -410,6 +410,12 @@ export async function selectionSummary(items) {
   };
 }
 
+/** «Huber (1988, p. 45)», «Oliveira-Miranda et al. (2010, pp. 131–132)»: cita con su página. */
+export function citaPagina(cita, pagina) {
+  const p = /[–,-]/.test(pagina) ? `pp. ${pagina}` : `p. ${pagina}`;
+  return /\)$/.test(cita) ? cita.replace(/\)$/, `, ${p})`) : `${cita}, ${p}`;
+}
+
 /** Por formación: rango de altitud que se analiza y superficie que se deja fuera.
  *  - Si la bibliografía da el rango de la formación (data/formaciones_alt.json, con cita y
  *    página), se usa ese: quedan las franjas de 200 m que lo tocan (modo «bibliografia»).
@@ -434,9 +440,13 @@ function bordesFormacion(cells, C, altLit = {}) {
     const demLo = bandas[0].a0, demHi = bandas[bandas.length - 1].a1;
     const lit = altLit[C.formaciones[e]];
     if (lit) {
-      const dentro = (a0, a1) => a1 > lit.alt_min && a0 < lit.alt_max;
+      // alt_max = null: el libro solo da el límite inferior (sin techo)
+      const dentro = (a0, a1) => a1 > lit.alt_min && (lit.alt_max == null || a0 < lit.alt_max);
       const omitidoM2 = bandas.filter((b) => !dentro(b.a0, b.a1)).reduce((x, b) => x + b.area, 0);
-      out.set(e, { modo: "bibliografia", lo: lit.alt_min, hi: lit.alt_max, cita: lit.cita, pagina: lit.pagina, dentro, omitidoM2, totalM2: total, demLo, demHi });
+      // Límites de las franjas de 200 m que quedan (una franja que cruza el límite del libro entra entera)
+      const kept = bandas.filter((b) => dentro(b.a0, b.a1));
+      const keptLo = kept.length ? kept[0].a0 : null, keptHi = kept.length ? kept[kept.length - 1].a1 : null;
+      out.set(e, { modo: "bibliografia", lo: lit.alt_min, hi: lit.alt_max, cita: lit.cita, pagina: lit.pagina, dentro, omitidoM2, totalM2: total, demLo, demHi, keptLo, keptHi });
       continue;
     }
     const lo = bandas[i].a0, hi = bandas[j].a1;

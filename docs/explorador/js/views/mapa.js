@@ -8,6 +8,7 @@ import { resolveArea, countEvidence, evidenceDef, matchEvidence, orderedKeys, pr
 import { setQuery } from "../nav.js";
 import { $, $$, esc, fmt, pct, h, sciName, consBadge, evBadge, barList, stackBar, widget, pager, downloadCSV, slug, toast, ICONS } from "../ui.js";
 import { createAnalyzer } from "./mapa_analisis.js";
+import { citaPagina } from "../analisis.js";
 import { createRelief } from "./mapa_relieve.js";
 
 let AN = null;
@@ -568,7 +569,7 @@ function areaHeader() {
       // lo hay, el aproximado de procesar_ecosistemas.py, marcado como tal.
       const lit = S.formAlt?.[a.name];
       lines.push(lit
-        ? `Altitud según la bibliografía: ${fmt(lit.alt_min)}–${fmt(lit.alt_max)} m (${esc(/\)$/.test(lit.cita) ? lit.cita.replace(/\)$/, `, p. ${lit.pagina})`) : `${lit.cita}, p. ${lit.pagina}`)})`
+        ? `Altitud según la bibliografía: ${lit.alt_max == null ? `desde ${fmt(lit.alt_min)} m (sin límite superior en la fuente)` : `${fmt(lit.alt_min)}–${fmt(lit.alt_max)} m`} (${esc(citaPagina(lit.cita, lit.pagina))})`
         : `Altitud de referencia aproximada: ${fmt(e.altMinBook)}–${fmt(e.altMaxBook)} m (sin página verificada)`);
     } else lines.push("Sin categoría de riesgo asignada en la fuente.");
     lines.push(`Fuente: ${esc(S.ecoFlora.meta.source)}`);
