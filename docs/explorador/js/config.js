@@ -362,6 +362,20 @@ export const AREA_SUMMARY = [
   { id: "potencialBiblio", keys: ["regp", "revp"], color: "#d9b8a8", label: "Especies potenciales según bibliografía regional sin localidad en el área (no es presencia)" },
 ];
 
+// Grandes tipos de vegetación para la descripción de un área (perfil.js), según la clasificación de
+// las formaciones vegetales de Huber & Oliveira-Miranda (2010, pp. 44–53): 1–4 bosques, 5–7
+// arbustales (incluye los parameros, 5b), 8 herbazales (incluye las sabanas, 8a–b), 11 áreas
+// intervenidas y 12 cuerpos de agua. Cada formación de la capa entra en el primer grupo cuyo
+// patrón casa con su nombre.
+export const GRUPOS_FORMACION = [
+  { id: "bosques", label: "bosques", art: "los", test: /^Bosques/ },
+  { id: "arbustales", label: "arbustales", art: "los", test: /^Arbustales/ },
+  { id: "herbazales", label: "sabanas y otros herbazales", art: "las", test: /^(Sabanas|Herbazales)/ },
+  { id: "intervenidas", label: "áreas intervenidas", art: "las", test: /^Áreas intervenidas/,
+    nota: "terreno donde ya no se reconoce la vegetación original: cultivos, pastos, plantaciones forestales, minas, industrias y ciudades", pagina: "53" },
+  { id: "agua", label: "cuerpos de agua", art: "los", test: /^Cuerpos de agua/ },
+];
+
 // Paleta para fuentes nacionales (meta.fuentes de flora.json). Se asigna por
 // nombre; las fuentes nuevas que aparezcan en los datos reciben un color de la
 // paleta de reserva, sin tocar código.

@@ -410,6 +410,44 @@ export async function selectionSummary(items) {
   };
 }
 
+/** Perfil del territorio a partir de sus celdas (estado × unidad de paisaje × franja de 200 m ×
+ *  formación, superficies exactas): regiones y unidades de paisaje (Huber & Oliveira-Miranda 2010),
+ *  formaciones vegetales y franjas de altitud. Lo usan la descripción del área (perfil.js) y el
+ *  informe de las zonas analizadas (rep.perfil). Mismo cálculo en ambos: R11 lo comprueba. */
+async function perfilDeCeldas(cells, C) {
+  const upRegion = new Map();
+  (await getAltitudeLayer()).gj.features.forEach((f) => upRegion.set(f.properties.u, f.properties.r));
+  const up = new Map(), reg = new Map(), fo = new Map(), ban = new Map();
+  let a = 0, lo = Infinity, hi = -Infinity;
+  for (const [i, c] of cells) {
+    const [, u, a0, a1, e] = C.celdas[i];
+    const m2 = c.area;
+    a += m2;
+    lo = Math.min(lo, a0); hi = Math.max(hi, a1 >= 9999 ? 5000 : a1);
+    if (u) { up.set(u, (up.get(u) || 0) + m2); const r = upRegion.get(u); if (r) reg.set(r, (reg.get(r) || 0) + m2); }
+    fo.set(e, (fo.get(e) || 0) + m2);
+    const kb = `${a0}|${a1}`;
+    ban.set(kb, { a0, a1: a1 >= 9999 ? 5000 : a1, m2: (ban.get(kb)?.m2 || 0) + m2 });
+  }
+  const pct = (m2) => (a ? (m2 / a) * 100 : 0);
+  const lista = (m, extra = () => ({})) => [...m].map(([name, m2]) => ({ name, m2, pct: pct(m2), ...extra(name) })).sort((x, y) => y.m2 - x.m2);
+  return {
+    areaM2: a,
+    alt: isFinite(lo) ? [lo, hi] : null,
+    regiones: lista(reg),
+    ups: lista(up, (n) => ({ region: upRegion.get(n) || "" })),
+    formaciones: [...fo].map(([e, m2]) => ({ idx: e, name: e >= 0 ? C.formaciones[e] : "Sin formación asignada", m2, pct: pct(m2) })).sort((x, y) => y.m2 - x.m2),
+    bandas: [...ban.values()].sort((x, y) => x.a0 - y.a0).map((b) => ({ ...b, pct: pct(b.m2) })),
+  };
+}
+
+/** Perfil de uno o varios territorios de la capa (estado, área protegida, cuenca, formación…). */
+export async function perfilTerritorio(items) {
+  const { C } = await getCeldas();
+  const { cells, outsideM2 } = await collectCells(items);
+  return { ...(await perfilDeCeldas(cells, C)), outsideM2 };
+}
+
 /** «Huber (1988, p. 45)», «Oliveira-Miranda et al. (2010, pp. 131–132)»: cita con su página. */
 export function citaPagina(cita, pagina) {
   const p = /[–,-]/.test(pagina) ? `pp. ${pagina}` : `p. ${pagina}`;
@@ -588,7 +626,8 @@ export async function analyzeSelection(sel, { onProgress = () => {} } = {}) {
     feature = toMultiPolygon(kept) || feature;
   }
   const bbox = t.bbox(feature);
-  return { sel, feature, bbox, areaM2, outsideM2: anyCrop ? 0 : outsideM2, perimKm, demMin, demMax, states, ups, ecos, fullStates, gps, gpsLocalities: localities, hitFeatures, works, crop, overlap, nCells: cells.size };
+  const perfil = { ...(await perfilDeCeldas(cells, C)), outsideM2: anyCrop ? 0 : outsideM2 };
+  return { sel, feature, bbox, perfil, areaM2, outsideM2: anyCrop ? 0 : outsideM2, perimKm, demMin, demMax, states, ups, ecos, fullStates, gps, gpsLocalities: localities, hitFeatures, works, crop, overlap, nCells: cells.size };
 }
 
 // Obras de varios estados que NO desglosan por especie (todas sus especies llevan los mismos

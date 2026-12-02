@@ -8,6 +8,8 @@ import { resolveArea, countEvidence, evidenceDef, matchEvidence, orderedKeys, pr
 import { setQuery } from "../nav.js";
 import { $, $$, esc, fmt, pct, h, sciName, consBadge, evBadge, barList, stackBar, widget, pager, downloadCSV, slug, toast, ICONS } from "../ui.js";
 import { createAnalyzer } from "./mapa_analisis.js";
+import { perfilTerritorio } from "../analisis.js";
+import { perfilHTML } from "../perfil.js";
 import { createRelief } from "./mapa_relieve.js";
 
 let AN = null;
@@ -546,6 +548,7 @@ async function selectArea(area, { fly = true, fromUrl = false, keepSel = false }
   if (!fromUrl && !keepSel) { S.evSel = null; S.page = 1; S.listQ = ""; S.altLo = ""; S.altHi = ""; S.ecoSel = new Set(); S.chartScope = "all"; }
   $("#data-panel").innerHTML = `<div class="panel-loading"><div class="spinner"></div></div>`;
   S.evMap = await resolveArea(area);
+  S.perfil = await perfilDeArea(area).catch((err) => { console.warn("perfil del área:", err); return null; });
   if (tok !== S.token) return;
   // Fuentes activas: por defecto, config.js → DEFAULT_EV_KEYS (a escala nacional,
   // las fuentes nacionales srcN). Se quitan las que no tienen registros en esta área.
@@ -560,6 +563,15 @@ async function selectArea(area, { fly = true, fromUrl = false, keepSel = false }
   $("#map-hint").hidden = area.type !== "pais";
   writeQuery();
   renderPanel();
+}
+
+// Perfil del territorio (paisaje, vegetación, altitud) para la descripción del área (perfil.js).
+// Zona analizada: el del informe (respeta los recortes). Territorios de la capa: sus celdas.
+async function perfilDeArea(area) {
+  if (area.type === "custom") return area.report?.perfil || null;
+  const it = area.type === "estado" ? { tipo: "estado", id: area.id }
+    : area.type === "anp" || area.type === "cuencas" ? { tipo: area.type, id: String(area.id) } : null;
+  return it ? perfilTerritorio([it]) : null;
 }
 
 // ---------------------------------------------------------------------------
@@ -675,7 +687,10 @@ function renderPanel() {
   panel.innerHTML = areaHeader() + tabs + `<div class="panel-body" id="panel-body"></div>`;
   const body = $("#panel-body");
   const isCustom = S.area.type === "custom";
-  body.innerHTML = (isCustom && S.tab === "resumen" ? AN.kpiNarrative() : "")
+  const perfil = S.tab === "resumen" && S.perfil
+    ? perfilHTML(S.perfil, { nombre: formacionDeZona(S.area) || S.area.name, formacion: !!formacionDeZona(S.area), ecoInfo, especies: sel.map((id) => DB.byId.get(id)).filter(Boolean) }) : "";
+  body.innerHTML = (perfil ? widget("Paisaje, vegetación y flora", perfil, { info: "Descripción generada a partir de los datos: superficies exactas de las unidades de paisaje y de las formaciones vegetales (Huber & Oliveira-Miranda, 2010), franjas de altitud de 200 m del modelo de elevación, categoría de riesgo de cada formación (Libro Rojo de los Ecosistemas Terrestres de Venezuela) y especies del área con las fuentes marcadas." }) : "")
+    + (isCustom && S.tab === "resumen" ? AN.kpiNarrative() : "")
     + evidenceWidget(ev, base.length, sel.length, base)
     + (S.tab === "resumen" ? (isCustom ? AN.reportWidgets() : "") + summaryWidgets(scoped(sel), base) : speciesList(sel));
   bindPanel(panel, sel);
