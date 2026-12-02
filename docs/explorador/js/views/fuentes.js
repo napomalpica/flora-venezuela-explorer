@@ -43,7 +43,7 @@ export async function render(root) {
 
   root.innerHTML = `<div class="page prose-page">
     <header class="page-head"><h1>Fuentes y método</h1>
-      <p class="lead-sm">Este explorador reúne lo que se sabe sobre las plantas vasculares de Venezuela —helechos, gimnospermas y plantas con flor— a partir de catálogos, colecciones de herbario, inventarios publicados y listas rojas. Su regla principal es sencilla: <strong>cada dato conserva su origen</strong>. Ninguna fuente se mezcla con otra, de modo que cualquier cifra del sitio se puede rastrear hasta la obra o el registro que la sostiene.</p>
+      <p class="lead-sm">Este explorador reúne lo que se sabe sobre las plantas vasculares de Venezuela (helechos, licófitos, gimnospermas y plantas con flor) a partir de catálogos, colecciones de herbario, inventarios publicados y listas rojas. Su regla principal es sencilla: <strong>cada dato conserva su origen</strong>. Ninguna fuente se mezcla con otra, de modo que cualquier cifra del sitio se puede rastrear hasta la obra o el registro que la sostiene.</p>
       <div class="kpis-met">
         <div><b>${fmt(DB.species.length)}</b><span>especies aceptadas</span></div>
         <div><b>${fmt(nEnd)}</b><span>endémicas de Venezuela</span></div>
@@ -54,7 +54,7 @@ export async function render(root) {
     <nav class="toc">${toc.map(([id, l]) => `<a href="#" data-to="${id}">${l}</a>`).join("")}</nav>
 
     <section id="construccion"><h2>1. Cómo se construye</h2>
-      <p>El trabajo tiene cuatro pasos. Primero se reúnen las fuentes. Después se unifican los nombres científicos, porque una misma planta aparece con nombres distintos en obras de épocas diferentes. Luego cada fuente se convierte en una <em>evidencia</em> separada: «esta obra cita la especie en este estado», «este ejemplar se recolectó en estas coordenadas». Por último, esas evidencias alimentan el mapa, las fichas de especie y los informes de área.</p>
+      <p>El trabajo tiene cuatro pasos. Primero se reúnen las fuentes. Después se unifican los nombres científicos, porque una misma planta aparece con nombres distintos en obras de épocas diferentes. Luego cada registro se guarda junto con la fuente de la que procede, sin mezclarlo con los de otras fuentes. Por ejemplo: «el Nuevo Catálogo cita esta especie en Mérida» y «este ejemplar de herbario se recolectó en estas coordenadas» quedan como dos datos distintos. Por último, esos registros alimentan el mapa, las fichas de especie y los informes de área.</p>
       ${diagramaFlujo()}
     </section>
 
@@ -62,19 +62,21 @@ export async function render(root) {
       <p>La autoridad para los nombres es la <strong>${esc(refName("wcvp"))}</strong>, la lista mundial de plantas vasculares de los Jardines Botánicos de Kew, que también es la base de ${esc(refName("powo"))}. Cuando un nombre del Catálogo o de una obra regional es hoy un sinónimo, la planta se cuenta bajo su nombre aceptado y el nombre antiguo queda como sinónimo buscable. Así, el explorador reúne <strong>${fmt(DB.species.length)}</strong> especies aceptadas y <strong>${fmt(DB.synonyms.length)}</strong> sinónimos.</p>
       <p>Hay tres reglas fijas:</p>
       <ul class="plain-list">
-        <li><b>Manda POWO/WCVP.</b> Si POWO trata dos nombres como especies distintas, aquí también lo son, aunque una obra los iguale.</li>
-        <li><b>No se fuerza ningún nombre.</b> Un nombre que POWO deja «sin ubicar» no se une a ningún otro. Un nombre ausente de POWO solo se asume igual a otro casi idéntico de la misma familia (como mucho dos letras de diferencia), y la ficha lo avisa.</li>
+        <li><b>La WCVP es el criterio de referencia.</b> Si la WCVP (y POWO, que la publica) trata dos nombres como especies distintas, aquí también se consideran distintas, aunque una obra los trate como una sola.</li>
+        <li><b>No se fuerza ningún nombre.</b> Un nombre que la WCVP deja «sin ubicar» no se une a ningún otro. Un nombre que no aparece en la WCVP solo se considera igual a otro casi idéntico de la misma familia (como mucho dos letras de diferencia), y la ficha lo avisa.</li>
         <li><b>Los híbridos llevan el signo «×».</b> Delante del género indica un cruce entre géneros; delante del epíteto, entre especies. La ficha nombra a los padres según la WCVP.</li>
       </ul>
-      <table class="data-table"><thead><tr><th>Fuente nacional</th><th>Especies que registra</th></tr></thead><tbody>
+      <h3>Bases de datos principales</h3>
+      <p>Las cuatro bases de datos nacionales del proyecto y el número de especies que registra cada una para Venezuela. Una misma especie puede estar en varias.</p>
+      <table class="data-table"><thead><tr><th>Base de datos</th><th>Especies que registra</th></tr></thead><tbody>
         ${M.fuentes.map((f, i) => `<tr><td>${evBadge(evidenceDef(`src${i}`))}</td><td>${fmt(srcCount[i])}</td></tr>`).join("")}
       </tbody></table>
     </section>
 
     <section id="evidencia"><h2>3. ¿Cómo sabemos dónde está una planta?</h2>
-      <p>No todas las pruebas valen lo mismo. Una coordenada de un ejemplar de herbario dice exactamente dónde se recolectó la planta; un catálogo nacional dice en qué estado se conoce; y una proyección por estado y altitud solo dice dónde <em>podría</em> estar. El explorador muestra cada tipo de evidencia por separado, de la más directa a la más indirecta:</p>
+      <p>No todos los registros dan la misma información sobre la ubicación de una planta. Algunos tienen las coordenadas exactas del lugar donde se recolectó u observó (una <em>ocurrencia</em>); otros solo indican el estado donde se ha registrado la especie; y otros solo permiten estimar, por el estado y la altitud, dónde <em>podría</em> encontrarse. El explorador muestra cada tipo por separado, del más preciso al menos preciso:</p>
       ${diagramaEvidencia()}
-      <p>En el mapa, al elegir un área, cada tipo de evidencia es una casilla. Vienen marcadas las <b>fuentes base</b> —el Nuevo Catálogo y los registros de GBIF y PteridoPortal, con o sin coordenadas— y la bibliografía que documenta presencia (la WCVP, cuarta fuente base, solo da la distribución por país); las especies <b>potenciales</b> y los registros dudosos se pueden añadir, pero nunca se cuentan como presencia.</p>
+      <p>En el mapa, al elegir un área, cada tipo de evidencia es una casilla. Vienen marcadas las <b>fuentes base</b> (el Nuevo Catálogo y los registros de GBIF y PteridoPortal, con o sin coordenadas) y la bibliografía que documenta presencia. La WCVP, cuarta fuente base, no aparece porque solo indica la distribución por país. Las especies <b>potenciales</b> y los registros dudosos se pueden añadir, pero nunca se cuentan como presencia.</p>
       <details class="method"><summary>Ver todos los tipos de evidencia y cuántas especies tiene cada uno</summary>
         <table class="data-table"><thead><tr><th>Evidencia</th><th>Qué significa</th><th>Especies</th></tr></thead><tbody>
           ${EVIDENCE.map((e) => `<tr><td>${evBadge(e)}</td><td class="small">${esc(e.desc)}</td><td>${evCount[e.key] != null ? fmt(evCount[e.key]) : "<span class=\"muted\">según el área</span>"}</td></tr>`).join("")}
@@ -85,13 +87,13 @@ export async function render(root) {
     <section id="areas"><h2>4. Analizar un área</h2>
       <p>Con el botón <b>Analizar</b> del mapa se puede estudiar cualquier zona: un estado, un área protegida, una cuenca, una formación vegetal, un polígono dibujado o un archivo propio. Para hacer los cálculos exactos, Venezuela está dividida en pequeñas piezas que combinan <b>estado</b>, <b>unidad de paisaje</b>, <b>franja de altitud de 200 m</b> y <b>formación vegetal</b>, cada una con su superficie real. La zona elegida es la suma de sus piezas, y por eso se puede recortar por altitud o por tipo de vegetación.</p>
       ${diagramaArea()}
-      <p>La regla clave es la del <b>estado completo</b>. El Catálogo y muchas obras regionales dicen en qué estado vive una planta, no en qué punto. Si la zona cubre un estado entero (al menos el 98 %), sus registros estatales cuentan como presencia. Si lo cubre solo en parte, la especie queda como <b>potencial</b>, y solo cuando su rango de altitud coincide con el de la zona: podría estar allí, pero ningún dato lo confirma.</p>
+      <p>La regla clave es la del <b>estado completo</b>. El Catálogo y muchas obras regionales indican en qué estado se ha registrado la especie, no en qué punto. Si la zona cubre un estado entero (al menos el 98 %), sus registros estatales cuentan como presencia. Si lo cubre solo en parte, la especie queda como <b>potencial</b>, y solo cuando su rango de altitud coincide con el de la zona: su presencia es posible, pero ningún registro la confirma.</p>
       <p>Al abrir un área, un resumen describe su paisaje, su vegetación y su flora con los datos del mapa de formaciones vegetales y del modelo de elevación, siempre con la fuente de cada cifra.</p>
     </section>
 
     <section id="conservacion"><h2>5. Conservación y endemismo</h2>
-      <p><b>Riesgo de extinción.</b> La fuente principal es el ${esc(refName("libroRojo"))}: su lista roja completa se transcribió y se verificó entrada por entrada contra el libro impreso. Se muestra al lado, siempre por separado, la Lista Roja de la UICN (${esc(refIn("iucn"))}), y también la categoría de la edición anterior del Libro Rojo (${esc(refIn("libroRojo2003"))}) y la ${esc(refName("arbolesEndemicos"))}. Si el libro evaluó una especie bajo varios nombres con categorías distintas, se usa la de mayor amenaza y la ficha lo explica.</p>
-      <p><b>Endemismo.</b> Una especie es endémica de Venezuela si solo crece aquí. Se registra qué obras la consideran endémica (el Catálogo, el Libro Rojo, la WCVP), pero <b>decide POWO/WCVP</b>: si la WCVP la registra como nativa en otro país, no se presenta como endémica, y la ficha explica la discrepancia citando la página de la obra.</p>
+      <p><b>Estado de conservación.</b> La fuente principal es el ${esc(refName("libroRojo"))}: su lista roja completa se transcribió y se verificó entrada por entrada contra el libro impreso. Se muestra al lado, siempre por separado, la Lista Roja de la UICN (${esc(refIn("iucn"))}), y también la categoría de la edición anterior del Libro Rojo (${esc(refIn("libroRojo2003"))}) y la ${esc(refName("arbolesEndemicos"))}. Si el libro evaluó una especie bajo varios nombres con categorías distintas, se usa la de mayor amenaza y la ficha lo explica.</p>
+      <p><b>Endemismo.</b> En este explorador, endémica significa <b>endémica de Venezuela</b>: una especie cuya distribución natural conocida está únicamente en el territorio venezolano (incluidas sus islas), verificado con la distribución de la WCVP/POWO. La ficha indica también qué obras la consideran endémica (el Nuevo Catálogo, el Libro Rojo). Si la WCVP registra la especie como nativa de otro país, no se presenta como endémica, aunque una obra lo diga; en ese caso la ficha explica la diferencia y cita la página de la obra.</p>
     </section>
 
     <section id="ecosistemas"><h2>6. Ecosistemas y paisaje</h2>
@@ -117,7 +119,10 @@ export async function render(root) {
         <li><b>Nombres comunes.</b> Vienen de la UICN y pueden incluir nombres usados en otros países.</li>
         ${lowPdf.length ? `<li><b>Obras escaneadas.</b> En ${fmt(lowPdf.length)} ${lowPdf.length === 1 ? "obra" : "obras"} el PDF no tiene texto reconocible y no siempre se encuentra la página donde se cita cada especie.</li>` : ""}
         ${incompletas.length ? `<li><b>Áreas de estudio incompletas.</b> En ${fmt(incompletas.length)} ${incompletas.length === 1 ? "obra regional" : "obras regionales"}, el área de estudio dibujada no cubre todos los estados que la obra declara; allí se aplica la regla de estado y altitud.</li>` : ""}
-        <li><b>Mapas a escala nacional.</b> Los mapas de formaciones vegetales y de paisaje sirven para comparar regiones, no para decidir qué vegetación hay en una parcela concreta.</li>
+        <li><b>Escala y granularidad.</b> Este trabajo tiene escala regional y nacional. Muchos registros indican solo el estado, y algunas obras regionales tienen áreas de estudio muy grandes. Por eso, al analizar un área muy pequeña (por ejemplo, un polígono de 1 km²), la lista puede incluir muchas especies que no están en ese lugar concreto. Para áreas pequeñas, los registros con coordenadas son la información más fiable.</li>
+        <li><b>Mapas a escala nacional.</b> Los mapas de formaciones vegetales y de paisaje sirven para comparar regiones, no para determinar qué vegetación hay en una parcela concreta.</li>
+        <li><b>Errores de georreferenciación.</b> Algunos registros tienen coordenadas erróneas. Por ejemplo, aparecen plantas de agua salada o salobre ubicadas en Amazonas o en otros estados sin costa. Estos casos se están depurando de forma progresiva.</li>
+        <li><b>Datos en mejora continua.</b> Se siguen incorporando bases de datos y obras florísticas, y revisando los registros existentes, para mejorar la precisión de la información.</li>
       </ul>
     </section>
 
@@ -165,7 +170,7 @@ function diagramaFlujo() {
   const cajas = [
     ["Fuentes", ["Catálogo nacional", "Herbarios (GBIF,", "PteridoPortal)", "Obras regionales", "Listas rojas"]],
     ["Nombres unificados", ["Cada nombre se", "lleva a su nombre", "aceptado según", "WCVP / POWO"]],
-    ["Evidencias separadas", ["Una evidencia por", "fuente y lugar;", "ninguna se mezcla", "con otra"]],
+    ["Cada dato con su fuente", ["Cada registro se", "guarda junto con", "la fuente de la", "que procede"]],
     ["Resultados", ["Mapa", "Fichas de especie", "Informes de área", "Descargas CSV"]],
   ];
   const w = 170, gap = 34, x0 = 10;
@@ -178,7 +183,7 @@ function diagramaFlujo() {
         ${ls.map((l, j) => `<text x="${x + w / 2}" y="${66 + j * 20}" text-anchor="middle" class="d-s">${l}</text>`).join("")}
         ${i < cajas.length - 1 ? `<line x1="${x + w + 3}" y1="85" x2="${x + w + gap - 4}" y2="85" stroke="#6f9a24" stroke-width="2" marker-end="url(#fl)"/>` : ""}`;
     }).join("")}
-  </svg><figcaption>Cada dato sigue este camino. En el paso 3 la evidencia se guarda por separado según su fuente, y así llega al mapa y a las fichas.</figcaption></figure>`;
+  </svg><figcaption>El camino de cada dato. En el paso 3, cada registro queda unido a su fuente (por ejemplo, el Catálogo o un herbario), de modo que en el mapa y en las fichas siempre se sabe de dónde viene.</figcaption></figure>`;
 }
 
 function diagramaEvidencia() {
@@ -190,9 +195,9 @@ function diagramaEvidencia() {
     ["#b9b9ae", "Potencial (estado + altitud)", "Citada en un estado que la zona cubre solo en parte, con altitud compatible", "no es presencia"],
   ];
   const h = 46;
-  return `<figure class="diagrama"><svg viewBox="0 0 760 ${filas.length * h + 40}" role="img" aria-label="Tipos de evidencia de la más directa a la más indirecta">
-    <text x="10" y="18" class="d-s" fill="#555">más directa</text>
-    <text x="10" y="${filas.length * h + 34}" class="d-s" fill="#555">más indirecta</text>
+  return `<figure class="diagrama"><svg viewBox="0 0 760 ${filas.length * h + 40}" role="img" aria-label="Tipos de registro, del más preciso al menos preciso sobre la ubicación">
+    <text x="10" y="18" class="d-s" fill="#555">más preciso</text>
+    <text x="10" y="${filas.length * h + 34}" class="d-s" fill="#555">menos preciso</text>
     <line x1="34" y1="26" x2="34" y2="${filas.length * h + 18}" stroke="#bbb" stroke-width="2"/>
     ${filas.map(([c, t, s, p], i) => {
       const y = 26 + i * h;
@@ -203,7 +208,7 @@ function diagramaEvidencia() {
         <text x="72" y="${y + 32}" class="d-s">${s}</text>
         <text x="740" y="${y + 24}" text-anchor="end" class="d-tag" fill="${no ? "#9a3b2a" : "#3e5f12"}">${p}</text>`;
     }).join("")}
-  </svg><figcaption>Las cuatro primeras documentan que la especie está en la zona. La última solo indica que podría estar: nunca se cuenta como presencia.</figcaption></figure>`;
+  </svg><figcaption>Los cuatro primeros documentan la presencia de la especie en la zona, con distinto grado de precisión. El último solo indica que podría encontrarse allí: nunca se cuenta como presencia.</figcaption></figure>`;
 }
 
 function diagramaArea() {
