@@ -1,7 +1,7 @@
-import { DB } from "../store.js";
+import { DB, getObras } from "../store.js";
 import { attachSuggest } from "../nav.js";
 import { $, esc, fmt, pct, stackBar, sciName, barList } from "../ui.js";
-import { BIO_COLORS, refName } from "../config.js";
+import { BIO_COLORS, REFS, refName } from "../config.js";
 
 export async function render(root) {
   const S = DB.species;
@@ -14,13 +14,15 @@ export async function render(root) {
   const famTop = [...DB.families.entries()].map(([f, l]) => ({ label: f, value: l.length, color: "#97bd3d" }))
     .sort((a, b) => b.value - a.value).slice(0, 10);
   const featured = pickFeatured();
+  // Nº de obras regionales: de data/obras.json (no se escribe a mano)
+  const nObras = await getObras().then((m) => m.size).catch(() => 0);
 
   root.innerHTML = `
   <section class="hero">
     <div class="hero-inner">
       <p class="eyebrow">Explorador botánico y geoespacial</p>
       <h1>Plantas vasculares de Venezuela</h1>
-      <p class="lead">${fmt(S.length)} especies aceptadas según la ${refName("wcvp")} y ${refName("powo")}, integradas con el ${refName("catalogo")}, el ${refName("libroRojo")}, la Lista Roja de la UICN, ocurrencias georreferenciadas de GBIF y PteridoPortal y bibliografía florística regional.</p>
+      <p class="lead">Explora ${fmt(S.length)} especies de la flora vascular venezolana. Reúne el <i>${REFS.catalogo.nombre}</i>${nObras ? `, ${fmt(nObras)} estudios florísticos regionales` : ""}, registros de herbario (GBIF y PteridoPortal) y datos de conservación (<i>${REFS.libroRojo.nombre}</i> y Lista Roja de la UICN), con los nombres científicos actualizados según el catálogo mundial de los Reales Jardines Botánicos de Kew (WCVP y POWO). <a class="lead-link" href="#/fuentes">Fuentes y método</a></p>
       <div class="hero-search" role="search">
         <input id="hero-q" type="search" placeholder="Escribe un nombre científico, sinónimo, nombre común, género o familia" autocomplete="off" aria-label="Buscar en la flora" />
         <button id="hero-go" type="button">Buscar</button>
