@@ -2,7 +2,7 @@
 // Vista Mapa (inspirada en Global Forest Watch):
 //   carril de grupos | menú de capas/filtros | mapa | leyenda | panel de análisis
 // =============================================================================
-import { LAYERS, LAYER_GROUPS, BASEMAPS, DEFAULT_BASEMAP, STATES, CONS, CONS_ORDER, BIO_COLORS, EVIDENCE, PAGE_SIZE, WORK_KEYS, BASE_KEYS, iucnDownloadDate, consLabel, csvCons, refName, refCite, refParen, REFS } from "../config.js";
+import { LAYERS, LAYER_GROUPS, BASEMAPS, DEFAULT_BASEMAP, STATES, CONS, CONS_ORDER, BIO_COLORS, EVIDENCE, PAGE_SIZE, WORK_KEYS, DEFAULT_EV_KEYS, iucnDownloadDate, consLabel, csvCons, refName, refCite, refParen, REFS } from "../config.js";
 import { DB, loadJSON, getEvidence, getGpsPoints, getEcoFlora, getObras, applyFilters, FILTER_DEFAULTS, filtersActive, norm, multi, toggleValue, matchOne } from "../store.js";
 import { resolveArea, countEvidence, evidenceDef, matchEvidence, orderedKeys, presenceClass } from "../evidence.js";
 import { setQuery } from "../nav.js";
@@ -31,7 +31,7 @@ const S = {
   menu: null,              // id de grupo abierto o "filtros"
   area: { type: "pais", id: "VE", name: "Venezuela" },
   evMap: null,             // Map sp -> record del área actual
-  evSel: null,   // null = fuentes base por defecto (selectArea)
+  evSel: null,   // null = fuentes marcadas por defecto (selectArea; config.js → DEFAULT_EV_KEYS)
   ecoColor: "riesgo",   // capa de formaciones: «riesgo» (Libro Rojo) o «formacion» (un color por formación)
   ecoOff: new Set(),    // formaciones ocultas con el selector
   ecoNames: [],         // nombres de la capa (los rellena enableLayer)
@@ -151,7 +151,7 @@ function readQuery(q) {
   S.basemap = BASEMAPS[q.base] ? q.base : DEFAULT_BASEMAP;
   S.metric = q.metrica || "total";
   S.evMode = ["any", "all", "only"].includes(q.modo) ? q.modo : "any";
-  // ev ausente = fuentes base (por defecto); «ninguna» = el lector las desactivó todas
+  // ev ausente = fuentes por defecto; «ninguna» = el lector las desactivó todas
   S.evSel = q.ev == null || q.ev === "" ? null : new Set(q.ev === "ninguna" ? [] : q.ev.split(",").filter(Boolean));
   S.chorKeys = q.coro ? new Set(q.coro.split(",")) : null;
   S.tab = q.tab === "especies" ? "especies" : "resumen";
@@ -547,7 +547,7 @@ async function selectArea(area, { fly = true, fromUrl = false, keepSel = false }
   $("#data-panel").innerHTML = `<div class="panel-loading"><div class="spinner"></div></div>`;
   S.evMap = await resolveArea(area);
   if (tok !== S.token) return;
-  // Fuentes activas: por defecto, las fuentes base (config.js → BASE_KEYS; a escala nacional,
+  // Fuentes activas: por defecto, config.js → DEFAULT_EV_KEYS (a escala nacional,
   // las fuentes nacionales srcN). Se quitan las que no tienen registros en esta área.
   const present = new Set([...S.evMap.values()].flatMap((r) => [...r.keys]));
   if (S.evSel == null) S.evSel = defaultEvSel();
@@ -571,11 +571,11 @@ function areaSpecies() {
   return out;
 }
 
-// Fuentes base presentes en el área (config.js → BASE_KEYS; en Venezuela, las fuentes nacionales srcN)
+// Fuentes marcadas por defecto presentes en el área (config.js → DEFAULT_EV_KEYS; en Venezuela, las fuentes nacionales srcN)
 function presentKeys() { return new Set([...S.evMap.values()].flatMap((r) => [...r.keys])); }
 function defaultEvSel() {
   const present = presentKeys();
-  return new Set([...present].filter((k) => (S.area.type === "pais" ? /^src\d+$/.test(k) : BASE_KEYS.includes(k))));
+  return new Set([...present].filter((k) => (S.area.type === "pais" ? /^src\d+$/.test(k) : DEFAULT_EV_KEYS.includes(k))));
 }
 
 function selectedSpecies(base) {
@@ -715,7 +715,7 @@ function filterPanel(base) {
   const isDef = def.size === S.evSel.size && [...def].every((k) => S.evSel.has(k)) && S.evMode !== "only";
   const tools = [
     `<button type="button" class="btn-ghost" data-tab-go="especies">Ver la lista de plantas</button>`,
-    !isDef ? `<button type="button" class="link" id="ev-base">Volver a las fuentes base</button>` : "",
+    !isDef ? `<button type="button" class="link" id="ev-base">Volver a las fuentes por defecto</button>` : "",
     `<button type="button" class="link" id="ev-all">Marcar todas</button>`,
   ].filter(Boolean).join(" ");
   if (!keys.length) return `<div class="filter-box"><p class="filter-now">No hay ninguna fuente marcada: la lista de plantas está vacía.</p><p class="filter-actions">${tools}</p></div>`;
@@ -735,7 +735,7 @@ function filterPanel(base) {
         `<button type="button" role="radio" data-mode="${m}" aria-checked="${mode === m}" class="${mode === m ? "on" : ""}"><span class="dot"></span><span>${l}</span><b>${fmt(count(m))}</b></button>`).join("")}
     </div>` : "";
   return `<div class="filter-box">
-    <p class="filter-now">La lista de plantas y los gráficos de abajo usan <strong>${plantas(n)}</strong> ${what}${isDef ? " (las fuentes base)" : ""}.</p>
+    <p class="filter-now">La lista de plantas y los gráficos de abajo usan <strong>${plantas(n)}</strong> ${what}${isDef ? " (selección por defecto)" : ""}.</p>
     ${choice}
     <p class="filter-actions">${tools}</p>
   </div>`;
@@ -789,7 +789,7 @@ function evidenceWidget(ev, baseN, selN, base) {
     ${S.area.type === "custom"
       ? `<p class="sentence">En <strong>${esc(S.area.name)}</strong> hay <strong>${fmt(baseN)}</strong> especies de plantas${filterSentence()}: <strong>${nC("area")}</strong> documentadas dentro del área${byClass.dudoso ? `, <strong>${nC("dudoso")}</strong> solo con registro dudoso del Catálogo` : ""} y <strong>${nC("potencial")}</strong> potenciales, que no son presencia${nPotCat || nPotBib ? ` (${[nPotCat ? `${fmt(nPotCat)} según el Nuevo Catálogo de la Flora Vascular de Venezuela` : "", nPotBib ? `${fmt(nPotBib)} según bibliografía regional sin localidad en el área` : ""].filter(Boolean).join(" y ")}${nPotCat && nPotBib ? "; una especie puede estar en ambas" : ""})` : ""}.${nBib ? ` En total, <strong>${fmt(nBib)}</strong> de estas especies aparecen en la bibliografía regional, incluidas las que ya tienen otra evidencia (ver «Bibliografía regional aplicable» en el informe).` : ""}${nSoloArea + nSoloPot ? ` <strong>Aporte propio de la bibliografía regional:</strong> ${[nSoloArea ? `<strong>${fmt(nSoloArea)}</strong> documentadas` : "", nSoloPot ? `<strong>${fmt(nSoloPot)}</strong> potenciales` : ""].filter(Boolean).join(" y ")} están citadas en un estado del área donde el Nuevo Catálogo no las registra.` : ""}</p>`
       : `<p class="sentence">En <strong>${esc(S.area.name)}</strong> hay <strong>${fmt(baseN)}</strong> plantas (especies)${filterSentence()} registradas por al menos una fuente; <strong>${fmt(ev.multi)}</strong> (${pct(ev.multi, baseN)}) aparecen en más de una fuente.</p>`}
-    <p class="muted small">Cada barra cuenta las plantas que registra esa fuente en el área; debajo, cuántas aparecen <b>solo</b> en esa fuente. <b>Marca o desmarca una barra</b> para incluir o quitar esa fuente de la lista de plantas y de los gráficos. ${S.area.type === "pais" ? "Vienen marcadas las cuatro fuentes nacionales de la base." : `Vienen marcadas las fuentes base: el Nuevo Catálogo ${esc(refParen("catalogo"))}, GBIF y PteridoPortal. WCVP, la cuarta, solo da la distribución por país y no tiene datos dentro de Venezuela.`}${!ev.present.includes("cat") && ev.present.includes("pot") ? ` Aquí el Nuevo Catálogo solo aporta especies <b>potenciales</b> (registra estados, no esta zona): vienen desmarcadas porque no son presencia.` : ""}</p>
+    <p class="muted small">Cada barra cuenta las plantas que registra esa fuente en el área; debajo, cuántas aparecen <b>solo</b> en esa fuente. <b>Marca o desmarca una barra</b> para incluir o quitar esa fuente de la lista de plantas y de los gráficos. ${S.area.type === "pais" ? "Vienen marcadas las cuatro fuentes nacionales de la base." : `Vienen marcadas las fuentes base —el Nuevo Catálogo ${esc(refParen("catalogo"))}, GBIF y PteridoPortal— y la bibliografía que documenta presencia en el área (Libro Rojo de los Ecosistemas y obras regionales). WCVP, la cuarta fuente base, solo da la distribución por país y no tiene datos dentro de Venezuela. Vienen desmarcadas las especies potenciales y los registros dudosos o de auditoría.`}${!ev.present.includes("cat") && ev.present.includes("pot") ? ` Aquí el Nuevo Catálogo solo aporta especies <b>potenciales</b> (registra estados, no esta zona): vienen desmarcadas porque no son presencia.` : ""}</p>
     ${filterPanel(base)}
     ${barList(rows, { clickable: true, active: S.evSel, max: baseN, check: true })}
     ${sumBars > baseN ? `<p class="muted small">Las evidencias no son excluyentes: la suma de las barras (${fmt(sumBars)}) supera el total de especies (${fmt(baseN)}).</p>` : ""}

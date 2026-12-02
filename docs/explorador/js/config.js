@@ -253,13 +253,13 @@ export const EVIDENCE = [
     scopes: ["estado", "custom"], stateList: true, presence: "area",
   },
   {
-    key: "reg", short: "Biblio. regional", label: "Bibliografía florística regional",
+    marcada: true, key: "reg", short: "Biblio. regional", label: "Bibliografía florística regional",
     color: "#c8553d", method: "Cita en inventario o catálogo regional",
     desc: "La especie (o un sinónimo) aparece citada en una obra florística regional cuya área cubre el estado o polígono. Se listan las obras.",
     scopes: ["estado", "zonas"], presence: "area", works: true,
   },
   {
-    key: "lre", short: "Libro Rojo de los Ecosistemas", label: `Nombrada al describir la formación · ${refName("libroRojoEco")}`,
+    marcada: true, key: "lre", short: "Libro Rojo de los Ecosistemas", label: `Nombrada al describir la formación · ${refName("libroRojoEco")}`,
     color: "#8e5ea2", method: "Especie nombrada en la descripción o la ficha de la formación vegetal",
     desc: `El ${refName("libroRojoEco")} nombra la especie al describir la formación vegetal (descripción general de ${refCite("ecosistemas")} o ficha de ${refCite("ecoFichas")}). Solo se asigna cuando la zona analizada es una o varias formaciones vegetales.`,
     scopes: ["ecosistemas", "custom"], presence: "area",
@@ -284,13 +284,13 @@ export const EVIDENCE = [
   },
   // --- Evidencias exclusivas del analizador de áreas (polígonos dibujados o subidos) ---
   {
-    key: "rega", short: "Biblio. regional · en la zona", label: "Bibliografía regional: levantamiento florístico cuya área de estudio se cruza con la zona",
+    marcada: true, key: "rega", short: "Biblio. regional · en la zona", label: "Bibliografía regional: levantamiento florístico cuya área de estudio se cruza con la zona",
     color: "#c8553d", method: "Intersección del área de estudio de la obra",
     desc: "La especie está citada en una obra regional cuyo polígono o localidad de estudio se cruza con el área analizada (Nivel 2 del analizador original).",
     scopes: ["custom"], presence: "area", works: true,
   },
   {
-    key: "regt", short: "Biblio. regional · estado completo", label: "Bibliografía regional: obra sin localidad que cita la especie en un estado que el área cubre por completo",
+    marcada: true, key: "regt", short: "Biblio. regional · estado completo", label: "Bibliografía regional: obra sin localidad que cita la especie en un estado que el área cubre por completo",
     color: "#e07b5f", method: "Estado de la cita, cubierto ≥ 98 % por el área",
     desc: "La especie está citada en una obra florística regional sin área de estudio delimitada en nuestros datos, para un estado que el área cubre por completo (≥ 98 %, sin recorte). Igual que el Catálogo en un estado completo, documenta la presencia en el área.",
     scopes: ["custom"], presence: "area", works: true,
@@ -339,6 +339,11 @@ export const STATE_CONFIRM_KEYS = EVIDENCE.filter((e) => e.presence === "area" &
 // PteridoPortal) en todas sus formas de presencia. WCVP solo da la distribución por país, así que
 // dentro de Venezuela no tiene evidencia propia; a escala nacional son las claves src0…src3.
 export const BASE_KEYS = EVIDENCE.filter((e) => e.base).map((e) => e.key);
+// Marcadas por defecto en el filtro por fuente: las fuentes base y la bibliografía que documenta
+// presencia en el área (marcada: true → Libro Rojo de los Ecosistemas y obras regionales con
+// presencia; decisión del autor, 2026-12-02). Quedan desmarcadas las potenciales, los registros
+// dudosos, la auditoría, las revisiones taxonómicas (opcionales) y las listas rojas por estado.
+export const DEFAULT_EV_KEYS = EVIDENCE.filter((e) => e.base || e.marcada).map((e) => e.key);
 // Evidencias que enlazan obras bibliográficas (record.obrasBy[key]).
 export const WORK_KEYS = EVIDENCE.filter((e) => e.works).map((e) => e.key);
 
