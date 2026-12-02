@@ -252,14 +252,15 @@ await runCase("Nueva Esparta por polígono dibujado (≥ 98 %)", [box(-64.5, 10.
   check(m.rep.outsideM2 > 1000e6, `R9 el mar sí cuenta como fuera: ${(m.rep.outsideM2 / 1e6).toFixed(0)} km²`); }
 { const LIT = JSON.parse(fs.readFileSync(path.join(EXP, "data", "formaciones_alt.json"), "utf8")).formaciones;
   const banda = (fi) => { const m = new Map(); for (const c of C.celdas) if (c[4] === fi) m.set(c[2], { a0: c[2], a1: c[3], area: (m.get(c[2])?.area || 0) + c[5] }); return [...m.values()].sort((x, y) => x.a0 - y.a0); };
-  // R8a: formación con rango de la bibliografía (Huber 1988, p. 45): quedan las franjas que lo tocan
-  for (const nombre of ["Herbazales tepuyanos", "Arbustales tepuyanos"]) {
+  // R8a: cada formación con rango de la bibliografía (formaciones_alt.json): quedan las franjas que lo tocan (alt_max null = sin techo)
+  for (const nombre of Object.keys(LIT)) {
     const fi = C.formaciones.indexOf(nombre), lit = LIT[nombre];
     const r = await runCase(`Formación «${nombre}» (altitud de la bibliografía)`, [{ tipo: "formacion", id: String(fi), nombre }]);
-    const bs = banda(fi).filter((b) => b.a1 > lit.alt_min && b.a0 < lit.alt_max);
+    const bs = banda(fi).filter((b) => b.a1 > lit.alt_min && (lit.alt_max == null || b.a0 < lit.alt_max));
     const area = bs.reduce((x, b) => x + b.area, 0);
-    check(r.rep.demMin === bs[0].a0 && r.rep.demMax === bs[bs.length - 1].a1 && Math.abs(r.rep.areaM2 - area) < 1e6,
-      `R8 ${nombre}: ${r.rep.demMin}–${r.rep.demMax} m y ${(r.rep.areaM2 / 1e6).toFixed(0)} km² = recálculo con ${lit.alt_min}–${lit.alt_max} m (${lit.cita}, p. ${lit.pagina}): ${bs[0].a0}–${bs[bs.length - 1].a1} m, ${(area / 1e6).toFixed(0)} km²`);
+    const techo = Math.min(bs[bs.length - 1].a1, 5000);   // la franja superior del DEM (9999) se informa como 5.000 m
+    check(r.rep.demMin === bs[0].a0 && r.rep.demMax === techo && Math.abs(r.rep.areaM2 - area) < 1e6,
+      `R8 ${nombre}: ${r.rep.demMin}–${r.rep.demMax} m y ${(r.rep.areaM2 / 1e6).toFixed(0)} km² = recálculo con ${lit.alt_min}–${lit.alt_max ?? "sin techo"} m (${ana.citaPagina(lit.cita, lit.pagina)}): ${bs[0].a0}–${techo} m, ${(area / 1e6).toFixed(0)} km²`);
     if (nombre === "Herbazales tepuyanos") check(!r.rep.works.some((w) => w.id === "sipapo_camaripano_2003"), "R8 un inventario de 80–150 m (río Sipapo) no se aplica a los herbazales tepuyanos");
   }
   // R8b: formación sin rango de la bibliografía: regla de bordes (< BORDE_FORMACION_PCT %)

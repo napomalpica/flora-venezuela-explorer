@@ -1,6 +1,6 @@
 // Fuentes, definiciones de evidencia y limitaciones conocidas (generado desde config + datos).
 import { DB, getEvidence, loadJSON, getPdfCitas, getObras } from "../store.js";
-import { EVIDENCE, LAYERS, STATES, REFS, refFull, refIn, refName } from "../config.js";
+import { EVIDENCE, LAYERS, STATES, REFS, refFull, refIn, refName, refCite } from "../config.js";
 import { evidenceDef } from "../evidence.js";
 import { $, $$, esc, fmt, evBadge, downloadCSV, ICONS } from "../ui.js";
 
@@ -83,7 +83,7 @@ export async function render(root) {
     <section id="limitaciones"><h2>Limitaciones conocidas</h2>
       <ol class="plain-ol">
         <li><strong>Evidencia del Catálogo en <code>fichas_detalle.json</code>.</strong> En el portal anterior, el bloque <code>cat2008</code> se calculaba como estados consolidados menos los de GBIF/PteridoPortal (o todos, si el resto quedaba vacío), por lo que no reflejaba la distribución original del Catálogo. Este explorador no lo usa: reconstruye la evidencia del Catálogo desde <code>auditoria_taxonomia.csv</code>.</li>
-        <li><strong>Bibliografía de formaciones vegetales.</strong> <code>ecosistemas_flora.json</code> guarda la evidencia bibliográfica solo cuando no hay GPS en la misma formación (<code>b_full − g_set</code>). El contador «${esc(evidenceDef("ecob").short)}» es, por tanto, un mínimo.</li>
+        <li><strong>Formaciones vegetales.</strong> La descripción, el riesgo y la altitud de cada formación salen del ${esc(refName("libroRojoEco"))}, con su página: descripción general de ${esc(refCite("ecosistemas"))} y fichas de ${esc(refCite("ecoFichas"))} (<code>data-curacion/formaciones_libro_rojo.csv</code> y <code>altitud_formaciones.csv</code>). Para 11 de las 20 formaciones el libro no da altitud; para los arbustales tepuyanos se usa ${esc(refCite("huber1988"))}. Una especie cuenta como citada para una formación si el libro la nombra al describirla o aparece en un inventario hecho en ella; si ya tiene un registro GPS en esa formación, no se cuenta otra vez, así que el contador «${esc(evidenceDef("ecob").short)}» es un mínimo.</li>
         <li><strong>Residuo sin desglose.</strong> ${fmt(m.pares_residuo)} pares especie‑estado de la distribución consolidada no se explican por ninguna fuente desagregada (la mayoría en Dependencias Federales). Se muestran con la etiqueta de auditoría.</li>
         <li><strong>Escala de las evidencias.</strong> El Catálogo, los especímenes con estado declarado y la mayoría de la bibliografía se refieren a estados. En áreas protegidas y cuencas solo hay evidencia por coordenadas.</li>
         <li><strong>Precisión de coordenadas.</strong> <code>ocurrencias_gps.json</code> redondea a 3 decimales (≈110 m); puntos en el límite entre dos polígonos pueden asignarse a uno u otro.</li>

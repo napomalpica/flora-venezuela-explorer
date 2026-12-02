@@ -3,9 +3,9 @@
 //   menú «Analizar» (dibujar, subir archivo, selección rápida), herramienta de
 //   dibujo, capas de selección/hallazgos y widgets del informe territorial.
 // =============================================================================
-import { STATES, CONS, CITAS, AREA_SUMMARY, refFull, refName, refCite } from "../config.js";
+import { STATES, CONS, CITAS, AREA_SUMMARY, refFull, refName, refCite, refIn, consLabel } from "../config.js";
 import { DB } from "../store.js";
-import { analyzeSelection, selectionSummary, territoryCatalog, getCeldas, TERRITORY_TYPES, readUploadedFile, normalizeUpload, FULL_COVER_PCT, ALT_BAND_M, BORDE_FORMACION_PCT } from "../analisis.js";
+import { analyzeSelection, selectionSummary, territoryCatalog, getCeldas, TERRITORY_TYPES, citaPagina, readUploadedFile, normalizeUpload, FULL_COVER_PCT, ALT_BAND_M, BORDE_FORMACION_PCT } from "../analisis.js";
 import { evidenceDef, presenceClass } from "../evidence.js";
 import { $, $$, esc, fmt, widget, toast, downloadCSV, slug, ICONS } from "../ui.js";
 
@@ -371,6 +371,7 @@ export function createAnalyzer(ctx) {
     const ha = rep.areaM2 / 1e4, km2 = rep.areaM2 / 1e6;
     const altTxt = `${fmt(rep.demMin)}–${rep.demMax >= 4600 ? "4.600+" : fmt(rep.demMax)} m`;
     const ecoCat = new Map((S.ecoFlora?.ecosistemas || []).map((e) => [e.name, e]));
+    for (const [alias, canon] of Object.entries(S.ecoFlora?.meta.alias || {})) if (ecoCat.has(canon)) ecoCat.set(alias, ecoCat.get(canon));
     let html = zoneWidget();
     html += widget("Informe territorial", `
       <div class="kpi-row">
@@ -382,7 +383,7 @@ export function createAnalyzer(ctx) {
       <h4>Estados</h4>
       ${rep.states.length ? `<ul class="ana-list">${rep.states.map((s) => `<li><span>${esc(STATES[s.s] || s.s)}</span><span>${fmt(Math.round(s.pct * 10) / 10)} % de la zona${rep.fullStates.includes(s.s) ? ` · <b class="tag-full">estado cubierto (${fmt(Math.round(s.cov))} %)</b>` : ` · cubre ${fmt(Math.round(s.cov * 10) / 10)} % del estado`}</span></li>`).join("")}</ul>` : `<p class="muted">La zona no se cruza con ningún estado de la capa de referencia.</p>`}
       ${rep.ups.length ? `<h4>Unidades de paisaje</h4><ul class="ana-list">${rep.ups.slice(0, 12).map((u) => `<li><span>${esc(u.name)}${u.region ? ` <small class="muted">(${esc(u.region)})</small>` : ""}</span><span>${fmt(Math.round(u.pct * 10) / 10)} %</span></li>`).join("")}</ul>` : ""}
-      ${rep.ecos.list.length ? `<h4>Formaciones vegetales</h4><ul class="ana-list">${rep.ecos.list.map((e) => { const c = ecoCat.get(e.name); return `<li><span>${c ? `<span class="sw" style="background:${CONS[c.cat]?.color}"></span>` : `<span class="sw" style="background:#cfcfc6"></span>`}${esc(e.name)}${c ? ` <small class="muted">${esc(c.cat)}</small>` : ""}</span><span>${fmt(Math.round(e.areaM2 / 1e6))} km² · ${fmt(Math.round(e.pct * 10) / 10)} %</span></li>`; }).join("")}</ul>` : ""}
+      ${rep.ecos.list.length ? `<h4>Formaciones vegetales</h4><ul class="ana-list">${rep.ecos.list.map((e) => { const c = ecoCat.get(e.name); return `<li><span>${c ? `<span class="sw" style="background:${CONS[c.cat]?.color}"></span>` : `<span class="sw" style="background:#cfcfc6"></span>`}${esc(e.name)}${c ? ` <small class="muted" title="${esc(consLabel(c.cat))} (${esc(refIn("ecoFichas"))}, ${/[–,]/.test(c.catPagina) ? "pp." : "p."} ${esc(c.catPagina)})">${esc(c.cat)}</small>` : ""}</span><span>${fmt(Math.round(e.areaM2 / 1e6))} km² · ${fmt(Math.round(e.pct * 10) / 10)} %</span></li>`; }).join("")}</ul>` : ""}
     `, { info: "Superficies geodésicas exactas, calculadas por celdas (estado × unidad de paisaje × banda de 200 m × formación vegetal). En polígonos dibujados o subidos, el cruce con las celdas usa su geometría simplificada (~300 m)." });
 
     const works = rep.works;
@@ -416,19 +417,28 @@ export function createAnalyzer(ctx) {
     return C.join(" · ");
   }
   // Altitud de una formación (analisis.js → bordesFormacion). Texto plano: se escapa al usarlo.
-  const citaPag = (b) => /\)$/.test(b.cita) ? b.cita.replace(/\)$/, `, p. ${b.pagina})`) : `${b.cita}, p. ${b.pagina}`;   // «Huber (1988, p. 45)»
+  const citaPag = (b) => citaPagina(b.cita, b.pagina);
+  const rangoTxt = (b) => b.hi == null ? `por encima de ${fmt(b.lo)} m` : `entre ${fmt(b.lo)} y ${fmt(b.hi)} m`;   // hi = null: sin techo
   function bordeCorto(b) {
-    return `${b.name} entre ${fmt(b.lo)} y ${fmt(b.hi)} m (${b.modo === "bibliografia" ? `según ${citaPag(b)}` : "sin los bordes del mapa"})`;
+    return `${b.name} ${rangoTxt(b)} (${b.modo === "bibliografia" ? `según ${citaPag(b)}` : "sin los bordes del mapa"})`;
   }
   // Explicación en lenguaje llano de lo que se deja fuera
   function bordeExplica(b, rep) {
     const nombre = b.name.toLowerCase();
     const km2 = fmt(Math.max(1, Math.round(b.omitidoM2 / 1e6)));
-    const tramos = [b.demLo < b.lo ? `por debajo de ${fmt(b.lo)} m` : "", b.demHi > b.hi ? `por encima de ${fmt(b.hi)} m` : ""].filter(Boolean).join(" y ");
+    const art = /as$/.test(b.name.split(" ")[0]) ? "las" : "los";   // «las sabanas abiertas», «los bosques nublados»
+    // Con rango de la bibliografía, los tramos omitidos se nombran por las franjas que quedan (keptLo/keptHi)
+    const lo = b.keptLo ?? b.lo, hi = b.keptHi === undefined ? b.hi : (b.hi == null ? null : Math.min(b.keptHi, 5000));
+    const tramos = [b.demLo < lo ? `por debajo de ${fmt(lo)} m` : "", hi != null && b.demHi > hi ? `por encima de ${fmt(hi)} m` : ""].filter(Boolean).join(" y ");
     const fuera = b.omitidoM2 > 0;
     if (b.modo === "bibliografia") {
-      const terreno = rep ? ` En esta zona, el terreno de la formación dentro de ese rango va de ${fmt(rep.demMin)} a ${fmt(rep.demMax)} m.` : "";
-      return `Según ${citaPag(b)}, los ${nombre} crecen entre ${fmt(b.lo)} y ${fmt(b.hi)} m de altitud.${terreno}${fuera ? ` El mapa de formaciones marca ${km2} km² de ${nombre} ${tramos}: se dejan fuera porque probablemente son errores del mapa.` : ""} Si quieres incluirlos, cambia la altitud en «Afinar».`;
+      // Las celdas van en franjas de 200 m: si una franja cruza un límite del libro, entra entera.
+      const sobra = rep && (rep.demMin < b.lo || (b.hi != null && rep.demMax > b.hi));
+      const igual = rep && rep.demMin === b.lo && rep.demMax === b.hi;
+      const terreno = !rep || igual ? ""
+        : sobra ? ` Como el mapa de altitud va en franjas de ${fmt(ALT_BAND_M)} m, se analizan las que tocan ese rango: de ${fmt(rep.demMin)} a ${fmt(rep.demMax)} m.`
+        : ` En esta zona, el terreno de la formación dentro de ese rango va de ${fmt(rep.demMin)} a ${fmt(rep.demMax)} m.`;
+      return `Según ${citaPag(b)}, ${art} ${nombre} crecen ${rangoTxt(b)} de altitud.${terreno}${fuera ? ` El mapa de formaciones marca ${km2} km² de ${nombre} ${tramos}: se dejan fuera porque quedan fuera del rango que da la bibliografía. Si quieres incluirlos, cambia la altitud en «Afinar».` : ""}`;
     }
     return `Se dejan fuera ${km2} km² que el mapa marca como ${nombre} ${tramos}: son menos del ${BORDE_FORMACION_PCT} % de la formación y probablemente errores del mapa. Si quieres incluirlos, cambia la altitud en «Afinar».`;
   }

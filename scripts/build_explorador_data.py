@@ -93,6 +93,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from territorio import AREAS_VENEZUELA  # noqa: E402  (territorio venezolano en TDWG: VEN + VNA)
 from flora_hash import sellar  # noqa: E402
+from traducir_wcvp import area_tdwg, bioma, forma_de_vida, tabla_tdwg  # noqa: E402
 
 try:
     from shapely.geometry import shape, mapping, Point
@@ -722,13 +723,15 @@ def build_wcvp(flora):
             "a": (r.get("taxon_authors") or "").strip(),
             "pub": (pub + (" " + vol if vol else "")).strip(),
             "yr": (r.get("first_published") or "").strip().strip("()"),
-            "lf": (r.get("lifeform_description") or "").strip(),
-            "cl": (r.get("climate_description") or "").strip(),
+            # Forma de vida y bioma en español (scripts/traducir_wcvp.py)
+            "lf": forma_de_vida(r.get("lifeform_description") or ""),
+            "cl": bioma(r.get("climate_description") or ""),
             "geo": (r.get("geographic_area") or "").strip(),
             "rk": (r.get("taxon_rank") or "").strip(),
         }
     log(f"   taxones aceptados emparejados: {len(taxa):,}/{len(wanted):,}")
 
+    tdwg = tabla_tdwg()
     areas = {}
     area_list = []
     nat = defaultdict(list)
@@ -744,7 +747,8 @@ def build_wcvp(flora):
             continue
         if code not in areas:
             areas[code] = len(area_list)
-            area_list.append([code, r.get("area") or code, r.get("region") or "", r.get("continent") or ""])
+            # Nombres TDWG en español (data-curacion/tdwg_es.csv); se detiene si falta alguno
+            area_list.append([code, *area_tdwg(tdwg, code, r.get("region") or "", r.get("continent") or "")])
         ai = areas[code]
         flag = 0
         if r.get("extinct") == "1":
@@ -765,7 +769,7 @@ def build_wcvp(flora):
         for k in [k for k, v in t.items() if v in ("", None)]:
             del t[k]
     dump_json({
-        "meta": {"fuente": Path(zips[-1]).name, "taxones": len(taxa),
+        "meta": {"fuente": Path(zips[-1]).name, "taxones": len(taxa), "idioma": "es (forma de vida, bioma y áreas TDWG traducidos; «geo» es el resumen original en inglés)",
                  "flags": {"1": "extinto en el área", "2": "localidad dudosa"}},
         "areas": area_list,
         "taxa": {str(k): v for k, v in taxa.items()},

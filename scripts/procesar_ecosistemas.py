@@ -70,53 +70,66 @@ FV_CANONICAL_MAP = {
     "Sabanas arbustivas y/o arboladas": "Sabanas arbustivas y/o arboladas",
 }
 
-# Rangos altitudinales ecológicos aproximados según Huber & Oliveira-Miranda (2010)
-ECO_ALT_BOOK_APROX = {
-    "Bosques siempreverdes per se": [0, 1500],
-    "Bosques nublados": [500, 3200],
-    "Bosques de palmas": [0, 1200],
-    "Bosques de pantano": [0, 300],
-    "Bosques de manglares": [0, 50],
-    "Bosques semideciduos": [0, 1200],
-    "Bosques deciduos": [0, 600],
-    "Bosques ribereños": [0, 1500],
-    "Arbustales siempreverdes per se": [0, 2000],
-    "Arbustales espinosos": [0, 1500],
-    "Arbustales ribereños": [0, 400],
-    "Arbustales litorales": [0, 100],
-    "Arbustales y herbazales parameros": [2500, 4800],
-    "Arbustales tepuyanos": [1500, 3000],
-    "Sabanas abiertas": [0, 1400],
-    "Sabanas arbustivas y/o arboladas": [0, 1400],
-    "Herbazales de pantano": [0, 300],
-    "Herbazales arbustivos sobre arena": [50, 1200],
-    "Herbazales tepuyanos": [1500, 3000],
-    "Herbazales litorales": [0, 50],
+# Libro Rojo de los Ecosistemas Terrestres (2010): dónde se describe cada formación.
+# El paso de página impresa a página del PDF NO es fijo (las láminas de mapas no llevan número:
+# cap. I pp. 44–57 → PDF = impresa + 1; fichas → PDF = impresa − 1): lo calcula
+# indice_paginas_impresas() leyendo el número impreso de cada página.
+#
+# Fichas (cap. III, Oliveira-Miranda et al. 2010): páginas completas. Las fichas conjuntas del libro
+# (palmas + pantano, espinosos + litorales, arbustales + herbazales tepuyanos) cuentan para ambas.
+ECO_PDF_PRINTED_PAGES = {
+    "Bosques siempreverdes per se": [(124, 129)],
+    "Bosques nublados": [(130, 135)],
+    "Bosques de palmas": [(136, 142)],
+    "Bosques de pantano": [(136, 142)],
+    "Bosques de manglares": [(143, 149)],
+    "Bosques semideciduos": [(150, 155)],
+    "Bosques deciduos": [(156, 163)],
+    "Bosques ribereños": [(164, 170)],
+    "Arbustales siempreverdes per se": [(171, 175)],
+    "Arbustales espinosos": [(176, 183)],
+    "Arbustales litorales": [(176, 183)],
+    "Arbustales ribereños": [(184, 187)],
+    "Arbustales y herbazales parameros": [(188, 192)],
+    "Arbustales tepuyanos": [(193, 199)],
+    "Herbazales tepuyanos": [(193, 199)],
+    "Sabanas abiertas": [(200, 205)],
+    "Sabanas arbustivas y/o arboladas": [(206, 210)],
+    "Herbazales de pantano": [(211, 215)],
+    "Herbazales arbustivos sobre arena": [(216, 219)],
+    "Herbazales litorales": [(220, 224)],
 }
 
-# Páginas impresas de cada ficha en el Libro Rojo de los Ecosistemas Terrestres (2010)
-# (índice 0-based en el PDF = página impresa - 2)
-ECO_PDF_PRINTED_PAGES = {
-    "Bosques siempreverdes per se": [(44, 45), (124, 129)],
-    "Bosques nublados": [(45, 45), (130, 135)],
-    "Bosques de palmas": [(45, 45), (136, 142)],
-    "Bosques de pantano": [(45, 46), (136, 142)],
-    "Bosques de manglares": [(46, 46), (54, 54), (143, 149)],
-    "Bosques semideciduos": [(46, 46), (150, 155)],
-    "Bosques deciduos": [(46, 46), (156, 163)],
-    "Bosques ribereños": [(47, 47), (164, 170)],
-    "Arbustales siempreverdes per se": [(48, 48), (171, 175)],
-    "Arbustales espinosos": [(49, 49), (176, 183)],
-    "Arbustales litorales": [(49, 49), (55, 55), (176, 183)],
-    "Arbustales ribereños": [(49, 49), (184, 187)],
-    "Arbustales y herbazales parameros": [(48, 48), (50, 50), (188, 192)],
-    "Arbustales tepuyanos": [(49, 49), (193, 199)],
-    "Herbazales tepuyanos": [(51, 51), (193, 199)],
-    "Sabanas abiertas": [(50, 50), (200, 205)],
-    "Sabanas arbustivas y/o arboladas": [(50, 50), (206, 210)],
-    "Herbazales de pantano": [(50, 50), (211, 215)],
-    "Herbazales arbustivos sobre arena": [(50, 50), (66, 66), (216, 219)],
-    "Herbazales litorales": [(51, 51), (55, 55), (220, 224)],
+# Descripción general (cap. I, Huber & Oliveira-Miranda 2010): una página trata varias formaciones,
+# así que solo cuenta el párrafo de cada una: (página inicial, página final, texto con que empieza,
+# texto con que termina —sin incluirlo—; "" = hasta el final de la página final). Textos literales
+# del libro; si no se encuentran, el proceso se detiene.
+ECO_PDF_SEGMENTOS_CAP1 = {
+    "Bosques siempreverdes per se": [(45, 45, "a) Bosques siempreverdes per se:", "b) Bosques nublados:")],
+    "Bosques nublados": [(45, 45, "b) Bosques nublados:", "c) Bosques de palmas:")],
+    "Bosques de palmas": [(45, 45, "c) Bosques de palmas:", "d) Bosques de pantano:")],
+    "Bosques de pantano": [(45, 46, "d) Bosques de pantano:", "e) Bosques de manglares:")],
+    "Bosques de manglares": [(46, 46, "e) Bosques de manglares:", "2. Bosques semideciduos"),
+                             (54, 54, "En los sitios más húmedos", "")],
+    "Bosques semideciduos": [(46, 46, "2. Bosques semideciduos", "3. Bosques deciduos")],
+    "Bosques deciduos": [(46, 46, "3. Bosques deciduos", "Foto 4.")],
+    "Bosques ribereños": [(47, 47, "4. Bosques ribereños", "Foto 6.")],
+    "Arbustales siempreverdes per se": [(48, 48, "a) Arbustales siempreverdes per se:", "b) Arbustales parameros:")],
+    "Arbustales y herbazales parameros": [(48, 48, "b) Arbustales parameros:", "Foto 9."),
+                                          (50, 50, "c) Herbazales parameros:", "d) Herbazales de pantano:")],
+    "Arbustales tepuyanos": [(49, 49, "c) Arbustales tepuyanos:", "6. Arbustales espinosos")],
+    "Arbustales espinosos": [(49, 49, "6. Arbustales espinosos", "7. Arbustales ribereños")],
+    "Arbustales litorales": [(49, 49, "Un subtipo de arbustales espinosos", "7. Arbustales ribereños"),
+                             (55, 55, "La mayoría de las costas venezolanas", "De igual forma, los palmares introducidos")],
+    "Arbustales ribereños": [(49, 49, "7. Arbustales ribereños", "")],
+    "Sabanas abiertas": [(50, 50, "a) Sabanas abiertas:", "b) Sabanas arbustivas")],
+    "Sabanas arbustivas y/o arboladas": [(50, 50, "b) Sabanas arbustivas y/o arboladas:", "c) Herbazales parameros:")],
+    "Herbazales de pantano": [(50, 50, "d) Herbazales de pantano:", "e) Herbazales arbustivos sobre arena:")],
+    "Herbazales arbustivos sobre arena": [(50, 50, "e) Herbazales arbustivos sobre arena:", "Foto 13."),
+                                          (66, 66, "Una característica sobresaliente", "Por otra parte")],
+    "Herbazales tepuyanos": [(51, 51, "f) Herbazales tepuyanos:", "g) Herbazales litorales:")],
+    "Herbazales litorales": [(51, 51, "g) Herbazales litorales:", "Foto 15."),
+                             (55, 55, "Otro tipo de vegetación característico", "La mayoría de las costas venezolanas")],
 }
 
 # Catálogos regionales especializados del portal cuyo ecosistema es explícito e inequívoco
@@ -142,28 +155,26 @@ REGIONAL_TO_ECO = {
     "las_delicias_bolivar_diaz_2007": ["Bosques siempreverdes per se"],
 }
 
-ECO_RED_LIST_2010 = {
-    "Bosques siempreverdes per se": {"cat": "LC", "label": "Preocupación Menor (LC)", "loss_pct": "~8%", "desc": "Reducción nacional moderada (~8%, ~26.930 km² entre 1988 y 2010); mayor extensión en Guayana."},
-    "Bosques nublados": {"cat": "VU", "label": "Vulnerable (VU)", "loss_pct": "Fragmentado", "desc": "Alta fragmentación y presión en cordilleras y cerros aislados; clave para regulación hídrica y endemismos."},
-    "Bosques de palmas": {"cat": "LC", "label": "Preocupación Menor (LC)", "loss_pct": "~2,5% país", "desc": "Morichales y chaguaramales (Mauritia, Roystonea, Euterpe); vulnerables a drenaje e intervención local."},
-    "Bosques de pantano": {"cat": "LC", "label": "Preocupación Menor (LC)", "loss_pct": "Local", "desc": "Suelos saturados o inundados (Pterocarpus, Symphonia); concentrados en Delta Amacuro y Sucre."},
-    "Bosques de manglares": {"cat": "NT", "label": "Casi Amenazada (NT)", "loss_pct": "Presión costera", "desc": "Bosques litorales y estuarinos (Rhizophora, Avicennia, Laguncularia); expuestos a cambios costeros e intervención."},
-    "Bosques semideciduos": {"cat": "EN", "label": "En Peligro (EN)", "loss_pct": "Alta pérdida", "desc": "Fuerte transformación histórica a uso agropecuario y sabanización en tierras bajas y piedemontes."},
-    "Bosques deciduos": {"cat": "EN", "label": "En Peligro (EN)", "loss_pct": "Alta pérdida", "desc": "Uno de los bosques más intervenidos del norte de Venezuela; remanentes fragmentados en valles y colinas."},
-    "Bosques ribereños": {"cat": "LC", "label": "Preocupación Menor (LC)", "loss_pct": "Variable", "desc": "Corredores fluviales de alta diversidad; reducciones locales en piedemontes y expansión en otras cuencas."},
-    "Arbustales siempreverdes per se": {"cat": "LC", "label": "Preocupación Menor (LC)", "loss_pct": "Bajo", "desc": "Comunidades leñosas húmedas, especialmente en Guayana (aguas negras y escarpes); alta singularidad florística."},
-    "Arbustales espinosos": {"cat": "NT", "label": "Casi Amenazada (NT)", "loss_pct": "Local", "desc": "Espinares y cardonales de zonas áridas y semiáridas; transformación local por pastoreo, leña y urbanización."},
-    "Arbustales ribereños": {"cat": "LC", "label": "Preocupación Menor (LC)", "loss_pct": "Bajo", "desc": "Boyales y arbustales inundables de aguas negras (<400 m, Amazonas/Casiquiare); alta especificidad ecológica."},
-    "Arbustales litorales": {"cat": "NT", "label": "Casi Amenazada (NT)", "loss_pct": "Costero", "desc": "Matorrales y espinares de franja costera e insular; expuestos a desarrollo costero y turismo."},
-    "Arbustales y herbazales parameros": {"cat": "LC", "label": "Preocupación Menor (LC)", "loss_pct": ">30% interv.", "desc": "Páramos andinos (>2.500 m) con alto endemismo (Espeletia); LC nacional con intervención local."},
-    "Arbustales tepuyanos": {"cat": "LC", "label": "Preocupación Menor (LC)", "loss_pct": "Bajo", "desc": "Cumbres tepuyanas del Escudo Guayanés (Pantepui); altísimo endemismo y protección legal amplia."},
-    "Sabanas abiertas": {"cat": "VU", "label": "Vulnerable (VU)", "loss_pct": "~31%", "desc": "Pérdida estimada cercana a 31% entre 1988 y 2010 por conversión agrícola, forestal y cambios de régimen."},
-    "Sabanas arbustivas y/o arboladas": {"cat": "VU", "label": "Vulnerable (VU)", "loss_pct": "~22%", "desc": "Reducción aproximada de 22% entre 1988 y 2010 en Llanos y Guayana por intensificación agropecuaria."},
-    "Herbazales de pantano": {"cat": "LC", "label": "Preocupación Menor (LC)", "loss_pct": "Bajo/Local", "desc": "Comunidades herbáceas anegadas del Delta y humedales; LC nacional con presiones puntuales."},
-    "Herbazales arbustivos sobre arena": {"cat": "LC", "label": "Preocupación Menor (LC)", "loss_pct": "Bajo/Local", "desc": "Vegetación sobre arenas blancas oligotróficas (Amazonas/Guayana); muy rica en especies endémicas especializadas."},
-    "Herbazales tepuyanos": {"cat": "LC", "label": "Preocupación Menor (LC)", "loss_pct": "Bajo", "desc": "Herbazales de turba y roca en cumbres tepuyanas y Gran Sabana; extraordinario endemismo."},
-    "Herbazales litorales": {"cat": "NT", "label": "Casi Amenazada (NT)", "loss_pct": "Costero", "desc": "Comunidades halófitas y psamófilas en playas y depresiones salinas; sensibles a ocupación costera."},
-}
+FORMACIONES_CSV = ROOT / "data-curacion" / "formaciones_libro_rojo.csv"
+
+
+def cargar_formaciones_libro_rojo():
+    """Categoría de riesgo nacional y descripción breve de cada formación, curadas del Libro Rojo de
+    los Ecosistemas Terrestres (2010) con su página: data-curacion/formaciones_libro_rojo.csv.
+    categoria/criterio/pagina_categoria/cita_categoria: sección «Situación» de la ficha
+    (Oliveira-Miranda et al. 2010). descripcion/pagina_descripcion: resumen en lenguaje llano de
+    la descripción general (Huber & Oliveira-Miranda 2010, cap. I)."""
+    out = {}
+    with FORMACIONES_CSV.open(encoding="utf-8-sig", newline="") as fh:
+        for r in csv.DictReader(fh):
+            nombre = r["formacion"].strip()
+            if r["categoria"] not in {"CR", "EN", "VU", "NT", "LC", "DD"} or not r["pagina_categoria"] or not r["cita_categoria"]:
+                raise ValueError(f"formaciones_libro_rojo.csv: categoría sin página o cita para «{nombre}»")
+            out[nombre] = r
+    faltan = sorted(set(ECO_PDF_PRINTED_PAGES) - set(out))
+    if faltan:
+        raise ValueError(f"formaciones_libro_rojo.csv: faltan {faltan}")
+    return out
 
 BINOMIAL_RX = re.compile(r"\b([A-Z][a-z]{2,})\s+([a-z][a-z\-]{2,})\b")
 
@@ -299,6 +310,24 @@ def collect_occurrence_points(by_norm):
     return occ_by_sp
 
 
+def indice_paginas_impresas(doc):
+    """{página impresa: índice 0-based en el PDF}, leído del número impreso en la cabecera o el pie
+    de cada página. Una página sin número se asigna solo si sus vecinas numeradas tienen el mismo
+    desfase (misma tirada sin láminas intercaladas); si no, queda fuera y se avisa al pedirla."""
+    desfase = {}
+    for i in range(len(doc)):
+        lineas = [l.strip() for l in doc[i].get_text().splitlines() if l.strip()]
+        nums = {int(l) - i for l in lineas[:3] + lineas[-2:] if re.fullmatch(r"\d{1,3}", l)}
+        if len(nums) == 1:
+            desfase[i] = nums.pop()
+    numeradas = sorted(desfase)
+    for a, b in zip(numeradas, numeradas[1:]):
+        if desfase[a] == desfase[b]:
+            for i in range(a + 1, b):
+                desfase[i] = desfase[a]
+    return {i + d: i for i, d in desfase.items()}
+
+
 def extract_species_from_redbook_pdf(by_norm):
     """Extrae especies vasculares de flora.json citadas explícitamente en cada ficha del Libro Rojo (2010)."""
     eco_sp = {}
@@ -307,18 +336,34 @@ def extract_species_from_redbook_pdf(by_norm):
         return eco_sp
 
     doc = pymupdf.open(PDF_ECO)
-    n_pages = len(doc)
-    for eco_name, ranges in ECO_PDF_PRINTED_PAGES.items():
+    indice = indice_paginas_impresas(doc)
+    pedidas = {p for rs in ECO_PDF_PRINTED_PAGES.values() for a, b in rs for p in range(a, b + 1)}
+    pedidas |= {p for segs in ECO_PDF_SEGMENTOS_CAP1.values() for a, b, _, _ in segs for p in range(a, b + 1)}
+    faltan = sorted(pedidas - set(indice))
+    if faltan:
+        raise ValueError(f"Libro Rojo de Ecosistemas: no se localizan en el PDF las páginas impresas {faltan}")
+
+    def texto(p0, p1):
+        t = " ".join(doc[indice[p]].get_text() for p in range(p0, p1 + 1)).replace("\xad", "")   # guion blando
+        return re.sub(r"\s+", " ", re.sub(r"-\s*\n\s*", "", t))
+
+    def especies(txt, found):
+        for m in BINOMIAL_RX.finditer(txt):
+            sp_id = by_norm.get(f"{m.group(1).lower()} {m.group(2).lower()}")
+            if sp_id:
+                found.add(sp_id)
+
+    for eco_name in ECO_PDF_PRINTED_PAGES.keys() | ECO_PDF_SEGMENTOS_CAP1.keys():
         found = set()
-        for p_start, p_end in ranges:
-            idx0 = max(0, p_start - 2)
-            idx1 = min(n_pages - 1, p_end - 2)
-            for pi in range(idx0, idx1 + 1):
-                txt = re.sub(r"-\s*\n\s*", "", doc[pi].get_text())
-                for m in BINOMIAL_RX.finditer(txt):
-                    sp_id = by_norm.get(f"{m.group(1).lower()} {m.group(2).lower()}")
-                    if sp_id:
-                        found.add(sp_id)
+        for p_start, p_end in ECO_PDF_PRINTED_PAGES.get(eco_name, []):
+            especies(texto(p_start, p_end), found)
+        for p_start, p_end, ini, fin in ECO_PDF_SEGMENTOS_CAP1.get(eco_name, []):
+            t = texto(p_start, p_end)
+            i = t.find(ini)
+            j = t.find(fin, i + len(ini)) if fin else len(t)
+            if i < 0 or j < 0:
+                raise ValueError(f"Libro Rojo de Ecosistemas, {eco_name}: no se encuentra «{ini if i < 0 else fin}» en pp. {p_start}–{p_end}")
+            especies(t[i:j], found)
         if found:
             eco_sp[eco_name] = found
     doc.close()
@@ -367,7 +412,6 @@ def main():
     geoms = []
     prep_geoms = []
     geom_ecos = []
-    eco_dem_ranges = {}
 
     for feat in gj.get("features", []):
         props = feat.get("properties") or {}
@@ -375,16 +419,6 @@ def main():
         canon_fv = FV_CANONICAL_MAP.get(raw_fv)
         if not canon_fv:
             continue
-        dn = props.get("DN")
-        if dn is not None:
-            try:
-                dn_val = int(float(dn))
-                r = eco_dem_ranges.setdefault(canon_fv, [dn_val, dn_val + 200])
-                r[0] = min(r[0], dn_val)
-                r[1] = max(r[1], dn_val + 200)
-            except ValueError:
-                pass
-
         geom = feat.get("geometry")
         if not geom:
             continue
@@ -431,7 +465,8 @@ def main():
         for sid in sids:
             bib_by_sp.setdefault(sid, set()).add(eco_name)
 
-    eco_names_sorted = sorted(ECO_RED_LIST_2010.keys())
+    formaciones = cargar_formaciones_libro_rojo()
+    eco_names_sorted = sorted(formaciones.keys())
     eco_to_idx = {name: i for i, name in enumerate(eco_names_sorted)}
 
     counts_gps = {n: 0 for n in eco_names_sorted}
@@ -460,21 +495,15 @@ def main():
 
     ecosistemas_meta = []
     for name in eco_names_sorted:
-        rl = ECO_RED_LIST_2010[name]
-        book_alt = ECO_ALT_BOOK_APROX.get(name, [0, 3000])
-        dem_alt = eco_dem_ranges.get(name, book_alt)
+        f = formaciones[name]
         ecosistemas_meta.append({
             "name": name,
-            "cat": rl["cat"],
-            "label": rl["label"],
-            "lossPct": rl["loss_pct"],
-            "desc": rl["desc"],
-            "altMinBook": book_alt[0],
-            "altMaxBook": book_alt[1],
-            "altMinDem": dem_alt[0],
-            "altMaxDem": dem_alt[1],
-            "altMinEff": book_alt[0],
-            "altMaxEff": book_alt[1],
+            "cat": f["categoria"],
+            "criterio": f["criterio"],
+            "catPagina": f["pagina_categoria"],
+            "catCita": f["cita_categoria"],
+            "desc": f["descripcion"],
+            "descPagina": f["pagina_descripcion"],
             "speciesTotal": counts_tot[name],
             "speciesGps": counts_gps[name],
             "speciesBib": counts_bib[name],
@@ -487,6 +516,8 @@ def main():
             "totalGpsSpecies": len(gps_by_sp),
             "totalBibSpecies": len(bib_by_sp),
             "totalVerifiedSpecies": len(species_eco_rows),
+            # Nombres de la capa que son la misma formación (FV_CANONICAL_MAP)
+            "alias": {k: v for k, v in FV_CANONICAL_MAP.items() if k != v},
         },
         "ecosistemas": ecosistemas_meta,
         "speciesEco": species_eco_rows,
