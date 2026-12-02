@@ -192,11 +192,13 @@ export const PATHS = {
 //  audit    : true = no es una fuente primaria, sino un control de calidad
 //  presence : qué afirma sobre la presencia en el área seleccionada
 //     "area"       documenta la presencia DENTRO del área (GPS, obra que estudia
-//                  la zona, registro estatal cuando el área cubre ≥ 98 % del estado)
-//     "territorio" documenta la especie en el estado o región que contiene el área,
-//                  sin localizarla dentro del polígono (obra sin polígono propio)
+//                  la zona, registro por estado cuando el área cubre ≥ 98 % del estado,
+//                  sea del Catálogo, de herbario o de una obra regional sin localidad)
 //     (ausente)    no es evidencia de presencia (registro dudoso, potencial)
-//   Cualquier evidencia con `presence` excluye la etiqueta «Potencial (Catálogo)».
+//   Un registro por estado (estado + altitud) en un estado cubierto solo en parte es
+//   POTENCIAL, venga del Catálogo («pot») o de una obra regional («regp», «revp»): las
+//   tres son el mismo tipo de dato y se muestran por separado (decisión del autor, 2026-12-02).
+//   Cualquier evidencia con `presence` excluye las etiquetas potenciales.
 // ---------------------------------------------------------------------------
 export const EVIDENCE = [
   {
@@ -273,16 +275,28 @@ export const EVIDENCE = [
     scopes: ["custom"], presence: "area", works: true,
   },
   {
-    key: "regt", short: "Biblio. regional · sin localidad", label: "Bibliografía regional: levantamiento sin localidad en la zona (mismo estado y altitud compatible)",
-    color: "#e07b5f", method: "Estado de la cita + rango altitudinal de la obra",
-    desc: "La especie está citada en un levantamiento florístico regional sin área de estudio delimitada en nuestros datos, para un estado que se cruza con el área, y el rango altitudinal de la obra es compatible con el del área. Documenta la especie en el estado o la región, pero no la localiza dentro de la zona; aun así, la especie deja de figurar como «Potencial».",
-    scopes: ["custom"], presence: "territorio", works: true,
+    key: "regt", short: "Biblio. regional · estado completo", label: "Bibliografía regional: obra sin localidad que cita la especie en un estado que el área cubre por completo",
+    color: "#e07b5f", method: "Estado de la cita, cubierto ≥ 98 % por el área",
+    desc: "La especie está citada en una obra florística regional sin área de estudio delimitada en nuestros datos, para un estado que el área cubre por completo (≥ 98 %, sin recorte). Igual que el Catálogo en un estado completo, documenta la presencia en el área.",
+    scopes: ["custom"], presence: "area", works: true,
   },
   {
-    key: "rev", short: "Revisión taxonómica", label: "Revisión taxonómica nacional (opcional)",
-    color: "#b07aa1", method: "Revisión con especímenes en un estado del área",
-    desc: "Especie tratada en una revisión taxonómica de alcance nacional que la cita en un estado del área y con altitud compatible. Desactivada por defecto, como en el portal original. Si se activa, documenta la especie en el estado (no dentro del polígono) y la especie deja de figurar como «Potencial».",
-    scopes: ["custom"], presence: "territorio", works: true,
+    key: "regp", short: "Potencial (bibliografía regional)", label: "Potencial según bibliografía regional sin localidad (estado + altitud)",
+    color: "#d9b8a8", method: "Proyección: estado de la cita + altitud de la especie frente a la del área",
+    desc: "NO es evidencia de presencia. Una obra florística regional sin área de estudio delimitada cita la especie en un estado que el área cubre solo en parte, y la altitud de la especie (Catálogo o respaldo) es compatible con la del área. Es el mismo tipo de dato que «Potencial (Catálogo)» y se muestra por separado. Solo se asigna si la especie no tiene ninguna evidencia de presencia en el área.",
+    scopes: ["custom"], inferred: true, works: true,
+  },
+  {
+    key: "rev", short: "Revisión taxonómica", label: "Revisión taxonómica nacional en un estado cubierto por completo (opcional)",
+    color: "#b07aa1", method: "Revisión con especímenes en un estado cubierto ≥ 98 % por el área",
+    desc: "Especie tratada en una revisión taxonómica de alcance nacional que la cita en un estado que el área cubre por completo. Desactivada por defecto, como en el portal original.",
+    scopes: ["custom"], presence: "area", works: true,
+  },
+  {
+    key: "revp", short: "Potencial (revisión taxonómica)", label: "Potencial según revisión taxonómica nacional (estado + altitud; opcional)",
+    color: "#d8c3d2", method: "Proyección: estado de la cita + altitud de la especie frente a la del área",
+    desc: "NO es evidencia de presencia. Una revisión taxonómica nacional cita la especie en un estado que el área cubre solo en parte, con altitud compatible. Desactivada por defecto. Solo se asigna si la especie no tiene ninguna evidencia de presencia en el área.",
+    scopes: ["custom"], inferred: true, works: true,
   },
   {
     key: "pot", short: "Potencial (Catálogo)", label: `Potencial según el ${refName("catalogo")} (estado + altitud)`,
@@ -298,8 +312,8 @@ export const EVIDENCE_BY_KEY = Object.fromEntries(EVIDENCE.map((e) => [e.key, e]
 export const STATE_LIST_KEYS = EVIDENCE.filter((e) => e.stateList).map((e) => e.key);
 // Evidencias que documentan la presencia DENTRO del área (presence: "area").
 export const IN_AREA_KEYS = EVIDENCE.filter((e) => e.presence === "area").map((e) => e.key);
-// Evidencias reales de presencia (área o territorio). Una especie con cualquiera
-// de ellas nunca lleva la etiqueta «Potencial (Catálogo)».
+// Evidencias reales de presencia. Una especie con cualquiera de ellas nunca lleva una
+// etiqueta potencial («pot», «regp», «revp»).
 export const PRESENCE_KEYS = EVIDENCE.filter((e) => e.presence).map((e) => e.key);
 // Evidencias que CONFIRMAN una especie en un estado concreto (presencia por estado, ni dudosa ni
 // de auditoría): se usan para acotar las obras regionales que no dicen en qué estado está cada
@@ -320,6 +334,7 @@ export const AREA_SUMMARY = [
   { id: "dudoso", keys: ["catQ"], color: "#9cbde3", label: `Registros dudosos («?») del ${refName("catalogo")} en estados cubiertos` },
   { id: "auditoria", keys: ["res"], color: "#8a8a8a", label: "Estados consolidados sin fuente desagregada (auditoría)" },
   { id: "potencial", keys: ["pot"], color: "#b9b9ae", label: `Especies potenciales según el ${refName("catalogo")} (no es presencia)` },
+  { id: "potencialBiblio", keys: ["regp", "revp"], color: "#d9b8a8", label: "Especies potenciales según bibliografía regional sin localidad en el área (no es presencia)" },
 ];
 
 // Paleta para fuentes nacionales (meta.fuentes de flora.json). Se asigna por
