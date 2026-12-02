@@ -635,3 +635,6 @@ body[data-route="mapa"] { overflow: hidden; }
 
 /* Signo de híbrido con nota (ui.js → sciName) */
 abbr.hib { text-decoration: underline dotted; text-underline-offset: 2px; cursor: help; font-style: normal; }
+
+/* Enlaces a POWO y GBIF en la descripción de la especie */
+.desc-links { margin: 0 0 10px; }
