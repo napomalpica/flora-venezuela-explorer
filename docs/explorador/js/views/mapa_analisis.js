@@ -177,7 +177,7 @@ export function createAnalyzer(ctx) {
       if (tok !== S.token) return;
       const revs = new Set(report.works.filter((w) => w.type === "rev").map((w) => w.id));
       const notes = [];
-      if (report.outsideM2 > 1e6) notes.push(`${fmt(Math.round(report.outsideM2 / 1e6))} km² de la zona quedan fuera de la capa de estados de referencia (mar, frontera o Guayana Esequiba): allí solo se cuentan los GPS y las obras con polígono.`);
+      if (report.outsideM2 > 1e6) notes.push(`${fmt(Math.round(report.outsideM2 / 1e6))} km² de la zona quedan fuera de la capa de estados de referencia (mar, otro país o Guayana Esequiba, que la capa no incluye): allí solo se cuentan los GPS y las obras con polígono.`);
       if (zona.items.some((x) => x.tipo === "anp" && x.envolvente)) notes.push("Incluye un polígono envolvente de la capa de áreas protegidas: puede abarcar terreno fuera del límite legal, que sigue una cota.");
       for (const b of report.crop?.bordes || []) notes.push(`Altitud: ${bordeText(b)}.`);
       if (report.overlap) notes.push("Algunos territorios elegidos se solapan entre sí: en esa parte la superficie se calcula sin contarla dos veces, de forma aproximada.");

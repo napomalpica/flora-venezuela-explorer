@@ -20,6 +20,7 @@
 //       presencia (regt) solo en estados cubiertos por completo, potencial (regp) en el resto.
 //   R7  Aporte propio de la bibliografía: citada en un estado del área donde el Catálogo no la registra.
 //   R8  Formaciones: se omiten las franjas de altitud de borde (< BORDE_FORMACION_PCT % de su superficie).
+//   R9  Superficie fuera de la capa de estados: solo la real (mar, otro país), no las rendijas de las celdas simplificadas.
 //   ZO  celdas.json y areas_gps.json llevan el orden de zonas_regionales.geojson (zonas_ids).
 //   R4  GPS: en polígonos dibujados/subidos, las especies con GPS son exactamente las que
 //       tienen algún punto dentro del polígono (recálculo con Turf).
@@ -245,6 +246,10 @@ const PARAMO = C.formaciones.findIndex((n) => /param/i.test(n));
 await runCase("Mérida completo (selección directa del estado)", [{ tipo: "estado", id: "ME" }]);
 await runCase("Mérida completo con recorte altitudinal 2.000–3.000 m", [{ tipo: "estado", id: "ME" }], { alt: [2000, 3000] });
 await runCase("Nueva Esparta por polígono dibujado (≥ 98 %)", [box(-64.5, 10.68, -63.7, 11.25)]);
+{ const r = await runCase("Polígono dentro de Guárico (sin mar ni frontera)", [box(-67.5, 8.5, -65.5, 9.5)]);
+  check(r.rep.outsideM2 < 1e6, `R9 superficie «fuera de la capa de estados» de un polígono interior: ${(r.rep.outsideM2 / 1e6).toFixed(2)} km² (< 1 km²; se mide contra estados.geojson, no contra las celdas simplificadas)`);
+  const m = await runCase("Polígono en la costa de Falcón (incluye mar)", [box(-69.8, 11.3, -69.0, 11.8)]);
+  check(m.rep.outsideM2 > 1000e6, `R9 el mar sí cuenta como fuera: ${(m.rep.outsideM2 / 1e6).toFixed(0)} km²`); }
 { const fi = C.formaciones.indexOf("Herbazales tepuyanos");
   const r = await runCase("Formación «Herbazales tepuyanos» (bordes de altitud < 2 % omitidos)", [{ tipo: "formacion", id: String(fi), nombre: "Herbazales tepuyanos" }]);
   // Recálculo independiente: franjas de la formación por superficie; se quitan los extremos < 2 %.
