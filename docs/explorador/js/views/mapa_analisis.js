@@ -421,13 +421,14 @@ export function createAnalyzer(ctx) {
     return `${b.name} entre ${fmt(b.lo)} y ${fmt(b.hi)} m (${b.modo === "bibliografia" ? `según ${citaPag(b)}` : "sin los bordes del mapa"})`;
   }
   // Explicación en lenguaje llano de lo que se deja fuera
-  function bordeExplica(b) {
+  function bordeExplica(b, rep) {
     const nombre = b.name.toLowerCase();
     const km2 = fmt(Math.max(1, Math.round(b.omitidoM2 / 1e6)));
     const tramos = [b.demLo < b.lo ? `por debajo de ${fmt(b.lo)} m` : "", b.demHi > b.hi ? `por encima de ${fmt(b.hi)} m` : ""].filter(Boolean).join(" y ");
     const fuera = b.omitidoM2 > 0;
     if (b.modo === "bibliografia") {
-      return `Según ${citaPag(b)}, los ${nombre} crecen entre ${fmt(b.lo)} y ${fmt(b.hi)} m de altitud.${fuera ? ` El mapa de formaciones marca ${km2} km² de ${nombre} ${tramos}: se dejan fuera porque probablemente son errores del mapa.` : ""} Si quieres incluirlos, cambia la altitud en «Afinar».`;
+      const terreno = rep ? ` En esta zona, el terreno de la formación dentro de ese rango va de ${fmt(rep.demMin)} a ${fmt(rep.demMax)} m.` : "";
+      return `Según ${citaPag(b)}, los ${nombre} crecen entre ${fmt(b.lo)} y ${fmt(b.hi)} m de altitud.${terreno}${fuera ? ` El mapa de formaciones marca ${km2} km² de ${nombre} ${tramos}: se dejan fuera porque probablemente son errores del mapa.` : ""} Si quieres incluirlos, cambia la altitud en «Afinar».`;
     }
     return `Se dejan fuera ${km2} km² que el mapa marca como ${nombre} ${tramos}: son menos del ${BORDE_FORMACION_PCT} % de la formación y probablemente errores del mapa. Si quieres incluirlos, cambia la altitud en «Afinar».`;
   }
@@ -510,7 +511,8 @@ export function createAnalyzer(ctx) {
     <p class="small muted">Todas las cifras son números de especies de plantas vasculares (helechos, gimnospermas y plantas con flor). Una misma especie puede aparecer en varias tarjetas; dentro de cada tarjeta se cuenta una sola vez.</p>`;
 
     const parts = [];
-    parts.push(`<p><strong>Dónde está el área.</strong> Ocupa ${sup(rep.areaM2)} en ${statesTxt || "una zona sin estado asignado"}${rep.ups[0] ? `, sobre todo en la unidad de paisaje ${esc(rep.ups[0].name)}` : ""}, ${altTxt} de altitud (${esc(CITAS.dem)}).${soloBordes ? rep.crop.bordes.map((b) => ` ${esc(bordeExplica(b))}`).join("") : rep.crop ? ` Se analiza solo una parte de la zona elegida: ${esc(cropText(rep))} (${sup(rep.crop.fullAreaM2)} sin recortar).` : ""}</p>`);
+    const altLit = soloBordes && rep.crop.bordes.every((b) => b.modo === "bibliografia");
+    parts.push(`<p><strong>Dónde está el área.</strong> Ocupa ${sup(rep.areaM2)} en ${statesTxt || "una zona sin estado asignado"}${rep.ups[0] ? `, sobre todo en la unidad de paisaje ${esc(rep.ups[0].name)}` : ""}${altLit ? "." : `, ${altTxt} de altitud (${esc(CITAS.dem)}).`}${soloBordes ? rep.crop.bordes.map((b) => ` ${esc(bordeExplica(b, rep.crop.bordes.length === 1 ? rep : null))}`).join("") : rep.crop ? ` Se analiza solo una parte de la zona elegida: ${esc(cropText(rep))} (${sup(rep.crop.fullAreaM2)} sin recortar).` : ""}</p>`);
     parts.push(`<p><strong>Plantas registradas dentro del área.</strong> ${gps.length ? `${fmt(gps.length)} especies tienen al menos un espécimen de herbario u observación con coordenadas que caen dentro del área (${esc(CITAS.gps)}). Es la evidencia más directa de presencia.` : "No hay especímenes con coordenadas dentro del área en GBIF ni en PteridoPortal."}</p>`);
     if (wLocal.length) parts.push(`<p><strong>Plantas citadas en estudios de esta zona.</strong> ${fmt(bibLocal.length)} especies aparecen en ${wLocal.length === 1 ? "el inventario" : "los inventarios"} ${wLocal.map(cite).join("; ")}, cuya zona de estudio se cruza con el área.</p>`);
     if (wTerr.length) parts.push(`<p><strong>Bibliografía regional sin localidad en el área.</strong> ${wTerr.map(cite).join("; ")} no ${wTerr.length === 1 ? "tiene" : "tienen"} un área de estudio delimitada en nuestros datos: dicen en qué estado está cada especie, no dónde. Es el mismo tipo de dato que el Catálogo y se trata igual: ${bibTerr.length ? `<strong>${fmt(bibTerr.length)}</strong> especies citadas en un estado que el área cubre por completo cuentan como presencia` : "ningún estado citado está cubierto por completo"}; ${bibPot.length ? `<strong>${fmt(bibPot.length)}</strong> citadas en estados cubiertos solo en parte, sin otra evidencia, son <strong>potenciales</strong> (estado + altitud de la especie)` : "no quedan especies potenciales por esta vía"}.</p>`);
