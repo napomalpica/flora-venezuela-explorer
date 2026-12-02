@@ -319,10 +319,14 @@ async function collectCells(items, onProgress = () => {}) {
   const cells = new Map();
   const partialGeoms = [];   // [{ idx, parts:[{p, bb}] }] de ítems que cubren celdas en parte
   const addWhole = (i) => cells.set(i, { whole: true, area: cellArea(i), parts: [] });
+  // Una celda cubierta al >= 99,5 % se da por entera para la SUPERFICIE (redondeos entre la
+  // geometría simplificada y el área geodésica), pero no para los puntos: queda marcada «aprox»
+  // y sus GPS se comprueban uno a uno contra el territorio (una celda puede ser un multipolígono
+  // con un trozo pequeño fuera, donde caiga un ejemplar).
   const addPiece = (i, a, k) => {
     const cur = cells.get(i);
-    if (cur?.whole) return;
-    if (a >= 0.995 * cellArea(i)) { addWhole(i); return; }
+    if (cur?.whole) { if (cur.aprox && !cur.parts.includes(k)) cur.parts.push(k); return; }
+    if (a >= 0.995 * cellArea(i)) { cells.set(i, { whole: true, aprox: true, area: cellArea(i), parts: [...(cur?.parts || []), k] }); return; }
     if (!cur) cells.set(i, { whole: false, area: a, parts: [k], pieces: [a] });
     else { cur.parts.push(k); cur.pieces.push(a); cur.area = Math.min(cellArea(i), cur.area + a); cur.overlap = true; }
   };
@@ -448,7 +452,7 @@ export async function analyzeSelection(sel, { onProgress = () => {} } = {}) {
     const [sp, lat, lon, src, cnt] = g.points[n];
     const c = ci >= 0 ? cells.get(ci) : outside.some((x) => lon >= x.bb[0] && lon <= x.bb[2] && lat >= x.bb[1] && lat <= x.bb[3] && inside(x.parts, lon, lat)) ? { whole: true } : null;
     if (!c) continue;
-    if (!c.whole) {
+    if (!c.whole || c.aprox) {
       const key = `${lat}|${lon}|${c.parts.join(",")}`;
       let ok = cache.get(key);
       if (ok === undefined) { ok = c.parts.some((k) => inside(pg.get(k), lon, lat)); cache.set(key, ok); }

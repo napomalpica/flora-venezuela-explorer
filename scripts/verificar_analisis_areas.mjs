@@ -16,6 +16,8 @@
 //       con el DEM del área y no cultivadas,
 //       MENOS toda especie con alguna evidencia de presencia (config.presence).
 //   ID  Coherencia de ids: cada derivado lleva el flora_hash de flora.json.
+//   R4  GPS: en polígonos dibujados/subidos, las especies con GPS son exactamente las que
+//       tienen algún punto dentro del polígono (recálculo con Turf).
 //   R3  Fuentes separadas: cada clave bibliográfica sale solo de sus obras;
 //       los contadores de cada filtro (cualquiera / exclusivamente) coinciden
 //       con las especies que devuelve el filtro; la partición por clase de
@@ -52,6 +54,7 @@ await store.getEvidence();
 // --- Datos crudos para el recálculo independiente ---
 const RAW = JSON.parse(fs.readFileSync(path.join(EXP, "data", "evidencia.json"), "utf8")).species;
 const FLORA = new Map(JSON.parse(fs.readFileSync(path.join(REPO, "docs", "data", "flora.json"), "utf8")).species.map((a) => [a[0], a]));
+const GPS = JSON.parse(fs.readFileSync(path.join(REPO, "docs", "data", "ocurrencias_gps.json"), "utf8")).points;
 const ZONAS = JSON.parse(fs.readFileSync(path.join(REPO, "docs", "data", "zonas_regionales.geojson"), "utf8"));
 const STATE_KEYS = cfg.STATE_LIST_KEYS;
 const rawState = (st, k) => new Set(Object.entries(RAW).filter(([, e]) => (e[k] || []).includes(st)).map(([s]) => Number(s)));
@@ -117,6 +120,18 @@ async function runCase(name, items, recorte = {}, { enableRev = false } = {}) {
   }
   check(okAny, "R3 contador de cada barra = especies del filtro «cualquiera»");
   check(okOnly, "R3 «solo esta» = especies del filtro «exclusivamente»");
+  // R4: GPS recalculado de forma independiente (punto en polígono con Turf sobre
+  // ocurrencias_gps.json) para zonas de polígonos dibujados o subidos, sin recortes.
+  if (!rep.crop && items.every((it) => it.tipo === "poligono")) {
+    const polys = items.map((it) => it.geom);
+    const expG = new Set();
+    for (const [sp, lat, lon] of GPS) {
+      if (polys.some((g) => turf.booleanPointInPolygon([lon, lat], g, { ignoreBoundary: true }))) expG.add(sp);
+    }
+    const gotG = new Set(ids.filter((id) => m.get(id).keys.has("gg") || m.get(id).keys.has("gp")));
+    const faltan = [...expG].filter((x) => !gotG.has(x)), sobran = [...gotG].filter((x) => !expG.has(x));
+    check(faltan.length === 0 && sobran.length === 0, `R4 GPS: ${gotG.size} especies = recálculo punto-en-polígono (${expG.size}; faltan ${faltan.length}, sobran ${sobran.length})`);
+  }
   const part = {}; for (const id of ids) { const k = evm.presenceClass(m.get(id)); part[k] = (part[k] || 0) + 1; }
   check(Object.values(part).reduce((a, b) => a + b, 0) === c.total, `R3 partición por clase suma el total: ${JSON.stringify(part)}`);
   return { rep, m, c, ms };
@@ -150,6 +165,10 @@ await runCase("Mérida completo (selección directa del estado)", [{ tipo: "esta
 await runCase("Mérida completo con recorte altitudinal 2.000–3.000 m", [{ tipo: "estado", id: "ME" }], { alt: [2000, 3000] });
 await runCase("Nueva Esparta por polígono dibujado (≥ 98 %)", [box(-64.5, 10.68, -63.7, 11.25)]);
 await runCase("Polígono parcial en Mérida", [box(-71.3, 8.5, -71.0, 8.7)]);
+{ const r = await runCase("Polígono dibujado que cruza varios estados (Apure, Bolívar, Amazonas…)", [box(-68.6, 5.6, -64.0, 8.3)]);
+  check(r.rep.states.length >= 4 && r.rep.fullStates.length === 0, `el polígono reconoce todos los estados que cruza (${r.rep.states.map((s) => s.s).join(", ")}), ninguno completo`);
+  const proj = new Set(r.rep.proj.states);
+  check(r.rep.states.every((s) => proj.has(s.s)), "el «Potencial» se proyecta desde TODOS los estados que cruza el polígono, no desde uno"); }
 await runCase("Polígono parcial en Mérida con revisiones taxonómicas activadas", [box(-71.3, 8.5, -71.0, 8.7)], {}, { enableRev: true });
 await runCase("Polígono parcial en Mérida con recorte 2.400–3.400 m", [box(-71.3, 8.5, -71.0, 8.7)], { alt: [2400, 3400] });
 await runCase("Zona de estudio de Aranguren (2015), chama_seco_aranguren_2015", [zona("chama_seco_aranguren_2015")]);
