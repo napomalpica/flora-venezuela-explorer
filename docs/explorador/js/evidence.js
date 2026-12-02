@@ -150,16 +150,16 @@ export function countEvidence(evMap, speciesIds) {
 /**
  * Clase de presencia de un registro, derivada de config.js (campo presence y
  * marcas doubtful / inferred), de la más fuerte a la más débil:
- *   "area" > "territorio" > "dudoso" > "potencial" > "otra".
+ *   "area" > "dudoso" > "potencial" > "otra".
  * Cada especie cae en exactamente una clase: los totales por clase suman el total.
  */
-export const PRESENCE_CLASSES = ["area", "territorio", "dudoso", "potencial", "otra"];
+export const PRESENCE_CLASSES = ["area", "dudoso", "potencial", "otra"];
 export function presenceClass(r) {
-  let best = 4;
+  let best = 3;
   for (const k of r.keys) {
     const d = EVIDENCE_BY_KEY[k];
     if (!d) continue;
-    const c = d.presence === "area" ? 0 : d.presence === "territorio" ? 1 : d.doubtful ? 2 : d.inferred ? 3 : 4;
+    const c = d.presence ? 0 : d.doubtful ? 1 : d.inferred ? 2 : 3;
     if (c < best) best = c;
   }
   return PRESENCE_CLASSES[best];

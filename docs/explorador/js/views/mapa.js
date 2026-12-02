@@ -687,15 +687,20 @@ function evidenceWidget(ev, baseN, selN, base) {
   const nC = (c) => fmt(byClass[c] || 0);
   // Especies (de cualquier clase) citadas en bibliografía regional activa: su aporte se ve aunque
   // ya estén documentadas por otra fuente. Claves derivadas de config.js (WORK_KEYS).
-  let nBib = 0;
-  if (S.area.type === "custom") for (const [id, r] of S.evMap) if (S.filteredIds.has(id) && WORK_KEYS.some((k) => r.keys.has(k))) nBib++;
+  let nBib = 0, nPotCat = 0, nPotBib = 0;
+  if (S.area.type === "custom") for (const [id, r] of S.evMap) {
+    if (!S.filteredIds.has(id)) continue;
+    if (WORK_KEYS.some((k) => r.keys.has(k))) nBib++;
+    if (r.keys.has("pot")) nPotCat++;
+    if (r.keys.has("regp") || r.keys.has("revp")) nPotBib++;
+  }
   const notes = [];
   if (S.area.type === "anp" || S.area.type === "cuencas") notes.push("Para este tipo de área solo existe evidencia por coordenadas: el Catálogo y la bibliografía se refieren a estados, no a estos polígonos.");
   if (S.area.type === "custom") notes.push(`Las evidencias estatales (Catálogo, herbario con estado declarado) solo se asignan si el área cubre ≥ 98 % del estado y no hay recorte altitudinal. «Potencial» no es evidencia de presencia y nunca se asigna a una especie con otra evidencia en el área.`);
   if (ev.present.includes("ecob")) notes.push("«Bibliografía de la formación» es parcial: el pipeline actual descarta esa evidencia cuando la especie ya tiene GPS en la misma formación.");
   const body = `
     ${S.area.type === "custom"
-      ? `<p class="sentence">En <strong>${esc(S.area.name)}</strong> hay <strong>${fmt(baseN)}</strong> especies de plantas${filterSentence()}: <strong>${nC("area")}</strong> documentadas dentro del área, <strong>${nC("territorio")}</strong> citadas solo en bibliografía regional sin localidad en el área${byClass.dudoso ? `, <strong>${nC("dudoso")}</strong> solo con registro dudoso del Catálogo` : ""} y <strong>${nC("potencial")}</strong> potenciales según el Nuevo Catálogo de la Flora Vascular de Venezuela, que no son presencia.${nBib ? ` En total, <strong>${fmt(nBib)}</strong> de estas especies aparecen en la bibliografía regional, incluidas las que ya tienen otra evidencia (ver «Bibliografía regional aplicable» en el informe).` : ""}</p>`
+      ? `<p class="sentence">En <strong>${esc(S.area.name)}</strong> hay <strong>${fmt(baseN)}</strong> especies de plantas${filterSentence()}: <strong>${nC("area")}</strong> documentadas dentro del área${byClass.dudoso ? `, <strong>${nC("dudoso")}</strong> solo con registro dudoso del Catálogo` : ""} y <strong>${nC("potencial")}</strong> potenciales, que no son presencia${nPotCat || nPotBib ? ` (${[nPotCat ? `${fmt(nPotCat)} según el Nuevo Catálogo de la Flora Vascular de Venezuela` : "", nPotBib ? `${fmt(nPotBib)} según bibliografía regional sin localidad en el área` : ""].filter(Boolean).join(" y ")}${nPotCat && nPotBib ? "; una especie puede estar en ambas" : ""})` : ""}.${nBib ? ` En total, <strong>${fmt(nBib)}</strong> de estas especies aparecen en la bibliografía regional, incluidas las que ya tienen otra evidencia (ver «Bibliografía regional aplicable» en el informe).` : ""}</p>`
       : `<p class="sentence">En <strong>${esc(S.area.name)}</strong> hay <strong>${fmt(baseN)}</strong> plantas (especies)${filterSentence()} registradas por al menos una fuente; <strong>${fmt(ev.multi)}</strong> (${pct(ev.multi, baseN)}) aparecen en más de una fuente.</p>`}
     <p class="muted small">Cada barra indica cuántas plantas registra esa fuente en el área. Debajo, cuántas de ellas aparecen <b>solo</b> en esa fuente y en ninguna otra.</p>
     ${barList(rows, { clickable: true, active: S.evSel, max: baseN })}

@@ -6,11 +6,12 @@
 //
 //   Nivel 1 · GPS dentro del polígono          → gg (GBIF), gp (PteridoPortal)
 //   Nivel 2 · Bibliografía regional aplicable  → rega (área de estudio intersecta),
-//             regt (obra sin polígono: estado + altitud compatibles),
-//             rev  (revisión taxonómica nacional; desactivada por defecto)
+//             regt (obra sin localidad, estado cubierto ≥ 98 %: presencia),
+//             rev  (revisión taxonómica nacional, ídem; desactivada por defecto)
 //   Nivel 3 · Estado cubierto ≥ 98 %           → evidencias de lista estatal (STATE_LIST_KEYS)
-//   Nivel 4 · Potencial (estado + altitud)     → pot, solo si la especie no tiene NINGUNA
-//             evidencia de presencia en el área (PRESENCE_KEYS, derivadas de config.js)
+//   Nivel 4 · Potencial (estado + altitud)     → pot (Catálogo), regp (obra regional sin
+//             localidad) y revp (revisión) en estados cubiertos solo en parte; solo si la
+//             especie no tiene NINGUNA evidencia de presencia (PRESENCE_KEYS, de config.js)
 //
 // El área es una SELECCIÓN de territorios combinables (estados, unidades de paisaje,
 // formaciones vegetales, áreas protegidas, cuencas, polígonos dibujados o subidos),
@@ -497,7 +498,7 @@ export async function analyzeSelection(sel, { onProgress = () => {} } = {}) {
     }
   });
   for (const [oid, a] of hitArea) if (zoneArea.get(oid) > 0 && a / zoneArea.get(oid) >= FULL_COVER_PCT / 100) fullCover.add(oid);
-  const works = applicableWorks({ obras, ev, withGeom, spatialHit, fullCover, stSet: new Set(states.map((s) => s.s)), demMin, demMax });
+  const works = applicableWorks({ obras, ev, withGeom, spatialHit, fullCover, stSet: new Set(states.map((s) => s.s)), fullSet: new Set(fullStates), demMin, demMax });
 
   // 6. Geometría para el mapa: territorios elegidos (y, con recorte, celdas que quedan)
   let feature = toMultiPolygon(display);
@@ -544,7 +545,7 @@ function confirmadaEnEstados(E, estados) {
   return false;
 }
 
-function applicableWorks({ obras, ev, withGeom, spatialHit, fullCover, stSet, demMin, demMax }) {
+function applicableWorks({ obras, ev, withGeom, spatialHit, fullCover, stSet, fullSet = new Set(), demMin, demMax }) {
   const fmtAlt = (v) => (v >= 4600 ? "4.600+" : v.toLocaleString("es-VE"));
   const works = [];
   for (const [oid, meta] of obras) {
@@ -572,7 +573,10 @@ function applicableWorks({ obras, ev, withGeom, spatialHit, fullCover, stSet, de
       }
     }
     if (!type) continue;
-    const ids = [];
+    // ids: presencia (rega; o regt/rev en un estado cubierto por completo).
+    // potIds: regt/rev solo en estados cubiertos en parte → potencial (regp/revp).
+    const ids = [], potIds = [];
+    const completos = (sts) => sts.some((s) => fullSet.has(s));
     // Obra sin desglose por especie (criterio territorial): solo las especies que otra fuente
     // registra en el estado del área, y con altitud compatible (Catálogo o respaldo; si no, la
     // consolidada). Decisión del autor (2026-12-02): no se lista la obra completa.
@@ -586,13 +590,15 @@ function applicableWorks({ obras, ev, withGeom, spatialHit, fullCover, stSet, de
         const alt = altitudPotencial(E);
         const altOk = alt ? alt[1] >= demMin && alt[0] <= demMax : altCompatible(DB.byId.get(sp) || {}, demMin, demMax, true);
         if (!confirmadaEnEstados(E, estadosArea) || !altOk) { descartadas++; continue; }
-        ids.push(sp);
+        const enCompleto = confirmadaEnEstados(E, new Set([...estadosArea].filter((s) => fullSet.has(s))));
+        (enCompleto ? ids : potIds).push(sp);
         continue;
       }
       const regRec = (ev.raw.species[String(sp)]?.reg || []).find((r) => r[0] === oid);
       const spStates = regRec && regRec[1].length ? regRec[1] : (meta.estados || []);
       const allowedSt = withGeom.has(oid) ? new Set(meta.estados_sin_poligono || []) : null;
-      if (!spStates.some((s) => stSet.has(s) && (!allowedSt || allowedSt.has(s)))) continue;
+      const enArea = spStates.filter((s) => stSet.has(s) && (!allowedSt || allowedSt.has(s)));
+      if (!enArea.length) continue;
       if (type === "rev") {
         const s = DB.byId.get(sp);
         if (s && !altCompatible(s, demMin, demMax, true)) continue;
@@ -606,15 +612,16 @@ function applicableWorks({ obras, ev, withGeom, spatialHit, fullCover, stSet, de
         const altOk = alt ? alt[1] >= demMin && alt[0] <= demMax : altCompatible(DB.byId.get(sp) || {}, demMin, demMax, true);
         if (!altOk) { fueraAlt++; continue; }
       }
-      ids.push(sp);
+      (completos(enArea) ? ids : potIds).push(sp);
     }
-    if (!ids.length) continue;
+    if (!ids.length && !potIds.length) continue;
+    if (type !== "rega" && potIds.length) reason += ` ${potIds.length.toLocaleString("es-VE")} especies citadas en estados que el área cubre solo en parte cuentan como potenciales (estado + altitud, como el Catálogo), no como presencia.`;
     if (fueraAlt) reason += ` Se omiten ${fueraAlt.toLocaleString("es-VE")} especies de la obra cuya altitud (Catálogo o respaldo) no coincide con la del área.`;
-    if (acotar) reason += ` La obra no indica en qué estado está cada especie: solo se cuentan las ${ids.length.toLocaleString("es-VE")} que otra fuente (Catálogo, herbario o GPS) registra en ${[...estadosArea].join(", ")} con altitud compatible; quedan fuera ${descartadas.toLocaleString("es-VE")}.`;
-    works.push({ id: oid, meta, type, reason, ids, fullyCovered: fullCover.has(oid), acotada: acotar, descartadas, fueraAlt });
+    if (acotar) reason += ` La obra no indica en qué estado está cada especie: solo se cuentan las ${(ids.length + potIds.length).toLocaleString("es-VE")} que otra fuente (Catálogo, herbario o GPS) registra en ${[...estadosArea].join(", ")} con altitud compatible; quedan fuera ${descartadas.toLocaleString("es-VE")}.`;
+    works.push({ id: oid, meta, type, reason, ids, potIds, fullyCovered: fullCover.has(oid), acotada: acotar, descartadas, fueraAlt });
   }
   const rank = { rega: 0, regt: 1, rev: 2 };
-  works.sort((a, b) => rank[a.type] - rank[b.type] || b.ids.length - a.ids.length);
+  works.sort((a, b) => rank[a.type] - rank[b.type] || (b.ids.length + b.potIds.length) - (a.ids.length + a.potIds.length));
   return works;
 }
 
@@ -674,6 +681,17 @@ export async function evidenceFromReport(rep, { disabledWorks = new Set(), inclu
     const r = out.get(sp);
     if (r && PRESENCE_KEYS.some((k) => r.keys.has(k))) continue;
     rec(sp).keys.add("pot");
+  }
+  // Potencial según bibliografía sin localidad (estado cubierto en parte): mismo criterio
+  // que «pot», cada fuente con su clave (regp: obra regional; revp: revisión taxonómica).
+  for (const w of rep.works) {
+    if (disabledWorks.has(w.id) || !w.potIds?.length) continue;
+    const k = w.type === "rev" ? "revp" : "regp";
+    for (const sp of w.potIds) {
+      const r = out.get(sp);
+      if (r && PRESENCE_KEYS.some((p) => r.keys.has(p))) continue;
+      addWork(rec(sp), k, w.id);
+    }
   }
   rep.proj = { states: partial, byState, ids: projected, includeNoAlt, conRespaldo };
   return out;
