@@ -16,6 +16,7 @@
 //       con el DEM del área y no cultivadas,
 //       MENOS toda especie con alguna evidencia de presencia (config.presence).
 //   ID  Coherencia de ids: cada derivado lleva el flora_hash de flora.json.
+//   ZO  celdas.json y areas_gps.json llevan el orden de zonas_regionales.geojson (zonas_ids).
 //   R4  GPS: en polígonos dibujados/subidos, las especies con GPS son exactamente las que
 //       tienen algún punto dentro del polígono (recálculo con Turf).
 //   R5  Obras de varios estados sin desglose por especie: solo especies confirmadas en un
@@ -173,6 +174,15 @@ async function runCase(name, items, recorte = {}, { enableRev = false } = {}) {
     if (!fs.existsSync(p)) { check(false, `${rel} no existe`); continue; }
     const h = JSON.parse(fs.readFileSync(p, "utf8")).meta?.flora_hash;
     check(h === fh, `${rel}: flora_hash ${h ?? "(sin sello)"}${h === fh ? "" : " ≠ flora.json → regenerar"}`);
+  }
+}
+// --- Orden de las zonas de obras: celdas.json y areas_gps.json las indexan por posición -----
+{
+  console.log("\n== Orden de zonas_regionales.geojson (sello zonas_ids)");
+  const ids = JSON.stringify(ZONAS.features.map((f) => f.properties.id_obra));
+  for (const rel of ["docs/explorador/data/celdas.json", "docs/explorador/data/areas_gps.json"]) {
+    const z = JSON.parse(fs.readFileSync(path.join(REPO, rel), "utf8")).zonas_ids;
+    check(JSON.stringify(z) === ids, `${rel}: zonas_ids ${z ? (JSON.stringify(z) === ids ? "= capa" : "≠ capa → python scripts/build_explorador_data.py --pasos areas,celdas") : "(sin sello)"}`);
   }
 }
 

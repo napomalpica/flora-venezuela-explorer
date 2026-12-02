@@ -649,6 +649,14 @@ LAYERS = {
 }
 
 
+def zonas_ids():
+    """Sello de orden: id_obra de cada polígono de zonas_regionales.geojson, por posición.
+    celdas.json y areas_gps.json indexan las zonas por POSICIÓN; si la capa cambia (se quita o
+    añade una obra) sin regenerarlos, las zonas apuntarían a obras equivocadas. El explorador y
+    scripts/verificar_analisis_areas.mjs comparan este sello con la capa."""
+    return [(ft.get("properties") or {}).get("id_obra") for ft in load_json(DATA / "zonas_regionales.geojson")["features"]]
+
+
 def build_area_gps(points):
     log("3) Cruce GPS × polígonos de capas temáticas...")
     out = {}
@@ -677,6 +685,7 @@ def build_area_gps(points):
             }
         out[layer] = layer_out
         log(f"   {layer}: {len(geoms)} polígonos, {placed:,} puntos dentro")
+    out["zonas_ids"] = zonas_ids()
     dump_json(out, OUT / "areas_gps.json")
 
 
@@ -924,7 +933,7 @@ def build_celdas(points):
                  "campos_celda": ["estado", "unidad_paisaje", "alt_min", "alt_max", "formacion (índice; -1 = sin formación)", "superficie_m2"],
                  "fuentes": "Altura_UP_estados.geojson × Altura_ecosistemas_estados_web.geojson (Geoportal de Provita; Huber & Oliveira-Miranda 2010)"},
         "formaciones": names, "celdas": cells, "anp": capas["anp"], "cuencas": capas["cuencas"],
-        "zonas": zonas, "gps_celda": pcell,
+        "zonas": zonas, "zonas_ids": zonas_ids(), "gps_celda": pcell,
     }, OUT / "celdas.json")
     feats = [{"type": "Feature", "properties": {"c": i}, "geometry": round_coords(mapping(g.simplify(CELL_SIMPLIFY_TOL, preserve_topology=True)), nd=3)}
              for i, g in enumerate(geoms)]
@@ -988,6 +997,9 @@ def build_obras(states_full):
     for o in obras:
         gs = geom_by_obra.get(o.get("id_obra"))
         if not gs:
+            # Sin polígono en zonas_regionales.geojson: se analiza por estado y altitud.
+            o["tiene_poligono"] = False
+            o.pop("estados_sin_poligono", None)
             continue
         g = unary_union(gs)
         tocados = {sid for sid, sg in states_full.items() if sg.intersects(g)}
