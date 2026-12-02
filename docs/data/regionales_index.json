@@ -1,5 +1,5 @@
 {
-  "total_obras": 55,
+  "total_obras": 56,
   "obras": [
     {
       "id_obra": "cerro_copey_xena_1998",
@@ -69,11 +69,11 @@
       "cita_completa": "Funk, V. A., Hollowell, T., Berry, P. E., Kelloff, C., & Alexander, S. N. (2007). Checklist of the Plants of the Guiana Shield (Venezuela: Amazonas, Bolívar, Delta Amacuro; Guyana, Surinam, French Guiana). Contributions from the United States National Herbarium, 55, 1–584.",
       "url": "",
       "tiene_poligono": false,
-      "n_especies_powo": 49,
-      "n_en_base": 31,
-      "n_nuevas_para_portal": 18,
-      "n_aportan_estados": 29,
-      "n_sin_match": 0,
+      "n_especies_powo": 9307,
+      "n_en_base": 9282,
+      "n_nuevas_para_portal": 25,
+      "n_aportan_estados": 189,
+      "n_sin_match": 199,
       "resumen_obra": "Funk, V., T. Hollowell, P. Berry, C. Kelloff, and S. N. Alexander. Checklist of the Plants of the Guiana Shield (Venezuela: Amazonas, Bolivar, Delta Amacuro; Guyana, Surinam, French Guiana). Contributions from the United States National Herbarium, volume 55, 584 pages.",
       "resumen_origen": "pdf_verificado",
       "pdf_verificado": "checklist of the plants of the Guiana Shield.pdf"
@@ -1039,6 +1039,30 @@
       "resumen_obra": "El bosque estacionalmente inundable del Río Sipapo se ubica al Norte del Estado Amazonas en la región fitogeográfica de la Guayana venezolana. Con el fin de elaborar el catálogo florístico de este bosque, se realizaron inventarios florísticos en las riberas del Sipapo, se revisaron colecciones previas en los herbarios MER, MY, PORT, VEN y las bases de datos de los herbarios MO y NY.",
       "resumen_origen": "pdf_verificado",
       "pdf_verificado": "Camaripano-Venero & Castillo 2003_Espermatofitas_Cuao-Sipapo.pdf"
+    },
+    {
+      "id_obra": "cuyagua_pittier_alvarado_2017",
+      "titulo": "Composición florística preliminar de una selva estacional de los alrededores de Cuyagua, P.N. Henri Pittier",
+      "autores": "H. Alvarado & M. Ponce",
+      "anio": "2002",
+      "categoria": "Inventario regional",
+      "estados": [
+        "AR"
+      ],
+      "area_geografica": "Alrededores de Cuyagua, Parque Nacional Henri Pittier, estado Aragua",
+      "alt_min": 50,
+      "alt_max": 500,
+      "especies_reportadas": null,
+      "cita_completa": "Alvarado, H. & M. Ponce. 2017. Composición florística preliminar de una selva estacional de los alrededores de Cuyagua, Parque Nacional Henri Pittier, estado Aragua, Venezuela.",
+      "url": "",
+      "tiene_poligono": true,
+      "n_especies_powo": 84,
+      "n_en_base": 83,
+      "n_nuevas_para_portal": 1,
+      "n_aportan_estados": 13,
+      "n_sin_match": 7,
+      "resumen_obra": "Inventario regional correspondiente a Alrededores de Cuyagua, Parque Nacional Henri Pittier, estado Aragua, abarcando un gradiente altitudinal de 50–500 m s.n.m.",
+      "resumen_origen": "metadatos"
     },
     {
       "id_obra": "psidium_rivero_2017",
