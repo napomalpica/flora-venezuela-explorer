@@ -36,6 +36,7 @@ const S = {
   evSel: null,   // null = fuentes marcadas por defecto (selectArea; config.js → DEFAULT_EV_KEYS)
   ecoColor: "riesgo",   // capa de formaciones: «riesgo» (Libro Rojo) o «formacion» (un color por formación)
   ecoOff: new Set(),    // formaciones ocultas con el selector
+  vistaPrev: null,      // capas y formaciones visibles antes de analizar una formación (vistaFormacion)
   ecoNames: [],         // nombres de la capa (los rellena enableLayer)
   evMode: "any",
   metric: "total",
@@ -545,6 +546,7 @@ async function selectArea(area, { fly = true, fromUrl = false, keepSel = false }
   // detalle»: GPS, Catálogo por estado y altitud, herbario, bibliografía regional y Libro Rojo.
   if (area.type === "ecosistemas") { await AN.runFromLayerArea(area); return; }
   S.area = area;
+  await vistaFormacion(area);
   if (!fromUrl && !keepSel) { S.evSel = null; S.page = 1; S.listQ = ""; S.altLo = ""; S.altHi = ""; S.ecoSel = new Set(); S.chartScope = "all"; }
   $("#data-panel").innerHTML = `<div class="panel-loading"><div class="spinner"></div></div>`;
   S.evMap = await resolveArea(area);
@@ -563,6 +565,33 @@ async function selectArea(area, { fly = true, fromUrl = false, keepSel = false }
   $("#map-hint").hidden = area.type !== "pais";
   writeQuery();
   renderPanel();
+}
+
+// Al analizar una formación vegetal se ve solo esa formación: las demás quedan ocultas (mismo
+// filtro que el selector de formaciones) y se apagan las capas de áreas que la tapan. Al salir de
+// la formación se restaura lo que había antes (S.vistaPrev). Petición del autor, 2026-12-03.
+const CAPAS_QUE_TAPAN = ["estados", "anp", "cuencas", "zonas"];
+async function vistaFormacion(area) {
+  const fz = formacionDeZona(area);
+  if (fz) {
+    if (!S.vistaPrev) S.vistaPrev = { ecoOff: new Set(S.ecoOff), capas: CAPAS_QUE_TAPAN.filter((id) => S.active.has(id)) };
+    if (!S.active.has("ecosistemas")) await enableLayer("ecosistemas", false);
+    const canon = ecoInfo(fz)?.name || fz;
+    const alias = S.ecoFlora?.meta.alias || {};
+    S.ecoOff = new Set(S.ecoNames.filter((n) => n !== fz && (alias[n] || n) !== canon));
+    applyEcoStyle();
+    // Más opaca, para que destaque sobre el satélite aunque se vea el país entero
+    if (S.map.getLayer("ecosistemas-fill")) S.map.setPaintProperty("ecosistemas-fill", "fill-opacity", 0.8 * (S.opacity.ecosistemas ?? 1));
+    for (const id of CAPAS_QUE_TAPAN) if (S.active.has(id)) { S.active.delete(id); setLayerVisibility(id, false); }
+  } else if (S.vistaPrev) {
+    S.ecoOff = S.vistaPrev.ecoOff;
+    applyEcoStyle();
+    setOpacity("ecosistemas", S.opacity.ecosistemas ?? 1);   // vuelve a la opacidad normal
+    for (const id of S.vistaPrev.capas) await enableLayer(id, false);
+    S.vistaPrev = null;
+  } else return;
+  renderLegend();
+  renderMenu();
 }
 
 // Perfil del territorio (paisaje, vegetación, altitud) para la descripción del área (perfil.js).
