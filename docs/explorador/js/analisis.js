@@ -368,15 +368,23 @@ async function collectCells(items, onProgress = () => {}) {
       const geo = await getCeldasGeo();
       const parts = polysOf(it.geom);
       const bb = t.bbox(it.geom);
-      let inCells = 0;
       for (const f of geo.features) {
         if (!bboxOverlap(bb, f._bbox)) continue;
         const a = interArea(parts, f, f._bbox);
-        if (a > 1) { addPiece(f.properties.c, a, k); inCells += a; }
+        if (a > 1) addPiece(f.properties.c, a, k);
       }
       display.push(it.geom);
       partialGeoms.push({ idx: k, parts, bb });
-      outsideM2 += Math.max(0, parts.reduce((a, { p }) => a + safe(() => t.area(p), 0), 0) - inCells);
+      // Superficie fuera de la capa de estados: se mide contra estados.geojson, NO contra las celdas
+      // simplificadas (celdas_geo.json, ~300 m), cuyas rendijas entre celdas sumaban falsos «fuera»
+      // (p. ej. 134 km² en un polígono de Guárico sin mar ni frontera).
+      const est = await layerGeo("estado");
+      let enEstados = 0;
+      for (const f of est.features) {
+        f._bbox = f._bbox || t.bbox(f);
+        if (bboxOverlap(bb, f._bbox)) enEstados += interArea(parts, f, f._bbox);
+      }
+      outsideM2 += Math.max(0, parts.reduce((a, { p }) => a + safe(() => t.area(p), 0), 0) - enEstados);
       if (items.length === 1) perimKm = parts.reduce((a, { p }) => a + safe(() => t.length(t.polygonToLine(p), { units: "kilometers" }), 0), 0);
     }
   }
