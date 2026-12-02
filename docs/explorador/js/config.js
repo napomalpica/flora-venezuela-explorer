@@ -267,15 +267,15 @@ export const EVIDENCE = [
   },
   // --- Evidencias exclusivas del analizador de áreas (polígonos dibujados o subidos) ---
   {
-    key: "rega", short: "Biblio. local", label: "Obra regional cuya área de estudio se cruza con el polígono",
+    key: "rega", short: "Biblio. regional · en la zona", label: "Bibliografía regional: levantamiento florístico cuya área de estudio se cruza con la zona",
     color: "#c8553d", method: "Intersección del área de estudio de la obra",
     desc: "La especie está citada en una obra regional cuyo polígono o localidad de estudio se cruza con el área analizada (Nivel 2 del analizador original).",
     scopes: ["custom"], presence: "area", works: true,
   },
   {
-    key: "regt", short: "Biblio. territorial", label: "Obra regional sin polígono (estado + altitud compatibles)",
+    key: "regt", short: "Biblio. regional · sin localidad", label: "Bibliografía regional: levantamiento sin localidad en la zona (mismo estado y altitud compatible)",
     color: "#e07b5f", method: "Estado de la cita + rango altitudinal de la obra",
-    desc: "La especie está citada en una obra sin polígono delimitado, para un estado que se cruza con el área, y el rango altitudinal de la obra es compatible con el del área. Documenta la especie en el estado o región, pero no la localiza dentro del polígono; aun así, la especie deja de figurar como «Potencial».",
+    desc: "La especie está citada en un levantamiento florístico regional sin área de estudio delimitada en nuestros datos, para un estado que se cruza con el área, y el rango altitudinal de la obra es compatible con el del área. Documenta la especie en el estado o la región, pero no la localiza dentro de la zona; aun así, la especie deja de figurar como «Potencial».",
     scopes: ["custom"], presence: "territorio", works: true,
   },
   {

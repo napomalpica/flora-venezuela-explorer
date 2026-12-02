@@ -563,7 +563,7 @@ function applicableWorks({ obras, ev, withGeom, spatialHit, fullCover, stSet, de
         reason = type === "rev"
           ? `Revisión taxonómica de alcance nacional que cita especímenes en ${shared.join(", ")}. Desactivada por defecto para no inflar el listado local.`
           : partialGeom
-            ? `La obra declara ${shared.join(", ")}, pero su polígono en zonas_regionales.geojson no cubre ese estado; se aplica el criterio territorial (estado + altitud compatible, ${fmtAlt(demMin)}–${fmtAlt(demMax)} m).`
+            ? `La obra declara ${shared.join(", ")}, pero su polígono en zonas_regionales.geojson no cubre ese estado; se aplica el criterio por estado y altitud (estado + altitud compatible, ${fmtAlt(demMin)}–${fmtAlt(demMax)} m).`
             : `Obra sin polígono delimitado que cubre ${shared.join(", ")} en un rango altitudinal compatible con el área (${fmtAlt(demMin)}–${fmtAlt(demMax)} m).`;
         if (type === "rev" && partialGeom) reason = `Revisión taxonómica que declara ${shared.join(", ")} (no cubierto por su polígono). Desactivada por defecto para no inflar el listado local.`;
       }
