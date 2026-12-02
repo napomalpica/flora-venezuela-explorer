@@ -657,6 +657,7 @@ function applicableWorks({ obras, ev, withGeom, spatialHit, fullCover, stSet, fu
       (completos(enArea) ? ids : potIds).push(sp);
     }
     if (!ids.length && !potIds.length) continue;
+    if (meta.alt_fuente === "dem_poligono" && meta.alt_min != null) reason += ` El artículo no da altitud: su rango (${fmtAlt(Number(meta.alt_min))}–${fmtAlt(Number(meta.alt_max))} m) se calculó del modelo de elevación sobre su área de estudio (data-curacion/altitud_obras.csv).`;
     if (type !== "rega" && potIds.length) reason += ` ${potIds.length.toLocaleString("es-VE")} especies citadas en estados que el área cubre solo en parte cuentan como potenciales (estado + altitud, como el Catálogo), no como presencia.`;
     if (fueraAlt) reason += ` Se omiten ${fueraAlt.toLocaleString("es-VE")} especies de la obra cuya altitud (Catálogo o respaldo) no coincide con la del área.`;
     if (acotar) reason += ` La obra no indica en qué estado está cada especie: solo se cuentan las ${(ids.length + potIds.length).toLocaleString("es-VE")} que otra fuente (Catálogo, herbario o GPS) registra en ${[...estadosArea].join(", ")} con altitud compatible; quedan fuera ${descartadas.toLocaleString("es-VE")}.`;

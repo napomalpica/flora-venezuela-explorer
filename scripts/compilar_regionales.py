@@ -8,6 +8,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_web_data as bwd
+import altitud_obras
+
+ALTITUD_CURADA = altitud_obras.cargar()   # data-curacion/altitud_obras.csv
 
 ROOT = Path(__file__).resolve().parent.parent
 REG_DIR = ROOT / "data-fuentes" / "regionales"
@@ -120,6 +123,11 @@ def main():
         default_states = norm_states(o.get("estados", ""))
         default_amin = parse_int_or_none(o.get("alt_min"))
         default_amax = parse_int_or_none(o.get("alt_max"))
+        alt_fuente = "catalogo_obras"
+        # Rango curado (data-curacion/altitud_obras.csv) para obras cuyo artículo no da altitud
+        if id_obra in ALTITUD_CURADA:
+            default_amin, default_amax = ALTITUD_CURADA[id_obra]["alt_min"], ALTITUD_CURADA[id_obra]["alt_max"]
+            alt_fuente = ALTITUD_CURADA[id_obra]["fuente"]
 
         agrupadas = {}
         unmatched = []
@@ -233,6 +241,7 @@ def main():
             "area_geografica": o["area_geografica"],
             "alt_min": default_amin,
             "alt_max": default_amax,
+            "alt_fuente": alt_fuente,
             "especies_reportadas": parse_int_or_none(o.get("especies_reportadas")),
             "cita_completa": o["cita_completa"],
             "url": o.get("url", ""),

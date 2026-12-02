@@ -1,0 +1,2 @@
+id_obra,alt_min,alt_max,fuente,nota
+gran_sabana_ramirez_2012,800,1600,dem_poligono,"El artículo (Ramírez et al. 2012, Área de estudio, pp. 250-253) no da altitud; el valor anterior de catalogo_obras.csv (800-1450) lo escribió scripts/_archivo/ampliar_regionales.py sin fuente. Calculado con scripts/altitud_obras.py --calcular: polígono de 14.958 km², sin bordes < 2 % (241 km², 1,6 %, incluidas cumbres de tepuy de 2.200-2.600 m). Decisión del autor, 2026-12-02."
