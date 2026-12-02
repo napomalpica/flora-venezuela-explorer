@@ -1,8 +1,17 @@
 # -*- coding: utf-8 -*-
 """
-Asigna automáticamente polígonos oficiales de Áreas Naturales Protegidas (Parques Nacionales,
-Monumentos Naturales, etc.) y Cuencas Hidrográficas a las obras de catalogo_obras.csv
-dentro de docs/data/zonas_regionales.geojson.
+Asigna polígonos oficiales de Áreas Naturales Protegidas (Parques Nacionales, Monumentos
+Naturales, etc.) y Cuencas Hidrográficas a las obras de catalogo_obras.csv dentro de
+docs/data/zonas_regionales.geojson.
+
+Solo se escriben los enlaces revisados de MAPEO_MANUAL. La coincidencia por nombre
+(título / área geográfica contra los nombres de las capas) solo PROPONE candidatos, que se
+listan para revisarlos: en la auditoría de 2026-12-02 los 7 enlaces automáticos existentes
+eran erróneos (p. ej. «Delta Amacuro» → Cuenca Amacuro para el Guiana Shield; «Sierra de
+Perijá» → PN Perijá para los páramos de toda la cordillera; río Aragua de Monagas → cuenca
+Aragua de Anzoátegui). Una obra sin polígono se analiza por estado y altitud, que es lo
+honesto cuando no se conoce su área de estudio.
+Las obras con activo = NO en catalogo_obras.csv se omiten.
 """
 
 import csv
@@ -101,9 +110,12 @@ def main():
     replaced_pts = 0
     to_remove_indices = set()
 
+    propuestas = []
     for o in obras:
         oid = (o.get("id_obra") or "").strip()
         if not oid or oid in has_polygon:
+            continue
+        if (o.get("activo") or "SI").strip().upper() != "SI":
             continue
 
         chosen = None
@@ -122,6 +134,9 @@ def main():
                     break
 
         if not chosen or not chosen["geometry"]:
+            continue
+        if oid not in MAPEO_MANUAL:
+            propuestas.append(f"  [PROPUESTA] {oid:40s} -> {chosen['label']} (revisar; añadir a MAPEO_MANUAL si es correcta)")
             continue
 
         new_feat = {
@@ -142,6 +157,10 @@ def main():
             replaced_pts += 1
 
         print(f"  [OK] {oid:40s} -> {chosen['label']}")
+
+    if propuestas:
+        print("\nCoincidencias por nombre NO aplicadas (verificar con la obra antes de usarlas):")
+        print("\n".join(propuestas))
 
     if to_remove_indices:
         features = [ft for i, ft in enumerate(features) if i not in to_remove_indices]

@@ -473,6 +473,9 @@ export async function analyzeSelection(sel, { onProgress = () => {} } = {}) {
     const oid = z.properties.id_obra;
     if (!oid) return;
     withGeom.add(oid);
+    // celdas.json indexa las zonas por posición: si su sello no coincide con la capa, no se usa
+    // (scripts/verificar_analisis_areas.mjs lo detecta; hay que regenerar celdas.json).
+    if (C.zonas_ids && C.zonas_ids[zi] !== oid) { console.warn(`celdas.json desfasado respecto a zonas_regionales.geojson (posición ${zi}: ${oid})`); return; }
     const Z = C.zonas[String(zi)];
     if (!Z) return;
     if (Z.puntos) {   // localidad puntual: dentro si su celda está y, en celda parcial, si el punto cae en el territorio
