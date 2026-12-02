@@ -217,7 +217,7 @@ export const PATHS = {
 // ---------------------------------------------------------------------------
 export const EVIDENCE = [
   {
-    key: "cat", short: refCite("catalogo"), label: refName("catalogo"),
+    base: true, key: "cat", short: refCite("catalogo"), label: refName("catalogo"),
     color: "#2f6fb5", method: "Literatura de referencia nacional",
     desc: `El estado figura en la distribución de la especie según el ${refName("catalogo")}. La distribución se toma del Excel base del proyecto, una transcripción manual del Catálogo hecha por el autor entre 2015 y 2020; las filas cotejadas con el PDF del Catálogo y halladas erróneas se corrigen (data-curacion/correcciones_catalogo.csv, con la página de cada corrección).`,
     scopes: ["estado", "custom"], stateList: true, presence: "area",
@@ -229,25 +229,25 @@ export const EVIDENCE = [
     scopes: ["estado", "custom"], stateList: true, doubtful: true,
   },
   {
-    key: "gg", short: "GPS · GBIF", label: `Ocurrencia georreferenciada · GBIF ${refParen("gbif")}`,
+    base: true, key: "gg", short: "GPS · GBIF", label: `Ocurrencia georreferenciada · GBIF ${refParen("gbif")}`,
     color: "#6c9a1f", method: "Coordenada dentro del polígono",
     desc: "Al menos un registro de GBIF con coordenadas que caen dentro del área (cruce punto-en-polígono). Se indica el nº de registros.",
     scopes: ["estado", "anp", "cuencas", "ecosistemas", "zonas", "custom"], counted: true, presence: "area",
   },
   {
-    key: "gp", short: "GPS · PteridoPortal", label: `Ocurrencia georreferenciada · PteridoPortal ${refParen("pterido")}`,
+    base: true, key: "gp", short: "GPS · PteridoPortal", label: `Ocurrencia georreferenciada · PteridoPortal ${refParen("pterido")}`,
     color: "#138a72", method: "Coordenada dentro del polígono",
     desc: "Al menos un espécimen de PteridoPortal con coordenadas dentro del área. Se indica el nº de registros.",
     scopes: ["estado", "anp", "cuencas", "ecosistemas", "zonas", "custom"], counted: true, presence: "area",
   },
   {
-    key: "hg", short: "Herbario · GBIF", label: `Espécimen de herbario · GBIF ${refParen("gbif")} · estado por coordenada filtrada`,
+    base: true, key: "hg", short: "Herbario · GBIF", label: `Espécimen de herbario · GBIF ${refParen("gbif")} · estado por coordenada filtrada`,
     color: "#d9a21b", method: "Coordenada del espécimen cruzada con los límites estatales, tras control de calidad",
     desc: "Registro de GBIF no clasificado como observación (espécimen preservado, vivo, muestra o sin tipo declarado) cuya coordenada cae dentro del estado según la capa de límites estatales del proyecto. En procesar_gbif.py solo cuentan para el estado las coordenadas con incertidumbre ≤ 20 km o sin incertidumbre declarada, y se descartan los registros cuya altitud de etiqueta difiere más de 800 m del DEM. No se usa el estado escrito en la etiqueta (stateProvince). «GPS · GBIF» no aplica esos filtros; por eso ambas evidencias se muestran por separado.",
     scopes: ["estado", "custom"], stateList: true, presence: "area",
   },
   {
-    key: "hp", short: "Herbario · PteridoPortal", label: `Espécimen de herbario · PteridoPortal ${refParen("pterido")} · estado declarado`,
+    base: true, key: "hp", short: "Herbario · PteridoPortal", label: `Espécimen de herbario · PteridoPortal ${refParen("pterido")} · estado declarado`,
     color: "#a8661c", method: "Estado escrito en la etiqueta del espécimen",
     desc: "El estado aparece declarado en especímenes de herbario de PteridoPortal. No implica coordenada validada.",
     scopes: ["estado", "custom"], stateList: true, presence: "area",
@@ -259,10 +259,10 @@ export const EVIDENCE = [
     scopes: ["estado", "zonas"], presence: "area", works: true,
   },
   {
-    key: "ecob", short: "Biblio. formación*", label: "Citada para la formación en la bibliografía (mínimo)",
-    color: "#8e5ea2", method: "Especie nombrada en la descripción o la ficha de la formación, o en un inventario de esa formación",
-    desc: `La especie aparece nombrada al describir la formación en el ${refName("libroRojoEco")} (${refCite("ecosistemas")}; ${refCite("ecoFichas")}) o en un inventario regional hecho en esa formación. Solo se cuenta cuando la especie no tiene ya un registro GPS en la misma formación, así que la cifra es un mínimo.`,
-    scopes: ["ecosistemas"], partial: true, presence: "area",
+    key: "lre", short: "Libro Rojo de los Ecosistemas", label: `Nombrada al describir la formación · ${refName("libroRojoEco")}`,
+    color: "#8e5ea2", method: "Especie nombrada en la descripción o la ficha de la formación vegetal",
+    desc: `El ${refName("libroRojoEco")} nombra la especie al describir la formación vegetal (descripción general de ${refCite("ecosistemas")} o ficha de ${refCite("ecoFichas")}). Solo se asigna cuando la zona analizada es una o varias formaciones vegetales.`,
+    scopes: ["ecosistemas", "custom"], presence: "area",
   },
   {
     key: "lrf", short: refCite("libroRojo"), label: `Ficha del ${refName("libroRojo")}`,
@@ -334,6 +334,11 @@ export const PRESENCE_KEYS = EVIDENCE.filter((e) => e.presence).map((e) => e.key
 // de auditoría): se usan para acotar las obras regionales que no dicen en qué estado está cada
 // especie (p. ej. Flora de los Llanos: la obra cubre 7 estados, pero no los desglosa por especie).
 export const STATE_CONFIRM_KEYS = EVIDENCE.filter((e) => e.presence === "area" && !e.doubtful && !e.audit && (e.stateList || e.counted)).map((e) => e.key);
+// Fuentes base, activadas por defecto en el filtro por fuente de cada área (decisión del autor,
+// 2026-12-02): las cuatro fuentes nacionales de la base (Nuevo Catálogo, WCVP, GBIF y
+// PteridoPortal) en todas sus formas de presencia. WCVP solo da la distribución por país, así que
+// dentro de Venezuela no tiene evidencia propia; a escala nacional son las claves src0…src3.
+export const BASE_KEYS = EVIDENCE.filter((e) => e.base).map((e) => e.key);
 // Evidencias que enlazan obras bibliográficas (record.obrasBy[key]).
 export const WORK_KEYS = EVIDENCE.filter((e) => e.works).map((e) => e.key);
 
