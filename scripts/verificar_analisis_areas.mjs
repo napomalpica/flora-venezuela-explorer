@@ -19,6 +19,7 @@
 //   R6  Bibliografía regional sin localidad: estado de la especie en la obra + altitud de la especie;
 //       presencia (regt) solo en estados cubiertos por completo, potencial (regp) en el resto.
 //   R7  Aporte propio de la bibliografía: citada en un estado del área donde el Catálogo no la registra.
+//   R8  Formaciones: se omiten las franjas de altitud de borde (< BORDE_FORMACION_PCT % de su superficie).
 //   ZO  celdas.json y areas_gps.json llevan el orden de zonas_regionales.geojson (zonas_ids).
 //   R4  GPS: en polígonos dibujados/subidos, las especies con GPS son exactamente las que
 //       tienen algún punto dentro del polígono (recálculo con Turf).
@@ -244,6 +245,19 @@ const PARAMO = C.formaciones.findIndex((n) => /param/i.test(n));
 await runCase("Mérida completo (selección directa del estado)", [{ tipo: "estado", id: "ME" }]);
 await runCase("Mérida completo con recorte altitudinal 2.000–3.000 m", [{ tipo: "estado", id: "ME" }], { alt: [2000, 3000] });
 await runCase("Nueva Esparta por polígono dibujado (≥ 98 %)", [box(-64.5, 10.68, -63.7, 11.25)]);
+{ const fi = C.formaciones.indexOf("Herbazales tepuyanos");
+  const r = await runCase("Formación «Herbazales tepuyanos» (bordes de altitud < 2 % omitidos)", [{ tipo: "formacion", id: String(fi), nombre: "Herbazales tepuyanos" }]);
+  // Recálculo independiente: franjas de la formación por superficie; se quitan los extremos < 2 %.
+  const bandas = new Map();
+  for (const c of C.celdas) if (c[4] === fi) bandas.set(c[2], { a0: c[2], a1: c[3], area: (bandas.get(c[2])?.area || 0) + c[5] });
+  const bs = [...bandas.values()].sort((x, y) => x.a0 - y.a0), tot = bs.reduce((x, b) => x + b.area, 0);
+  let i = 0, j = bs.length - 1;
+  while (i < j && bs[i].area / tot * 100 < ana.BORDE_FORMACION_PCT) i++;
+  while (j > i && bs[j].area / tot * 100 < ana.BORDE_FORMACION_PCT) j--;
+  check(r.rep.demMin === bs[i].a0 && r.rep.demMax === bs[j].a1, `R8 bordes de la formación: DEM ${r.rep.demMin}–${r.rep.demMax} m = recálculo ${bs[i].a0}–${bs[j].a1} m (formación completa ${bs[0].a0}–${bs[bs.length - 1].a1} m)`);
+  check(!r.rep.works.some((w) => w.id === "sipapo_camaripano_2003"), "R8 un inventario de 80–150 m (río Sipapo) no se aplica a los herbazales tepuyanos");
+  const r2 = await runCase("Herbazales tepuyanos con altitud fijada por el usuario (0–3.000 m)", [{ tipo: "formacion", id: String(fi), nombre: "Herbazales tepuyanos" }], { alt: [0, 3000] });
+  check(r2.rep.demMin === bs[0].a0 && !r2.rep.crop?.bordes, "R8 si el usuario fija la altitud, no se omiten bordes"); }
 { const r = await runCase("Polígono de tierras bajas en Bolívar (Guiana Shield con altitud por especie)", [box(-64.6, 7.4, -63.6, 8.0)]);
   const w = r.rep.works.find((x) => x.id === "guiana_shield_venezuela_funk_2007");
   check(w && w.fueraAlt > 0, `el Guiana Shield omite especies fuera de la altitud del área (${w?.fueraAlt ?? 0}) y cuenta ${(w?.ids.length ?? 0) + (w?.potIds.length ?? 0)}`);

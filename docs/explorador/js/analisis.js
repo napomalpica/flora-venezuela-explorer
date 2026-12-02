@@ -25,6 +25,12 @@ import { DB, loadJSON, getEvidence, getGpsPoints, getObras, newRecord, addWork }
 import { PORTAL, STATE_LIST_KEYS, PRESENCE_KEYS, STATE_CONFIRM_KEYS } from "./config.js";
 
 export const FULL_COVER_PCT = 98;
+// Formaciones vegetales: franjas de altitud de borde que se omiten por defecto. Los polígonos de
+// la capa de formaciones (escala nacional) se cruzan con el modelo de elevación y arrastran
+// bordes imprecisos (p. ej. «Herbazales tepuyanos» llega a 0 m). En cada extremo se quitan las
+// franjas de 200 m con menos de este % de la superficie de la formación (decisión del autor,
+// 2026-12-02). Si el usuario fija la altitud en «Afinar», manda la suya.
+export const BORDE_FORMACION_PCT = 2;
 export const BUFFER_KM = 1;
 // Ancho de las bandas altitudinales de data/altitud_up.geojson (propiedades a0/a1).
 export const ALT_BAND_M = 200;
@@ -396,6 +402,30 @@ export async function selectionSummary(items) {
   };
 }
 
+/** Por formación: rango [lo, hi] tras quitar en cada extremo las franjas de 200 m con menos de
+ *  BORDE_FORMACION_PCT % de su superficie, y superficie omitida. */
+function bordesFormacion(cells, C) {
+  const porForm = new Map();
+  for (const [i, c] of cells) {
+    const [, , a0, a1, e] = C.celdas[i];
+    if (!porForm.has(e)) porForm.set(e, new Map());
+    const m = porForm.get(e), k = `${a0}|${a1}`;
+    m.set(k, { a0, a1, area: (m.get(k)?.area || 0) + c.area });
+  }
+  const out = new Map();
+  for (const [e, m] of porForm) {
+    if (e < 0) continue;
+    const bandas = [...m.values()].sort((x, y) => x.a0 - y.a0);
+    const total = bandas.reduce((x, b) => x + b.area, 0);
+    let i = 0, j = bandas.length - 1;
+    while (i < j && (bandas[i].area / total) * 100 < BORDE_FORMACION_PCT) i++;
+    while (j > i && (bandas[j].area / total) * 100 < BORDE_FORMACION_PCT) j--;
+    const omitidoM2 = bandas.filter((b, k) => k < i || k > j).reduce((x, b) => x + b.area, 0);
+    out.set(e, { lo: bandas[i].a0, hi: bandas[j].a1, omitidoM2, totalM2: total, demLo: bandas[0].a0, demHi: bandas[bandas.length - 1].a1 });
+  }
+  return out;
+}
+
 export async function analyzeSelection(sel, { onProgress = () => {} } = {}) {
   const t = T();
   const { C, stateArea } = await getCeldas();
@@ -406,8 +436,11 @@ export async function analyzeSelection(sel, { onProgress = () => {} } = {}) {
   const altR = rc.alt ? snapAltRange(rc.alt) : null;
   const formR = rc.formaciones?.length ? new Set(rc.formaciones.map(Number)) : null;
   const fullAreaM2 = [...cells.values()].reduce((a, c) => a + c.area, 0);
+  // Bordes de altitud de las formaciones (solo si la zona son formaciones y no hay altitud fijada)
+  const bordes = !altR && sel.items.length && sel.items.every((it) => it.tipo === "formacion") ? bordesFormacion(cells, C) : null;
   const keep = (i) => {
     const c = C.celdas[i];
+    if (bordes) { const b = bordes.get(c[4]); if (b && (c[2] < b.lo || c[3] > b.hi)) return false; }
     return (!altR || bandInRange(c[2], altR[0], altR[1])) && (!formR || formR.has(c[4]));
   };
   for (const i of [...cells.keys()]) if (!keep(i)) cells.delete(i);
@@ -415,7 +448,8 @@ export async function analyzeSelection(sel, { onProgress = () => {} } = {}) {
   if (!cells.size && anyCrop) throw new Error("Con esos recortes no queda superficie: el área no tiene terreno en esa altitud o formación vegetal.");
   const areaM2 = [...cells.values()].reduce((a, c) => a + c.area, 0);
   const cropped = areaM2 < fullAreaM2 - 1;
-  const crop = cropped ? { lo: altR?.[0] ?? null, hi: altR?.[1] ?? null, formaciones: formR ? [...formR] : null, fullAreaM2 } : null;
+  const bordesInf = bordes ? [...bordes].filter(([, b]) => b.omitidoM2 > 0).map(([idx, b]) => ({ idx, name: C.formaciones[idx], ...b })) : [];
+  const crop = cropped ? { lo: altR?.[0] ?? null, hi: altR?.[1] ?? null, formaciones: formR ? [...formR] : null, fullAreaM2, bordes: bordesInf.length ? bordesInf : null } : null;
 
   // 3. Estados, unidades de paisaje, formaciones y rango DEM (superficies exactas)
   const stA = new Map(), upA = new Map(), foA = new Map();

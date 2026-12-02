@@ -5,7 +5,7 @@
 // =============================================================================
 import { STATES, CONS, CITAS, AREA_SUMMARY, refFull, refName, refCite } from "../config.js";
 import { DB } from "../store.js";
-import { analyzeSelection, selectionSummary, territoryCatalog, getCeldas, TERRITORY_TYPES, readUploadedFile, normalizeUpload, FULL_COVER_PCT, ALT_BAND_M } from "../analisis.js";
+import { analyzeSelection, selectionSummary, territoryCatalog, getCeldas, TERRITORY_TYPES, readUploadedFile, normalizeUpload, FULL_COVER_PCT, ALT_BAND_M, BORDE_FORMACION_PCT } from "../analisis.js";
 import { evidenceDef, presenceClass } from "../evidence.js";
 import { $, $$, esc, fmt, widget, toast, downloadCSV, slug, ICONS } from "../ui.js";
 
@@ -179,6 +179,7 @@ export function createAnalyzer(ctx) {
       const notes = [];
       if (report.outsideM2 > 1e6) notes.push(`${fmt(Math.round(report.outsideM2 / 1e6))} km² de la zona quedan fuera de la capa de estados de referencia (mar, frontera o Guayana Esequiba): allí solo se cuentan los GPS y las obras con polígono.`);
       if (zona.items.some((x) => x.tipo === "anp" && x.envolvente)) notes.push("Incluye un polígono envolvente de la capa de áreas protegidas: puede abarcar terreno fuera del límite legal, que sigue una cota.");
+      for (const b of report.crop?.bordes || []) notes.push(`Altitud: ${bordeText(b)}.`);
       if (report.overlap) notes.push("Algunos territorios elegidos se solapan entre sí: en esa parte la superficie se calcula sin contarla dos veces, de forma aproximada.");
       const all = (await selectionSummary(sel.items)).formaciones;
       const kept = zona.formaciones ? new Set(zona.formaciones) : null;
@@ -411,7 +412,13 @@ export function createAnalyzer(ctx) {
         ? `sin ${fuera.length === 1 ? "la formación" : "las formaciones"} ${fuera.join(", ")}`
         : `solo ${dentro.length === 1 ? "la formación" : "las formaciones"} ${dentro.join(", ")}`);
     }
+    for (const b of c.bordes || []) C.push(bordeText(b));
     return C.join(" · ");
+  }
+  // Bordes de altitud omitidos en una formación (analisis.js → bordesFormacion)
+  function bordeText(b) {
+    const tramos = [b.lo > b.demLo ? `${fmt(b.demLo)}–${fmt(b.lo)} m` : "", b.hi < b.demHi ? `${fmt(b.hi)}–${fmt(b.demHi)} m` : ""].filter(Boolean).join(" y ");
+    return `${esc(b.name)} entre ${fmt(b.lo)} y ${fmt(b.hi)} m (se omiten sus bordes de ${tramos}: ${fmt(Math.round(b.omitidoM2 / 1e6))} km², franjas con menos del ${BORDE_FORMACION_PCT} % de su superficie, probables imprecisiones del mapa; para incluirlas, fija la altitud en «Afinar»)`;
   }
   function zoneWidget() {
     const z = S.area.zona, rep = S.area.report;
