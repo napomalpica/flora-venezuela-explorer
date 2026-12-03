@@ -3,10 +3,12 @@
 Orquestador maestro del Portal Web Flora de Venezuela.
 
 Uso desde la raíz del proyecto:
-  python actualizar_portal.py regionales   -> Polígonos, compilación, resúmenes y fichas
-  python actualizar_portal.py gis          -> Capa de ecosistemas y fichas GPS
-  python actualizar_portal.py base         -> GBIF, PteridoPortal, flora.json, GPS y fichas
+  python actualizar_portal.py base         -> GBIF, PteridoPortal, flora.json, GPS, fichas y explorador
+  python actualizar_portal.py gis          -> Capa de formaciones vegetales, fichas y explorador
+  python actualizar_portal.py regionales   -> Obras regionales: polígonos, listas, resúmenes, fichas y explorador
   python actualizar_portal.py servidor     -> Inicia el servidor local en http://localhost:8000
+
+Cuál usar en cada caso y cómo comprobar el resultado: guias/02_actualizar_los_datos.md
 """
 
 import subprocess

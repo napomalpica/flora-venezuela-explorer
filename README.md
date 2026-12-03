@@ -2,7 +2,7 @@
 
 > Una plataforma web para consultar **qué plantas vasculares hay en Venezuela, dónde se han registrado y con qué evidencia**. Reúne en un solo mapa catálogos nacionales, colecciones de herbario, coordenadas GPS, listas de conservación y bibliografía regional, sin mezclar ni ocultar ninguna fuente.
 
-**Estado:** en desarrollo activo · **Demo en línea:** _pendiente (se publicará con GitHub Pages)_
+**Estado:** en desarrollo activo · **Versión de prueba:** https://flora-venezuela-explorer.pages.dev (con contraseña, para colegas que la revisan)
 
 <!-- CAPTURA: cuando tengas la demo, añade aquí una imagen, por ejemplo:
 ![Vista del mapa del explorador](docs/assets/captura_mapa.png) -->
@@ -58,69 +58,53 @@ flowchart LR
 ```
 
 - **Pipeline de datos (Python).** Lee las fuentes originales, reconcilia la taxonomía con WCVP, filtra la calidad de las coordenadas, hace los cruces espaciales (Shapely) y escribe archivos JSON/GeoJSON optimizados. Lo orquesta [`actualizar_portal.py`](actualizar_portal.py).
-- **Web (JavaScript sin compilación).** Módulos ES nativos que se cargan bajo demanda. No necesita servidor de aplicaciones ni base de datos: se publica como sitio estático (GitHub Pages).
+- **Web (JavaScript sin compilación).** Módulos ES nativos que se cargan bajo demanda. No necesita servidor de aplicaciones ni base de datos: se publica como sitio estático (Cloudflare Pages).
 - **Comprobación de los conteos.** `node scripts/verificar_analisis_areas.mjs` (Node ≥ 22) recalcula los conteos del analizador de áreas directamente sobre los datos y comprueba que todos los archivos derivados llevan el mismo sello de ids (`flora_hash`).
 - **Reglas de curación explícitas.** Por ejemplo: solo nombres aceptados en WCVP, exclusión de *sp.*, *cf.* y *aff.*, veto de POWO sobre el endemismo y ningún dato rellenado por suposición (si falta, queda vacío). Están documentadas al inicio de [`scripts/build_web_data.py`](scripts/build_web_data.py).
+
+## Guías: cómo se hace cada cosa
+
+Los procedimientos están escritos paso a paso, en lenguaje llano, en la carpeta [`guias/`](guias/README.md):
+
+| Guía | Para… |
+|---|---|
+| [1 · Ver la web en tu ordenador](guias/01_ver_la_web_en_tu_ordenador.md) | Abrir el explorador sin internet o probar un cambio. |
+| [2 · Actualizar los datos](guias/02_actualizar_los_datos.md) | Regenerar los datos tras una descarga nueva, una obra nueva o una corrección, y comprobar los conteos. |
+| [3 · Corregir un dato](guias/03_corregir_un_dato.md) | Corregir un estado, una altitud, un nombre o una familia, con su fuente. |
+| [4 · Publicar y compartir la web](guias/04_publicar_y_compartir.md) | Publicar los cambios, cambiar la contraseña, dar acceso. |
+| [5 · Guardar los cambios con Git y GitHub](guias/05_guardar_cambios_con_git.md) | Ramas, commits, pull requests. |
+
+Lo más rápido, para ver la web en local:
+
+```bash
+python actualizar_portal.py servidor
+# abrir http://localhost:8000/explorador/
+```
 
 ## Estructura del repositorio
 
 ```
-├── actualizar_portal.py     Orquestador: ejecuta el pipeline por bloques
-├── scripts/                 Pipeline de datos en Python
-│   └── _archivo/            Scripts de migraciones anteriores (histórico)
-├── data-curacion/           Curación manual y tablas de auditoría
+├── README.md                Este archivo
+├── guias/                   Procedimientos paso a paso
+├── actualizar_portal.py     Atajo: ejecuta los scripts en el orden correcto
+├── scripts/                 Pipeline de datos en Python (mapa en scripts/README.md)
+│   └── _archivo/            Scripts retirados (historial, no se ejecutan)
+├── data-curacion/           Correcciones, decisiones y auditorías del autor (mapa en data-curacion/README.md)
 ├── data-fuentes/regionales/ Listas de especies transcritas de la bibliografía regional
-├── functions/               Contraseña de acceso de la versión de prueba (Cloudflare Pages)
 ├── docs/                    Sitio web publicado
 │   ├── index.html           Portada: redirige al explorador
 │   ├── data/                Datos generados (flora.json, ecosistemas, obras regionales)
 │   └── explorador/          Explorador (mapa, análisis de áreas, fichas)
+├── functions/               Contraseña de la versión de prueba (Cloudflare Pages)
+├── CLAUDE.md                Decisiones de método del autor e instrucciones para el asistente de programación
 └── requirements.txt         Librerías de Python necesarias
 ```
 
-Los archivos originales de terceros (descargas de WCVP, GBIF, UICN, PteridoPortal, capas GIS y PDF) **no se incluyen** en el repositorio: pesan cientos de MB y cada fuente tiene sus propios términos de uso. La web sí publica los datos ya procesados que necesita (ver *Licencia*). La sección siguiente explica cómo obtener los originales.
+Los archivos originales de terceros (descargas de WCVP, GBIF, UICN, PteridoPortal, capas GIS y PDF) **no se incluyen** en el repositorio: pesan cientos de MB y cada fuente tiene sus propias condiciones de uso. La web sí publica los datos ya procesados que necesita (ver *Licencia*). Dónde colocarlos para regenerar los datos: [guía 2](guias/02_actualizar_los_datos.md).
 
-## Cómo ejecutarlo
+### Sobre el Excel base
 
-### Solo ver la web (no hace falta Python ni descargar nada)
-
-```bash
-cd docs
-python -m http.server 8000
-# abrir http://localhost:8000/explorador/
-```
-
-Hace falta un servidor local porque los navegadores bloquean la carga de datos desde `file://`.
-
-### Versión de prueba publicada (Cloudflare Pages)
-
-La carpeta `docs/` se publica en Cloudflare Pages desde la rama `main` (salida `docs`, sin comando de compilación). Mientras el repositorio sea privado, el sitio pide una contraseña única: `functions/_middleware.js` la compara con la variable secreta `CLAVE_SITIO` del proyecto (Settings → Variables and secrets, entorno Production). Sin esa variable, el sitio no se sirve. En local no se pide contraseña.
-
-### Regenerar los datos desde cero
-
-1. Instalar las dependencias: `pip install -r requirements.txt`
-2. Colocar las fuentes originales en estas rutas (son las que esperan los scripts):
-
-   | Archivo esperado | Fuente |
-   |---|---|
-   | `data-wcvp/wcvp.zip` | World Checklist of Vascular Plants (Kew) |
-   | `data-iucn/iucn-latest.zip` | Descarga de la Lista Roja de la UICN |
-   | `data-fuentes/gbif_venezuela.zip` | Descarga de GBIF en formato *Simple occurrence data* |
-   | `.zip` Darwin Core de PteridoPortal (se pasa con `--zip`) | PteridoPortal |
-   | `data-fuentes/Base de datos, Plantas vasculares VE.xlsx` | Transcripción manual del *Nuevo Catálogo de la Flora Vascular de Venezuela* (Hokche et al., 2008), hecha por el autor del proyecto entre 2015 y 2020. Puede contener errores de transcripción: los hallados al cotejarla con el PDF del Catálogo se corrigen en `data-curacion/correcciones_catalogo.csv`, con la página de cada corrección. El cotejo completo, fila a fila (estados, altitud y endemismo contra el Catálogo; categorías del Libro Rojo y «Endemica LR» contra la lista publicada en Huérfano et al., 2020), está en `data-curacion/revision_excel_vs_catalogo.csv` (columna `decision` para el autor); se regenera con `python scripts/auditar_excel_vs_catalogo.py <catalogo.pdf> [excel.xlsx]`, que lee el PDF por su maquetación (`scripts/leer_catalogo_pdf.py`). |
-   | `data-fuentes/gis/` | Capas de formaciones vegetales, áreas protegidas y cuencas (Geoportal de Provita) |
-
-3. Ejecutar el orquestador:
-
-   ```bash
-   python actualizar_portal.py base         # GBIF, PteridoPortal, catálogo, GPS y fichas
-   python actualizar_portal.py gis          # capa de ecosistemas
-   python actualizar_portal.py regionales   # bibliografía regional
-   python scripts/build_explorador_data.py  # datos del explorador (incluye la capa de unidades de paisaje)
-   python scripts/build_relieve.py --dem RUTA/AL/DEM.tif   # teselas y estadísticas del relieve (SRTM 1″)
-   python scripts/descargar_descripciones_gbif.py          # descripciones morfológicas desde GBIF (opcional)
-   node scripts/verificar_analisis_areas.mjs               # comprobar los conteos
-   ```
+`data-fuentes/Base de datos, Plantas vasculares VE.xlsx` es la transcripción manual del *Nuevo Catálogo de la Flora Vascular de Venezuela* (Hokche et al., 2008), hecha por el autor del proyecto entre 2015 y 2020. Puede contener errores de transcripción: los hallados al cotejarla con el PDF del Catálogo se corrigen en `data-curacion/correcciones_catalogo.csv`, con la página de cada corrección. El cotejo completo, fila a fila (estados, altitud y endemismo contra el Catálogo; categorías del Libro Rojo y «Endemica LR» contra la lista publicada en Huérfano et al., 2020), está en `data-curacion/revision_excel_vs_catalogo.csv`.
 
 ## Fuentes de datos
 
@@ -139,7 +123,7 @@ La carpeta `docs/` se publica en Cloudflare Pages desde la rama `main` (salida `
 
 **Datos:** Python · pandas · NumPy · Shapely · GeoPandas · PyMuPDF
 **Web:** JavaScript (módulos ES) · HTML · CSS · MapLibre GL JS · Turf.js · JSZip · shpjs
-**Publicación:** GitHub Pages (sitio estático)
+**Publicación:** Cloudflare Pages (sitio estático)
 
 ## Autor
 

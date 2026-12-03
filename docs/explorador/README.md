@@ -1,6 +1,6 @@
 # Explorador · Flora Vascular de Venezuela
 
-Aplicación web estática (HTML/CSS/JS con módulos ES, sin compilación) que vive en `docs/explorador/` y reutiliza los datos de `docs/data/` del portal existente. No modifica el portal anterior.
+Aplicación web estática (HTML/CSS/JS con módulos ES, sin compilación) que vive en `docs/explorador/` y usa los datos de `docs/data/` y `docs/explorador/data/`. Procedimientos paso a paso: [`guias/`](../../guias/README.md) en la raíz del repositorio.
 
 ## Ejecutar en local
 
@@ -10,7 +10,7 @@ python -m http.server 8000
 # abrir http://localhost:8000/explorador/
 ```
 
-Los módulos ES y `fetch` no funcionan con `file://`; hace falta un servidor (también sirve GitHub Pages desde `docs/`).
+Los módulos ES y `fetch` no funcionan con `file://`; hace falta un servidor. La versión publicada la sirve Cloudflare Pages desde `docs/` (guía 4).
 
 ## Regenerar datos propios del explorador
 
@@ -19,7 +19,7 @@ python scripts/descargar_arboles_endemicos.py    # lista roja de árboles endém
 python scripts/build_explorador_data.py          # obligatorio tras cambiar los datos del portal
 python scripts/build_explorador_data.py --pasos evidencia,obras   # solo algunos pasos
 python scripts/indexar_pdfs_regionales.py        # páginas de cita en los PDF (pip install pymupdf)
-python scripts/descargar_descripciones_powo.py   # descripciones POWO; prueba antes con --limite 50
+python scripts/descargar_descripciones_gbif.py   # descripciones de GBIF; prueba antes con --limite 50
 ```
 
 `data-curacion/obras_complemento.csv` es editable a mano: completa citas/URL y define qué PDF corresponde a cada obra.
@@ -40,7 +40,7 @@ Lee `docs/data/*`, `data-curacion/auditoria_taxonomia.csv` y `data-wcvp/wcvp*.zi
 | `obras.json` | Índice de obras con citas corregidas y `estados_sin_poligono`. |
 | `conservacion.json` | Por especie: ficha del Libro Rojo 2020 (`lrf`: categoría, criterios, altitud, página), historia desde 2003 (`lr03`: cambio de categoría con su motivo, eliminación o nombre anterior) y lista de árboles endémicos 2022 (`arb`). Fuentes: `data-curacion/libro_rojo_2020_cambios_2003.csv`, `data-curacion/libro_rojo_2020_fichas_lara.csv`, `data-fuentes/listas_rojas/arboles_endemicos_provita_bgci_2022.csv`. Los nombres que no cruzan con el catálogo quedan en `data-curacion/auditoria_fuentes_conservacion.csv`. |
 | `pdf_citas.json` | Página del PDF donde cada obra cita cada especie (indexar_pdfs_regionales.py). |
-| `descripciones/` | Descripciones de POWO con su fuente, en lotes de 500 especies (descargar_descripciones_powo.py). |
+| `descripciones/` | Descripciones morfológicas publicadas, desde GBIF, con su obra, licencia e idioma (descargar_descripciones_gbif.py; POWO bloquea las descargas automáticas). |
 
 Ejecutarlo cada vez que cambien `flora.json`, `ocurrencias_gps.json`, `fichas_detalle.json` o las capas.
 
