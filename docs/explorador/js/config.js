@@ -231,7 +231,7 @@ export const EVIDENCE = [
   {
     base: true, key: "gg", short: "GPS · GBIF", label: `Ocurrencia georreferenciada · GBIF ${refParen("gbif")}`,
     color: "#6c9a1f", method: "Coordenada dentro del polígono",
-    desc: "Al menos un registro de GBIF con coordenadas que caen dentro del área (cruce punto-en-polígono). Se indica el nº de registros.",
+    desc: "Al menos un registro de GBIF con coordenadas que caen dentro del área (cruce punto-en-polígono). Se indica el nº de registros. No cuentan las coordenadas de relleno: el centro del país o de un estado asignado a ejemplares cuya localidad solo dice «Venezuela» o el nombre de un estado (sobre todo del Field Museum), porque no son lugares de colecta.",
     scopes: ["estado", "anp", "cuencas", "ecosistemas", "zonas", "custom"], counted: true, presence: "area",
   },
   {
@@ -243,7 +243,7 @@ export const EVIDENCE = [
   {
     base: true, key: "hg", short: "Herbario · GBIF", label: `Espécimen de herbario · GBIF ${refParen("gbif")} · estado por coordenada filtrada`,
     color: "#d9a21b", method: "Coordenada del espécimen cruzada con los límites estatales, tras control de calidad",
-    desc: "Registro de GBIF no clasificado como observación (espécimen preservado, vivo, muestra o sin tipo declarado) cuya coordenada cae dentro del estado según la capa de límites estatales del proyecto. En procesar_gbif.py solo cuentan para el estado las coordenadas con incertidumbre ≤ 20 km o sin incertidumbre declarada, y se descartan los registros cuya altitud de etiqueta difiere más de 800 m del DEM. No se usa el estado escrito en la etiqueta (stateProvince). «GPS · GBIF» no aplica esos filtros; por eso ambas evidencias se muestran por separado.",
+    desc: "Registro de GBIF no clasificado como observación (espécimen preservado, vivo, muestra o sin tipo declarado) cuya coordenada cae dentro del estado según la capa de límites estatales del proyecto. En procesar_gbif.py solo cuentan para el estado las coordenadas con incertidumbre ≤ 20 km o sin incertidumbre declarada, y se descartan los registros cuya altitud de etiqueta difiere más de 800 m del DEM. No se usa el estado escrito en la etiqueta (stateProvince), salvo en las coordenadas de relleno (centro del país o de un estado): esas solo cuentan para el estado si el propio registro lo nombra y la coordenada cae dentro de él. «GPS · GBIF» no aplica esos filtros; por eso ambas evidencias se muestran por separado.",
     scopes: ["estado", "custom"], stateList: true, presence: "area",
   },
   {

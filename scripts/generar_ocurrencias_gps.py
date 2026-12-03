@@ -19,6 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from flora_hash import sellar  # noqa: E402  (sello de coherencia de ids)
+import coordenadas_relleno  # noqa: E402  (centro del país o de un estado: no es un punto GPS)
 
 csv.field_size_limit(min(sys.maxsize, 2147483647))
 
@@ -179,7 +180,7 @@ def match_species_id(row, exact_map, bino_map):
     return None
 
 
-def parse_dwc_stream(text_stream, delimiter: str, src_code: str, exact_map, bino_map, grid_counts):
+def parse_dwc_stream(text_stream, delimiter: str, src_code: str, exact_map, bino_map, grid_counts, relleno=None, excluidas=None):
     total_rows = 0
     matched_rows = 0
     reader = csv.DictReader(text_stream, delimiter=delimiter)
@@ -201,6 +202,13 @@ def parse_dwc_stream(text_stream, delimiter: str, src_code: str, exact_map, bino
         if not (VE_LAT_MIN <= lat <= VE_LAT_MAX and VE_LON_MIN <= lon <= VE_LON_MAX):
             continue
 
+        # Coordenadas de relleno de GBIF (scripts/coordenadas_relleno.py): no son lugares de colecta
+        if relleno is not None:
+            m = coordenadas_relleno.motivo(row, lat, lon, relleno)
+            if m:
+                excluidas[m] += 1
+                continue
+
         sp_id = match_species_id(row, exact_map, bino_map)
         if sp_id is None:
             continue
@@ -213,7 +221,7 @@ def parse_dwc_stream(text_stream, delimiter: str, src_code: str, exact_map, bino
     return total_rows, matched_rows
 
 
-def process_source(file_path: Path, inner_name, src_code: str, exact_map, bino_map, grid_counts):
+def process_source(file_path: Path, inner_name, src_code: str, exact_map, bino_map, grid_counts, relleno=None, excluidas=None):
     if inner_name:
         with zipfile.ZipFile(file_path, "r") as zf:
             with zf.open(inner_name, "r") as raw_head:
@@ -223,7 +231,7 @@ def process_source(file_path: Path, inner_name, src_code: str, exact_map, bino_m
             print(f"      -> Delimitador detectado: {delim_lbl}")
             with zf.open(inner_name, "r") as raw_f:
                 stream = io.TextIOWrapper(raw_f, encoding="utf-8", errors="replace", newline="")
-                return parse_dwc_stream(stream, delim, src_code, exact_map, bino_map, grid_counts)
+                return parse_dwc_stream(stream, delim, src_code, exact_map, bino_map, grid_counts, relleno, excluidas)
     else:
         with file_path.open("r", encoding="utf-8", errors="replace", newline="") as f_head:
             header_line = f_head.readline()
@@ -231,7 +239,7 @@ def process_source(file_path: Path, inner_name, src_code: str, exact_map, bino_m
         delim_lbl = "TAB" if delim == "\t" else repr(delim)
         print(f"      -> Delimitador detectado: {delim_lbl}")
         with file_path.open("r", encoding="utf-8", errors="replace", newline="") as stream:
-            return parse_dwc_stream(stream, delim, src_code, exact_map, bino_map, grid_counts)
+            return parse_dwc_stream(stream, delim, src_code, exact_map, bino_map, grid_counts, relleno, excluidas)
 
 
 def main():
@@ -249,9 +257,11 @@ def main():
     grid_counts = defaultdict(int)
     stats = {"gbif_rows": 0, "gbif_matched": 0, "pterido_rows": 0, "pterido_matched": 0}
 
+    excluidas = defaultdict(int)
     for fp, inner in gbif_sources:
         print(f"   Procesando GBIF: {fp.name} ({inner or 'archivo directo'})...")
-        tot, mat = process_source(fp, inner, "G", exact_map, bino_map, grid_counts)
+        relleno = coordenadas_relleno.detectar_coordenadas(fp, inner) if inner else {}
+        tot, mat = process_source(fp, inner, "G", exact_map, bino_map, grid_counts, relleno, excluidas)
         stats["gbif_rows"] += tot
         stats["gbif_matched"] += mat
         print(f"      Filas leídas: {tot:,} | Colectas GPS emparejadas: {mat:,}")
@@ -275,6 +285,7 @@ def main():
             "gbif_species": gbif_spp,
             "pterido_species": pter_spp,
             "precision_dec": 3,
+            "gbif_coordenadas_relleno_excluidas": dict(excluidas),
             **stats
         },
         "points": points
@@ -289,6 +300,7 @@ def main():
     print(f"\nListo -> {OUT_JSON}")
     print(f"   Localidades GPS deduplicadas: {len(points):,} ({unique_species:,} especies válidas)")
     print(f"   Desglose: GBIF = {gbif_spp:,} spp. | PteridoPortal = {pter_spp:,} spp.")
+    print(f"   Registros GBIF con coordenada de relleno (no son punto GPS): {dict(excluidas)}")
     print(f"   Peso del archivo: {size_mb:.2f} MB")
 
 

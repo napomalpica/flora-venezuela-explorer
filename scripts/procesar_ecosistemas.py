@@ -32,6 +32,7 @@ from shapely.strtree import STRtree
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from flora_hash import sellar  # noqa: E402
+import coordenadas_relleno  # noqa: E402  (centro del país o de un estado: no es un punto GPS)
 
 csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
 
@@ -221,7 +222,7 @@ def collect_occurrence_points(by_norm):
     occ_by_sp = {}
     stats = {"gbif_rows": 0, "gbif_pts": 0, "pterido_rows": 0, "pterido_pts": 0}
 
-    def add_point(sci_name, lon_s, lat_s, unc_s, src_key):
+    def add_point(sci_name, lon_s, lat_s, unc_s, src_key, fila=None, relleno=None):
         if not sci_name or not lon_s or not lat_s:
             return
         if unc_s:
@@ -241,6 +242,10 @@ def collect_occurrence_points(by_norm):
             lat = float(str(lat_s).replace(",", "."))
         except ValueError:
             return
+        # Coordenada de relleno de GBIF (centro del país o de un estado): no es un lugar de colecta
+        if relleno is not None and coordenadas_relleno.motivo(fila, lat, lon, relleno):
+            stats["gbif_relleno"] = stats.get("gbif_relleno", 0) + 1
+            return
         if -74.0 <= lon <= -59.5 and 0.4 <= lat <= 12.6:
             pts = occ_by_sp.setdefault(sp_id, set())
             pt_key = (round(lon, 4), round(lat, 4))
@@ -254,6 +259,7 @@ def collect_occurrence_points(by_norm):
             member = pick_occurrence_member(zf)
             if member:
                 print(f"  Leyendo GBIF: {GBIF_ZIP.name} -> {member}")
+                relleno_gbif = coordenadas_relleno.detectar_coordenadas(GBIF_ZIP, member)
                 with zf.open(member) as fh:
                     sample = fh.read(4096).decode("utf-8", errors="replace")
                     first_line = sample.splitlines()[0] if sample else ""
@@ -272,6 +278,8 @@ def collect_occurrence_points(by_norm):
                             row.get("decimalLatitude"),
                             row.get("coordinateUncertaintyInMeters"),
                             "gbif_pts",
+                            row,
+                            relleno_gbif,
                         )
 
     # 2. PteridoPortal

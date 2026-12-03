@@ -15,7 +15,7 @@ Salidas:
 Cita oficial de la descarga GBIF:
   GBIF.org (22 November 2026) GBIF Occurrence Download https://doi.org/10.15468/dl.ap459n
 
-Desarrollado por Napoleón Hely Malpica Salazar
+Desarrollado por Napoleón H. Malpica
 """
 
 import os
@@ -31,6 +31,9 @@ import unicodedata
 from collections import defaultdict, Counter
 import numpy as np
 import pandas as pd
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import coordenadas_relleno   # centro del país o de un estado: no es un lugar de colecta
 
 try:
     csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
@@ -236,6 +239,11 @@ def procesar_gbif():
 
     indice = IndiceEspacialDEM(ruta_gj)
 
+    print("Detectando coordenadas de relleno (centro del país o de un estado)...")
+    relleno = coordenadas_relleno.detectar_coordenadas(ruta_zip)
+    print(f"  Coordenadas repetidas sin localidad (regla 3): {len(relleno)}")
+    relleno_por_motivo = Counter()
+
     print(f"Leyendo ocurrencias GBIF desde: {ruta_zip}")
     stats = Counter()
     agregado = {}
@@ -339,7 +347,16 @@ def procesar_gbif():
                 alt_min_usar = None
                 alt_max_usar = None
 
-                if elev_label is not None:
+                # Coordenada de relleno (scripts/coordenadas_relleno.py): no da altitud, y el estado
+                # solo cuenta si el propio registro lo nombra y la coordenada cae dentro de él.
+                motivo_relleno = coordenadas_relleno.motivo(row, lat, lon, relleno)
+                if motivo_relleno:
+                    relleno_por_motivo[motivo_relleno] += 1
+                    stats["relleno_" + motivo_relleno] += 1
+                    estado_ok = coordenadas_relleno.estado_declarado(row) == sigla
+                    if not estado_ok:
+                        stats["relleno_sin_estado"] += 1
+                elif elev_label is not None:
                     if abs(elev_label - dem_mid) <= MAX_ELEV_DEM_DIFF_M:
                         alt_min_usar = elev_label
                         alt_max_usar = elev_label
@@ -354,7 +371,7 @@ def procesar_gbif():
                 else:
                     stats["sin_altitud_por_baja_precision"] += 1
 
-                if not estado_ok and alt_min_usar is None:
+                if not estado_ok and alt_min_usar is None and not motivo_relleno:
                     stats["descartadas_alta_incertidumbre"] += 1
                     continue
 
@@ -430,6 +447,9 @@ def procesar_gbif():
     df_out = pd.DataFrame(filas_salida)
     ruta_salida = os.path.join(DIR_ADICIONALES, "gbif_herbario.csv")
     df_out.to_csv(ruta_salida, index=False, encoding="utf-8-sig")
+
+    coordenadas_relleno.escribir_auditoria(os.path.join(DIR_CURACION, "coordenadas_relleno.csv"),
+                                           relleno, relleno_por_motivo)
 
     aud_df = pd.DataFrame([{"metrica": k, "valor": v} for k, v in stats.items()])
     ruta_aud = os.path.join(DIR_CURACION, "auditoria_gbif.csv")
