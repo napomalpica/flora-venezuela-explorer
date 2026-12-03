@@ -22,7 +22,8 @@ de comparar (no se vuelven a listar si ya cuadran con el PDF).
 Criterios (los mismos que sigue el propio Excel en la mayoría de los casos):
   - Una especie con variedades/subespecies se compara con la UNIÓN de todas (el Excel suma
     las variedades en el 89 % de los casos).
-  - «DC» en el Catálogo es errata por DF. «probablemente XX» cuenta como dudoso («?»).
+  - «DC» en el Catálogo es el Distrito Capital, la misma entidad que DF (Caracas y La Guaira): no es errata
+    (decisión del autor, 2026-12-03); se compara como DF. «probablemente XX» cuenta como dudoso («?»).
   - Altitud: el Catálogo pone entre paréntesis los extremos raros («1675–2800 (-3400) m»);
     vale tanto 1675–2800 como 1675–3400.
   - Libro Rojo: el Excel solo tenía columnas EX a NT; que le falten LC o DD no es un error.
@@ -565,13 +566,13 @@ def main():
             "clave": clave, "estados": sorted(b), "dudosos": sorted(bd),
             "alt": (min(x["alt_min"] for x in con_alt), max(x["alt_max"] for x in con_alt)) if con_alt else None,
             "endemica": ec_fila, "pagina": e0["pagina"], "nombre": e0["nombre"], "texto": texto_cat,
-            "errata_libro": any(x.get("siglas_raras") or x.get("dc") or x.get("alt_rara") for x in ents),
+            "errata_libro": any(x.get("siglas_raras") or x.get("alt_rara") for x in ents),
             "entrada_repetida": len(por_nombre[clave]) > 1, "errata_nombre": errata,
             "familia": fam_c, "familia_powo": fam_p, "familia_excel": fam_x,
             "corr_manual": cid if (corr and MARCA_AUTO not in (corr.get("verificacion") or "")) else "",
         }
         notas = [f"el libro imprime siglas inexistentes: {' '.join(x['siglas_raras'])} ({x['nombre']})" for x in ents if x.get("siglas_raras")]
-        notas += [f"el libro imprime «DC» (errata por DF) en {x['nombre']}" for x in ents if x.get("dc")]
+        notas += [f"el libro imprime «DC» (Distrito Capital = DF) en {x['nombre']}" for x in ents if x.get("dc")]
         if agregado:
             notas.append("especie con variedades: se compara con la suma de todas")
         tx, tc = a | ad, b | bd
@@ -694,7 +695,7 @@ def main():
             if any(h["tipo"] == "sigla_no_valida" for h in datos) and not (info["estados"] or info["dudosos"]):
                 m.append("la celda Estados del Excel tiene texto que no es una sigla y el Catálogo no imprime estados")
             if info["errata_libro"]:
-                m.append("el propio Catálogo tiene una errata en esta entrada (sigla inexistente, «DC» o altitud imposible)")
+                m.append("el propio Catálogo tiene una errata en esta entrada (sigla inexistente o altitud imposible)")
             if info["entrada_repetida"]:
                 m.append("el nombre aparece dos veces como entrada del Catálogo")
             if filas_por_clave[info["clave"]] > 1:
