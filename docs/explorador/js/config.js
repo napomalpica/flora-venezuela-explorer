@@ -517,3 +517,11 @@ export const STATES = {
 };
 
 export const PAGE_SIZE = 50;
+
+// Estatus de la WCVP con que se guarda un sinónimo (flora.json → synonyms[i][2]), en español.
+// Las etiquetas «Sinónimo» y «Variante ortográfica» ya las escribe build_web_data.py.
+export const SYN_STATUS_ES = {
+  Illegitimate: "Nombre ilegítimo", Invalid: "Nombre inválido",
+  Orthographic: "Variante ortográfica (estatus de la WCVP)", Misapplied: "Nombre mal aplicado",
+};
+export const synStatus = (st) => SYN_STATUS_ES[st] || st;

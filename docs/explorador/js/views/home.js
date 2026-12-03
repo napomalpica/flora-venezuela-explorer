@@ -43,7 +43,7 @@ export async function render(root) {
     <a class="kpi" href="#/familias"><b>${fmt(DB.families.size)}</b><span>familias · ${fmt(DB.genera.size)} géneros</span></a>
     <a class="kpi" href="#/especies?threat=lr"><b>${fmt(lrT)}</b><span>amenazadas según el ${refName("libroRojo")}</span></a>
     <a class="kpi" href="#/especies?threat=iu"><b>${fmt(iuT)}</b><span>amenazadas según la Lista Roja de la UICN</span></a>
-    <a class="kpi" href="#/fuentes"><b>${fmt(DB.synonyms.length)}</b><span>sinónimos vinculados</span></a>
+    <a class="kpi" href="#/sinonimos"><b>${fmt(DB.synonyms.length)}</b><span>sinónimos vinculados</span></a>
   </section>
 
   <section class="page home-grid">

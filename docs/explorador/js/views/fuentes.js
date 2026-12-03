@@ -77,7 +77,7 @@ export async function render(root) {
     </section>
 
     <section id="nombres"><h2>2. Los nombres de las plantas</h2>
-      <p>La autoridad para los nombres es la <strong>${esc(refName("wcvp"))}</strong>, la lista mundial de plantas vasculares de los Jardines Botánicos de Kew, que también es la base de ${esc(refName("powo"))}. Cuando un nombre del Catálogo o de una obra regional es hoy un sinónimo, la planta se cuenta bajo su nombre aceptado y el nombre antiguo queda como sinónimo buscable. Así, el explorador reúne <strong>${fmt(DB.species.length)}</strong> especies aceptadas y <strong>${fmt(DB.synonyms.length)}</strong> sinónimos.</p>
+      <p>La autoridad para los nombres es la <strong>${esc(refName("wcvp"))}</strong>, la lista mundial de plantas vasculares de los Jardines Botánicos de Kew, que también es la base de ${esc(refName("powo"))}. Cuando un nombre del Catálogo o de una obra regional es hoy un sinónimo, la planta se cuenta bajo su nombre aceptado y el nombre antiguo queda como sinónimo buscable. Así, el explorador reúne <strong>${fmt(DB.species.length)}</strong> especies aceptadas y <strong>${fmt(DB.synonyms.length)}</strong> <a href="#/sinonimos">sinónimos</a>.</p>
       <p>Hay tres reglas fijas:</p>
       <ul class="plain-list">
         <li><b>La WCVP es el criterio de referencia.</b> Si la WCVP (y POWO, que la publica) trata dos nombres como especies distintas, aquí también se consideran distintas, aunque una obra los trate como una sola.</li>
