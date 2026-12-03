@@ -65,7 +65,7 @@ Todos se ejecutan desde la carpeta raíz del proyecto: `python scripts/<nombre>.
 | `enriquecer_resumenes_regionales.py` | Revisa los resúmenes de las obras y avisa de incoherencias geográficas. |
 | `indexar_pdfs_regionales.py` | Página del PDF donde cada obra cita cada especie. |
 | `extraer_pdf_regional.py` | Extrae la lista de especies de un PDF regional (se usa al añadir una obra). |
-| `extraer_guiana_shield.py`, `extraer_anexos_bolivar.py`, `extraer_cuyagua_ocr.py` | Extracción específica de tres obras (Guiana Shield; Gran Sabana e Imataca; Cuyagua). |
+| `extraer_guiana_shield.py`, `extraer_anexos_bolivar.py`, `extraer_cuyagua_ocr.py`, `extraer_guaramacal_dorr.py` | Extracción específica de cuatro obras (Guiana Shield; Gran Sabana e Imataca; Cuyagua; Guaramacal, con altitud por taxón). |
 | `descargar_bibliografia.py` | Descarga PDF de acceso abierto de la bibliografía regional. |
 
 ### 6. Auditorías contra los libros impresos
