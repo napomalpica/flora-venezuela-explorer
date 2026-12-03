@@ -10,7 +10,7 @@
 
 ## En pocas palabras
 
-Venezuela es uno de los países con mayor diversidad de plantas del mundo, pero la información sobre su flora está dispersa: un catálogo nacional impreso, bases de datos internacionales, miles de ejemplares de herbario digitalizados y decenas de artículos regionales. Cada fuente dice algo distinto y con un grado de certeza distinto.
+Mi país Venezuela es uno de los países con mayor diversidad de plantas del mundo, pero la información sobre su flora está dispersa: un catálogo nacional impreso, bases de datos internacionales, miles de ejemplares de herbario digitalizados y decenas de artículos regionales. Cada fuente dice algo distinto y con un grado de certeza distinto.
 
 Este proyecto:
 
