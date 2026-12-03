@@ -3,7 +3,11 @@ import { attachSuggest } from "../nav.js";
 import { $, esc, fmt, pct, stackBar, sciName, barList } from "../ui.js";
 import { BIO_COLORS, REFS, refName } from "../config.js";
 
+let renderTok = 0;
+export function destroy() { renderTok++; }
+
 export async function render(root) {
+  const tok = ++renderTok;
   const S = DB.species;
   const M = DB.meta;
   const bio = M.bio_statuses.map((label, i) => ({ label, value: S.filter((s) => s.bio === i).length, color: BIO_COLORS[i] }));
@@ -16,6 +20,7 @@ export async function render(root) {
   const featured = pickFeatured();
   // Nº de obras regionales: de data/obras.json (no se escribe a mano)
   const nObras = await getObras().then((m) => m.size).catch(() => 0);
+  if (tok !== renderTok) return;   // el lector ya cambió de página
 
   root.innerHTML = `
   <section class="hero">

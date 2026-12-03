@@ -1,6 +1,6 @@
 // Navegación compartida: lectura/escritura del hash y autocompletado.
 import { search } from "./store.js";
-import { esc, sciName } from "./ui.js";
+import { esc, sciName, debounce } from "./ui.js";
 
 export function parseHash() {
   const raw = location.hash.replace(/^#\/?/, "");
@@ -13,7 +13,7 @@ export function setQuery(query, { replace = true } = {}) {
   const { route, args } = parseHash();
   const qs = new URLSearchParams(Object.entries(query).filter(([, v]) => v !== "" && v != null)).toString();
   const url = `#/${[route, ...args].map(encodeURIComponent).join("/")}${qs ? `?${qs}` : ""}`;
-  if (replace) history.replaceState(null, "", url);
+  if (replace) history.replaceState(history.state, "", url);   // conserva la clave de scroll (main.js)
   else location.hash = url;
 }
 
@@ -37,7 +37,10 @@ export function attachSuggest(input, box, { onPick } = {}) {
       + `<button type="button" class="sg sg-all" data-all="1">Ver todos los resultados para «${esc(input.value)}»</button>`;
     box.hidden = false;
   };
-  input.addEventListener("input", () => { items = search(input.value, 10); sel = -1; draw(); });
+  // 150 ms sin teclear antes de buscar: no se recorre el índice en cada pulsación
+  const run = () => { items = search(input.value, 10); sel = -1; draw(); };
+  const runLater = debounce(run, 150);
+  input.addEventListener("input", runLater);
   input.addEventListener("keydown", (e) => {
     if (e.key === "ArrowDown") { sel = Math.min(items.length - 1, sel + 1); draw(); e.preventDefault(); }
     else if (e.key === "ArrowUp") { sel = Math.max(-1, sel - 1); draw(); e.preventDefault(); }

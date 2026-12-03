@@ -6,7 +6,7 @@ import { LAYERS, LAYER_GROUPS, BASEMAPS, DEFAULT_BASEMAP, STATES, CONS, CONS_ORD
 import { DB, loadJSON, getEvidence, getGpsPoints, getEcoFlora, getObras, applyFilters, facetPools, FILTER_DEFAULTS, filtersActive, norm, multi, toggleValue, matchOne } from "../store.js";
 import { resolveArea, countEvidence, evidenceDef, matchEvidence, orderedKeys, presenceClass } from "../evidence.js";
 import { setQuery } from "../nav.js";
-import { $, $$, esc, fmt, pct, h, sciName, consBadge, evBadge, barList, stackBar, widget, pager, downloadCSV, slug, toast, ICONS } from "../ui.js";
+import { $, $$, esc, fmt, pct, h, sciName, consBadge, evBadge, barList, stackBar, widget, pager, downloadCSV, slug, toast, ICONS, loadVendor, mqPhone, mapTouchOptions } from "../ui.js";
 import { createAnalyzer } from "./mapa_analisis.js";
 import { perfilTerritorio } from "../analisis.js";
 import { perfilHTML } from "../perfil.js";
@@ -87,15 +87,25 @@ export async function render(root, { query }) {
 
   bindChrome();
   const tok = ++S.token;
+  // Datos y librerías se piden a la vez; el mapa se crea en cuanto llega MapLibre.
+  // Turf (análisis de zonas) se descarga en paralelo y se espera junto con los datos.
+  const datos = Promise.all([
+    loadJSON("estados"), getEvidence(), getEcoFlora(), getObras(),
+    loadJSON("formaciones_alt", "data/formaciones_alt.json").catch(() => null),
+    loadVendor("turf"),
+  ]);
+  datos.catch(() => {});
+  try { await loadVendor("maplibre"); } catch (err) {
+    $("#data-panel").innerHTML = `<div class="panel-pad"><div class="alert">${esc(err.message)}</div></div>`;
+    return;
+  }
+  if (tok !== S.token) return;
   initMap();
   AN = createAnalyzer({ S, selectArea, renderPanel, renderMenu });
   REL = createRelief({ S, writeQuery, renderLegend, renderMenu, disableLayer, analizarZona: (z) => AN.runZona(z) });
   REL.readQuery(query);
   try {
-    const [estados, ev, eco, obras, formAlt] = await Promise.all([
-      loadJSON("estados"), getEvidence(), getEcoFlora(), getObras(),
-      loadJSON("formaciones_alt", "data/formaciones_alt.json").catch(() => null),
-    ]);
+    const [estados, ev, eco, obras, formAlt] = await datos;
     if (tok !== S.token) return;
     S.geo.estados = estados; S.evidence = ev; S.ecoFlora = eco; S.obras = obras; S.formAlt = formAlt?.formaciones || {};
   } catch (err) {
@@ -210,6 +220,7 @@ function initMap() {
     fitBoundsOptions: { padding: 20 },
     attributionControl: { compact: true },
     maxZoom: 15,
+    ...mapTouchOptions(),
   });
   // Las capas propias solo necesitan el estilo; no se espera a las teselas del mapa base
   // (con conexión lenta o teselas bloqueadas el evento «load» puede tardar mucho).
@@ -1151,7 +1162,7 @@ function renderMenu() {
   }
   const g = LAYER_GROUPS.find((x) => x.id === S.menu);
   const ls = LAYERS.filter((l) => l.group === S.menu);
-  menu.innerHTML = `<header><h3>${esc(g.label)}</h3><button type="button" class="icon-btn" data-close>${ICONS.close}</button></header>
+  menu.innerHTML = `<header><h3>${esc(g.label)}</h3><button type="button" class="icon-btn" data-close aria-label="Cerrar el menú">${ICONS.close}</button></header>
     ${ls.map((l) => `<article class="layer-card">
       <label class="switch"><input type="checkbox" data-layer="${l.id}" ${S.active.has(l.id) ? "checked" : ""}/><span></span></label>
       <div><h4>${esc(l.label)}</h4><p>${esc(l.info)}</p><p class="cite">${esc(l.citation)}</p></div>
@@ -1228,7 +1239,7 @@ function filtersMenu() {
   const P = facetPools(f, ["family", ...groups.map((g) => g.key)]);   // un solo pase para todos los conteos
   for (const sp of P.pool("family")) famCounts.set(sp.family, (famCounts.get(sp.family) || 0) + 1);
   const famList = [...new Set([...famCounts.keys(), ...famSel])].sort((a, b) => (famSel.has(b) - famSel.has(a)) || a.localeCompare(b));
-  return `<header><h3>Filtros taxonómicos</h3><button type="button" class="icon-btn" data-close>${ICONS.close}</button></header>
+  return `<header><h3>Filtros taxonómicos</h3><button type="button" class="icon-btn" data-close aria-label="Cerrar el menú">${ICONS.close}</button></header>
     <p class="filter-count"><b>${fmt(n)}</b> de ${fmt(DB.species.length)} especies</p>
     <div class="filters" id="filters">
       <label>Texto<input name="q" type="search" value="${esc(f.q)}" placeholder="Nombre, sinónimo, nombre común"/></label>
@@ -1323,7 +1334,11 @@ function renderLegend() {
   }
   const relCard = REL ? REL.legendCard() : "";
   if (relCard) cards.unshift(relCard);
-  lg.innerHTML = cards.length ? `<div class="lg-title">${ICONS.layers} Leyenda</div>${cards.join("")}` : "";
+  // En teléfono la leyenda empieza plegada (no tapa el mapa); el título la despliega
+  if (S.lgOpen == null) S.lgOpen = !mqPhone.matches;
+  lg.classList.toggle("collapsed", !S.lgOpen);
+  lg.innerHTML = cards.length ? `<button type="button" class="lg-title" id="lg-toggle" aria-expanded="${S.lgOpen}">${ICONS.layers} Leyenda<span class="lg-caret" aria-hidden="true"></span></button>${cards.join("")}` : "";
+  $("#lg-toggle", lg)?.addEventListener("click", () => { S.lgOpen = !S.lgOpen; lg.classList.toggle("collapsed", !S.lgOpen); $("#lg-toggle", lg).setAttribute("aria-expanded", String(S.lgOpen)); });
   lg.hidden = !cards.length;
   if (relCard) REL.bindLegend(lg);
   $$("[data-off]", lg).forEach((b) => b.addEventListener("click", () => disableLayer(b.dataset.off)));

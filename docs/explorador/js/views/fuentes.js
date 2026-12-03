@@ -86,9 +86,9 @@ export async function render(root) {
       </ul>
       <h3>Bases de datos principales</h3>
       <p>Las cuatro bases de datos nacionales del proyecto y el número de especies que registra cada una para Venezuela. Una misma especie puede estar en varias.</p>
-      <table class="data-table"><thead><tr><th>Base de datos</th><th>Especies que registra</th></tr></thead><tbody>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>Base de datos</th><th>Especies que registra</th></tr></thead><tbody>
         ${M.fuentes.map((f, i) => `<tr><td>${evBadge(evidenceDef(`src${i}`))}</td><td>${fmt(srcCount[i])}</td></tr>`).join("")}
-      </tbody></table>
+      </tbody></table></div>
     </section>
 
     <section id="evidencia"><h2>3. ¿Cómo sabemos dónde está una planta?</h2>
@@ -96,9 +96,9 @@ export async function render(root) {
       ${diagramaEvidencia()}
       <p>En el mapa, al elegir un área, cada tipo de evidencia es una casilla. Vienen marcadas las <b>fuentes base</b> (el Nuevo Catálogo y los registros de GBIF y PteridoPortal, con o sin coordenadas) y la bibliografía que documenta presencia. La WCVP, cuarta fuente base, no aparece porque solo indica la distribución por país. Las especies <b>potenciales</b> y los registros dudosos se pueden añadir, pero nunca se cuentan como presencia.</p>
       <details class="method"><summary>Ver todos los tipos de evidencia y cuántas especies tiene cada uno</summary>
-        <table class="data-table"><thead><tr><th>Evidencia</th><th>Qué significa</th><th>Especies</th></tr></thead><tbody>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>Evidencia</th><th>Qué significa</th><th>Especies</th></tr></thead><tbody>
           ${EVIDENCE.map((e) => `<tr><td>${evBadge(e)}</td><td class="small">${esc(e.desc)}</td><td>${evCount[e.key] != null ? fmt(evCount[e.key]) : "<span class=\"muted\">según el área</span>"}</td></tr>`).join("")}
-        </tbody></table>
+        </tbody></table></div>
       </details>
     </section>
 

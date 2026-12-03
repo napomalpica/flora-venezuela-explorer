@@ -18,6 +18,53 @@ export function h(html) {
   return t.content.firstElementChild;
 }
 
+// Librerías de terceros (vendor/) cargadas solo cuando una vista las necesita: la portada, el
+// catálogo y las familias no descargan MapLibre ni Turf. Cada una se pide una sola vez.
+const VENDOR = {
+  maplibre: { src: "vendor/maplibre-gl.js", global: "maplibregl" },
+  turf: { src: "vendor/turf.min.js", global: "turf" },
+  shp: { src: "vendor/shp.min.js", global: "shp" },
+  jszip: { src: "vendor/jszip.min.js", global: "JSZip" },
+};
+const vendorCache = new Map();
+export function loadVendor(name) {
+  const v = VENDOR[name];
+  if (window[v.global]) return Promise.resolve(window[v.global]);
+  if (!vendorCache.has(name)) {
+    vendorCache.set(name, new Promise((res, rej) => {
+      const s = document.createElement("script");
+      s.src = v.src;
+      s.async = true;
+      s.onload = () => res(window[v.global]);
+      s.onerror = () => { vendorCache.delete(name); s.remove(); rej(new Error(`No se pudo cargar ${v.src}`)); };
+      document.head.appendChild(s);
+    }));
+  }
+  return vendorCache.get(name);
+}
+
+export function debounce(fn, ms) {
+  let tm;
+  return (...a) => { clearTimeout(tm); tm = setTimeout(() => fn(...a), ms); };
+}
+
+// ¿Pantalla de teléfono o tablet? (mismo corte que el CSS: 1024 px)
+// (en Node, scripts/verificar_analisis_areas.mjs importa este módulo sin matchMedia)
+const mq = (q) => (typeof window !== "undefined" && window.matchMedia ? window.matchMedia(q) : { matches: false, addEventListener() {}, removeEventListener() {} });
+export const mqCompact = mq("(max-width: 1024px)");
+export const mqPhone = mq("(max-width: 639.98px)");
+
+// Mapas en teléfono: un dedo desplaza la página y el mapa se mueve con dos (gestos cooperativos de
+// MapLibre); textos de ayuda en español
+export const mapTouchOptions = () => (mqPhone.matches ? {
+  cooperativeGestures: true,
+  locale: {
+    "CooperativeGesturesHandler.WindowsHelpText": "Usa Ctrl + rueda para acercar el mapa",
+    "CooperativeGesturesHandler.MacHelpText": "Usa ⌘ + rueda para acercar el mapa",
+    "CooperativeGesturesHandler.MobileHelpText": "Usa dos dedos para mover el mapa",
+  },
+} : {});
+
 export const $ = (sel, root = document) => root.querySelector(sel);
 export const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 

@@ -19,10 +19,11 @@
 // formación vegetal; data/celdas.json). Recortes opcionales por altitud y por
 // formación vegetal: los estados recortados cuentan como cobertura parcial.
 //
-// Requiere turf (vendor/turf.min.js).
+// Requiere turf (vendor/turf.min.js, cargado bajo demanda: ui.js → loadVendor).
 // =============================================================================
 import { DB, loadJSON, getEvidence, getGpsPoints, getObras, getEcoFlora, newRecord, addWork } from "./store.js";
 import { PORTAL, STATE_LIST_KEYS, PRESENCE_KEYS, STATE_CONFIRM_KEYS } from "./config.js";
+import { loadVendor } from "./ui.js";
 
 export const FULL_COVER_PCT = 98;
 // Formaciones vegetales: franjas de altitud de borde que se omiten por defecto. Los polígonos de
@@ -87,13 +88,16 @@ function interArea(parts, f, fbb) {
 export async function readUploadedFile(file) {
   const name = file.name.toLowerCase();
   let gj = null;
+  await loadVendor("turf").catch(() => null);   // normalizeUpload lo usa a continuación
   if (name.endsWith(".zip")) {
+    await loadVendor("shp").catch(() => null);
     if (!window.shp) throw new Error("No se cargó el lector de shapefiles.");
     const buf = await file.arrayBuffer();
     const res = await window.shp(buf);
     const list = Array.isArray(res) ? res : [res];
     gj = { type: "FeatureCollection", features: list.flatMap((fc) => fc.features || []) };
   } else if (name.endsWith(".kmz")) {
+    await loadVendor("jszip").catch(() => null);
     if (!window.JSZip) throw new Error("No se cargó el lector de KMZ.");
     const zip = await window.JSZip.loadAsync(await file.arrayBuffer());
     const kml = Object.values(zip.files).find((f) => /\.kml$/i.test(f.name));
@@ -197,6 +201,7 @@ export function normalizeUpload(gj) {
 let altCache = null;
 export async function getAltitudeLayer() {
   if (altCache) return altCache;
+  await loadVendor("turf");
   const gj = await loadJSON("altitud", "data/altitud_up.geojson");
   const stateArea = new Map();
   for (const f of gj.features) {
@@ -212,6 +217,7 @@ export async function getAltitudeLayer() {
 let zonesCache = null;
 async function getZones() {
   if (zonesCache) return zonesCache;
+  await loadVendor("turf");
   const gj = await loadJSON("layer_zonas", PORTAL + "zonas_regionales.geojson");
   for (const f of gj.features) { f._bbox = T().bbox(f); f._area = /Polygon/.test(f.geometry.type) ? safe(() => T().area(f), 0) : 0; }
   zonesCache = gj;
@@ -235,6 +241,7 @@ export async function getCeldas() {
 let cellsGeo = null;
 async function getCeldasGeo() {   // solo para polígonos dibujados o subidos, y para dibujar un recorte
   if (cellsGeo) return cellsGeo;
+  await loadVendor("turf");
   const gj = await loadJSON("celdas_geo", "data/celdas_geo.json");
   for (const f of gj.features) f._bbox = T().bbox(f);
   cellsGeo = gj;
@@ -318,6 +325,7 @@ export function altCompatible(sp, demMin, demMax, includeNoAlt) {
  * Devuelve el informe que usan evidenceFromReport y la interfaz.
  */
 async function collectCells(items, onProgress = () => {}) {
+  await loadVendor("turf");
   const t = T();
   if (!t) throw new Error("No se cargó la librería geométrica (turf).");
   const { C, byState, byUp, byForm } = await getCeldas();
@@ -500,6 +508,7 @@ function bordesFormacion(cells, C, altLit = {}) {
 }
 
 export async function analyzeSelection(sel, { onProgress = () => {} } = {}) {
+  await loadVendor("turf");
   const t = T();
   const { C, stateArea } = await getCeldas();
   const { cells, partialGeoms, display, perimKm, outsideM2 } = await collectCells(sel.items, onProgress);

@@ -83,6 +83,10 @@ export async function initCore(onMsg = () => {}) {
   DB.synonyms = (json.synonyms || []).map((a) => ({
     name: a[0], accId: a[1], status: a[2] || "Sinónimo", src: a[3] || [], origFamily: a[4] || "",
   }));
+  // Textos normalizados una sola vez para la búsqueda por texto (applyFilters); no son datos nuevos,
+  // solo la misma normalización que antes se repetía en cada búsqueda.
+  for (const sp of DB.species) sp._q = { name: norm(sp.name), family: norm(sp.family), vern: sp.vern ? norm(sp.vern) : "" };
+  for (const s of DB.synonyms) s._q = norm(s.name);
   for (const s of DB.synonyms) {
     const p = DB.byId.get(s.accId);
     if (p) p.synonyms.push(s);
@@ -251,7 +255,7 @@ export function matchOne(key, v, sp) {
 
 export function applyFilters(f, list = DB.species) {
   const q = norm(f.q);
-  const synHit = q ? new Set(DB.synonyms.filter((s) => norm(s.name).includes(q)).map((s) => s.accId)) : null;
+  const synHit = q ? new Set(DB.synonyms.filter((s) => (s._q ?? norm(s.name)).includes(q)).map((s) => s.accId)) : null;
   const fam = multi(f.family), gen = multi(f.genus), cla = multi(f.clade), hab = multi(f.habit), bio = multi(f.bio);
   const lr = multi(f.lr), iu = multi(f.iu), src = multi(f.src), thr = multi(f.threat), ubic = multi(f.ubic);
   return list.filter((sp) => {
@@ -269,7 +273,8 @@ export function applyFilters(f, list = DB.species) {
       if (!((ubic.has("si") && loc) || (ubic.has("no") && !loc))) return false;
     }
     if (q) {
-      const hit = norm(sp.name).includes(q) || norm(sp.family).includes(q) || (sp.vern && norm(sp.vern).includes(q)) || synHit.has(sp.id);
+      const n = sp._q || { name: norm(sp.name), family: norm(sp.family), vern: sp.vern ? norm(sp.vern) : "" };
+      const hit = n.name.includes(q) || n.family.includes(q) || (n.vern && n.vern.includes(q)) || synHit.has(sp.id);
       if (!hit) return false;
     }
     return true;
