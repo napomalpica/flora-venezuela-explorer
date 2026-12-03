@@ -234,7 +234,7 @@ def collect_occurrence_points(by_norm):
         if len(parts) < 2:
             return
         sp_id = by_norm.get(f"{parts[0].lower()} {parts[1].lower()}")
-        if not sp_id:
+        if sp_id is None:
             return
         try:
             lon = float(str(lon_s).replace(",", "."))
@@ -350,7 +350,7 @@ def extract_species_from_redbook_pdf(by_norm):
     def especies(txt, found):
         for m in BINOMIAL_RX.finditer(txt):
             sp_id = by_norm.get(f"{m.group(1).lower()} {m.group(2).lower()}")
-            if sp_id:
+            if sp_id is not None:
                 found.add(sp_id)
 
     for eco_name in ECO_PDF_PRINTED_PAGES.keys() | ECO_PDF_SEGMENTOS_CAP1.keys():

@@ -1,16 +1,17 @@
 # Librerías de Python que usa el pipeline de datos (carpeta scripts/).
 # Instalar con:  pip install -r requirements.txt
 #
-# Lista obtenida de los "import" reales de los scripts. Las versiones no están
-# fijadas todavía: conviene fijarlas con `pip freeze` desde tu entorno actual.
+# Lista obtenida de los "import" reales de los scripts. Las versiones son las del entorno con el que se
+# generaron los datos publicados (2026-12-03); con otras versiones puede funcionar, pero no está probado.
 
-pandas          # tablas y cruces de catálogos (build_web_data.py, procesar_gbif.py)
-numpy           # cálculo numérico
-shapely>=2      # cruces punto-en-polígono (build_explorador_data.py exige v2)
-geopandas       # conversión de capas GIS (convertir_gis_web.py, actualizar_capa_ecosistemas.py)
-pymupdf==2.1    # lectura de PDFs de bibliografía regional (extraer_pdf_regional.py y otros)
+pandas==2.3.1       # tablas y cruces de catálogos (build_web_data.py, procesar_gbif.py)
+openpyxl==3.1.5     # lectura del Excel base del Catálogo con pandas (build_web_data.py, auditar_excel_vs_catalogo.py)
+numpy==2.3.1        # cálculo numérico
+shapely==2.2.0      # cruces punto-en-polígono (build_explorador_data.py exige v2)
+geopandas==1.2.0    # conversión de capas GIS (convertir_gis_web.py, actualizar_capa_ecosistemas.py)
+pymupdf==2.1        # lectura de PDFs de bibliografía regional (extraer_pdf_regional.py y otros)
 # Relieve (scripts/build_relieve.py)
-rasterio
-pyproj
-scipy
-pillow
+rasterio==1.5.2
+pyproj==3.8.0
+scipy==1.18.1
+pillow==13.0.0

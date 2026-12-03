@@ -7,7 +7,7 @@ import { STATES, CONS, CITAS, AREA_SUMMARY, refFull, refName, refCite, refIn, co
 import { DB } from "../store.js";
 import { analyzeSelection, selectionSummary, territoryCatalog, getCeldas, TERRITORY_TYPES, citaPagina, readUploadedFile, normalizeUpload, FULL_COVER_PCT, ALT_BAND_M, BORDE_FORMACION_PCT } from "../analisis.js";
 import { evidenceDef, presenceClass } from "../evidence.js";
-import { $, $$, esc, fmt, widget, toast, downloadCSV, slug, ICONS } from "../ui.js";
+import { $, $$, esc, fmt, widget, toast, downloadCSV, slug, ICONS, articuloPlural } from "../ui.js";
 
 export function createAnalyzer(ctx) {
   // ctx: { S, selectArea, renderPanel, renderMenu }
@@ -181,7 +181,9 @@ export function createAnalyzer(ctx) {
       if (zona.items.some((x) => x.tipo === "anp" && x.envolvente)) notes.push("Incluye un polígono envolvente de la capa de áreas protegidas: puede abarcar terreno fuera del límite legal, que sigue una cota.");
       for (const b of report.crop?.bordes || []) notes.push(`Altitud de la formación: ${bordeCorto(b)}.`);
       if (report.overlap) notes.push("Algunos territorios elegidos se solapan entre sí: en esa parte la superficie se calcula sin contarla dos veces, de forma aproximada.");
-      const all = (await selectionSummary(sel.items)).formaciones;
+      // Resumen de la selección: se reutiliza el ya calculado para el menú si es la misma (auditoría H16)
+      const selKey = sel.items.map(itemKey).join("|");
+      const all = (summaryCache.key === selKey && summaryCache.val ? summaryCache.val : await selectionSummary(sel.items)).formaciones;
       const kept = zona.formaciones ? new Set(zona.formaciones) : null;
       const formFuera = kept ? all.filter((f) => !kept.has(f.idx)).map((f) => f.name) : [];
       // El nombre lleva el recorte de altitud, si lo hay («Venezuela · 2.000–3.000 m»)
@@ -429,7 +431,7 @@ export function createAnalyzer(ctx) {
   function bordeExplica(b, rep) {
     const nombre = b.name.toLowerCase();
     const km2 = fmt(Math.max(1, Math.round(b.omitidoM2 / 1e6)));
-    const art = /as$/.test(b.name.split(" ")[0]) ? "las" : "los";   // «las sabanas abiertas», «los bosques nublados»
+    const art = articuloPlural(b.name);   // «las sabanas abiertas», «los bosques nublados»
     // Con rango de la bibliografía, los tramos omitidos se nombran por las franjas que quedan (keptLo/keptHi)
     const lo = b.keptLo ?? b.lo, hi = b.keptHi === undefined ? b.hi : (b.hi == null ? null : Math.min(b.keptHi, 5000));
     const tramos = [b.demLo < lo ? `por debajo de ${fmt(lo)} m` : "", hi != null && b.demHi > hi ? `por encima de ${fmt(hi)} m` : ""].filter(Boolean).join(" y ");

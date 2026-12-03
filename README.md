@@ -15,7 +15,7 @@ Venezuela es uno de los países con mayor diversidad de plantas del mundo, pero 
 
 Este proyecto:
 
-1. **Reúne** esas fuentes para unas **19.500 especies aceptadas** de plantas vasculares (19.477 en `docs/data/flora.json` en la regeneración del 2026-12-01; la cifra vigente está siempre en `flora.json → meta.total`).
+1. **Reúne** esas fuentes para unas **19.500 especies aceptadas** de plantas vasculares (la cifra exacta de cada regeneración está en `docs/data/flora.json → meta.total`).
 2. **Unifica los nombres científicos** contra el estándar mundial (WCVP / POWO, Royal Botanic Gardens, Kew). Así, una misma especie que aparece con nombres diferentes en distintas fuentes se reconoce como una sola.
 3. **Cruza todo en el espacio**: estados, áreas protegidas, cuencas, formaciones vegetales y altitud.
 4. **Lo muestra en una web** que cualquier persona puede usar, desde un botánico hasta un estudiante, y que siempre deja ver **de dónde sale cada dato**.
@@ -24,9 +24,9 @@ Este proyecto:
 
 | Sección | Para qué sirve |
 |---|---|
-| **Mapa** | Explorar capas (riqueza por estado, ocurrencias GPS, formaciones vegetales, áreas protegidas, cuencas, áreas de estudio de obras regionales) y **analizar un área**: dibujarla o subir un archivo KML, KMZ, GeoJSON, GPX o Shapefile para obtener la lista de especies con su evidencia. |
+| **Mapa** | Explorar capas (riqueza por estado, ocurrencias GPS, formaciones vegetales, unidades de paisaje, relieve, áreas protegidas, cuencas, áreas de estudio de obras regionales) y **analizar un área**: un estado, una formación, una unidad de paisaje, una franja de altitud, o una zona dibujada o subida en KML, KMZ, GeoJSON, GPX o Shapefile. El informe da la lista de especies con su evidencia y una descripción del paisaje, la vegetación y la flora del área. |
 | **Especies** | Buscar y filtrar el catálogo por nombre, sinónimo, género o familia. |
-| **Ficha de taxón** | Ver la nomenclatura, el estado de conservación, la distribución por estado desglosada por fuente y las obras que citan la especie. |
+| **Ficha de taxón** | Ver la nomenclatura, el estado de conservación, la distribución por estado desglosada por fuente, la distribución mundial según WCVP, una descripción morfológica publicada (cuando GBIF la tiene, con su obra y licencia) y las obras que citan la especie. |
 | **Familias** | Recorrer la flora por familia botánica. |
 | **Fuentes y método** | Consultar las citas completas y la explicación de cada tipo de evidencia. |
 
@@ -40,10 +40,10 @@ Este proyecto:
 | GPS · GBIF / GPS · PteridoPortal | Hay registros con coordenadas que caen dentro del área (cruce punto-en-polígono). |
 | Herbario GBIF / Herbario Pterido | El estado aparece escrito en la etiqueta del ejemplar, sin coordenada validada. |
 | Bibliografía regional / local / territorial | La especie está citada en un inventario florístico cuya área de estudio coincide con la zona. |
-| Bibliografía de formación vegetal | Asignación a una formación vegetal según la literatura. |
+| Libro Rojo de los Ecosistemas | La especie aparece nombrada al describir la formación vegetal analizada (Huber & Oliveira-Miranda 2010; Oliveira-Miranda et al. 2010). |
 | Revisión taxonómica | Citada en una revisión nacional para un estado del área (desactivada por defecto). |
 | Sin desglose | El dato existe en la distribución consolidada, pero ninguna fuente desagregada lo explica. **Se muestra para auditarlo, no para ocultarlo.** |
-| Potencial (Catálogo) | **No es evidencia de presencia.** Es una proyección por estado y altitud. |
+| Potencial (Catálogo) / Potencial (bibliografía regional) | **No es evidencia de presencia.** Es una proyección por estado y altitud, cada una por separado según su fuente. |
 
 Todas estas categorías se declaran en un único archivo de configuración ([`docs/explorador/js/config.js`](docs/explorador/js/config.js)). Para añadir una fuente nueva basta con declararla ahí: las etiquetas, los filtros, las leyendas y la exportación CSV se generan solos.
 
@@ -59,6 +59,7 @@ flowchart LR
 
 - **Pipeline de datos (Python).** Lee las fuentes originales, reconcilia la taxonomía con WCVP, filtra la calidad de las coordenadas, hace los cruces espaciales (Shapely) y escribe archivos JSON/GeoJSON optimizados. Lo orquesta [`actualizar_portal.py`](actualizar_portal.py).
 - **Web (JavaScript sin compilación).** Módulos ES nativos que se cargan bajo demanda. No necesita servidor de aplicaciones ni base de datos: se publica como sitio estático (GitHub Pages).
+- **Comprobación de los conteos.** `node scripts/verificar_analisis_areas.mjs` (Node ≥ 22) recalcula los conteos del analizador de áreas directamente sobre los datos y comprueba que todos los archivos derivados llevan el mismo sello de ids (`flora_hash`).
 - **Reglas de curación explícitas.** Por ejemplo: solo nombres aceptados en WCVP, exclusión de *sp.*, *cf.* y *aff.*, veto de POWO sobre el endemismo y ningún dato rellenado por suposición (si falta, queda vacío). Están documentadas al inicio de [`scripts/build_web_data.py`](scripts/build_web_data.py).
 
 ## Estructura del repositorio
@@ -110,7 +111,10 @@ Hace falta un servidor local porque los navegadores bloquean la carga de datos d
    python actualizar_portal.py base         # GBIF, PteridoPortal, catálogo, GPS y fichas
    python actualizar_portal.py gis          # capa de ecosistemas
    python actualizar_portal.py regionales   # bibliografía regional
-   python scripts/build_explorador_data.py  # datos del explorador
+   python scripts/build_explorador_data.py  # datos del explorador (incluye la capa de unidades de paisaje)
+   python scripts/build_relieve.py --dem RUTA/AL/DEM.tif   # teselas y estadísticas del relieve (SRTM 1″)
+   python scripts/descargar_descripciones_gbif.py          # descripciones morfológicas desde GBIF (opcional)
+   node scripts/verificar_analisis_areas.mjs               # comprobar los conteos
    ```
 
 ## Fuentes de datos

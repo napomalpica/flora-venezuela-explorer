@@ -12,7 +12,7 @@
 // poblar su clave en el resolver correspondiente.
 // =============================================================================
 import { EVIDENCE, EVIDENCE_BY_KEY, NATIONAL_SOURCE_COLORS, NATIONAL_SOURCES, refFull, FALLBACK_PALETTE } from "./config.js";
-import { DB, getEvidence, getAreasGps, getEcoFlora, newRecord, addWork } from "./store.js";
+import { DB, getEvidence, getAreasGps, newRecord, addWork } from "./store.js";
 import { evidenceFromReport } from "./analisis.js";
 
 const rec = newRecord;
@@ -57,18 +57,8 @@ const RESOLVERS = {
   async anp(area) { const g = await getAreasGps(); const out = new Map(); addGps(out, g.anp?.[area.id]); return out; },
   async cuencas(area) { const g = await getAreasGps(); const out = new Map(); addGps(out, g.cuencas?.[area.id]); return out; },
 
-  async ecosistemas(area) {
-    const [g, eco] = await Promise.all([getAreasGps(), getEcoFlora()]);
-    const out = new Map();
-    addGps(out, g.ecosistemas?.[area.id]);
-    // Especies que el Libro Rojo de los Ecosistemas nombra al describir la formación (config.js → lre)
-    const canon = eco.meta.alias?.[area.name] || area.name;
-    for (const sp of eco.libroRojo?.[canon] || []) {
-      if (!out.has(sp)) out.set(sp, rec());
-      out.get(sp).keys.add("lre");
-    }
-    return out;
-  },
+  // Formaciones vegetales y unidades de paisaje no tienen resolver: abren siempre el informe completo
+  // (tipo custom; mapa.js → selectArea → runFromLayerArea), donde analisis.js asigna también «lre».
 
   async zonas(area) {
     const [g, ev] = await Promise.all([getAreasGps(), getEvidence()]);

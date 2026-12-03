@@ -195,7 +195,7 @@ export const PATHS = {
   obras: "data/obras.json",
   pdfCitas: "data/pdf_citas.json",
   conservacion: "data/conservacion.json",
-  // Opcional: generado por scripts/descargar_descripciones_powo.py
+  // Opcional: generado por scripts/descargar_descripciones_gbif.py
   descripciones: "data/descripciones/indice.json",
 };
 
@@ -333,6 +333,9 @@ export const PRESENCE_KEYS = EVIDENCE.filter((e) => e.presence).map((e) => e.key
 // Evidencias que CONFIRMAN una especie en un estado concreto (presencia por estado, ni dudosa ni
 // de auditoría): se usan para acotar las obras regionales que no dicen en qué estado está cada
 // especie (p. ej. Flora de los Llanos: la obra cubre 7 estados, pero no los desglosa por especie).
+// Evidencias de la coropleta por estado marcadas por defecto: las de presencia. Los registros dudosos
+// («?») y «Sin desglose» se pueden añadir en la leyenda, pero no inflan el mapa por defecto.
+export const CHOR_DEFAULT_KEYS = EVIDENCE.filter((e) => e.scopes.includes("estado") && !e.doubtful && !e.audit).map((e) => e.key);
 export const STATE_CONFIRM_KEYS = EVIDENCE.filter((e) => e.presence === "area" && !e.doubtful && !e.audit && (e.stateList || e.counted)).map((e) => e.key);
 // Fuentes base, activadas por defecto en el filtro por fuente de cada área (decisión del autor,
 // 2026-12-02): las cuatro fuentes nacionales de la base (Nuevo Catálogo, WCVP, GBIF y
@@ -353,6 +356,7 @@ export const WORK_KEYS = EVIDENCE.filter((e) => e.works).map((e) => e.key);
 export const AREA_SUMMARY = [
   { id: "gps", keys: ["gg", "gp"], color: "#6c9a1f", label: "Especies con registro GPS dentro del área" },
   { id: "biblio", keys: ["rega", "regt", "rev"], color: "#c8553d", label: "Especies citadas en bibliografía regional aplicable" },
+  { id: "libroRojoEco", keys: ["lre"], color: "#8e5ea2", label: `Especies nombradas por el ${refName("libroRojoEco")} al describir la formación` },
   { id: "catalogo", keys: ["cat"], color: "#2f6fb5", label: `Especies del ${refName("catalogo")} en estados cubiertos por completo` },
   { id: "herbario", keys: ["hg", "hp"], color: "#d9a21b", label: "Especies con especímenes de herbario (GBIF, PteridoPortal) en estados cubiertos por completo" },
   { id: "listasRojas", keys: ["lrf", "arb"], color: "#b23a48", label: "Especies citadas en listas rojas con distribución por estado, en estados cubiertos por completo" },
@@ -483,17 +487,19 @@ export function csvCons(code) { return CONS[code]?.noCode ? CONS[code].label : c
 
 export const CONS_ORDER = ["EX", "EW", "ER", "CR", "EN", "VU", "NT", "LC", "DD", "NE"];
 export const CONS = {
-  EX: { label: "Extinta", color: "#111111" },
-  EW: { label: "Extinta en estado silvestre", color: "#542344" },
-  ER: { label: "Extinta a nivel regional", color: "#6d28d9" },
-  CR: { label: "En peligro crítico", color: "#d81e05" },
-  EN: { label: "En peligro", color: "#fc7f3f" },
+  EX: { label: "Extinta", color: "#111111", ink: "#fff" },
+  EW: { label: "Extinta en estado silvestre", color: "#542344", ink: "#fff" },
+  ER: { label: "Extinta a nivel regional", color: "#6d28d9", ink: "#fff" },
+  CR: { label: "En peligro crítico", color: "#d81e05", ink: "#fff" },
+  EN: { label: "En peligro", color: "#fc7f3f", ink: "#fff" },
   VU: { label: "Vulnerable", color: "#e8c900" },
   NT: { label: "Casi amenazada", color: "#a7c62a" },
   LC: { label: "Preocupación menor", color: "#60c659" },
   DD: { label: "Datos insuficientes", color: "#a3a39a" },
   NE: { label: "No evaluada", color: "#e3e3dc", noCode: true },
 };
+// Color del texto sobre el color de una categoría (blanco en las oscuras)
+export const consInk = (code) => CONS[code]?.ink || "#222";
 export const THREAT_LR = ["EX", "ER", "CR", "EN", "VU"];
 export const THREAT_IUCN = ["EX", "EW", "CR", "EN", "VU"];
 

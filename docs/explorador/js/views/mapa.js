@@ -2,8 +2,8 @@
 // Vista Mapa (inspirada en Global Forest Watch):
 //   carril de grupos | menú de capas/filtros | mapa | leyenda | panel de análisis
 // =============================================================================
-import { LAYERS, LAYER_GROUPS, BASEMAPS, DEFAULT_BASEMAP, STATES, CONS, CONS_ORDER, BIO_COLORS, EVIDENCE, PAGE_SIZE, WORK_KEYS, DEFAULT_EV_KEYS, REGIONES_PAISAJE, iucnDownloadDate, consLabel, csvCons, refName, refCite, refParen, REFS } from "../config.js";
-import { DB, loadJSON, getEvidence, getGpsPoints, getEcoFlora, getObras, applyFilters, FILTER_DEFAULTS, filtersActive, norm, multi, toggleValue, matchOne } from "../store.js";
+import { LAYERS, LAYER_GROUPS, BASEMAPS, DEFAULT_BASEMAP, STATES, CONS, CONS_ORDER, BIO_COLORS, EVIDENCE, PAGE_SIZE, WORK_KEYS, DEFAULT_EV_KEYS, CHOR_DEFAULT_KEYS, REGIONES_PAISAJE, iucnDownloadDate, consLabel, consInk, csvCons, refName, refCite, refParen, REFS } from "../config.js";
+import { DB, loadJSON, getEvidence, getGpsPoints, getEcoFlora, getObras, applyFilters, facetPools, FILTER_DEFAULTS, filtersActive, norm, multi, toggleValue, matchOne } from "../store.js";
 import { resolveArea, countEvidence, evidenceDef, matchEvidence, orderedKeys, presenceClass } from "../evidence.js";
 import { setQuery } from "../nav.js";
 import { $, $$, esc, fmt, pct, h, sciName, consBadge, evBadge, barList, stackBar, widget, pager, downloadCSV, slug, toast, ICONS } from "../ui.js";
@@ -140,6 +140,7 @@ export async function update({ query }) {
 export function destroy() {
   S.token++;
   if (REL) REL.destroy();
+  if (S.offDocClick) S.offDocClick();
   if (S.map) { S.map.remove(); S.map = null; }
   S.geo = { estados: S.geo.estados };
   S.gpsFC = null;
@@ -410,8 +411,15 @@ function buildGpsFC() {
 
 // ---------------------------------------------------------------------------
 // Coropleta por estado (dirigida por las evidencias activas)
+// Categorías de riesgo de las formaciones vegetales presentes en los datos (Libro Rojo de los Ecosistemas),
+// en el orden de CONS_ORDER: la leyenda no repite una lista fija
+function ecoCats() {
+  const hay = new Set((S.ecoFlora?.ecosistemas || []).map((e) => e.cat).filter(Boolean));
+  return CONS_ORDER.filter((c) => hay.has(c));
+}
+
 function chorKeysEffective() {
-  return S.chorKeys || new Set(EVIDENCE.filter((e) => e.scopes.includes("estado")).map((e) => e.key));
+  return S.chorKeys || new Set(CHOR_DEFAULT_KEYS);
 }
 
 function stateValues() {
@@ -512,7 +520,7 @@ function onMapHover(e) {
 }
 
 function highlight(area) {
-  for (const id of ["estados", "ecosistemas", "paisajes", "anp", "cuencas", "zonas"]) {
+  for (const id of LAYERS.filter((l) => l.selectable).map((l) => l.id)) {
     if (!S.map.getLayer(`${id}-hl`)) continue;
     let flt = ["==", ["id"], -999999];
     if (area.layer === id || (id === "estados" && area.type === "estado")) flt = ["==", ["id"], id === "estados" ? area.id : Number(area.id)];
@@ -675,7 +683,7 @@ function formacionLines(name, { altitud = true } = {}) {
   if (!e) return ["Esta zona del mapa no es una formación vegetal natural, así que no tiene categoría de riesgo."];
   if (e.name !== name) lines.push(`<span class="muted">En el libro forma parte de «${esc(e.name)}».</span>`);
   if (e.desc) lines.push(`${esc(e.desc)} <span class="muted">${esc(paren(REFS.ecosistemas.corta, e.descPagina))}</span>`);
-  lines.push(`<b>Riesgo de desaparecer en Venezuela:</b> <span class="pill" style="background:${CONS[e.cat]?.color};color:${["CR", "EN"].includes(e.cat) ? "#fff" : "#222"}">${esc(consLabel(e.cat))}</span> <span class="muted">${esc(paren(REFS.ecoFichas.corta, e.catPagina))}</span>
+  lines.push(`<b>Riesgo de desaparecer en Venezuela:</b> <span class="pill" style="background:${CONS[e.cat]?.color};color:${consInk(e.cat)}">${esc(consLabel(e.cat))}</span> <span class="muted">${esc(paren(REFS.ecoFichas.corta, e.catPagina))}</span>
     <details class="small"><summary>Qué dice el libro</summary>${esc(e.catCita)}${e.criterio ? ` Criterio: ${esc(e.criterio)}.` : ""}</details>`);
   if (altitud) {
     const lit = S.formAlt?.[name] || S.formAlt?.[e.name];
@@ -891,8 +899,10 @@ function scoped(sel) {
   return sel.filter((id) => {
     const r = S.evMap.get(id);
     if (S.chartScope === "gps") return r.keys.has("gg") || r.keys.has("gp");
-    if (S.chartScope === "pot") return r.keys.has("pot");
-    return [...r.keys].some((k) => !evidenceDef(k).inferred);
+    // Potenciales: del Catálogo o de la bibliografía regional (todas las claves «inferred»)
+    if (S.chartScope === "pot") return [...r.keys].some((k) => evidenceDef(k).inferred);
+    // Evidencia directa: presencia en el área (sin registros dudosos «?» ni «Sin desglose»)
+    return [...r.keys].some((k) => { const d = evidenceDef(k); return d.presence === "area" && !d.doubtful && !d.audit; });
   });
 }
 
@@ -1028,7 +1038,7 @@ function listFilters() {
     : (S.ecoFlora?.ecosistemas || []).map((e) => e.name);
   const ph = isCustom ? [S.area.report.demMin, Math.min(5000, S.area.report.demMax)] : [0, 5000];
   return `<div class="list-filters">
-    <label title="Filtra el listado por el rango de altitud de cada especie. No recorta el área: para eso, usa «Recorte altitudinal» en el informe territorial.">Altitud de la especie (m)<span class="alt-in"><input type="number" id="alt-lo" placeholder="${ph[0]}" value="${esc(S.altLo)}" step="50" min="0"/>–<input type="number" id="alt-hi" placeholder="${ph[1]}" value="${esc(S.altHi)}" step="50" min="0"/></span></label>
+    <label title="Filtra el listado por el rango de altitud de cada especie. No recorta el área: para eso, usa el paso «Afinar» (altitud) del menú «Analizar».">Altitud de la especie (m)<span class="alt-in"><input type="number" id="alt-lo" placeholder="${ph[0]}" value="${esc(S.altLo)}" step="50" min="0"/>–<input type="number" id="alt-hi" placeholder="${ph[1]}" value="${esc(S.altHi)}" step="50" min="0"/></span></label>
     <label class="chk"><input type="checkbox" id="alt-keep" ${S.altKeepNo ? "checked" : ""}/> Conservar especies sin datos de altitud</label>
     ${names.length ? `<div class="eco-box"><label>Formación vegetal${S.ecoSel.size ? ` · ${S.ecoSel.size}` : ""}</label><div class="facet-scroll">${names.map((n) => `<label class="${S.ecoSel.has(n) ? "on" : ""}"><input type="checkbox" data-eco="${esc(n)}" ${S.ecoSel.has(n) ? "checked" : ""}/><span class="fl">${esc(n)}</span></label>`).join("")}</div></div>` : ""}
   </div>`;
@@ -1083,11 +1093,15 @@ function bindPanel(panel, sel) {
     selectArea({ type: "estado", id: li.dataset.key, name: STATES[li.dataset.key] });
   });
   const lq = $("#list-q", panel);
+  // Se redibuja tras una pausa breve al escribir, no en cada tecla (listas de miles de especies)
   lq?.addEventListener("input", () => {
     S.listQ = lq.value; S.page = 1;
-    const pos = lq.selectionStart;
-    renderPanel();
-    const n = $("#list-q"); n.focus(); n.setSelectionRange(pos, pos);
+    clearTimeout(S.listQTimer);
+    S.listQTimer = setTimeout(() => {
+      const pos = $("#list-q")?.selectionStart ?? S.listQ.length;
+      renderPanel();
+      const n = $("#list-q"); if (n) { n.focus(); n.setSelectionRange(pos, pos); }
+    }, 200);
   });
   $("#list-sort", panel)?.addEventListener("change", (e) => { S.sort = e.target.value; renderPanel(); });
   $("#scope-sel", panel)?.addEventListener("change", (e) => { S.chartScope = e.target.value; renderPanel(); });
@@ -1109,7 +1123,11 @@ function bindChrome() {
   const openList = (on) => { bl.hidden = !on; bb.setAttribute("aria-expanded", on); };
   bb.addEventListener("click", (e) => { e.stopPropagation(); openList(bl.hidden); });
   bl.addEventListener("click", (e) => { const b = e.target.closest("button[data-base]"); if (b) { setBasemap(b.dataset.base); openList(false); } });
-  document.addEventListener("click", (e) => { if (!e.target.closest("#basemap-box")) openList(false); });
+  // Un solo cierre por documento: se quita al salir de la vista (destroy), para no acumular uno por visita
+  if (S.offDocClick) S.offDocClick();
+  const docClick = (e) => { if (!e.target.closest("#basemap-box")) openList(false); };
+  document.addEventListener("click", docClick);
+  S.offDocClick = () => { document.removeEventListener("click", docClick); S.offDocClick = null; };
 }
 
 function renderMenu() {
@@ -1159,7 +1177,7 @@ function ecoSelectorHTML() {
       return `<li class="${S.ecoOff.has(n) ? "off" : ""}">
         <label title="Mostrar u ocultar en el mapa"><input type="checkbox" data-eco="${esc(n)}" ${S.ecoOff.has(n) ? "" : "checked"}/><span class="sq" style="background:${ecoColorOf(n)}"></span></label>
         <button type="button" class="link eco-go" data-eco-go="${esc(n)}" title="Ver el informe de esta formación">${esc(n)}</button>
-        ${e ? `<small class="eco-cat" style="background:${CONS[e.cat]?.color};color:${["CR", "EN"].includes(e.cat) ? "#fff" : "#222"}" title="${esc(consLabel(e.cat))}">${esc(e.cat)}</small>` : `<small class="muted">—</small>`}
+        ${e ? `<small class="eco-cat" style="background:${CONS[e.cat]?.color};color:${consInk(e.cat)}" title="${esc(consLabel(e.cat))}">${esc(e.cat)}</small>` : `<small class="muted">—</small>`}
         <button type="button" class="link eco-only" data-eco-only="${esc(n)}" title="Ver solo esta formación en el mapa">solo</button>
       </li>`;
     }).join("")}</ul>
@@ -1191,8 +1209,7 @@ function filterGroups() {
   ];
 }
 
-function groupCounts(key, items) {
-  const list = applyFilters({ ...S.filters, [key]: "" });
+function groupCounts(key, items, list) {
   const out = Object.fromEntries(items.map(([v]) => [v, 0]));
   for (const sp of list) for (const [v] of items) if (matchOne(key, v, sp)) out[v]++;
   return out;
@@ -1204,7 +1221,9 @@ function filtersMenu() {
   const n = S.filtered.length;
   const famSel = multi(f.family) || new Set();
   const famCounts = new Map();
-  for (const sp of applyFilters({ ...f, family: "" })) famCounts.set(sp.family, (famCounts.get(sp.family) || 0) + 1);
+  const groups = filterGroups();
+  const P = facetPools(f, ["family", ...groups.map((g) => g.key)]);   // un solo pase para todos los conteos
+  for (const sp of P.pool("family")) famCounts.set(sp.family, (famCounts.get(sp.family) || 0) + 1);
   const famList = [...new Set([...famCounts.keys(), ...famSel])].sort((a, b) => (famSel.has(b) - famSel.has(a)) || a.localeCompare(b));
   return `<header><h3>Filtros taxonómicos</h3><button type="button" class="icon-btn" data-close>${ICONS.close}</button></header>
     <p class="filter-count"><b>${fmt(n)}</b> de ${fmt(DB.species.length)} especies</p>
@@ -1214,9 +1233,9 @@ function filtersMenu() {
         <input type="search" class="facet-filter" id="mf-fam-q" placeholder="Buscar familia"/>
         <div class="facet-scroll">${famList.map((fam) => `<label class="${famSel.has(fam) ? "on" : ""}" data-fam="${esc(norm(fam))}"><input type="checkbox" data-key="family" value="${esc(fam)}" ${famSel.has(fam) ? "checked" : ""}/><span class="fl">${esc(fam)}</span><b>${fmt(famCounts.get(fam) || 0)}</b></label>`).join("")}</div>
       </details>
-      ${filterGroups().map((g) => {
+      ${groups.map((g) => {
         const cur = multi(f[g.key]) || new Set();
-        const counts = groupCounts(g.key, g.items);
+        const counts = groupCounts(g.key, g.items, P.pool(g.key));
         const items = g.items.filter(([v]) => counts[v] > 0 || cur.has(v));
         return `<details class="fgroup" ${cur.size ? "open" : ""}><summary>${esc(g.label)}${cur.size ? ` <em>${fmt(cur.size)}</em>` : ""}</summary>
           ${items.map(([v, l, c]) => `<label class="${cur.has(v) ? "on" : ""}"><input type="checkbox" data-key="${g.key}" value="${esc(v)}" ${cur.has(v) ? "checked" : ""}/>${c ? `<span class="sw" style="background:${c}"></span>` : ""}<span class="fl">${esc(l)}</span><b>${fmt(counts[v])}</b></label>`).join("")}
@@ -1265,7 +1284,7 @@ function renderLegend() {
   const lg = $("#legend");
   if (!lg) return;
   const cards = [];
-  for (const id of ["estados", "gps", "ecosistemas", "paisajes", "anp", "cuencas", "zonas"]) {
+  for (const id of LAYERS.map((l) => l.id)) {   // leyenda en el orden de config.js → LAYERS
     if (!S.active.has(id)) continue;
     const L = layerDef(id);
     let body = "";
@@ -1286,7 +1305,7 @@ function renderLegend() {
       const vis = S.ecoNames.filter((n) => !S.ecoOff.has(n));
       body = S.ecoColor === "formacion"
         ? `<ul class="lg-items lg-eco">${vis.map((n) => `<li><span class="sq" style="background:${ecoColorOf(n)}"></span>${esc(n)}</li>`).join("")}</ul>`
-        : `<ul class="lg-items">${["CR", "EN", "VU", "NT", "LC"].map((c) => `<li><span class="sq" style="background:${CONS[c].color}"></span>${CONS[c].label}</li>`).join("")}<li><span class="sq" style="background:${ECO_EXTRA_COLOR}"></span>Sin categoría</li></ul>`;
+        : `<ul class="lg-items">${ecoCats().map((c) => `<li><span class="sq" style="background:${CONS[c].color}"></span>${CONS[c].label}</li>`).join("")}<li><span class="sq" style="background:${ECO_EXTRA_COLOR}"></span>Sin categoría</li></ul>`;
       body += `${S.ecoOff.size ? `<p class="lg-note">${fmt(vis.length)} de ${fmt(S.ecoNames.length)} formaciones visibles.</p>` : ""}<p class="lg-note"><button type="button" class="link" data-eco-menu>Elegir formaciones y colores</button></p>`;
     } else if (id === "paisajes") body = `<ul class="lg-items">${REGIONES_PAISAJE.map(([, l, c]) => `<li><span class="sq" style="background:${c}"></span>${esc(l)}</li>`).join("")}</ul>`;
     else if (id === "anp") body = `<ul class="lg-items"><li><span class="sq" style="background:#3f7d20;opacity:.6"></span>Área protegida</li></ul>`;
