@@ -21,6 +21,8 @@
 //   R7  Aporte propio de la bibliografía: citada en un estado del área donde el Catálogo no la registra.
 //   R8  Formaciones: altitud de la bibliografía (formaciones_alt.json) o, si no la hay, sin bordes < BORDE_FORMACION_PCT %.
 //   R9  Superficie fuera de la capa de estados: solo la real (mar, otro país), no las rendijas de las celdas simplificadas.
+//   R12 «Venezuela (todo el país)» con recorte de altitud (análisis desde el menú Relieve): su superficie
+//       es la de las celdas cuya franja de 200 m está en el rango, y sin recorte la del país entero.
 //   R11 Perfil del área (descripción de paisaje y vegetación): sus superficies por formación, unidad de
 //       paisaje y franja de altitud suman la del área y coinciden con un recálculo directo de celdas.json.
 //   R10 Libro Rojo de los Ecosistemas («lre»): en una formación, exactamente las especies que nombra
@@ -276,6 +278,14 @@ await runCase("Nueva Esparta por polígono dibujado (≥ 98 %)", [box(-64.5, 10.
     while (i < j && bs[i].area / tot * 100 < ana.BORDE_FORMACION_PCT) i++;
     while (j > i && bs[j].area / tot * 100 < ana.BORDE_FORMACION_PCT) j--;
     check(r.rep.demMin === bs[i].a0 && r.rep.demMax === bs[j].a1, `R8 ${sinLit}: ${r.rep.demMin}–${r.rep.demMax} m = recálculo ${bs[i].a0}–${bs[j].a1} m`); }
+  // R12: todo el país, con y sin recorte de altitud
+  { const total = C.celdas.reduce((x, c) => x + c[5], 0);
+    const pf = await ana.perfilTerritorio([{ tipo: "pais", id: "VE", nombre: "Venezuela" }]);
+    check(Math.abs(pf.areaM2 - total) < 1e6, `R12 Venezuela entera: ${(pf.areaM2 / 1e6).toFixed(0)} km² = todas las celdas (${(total / 1e6).toFixed(0)} km²)`);
+    const r = await runCase("Venezuela entera entre 2.000 y 3.000 m", [{ tipo: "pais", id: "VE", nombre: "Venezuela" }], { alt: [2000, 3000] });
+    const exp = C.celdas.filter((c) => c[2] >= 2000 && c[2] < 3000).reduce((x, c) => x + c[5], 0);
+    check(Math.abs(r.rep.areaM2 - exp) < 1e6 && r.rep.demMin >= 2000 && r.rep.demMax <= 3000,
+      `R12 Venezuela 2.000–3.000 m: ${(r.rep.areaM2 / 1e6).toFixed(0)} km² = celdas en esas franjas (${(exp / 1e6).toFixed(0)} km²), DEM ${r.rep.demMin}–${r.rep.demMax} m`); }
   // R11: perfil del área = recálculo directo sobre celdas.json (estado entero: todas sus celdas)
   for (const st of ["GU", "ME"]) {
     const pf = await ana.perfilTerritorio([{ tipo: "estado", id: st }]);

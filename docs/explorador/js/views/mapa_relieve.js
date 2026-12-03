@@ -36,10 +36,13 @@ export function createRelief(ctx) {
   async function load() {
     if (R.data || R.error) return R.data;
     try {
-      const [data, info] = await Promise.all([loadJSON("relieve_stats", RELIEF.stats), loadJSON("relieve_info", RELIEF.tileInfo)]);
+      // Las estadísticas bastan para el selector de altitud y las superficies; las teselas del DEM
+      // (data/dem, data/sombreado) solo dibujan el relieve. Si faltan, el mapa de relieve se
+      // desactiva y lo demás funciona.
+      const [data, info] = await Promise.all([loadJSON("relieve_stats", RELIEF.stats), loadJSON("relieve_info", RELIEF.tileInfo).catch(() => null)]);
       const m = data.meta;
       if (m.bin_m !== RELIEF.step) throw new Error(`relieve_estados.json usa intervalos de ${m.bin_m} m y la interfaz espera ${RELIEF.step} m (config.js → RELIEF.step).`);
-      const same = JSON.stringify(m.codigos) === JSON.stringify(info.codigos);
+      const same = !info || JSON.stringify(m.codigos) === JSON.stringify(info.codigos);
       if (!same) throw new Error("Las teselas del DEM y relieve_estados.json proceden de ejecuciones distintas de build_relieve.py (códigos de estado diferentes). Vuelve a ejecutar el script completo.");
       R.data = data; R.info = info;
       R.stToCode = m.codigos;
@@ -184,6 +187,8 @@ export function createRelief(ctx) {
     if (on) {
       await load();
       if (R.error) { toast(`Relieve no disponible: ${R.error}`, 8000); return; }
+      // Sin teselas del DEM no hay nada que dibujar (las cifras y el análisis siguen disponibles)
+      if (!R.info) { R.on = false; if (!fromUrl) toast("El mapa de relieve aún no está disponible: faltan sus teselas.", 6000); return; }
       ensureLayers();
       // Solo al activarlo el usuario: al restaurar desde la URL se respeta lo que diga «capas».
       if (!fromUrl && S.active.has("estados")) {
@@ -287,8 +292,8 @@ export function createRelief(ctx) {
     return `
       ${M.exacta ? "" : `<div class="rel-warn"><b>Cifras provisionales.</b> ${esc(M.lectura)}.</div>`}
       <article class="layer-card">
-        <label class="switch"><input type="checkbox" id="rel-on" ${R.on ? "checked" : ""}/><span></span></label>
-        <div><h4>Mostrar relieve</h4><p>Colores por altitud y sombreado del terreno.</p><p class="cite">${esc(CITE)}</p></div>
+        <label class="switch"><input type="checkbox" id="rel-on" ${R.on ? "checked" : ""} ${R.info ? "" : "disabled"}/><span></span></label>
+        <div><h4>Mostrar relieve</h4><p>${R.info ? "Colores por altitud y sombreado del terreno." : "El mapa de relieve no está disponible todavía: falta generar sus teselas a partir del modelo de elevación. El selector de altitud, las superficies y el análisis de abajo sí funcionan."}</p><p class="cite">${esc(CITE)}</p></div>
       </article>
       <section class="rel-sec">
         <div class="rel-h"><h4>1. Estados <small>${R.sel.size ? `${R.sel.size} seleccionados` : "todos"}</small></h4>
@@ -322,6 +327,11 @@ export function createRelief(ctx) {
           </tbody></table></details>
         ${noData > 0.5 ? `<p class="small muted">${fmt(Math.round(noData))} km² de la selección no tienen dato en el DEM (cuerpos de agua o vacíos del radar) y no se cuentan.</p>` : ""}
       </section>
+      <section class="rel-sec">
+        <h4>4. Analizar las plantas de esta franja</h4>
+        <p class="small">Abre el informe completo (plantas, fuentes, especies endémicas y amenazadas) de ${esc(scopeName)} entre ${fmt(r.lo)} y ${fmt(r.hi)} m. El análisis usa franjas de altitud de 200 m, así que el rango se ajusta a ellas.</p>
+        <p><button type="button" class="btn-ghost" id="rel-analizar">${ICONS.polygon} Analizar esta franja de altitud</button></p>
+      </section>
       <details class="method"><summary>¿De dónde salen estas cifras?</summary>
         <ul class="method-list">
           <li><b>Fuente.</b> ${esc(M.fuente)}</li>
@@ -329,7 +339,7 @@ export function createRelief(ctx) {
           <li><b>Estado de cada píxel.</b> ${esc(M.regla_pixel)}; polígonos estatales del explorador (${esc(M.capa_estados)}).</li>
           <li><b>Superficie.</b> Área ${esc(M.area)}; histograma en intervalos de ${fmt(M.bin_m)} m.</li>
           <li><b>Valores negativos.</b> El SRTM da alturas sobre el geoide EGM96 y tiene ruido de varios metros en costas, manglares y agua; por eso algunos mínimos son menores que 0. No se corrigen.</li>
-          <li><b>El mapa es una representación.</b> Los colores salen de teselas remuestreadas por promedio (≈ ${fmt(Math.round(156543 / 2 ** R.info.zmax))} m por píxel al máximo detalle). Las cifras de este panel no se calculan con las teselas sino con el DEM.</li>
+          ${R.info ? `<li><b>El mapa es una representación.</b> Los colores salen de teselas remuestreadas por promedio (≈ ${fmt(Math.round(156543 / 2 ** R.info.zmax))} m por píxel al máximo detalle). Las cifras de este panel no se calculan con las teselas sino con el DEM.</li>` : ""}
           <li><b>Generado.</b> ${esc(M.generado)} con <code>scripts/build_relieve.py</code>.</li>
         </ul>
       </details>`;
@@ -355,6 +365,13 @@ export function createRelief(ctx) {
     menu.querySelector("[data-close]")?.addEventListener("click", () => { S.menu = null; ctx.renderMenu(); });
     if (R.error) return;
     $("#rel-on", menu).addEventListener("change", (e) => setOn(e.target.checked));
+    // Analizar la franja: los estados elegidos (o todo el país) con el rango de altitud
+    $("#rel-analizar", menu)?.addEventListener("click", () => {
+      const r = range();
+      const items = R.sel.size ? [...R.sel].map((s) => ({ tipo: "estado", id: s, nombre: STATES[s] })) : [{ tipo: "pais", id: "VE", nombre: "Venezuela" }];
+      S.menu = null; ctx.renderMenu();
+      ctx.analizarZona({ items, alt: [r.lo, r.hi], formaciones: null });
+    });
     $$("[data-st]", menu).forEach((b) => b.addEventListener("click", async () => {
       const s = b.dataset.st;
       if (R.sel.has(s)) R.sel.delete(s); else R.sel.add(s);

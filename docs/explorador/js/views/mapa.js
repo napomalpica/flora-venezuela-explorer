@@ -2,7 +2,7 @@
 // Vista Mapa (inspirada en Global Forest Watch):
 //   carril de grupos | menú de capas/filtros | mapa | leyenda | panel de análisis
 // =============================================================================
-import { LAYERS, LAYER_GROUPS, BASEMAPS, DEFAULT_BASEMAP, STATES, CONS, CONS_ORDER, BIO_COLORS, EVIDENCE, PAGE_SIZE, WORK_KEYS, DEFAULT_EV_KEYS, iucnDownloadDate, consLabel, csvCons, refName, refCite, refParen, REFS } from "../config.js";
+import { LAYERS, LAYER_GROUPS, BASEMAPS, DEFAULT_BASEMAP, STATES, CONS, CONS_ORDER, BIO_COLORS, EVIDENCE, PAGE_SIZE, WORK_KEYS, DEFAULT_EV_KEYS, REGIONES_PAISAJE, iucnDownloadDate, consLabel, csvCons, refName, refCite, refParen, REFS } from "../config.js";
 import { DB, loadJSON, getEvidence, getGpsPoints, getEcoFlora, getObras, applyFilters, FILTER_DEFAULTS, filtersActive, norm, multi, toggleValue, matchOne } from "../store.js";
 import { resolveArea, countEvidence, evidenceDef, matchEvidence, orderedKeys, presenceClass } from "../evidence.js";
 import { setQuery } from "../nav.js";
@@ -16,7 +16,7 @@ let AN = null;
 let REL = null;
 
 const RAMP = ["#eef5dc", "#cfe39a", "#a9cf5e", "#7fb135", "#57891d", "#36600f", "#1f3d07"];
-const AREA_PRIORITY = ["zonas", "anp", "cuencas", "ecosistemas", "estados"];
+const AREA_PRIORITY = ["zonas", "anp", "cuencas", "ecosistemas", "paisajes", "estados"];
 const ECO_EXTRA_COLOR = "#cfcfc6";
 // Colores para «colorear por formación» (paleta cualitativa; se asignan por orden alfabético de
 // los nombres de la capa). Agua e intervenidas llevan colores fijos para no confundirse.
@@ -89,7 +89,7 @@ export async function render(root, { query }) {
   const tok = ++S.token;
   initMap();
   AN = createAnalyzer({ S, selectArea, renderPanel, renderMenu });
-  REL = createRelief({ S, writeQuery, renderLegend, renderMenu, disableLayer });
+  REL = createRelief({ S, writeQuery, renderLegend, renderMenu, disableLayer, analizarZona: (z) => AN.runZona(z) });
   REL.readQuery(query);
   try {
     const [estados, ev, eco, obras, formAlt] = await Promise.all([
@@ -292,6 +292,12 @@ async function enableLayer(id, persist = true) {
       m.addLayer({ id: "ecosistemas-fill", type: "fill", source: "src-ecosistemas", paint: { "fill-color": ECO_EXTRA_COLOR, "fill-opacity": 0.55 * op } }, before);
       m.addLayer({ id: "ecosistemas-line", type: "line", source: "src-ecosistemas", paint: { "line-color": "#ffffff", "line-width": 0.5, "line-opacity": 0.7 } }, before);
       applyEcoStyle();
+    } else if (id === "paisajes") {
+      const expr = ["match", ["get", "region"]];
+      for (const [r, , c] of REGIONES_PAISAJE) expr.push(r, c);
+      expr.push(ECO_EXTRA_COLOR);
+      m.addLayer({ id: "paisajes-fill", type: "fill", source: "src-paisajes", paint: { "fill-color": expr, "fill-opacity": 0.55 * op } }, before);
+      m.addLayer({ id: "paisajes-line", type: "line", source: "src-paisajes", paint: { "line-color": "#ffffff", "line-width": 0.8, "line-opacity": 0.8 } }, before);
     } else if (id === "anp") {
       m.addLayer({ id: "anp-fill", type: "fill", source: "src-anp", paint: { "fill-color": "#3f7d20", "fill-opacity": 0.28 * op } }, before);
       m.addLayer({ id: "anp-line", type: "line", source: "src-anp", paint: { "line-color": "#2c5a14", "line-width": 1.1 } }, before);
@@ -335,7 +341,7 @@ function applyEcoStyle() {
 }
 
 function sublayers(id) {
-  const ids = { estados: ["estados-fill", "estados-line", "estados-hl"], ecosistemas: ["ecosistemas-fill", "ecosistemas-line", "ecosistemas-hl"], anp: ["anp-fill", "anp-line", "anp-hl"], cuencas: ["cuencas-fill", "cuencas-line", "cuencas-hl"], zonas: ["zonas-fill", "zonas-line", "zonas-pt", "zonas-hl"], gps: ["gps-pts"] }[id] || [];
+  const ids = { estados: ["estados-fill", "estados-line", "estados-hl"], ecosistemas: ["ecosistemas-fill", "ecosistemas-line", "ecosistemas-hl"], paisajes: ["paisajes-fill", "paisajes-line", "paisajes-hl"], anp: ["anp-fill", "anp-line", "anp-hl"], cuencas: ["cuencas-fill", "cuencas-line", "cuencas-hl"], zonas: ["zonas-fill", "zonas-line", "zonas-pt", "zonas-hl"], gps: ["gps-pts"] }[id] || [];
   return ids.filter((l) => S.map && S.map.getLayer(l));
 }
 
@@ -351,7 +357,7 @@ function disableLayer(id) {
 
 function orderLayers() {
   // Orden de dibujo: estados < ecosistemas < cuencas < anp < zonas < gps < resaltes
-  const order = ["estados", "ecosistemas", "cuencas", "anp", "zonas"];
+  const order = ["estados", "paisajes", "ecosistemas", "cuencas", "anp", "zonas"];
   for (const id of order) for (const l of sublayers(id)) if (!l.endsWith("-hl")) S.map.moveLayer(l);
   for (const l of sublayers("gps")) S.map.moveLayer(l);
   for (const id of order) if (S.map.getLayer(`${id}-hl`)) S.map.moveLayer(`${id}-hl`);
@@ -362,7 +368,7 @@ function orderLayers() {
 
 function setOpacity(id, v) {
   S.opacity[id] = v;
-  const base = { "estados-fill": 0.78, "ecosistemas-fill": 0.55, "anp-fill": 0.28, "cuencas-fill": 0.12, "zonas-fill": 0.18 };
+  const base = { "estados-fill": 0.78, "ecosistemas-fill": 0.55, "paisajes-fill": 0.55, "anp-fill": 0.28, "cuencas-fill": 0.12, "zonas-fill": 0.18 };
   for (const l of sublayers(id)) {
     if (base[l] != null) S.map.setPaintProperty(l, "fill-opacity", base[l] * v);
     if (l === "gps-pts") S.map.setPaintProperty(l, "circle-opacity", 0.75 * v);
@@ -500,12 +506,13 @@ function onMapHover(e) {
   let extra = "";
   if (hit.id === "estados" && S.chor) extra = `<b>${fmt(S.chor.vals[a.id])}</b> especies`;
   if (hit.id === "anp") extra = esc(a.props.categoria || "");
+  if (hit.id === "paisajes") extra = `Región: ${esc(REGIONES_PAISAJE.find((r) => r[0] === a.props.region)?.[1] || a.props.region || "")}`;
   if (hit.id === "ecosistemas") { const e2 = ecoInfo(a.name); extra = e2 ? `Riesgo: ${esc(consLabel(e2.cat))}` : "Sin categoría de riesgo"; }
   S.popup.setLngLat(e.lngLat).setHTML(`<strong>${esc(a.name)}</strong>${extra ? `<br>${extra}` : ""}`).addTo(S.map);
 }
 
 function highlight(area) {
-  for (const id of ["estados", "ecosistemas", "anp", "cuencas", "zonas"]) {
+  for (const id of ["estados", "ecosistemas", "paisajes", "anp", "cuencas", "zonas"]) {
     if (!S.map.getLayer(`${id}-hl`)) continue;
     let flt = ["==", ["id"], -999999];
     if (area.layer === id || (id === "estados" && area.type === "estado")) flt = ["==", ["id"], id === "estados" ? area.id : Number(area.id)];
@@ -544,7 +551,7 @@ async function selectArea(area, { fly = true, fromUrl = false, keepSel = false }
   if (area.layer && !S.active.has(area.layer)) await enableLayer(area.layer);
   // Una formación vegetal abre siempre el informe completo, como un estado o «Analizar en
   // detalle»: GPS, Catálogo por estado y altitud, herbario, bibliografía regional y Libro Rojo.
-  if (area.type === "ecosistemas") { await AN.runFromLayerArea(area); return; }
+  if (area.type === "ecosistemas" || area.type === "paisajes") { await AN.runFromLayerArea(area); return; }
   S.area = area;
   await vistaFormacion(area);
   if (!fromUrl && !keepSel) { S.evSel = null; S.page = 1; S.listQ = ""; S.altLo = ""; S.altHi = ""; S.ecoSel = new Set(); S.chartScope = "all"; }
@@ -571,22 +578,34 @@ async function selectArea(area, { fly = true, fromUrl = false, keepSel = false }
 // filtro que el selector de formaciones) y se apagan las capas de áreas que la tapan. Al salir de
 // la formación se restaura lo que había antes (S.vistaPrev). Petición del autor, 2026-12-03.
 const CAPAS_QUE_TAPAN = ["estados", "anp", "cuencas", "zonas"];
+// Unidad de paisaje analizada sola (clic en la capa o selector): su id en celdas.json
+const upDeZona = (a) => (a.type === "custom" && a.zona?.items.length === 1 && a.zona.items[0].tipo === "up" && !a.zona.alt && !a.zona.formaciones ? a.zona.items[0].id : null);
 async function vistaFormacion(area) {
-  const fz = formacionDeZona(area);
-  if (fz) {
-    if (!S.vistaPrev) S.vistaPrev = { ecoOff: new Set(S.ecoOff), capas: CAPAS_QUE_TAPAN.filter((id) => S.active.has(id)) };
-    if (!S.active.has("ecosistemas")) await enableLayer("ecosistemas", false);
-    const canon = ecoInfo(fz)?.name || fz;
-    const alias = S.ecoFlora?.meta.alias || {};
-    S.ecoOff = new Set(S.ecoNames.filter((n) => n !== fz && (alias[n] || n) !== canon));
-    applyEcoStyle();
-    // Más opaca, para que destaque sobre el satélite aunque se vea el país entero
-    if (S.map.getLayer("ecosistemas-fill")) S.map.setPaintProperty("ecosistemas-fill", "fill-opacity", 0.8 * (S.opacity.ecosistemas ?? 1));
-    for (const id of CAPAS_QUE_TAPAN) if (S.active.has(id)) { S.active.delete(id); setLayerVisibility(id, false); }
+  const fz = formacionDeZona(area), uz = upDeZona(area);
+  if (fz || uz) {
+    // Lo visible antes de entrar (se restaura al salir); la capa que no es la de la zona se apaga
+    const apagar = [...CAPAS_QUE_TAPAN, fz ? "paisajes" : "ecosistemas"];
+    if (!S.vistaPrev) S.vistaPrev = { ecoOff: new Set(S.ecoOff), capas: [...CAPAS_QUE_TAPAN, "ecosistemas", "paisajes"].filter((id) => S.active.has(id)) };
+    if (fz) {
+      if (!S.active.has("ecosistemas")) await enableLayer("ecosistemas", false);
+      const canon = ecoInfo(fz)?.name || fz;
+      const alias = S.ecoFlora?.meta.alias || {};
+      S.ecoOff = new Set(S.ecoNames.filter((n) => n !== fz && (alias[n] || n) !== canon));
+      applyEcoStyle();
+      // Más opaca, para que destaque sobre el satélite aunque se vea el país entero
+      if (S.map.getLayer("ecosistemas-fill")) S.map.setPaintProperty("ecosistemas-fill", "fill-opacity", 0.8 * (S.opacity.ecosistemas ?? 1));
+    } else {
+      if (!S.active.has("paisajes")) await enableLayer("paisajes", false);
+      for (const l of ["paisajes-fill", "paisajes-line"]) if (S.map.getLayer(l)) S.map.setFilter(l, ["==", ["get", "unidad"], uz]);
+      if (S.map.getLayer("paisajes-fill")) S.map.setPaintProperty("paisajes-fill", "fill-opacity", 0.8 * (S.opacity.paisajes ?? 1));
+    }
+    for (const id of apagar) if (S.active.has(id)) { S.active.delete(id); setLayerVisibility(id, false); }
   } else if (S.vistaPrev) {
     S.ecoOff = S.vistaPrev.ecoOff;
     applyEcoStyle();
     setOpacity("ecosistemas", S.opacity.ecosistemas ?? 1);   // vuelve a la opacidad normal
+    if (S.map.getLayer("paisajes-fill")) { for (const l of ["paisajes-fill", "paisajes-line"]) S.map.setFilter(l, null); setOpacity("paisajes", S.opacity.paisajes ?? 1); }
+    for (const id of [...CAPAS_QUE_TAPAN, "ecosistemas", "paisajes"]) if (S.active.has(id) && !S.vistaPrev.capas.includes(id)) { S.active.delete(id); setLayerVisibility(id, false); }
     for (const id of S.vistaPrev.capas) await enableLayer(id, false);
     S.vistaPrev = null;
   } else return;
@@ -1246,7 +1265,7 @@ function renderLegend() {
   const lg = $("#legend");
   if (!lg) return;
   const cards = [];
-  for (const id of ["estados", "gps", "ecosistemas", "anp", "cuencas", "zonas"]) {
+  for (const id of ["estados", "gps", "ecosistemas", "paisajes", "anp", "cuencas", "zonas"]) {
     if (!S.active.has(id)) continue;
     const L = layerDef(id);
     let body = "";
@@ -1269,7 +1288,8 @@ function renderLegend() {
         ? `<ul class="lg-items lg-eco">${vis.map((n) => `<li><span class="sq" style="background:${ecoColorOf(n)}"></span>${esc(n)}</li>`).join("")}</ul>`
         : `<ul class="lg-items">${["CR", "EN", "VU", "NT", "LC"].map((c) => `<li><span class="sq" style="background:${CONS[c].color}"></span>${CONS[c].label}</li>`).join("")}<li><span class="sq" style="background:${ECO_EXTRA_COLOR}"></span>Sin categoría</li></ul>`;
       body += `${S.ecoOff.size ? `<p class="lg-note">${fmt(vis.length)} de ${fmt(S.ecoNames.length)} formaciones visibles.</p>` : ""}<p class="lg-note"><button type="button" class="link" data-eco-menu>Elegir formaciones y colores</button></p>`;
-    } else if (id === "anp") body = `<ul class="lg-items"><li><span class="sq" style="background:#3f7d20;opacity:.6"></span>Área protegida</li></ul>`;
+    } else if (id === "paisajes") body = `<ul class="lg-items">${REGIONES_PAISAJE.map(([, l, c]) => `<li><span class="sq" style="background:${c}"></span>${esc(l)}</li>`).join("")}</ul>`;
+    else if (id === "anp") body = `<ul class="lg-items"><li><span class="sq" style="background:#3f7d20;opacity:.6"></span>Área protegida</li></ul>`;
     else if (id === "cuencas") body = `<ul class="lg-items"><li><span class="sq line" style="border-color:#2b6f9e"></span>Límite de cuenca</li></ul>`;
     else if (id === "zonas") body = `<ul class="lg-items"><li><span class="sq line dash" style="border-color:#a33f2a"></span>Área de estudio</li></ul>`;
     cards.push(`<article class="lg-card" data-id="${id}">
