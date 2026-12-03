@@ -119,7 +119,7 @@ GBIF_ZIP_PATH = os.path.join(DATA_FUENTES_DIR, "gbif_venezuela.zip")
 # build_explorador_data.py, de modo que los estados confirmados por GPS en flora.json y en el
 # explorador salen del mismo cruce. (Altura_ecosistemas_estados_web.geojson ya no sirve: desde
 # actualizar_capa_ecosistemas.py contiene solo formaciones vegetales disueltas, sin estados.)
-GEOJSON_ESTADOS_PATH = os.path.join(BASE_DIR, "docs", "data", "Altura_UP_estados.geojson")
+GEOJSON_ESTADOS_PATH = os.path.join(BASE_DIR, "data-fuentes", "gis", "Altura_UP_estados.geojson")
 CARPETA_ADICIONALES = os.path.join(DATA_FUENTES_DIR, "adicionales")
 CARPETA_CURACION = os.path.join(BASE_DIR, "data-curacion")
 ARCHIVO_OVERRIDES = os.path.join(CARPETA_CURACION, "equivalencias_manuales.csv")
@@ -364,14 +364,17 @@ def clean_states_list(val):
     if pd.isna(val):
         return []
     raw = str(val).upper().strip()
+    # Solo errores de transcripción inequívocos (dos siglas pegadas o una letra repetida). Las siglas
+    # ambiguas (DC, DCA, ACO, MLA, MNE, OCO, UTA) no se adivinan: cada caso va a correcciones_catalogo.csv
+    # con su página, o queda en revisión si es una errata del propio Catálogo (p. ej. «DC»; decisión
+    # del autor, 2026-12-03). Una sigla que no está aquí ni es válida se descarta y la auditoría la marca.
     replacements = {
         "AMBO": "AM BO", "ARBA": "AR BA", "BABO": "BA BO",
         "CACO": "CA CO", "CADF": "CA DF", "FAGU": "FA GU",
         "LAME": "LA ME", "MEMI": "ME MI", "MIMO": "MI MO",
-        "TATR": "TA TR", "DCA": "DF CA", "DC": "DF",
+        "TATR": "TA TR",
         "APP": "AP", "BOO": "BO", "GGU": "GU", "DDA": "DA",
-        "DED": "DE", "MNE": "MI NE", "MLA": "MI LA", "MOM": "MO",
-        "ACO": "AN CO", "OCO": "CO", "UTA": "TA"
+        "DED": "DE", "MOM": "MO",
     }
     tokens = re.split(r"[\s,;|/]+", raw)
     valid = []
@@ -619,7 +622,15 @@ class WCVPBackbone:
             in_sa = 0 if (pid in self.sa_ids or acc_id in self.sa_ids) else 1
             return (has_acc, v_tier, not_acc, in_ven, fam_ok, in_sa, status_prio.get(st, 9), 0 if rk == "Species" else 1)
 
-        return min(cands, key=score)
+        # Un nombre mal aplicado (Misapplied) nunca se usa para cruzar (regla taxonómica de CLAUDE.md):
+        # se descarta como candidato. Si solo quedan nombres mal aplicados, se devuelve uno sin nombre
+        # aceptado, de modo que la entrada queda sin unir y figura en la auditoría. Un caso que el autor
+        # haya resuelto va en equivalencias_manuales.csv (p. ej. Pachira quinata → Pochota fendleri).
+        validos = [c for c in cands if c[1] != "Misapplied"]
+        if not validos:
+            pid, st, rk, f_u, acc_id, tn = min(cands, key=score)
+            return pid, st, rk, f_u, None, tn
+        return min(validos, key=score)
 
     def resolver(self, binomio_limpio, fam_up="", overrides=None, allow_fuzzy=True, exact_names_set=None):
         key = binomio_limpio.lower().strip()
@@ -1678,6 +1689,26 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
             })
             if syn_real not in entry["sinonimos_nombres"]:
                 entry["sinonimos_nombres"].append(syn_real)
+        # Equivalencia manual cuyo nombre original SÍ es un nombre de la WCVP (no una errata de grafía),
+        # p. ej. Pachira quinata, mal aplicado a Pochota fendleri: se conserva como sinónimo con el
+        # estatus que la WCVP le da hacia esta especie, para que la ficha lo muestre y la lista del
+        # Libro Rojo pueda cruzarlo (equivalencias_manuales.csv; decisión del autor, 2026-12-03).
+        if (es_sinonimo and res["match_method"] == "Manual (PDF/Curado)"
+                and orig_name.lower() != acc["name"].lower()
+                and " " in orig_name.strip()                      # nombre de especie, no un género suelto
+                and orig_name.lower() in backbone.cands_by_name
+                and orig_name not in entry["sinonimos_nombres"]):
+            estatus = [c[1] for c in backbone.cands_by_name[orig_name.lower()]
+                       if c[4] and backbone._rollup_to_species(c[4])[0] == acc_id]
+            sinonimos_crudos.append({
+                "syn_name": orig_name,
+                "acc_id": acc_id,
+                "status_label": estatus[0] if estatus else "Nombre usado en la fuente",
+                "match_method": res["match_method"],
+                "fuentes": fuentes_syn,
+                "orig_family": rec["familia_original"],
+            })
+            entry["sinonimos_nombres"].append(orig_name)
         return True
 
     # FASE 1: Procesar fuentes florísticas curadas nacionales (Nuevo Catálogo 2008 + adicionales curados)

@@ -46,9 +46,9 @@ DIR_ADICIONALES = os.path.join(DIR_FUENTES, "adicionales")
 DIR_CURACION = os.path.join(BASE_DIR, "data-curacion")
 
 CANDIDATOS_GEOJSON = [
-    os.path.join(BASE_DIR, "docs", "data", "altura_estados.geojson"),
+    os.path.join(BASE_DIR, "data-fuentes", "gis", "altura_estados.geojson"),
     os.path.join(BASE_DIR, "Altura y estados.geojson"),
-    "docs/data/altura_estados.geojson",
+    "data-fuentes/gis/altura_estados.geojson",
     "Altura y estados.geojson",
 ]
 
@@ -232,7 +232,7 @@ def procesar_gbif():
 
     ruta_gj = next((p for p in CANDIDATOS_GEOJSON if os.path.exists(p)), None)
     if not ruta_gj:
-        raise FileNotFoundError("No se encontró 'docs/data/altura_estados.geojson'.")
+        raise FileNotFoundError("No se encontró 'data-fuentes/gis/altura_estados.geojson'.")
 
     indice = IndiceEspacialDEM(ruta_gj)
 

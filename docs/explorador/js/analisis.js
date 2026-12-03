@@ -189,7 +189,7 @@ export function normalizeUpload(gj) {
   if (polys.length) return { feature: toMultiPolygon(polys), note: "" };
   const buffered = flat.map((f) => safe(() => T().buffer(f, BUFFER_KM, { units: "kilometers" }))).filter(Boolean);
   if (!buffered.length) throw new Error("No se pudo construir un área a partir del archivo.");
-  return { feature: toMultiPolygon(buffered), note: `El archivo contenía puntos o líneas sin polígono cerrado: se generó un área de influencia de ${BUFFER_KM} km alrededor (mismo criterio que el portal original).` };
+  return { feature: toMultiPolygon(buffered), note: `El archivo contenía puntos o líneas sin polígono cerrado: se generó un área de influencia de ${BUFFER_KM} km alrededor.` };
 }
 
 // ---------------------------------------------------------------------------

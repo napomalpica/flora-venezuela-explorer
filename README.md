@@ -71,13 +71,13 @@ flowchart LR
 ├── data-curacion/           Curación manual y tablas de auditoría
 ├── data-fuentes/regionales/ Listas de especies transcritas de la bibliografía regional
 ├── docs/                    Sitio web (lo que publica GitHub Pages)
-│   ├── index.html           Portal original (catálogo con filtros)
-│   ├── data/                Datos generados para el portal
-│   └── explorador/          Explorador nuevo (mapa, análisis de áreas, fichas)
+│   ├── index.html           Portada: redirige al explorador
+│   ├── data/                Datos generados (flora.json, ecosistemas, obras regionales)
+│   └── explorador/          Explorador (mapa, análisis de áreas, fichas)
 └── requirements.txt         Librerías de Python necesarias
 ```
 
-Los datos originales de terceros **no se incluyen** en el repositorio. Pesan cientos de MB y cada fuente tiene sus propios términos de uso. La sección siguiente explica cómo obtenerlos.
+Los archivos originales de terceros (descargas de WCVP, GBIF, UICN, PteridoPortal, capas GIS y PDF) **no se incluyen** en el repositorio: pesan cientos de MB y cada fuente tiene sus propios términos de uso. La web sí publica los datos ya procesados que necesita (ver *Licencia*). La sección siguiente explica cómo obtener los originales.
 
 ## Cómo ejecutarlo
 
@@ -143,4 +143,6 @@ Hace falta un servidor local porque los navegadores bloquean la carga de datos d
 
 ## Licencia
 
-_Pendiente de definir._ El código tendrá una licencia abierta. Los datos de terceros conservan las licencias y condiciones de uso de sus fuentes originales.
+- **Código** (`scripts/`, `actualizar_portal.py` y la web en `docs/`): licencia [MIT](LICENSE).
+- **Curación del autor** (`data-curacion/`: correcciones, equivalencias, decisiones y auditorías): [CC BY 4.0](data-curacion/LICENSE). Se puede reutilizar citando al autor y este repositorio.
+- **Datos de terceros:** los archivos de datos de la web (`docs/data/`, `docs/explorador/data/`) incluyen datos derivados de WCVP/POWO, GBIF, PteridoPortal, la Lista Roja de la UICN, las capas del Geoportal de Provita y obras publicadas (Nuevo Catálogo, Libro Rojo de la Flora Venezolana, Libro Rojo de los Ecosistemas Terrestres y bibliografía regional). Cada fuente conserva su licencia y sus condiciones de uso, y debe citarse según se indica en la sección *Fuentes y método* de la web.
