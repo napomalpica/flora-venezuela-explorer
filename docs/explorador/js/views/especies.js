@@ -1,5 +1,5 @@
 // Catálogo de especies con facetas (conteos exactos, excluyendo la propia faceta).
-import { DB, applyFilters, FILTER_DEFAULTS, getEvidence, getConservacion, multi, toggleValue, norm } from "../store.js";
+import { DB, facetPools, FILTER_DEFAULTS, getEvidence, getConservacion, multi, toggleValue, norm } from "../store.js";
 import { setQuery } from "../nav.js";
 import { evidenceDef } from "../evidence.js";
 import { CONS, CONS_ORDER, PAGE_SIZE, BIO_COLORS, STATE_LIST_KEYS, consLabel, csvCons, refName } from "../config.js";
@@ -39,9 +39,7 @@ function sync() {
   setQuery({ ...st.f, p: st.page > 1 ? st.page : "", orden: st.sort === "name" ? "" : st.sort });
 }
 
-function facetCounts(facet) {
-  const f2 = { ...st.f, [facet.key]: "" };
-  const list = applyFilters(f2);
+function facetCounts(facet, list) {
   const out = {};
   for (const [v] of facet.values()) out[v] = 0;
   for (const s of list) {
@@ -52,7 +50,8 @@ function facetCounts(facet) {
 }
 
 function draw() {
-  const res = applyFilters(st.f);
+  const P = facetPools(st.f, ["family", ...FACETS.map((fc) => fc.key)]);
+  const res = P.res;
   const cmp = {
     name: (a, b) => a.name.localeCompare(b.name),
     family: (a, b) => a.family.localeCompare(b.family) || a.name.localeCompare(b.name),
@@ -65,7 +64,7 @@ function draw() {
   const active = Object.entries(st.f).filter(([, v]) => v !== "");
 
   const famCounts = new Map();
-  for (const s of applyFilters({ ...st.f, family: "" })) famCounts.set(s.family, (famCounts.get(s.family) || 0) + 1);
+  for (const s of P.pool("family")) famCounts.set(s.family, (famCounts.get(s.family) || 0) + 1);
   const famSel = multi(st.f.family) || new Set();
   const famList = [...new Set([...famCounts.keys(), ...famSel])].sort((a, b) => (famSel.has(b) - famSel.has(a)) || a.localeCompare(b));
 
@@ -80,7 +79,7 @@ function draw() {
         ${famSel.size ? `<button type="button" class="link" data-clear="family">Quitar</button>` : ""}
       </fieldset>
       ${FACETS.map((fc) => {
-        const counts = facetCounts(fc);
+        const counts = facetCounts(fc, P.pool(fc.key));
         const cur = multi(st.f[fc.key]) || new Set();
         const items = fc.values().filter(([v]) => counts[v] > 0 || cur.has(v));
         if (!items.length) return "";

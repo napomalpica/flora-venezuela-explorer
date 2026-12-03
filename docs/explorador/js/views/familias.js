@@ -40,7 +40,8 @@ function drawIndex() {
       <div class="mini-bar"><span style="width:${(r.end / r.n) * 100}%"></span></div></a>`).join("")}</div>
   </div>`;
   const qi = $("#fam-q", root);
-  qi.addEventListener("input", () => { q = qi.value; drawIndex(); const n = $("#fam-q"); n.focus(); n.setSelectionRange(q.length, q.length); });
+  let qTimer = null;   // redibuja tras una pausa breve al escribir, no en cada tecla
+  qi.addEventListener("input", () => { q = qi.value; clearTimeout(qTimer); qTimer = setTimeout(() => { drawIndex(); const n = $("#fam-q"); if (n) { n.focus(); n.setSelectionRange(q.length, q.length); } }, 200); });
   $("#fam-sort", root).addEventListener("change", (e) => { sort = e.target.value; drawIndex(); });
 }
 

@@ -9,7 +9,7 @@
 // Las frases son fijas; solo cambian los números y los nombres, siempre con su fuente.
 // =============================================================================
 import { CONS, CITAS, GRUPOS_FORMACION, refIn, refName } from "./config.js";
-import { esc, fmt } from "./ui.js";
+import { esc, fmt, articuloPlural } from "./ui.js";
 
 const limpio = (s) => String(s || "").replace(/­/g, "");   // guiones blandos de la capa original
 const pc = (p) => (p >= 0.5 ? `${fmt(Math.round(p))} %` : "menos del 1 %");
@@ -40,7 +40,7 @@ export function perfilHTML(perfil, { nombre, ecoInfo, especies = null, formacion
   const regs = perfil.regiones.filter((r) => r.pct >= 1);
   const ups = perfil.ups.filter((u) => u.pct >= 1).slice(0, 4);
   let p1 = formacion
-    ? `Los ${esc(minus(nombre))} ocupan <strong>${fmt(Math.round(perfil.areaM2 / 1e6))} km²</strong>`
+    ? `${articuloPlural(nombre) === "las" ? "Las" : "Los"} ${esc(minus(nombre))} ocupan <strong>${fmt(Math.round(perfil.areaM2 / 1e6))} km²</strong>`
     : `<strong>${esc(nombre)}</strong> ocupa ${fmt(Math.round(perfil.areaM2 / 1e6))} km²`;
   // Regiones del mapa de paisajes: «casi todo» solo si una pasa del 95 %
   if (regs.length) {

@@ -30,6 +30,24 @@ export async function render(root) {
   const M = DB.meta;
   const evCount = {};
   for (const e of Object.values(ev.raw.species)) for (const k of Object.keys(e)) evCount[k] = (evCount[k] || 0) + 1;
+  // Plantas vasculares amenazadas: entradas de la lista del Libro Rojo frente a especies del explorador
+  // (contadas por lista_roja_2020.py → meta.libro_rojo_lista)
+  const LRL = M.libro_rojo_lista || {};
+  let amenTxt = "";
+  if (LRL.amenazadas_entradas && LRL.amenazadas_especies != null) {
+    const sinCruce = LRL.amenazadas_entradas_sin_cruce || 0;
+    const repetidas = LRL.amenazadas_entradas - sinCruce - LRL.amenazadas_especies;
+    const partes = [
+      sinCruce && `${fmt(sinCruce)} nombre${sinCruce === 1 ? "" : "s"} de la lista no corresponde${sinCruce === 1 ? "" : "n"} a ninguna especie aceptada en la WCVP`,
+      repetidas > 0 && `${fmt(repetidas)} ${repetidas === 1 ? "es una variedad, subespecie o sinónimo" : "son variedades, subespecies o sinónimos"} de una especie que ya está contada`,
+    ].filter(Boolean);
+    amenTxt = ` El libro cuenta ${fmt(LRL.amenazadas_entradas)} plantas vasculares amenazadas (p. 74); en este explorador son ${fmt(LRL.amenazadas_especies)} especies${partes.length ? `, porque ${partes.join(" y ")}` : ""}.`;
+  }
+  // Pares «Sin desglose» por estado, contados de evidencia.json (nunca un texto fijo)
+  const resEst = {};
+  for (const e of Object.values(ev.raw.species)) for (const st of e.res || []) resEst[st] = (resEst[st] || 0) + 1;
+  const resEstTxt = Object.entries(resEst).sort((a, b) => b[1] - a[1] || (STATES[a[0]] || a[0]).localeCompare(STATES[b[0]] || b[0], "es"))
+    .map(([st, n]) => `${fmt(n)} en ${STATES[st] || st}`).join(", ").replace(/, ([^,]*)$/, " y $1");
   const srcCount = M.fuentes.map((_, i) => DB.species.filter((s) => s.src.includes(i)).length);
   const obras = [...idx.values()].sort((a, b) => a.cita_completa.localeCompare(b.cita_completa, "es"));
   const m = ev.raw.meta;
@@ -92,7 +110,7 @@ export async function render(root) {
     </section>
 
     <section id="conservacion"><h2>5. Conservación y endemismo</h2>
-      <p><b>Estado de conservación.</b> La fuente principal es el ${esc(refName("libroRojo"))}: su lista roja completa se transcribió y se verificó entrada por entrada contra el libro impreso. Se muestra al lado, siempre por separado, la Lista Roja de la UICN (${esc(refIn("iucn"))}), y también la categoría de la edición anterior del Libro Rojo (${esc(refIn("libroRojo2003"))}) y la ${esc(refName("arbolesEndemicos"))}. Si el libro evaluó una especie bajo varios nombres con categorías distintas, se usa la de mayor amenaza y la ficha lo explica.</p>
+      <p><b>Estado de conservación.</b> La fuente principal es el ${esc(refName("libroRojo"))}: su lista roja completa se transcribió y se verificó entrada por entrada contra el libro impreso. Se muestra al lado, siempre por separado, la Lista Roja de la UICN (${esc(refIn("iucn"))}), y también la categoría de la edición anterior del Libro Rojo (${esc(refIn("libroRojo2003"))}) y la ${esc(refName("arbolesEndemicos"))}. Si el libro evaluó una especie bajo varios nombres con categorías distintas, se usa la de mayor amenaza y la ficha lo explica.${amenTxt}</p>
       <p><b>Endemismo.</b> En este explorador, endémica significa <b>endémica de Venezuela</b>: una especie cuya distribución natural conocida está únicamente en el territorio venezolano (incluidas sus islas), verificado con la distribución de la WCVP/POWO. La ficha indica también qué obras la consideran endémica (el Nuevo Catálogo, el Libro Rojo). Si la WCVP registra la especie como nativa de otro país, no se presenta como endémica, aunque una obra lo diga; en ese caso la ficha explica la diferencia y cita la página de la obra.</p>
     </section>
 
@@ -114,8 +132,8 @@ export async function render(root) {
       <ul class="plain-list">
         <li><b>La escala del estado.</b> El Catálogo, los ejemplares de herbario sin coordenadas y la mayoría de la bibliografía solo dicen en qué estado está una planta. En áreas protegidas y cuencas, que no coinciden con estados, solo cuentan las coordenadas.</li>
         <li><b>La precisión de las coordenadas.</b> Se redondean a unos 110 m; un punto en el borde entre dos zonas puede caer en una u otra. Las coordenadas de herbario con mucha incertidumbre, o cuya altitud de etiqueta no coincide con el terreno, no se usan para asignar estados.</li>
-        <li><b>Especies sin ubicación.</b> ${fmt(noLoc)} especies están registradas para Venezuela, pero ninguna fuente dice en qué estado ni en qué punto. Se pueden listar con el filtro <a href="#/especies?ubic=no">«Sin ubicación precisa»</a>.</li>
-        <li><b>Registros por revisar.</b> ${fmt(m.pares_residuo)} combinaciones de especie y estado aparecen en la distribución consolidada sin que ninguna fuente concreta las explique (la mayoría en las Dependencias Federales). No se ocultan: se muestran con la etiqueta «Sin desglose» para auditarlas.</li>
+        <li><b>Especies sin ubicación.</b> ${fmt(noLoc)} especies están registradas para Venezuela, pero ninguna fuente confirma en qué estado ni en qué punto (a lo sumo tienen un registro dudoso o sin desglose). Se pueden listar con el filtro <a href="#/especies?ubic=no">«Sin ubicación precisa»</a>.</li>
+        <li><b>Registros por revisar.</b> ${fmt(m.pares_residuo)} combinaciones de especie y estado aparecen en la distribución consolidada sin que ninguna fuente concreta las explique${resEstTxt ? `: ${esc(resEstTxt)}` : ""}. No se ocultan: se muestran con la etiqueta «Sin desglose» para auditarlas.</li>
         <li><b>Nombres comunes.</b> Vienen de la UICN y pueden incluir nombres usados en otros países.</li>
         ${lowPdf.length ? `<li><b>Obras escaneadas.</b> En ${fmt(lowPdf.length)} ${lowPdf.length === 1 ? "obra" : "obras"} el PDF no tiene texto reconocible y no siempre se encuentra la página donde se cita cada especie.</li>` : ""}
         ${incompletas.length ? `<li><b>Áreas de estudio incompletas.</b> En ${fmt(incompletas.length)} ${incompletas.length === 1 ? "obra regional" : "obras regionales"}, el área de estudio dibujada no cubre todos los estados que la obra declara; allí se aplica la regla de estado y altitud.</li>` : ""}

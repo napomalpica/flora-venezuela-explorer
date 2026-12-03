@@ -595,7 +595,9 @@ export async function analyzeSelection(sel, { onProgress = () => {} } = {}) {
     const meta = obras.get(oid) || {};
     const zMin = meta.alt_min != null && meta.alt_min !== "" && !isNaN(meta.alt_min) ? Number(meta.alt_min) : null;
     const zMax = meta.alt_max != null && meta.alt_max !== "" && !isNaN(meta.alt_max) ? Number(meta.alt_max) : null;
-    const enRango = (ci) => { const c = C.celdas[ci]; return (zMin === null || c[3] > zMin) && (zMax === null || c[2] <= zMax); };
+    // La franja [c[2], c[3]) toca el rango si empieza por debajo del techo (una obra con techo en 1.000 m no
+    // incluye la franja 1.000–1.200 m); con una sola cota (mín. = máx.) cuenta la franja que la contiene.
+    const enRango = (ci) => { const c = C.celdas[ci]; return (zMin === null || c[3] > zMin) && (zMax === null || c[2] < zMax || (zMin === zMax && c[2] === zMax)); };
     if (Z.puntos) {   // localidad puntual: dentro si su celda está y, en celda parcial, si el punto cae en el territorio
       const pts = z.geometry.type === "Point" ? [z.geometry.coordinates] : z.geometry.coordinates;
       const hit = Z.puntos.some((ci) => { const c = cells.get(ci); return c && enRango(ci) && (c.whole || pts.some((q) => c.parts.some((k) => inside(pg.get(k), q[0], q[1])))); });

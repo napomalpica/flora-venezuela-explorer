@@ -66,6 +66,7 @@ AUDIT_CSV = os.path.join(BASE_DIR, "data-curacion", "auditoria_lista_roja_2020.c
 FLORA_JSON = os.path.join(BASE_DIR, "docs", "data", "flora.json")
 
 GRUPOS_VASCULARES = {"PTERIDÓFITOS", "GIMNOSPERMAS", "DICOTILEDÓNEAS", "MONOCOTILEDÓNEAS"}
+AMENAZADAS = {"EX", "ER", "CR", "EN", "VU"}   # las mismas que THREAT_LR de la web (config.js)
 PRIORIDAD = {"EX": 1, "EW": 2, "ER": 3, "CR": 4, "EN": 5, "VU": 6, "NT": 7, "LC": 8, "DD": 9, "NE": 99}
 REF = "Huérfano et al., 2020"   # cita APA entre paréntesis (ver REFS.libroRojo en config.js)
 # Posiciones en flora.json -> species (ver species_payload en build_web_data.py)
@@ -163,6 +164,7 @@ def aplicar(payload: dict, path: str = LISTA_CSV, audit_path: str = AUDIT_CSV, e
         return None, "sin_cruce"
 
     audit = []
+    amenazadas_ids = set()                 # especies aceptadas con alguna entrada amenazada de la lista
     varias = {}
     asignadas = defaultdict(list)          # id -> [(categoria, nombre_lista, pagina, via)]
     endemica_de = {}                       # (id, nombre_lista, pagina) -> «*» en la lista
@@ -176,6 +178,12 @@ def aplicar(payload: dict, path: str = LISTA_CSV, audit_path: str = AUDIT_CSV, e
         if sp is not None:
             asignadas[sp].append((r["categoria"], r["nombre"], r["pagina"], via))
             endemica_de[(sp, r["nombre"], r["pagina"])] = r["endemica"] == "1"
+        if r["categoria"] in AMENAZADAS:   # recuento del libro: 472 vasculares amenazadas (p. 74)
+            stats["amenazadas_entradas"] += 1
+            if sp is None:
+                stats["amenazadas_entradas_sin_cruce"] += 1
+            else:
+                amenazadas_ids.add(sp)
 
     for a in species:
         previa = a[I_LR] or "NE"
@@ -263,6 +271,9 @@ def aplicar(payload: dict, path: str = LISTA_CSV, audit_path: str = AUDIT_CSV, e
             stats[f"bio_status_0->{nb}"] += 1
             a[I_BIO] = nb
     stats["endemicas_libro_rojo"] = sum(1 for a in species if a[I_END_LR] == 1)
+    # 472 entradas amenazadas del libro → especies del portal: las que no cruzan y las que caen en la
+    # misma especie aceptada (variedades, subespecies o sinónimos) explican la diferencia (fuentes.js)
+    stats["amenazadas_especies"] = len(amenazadas_ids)
 
     with open(audit_path, "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(audit[0]))

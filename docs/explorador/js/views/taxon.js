@@ -1,6 +1,6 @@
 // Ficha de especie (inspirada en POWO): nomenclatura, distribución por fuente,
 // distribución global WCVP, conservación, ecología, bibliografía y sinónimos.
-import { DB, loadJSON, getEvidence, getWcvp, getFichas, getObras, getEcoFlora, getGpsPoints, getPdfCitas, getConservacion } from "../store.js";
+import { DB, loadJSON, getEvidence, getWcvp, getFichas, getObras, getEcoFlora, getGpsPointsOf, getPdfCitas, getConservacion } from "../store.js";
 import { evidenceDef, orderedKeys } from "../evidence.js";
 import { STATES, CONS, BASEMAPS, EVIDENCE, REFS, refFull, STATE_LIST_KEYS, EVIDENCE_BY_KEY, refName, refIn, refCite } from "../config.js";
 import { $, $$, esc, fmt, sciName, consBadge, evBadge, toast, ICONS } from "../ui.js";
@@ -36,6 +36,11 @@ export async function render(root, { args }) {
   for (const [obra, sts] of E.reg || []) for (const st of sts) { const cur = matrix.get(st)?.reg || []; put(st, "reg", [...cur, obra]); }
   const evKeys = orderedKeys(new Set([...matrix.values()].flatMap((o) => Object.keys(o))));
   const states = [...matrix.keys()].sort((a, b) => (STATES[a] || a).localeCompare(STATES[b] || b));
+  // Estados con presencia: los que tienen alguna evidencia que no sea dudosa («?») ni «Sin desglose»,
+  // igual que el minimapa de la ficha (auditoría H03)
+  const statesPres = states.filter((st) => Object.keys(matrix.get(st)).some((k) => !EVIDENCE_BY_KEY[k]?.doubtful && !EVIDENCE_BY_KEY[k]?.audit));
+  const nSoloDud = states.length - statesPres.length;
+  const txtSoloDud = nSoloDud ? `${fmt(nSoloDud)} entidad${nSoloDud === 1 ? "" : "es"} con cita dudosa o sin desglose, que no se cuenta${nSoloDud === 1 ? "" : "n"} como presencia` : "";
 
   const endSources = [sp.endCat && `${refName("catalogo")}`, sp.endLr && `${refName("libroRojo")}`, sp.endPowo && `${refName("wcvp")}`].filter(Boolean);
   const powoUrl = sp.powoId ? `https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:${encodeURIComponent(sp.powoId)}` : null;
@@ -108,7 +113,7 @@ export async function render(root, { args }) {
       <section id="sec-venezuela" class="t-sec">
         <h2>Distribución en Venezuela</h2>
         ${!states.length ? `<div class="no-loc"><strong>Sin ubicación precisa en Venezuela.</strong> El taxón está registrado para el país en ${sp.src.map((i) => esc(M.fuentes[i])).join(", ")}, pero ninguna fuente cargada (${esc(refName("catalogo"))}, GBIF, PteridoPortal ni bibliografía regional) aporta un estado o una coordenada. <a href="#/especies?ubic=no">Ver todas las especies en esta situación</a>.</div>` : ""}
-        <p class="sentence">${states.length ? `Presente en <strong>${fmt(states.length)}</strong> de 24 entidades federales según ${fmt(evKeys.length)} tipo${evKeys.length === 1 ? "" : "s"} de evidencia. Cada columna es un tipo de evidencia distinto y se muestra por separado (p. ej., la coordenada y el estado declarado de un mismo espécimen de GBIF aparecen en columnas distintas).` : "No hay evidencia estatal desagregada para esta especie."}</p>
+        <p class="sentence">${states.length ? `${statesPres.length ? `Presente en <strong>${fmt(statesPres.length)}</strong> de 24 entidades federales${txtSoloDud ? ` (más ${txtSoloDud})` : ""}` : `Sin presencia confirmada en ninguna entidad federal: solo ${txtSoloDud}`}, según ${fmt(evKeys.length)} tipo${evKeys.length === 1 ? "" : "s"} de evidencia. Cada columna es un tipo de evidencia distinto y se muestra por separado (p. ej., la coordenada y el estado declarado de un mismo espécimen de GBIF aparecen en columnas distintas).` : "No hay evidencia estatal desagregada para esta especie."}</p>
         ${states.length ? `<div class="table-wrap"><table class="ev-matrix">
           <thead><tr><th>Estado</th>${evKeys.map((k) => { const d = evidenceDef(k); return `<th title="${esc(d.desc)}"><span class="sw" style="background:${d.color}"></span>${esc(d.short)}</th>`; }).join("")}</tr></thead>
           <tbody>${states.map((st) => `<tr><th><a href="#/mapa?area=estado:${st}&q=${encodeURIComponent(sp.name)}">${esc(STATES[st] || st)}</a></th>${evKeys.map((k) => {
@@ -124,7 +129,7 @@ export async function render(root, { args }) {
 
       <section id="sec-global" class="t-sec">
         <h2>Distribución global</h2>
-        ${W ? globalDist(W, wcvp.areas) : `<p class="muted">Sin datos WCVP cargados.</p>`}
+        ${W ? globalDist(W, wcvp.areas, sp) : `<p class="muted">Sin datos WCVP cargados.</p>`}
       </section>
 
       <section id="sec-conservacion" class="t-sec">
@@ -200,7 +205,7 @@ export async function render(root, { args }) {
         </div>
       </div>
       <div class="side-card facts-mini">
-        <div><b>${fmt(states.length)}</b><span>estados</span></div>
+        <div><b>${fmt(statesPres.length)}</b><span>estados</span></div>
         <div><b>${fmt(Object.values(E.gg || {}).reduce((a, b) => a + b, 0) + Object.values(E.gp || {}).reduce((a, b) => a + b, 0))}</b><span>registros GPS</span></div>
         <div><b>${fmt((F.regionales || []).length)}</b><span>obras regionales</span></div>
         <div><b>${fmt(sp.synonyms.length)}</b><span>sinónimos</span></div>
@@ -274,7 +279,7 @@ function endemicTreesCard(a) {
   </article>`;
 }
 
-// --- Descripciones POWO (opcionales; generadas por scripts/descargar_descripciones_powo.py)
+// --- Descripciones de especies (opcionales; generadas por scripts/descargar_descripciones_gbif.py desde GBIF)
 let descIndex;
 async function getDescriptions(id) {
   if (descIndex === undefined) descIndex = await loadJSON("descripciones").catch(() => null);
@@ -421,7 +426,7 @@ function altitudeBySource(F, E, obras) {
   return `<h3>Altitud por fuente</h3><table class="alt-table"><tbody>${rows.map(([l, a, b]) => `<tr><th>${esc(l)}</th><td>${altText(a, b)}</td></tr>`).join("")}</tbody></table>`;
 }
 
-function globalDist(W, areas) {
+function globalDist(W, areas, sp) {
   const group = (list) => {
     const byRegion = new Map();
     for (const item of list || []) {
@@ -433,10 +438,10 @@ function globalDist(W, areas) {
     return [...byRegion].sort((a, b) => a[0].localeCompare(b[0], "es")).map(([r, l]) => `<li><strong>${esc(r)}:</strong> ${l.sort((a, b) => a.localeCompare(b, "es")).join(", ")}</li>`).join("");
   };
   const ven = W.ven || {};
-  const venTxt = Object.entries(ven).map(([c, s]) => `${s === "n" ? "nativa" : "introducida"} en ${c === "VEN" ? "Venezuela" : "las Antillas venezolanas"}`).join(" e ");
+  const venTxt = Object.entries(ven).map(([c, s]) => `${s === "n" ? "nativa" : "introducida"} en ${c === "VEN" ? "Venezuela" : "las Antillas venezolanas"}`).join(" y ");
   return `
     ${W.geo ? `<details class="small"><summary>Resumen de la distribución en WCVP (texto original, en inglés)</summary>${esc(W.geo)}</details>` : ""}
-    ${venTxt ? `<p>Según WCVP, es ${esc(venTxt)}.</p>` : `<p class="note">WCVP no lista Venezuela (VEN) ni las Antillas venezolanas (VNA) en la distribución de este taxón.</p>`}
+    ${venTxt ? `<p>Según WCVP, es ${esc(venTxt)}.</p>` : `<p class="note">WCVP no lista Venezuela (VEN) ni las Antillas venezolanas (VNA) en la distribución de este taxón.${sp.bio === 1 ? " Figura en el explorador por las fuentes venezolanas indicadas en la ficha; como ninguna la registra como introducida ni cultivada, su estatus es «nativa» por defecto (no lo confirma la WCVP)." : ""}</p>`}
     ${W.nat?.length ? `<h3>Nativa en ${fmt(W.nat.length)} ${W.nat.length === 1 ? "región" : "regiones"} del mundo</h3><ul class="dist-list">${group(W.nat)}</ul>` : ""}
     ${W.int?.length ? `<h3>Introducida en ${fmt(W.int.length)} ${W.int.length === 1 ? "región" : "regiones"} del mundo</h3><ul class="dist-list intro">${group(W.int)}</ul>` : ""}
     <p class="cite">${esc(REFS.wcvp.completa)} Regiones del esquema geográfico TDWG, nivel 3 (${esc(refIn("tdwg"))}), con sus nombres en español.</p>`;
@@ -500,9 +505,8 @@ async function drawMap(sp, matrix) {
     });
     miniMap.on("mouseleave", "st-fill", () => pop.remove());
     try {
-      const g = await getGpsPoints();
       const feats = [];
-      for (const [id, lat, lon, src, n] of g.points) if (id === sp.id) feats.push({ type: "Feature", properties: { src, n }, geometry: { type: "Point", coordinates: [lon, lat] } });
+      for (const [, lat, lon, src, n] of await getGpsPointsOf(sp.id)) feats.push({ type: "Feature", properties: { src, n }, geometry: { type: "Point", coordinates: [lon, lat] } });
       if (!miniMap) return;
       miniMap.addSource("pts", { type: "geojson", data: { type: "FeatureCollection", features: feats } });
       miniMap.addLayer({ id: "pts", type: "circle", source: "pts", paint: { "circle-radius": 3.5, "circle-color": ["match", ["get", "src"], "P", "#138a72", "#e8590c"], "circle-stroke-color": "#fff", "circle-stroke-width": 1 } });

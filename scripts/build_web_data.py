@@ -355,6 +355,11 @@ def extraer_binomio_limpio(texto, genero_col=""):
     return g.capitalize()
 
 
+# Registro de cada sigla de estado reescrita por clean_states_list (auditoría H14): se escribe en
+# data-curacion/siglas_estados_normalizadas.csv para que ninguna normalización quede sin constancia.
+SIGLAS_NORMALIZADAS = Counter()
+
+
 def clean_states_list(val):
     if pd.isna(val):
         return []
@@ -373,6 +378,7 @@ def clean_states_list(val):
     for t in tokens:
         tc = t.rstrip(".?").strip()
         if tc in replacements:
+            SIGLAS_NORMALIZADAS[(tc, replacements[tc], str(val).strip())] += 1
             for sub in replacements[tc].split():
                 if sub in ESTADOS_VALIDOS and sub not in valid:
                     valid.append(sub)
@@ -2131,6 +2137,7 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
             "endemica_libro_rojo_2020": end_lr_f,
             "endemica_powo_ven": end_powo_f,
             "endemismo_vetado_por_powo": 1 if vetada_este else 0,
+            "_end_cat_excel": x["end_cat_raw"],   # para recalcular el veto tras la lista del Libro Rojo
             "libro_rojo_2020": lr_code,
             "trazabilidad_libro_rojo": lr_trace,
             "iucn_red_list": iu_code,
@@ -2212,6 +2219,19 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
     # Categoría del Libro Rojo 2020 desde la lista completa publicada (ver regla 4)
     import lista_roja_2020
     stats_lista_lr = lista_roja_2020.aplicar(payload, contradice_endemismo=contradice_endemismo, nativa_ven=nativa_ven)
+    # mega_flora_venezuela_valida.csv se arma antes de aplicar la lista: se actualiza aquí con lo que la lista
+    # cambió (categoría, trazabilidad, endemismo del Libro Rojo y estatus biogeográfico), para que el CSV
+    # publicado diga lo mismo que flora.json. El veto de POWO se recalcula con el «*» de la lista publicada
+    # (las columnas del Libro Rojo del Excel no se usan).
+    estrella_lr = payload.get("_endemica_libro", {})
+    for fila, a in zip(validas_csv_rows, payload["species"]):
+        assert fila["id"] == a[lista_roja_2020.I_ID]
+        end_cat_excel = fila.pop("_end_cat_excel")
+        fila["libro_rojo_2020"] = a[lista_roja_2020.I_LR] or "NE"
+        fila["trazabilidad_libro_rojo"] = a[lista_roja_2020.I_LR_TRACE]
+        fila["endemica_libro_rojo_2020"] = a[lista_roja_2020.I_END_LR]
+        fila["estatus_biogeografico"] = BIO_STATUS_LIST[a[lista_roja_2020.I_BIO]]
+        fila["endemismo_vetado_por_powo"] = int(a[0] in contradice_endemismo and (end_cat_excel == 1 or a[0] in estrella_lr))
     # Endemismo que POWO contradice: nota con la obra, la página y las áreas WCVP (POWO manda)
     import notas_endemismo
     notas_endemismo.aplicar(payload, contradice_endemismo)
@@ -2244,6 +2264,13 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
     pd.DataFrame(auditoria_lr_rows).to_csv(
         os.path.join(CARPETA_CURACION, "auditoria_libro_rojo.csv"), index=False, encoding="utf-8-sig"
     )
+    pd.DataFrame([{"sigla_original": o, "siglas_resultado": r, "celda_original": c, "veces": n}
+                  for (o, r, c), n in sorted(SIGLAS_NORMALIZADAS.items())],
+                 columns=["sigla_original", "siglas_resultado", "celda_original", "veces"]).to_csv(
+        os.path.join(CARPETA_CURACION, "siglas_estados_normalizadas.csv"), index=False, encoding="utf-8-sig")
+    if SIGLAS_NORMALIZADAS:
+        print(f"Siglas de estado normalizadas: {sum(SIGLAS_NORMALIZADAS.values())} "
+              "(detalle en data-curacion/siglas_estados_normalizadas.csv)")
     pd.DataFrame(validas_csv_rows).to_csv(
         os.path.join(CARPETA_CURACION, "mega_flora_venezuela_valida.csv"), index=False, encoding="utf-8-sig"
     )

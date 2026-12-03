@@ -4,7 +4,7 @@
 // scripts/build_web_data.py (species_payload) y se decodifica aquí en un único
 // lugar para mantener la coherencia Python ↔ JS.
 // =============================================================================
-import { PATHS, THREAT_LR, THREAT_IUCN, STATES, NATIONAL_SOURCES, STATE_LIST_KEYS } from "./config.js";
+import { PATHS, THREAT_LR, THREAT_IUCN, STATES, NATIONAL_SOURCES, STATE_LIST_KEYS, EVIDENCE } from "./config.js";
 
 const cache = new Map();
 
@@ -165,9 +165,11 @@ export async function getEvidence() {
       for (const st of sts) addWork(touch(st, sp), "reg", obra);
     }
   }
-  // Especies con alguna ubicación subnacional (estado o coordenada) en cualquier fuente
+  // Especies con alguna ubicación subnacional (estado o coordenada) confirmada en alguna fuente: un
+  // registro dudoso («?») o «Sin desglose» solo no cuenta como ubicación (auditoría H12)
+  const noUbica = new Set(EVIDENCE.filter((e) => e.doubtful || e.audit).map((e) => e.key));
   DB.locatedIds = new Set();
-  for (const [, m] of byState) for (const sp of m.keys()) DB.locatedIds.add(sp);
+  for (const [, m] of byState) for (const [sp, r] of m) if ([...r.keys].some((k) => !noUbica.has(k))) DB.locatedIds.add(sp);
   evidenceDB = { raw: ev, byState, byObra };
   return evidenceDB;
 }
@@ -189,6 +191,17 @@ export async function getObras() {
 export async function getGpsPoints() {
   const g = await loadJSON("gps");
   return g;
+}
+
+// Puntos GPS de una especie: índice por id de especie, construido una sola vez (no recorrer todos los
+// puntos en cada ficha). Cada punto conserva la forma de gps.points: [id, lat, lon, fuente, n].
+export async function getGpsPointsOf(spId) {
+  const g = await getGpsPoints();
+  if (!g._bySp) {
+    g._bySp = new Map();
+    for (const p of g.points) { const l = g._bySp.get(p[0]); if (l) l.push(p); else g._bySp.set(p[0], [p]); }
+  }
+  return g._bySp.get(spId) || [];
 }
 
 export async function getPdfCitas() { return loadJSON("pdfCitas").catch(() => null); }
@@ -261,6 +274,27 @@ export function applyFilters(f, list = DB.species) {
     }
     return true;
   });
+}
+
+// Conteos de facetas en un solo pase (auditoría H16): en vez de filtrar las ~19.500 especies una vez por
+// grupo de filtros, se filtra una vez sin las facetas y se mira qué facetas activas falla cada especie.
+// pool(k) = especies que cumplen todos los filtros salvo el de la faceta k (lo que cuenta esa faceta);
+// res = las que cumplen todos (igual que applyFilters(f)).
+export function facetPools(f, facetKeys) {
+  const base = applyFilters({ ...f, ...Object.fromEntries(facetKeys.map((k) => [k, ""])) });
+  const active = facetKeys.map((k) => [k, multi(f[k])]).filter(([, sel]) => sel);
+  const res = [], pools = new Map(active.map(([k]) => [k, []]));
+  for (const sp of base) {
+    let fallo = null, nFallos = 0;
+    for (const [k, sel] of active) {
+      let ok = false;
+      for (const v of sel) if (matchOne(k, v, sp)) { ok = true; break; }
+      if (!ok) { fallo = k; if (++nFallos > 1) break; }
+    }
+    if (nFallos === 0) { res.push(sp); for (const l of pools.values()) l.push(sp); }
+    else if (nFallos === 1) pools.get(fallo).push(sp);
+  }
+  return { res, pool: (k) => pools.get(k) || res };
 }
 
 export function filtersActive(f) {
