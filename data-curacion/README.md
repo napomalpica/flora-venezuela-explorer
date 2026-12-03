@@ -34,7 +34,7 @@ Los archivos son de tres tipos:
 | `revision_excel_vs_catalogo.csv` | `auditar_excel_vs_catalogo.py` (cotejo fila a fila del Excel con el Catálogo y con la lista roja) | `decision` (`corregir` / `mantener` / `revisar`), `nota_autor` |
 | `equivalencias_lista_roja_2020.csv` | `resolver_nombres_lista_roja.py` (nombres del Libro Rojo que no cruzan) | `decision` (`aprobado` o `mantener…`) |
 | `guiana_shield_revision.csv` | `extraer_guiana_shield.py` (páginas del libro con la columna de estados desalineada) | `decision`, `nota_revision` |
-| `autores_catalogo_vs_wcvp.csv` | `auditar_autores_catalogo.py` (autor de cada nombre en el Catálogo frente a la WCVP; `posible_cruce_distinto` = posible homónimo mal unido) | `decision`, `nota_autor` |
+| `autores_catalogo_vs_wcvp.csv` | `auditar_autores_catalogo.py` (autor de cada nombre en el Catálogo frente a la WCVP; `posible_cruce_distinto` = el autor del Catálogo lleva a otra especie que la del proyecto; `homonimo_sin_resolver` = la WCVP tiene el nombre para varias especies y el autor no decide cuál) | `decision`, `nota_autor` |
 | `catalogo_2008_endemicas.csv`, `catalogo_2008_generos.csv`, `catalogo_2008_autores.csv` | `leer_catalogo_pdf.py` (endémicas, géneros y autor y publicación de cada nombre, leídos del PDF del Catálogo) | — (se regeneran del PDF; no se editan) |
 
 ## 📄 Informes generados (no editar)

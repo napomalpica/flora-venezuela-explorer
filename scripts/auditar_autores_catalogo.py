@@ -15,8 +15,15 @@ Clases (columna `clase`):
   misma_persona          mismos autores escritos de otra forma (abreviatura de IPNI o errata
                          menor: «Boeck.» / «Boeckeler», «Blake» / «S.F.Blake»)
   difiere_basionimo      coincide el autor principal; difiere o falta el del basiónimo «( )»
-  autor_distinto         otro autor: errata del libro u otro nombre (revisar)
-  posible_cruce_distinto el registro de la WCVP con el autor del Catálogo lleva a OTRA especie
+  autor_parcial          comparten algún autor: falta o sobra un coautor, o difiere la parte
+                         «ex» («Pruski» / «Pruski & V.A.Funk», «Duch. ex Lam.» / «Duchesne»)
+  autor_distinto         ningún autor en común: errata del libro u otro nombre (revisar)
+  homonimo_sin_resolver  la WCVP tiene este nombre para VARIAS especies aceptadas y el autor del
+                         Catálogo no identifica el registro que usa el proyecto (no comparte
+                         ningún autor con él, u otro registro coincide igual o mejor): no se
+                         sabe a cuál se refiere el libro (revisar)
+  posible_cruce_distinto el registro de la WCVP con el autor del Catálogo (igual, misma persona o
+                         mismo autor principal) lleva a OTRA especie
                          aceptada que la que usa el proyecto: posible homónimo mal unido (revisar
                          primero; si se confirma, se corrige en equivalencias_manuales.csv)
   nombre_sin_wcvp        el nombre no está tal cual en la WCVP
@@ -80,20 +87,44 @@ def partes(a: str):
                 continue
             # quita iniciales («C.H.», «J. W.») y deja el apellido (con partícula)
             p = re.sub(r"\b[A-Z][a-z]?\.\s*(?=[A-Z])", "", p)
-            out.append(re.sub(r"[\s.\-]", "", _plano(p)))
+            k = re.sub(r"[\s.\-]", "", _plano(p))
+            out.append(re.sub(r"([aou])e", r"\1", k))       # «Kraenzl.» = «Kränzlin» (ä -> a / ae)
         return out
     return apellidos(bas), apellidos(pri)
 
 
+def _lev(a: str, b: str) -> int:
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        cur = [i]
+        for j, cb in enumerate(b, 1):
+            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb)))
+        prev = cur
+    return prev[-1]
+
+
 def _mismo_apellido(x: str, y: str) -> bool:
+    """Mismo apellido: uno abrevia al otro («Sm.» = Smith, «Boeck.» = Boeckeler) o difieren en una
+    sola letra, o en dos letras traspuestas, en apellidos de 4 o más (erratas del libro: «Valh» / «Vahl»,
+    «Schultz» / «Schulz»)."""
     if not x or not y:
         return x == y
     corto, largo = sorted((x, y), key=len)
-    return len(corto) >= 2 and largo.startswith(corto)   # «Sm.» = Smith (IPNI)
+    return ((len(corto) >= 2 and largo.startswith(corto)) or (len(corto) >= 4 and _lev(x, y) <= 1)
+            or (len(x) == len(y) >= 4 and sorted(x) == sorted(y) and sum(p != q for p, q in zip(x, y)) == 2))
 
 
 def _mismas(xs, ys) -> bool:
-    return len(xs) == len(ys) and all(_mismo_apellido(a, b) for a, b in zip(xs, ys))
+    """Mismos autores, en cualquier orden («Planch. & Triana» = «Triana & Planch.»)."""
+    if len(xs) != len(ys):
+        return False
+    libres = list(ys)
+    for x in xs:
+        k = next((i for i, y in enumerate(libres) if _mismo_apellido(x, y)), None)
+        if k is None:
+            return False
+        libres.pop(k)
+    return True
 
 
 def comparar(a_cat: str, a_wcvp: str) -> str:
@@ -103,10 +134,14 @@ def comparar(a_cat: str, a_wcvp: str) -> str:
     bw, pw = partes(a_wcvp)
     if _mismas(pc, pw):
         return "misma_persona" if _mismas(bc, bw) else "difiere_basionimo"
+    # ¿comparten algún autor? (falta o sobra un coautor, o difiere la parte «ex»)
+    if any(_mismo_apellido(x, y) for x in bc + pc for y in bw + pw):
+        return "autor_parcial"
     return "autor_distinto"
 
 
-ORDEN = {"igual": 0, "misma_persona": 1, "difiere_basionimo": 2, "autor_distinto": 3}
+ORDEN = {"igual": 0, "misma_persona": 1, "difiere_basionimo": 2, "autor_parcial": 3, "autor_distinto": 4}
+COINCIDE = ("igual", "misma_persona", "difiere_basionimo")   # el autor identifica el mismo nombre
 
 
 def leer_wcvp():
@@ -134,6 +169,14 @@ def especie_aceptada(acc_id, info):
     return info[pid][2] if pid in info else ""
 
 
+def destino(pid, st, acc, info):
+    """Especie aceptada (powo_id) a la que lleva un registro de la WCVP; vacío si no lleva a
+    ninguna (sin ubicar, o ilegítimo sin nombre aceptado)."""
+    if acc:
+        return especie_aceptada(acc, info)
+    return especie_aceptada(pid, info) if st == "Accepted" else ""
+
+
 def main():
     if not SRC.exists():
         sys.exit(f"Falta {SRC.relative_to(ROOT)} (python scripts/leer_catalogo_pdf.py <pdf> <salida.json> --autores ...)")
@@ -148,6 +191,12 @@ def main():
         sp_por_nombre[s[0].lower()].add(s[1])
     sp = {a[0]: a for a in flora["species"]}
     por_powo = {a[19]: a for a in flora["species"]}
+
+    # Equivalencias ya decididas por el autor (nombre de la fuente -> nombre aceptado en POWO)
+    equiv = {}
+    with (CUR / "equivalencias_manuales.csv").open(encoding="utf-8-sig") as f:
+        for r in csv.DictReader(f):
+            equiv[r["nombre_original"].strip().lower()] = r["nombre_aceptado_powo"].strip()
 
     previas = {}
     if OUT.exists():
@@ -166,22 +215,32 @@ def main():
         if not a:
             cuenta["sin_autor"] += 1
             continue
+        otra, usados, n_dest = "", [], 0
         if not recs:
-            clase, mejor, otra = "nombre_sin_wcvp", [], ""
+            clase = "nombre_sin_wcvp"
         else:
-            res = [(comparar(a, ra), pid, ra, st, acc) for pid, ra, st, acc in recs]
-            clase = min((c for c, *_ in res), key=ORDEN.get)
-            mejor = [x for x in res if x[0] == clase]
-            otra = ""
-            # ¿el registro con el autor del Catálogo lleva a otra especie que la del proyecto?
-            if clase in ("igual", "misma_persona") and powo_proy:
-                destinos = {especie_aceptada(acc or pid, info) for _, pid, _, st, acc in mejor
-                            if st in ("Accepted", "Synonym") and (acc or st == "Accepted")}
-                destinos.discard("")
-                if destinos and powo_proy not in destinos:
-                    clase = "posible_cruce_distinto"
-                    otra = "; ".join(f"{por_powo[d][3]} ({d})" if d in por_powo else f"fuera de la flora del proyecto ({d})"
-                                     for d in sorted(destinos))
+            # especie aceptada a la que lleva cada registro de la WCVP con este nombre
+            res = [(comparar(a, ra), ra, st, destino(pid, st, acc, info)) for pid, ra, st, acc in recs]
+            n_dest = len({d for *_, d in res if d})
+            usados = [x for x in res if powo_proy and x[3] == powo_proy]     # los que llevan a la especie del proyecto
+            mejor_c = min((c for c, *_ in res), key=ORDEN.get)
+            mejor_d = {d for c, _, _, d in res if c == mejor_c and d}
+            clase_usado = min((c for c, *_ in usados), key=ORDEN.get) if usados else None
+            if mejor_c in COINCIDE and powo_proy and mejor_d and powo_proy not in mejor_d:
+                # el registro con el autor del Catálogo lleva a OTRA especie que la del proyecto
+                clase = "posible_cruce_distinto"
+                otra = "; ".join(f"{por_powo[d][3]} ({d})" if d in por_powo else f"fuera de la flora del proyecto ({d})"
+                                 for d in sorted(mejor_d))
+            elif (n_dest > 1 and powo_proy and clase_usado not in COINCIDE
+                  and (clase_usado in (None, "autor_distinto")
+                       or any(d != powo_proy and ORDEN[c] <= ORDEN[clase_usado] for c, _, _, d in res if d))):
+                # la WCVP tiene este nombre para varias especies y el autor del Catálogo no identifica
+                # el registro que usa el proyecto: no se sabe cuál quiso decir el libro
+                clase = "homonimo_sin_resolver"
+                otra = "; ".join(f"{ra or '(sin autor)'} → {por_powo[d][3] if d in por_powo else 'fuera de la flora'} ({d})"
+                                 for c, ra, st, d in res if d and d != powo_proy)
+            else:
+                clase = clase_usado or mejor_c
         cuenta[clase] += 1
         if clase == "igual":
             continue
@@ -190,15 +249,18 @@ def main():
             "nombre": n, "pagina": r["pagina"], "familia": r["familia"],
             "autor_catalogo": a,
             "autor_wcvp": "; ".join(f"{ra or '(sin autor)'} [{st}]" for _, ra, st, _ in recs),
+            "autor_wcvp_usado": "; ".join(sorted({ra or "(sin autor)" for _, ra, _, _ in usados})),
+            "especies_wcvp_con_este_nombre": n_dest,
             "clase": clase,
             "especie_proyecto": sp_proy[3] if sp_proy else ("(ambiguo)" if ids else "(no está en flora.json)"),
             "powo_proyecto": powo_proy,
             "especie_segun_autor_catalogo": otra,
+            "equivalencia_manual": equiv.get(n.lower(), ""),
             "decision": dec, "nota_autor": nota,
         })
 
-    orden_clase = {"posible_cruce_distinto": 0, "autor_distinto": 1, "difiere_basionimo": 2,
-                   "nombre_sin_wcvp": 3, "misma_persona": 4}
+    orden_clase = {"posible_cruce_distinto": 0, "homonimo_sin_resolver": 1, "autor_distinto": 2,
+                   "autor_parcial": 3, "difiere_basionimo": 4, "nombre_sin_wcvp": 5, "misma_persona": 6}
     filas.sort(key=lambda x: (orden_clase[x["clase"]], x["familia"], x["nombre"]))
     with OUT.open("w", encoding="utf-8", newline="") as f:
         f.write(f"# Autor del Nuevo Catálogo (Hokche et al., 2008; data-curacion/catalogo_2008_autores.csv) frente al "
@@ -210,8 +272,8 @@ def main():
         w.writerows(filas)
     total = sum(cuenta.values())
     print(f"Entradas del Catálogo: {total:,}")
-    for k in ("igual", "misma_persona", "difiere_basionimo", "autor_distinto", "posible_cruce_distinto",
-              "nombre_sin_wcvp", "sin_autor"):
+    for k in ("igual", "misma_persona", "difiere_basionimo", "autor_parcial", "autor_distinto",
+              "posible_cruce_distinto", "homonimo_sin_resolver", "nombre_sin_wcvp", "sin_autor"):
         print(f"  {k:24s} {cuenta[k]:6,}")
     print(f"Escrito {OUT.relative_to(ROOT)} ({len(filas):,} filas; decisiones conservadas: {len(previas):,})")
 
