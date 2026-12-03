@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: >-
+  Si usas este trabajo, cítalo con estos datos. Cita también las fuentes originales de cada
+  dato (Nuevo Catálogo, WCVP/POWO, GBIF, PteridoPortal, Libro Rojo de la Flora Venezolana,
+  Lista Roja de la UICN, Libro Rojo de los Ecosistemas Terrestres y bibliografía regional),
+  que la web indica en cada ficha y en «Fuentes y método».
+title: "Flora Vascular de Venezuela: explorador botánico y geoespacial"
+type: software
+authors:
+  - given-names: Napoleón Hely
+    family-names: Malpica Salazar
+repository-code: "https://github.com/napomalpica/flora-venezuela-explorer"
+abstract: >-
+  Plataforma web para consultar qué plantas vasculares hay en Venezuela, dónde se han
+  registrado y con qué evidencia. Reconcilia la taxonomía de las fuentes con la World
+  Checklist of Vascular Plants (WCVP/POWO), cruza en el espacio los registros con estados,
+  áreas protegidas, cuencas, formaciones vegetales y altitud, y muestra por separado cada
+  fuente de evidencia: catálogo nacional, ejemplares de herbario con y sin coordenadas,
+  listas de conservación y bibliografía florística regional.
+keywords:
+  - Venezuela
+  - flora vascular
+  - plantas vasculares
+  - botánica
+  - biodiversidad
+  - taxonomía
+  - biogeografía
+  - conservación
+  - WCVP
+  - GBIF
+  - SIG
+license: MIT

@@ -4,8 +4,7 @@
 
 **Estado:** en desarrollo activo · **Versión de prueba:** https://flora-venezuela-explorer.pages.dev (con contraseña, para colegas que la revisan)
 
-<!-- CAPTURA: cuando tengas la demo, añade aquí una imagen, por ejemplo:
-![Vista del mapa del explorador](docs/assets/captura_mapa.png) -->
+![Mapa del explorador: riqueza de especies por estado y resumen de la evidencia de presencia por fuente](.github/capturas/mapa.webp)
 
 ---
 
@@ -29,6 +28,17 @@ Este proyecto:
 | **Ficha de taxón** | Ver la nomenclatura, el estado de conservación, la distribución por estado desglosada por fuente, la distribución mundial según WCVP, una descripción morfológica publicada (cuando GBIF la tiene, con su obra y licencia) y las obras que citan la especie. |
 | **Familias** | Recorrer la flora por familia botánica. |
 | **Fuentes y método** | Consultar las citas completas y la explicación de cada tipo de evidencia. |
+
+<table>
+<tr>
+<td width="50%"><img src=".github/capturas/analisis_merida.webp" alt="Informe del estado Mérida: registros GPS sobre el mapa y descripción del paisaje, la vegetación y la flora con sus fuentes"></td>
+<td width="50%"><img src=".github/capturas/ficha_espeletia.webp" alt="Ficha de Espeletia trujillensis: nombre aceptado en WCVP, endemismo con sus fuentes, categorías del Libro Rojo y de la UICN y mapa de distribución"></td>
+</tr>
+<tr>
+<td><b>Análisis de un área</b> (estado Mérida): registros GPS y una descripción del paisaje, la vegetación y la flora redactada solo con datos, cada frase con su fuente.</td>
+<td><b>Ficha de especie</b> (<i>Espeletia trujillensis</i>, frailejón): nombre aceptado, endemismo y conservación, cada dato con la obra que lo respalda.</td>
+</tr>
+</table>
 
 ## La idea central: la evidencia nunca se mezcla
 
@@ -129,6 +139,10 @@ Los archivos originales de terceros (descargas de WCVP, GBIF, UICN, PteridoPorta
 
 **Napoleón Hely Malpica Salazar**
 <!-- Añade aquí tu enlace de contacto (LinkedIn, correo o web personal). -->
+
+## Cómo citar
+
+Si usas este trabajo, cítalo con los datos de [`CITATION.cff`](CITATION.cff) (GitHub los muestra en el botón *Cite this repository*), y cita también las fuentes originales de cada dato, que la web indica en cada ficha y en *Fuentes y método*.
 
 ## Licencia
 
