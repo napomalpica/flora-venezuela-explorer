@@ -245,7 +245,7 @@ export function createAnalyzer(ctx) {
     const z = draft();
     const sum = await summary();
     const chips = z.items.map((it) => `<span class="ter-chip" title="${esc(TERRITORY_TYPES[it.tipo].label)}">${TIPO_ICON[it.tipo]} ${esc(it.nombre)}<button type="button" data-rm="${esc(itemKey(it))}" aria-label="Quitar ${esc(it.nombre)}">✕</button></span>`).join("");
-    return `<header><h3>Analizar una zona</h3><button type="button" class="icon-btn" data-close>${ICONS.close}</button></header>
+    return `<header><h3>Analizar una zona</h3><button type="button" class="icon-btn" data-close aria-label="Cerrar el menú">${ICONS.close}</button></header>
       <div class="ana-menu">
         <section class="ana-step">
           <h4><span class="step-n">1</span> ¿Qué zona quieres analizar?</h4>

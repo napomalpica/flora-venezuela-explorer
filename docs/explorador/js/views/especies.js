@@ -3,10 +3,11 @@ import { DB, facetPools, FILTER_DEFAULTS, getEvidence, getConservacion, multi, t
 import { setQuery } from "../nav.js";
 import { evidenceDef } from "../evidence.js";
 import { CONS, CONS_ORDER, PAGE_SIZE, BIO_COLORS, STATE_LIST_KEYS, consLabel, csvCons, refName } from "../config.js";
-import { $, $$, esc, fmt, sciName, consBadge, evBadge, pager, downloadCSV, ICONS } from "../ui.js";
+import { $, $$, esc, fmt, sciName, consBadge, evBadge, pager, downloadCSV, ICONS, debounce, mqCompact } from "../ui.js";
 
-let st = { f: FILTER_DEFAULTS(), page: 1, sort: "name" };
+let st = { f: FILTER_DEFAULTS(), page: 1, sort: "name", famQ: "", res: [], P: null };
 let root;
+let renderTok = 0;
 
 const FACETS = [
   { key: "bio", label: "Estatus biogeográfico", values: () => DB.meta.bio_statuses.map((l, i) => [String(i), l]), get: (s) => String(s.bio), color: (v) => BIO_COLORS[v] },
@@ -22,11 +23,19 @@ const FACETS = [
 export async function render(r, { query }) {
   root = r;
   root.innerHTML = `<div class="page"><div class="panel-loading"><div class="spinner"></div></div></div>`;
+  const tok = ++renderTok;
   await getEvidence().catch(() => null);
+  if (tok !== renderTok) return;   // el lector ya cambió de página
   readQuery(query);
-  draw();
+  shell();
+  refresh();
 }
-export function update({ query }) { readQuery(query); draw(); }
+export function update({ query }) {
+  readQuery(query);
+  if (!$("#facets", root)) shell();
+  refresh();
+}
+export function destroy() { renderTok++; document.body.classList.remove("filters-open"); }
 
 function readQuery(q) {
   st.f = FILTER_DEFAULTS();
@@ -49,33 +58,61 @@ function facetCounts(facet, list) {
   return out;
 }
 
-function draw() {
-  const P = facetPools(st.f, ["family", ...FACETS.map((fc) => fc.key)]);
-  const res = P.res;
-  const cmp = {
-    name: (a, b) => a.name.localeCompare(b.name),
-    family: (a, b) => a.family.localeCompare(b.family) || a.name.localeCompare(b.name),
-    src: (a, b) => b.src.length - a.src.length || a.name.localeCompare(b.name),
-  }[st.sort] || ((a, b) => a.name.localeCompare(b.name));
-  res.sort(cmp);
-  const pages = Math.max(1, Math.ceil(res.length / PAGE_SIZE));
-  st.page = Math.min(st.page, pages);
-  const slice = res.slice((st.page - 1) * PAGE_SIZE, st.page * PAGE_SIZE);
-  const active = Object.entries(st.f).filter(([, v]) => v !== "");
+const CMP = {
+  name: (a, b) => a.name.localeCompare(b.name),
+  family: (a, b) => a.family.localeCompare(b.family) || a.name.localeCompare(b.name),
+  src: (a, b) => b.src.length - a.src.length || a.name.localeCompare(b.name),
+};
 
+// Esqueleto fijo de la vista: se pinta una vez. Los cambios de filtro repintan solo las facetas y
+// la lista (el campo de texto conserva el foco); el orden y la página repintan solo la lista.
+// En teléfono y tablet (≤ 1024 px, css/explorador.css) las facetas son un cajón deslizable.
+function shell() {
+  root.innerHTML = `
+  <div class="page catalog">
+    <div class="facets-backdrop" data-close-filters></div>
+    <aside class="facets" id="facets" aria-label="Filtros">
+      <div class="drawer-head">
+        <h2>${ICONS.filter} Filtrar</h2>
+        <button type="button" class="link drawer-clear" id="drawer-clear">Limpiar</button>
+        <button type="button" class="icon-btn drawer-close" data-close-filters aria-label="Cerrar los filtros">${ICONS.close}</button>
+      </div>
+      <div class="facets-body" id="facets-body">
+        <label class="facet-search">Texto<input id="fq" type="search" value="${esc(st.f.q)}" placeholder="Nombre, sinónimo o nombre común"/></label>
+        <div id="facet-groups"></div>
+      </div>
+      <div class="drawer-foot"><button type="button" class="btn-primary block" id="drawer-go" data-close-filters></button></div>
+    </aside>
+    <section class="results" id="results"></section>
+  </div>`;
+  bind();
+}
+
+// Recalcula con los filtros actuales y repinta facetas y lista
+function refresh() {
+  const P = facetPools(st.f, ["family", ...FACETS.map((fc) => fc.key)]);
+  st.P = P;
+  st.res = P.res;
+  st.res.sort(CMP[st.sort] || CMP.name);
+  const fq = $("#fq", root);
+  if (fq && document.activeElement !== fq && fq.value !== st.f.q) fq.value = st.f.q;
+  drawFacets();
+  drawResults();
+}
+
+function drawFacets() {
+  const P = st.P;
+  const body = $("#facets-body", root), box = $("#facet-groups", root);
+  const keep = { body: body.scrollTop, fam: $(".facet-fam .facet-scroll", root)?.scrollTop || 0 };
   const famCounts = new Map();
   for (const s of P.pool("family")) famCounts.set(s.family, (famCounts.get(s.family) || 0) + 1);
   const famSel = multi(st.f.family) || new Set();
   const famList = [...new Set([...famCounts.keys(), ...famSel])].sort((a, b) => (famSel.has(b) - famSel.has(a)) || a.localeCompare(b));
-
-  root.innerHTML = `
-  <div class="page catalog">
-    <aside class="facets" aria-label="Filtros">
-      <h2>${ICONS.filter} Filtrar</h2>
-      <label class="facet-search">Texto<input id="fq" type="search" value="${esc(st.f.q)}" placeholder="Nombre, sinónimo o nombre común"/></label>
+  const famQ = norm(st.famQ || "");
+  box.innerHTML = `
       <fieldset class="facet facet-fam"><legend>Familia${famSel.size ? ` · ${fmt(famSel.size)} seleccionada${famSel.size > 1 ? "s" : ""}` : ""}</legend>
-        <input type="search" id="ffam-q" class="facet-filter" placeholder="Buscar familia"/>
-        <div class="facet-scroll">${famList.map((f) => `<label class="${famSel.has(f) ? "on" : ""}" data-fam="${esc(norm(f))}"><input type="checkbox" data-key="family" value="${esc(f)}" ${famSel.has(f) ? "checked" : ""}/><span class="fl">${esc(f)}</span><b>${fmt(famCounts.get(f) || 0)}</b></label>`).join("")}</div>
+        <input type="search" id="ffam-q" class="facet-filter" placeholder="Buscar familia" value="${esc(st.famQ || "")}"/>
+        <div class="facet-scroll">${famList.map((f) => `<label class="${famSel.has(f) ? "on" : ""}" data-fam="${esc(norm(f))}"${famQ && !norm(f).includes(famQ) ? " hidden" : ""}><input type="checkbox" data-key="family" value="${esc(f)}" ${famSel.has(f) ? "checked" : ""}/><span class="fl">${esc(f)}</span><b>${fmt(famCounts.get(f) || 0)}</b></label>`).join("")}</div>
         ${famSel.size ? `<button type="button" class="link" data-clear="family">Quitar</button>` : ""}
       </fieldset>
       ${FACETS.map((fc) => {
@@ -88,26 +125,53 @@ function draw() {
           ${fc.color ? `<span class="sw" style="background:${fc.color(v)}"></span>` : ""}<span class="fl">${esc(l)}</span><b>${fmt(counts[v])}</b></label>`).join("")}
           ${cur.size ? `<button type="button" class="link" data-clear="${fc.key}">Quitar</button>` : ""}</fieldset>`;
       }).join("")}
-      <p class="small muted">Dentro de un grupo, las opciones marcadas se suman («o»); entre grupos distintos, se combinan («y»).</p>
-    </aside>
-    <section class="results">
+      <p class="small muted">Dentro de un grupo, las opciones marcadas se suman («o»); entre grupos distintos, se combinan («y»).</p>`;
+  body.scrollTop = keep.body;
+  const fs = $(".facet-fam .facet-scroll", root);
+  if (fs) fs.scrollTop = keep.fam;
+  const n = activeValues().length;
+  $("#drawer-go", root).textContent = `Ver ${fmt(st.res.length)} especies`;
+  $("#drawer-clear", root).hidden = !n;
+}
+
+// Valores de filtro activos (uno por chip)
+function activeValues() {
+  return Object.entries(st.f).filter(([, v]) => v !== "").flatMap(([k, v]) => (k === "q" ? [[k, v]] : String(v).split(",").map((one) => [k, one])));
+}
+
+function drawResults() {
+  const res = st.res;
+  const pages = Math.max(1, Math.ceil(res.length / PAGE_SIZE));
+  st.page = Math.min(st.page, pages);
+  const slice = res.slice((st.page - 1) * PAGE_SIZE, st.page * PAGE_SIZE);
+  const active = Object.entries(st.f).filter(([, v]) => v !== "");
+  const chips = activeValues();
+  $("#results", root).innerHTML = `
       <header class="results-head">
         <div>
           <h1>${fmt(res.length)} especies</h1>
-          <p class="muted">${active.length ? active.flatMap(([k, v]) => (k === "q" ? [v] : String(v).split(",")).map((one) => `<span class="chip">${chipLabel(k, one)} <button type="button" data-unset="${k}" data-val="${esc(one)}" aria-label="Quitar">×</button></span>`)).join(" ") + ' <button type="button" class="link" id="clear-all">Limpiar todo</button>' : "Sin filtros: catálogo completo."}</p>
+          <p class="muted">${active.length ? chips.map(([k, one]) => `<span class="chip">${chipLabel(k, one)} <button type="button" data-unset="${k}" data-val="${esc(one)}" aria-label="Quitar">×</button></span>`).join(" ") + ' <button type="button" class="link" id="clear-all">Limpiar todo</button>' : "Sin filtros: catálogo completo."}</p>
         </div>
         <div class="results-tools">
+          <button type="button" class="btn-ghost filters-toggle" id="filters-open" aria-controls="facets" aria-expanded="${document.body.classList.contains("filters-open")}">${ICONS.filter} Filtros${chips.length ? ` <b class="n-active">(${fmt(chips.length)} activo${chips.length > 1 ? "s" : ""})</b>` : ""}</button>
           <select id="sort" aria-label="Ordenar">${[["name", "Nombre"], ["family", "Familia"], ["src", "Nº de fuentes"]].map(([v, l]) => `<option value="${v}" ${st.sort === v ? "selected" : ""}>Ordenar: ${l}</option>`).join("")}</select>
           <a class="btn-ghost" href="#/mapa?${new URLSearchParams(Object.fromEntries(active)).toString()}">Ver en el mapa</a>
           <button type="button" class="btn-ghost" id="csv">${ICONS.download} CSV</button>
         </div>
       </header>
       <ol class="result-list">${slice.map(row).join("")}</ol>
-      ${res.length ? pager(st.page, pages) : `<p class="empty">No hay especies con esta combinación de filtros.</p>`}
-    </section>
-  </div>`;
-  bind(res);
+      ${res.length ? pager(st.page, pages) : `<p class="empty">No hay especies con esta combinación de filtros.</p>`}`;
 }
+
+function openFilters(open) {
+  document.body.classList.toggle("filters-open", open);
+  $("#filters-open", root)?.setAttribute("aria-expanded", String(open));
+  if (open) $(".drawer-close", root)?.focus();
+  else if (mqCompact.matches) $("#filters-open", root)?.focus();
+}
+
+// Cambio de filtros: URL, recálculo y repintado (la página vuelve a la 1)
+function changed() { st.page = 1; sync(); refresh(); }
 
 function chipLabel(k, v) {
   const M = DB.meta;
@@ -129,32 +193,49 @@ function row(s) {
   </li>`;
 }
 
-function bind(res) {
-  let tm;
-  $("#fq", root).addEventListener("input", (e) => {
-    clearTimeout(tm);
-    tm = setTimeout(() => { st.f.q = e.target.value.trim(); st.page = 1; sync(); draw(); const i = $("#fq"); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }, 250);
-  });
-  $$(".facet input[type=checkbox]", root).forEach((i) => i.addEventListener("change", () => {
-    st.f[i.dataset.key] = toggleValue(st.f[i.dataset.key], i.value); st.page = 1;
-    const y = window.scrollY; sync(); draw(); window.scrollTo(0, y);
-  }));
-  $("#ffam-q", root).addEventListener("input", (e) => {
+// Eventos por delegación: se enlazan una vez sobre el esqueleto, no en cada repintado
+function bind() {
+  const el = $(".catalog", root);   // se crea en cada visita: sus eventos no sobreviven a la vista
+  const fq = $("#fq", root);
+  fq.addEventListener("input", debounce(() => { st.f.q = fq.value.trim(); changed(); }, 200));
+  el.addEventListener("input", (e) => {
+    if (e.target.id !== "ffam-q") return;
+    st.famQ = e.target.value;
     const q = norm(e.target.value);
     $$(".facet-fam label", root).forEach((l) => { l.hidden = q && !l.dataset.fam.includes(q); });
   });
-  $$("[data-unset]", root).forEach((b) => b.addEventListener("click", () => {
-    const k = b.dataset.unset;
-    st.f[k] = k === "q" ? "" : toggleValue(st.f[k], b.dataset.val); st.page = 1; sync(); draw();
-  }));
-  $$("[data-clear]", root).forEach((b) => b.addEventListener("click", () => { st.f[b.dataset.clear] = ""; st.page = 1; sync(); draw(); }));
-  $("#clear-all", root)?.addEventListener("click", () => { st.f = FILTER_DEFAULTS(); st.page = 1; sync(); draw(); });
-  $("#sort", root).addEventListener("change", (e) => { st.sort = e.target.value; sync(); draw(); });
-  $$(".pager button", root).forEach((b) => b.addEventListener("click", () => { st.page = Number(b.dataset.page); sync(); draw(); window.scrollTo(0, 0); }));
+  el.addEventListener("change", (e) => {
+    const i = e.target;
+    if (i.matches(".facet input[type=checkbox]")) { st.f[i.dataset.key] = toggleValue(st.f[i.dataset.key], i.value); changed(); }
+    else if (i.id === "sort") { st.sort = i.value; st.res.sort(CMP[st.sort] || CMP.name); sync(); drawResults(); }
+  });
+  el.addEventListener("click", (e) => {
+    const b = e.target.closest("button, [data-close-filters]");
+    if (!b) return;
+    if (b.matches("[data-close-filters]")) { openFilters(false); return; }
+    if (b.id === "filters-open") { openFilters(true); return; }
+    if (b.dataset.unset) {
+      const k = b.dataset.unset;
+      st.f[k] = k === "q" ? "" : toggleValue(st.f[k], b.dataset.val); changed(); return;
+    }
+    if (b.dataset.clear) { st.f[b.dataset.clear] = ""; changed(); return; }
+    if (b.id === "clear-all" || b.id === "drawer-clear") { st.f = FILTER_DEFAULTS(); fq.value = ""; changed(); return; }
+    if (b.closest(".pager") && b.dataset.page) {
+      st.page = Number(b.dataset.page); sync(); drawResults();
+      $("#results", root).scrollIntoView({ block: "start" });
+      return;
+    }
+    if (b.id === "csv") exportCSV();
+  });
+  el.addEventListener("keydown", (e) => { if (e.key === "Escape" && document.body.classList.contains("filters-open")) openFilters(false); });
+}
+
+async function exportCSV() {
+  const res = st.res;
   // CSV para análisis cruzados: una fila por especie; estados y categorías de cada
   // fuente en columnas separadas (nunca fusionadas). Las columnas de estados salen
   // de las evidencias de lista estatal declaradas en config.js.
-  $("#csv", root).addEventListener("click", async () => {
+  {
     const M = DB.meta;
     const [ev, cons] = await Promise.all([getEvidence(), getConservacion()]);
     const E = (s) => ev.raw.species[String(s.id)] || {};
@@ -174,5 +255,5 @@ function bind(res) {
           h.t || "", h.c03 || "", h.c20 || "", h.n03 || "", h.arg || "", h.p || "",
           a.c || "", a.k || ""];
       }));
-  });
+  }
 }

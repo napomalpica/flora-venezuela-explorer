@@ -3,24 +3,34 @@
 import { DB, loadJSON, getEvidence, getWcvp, getFichas, getObras, getEcoFlora, getGpsPointsOf, getPdfCitas, getConservacion } from "../store.js";
 import { evidenceDef, orderedKeys } from "../evidence.js";
 import { STATES, CONS, BASEMAPS, EVIDENCE, REFS, refFull, STATE_LIST_KEYS, EVIDENCE_BY_KEY, refName, refIn, refCite } from "../config.js";
-import { $, $$, esc, fmt, sciName, consBadge, evBadge, toast, ICONS } from "../ui.js";
+import { $, $$, esc, fmt, sciName, consBadge, evBadge, toast, ICONS, loadVendor, mapTouchOptions } from "../ui.js";
 
 let miniMap = null;
+let renderTok = 0;   // una ficha que termina de cargar después de abrir otra no se pinta
 const EV_RAMP = ["#f3f3ee", "#cfe39a", "#97bd3d", "#57891d", "#2e5410", "#1a330a"];
 
-export function destroy() { if (miniMap) { miniMap.remove(); miniMap = null; } }
+export function destroy() { renderTok++; if (miniMap) { miniMap.remove(); miniMap = null; } }
 export async function update(ctx) { destroy(); await render(document.getElementById("view"), ctx); }
 
 export async function render(root, { args }) {
   const sp = DB.byId.get(Number(args[0]));
+  const tok = ++renderTok;
   if (!sp) { root.innerHTML = `<div class="page"><div class="alert">Especie no encontrada.</div></div>`; return; }
   document.title = `${sp.name} · Flora de Venezuela`;
-  root.innerHTML = `<div class="page taxon"><div class="panel-loading"><div class="spinner"></div></div></div>`;
+  // Cabecera inmediata (solo datos de flora.json, ya en memoria) mientras llegan los archivos de la
+  // ficha; se sustituye por la ficha completa, con el mismo contenido de siempre, al terminar la carga.
+  root.innerHTML = `<div class="taxon-hero"><div class="page">
+      <nav class="crumbs" aria-label="Clasificación">${esc(sp.clade)} › ${esc(sp.family)} › <i>${esc(sp.genus)}</i></nav>
+      <h1>${sciName(sp.name)}</h1>
+    </div></div>
+    <div class="page taxon-body taxon-skel" aria-busy="true"><div class="taxon-main"><div class="t-sec panel-loading"><div class="spinner"></div><p>Cargando la ficha…</p></div></div><aside class="taxon-side"><div class="side-card skel-map"></div></aside></div>`;
+  loadVendor("maplibre").catch(() => null);   // el minimapa se descarga a la vez que los datos
 
   const [ev, wcvp, fichas, obras, eco, pdfc, desc, consDB] = await Promise.all([
     getEvidence(), getWcvp().catch(() => null), getFichas().catch(() => null), getObras(), getEcoFlora().catch(() => null),
     getPdfCitas(), getDescriptions(sp.id), getConservacion(),
   ]);
+  if (tok !== renderTok) return;
   const C = consDB?.species[String(sp.id)] || {};
   const pdfRefs = new Map((pdfc?.species[String(sp.id)] || []).map(([obra, hits]) => [obra, hits]));
   const E = ev.raw.species[String(sp.id)] || {};
@@ -174,8 +184,8 @@ export async function render(root, { args }) {
 
       <section id="sec-sinonimos" class="t-sec">
         <h2>Sinónimos vinculados</h2>
-        ${sp.synonyms.length ? `<table class="syn-table"><thead><tr><th>Nombre</th><th>Estatus</th><th>Familia original</th><th>Registrado en</th></tr></thead><tbody>
-          ${sp.synonyms.map((s) => `<tr><td>${sciName(s.name)}</td><td>${esc(s.status)}</td><td>${esc(s.origFamily)}</td><td>${s.src.map((i) => esc(M.fuentes[i])).join(", ")}</td></tr>`).join("")}</tbody></table>`
+        ${sp.synonyms.length ? `<div class="table-wrap"><table class="syn-table"><thead><tr><th>Nombre</th><th>Estatus</th><th>Familia original</th><th>Registrado en</th></tr></thead><tbody>
+          ${sp.synonyms.map((s) => `<tr><td>${sciName(s.name)}</td><td>${esc(s.status)}</td><td>${esc(s.origFamily)}</td><td>${s.src.map((i) => esc(M.fuentes[i])).join(", ")}</td></tr>`).join("")}</tbody></table></div>`
           : `<p class="muted">Ningún sinónimo de las fuentes nacionales se vincula a este nombre.</p>`}
       </section>
 
@@ -471,9 +481,9 @@ function ecologyBlock(sp, F, eco, obras) {
 }
 
 async function drawMap(sp, matrix) {
+  const [estados] = await Promise.all([loadJSON("estados"), loadVendor("maplibre").catch(() => null)]);
   const el = document.getElementById("taxon-map");
-  if (!el || !window.maplibregl) return;
-  const estados = await loadJSON("estados");
+  if (!el || !window.maplibregl || miniMap) return;
   const fc = { type: "FeatureCollection", features: estados.features.map((f) => {
     // Solo cuentan las evidencias de presencia: no las de auditoría ni las dudosas
     const ks = matrix.has(f.properties.id) ? Object.keys(matrix.get(f.properties.id)) : [];
@@ -487,6 +497,7 @@ async function drawMap(sp, matrix) {
     container: el,
     style: { version: 8, sources: { base: { type: "raster", tiles: b.tiles, tileSize: 256, maxzoom: b.maxzoom || 18, attribution: b.attribution } }, layers: [{ id: "bg", type: "background", paint: { "background-color": "#e9ece4" } }, { id: "base", type: "raster", source: "base" }] },
     bounds: [[-73.5, 0.6], [-59.6, 12.3]], fitBoundsOptions: { padding: 8 }, attributionControl: { compact: true },
+    ...mapTouchOptions(),
   });
   miniMap.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
   miniMap.on("load", async () => {

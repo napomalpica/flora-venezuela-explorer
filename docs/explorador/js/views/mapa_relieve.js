@@ -367,7 +367,7 @@ export function createRelief(ctx) {
 
   async function menuHTML() {
     await load();
-    const head = `<header><h3>Relieve y altitud</h3><button type="button" class="icon-btn" data-close>${ICONS.close}</button></header>`;
+    const head = `<header><h3>Relieve y altitud</h3><button type="button" class="icon-btn" data-close aria-label="Cerrar el menú">${ICONS.close}</button></header>`;
     if (R.error) return `${head}<div class="panel-pad"><div class="alert">Relieve no disponible: ${esc(R.error)}<br><br>Genera los datos con <code>python scripts/build_relieve.py --dem RUTA_DEL_DEM</code>.</div></div>`;
     return `${head}<div class="rel-menu">${menuBody()}</div>`;
   }
