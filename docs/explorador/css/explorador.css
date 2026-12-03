@@ -327,6 +327,8 @@ body[data-route="mapa"] { overflow: hidden; }
 .taxon-hero h1 { font-size: clamp(28px, 3.6vw, 40px); font-weight: 400; margin-bottom: 4px; }
 .taxon-hero h1 i { font-style: italic; }
 .author { font-size: .55em; color: var(--ink-2); font-weight: 400; }
+/* autor del nombre en listas, buscador y tablas (autor según la WCVP) */
+.auth { color: var(--ink-2); font-weight: 400; font-size: .9em; }
 .pub { color: var(--ink-2); margin: 0 0 10px; }
 .status-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 10px; }
 .vern-line { font-size: 13px; color: var(--muted); margin: 0 0 12px; }

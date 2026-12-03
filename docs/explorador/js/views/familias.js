@@ -1,7 +1,7 @@
 // Índice de familias y página de familia (géneros y especies).
-import { DB, norm } from "../store.js";
+import { DB, norm, taxonHref } from "../store.js";
 import { BIO_COLORS, refName } from "../config.js";
-import { $, $$, esc, fmt, pct, stackBar, sciName, barList } from "../ui.js";
+import { $, $$, esc, fmt, pct, stackBar, sciName, sciAuth, barList } from "../ui.js";
 
 let root, sort = "n", q = "";
 
@@ -68,7 +68,7 @@ function drawFamily(fam) {
     <h2 class="sec-title">Géneros (${fmt(genera.size)})</h2>
     <div class="genera">${gRows.map(([g, sps]) => `<details class="genus"${gRows.length <= 3 ? " open" : ""}>
       <summary><i>${esc(g)}</i> <span class="muted">${fmt(sps.length)} especie${sps.length > 1 ? "s" : ""}${sps.some((s) => s.bio === 0) ? ` · ${fmt(sps.filter((s) => s.bio === 0).length)} endémica(s)` : ""}</span></summary>
-      <ul>${sps.sort((a, b) => a.name.localeCompare(b.name)).map((s) => `<li><a href="#/taxon/${s.id}">${sciName(s.name)}</a>${s.bio === 0 ? ' <span class="pill pill-end">Endémica</span>' : ""}</li>`).join("")}</ul>
+      <ul>${sps.sort((a, b) => a.name.localeCompare(b.name)).map((s) => `<li><a href="${taxonHref(s)}">${sciAuth(s.name, s.author)}</a>${s.bio === 0 ? ' <span class="pill pill-end">Endémica</span>' : ""}</li>`).join("")}</ul>
     </details>`).join("")}</div>
   </div>`;
 }

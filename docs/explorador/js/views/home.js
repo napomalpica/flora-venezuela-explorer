@@ -1,4 +1,4 @@
-import { DB, getObras } from "../store.js";
+import { DB, getObras, taxonHref } from "../store.js";
 import { attachSuggest } from "../nav.js";
 import { $, esc, fmt, pct, stackBar, sciName, barList } from "../ui.js";
 import { BIO_COLORS, REFS, refName } from "../config.js";
@@ -33,7 +33,7 @@ export async function render(root) {
         <button id="hero-go" type="button">Buscar</button>
         <div id="hero-suggest" class="suggest" hidden></div>
       </div>
-      <p class="hero-try">Prueba: ${featured.map((s) => `<a href="#/taxon/${s.id}">${sciName(s.name)}</a>`).join(" · ")}</p>
+      <p class="hero-try">Prueba: ${featured.map((s) => `<a href="${taxonHref(s)}">${sciName(s.name)}</a>`).join(" · ")}</p>
     </div>
   </section>
 

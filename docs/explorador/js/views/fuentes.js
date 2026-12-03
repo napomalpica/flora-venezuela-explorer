@@ -82,6 +82,8 @@ export async function render(root) {
       <ul class="plain-list">
         <li><b>La WCVP es el criterio de referencia.</b> Si la WCVP (y POWO, que la publica) trata dos nombres como especies distintas, aquí también se consideran distintas, aunque una obra los trate como una sola.</li>
         <li><b>No se fuerza ningún nombre.</b> Un nombre que la WCVP deja «sin ubicar» no se une a ningún otro. Un nombre que no aparece en la WCVP solo se considera igual a otro casi idéntico de la misma familia (como mucho dos letras de diferencia), y la ficha lo avisa.</li>
+        <li><b>El autor del nombre es el de la WCVP.</b> Junto a cada nombre aceptado y a cada sinónimo se muestra su autor según la WCVP, con las abreviaturas normalizadas de IPNI. La ficha muestra aparte cómo figura la especie en el Nuevo Catálogo (nombre, autor, publicación y página, tal como los imprime el libro), solo para dicotiledóneas y monocotiledóneas.</li>
+        <li><b>Cada ficha tiene una dirección permanente</b>, basada en el identificador de POWO (<code>#/taxon/powo:…</code>), que no cambia cuando se añaden especies.</li>
         <li><b>Los híbridos llevan el signo «×».</b> Delante del género indica un cruce entre géneros; delante del epíteto, entre especies. La ficha nombra a los padres según la WCVP.</li>
       </ul>
       <h3>Bases de datos principales</h3>

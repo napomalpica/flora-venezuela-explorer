@@ -22,6 +22,7 @@ export const DB = {
   meta: null,
   species: [],          // objetos decodificados
   byId: new Map(),
+  byPowo: new Map(),    // powoId -> sp (dirección permanente de la ficha: #/taxon/powo:<powoId>)
   synonyms: [],
   genera: new Map(),    // genus -> [sp]
   families: new Map(),  // family -> [sp]
@@ -66,6 +67,7 @@ export async function initCore(onMsg = () => {}) {
       synCount: a[22] || 0,
       bio: Number(a[23] ?? 1),
       lrTrace: a[24] || "",
+      author: a[25] || "",   // autor del nombre aceptado según la WCVP (POWO manda)
       synonyms: [],
     };
     sp.endemic = sp.bio === 0;
@@ -75,6 +77,7 @@ export async function initCore(onMsg = () => {}) {
   });
   for (const sp of DB.species) {
     DB.byId.set(sp.id, sp);
+    if (sp.powoId) DB.byPowo.set(sp.powoId, sp);
     if (!DB.genera.has(sp.genus)) DB.genera.set(sp.genus, []);
     DB.genera.get(sp.genus).push(sp);
     if (!DB.families.has(sp.family)) DB.families.set(sp.family, []);
@@ -82,6 +85,7 @@ export async function initCore(onMsg = () => {}) {
   }
   DB.synonyms = (json.synonyms || []).map((a) => ({
     name: a[0], accId: a[1], status: a[2] || "Sinónimo", src: a[3] || [], origFamily: a[4] || "",
+    author: a[5] || "",    // autor según la WCVP, solo si el nombre es exactamente un nombre de la WCVP
   }));
   // Textos normalizados una sola vez para la búsqueda por texto (applyFilters); no son datos nuevos,
   // solo la misma normalización que antes se repetía en cada búsqueda.
@@ -94,6 +98,20 @@ export async function initCore(onMsg = () => {}) {
   buildSearchIndex();
   DB.ready = true;
   return DB;
+}
+
+// --- Dirección permanente de una ficha -------------------------------------------------------
+// El id de flora.json es una posición y cambia cuando entran especies nuevas; el identificador de
+// POWO/WCVP (powoId) no. Por eso los enlaces a una ficha usan #/taxon/powo:<powoId>. Un enlace
+// antiguo con el id numérico se sigue abriendo (taxon.js lo reescribe a la dirección permanente),
+// pero solo apunta a la misma especie si se generó con este mismo flora.json.
+export const taxonHref = (sp) => (sp.powoId ? `#/taxon/powo:${sp.powoId}` : `#/taxon/${sp.id}`);
+
+export function speciesFromArg(arg) {
+  const a = String(arg ?? "").trim();
+  if (a.startsWith("powo:")) return DB.byPowo.get(a.slice(5)) || null;
+  if (/^\d+$/.test(a)) return DB.byId.get(Number(a)) || null;
+  return null;
 }
 
 function buildSearchIndex() {
@@ -212,6 +230,7 @@ export async function getPdfCitas() { return loadJSON("pdfCitas").catch(() => nu
 // Historia y fuentes de la categoría de amenaza (scripts/build_explorador_data.py → conservacion.json)
 export async function getConservacion() { return loadJSON("conservacion").catch(() => null); }
 export async function getWcvp() { return loadJSON("wcvp"); }
+export async function getCatalogoNombres() { return loadJSON("catalogoNombres").catch(() => null); }
 export async function getFichas() { return loadJSON("fichas"); }
 export async function getAreasGps() { return loadJSON("areasGps"); }
 export async function getEcoFlora() {

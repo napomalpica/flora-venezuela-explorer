@@ -1,9 +1,9 @@
 // Catálogo de especies con facetas (conteos exactos, excluyendo la propia faceta).
-import { DB, facetPools, FILTER_DEFAULTS, getEvidence, getConservacion, multi, toggleValue, norm } from "../store.js";
+import { DB, facetPools, FILTER_DEFAULTS, getEvidence, getConservacion, multi, toggleValue, norm, taxonHref } from "../store.js";
 import { setQuery } from "../nav.js";
 import { evidenceDef } from "../evidence.js";
 import { CONS, CONS_ORDER, PAGE_SIZE, BIO_COLORS, STATE_LIST_KEYS, consLabel, csvCons, refName } from "../config.js";
-import { $, $$, esc, fmt, sciName, consBadge, evBadge, pager, downloadCSV, ICONS, debounce, mqCompact } from "../ui.js";
+import { $, $$, esc, fmt, sciName, sciAuth, consBadge, evBadge, pager, downloadCSV, ICONS, debounce, mqCompact } from "../ui.js";
 
 let st = { f: FILTER_DEFAULTS(), page: 1, sort: "name", famQ: "", res: [], P: null };
 let root;
@@ -187,7 +187,7 @@ function chipLabel(k, v) {
 function row(s) {
   const bio = DB.meta.bio_statuses[s.bio];
   return `<li class="result">
-    <div class="r-name"><a href="#/taxon/${s.id}">${sciName(s.name)}</a>${s.vern ? ` <span class="vern">${esc(s.vern.split(/[,;]/)[0])}</span>` : ""}</div>
+    <div class="r-name"><a href="${taxonHref(s)}">${sciAuth(s.name, s.author)}</a>${s.vern ? ` <span class="vern">${esc(s.vern.split(/[,;]/)[0])}</span>` : ""}</div>
     <div class="r-meta"><a href="#/familia/${encodeURIComponent(s.family)}">${esc(s.family)}</a> · ${esc(s.habit)} · <span class="bio bio-${s.bio}">${esc(bio)}</span>${s.synCount ? ` · ${fmt(s.synCount)} sinónimo${s.synCount > 1 ? "s" : ""}` : ""}</div>
     <div class="r-badges">${s.lr !== "NE" ? consBadge(s.lr, refName("libroRojo")) : ""}${s.iu !== "NE" ? consBadge(s.iu, "UICN") : ""}${s.src.map((i) => evBadge(evidenceDef(`src${i}`))).join("")}</div>
   </li>`;
@@ -242,14 +242,14 @@ async function exportCSV() {
     const C = (s) => cons?.species[String(s.id)] || {};
     const gpsSt = (o) => Object.keys(o || {}).sort().join(" ");
     downloadCSV("flora_venezuela_especies.csv",
-      ["id", "nombre_aceptado", "familia", "genero", "grupo", "forma_de_vida", "estatus_biogeografico", "libro_rojo_2020", "uicn", "alt_min_m", "alt_max_m", "estados_consolidados", "fuentes", "powo_id", "n_sinonimos",
+      ["id", "nombre_aceptado", "autor_wcvp", "familia", "genero", "grupo", "forma_de_vida", "estatus_biogeografico", "libro_rojo_2020", "uicn", "alt_min_m", "alt_max_m", "estados_consolidados", "fuentes", "powo_id", "n_sinonimos",
         ...STATE_LIST_KEYS.map((k) => `estados_${k}`), "estados_gps_gbif", "estados_gps_pterido",
         "lr2020_ficha_categoria", "lr2020_ficha_criterios", "lr2020_ficha_pagina",
         "lr2003_situacion", "lr2003_categoria", "lr2020_categoria_tabla_cambios", "lr2003_nombre", "lr_cambio_motivo", "lr_cambio_pagina",
         "arboles_endemicos_2022_categoria", "arboles_endemicos_2022_gbif_key"],
       res.map((s) => {
         const e = E(s), c = C(s), f = c.lrf || {}, h = c.lr03 || {}, a = c.arb || {};
-        return [s.id, s.name, s.family, s.genus, s.clade, s.habit, M.bio_statuses[s.bio], csvCons(s.lr), csvCons(s.iu), s.altMin ?? "", s.altMax ?? "", s.states.join(" "), s.src.map((i) => M.fuentes[i]).join(" | "), s.powoId, s.synCount,
+        return [s.id, s.name, s.author, s.family, s.genus, s.clade, s.habit, M.bio_statuses[s.bio], csvCons(s.lr), csvCons(s.iu), s.altMin ?? "", s.altMax ?? "", s.states.join(" "), s.src.map((i) => M.fuentes[i]).join(" | "), s.powoId, s.synCount,
           ...STATE_LIST_KEYS.map((k) => (e[k] || []).join(" ")), gpsSt(e.gg), gpsSt(e.gp),
           f.c || "", f.cr || "", f.p || "",
           h.t || "", h.c03 || "", h.c20 || "", h.n03 || "", h.arg || "", h.p || "",

@@ -64,6 +64,14 @@ Salidas
    Los nombres se cruzan con flora.json (nombre aceptado o sinónimo); lo que no cruza
    se lista en data-curacion/auditoria_fuentes_conservacion.csv.
 
+8. catalogo_nombres.json
+   Cómo figura cada especie en el Nuevo Catálogo (Hokche et al., 2008): nombre, autor y
+   publicación tal como los imprime el libro, con su página
+   (data-curacion/catalogo_2008_autores.csv, leído del PDF con scripts/leer_catalogo_pdf.py).
+   Cruce exacto por nombre con flora.json (aceptado o sinónimo; IndiceNombres). Es un dato
+   del Catálogo, aparte del autor de la WCVP (flora.json, que es el que se muestra como
+   autoridad del nombre). El cotejo de ambos autores: scripts/auditar_autores_catalogo.py.
+
 6. obras.json
    regionales_index.json con citas/URL completadas desde data-curacion/obras_complemento.csv
    y, para cada obra con polígono, `estados_sin_poligono`: estados declarados por la obra
@@ -73,7 +81,7 @@ Uso
 ---
     python scripts/build_explorador_data.py                 # todos los pasos
     python scripts/build_explorador_data.py --pasos evidencia,obras
-(desde la raíz del repositorio). Pasos: estados, evidencia, areas, wcvp, altitud, obras.
+(desde la raíz del repositorio). Pasos: estados, evidencia, areas, wcvp, catalogo, altitud, celdas, obras.
 «evidencia» escribe evidencia.json y conservacion.json. Requiere: pandas, shapely>=2.
 """
 from __future__ import annotations
@@ -125,7 +133,7 @@ def load_json(p: Path):
         return json.load(f)
 
 
-CON_IDS_DE_ESPECIE = {"evidencia.json", "conservacion.json", "wcvp.json", "areas_gps.json"}
+CON_IDS_DE_ESPECIE = {"evidencia.json", "conservacion.json", "wcvp.json", "catalogo_nombres.json", "areas_gps.json"}
 
 
 def dump_json(obj, p: Path) -> None:
@@ -1056,7 +1064,38 @@ def build_obras(states_full):
 
 
 # ---------------------------------------------------------------------------
-PASOS = ("estados", "evidencia", "areas", "wcvp", "altitud", "celdas", "obras")
+def build_catalogo_nombres(flora):
+    src = CUR / "catalogo_2008_autores.csv"
+    if not src.exists():
+        log("5b) [omitido] No hay data-curacion/catalogo_2008_autores.csv")
+        return
+    log("5b) Nombres y autores del Nuevo Catálogo (catalogo_2008_autores.csv)...")
+    idx = IndiceNombres(flora)
+    out = defaultdict(list)
+    res = Counter()
+    for r in _leer_csv(src):
+        sid, como, _ = idx.buscar(r["nombre"])
+        res[como] += 1
+        if sid is None:
+            continue
+        out[str(sid)].append([r["nombre"], r["autor"], r["publicacion"], int(r["pagina"])])
+    for sid, v in out.items():   # primero la entrada con el nombre aceptado, luego por página
+        v.sort(key=lambda x, n=idx.name[int(sid)]: (x[0] != n, x[3], x[0]))
+    log(f"   entradas: {sum(res.values()):,} | cruce por nombre aceptado: {res['aceptado']:,} | "
+        f"por sinónimo: {res['sinonimo']:,} | ambiguas: {res['ambiguo']:,} | sin cruce: {res['sin_cruce']:,}")
+    dump_json({
+        "meta": {
+            "fuente": "Hokche, O., P. E. Berry & O. Huber (eds.). 2008. Nuevo Catálogo de la Flora Vascular de Venezuela.",
+            "archivo": "data-curacion/catalogo_2008_autores.csv",
+            "cobertura": "Dicotiledóneas y monocotiledóneas (pp. 185–830 del libro)",
+            "campos": ["nombre", "autor", "publicacion", "pagina"],
+            "cruce": dict(res),
+        },
+        "species": dict(out),
+    }, OUT / "catalogo_nombres.json")
+
+
+PASOS = ("estados", "evidencia", "areas", "wcvp", "catalogo", "altitud", "celdas", "obras")
 
 
 def main():
@@ -1078,6 +1117,8 @@ def main():
         build_area_gps(points)
     if "wcvp" in pasos:
         build_wcvp(flora)
+    if "catalogo" in pasos:
+        build_catalogo_nombres(flora)
     if "altitud" in pasos:
         build_altitude_layer()
     if "celdas" in pasos:

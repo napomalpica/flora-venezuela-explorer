@@ -83,6 +83,9 @@ export const HIBRIDO_TXT = {
   g: "Híbrido entre dos géneros: el signo «×» delante del género indica un notogénero.",
   s: "Híbrido entre dos especies: el signo «×» delante del epíteto indica una notoespecie.",
 };
+// Nombre científico con su autor (autor según la WCVP; vacío si no lo hay)
+export const sciAuth = (name, author) => `${sciName(name)}${author ? ` <span class="auth">${esc(author)}</span>` : ""}`;
+
 export function sciName(name) {
   const parts = String(name).split(" ");
   return parts.map((p, i) => {
