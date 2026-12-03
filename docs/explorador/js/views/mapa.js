@@ -557,13 +557,17 @@ async function selectArea(area, { fly = true, fromUrl = false, keepSel = false }
   const tok = S.token;
   area = await resolveAreaMeta(area);
   if (area.layer && !S.active.has(area.layer)) await enableLayer(area.layer);
-  // Una formación vegetal abre siempre el informe completo, como un estado o «Analizar en
-  // detalle»: GPS, Catálogo por estado y altitud, herbario, bibliografía regional y Libro Rojo.
-  if (area.type === "ecosistemas" || area.type === "paisajes") { await AN.runFromLayerArea(area); return; }
+  // Una formación vegetal, una unidad de paisaje, un área protegida o una cuenca abren siempre el
+  // informe completo, como «Analizar en detalle»: GPS, Catálogo por estado y altitud, herbario,
+  // bibliografía regional y Libro Rojo, con los mismos criterios en toda consulta (petición del
+  // autor, 2026-12-03). El panel rápido solo con GPS ya no se usa para estos polígonos.
+  if (["ecosistemas", "paisajes", "anp", "cuencas"].includes(area.type)) { await AN.runFromLayerArea(area); return; }
   S.area = area;
   await vistaFormacion(area);
   if (!fromUrl && !keepSel) { S.evSel = null; S.page = 1; S.listQ = ""; S.altLo = ""; S.altHi = ""; S.ecoSel = new Set(); S.chartScope = "all"; }
-  $("#data-panel").innerHTML = `<div class="panel-loading"><div class="spinner"></div></div>`;
+  // Recalcular la misma área (keepSel: casillas de obras, especies sin altitud) deja el panel
+  // visible mientras tanto, para que renderPanel conserve la posición y no salte arriba.
+  if (!keepSel) $("#data-panel").innerHTML = `<div class="panel-loading"><div class="spinner"></div></div>`;
   S.evMap = await resolveArea(area);
   S.perfil = await perfilDeArea(area).catch((err) => { console.warn("perfil del área:", err); return null; });
   if (tok !== S.token) return;
@@ -878,7 +882,6 @@ function evidenceWidget(ev, baseN, selN, base) {
     if (solo?.pot.has(id)) nSoloPot++;
   }
   const notes = [];
-  if (S.area.type === "anp" || S.area.type === "cuencas") notes.push("Para este tipo de área solo existe evidencia por coordenadas: el Catálogo y la bibliografía se refieren a estados, no a estos polígonos.");
   if (S.area.type === "custom") notes.push(`Las evidencias estatales (Catálogo, herbario con estado declarado) solo se asignan si el área cubre ≥ 98 % del estado y no hay recorte altitudinal. «Potencial» no es evidencia de presencia y nunca se asigna a una especie con otra evidencia en el área.`);
   const body = `
     ${S.area.type === "custom"
