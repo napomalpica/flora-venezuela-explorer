@@ -1071,17 +1071,29 @@ def build_catalogo_nombres(flora):
         return
     log("5b) Nombres y autores del Nuevo Catálogo (catalogo_2008_autores.csv)...")
     idx = IndiceNombres(flora)
+    # Especie que el pipeline asignó a cada nombre del Catálogo (auditoria_taxonomia.csv): manda sobre
+    # el cruce por nombre, porque resuelve los homónimos por el autor (regla 8 de build_web_data.py)
+    pid_to_id = {s[19]: s[0] for s in flora["species"]}
+    asignada = {}
+    for row in _leer_csv(CUR / "auditoria_taxonomia.csv"):
+        if "Cat" in (row.get("fuentes") or "") and row.get("powo_id") in pid_to_id:
+            asignada.setdefault(row["binomio_limpio"].strip().lower(), set()).add(pid_to_id[row["powo_id"]])
     out = defaultdict(list)
     res = Counter()
     for r in _leer_csv(src):
-        sid, como, _ = idx.buscar(r["nombre"])
+        ids = asignada.get(r["nombre"].strip().lower(), set())
+        if len(ids) == 1:
+            sid, como = next(iter(ids)), "pipeline"
+        else:
+            sid, como, _ = idx.buscar(r["nombre"])
         res[como] += 1
         if sid is None:
             continue
         out[str(sid)].append([r["nombre"], r["autor"], r["publicacion"], int(r["pagina"])])
     for sid, v in out.items():   # primero la entrada con el nombre aceptado, luego por página
         v.sort(key=lambda x, n=idx.name[int(sid)]: (x[0] != n, x[3], x[0]))
-    log(f"   entradas: {sum(res.values()):,} | cruce por nombre aceptado: {res['aceptado']:,} | "
+    log(f"   entradas: {sum(res.values()):,} | especie asignada por el pipeline: {res['pipeline']:,} | "
+        f"cruce por nombre aceptado: {res['aceptado']:,} | "
         f"por sinónimo: {res['sinonimo']:,} | ambiguas: {res['ambiguo']:,} | sin cruce: {res['sin_cruce']:,}")
     dump_json({
         "meta": {

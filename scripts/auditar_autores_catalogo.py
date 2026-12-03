@@ -42,9 +42,7 @@ import csv
 import glob
 import io
 import json
-import re
 import sys
-import unicodedata
 import zipfile
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -56,92 +54,9 @@ OUT = CUR / "autores_catalogo_vs_wcvp.csv"
 FLORA = ROOT / "docs" / "data" / "flora.json"
 
 csv.field_size_limit(10**9)
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from autores import COINCIDE, ORDEN, comparar  # noqa: E402  (única definición)
 
-
-def _plano(t: str) -> str:
-    t = unicodedata.normalize("NFKD", t or "").encode("ascii", "ignore").decode()
-    return t.lower()
-
-
-def norm_autor(a: str) -> str:
-    """Forma comparable: sin «in …» (lugar de publicación, no autoría), sin grafías entre
-    corchetes, sin espacios, acentos ni mayúsculas."""
-    a = re.sub(r"\[[^\]]*\]", "", a or "")
-    a = re.sub(r"\s+in\s+.*$", "", a.strip())
-    a = a.replace("–", "-")
-    return re.sub(r"\s+", "", _plano(a))
-
-
-def partes(a: str):
-    """(autores del basiónimo, autores principales), cada uno como lista de apellidos."""
-    a = re.sub(r"\[[^\]]*\]", "", a or "")
-    a = re.sub(r"\s+in\s+.*$", "", a.strip())
-    m = re.match(r"^\((.*?)\)\s*(.*)$", a)
-    bas, pri = (m.group(1), m.group(2)) if m else ("", a)
-
-    def apellidos(s):
-        out = []
-        for p in re.split(r"\s*(?:&|,|\bex\b|\bet al\.?)\s*", s):
-            p = p.strip()
-            if not p:
-                continue
-            # quita iniciales («C.H.», «J. W.») y deja el apellido (con partícula)
-            p = re.sub(r"\b[A-Z][a-z]?\.\s*(?=[A-Z])", "", p)
-            k = re.sub(r"[\s.\-]", "", _plano(p))
-            out.append(re.sub(r"([aou])e", r"\1", k))       # «Kraenzl.» = «Kränzlin» (ä -> a / ae)
-        return out
-    return apellidos(bas), apellidos(pri)
-
-
-def _lev(a: str, b: str) -> int:
-    prev = list(range(len(b) + 1))
-    for i, ca in enumerate(a, 1):
-        cur = [i]
-        for j, cb in enumerate(b, 1):
-            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb)))
-        prev = cur
-    return prev[-1]
-
-
-def _mismo_apellido(x: str, y: str) -> bool:
-    """Mismo apellido: uno abrevia al otro («Sm.» = Smith, «Boeck.» = Boeckeler) o difieren en una
-    sola letra, o en dos letras traspuestas, en apellidos de 4 o más (erratas del libro: «Valh» / «Vahl»,
-    «Schultz» / «Schulz»)."""
-    if not x or not y:
-        return x == y
-    corto, largo = sorted((x, y), key=len)
-    return ((len(corto) >= 2 and largo.startswith(corto)) or (len(corto) >= 4 and _lev(x, y) <= 1)
-            or (len(x) == len(y) >= 4 and sorted(x) == sorted(y) and sum(p != q for p, q in zip(x, y)) == 2))
-
-
-def _mismas(xs, ys) -> bool:
-    """Mismos autores, en cualquier orden («Planch. & Triana» = «Triana & Planch.»)."""
-    if len(xs) != len(ys):
-        return False
-    libres = list(ys)
-    for x in xs:
-        k = next((i for i, y in enumerate(libres) if _mismo_apellido(x, y)), None)
-        if k is None:
-            return False
-        libres.pop(k)
-    return True
-
-
-def comparar(a_cat: str, a_wcvp: str) -> str:
-    if norm_autor(a_cat) == norm_autor(a_wcvp):
-        return "igual"
-    bc, pc = partes(a_cat)
-    bw, pw = partes(a_wcvp)
-    if _mismas(pc, pw):
-        return "misma_persona" if _mismas(bc, bw) else "difiere_basionimo"
-    # ¿comparten algún autor? (falta o sobra un coautor, o difiere la parte «ex»)
-    if any(_mismo_apellido(x, y) for x in bc + pc for y in bw + pw):
-        return "autor_parcial"
-    return "autor_distinto"
-
-
-ORDEN = {"igual": 0, "misma_persona": 1, "difiere_basionimo": 2, "autor_parcial": 3, "autor_distinto": 4}
-COINCIDE = ("igual", "misma_persona", "difiere_basionimo")   # el autor identifica el mismo nombre
 
 
 def leer_wcvp():
@@ -191,6 +106,13 @@ def main():
         sp_por_nombre[s[0].lower()].add(s[1])
     sp = {a[0]: a for a in flora["species"]}
     por_powo = {a[19]: a for a in flora["species"]}
+    # Especie que el pipeline asignó a cada nombre del Catálogo (manda sobre el cruce por nombre:
+    # resuelve los homónimos por el autor, regla 8 de build_web_data.py)
+    asignada = defaultdict(set)
+    with (CUR / "auditoria_taxonomia.csv").open(encoding="utf-8-sig") as f:
+        for r in csv.DictReader(f):
+            if "Cat" in (r.get("fuentes") or "") and r.get("powo_id") in por_powo:
+                asignada[r["binomio_limpio"].strip().lower()].add(por_powo[r["powo_id"]][0])
 
     # Equivalencias ya decididas por el autor (nombre de la fuente -> nombre aceptado en POWO)
     equiv = {}
@@ -209,7 +131,7 @@ def main():
     for r in cat:
         n, a = r["nombre"], r["autor"]
         recs = wcvp.get(n.lower(), [])
-        ids = sp_por_nombre.get(n.lower(), set())
+        ids = asignada.get(n.lower()) or sp_por_nombre.get(n.lower(), set())
         sp_proy = sp[next(iter(ids))] if len(ids) == 1 else None
         powo_proy = sp_proy[19] if sp_proy else ""
         if not a:

@@ -22,7 +22,7 @@ Los archivos son de tres tipos:
 | `libro_rojo_2020_fichas_lara.csv` | Datos de las fichas del Libro Rojo (selección del estado Lara). | `build_explorador_data.py` |
 | `formaciones_libro_rojo.csv` | Riesgo y descripción de las 20 formaciones vegetales (*Libro Rojo de los Ecosistemas Terrestres*, 2010), con página. | `procesar_ecosistemas.py` |
 | `altitud_formaciones.csv` | Rango de altitud de cada formación según la bibliografía, con cita textual y página. | `altitud_formaciones.py` |
-| `altitud_obras.csv` | Rango de altitud de obras regionales que no lo dan, con su fuente. | `altitud_obras.py` |
+| `altitud_obras.csv` | Rango de altitud (área de estudio) de obras regionales que no lo dan, con su fuente; `sin_altitud` anula un rango sin fuente. Nunca se copia a las especies. | `altitud_obras.py` |
 | `citas_obras.csv` | Cita completa verificada de cada obra regional. | `build_explorador_data.py` |
 | `obras_complemento.csv` | Cita, enlace y PDF de cada obra regional. | `build_explorador_data.py`, `indexar_pdfs_regionales.py` |
 | `tdwg_es.csv` | Nombres en español de las áreas geográficas de WCVP (TDWG). | `traducir_wcvp.py`, `build_explorador_data.py` |
@@ -43,6 +43,7 @@ Los archivos son de tres tipos:
 |---|---|---|
 | `correcciones_catalogo_aplicadas.csv` | `build_web_data.py` | Si cada corrección se aplicó (`aplicada`) o por qué no (`sin_coincidencia`, `ambigua`, `conflicto…`). |
 | `auditoria_taxonomia.csv` | `build_web_data.py` | Cómo se resolvió cada nombre de cada fuente contra WCVP. |
+| `homonimos_desempatados.csv` | `build_web_data.py` | Nombres del Catálogo que la WCVP tiene para varias especies y que se asignaron por el autor impreso (regla 8), con la especie a la que habrían ido sin él. |
 | `auditoria_libro_rojo.csv` | `build_web_data.py` | Cruce del Libro Rojo con el catálogo. |
 | `auditoria_estados_gps.csv` | `build_web_data.py` | Estados nuevos confirmados por coordenadas GPS. |
 | `mega_flora_venezuela_valida.csv`, `mega_flora_sinonimos.csv` | `build_web_data.py` | Lista completa de especies válidas y de sinónimos, en tabla. |

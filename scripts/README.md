@@ -30,6 +30,7 @@ Todos se ejecutan desde la carpeta raíz del proyecto: `python scripts/<nombre>.
 | `build_web_data.py` | **El script central.** Une el Excel del *Nuevo Catálogo*, WCVP/POWO, GBIF, PteridoPortal, el Libro Rojo y la UICN; aplica las correcciones de `data-curacion/`; escribe `docs/data/flora.json` y los informes de auditoría. **Las reglas de curación están escritas al principio del archivo.** |
 | `lista_roja_2020.py` | Categorías y endemismo del Libro Rojo de la Flora Venezolana 2020, desde su lista publicada (la usa `build_web_data.py`). |
 | `notas_endemismo.py` | Nota de la ficha cuando una obra nacional da una especie como endémica y POWO la registra fuera de Venezuela. |
+| `autores.py` | Comparación de autores de nombres científicos (única definición): la usan `build_web_data.py` (regla 8, homónimos) y `auditar_autores_catalogo.py`. |
 | `territorio.py` | Definición única de «Venezuela» en las áreas de WCVP (VEN + VNA) y regla de endemismo según WCVP. |
 | `flora_hash.py` | Sello `flora_hash`: garantiza que todos los archivos derivados corresponden al mismo `flora.json`. |
 | `reindexar_ids.py` | Repara un archivo derivado antiguo cuyos ids de especie quedaron desfasados. |

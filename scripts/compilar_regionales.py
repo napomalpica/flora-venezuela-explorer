@@ -139,10 +139,11 @@ def main():
                 continue
 
             ests = norm_states(r.get("estados", "")) or default_states
+            # Altitud por especie: solo la que trae la fila de la obra. El rango de la obra
+            # (área de estudio) NO se copia a sus especies (decisión del autor, 2026-12-03):
+            # un checklist sin altitudes (p. ej. Funk et al. 2007) no da altitud a ninguna especie.
             amin = parse_int_or_none(r.get("alt_min"))
             amax = parse_int_or_none(r.get("alt_max"))
-            if amin is None and amax is None:
-                amin, amax = default_amin, default_amax
             if amin is not None and amax is not None and amin > amax:
                 amin, amax = amax, amin
             nota = (r.get("notas") or "").strip()

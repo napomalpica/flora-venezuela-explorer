@@ -115,7 +115,9 @@ def endemicas_catalogo(payload, path=CAT_CSV):
 
     def id_de(nombre):
         k = _k(nombre)
-        ids = acc.get(k) or (syn.get(k) if len(syn.get(k, ())) == 1 else None) or acc.get(a_powo.get(k, ""))
+        # primero la especie que el pipeline asignó a esa fila del Catálogo (homónimos: regla 8 de
+        # build_web_data.py); luego el nombre aceptado o el sinónimo
+        ids = acc.get(a_powo.get(k, "")) or acc.get(k) or (syn.get(k) if len(syn.get(k, ())) == 1 else None)
         return next(iter(ids)) if ids and len(ids) == 1 else None
 
     especie, infra = defaultdict(set), defaultdict(list)

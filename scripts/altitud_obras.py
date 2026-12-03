@@ -9,7 +9,11 @@ data-curacion/altitud_obras.csv
   id_obra, alt_min, alt_max, fuente, nota
   fuente: «articulo» (página citada en nota) | «dem_poligono» (calculado del modelo de elevación
   sobre el polígono de la obra en zonas_regionales.geojson, sin las franjas de borde con menos
-  del 2 % de su superficie: misma regla que las formaciones vegetales, BORDE_FORMACION_PCT).
+  del 2 % de su superficie: misma regla que las formaciones vegetales, BORDE_FORMACION_PCT)
+  | «sin_altitud» (alt_min y alt_max vacíos: la obra no da altitud y el valor de
+  catalogo_obras.csv no tiene fuente; la obra queda sin rango).
+El rango de la obra es el de su área de estudio: nunca se copia a sus especies
+(compilar_regionales.py; decisión del autor, 2026-12-03).
 
 Uso:
   python scripts/altitud_obras.py --calcular <id_obra>   # imprime el rango dem_poligono
@@ -36,6 +40,11 @@ def cargar() -> dict:
     out = {}
     with ARCHIVO.open(encoding="utf-8-sig", newline="") as fh:
         for r in csv.DictReader(fh):
+            if r["fuente"] == "sin_altitud":
+                if (r["alt_min"] or "").strip() or (r["alt_max"] or "").strip():
+                    raise ValueError(f"altitud_obras.csv: {r['id_obra']} «sin_altitud» con alt_min/alt_max")
+                out[r["id_obra"]] = {"alt_min": None, "alt_max": None, "fuente": "sin_altitud", "nota": r.get("nota", "")}
+                continue
             a0, a1 = int(r["alt_min"]), int(r["alt_max"])
             if a0 > a1:
                 raise ValueError(f"altitud_obras.csv: {r['id_obra']} con alt_min > alt_max")
