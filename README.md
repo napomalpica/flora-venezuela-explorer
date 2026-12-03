@@ -137,8 +137,9 @@ Los archivos originales de terceros (descargas de WCVP, GBIF, UICN, PteridoPorta
 
 ## Autor
 
-**Napoleón Hely Malpica Salazar**
-<!-- Añade aquí tu enlace de contacto (LinkedIn, correo o web personal). -->
+**Napoleón Hely Malpica Salazar** · [napomalpica@gmail.com](mailto:napomalpica@gmail.com)
+
+Comentarios, correcciones y nuevas fuentes son bienvenidos.
 
 ## Cómo citar
 
