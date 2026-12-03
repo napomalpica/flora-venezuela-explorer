@@ -366,8 +366,9 @@ def clean_states_list(val):
     raw = str(val).upper().strip()
     # Solo errores de transcripción inequívocos (dos siglas pegadas o una letra repetida). Las siglas
     # ambiguas (DC, DCA, ACO, MLA, MNE, OCO, UTA) no se adivinan: cada caso va a correcciones_catalogo.csv
-    # con su página, o queda en revisión si es una errata del propio Catálogo (p. ej. «DC»; decisión
-    # del autor, 2026-12-03). Una sigla que no está aquí ni es válida se descarta y la auditoría la marca.
+    # con su página (decisión del autor, 2026-12-03). «DC», que el Catálogo imprime en una entrada, es el
+    # Distrito Capital = DF; su caso tiene corrección propia (C2142). Una sigla que no está aquí ni es
+    # válida se descarta y la auditoría la marca.
     replacements = {
         "AMBO": "AM BO", "ARBA": "AR BA", "BABO": "BA BO",
         "CACO": "CA CO", "CADF": "CA DF", "FAGU": "FA GU",
