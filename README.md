@@ -2,7 +2,7 @@
 
 > Una plataforma web para consultar **qué plantas vasculares hay en Venezuela, dónde se han registrado y con qué evidencia**. Reúne en un solo mapa catálogos nacionales, colecciones de herbario, coordenadas GPS, listas de conservación y bibliografía regional, sin mezclar ni ocultar ninguna fuente.
 
-**Estado:** en desarrollo activo · **Versión de prueba:** https://flora-venezuela-explorer.pages.dev (con contraseña, para colegas que la revisan)
+**Estado:** en desarrollo activo · **Versión de prueba:** https://flora-venezuela-explorer.pages.dev (con contraseña, se puede solicitar por mail caso quieran revisar)
 
 ![Mapa del explorador: riqueza de especies por estado y resumen de la evidencia de presencia por fuente](.github/capturas/mapa.webp)
 
