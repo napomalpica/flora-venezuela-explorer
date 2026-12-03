@@ -70,7 +70,8 @@ flowchart LR
 │   └── _archivo/            Scripts de migraciones anteriores (histórico)
 ├── data-curacion/           Curación manual y tablas de auditoría
 ├── data-fuentes/regionales/ Listas de especies transcritas de la bibliografía regional
-├── docs/                    Sitio web (lo que publica GitHub Pages)
+├── functions/               Contraseña de acceso de la versión de prueba (Cloudflare Pages)
+├── docs/                    Sitio web publicado
 │   ├── index.html           Portada: redirige al explorador
 │   ├── data/                Datos generados (flora.json, ecosistemas, obras regionales)
 │   └── explorador/          Explorador (mapa, análisis de áreas, fichas)
@@ -90,6 +91,10 @@ python -m http.server 8000
 ```
 
 Hace falta un servidor local porque los navegadores bloquean la carga de datos desde `file://`.
+
+### Versión de prueba publicada (Cloudflare Pages)
+
+La carpeta `docs/` se publica en Cloudflare Pages desde la rama `main` (salida `docs`, sin comando de compilación). Mientras el repositorio sea privado, el sitio pide una contraseña única: `functions/_middleware.js` la compara con la variable secreta `CLAVE_SITIO` del proyecto (Settings → Variables and secrets, entorno Production). Sin esa variable, el sitio no se sirve. En local no se pide contraseña.
 
 ### Regenerar los datos desde cero
 
