@@ -124,10 +124,12 @@ def main():
         default_amin = parse_int_or_none(o.get("alt_min"))
         default_amax = parse_int_or_none(o.get("alt_max"))
         alt_fuente = "catalogo_obras"
+        alt_cita = alt_pagina = ""
         # Rango curado (data-curacion/altitud_obras.csv) para obras cuyo artículo no da altitud
         if id_obra in ALTITUD_CURADA:
             default_amin, default_amax = ALTITUD_CURADA[id_obra]["alt_min"], ALTITUD_CURADA[id_obra]["alt_max"]
             alt_fuente = ALTITUD_CURADA[id_obra]["fuente"]
+            alt_cita, alt_pagina = ALTITUD_CURADA[id_obra].get("cita", ""), ALTITUD_CURADA[id_obra].get("pagina", "")
 
         agrupadas = {}
         unmatched = []
@@ -243,6 +245,7 @@ def main():
             "alt_min": default_amin,
             "alt_max": default_amax,
             "alt_fuente": alt_fuente,
+            **({"alt_cita": alt_cita, "alt_pagina": alt_pagina} if alt_cita else {}),
             "especies_reportadas": parse_int_or_none(o.get("especies_reportadas")),
             "cita_completa": o["cita_completa"],
             "url": o.get("url", ""),

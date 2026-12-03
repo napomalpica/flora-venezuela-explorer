@@ -6,7 +6,8 @@ Rango de altitud CURADO de obras regionales cuyo artículo no da altitud (o la d
 Sustituye a alt_min/alt_max de data-fuentes/regionales/catalogo_obras.csv, que no se toca.
 
 data-curacion/altitud_obras.csv
-  id_obra, alt_min, alt_max, fuente, nota
+  id_obra, alt_min, alt_max, fuente, cita, pagina, nota
+  cita, pagina: obligatorias con fuente «articulo» (se muestran en el informe del analizador).
   fuente: «articulo» (página citada en nota) | «dem_poligono» (calculado del modelo de elevación
   sobre el polígono de la obra en zonas_regionales.geojson, sin las franjas de borde con menos
   del 2 % de su superficie: misma regla que las formaciones vegetales, BORDE_FORMACION_PCT)
@@ -50,7 +51,11 @@ def cargar() -> dict:
                 raise ValueError(f"altitud_obras.csv: {r['id_obra']} con alt_min > alt_max")
             if r["fuente"] not in ("articulo", "dem_poligono"):
                 raise ValueError(f"altitud_obras.csv: fuente no válida «{r['fuente']}» en {r['id_obra']}")
-            out[r["id_obra"]] = {"alt_min": a0, "alt_max": a1, "fuente": r["fuente"], "nota": r.get("nota", "")}
+            cita, pagina = (r.get("cita") or "").strip(), (r.get("pagina") or "").strip()
+            if r["fuente"] == "articulo" and not (cita and pagina):
+                raise ValueError(f"altitud_obras.csv: {r['id_obra']} con fuente «articulo» sin cita y página")
+            out[r["id_obra"]] = {"alt_min": a0, "alt_max": a1, "fuente": r["fuente"],
+                                 "cita": cita, "pagina": pagina, "nota": r.get("nota", "")}
     return out
 
 

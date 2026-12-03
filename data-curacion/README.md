@@ -22,7 +22,7 @@ Los archivos son de tres tipos:
 | `libro_rojo_2020_fichas_lara.csv` | Datos de las fichas del Libro Rojo (selección del estado Lara). | `build_explorador_data.py` |
 | `formaciones_libro_rojo.csv` | Riesgo y descripción de las 20 formaciones vegetales (*Libro Rojo de los Ecosistemas Terrestres*, 2010), con página. | `procesar_ecosistemas.py` |
 | `altitud_formaciones.csv` | Rango de altitud de cada formación según la bibliografía, con cita textual y página. | `altitud_formaciones.py` |
-| `altitud_obras.csv` | Rango de altitud (área de estudio) de obras regionales que no lo dan, con su fuente; `sin_altitud` anula un rango sin fuente. Nunca se copia a las especies. | `altitud_obras.py` |
+| `altitud_obras.csv` | Rango de altitud (área de estudio) de obras regionales que no lo dan, con su fuente; `sin_altitud` anula un rango sin fuente; con `articulo`, `cita` y `pagina` son obligatorias y el informe del analizador las muestra. Nunca se copia a las especies. | `altitud_obras.py` |
 | `citas_obras.csv` | Cita completa verificada de cada obra regional. | `build_explorador_data.py` |
 | `obras_complemento.csv` | Cita, enlace y PDF de cada obra regional. | `build_explorador_data.py`, `indexar_pdfs_regionales.py` |
 | `tdwg_es.csv` | Nombres en español de las áreas geográficas de WCVP (TDWG). | `traducir_wcvp.py`, `build_explorador_data.py` |
