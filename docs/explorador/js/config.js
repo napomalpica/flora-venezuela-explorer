@@ -111,7 +111,7 @@ export const REFS = {
   srtm: {
     nombre: "Modelo digital de elevación SRTM (1″)",
     corta: "USGS (2014)",
-    completa: "U.S. Geological Survey (USGS). (2014). Modelo digital de elevación de Venezuela de la misión de topografía por radar del transbordador espacial (Shuttle Radar Topography Mission, SRTM), febrero de 2000, resolución de 1 arcosegundo (≈30 m). Centro de Observación y Ciencia de los Recursos Terrestres (EROS), USGS: https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-shuttle-radar-topography-mission-srtm-1-arc. Distribuido por el Geoportal de Provita (capa ModelodeElevacion_SRTM_WGS84).",
+    completa: "U.S. Geological Survey (USGS). (2014). Modelo digital de elevación de Venezuela de la misión de topografía por radar del transbordador espacial (Shuttle Radar Topography Mission, SRTM), febrero de 2000, resolución de 1 arcosegundo (≈30 m). Centro de Observación y Ciencia de los Recursos Terrestres (EROS), USGS: https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-shuttle-radar-topography-mission-srtm-1-arc. Distribuido por el Geoportal de Provita (capa ModelodeElevacion_SRTM_interp_WGS84), con las áreas sin dato del radar rellenadas por interpolación (gdal_fillnodata.py -md 200).",
   },
   provitaEstados: {
     nombre: "Límites estatales y modelo digital de elevación",
@@ -464,7 +464,7 @@ export const LAYERS = [
 
 // Mapas base y relieve: definidos en config_mapa.js (módulo propio para que la
 // configuración cartográfica crezca sin tocar este archivo).
-export { BASEMAPS, DEFAULT_BASEMAP, RELIEF } from "./config_mapa.js";
+export { BASEMAPS, DEFAULT_BASEMAP, RELIEF, CUMBRES } from "./config_mapa.js";
 
 // ---------------------------------------------------------------------------
 // Categorías de conservación

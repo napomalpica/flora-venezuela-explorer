@@ -12,7 +12,7 @@
 // inferior y se excluye la superior, salvo cuando la superior es el máximo de la
 // selección, que se incluye. Las elevaciones del DEM son enteras.
 // =============================================================================
-import { RELIEF, STATES, REFS } from "../config.js";
+import { RELIEF, STATES, REFS, CUMBRES } from "../config.js";
 import { loadJSON } from "../store.js";
 import { PROTOCOL, registerProtocol, setPainter, sampleAt, buildLut } from "../dem.js";
 import { $, $$, esc, fmt, pct, toast, ICONS } from "../ui.js";
@@ -44,6 +44,7 @@ export function createRelief(ctx) {
       if (m.bin_m !== RELIEF.step) throw new Error(`relieve_estados.json usa intervalos de ${m.bin_m} m y la interfaz espera ${RELIEF.step} m (config.js → RELIEF.step).`);
       const same = !info || JSON.stringify(m.codigos) === JSON.stringify(info.codigos);
       if (!same) throw new Error("Las teselas del DEM y relieve_estados.json proceden de ejecuciones distintas de build_relieve.py (códigos de estado diferentes). Vuelve a ejecutar el script completo.");
+      nivelDelMar(data);
       R.data = data; R.info = info;
       R.stToCode = m.codigos;
       R.codeToSt = Object.fromEntries(Object.entries(m.codigos).map(([s, c]) => [c, s]));
@@ -55,6 +56,19 @@ export function createRelief(ctx) {
       console.error(err);
     }
     return R.data;
+  }
+
+  // Las cotas negativas del SRTM no son terreno bajo el nivel del mar: son ruido del radar sobre
+  // agua, manglares y costas (alturas sobre el geoide EGM96). Se muestran como 0 m: la superficie de
+  // los intervalos negativos se suma al primero (0–10 m) y no se pierde. Se guarda la cota original.
+  function nivelDelMar(data) {
+    for (const e of Object.values(data.estados)) {
+      if (e.min >= 0 || e.h0 >= 0) continue;
+      const k = Math.round((0 - e.h0) / RELIEF.step);
+      const bajo = e.h.slice(0, k).reduce((a, b) => a + b, 0);
+      e.h = e.h.slice(k); e.h[0] = (e.h[0] || 0) + bajo; e.h0 = 0;
+      e.min_dem = e.min; e.min = 0;
+    }
   }
 
   const statesInScope = () => (R.sel.size ? [...R.sel] : Object.keys(R.data.estados)).filter((s) => R.data.estados[s]);
@@ -287,6 +301,8 @@ export function createRelief(ctx) {
     const noData = rows.reduce((t, x) => t + x.e.km2_sin_dato, 0);
     const hiE = rows.reduce((m, x) => (x.e.max > m.e.max ? x : m), rows[0]);
     const loE = rows.reduce((m, x) => (x.e.min < m.e.min ? x : m), rows[0]);
+    // Cumbre medida en el terreno dentro de la selección (más alta que la cota del DEM)
+    const cumbre = CUMBRES.filter((c) => scope.includes(c.estado) && c.altura > D.estados[c.estado].max).sort((a, b) => b.altura - a.altura)[0];
     const scopeName = R.sel.size === 0 ? "Venezuela (los 24 estados del Catálogo)" : R.sel.size === 1 ? STATES[scope[0]] : `${R.sel.size} estados`;
     const allSt = Object.keys(D.estados).sort((a, b) => STATES[a].localeCompare(STATES[b], "es"));
     return `
@@ -303,7 +319,7 @@ export function createRelief(ctx) {
       </section>
       <section class="rel-sec">
         <div class="rel-h"><h4>2. Rango altitudinal</h4>${r.full ? "" : `<button type="button" class="link" id="rel-reset">Restablecer</button>`}</div>
-        <p class="rel-bounds">Altitud en ${esc(scopeName)} según el DEM: <b>${fmt(r.b.min)}</b> a <b>${fmt(r.b.max)}</b> m</p>
+        <p class="rel-bounds">Altitud en ${esc(scopeName)}: <b>${fmt(r.b.min)}</b> a <b>${fmt(cumbre ? cumbre.altura : r.b.max)}</b> m</p>
         <div class="dual" id="rel-dual">
           <div class="dual-track"></div><div class="dual-fill" id="rel-fill"></div>
           <input type="range" id="rel-lo" min="${r.b.min}" max="${r.b.max}" step="1" value="${r.lo}" aria-label="Altitud mínima"/>
@@ -317,10 +333,13 @@ export function createRelief(ctx) {
       </section>
       <section class="rel-sec">
         <h4>3. Superficie en el rango</h4>
-        <p class="sentence"><strong>${fmt(Math.round(inKm2))} km²</strong> (${pct(inKm2, totKm2)}) de ${esc(scopeName)} están entre ${fmt(r.lo)} y ${fmt(r.hi)} m.</p>
+        <p class="sentence"><strong>${fmt(Math.round(inKm2))} km²</strong> (${pct(inKm2, totKm2)}) de ${esc(scopeName)} están entre ${fmt(r.lo)} y ${fmt(cumbre && r.hi >= r.b.max ? cumbre.altura : r.hi)} m.</p>
         ${histogramSVG(r)}
         <p class="small muted">Superficie por intervalos de ${RELIEF.chartBin} m; en color, la parte dentro del rango.</p>
-        <p class="small">Punto más alto: <b>${fmt(hiE.e.max)} m</b> (${esc(STATES[hiE.s])}) <button type="button" class="link" data-fly="${hiE.e.max_xy.join(",")}" data-lab="Cota máxima del DEM en ${esc(STATES[hiE.s])}: ${fmt(hiE.e.max)} m">ver</button> · Punto más bajo: <b>${fmt(loE.e.min)} m</b> (${esc(STATES[loE.s])}) <button type="button" class="link" data-fly="${loE.e.min_xy.join(",")}" data-lab="Cota mínima del DEM en ${esc(STATES[loE.s])}: ${fmt(loE.e.min)} m">ver</button></p>
+        <p class="small">Punto más alto: ${cumbre
+          ? `<b>${esc(cumbre.nombre)}, ${fmt(cumbre.altura)} m</b> (${esc(STATES[cumbre.estado])}) <button type="button" class="link" data-fly="${D.estados[cumbre.estado].max_xy.join(",")}" data-lab="${esc(cumbre.nombre)}: ${fmt(cumbre.altura)} m">ver</button>`
+          : `<b>${fmt(hiE.e.max)} m</b> (${esc(STATES[hiE.s])}) <button type="button" class="link" data-fly="${hiE.e.max_xy.join(",")}" data-lab="Cota máxima del modelo en ${esc(STATES[hiE.s])}: ${fmt(hiE.e.max)} m">ver</button>`} · Punto más bajo: <b>${loE.e.min_dem != null ? "nivel del mar (0 m)" : `${fmt(loE.e.min)} m`}</b>${loE.e.min_dem != null ? "" : ` (${esc(STATES[loE.s])})`}</p>
+        ${cumbre ? `<p class="small muted">${esc(cumbre.nombre)}: ${fmt(cumbre.altura)} m según la ${esc(cumbre.fuente)}. El modelo de elevación, con píxeles de 30 m, suaviza las cumbres y da ${fmt(D.estados[cumbre.estado].max)} m; las superficies se calculan con el modelo.</p>` : ""}
         <details class="rel-table" ${rows.length <= 6 ? "open" : ""}><summary>Detalle por estado (${rows.length})</summary>
           <table><thead><tr><th>Estado</th><th>Altitud DEM (m)</th><th>km² en rango</th><th>% del estado</th></tr></thead><tbody>
           ${rows.map((x) => `<tr><td>${esc(STATES[x.s])}</td><td>${fmt(x.e.min)}–${fmt(x.e.max)}</td><td>${fmt(Math.round(x.a))}</td><td>${pct(x.a, x.e.km2)}</td></tr>`).join("")}
@@ -338,7 +357,8 @@ export function createRelief(ctx) {
           <li><b>Resolución usada.</b> ${esc(M.lectura)} (origen: ${fmt(M.resolucion_origen_arcsec)}″).</li>
           <li><b>Estado de cada píxel.</b> ${esc(M.regla_pixel)}; polígonos estatales del explorador (${esc(M.capa_estados)}).</li>
           <li><b>Superficie.</b> Área ${esc(M.area)}; histograma en intervalos de ${fmt(M.bin_m)} m.</li>
-          <li><b>Valores negativos.</b> El SRTM da alturas sobre el geoide EGM96 y tiene ruido de varios metros en costas, manglares y agua; por eso algunos mínimos son menores que 0. No se corrigen.</li>
+          <li><b>Nivel del mar.</b> El SRTM da alturas sobre el geoide EGM96 y tiene ruido de varios metros en costas, manglares y agua, con algunos valores bajo 0 m. Se muestran como 0 m (nivel del mar) y su superficie se suma al primer intervalo.</li>
+          <li><b>Cumbres.</b> Con píxeles de 30 m, el modelo suaviza las cumbres estrechas: la cota más alta del modelo es algo menor que la medida en el terreno, que se muestra cuando está disponible.</li>
           ${R.info ? `<li><b>El mapa es una representación.</b> Los colores salen de teselas remuestreadas por promedio (≈ ${fmt(Math.round(156543 / 2 ** R.info.zmax))} m por píxel al máximo detalle). Las cifras de este panel no se calculan con las teselas sino con el DEM.</li>` : ""}
           <li><b>Generado.</b> ${esc(M.generado)} con <code>scripts/build_relieve.py</code>.</li>
         </ul>
