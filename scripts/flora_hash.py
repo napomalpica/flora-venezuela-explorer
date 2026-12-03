@@ -33,6 +33,7 @@ DERIVADOS = [
     "docs/explorador/data/wcvp.json",
     "docs/explorador/data/areas_gps.json",
     "docs/explorador/data/pdf_citas.json",
+    "docs/explorador/data/descripciones/indice.json",
 ]
 
 

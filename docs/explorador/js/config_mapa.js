@@ -26,15 +26,19 @@ export const BASEMAPS = {
     tiles: [`${ESRI}/World_Topo_Map/MapServer/tile/{z}/{y}/{x}`],
     attribution: "© Esri, HERE, Garmin, OpenStreetMap",
   },
+  // Claro y oscuro: lienzos grises de Esri, sin clave de API (los de CARTO la exigen desde 2026 y
+  // sin ella muestran la marca «API KEY REQUIRED»; decisión del autor, 2026-12-02).
   claro: {
-    label: "Claro", maxzoom: 18,
-    tiles: ["a", "b", "c", "d"].map((s) => `https://${s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png`),
-    attribution: "© OpenStreetMap · © CARTO",
+    label: "Claro", maxzoom: 16,
+    tiles: [`${ESRI}/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}`],
+    labels: [`${ESRI}/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}`],
+    attribution: "© Esri, HERE, Garmin, © OpenStreetMap contributors",
   },
   oscuro: {
-    label: "Oscuro", dark: true, maxzoom: 18,
-    tiles: ["a", "b", "c", "d"].map((s) => `https://${s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png`),
-    attribution: "© OpenStreetMap · © CARTO",
+    label: "Oscuro", dark: true, maxzoom: 16,
+    tiles: [`${ESRI}/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}`],
+    labels: [`${ESRI}/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}`],
+    attribution: "© Esri, HERE, Garmin, © OpenStreetMap contributors",
   },
   osm: {
     label: "OpenStreetMap", maxzoom: 19,

@@ -285,7 +285,7 @@ async function getDescriptions(id) {
 }
 
 const DESC_TYPES = {
-  general: "General", "morphology:general": "Morfología general", "morphology:general:habit": "Hábito", habit: "Hábito",
+  general: "Descripción", "morphology:general": "Morfología general", "morphology:general:habit": "Hábito", habit: "Hábito",
   "morphology:general:indumentum": "Indumento", "morphology:vegetative": "Partes vegetativas", "morphology:vegetative:leaf": "Hojas", leaf: "Hojas",
   "morphology:vegetative:stem": "Tallo", "morphology:reproductive": "Partes reproductivas", "morphology:reproductive:inflorescence": "Inflorescencia",
   inflorescence: "Inflorescencia", "morphology:reproductive:flower": "Flores", flower: "Flores", "morphology:reproductive:fruit": "Frutos", fruit: "Frutos",
@@ -294,22 +294,32 @@ const DESC_TYPES = {
 };
 const safeHtml = (t) => esc(t).replace(/&lt;(\/?)(i|em|b|strong|sub|sup)&gt;/gi, "<$1$2>");
 
+// Descripción de la especie: textos de tratamientos taxonómicos publicados, obtenidos de GBIF
+// (scripts/descargar_descripciones_gbif.py), cada uno con su obra, conjunto de datos, licencia e
+// idioma. El enlace a POWO (y a GBIF) se muestra siempre. POWO no admite descarga automática.
+const IDIOMA = { eng: "inglés", spa: "español", por: "portugués" };
 function descriptionBlock(sp, desc, powoUrl, obras, pdfRefs, pdfc) {
   const parts = [];
+  const gbifUrl = desc?.gbif ? `https://www.gbif.org/species/${encodeURIComponent(desc.gbif)}` : `https://www.gbif.org/species/search?q=${encodeURIComponent(sp.name)}`;
+  parts.push(`<p class="desc-links">Consulta la especie en ${powoUrl ? `<a href="${powoUrl}" target="_blank" rel="noopener">Plants of the World Online (POWO) ↗</a> y en ` : ""}<a href="${gbifUrl}" target="_blank" rel="noopener">GBIF ↗</a>.</p>`);
   if (desc && desc.d.length) {
     const bySrc = new Map();
     for (const it of desc.d) { if (!bySrc.has(it.fuente)) bySrc.set(it.fuente, []); bySrc.get(it.fuente).push(it); }
+    const limpio = (n) => String(n || "").replace(/\s*\(.*$/, "").split(/\s+/).slice(0, 3).join(" ");
     for (const [src, items] of bySrc) {
       const first = items[0];
+      const otroNombre = first.asTaxon && !limpio(first.asTaxon).startsWith(sp.name.replace(/^× /, ""));
+      const idiomas = [...new Set(items.map((it) => IDIOMA[it.idioma]).filter(Boolean))];
       parts.push(`<article class="desc-src">
         <h3>${esc(src)}</h3>
-        ${first.asTaxon && first.fromSynonym ? `<p class="small muted">Descrita bajo el nombre ${esc(first.asTaxon)}.</p>` : ""}
-        <dl class="desc-dl">${items.map((it) => `<dt>${esc(DESC_TYPES[it.tipo] || it.tipo)}</dt><dd>${safeHtml(it.texto)}</dd>`).join("")}</dl>
-        <p class="cite">Fuente: ${esc(src)}${first.license ? ` · Licencia: ${esc(first.license)}` : ""}${first.rightsHolder ? ` · © ${esc(first.rightsHolder)}` : ""}. Obtenido de Plants of the World Online (POWO), Royal Botanic Gardens, Kew${powoUrl ? ` — <a href="${powoUrl}" target="_blank" rel="noopener">ver en POWO ↗</a>` : ""}. Texto en el idioma original de la fuente.</p>
+        ${otroNombre ? `<p class="small muted">Descrita bajo el nombre ${sciName(limpio(first.asTaxon))}.</p>` : ""}
+        <dl class="desc-dl">${items.map((it) => `<dt>${esc(DESC_TYPES[it.tipo] || it.tipo)}</dt><dd lang="${esc((it.idioma || "").slice(0, 2))}">${safeHtml(it.texto)}</dd>`).join("")}</dl>
+        <p class="cite">Fuente: ${esc(src)}${first.dataset && first.dataset !== src ? ` (conjunto de datos «${esc(first.dataset)}»)` : ""}${first.license ? ` · Licencia: ${esc(first.license)}` : ""}. Obtenido de GBIF${first.datasetKey ? ` — <a href="https://www.gbif.org/dataset/${encodeURIComponent(first.datasetKey)}" target="_blank" rel="noopener">ver el conjunto de datos ↗</a>` : ""}.${idiomas.length ? ` Texto original en ${idiomas.join(" y ")}.` : ""}</p>
       </article>`);
     }
+    parts.push(`<p class="small muted">Estas descripciones vienen de monografías y revisiones publicadas, a menudo hechas con plantas de otros países: el hábitat y las medidas pueden no coincidir del todo con las poblaciones venezolanas.</p>`);
   } else {
-    parts.push(`<p class="muted">No hay una descripción morfológica integrada para esta especie.${powoUrl ? ` Puedes consultar su página en <a href="${powoUrl}" target="_blank" rel="noopener">Plants of the World Online ↗</a>.` : ""}</p>`);
+    parts.push(`<p class="muted">No hay una descripción morfológica con licencia abierta en GBIF para esta especie.</p>`);
   }
   // Obras que tratan la especie, con la página del PDF donde aparece
   // Solo obras de tipo monografía, sinopsis, novedad taxonómica o flora: son las que suelen incluir descripciones.
@@ -470,7 +480,7 @@ async function drawMap(sp, matrix) {
   const b = BASEMAPS.claro;
   miniMap = new maplibregl.Map({
     container: el,
-    style: { version: 8, sources: { base: { type: "raster", tiles: b.tiles, tileSize: 256, attribution: b.attribution } }, layers: [{ id: "bg", type: "background", paint: { "background-color": "#e9ece4" } }, { id: "base", type: "raster", source: "base" }] },
+    style: { version: 8, sources: { base: { type: "raster", tiles: b.tiles, tileSize: 256, maxzoom: b.maxzoom || 18, attribution: b.attribution } }, layers: [{ id: "bg", type: "background", paint: { "background-color": "#e9ece4" } }, { id: "base", type: "raster", source: "base" }] },
     bounds: [[-73.5, 0.6], [-59.6, 12.3]], fitBoundsOptions: { padding: 8 }, attributionControl: { compact: true },
   });
   miniMap.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");

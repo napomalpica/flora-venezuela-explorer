@@ -2,6 +2,11 @@
 """
 descargar_descripciones_powo.py
 ===============================
+EN DESUSO (2026-12-02): la API de POWO responde con una comprobación anti-bots de Cloudflare
+(HTTP 403), así que este script no puede descargar nada y no debe intentar saltársela. Las
+descripciones se obtienen ahora de GBIF con scripts/descargar_descripciones_gbif.py, que escribe
+la misma salida (docs/explorador/data/descripciones/). Se conserva como referencia.
+
 Descarga las descripciones morfológicas y de hábitat que Plants of the World
 Online (POWO, Royal Botanic Gardens, Kew) publica para cada especie del portal,
 conservando SIEMPRE la obra de origen de cada texto (Flora do Brasil, Flora de

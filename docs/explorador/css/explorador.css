@@ -636,6 +636,8 @@ body[data-route="mapa"] { overflow: hidden; }
 /* Signo de híbrido con nota (ui.js → sciName) */
 abbr.hib { text-decoration: underline dotted; text-underline-offset: 2px; cursor: help; font-style: normal; }
 
+/* Enlaces a POWO y GBIF en la descripción de la especie */
+.desc-links { margin: 0 0 10px; }
 /* «Fuentes y método»: cifras de cabecera, dibujos y listas */
 .kpis-met { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 14px; max-width: 900px; }
 .kpis-met div { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; }
