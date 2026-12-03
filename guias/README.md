@@ -15,6 +15,8 @@ Procedimientos paso a paso, escritos para que los pueda seguir cualquier persona
 | Carpeta o archivo | Qué contiene | ¿Se edita a mano? |
 |---|---|---|
 | [`README.md`](../README.md) | Presentación del proyecto. | Sí |
+| [`CITATION.cff`](../CITATION.cff) | Cómo citar el proyecto (GitHub lo muestra en *Cite this repository*). | Solo si cambian los autores o el título |
+| `.github/capturas/` | Capturas de la web que muestra el README. | Al rehacer las capturas |
 | `guias/` | Estas guías. | Sí |
 | [`scripts/`](../scripts/README.md) | Programas en Python que generan los datos de la web. Su README explica qué hace cada uno. | Solo para cambiar el método |
 | [`data-curacion/`](../data-curacion/README.md) | Correcciones, equivalencias y decisiones del autor, más los informes de auditoría. Su README dice cuáles se editan y cuáles se generan solos. | Algunos archivos |
