@@ -53,6 +53,13 @@ export const DEFAULT_BASEMAP = Object.keys(BASEMAPS).find((k) => BASEMAPS[k].def
 // superficies salen siempre de stats, nunca de los colores.
 // La cita de la fuente está en config.js → REFS.srtm.
 // ---------------------------------------------------------------------------
+// Cumbres medidas en el terreno, más altas que lo que da el DEM (el SRTM de 30 m suaviza las cumbres
+// estrechas). Se muestran junto a la cota del modelo; las superficies siguen saliendo del DEM.
+export const CUMBRES = [
+  { estado: "ME", nombre: "Pico Bolívar", altura: 4978,
+    fuente: "medición GPS de 2002 del Instituto Geográfico de Venezuela Simón Bolívar (IGVSB)" },
+];
+
 export const RELIEF = {
   stats: "data/relieve_estados.json",
   tileInfo: "data/dem/info.json",
