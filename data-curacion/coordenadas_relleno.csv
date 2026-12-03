@@ -1,0 +1,16 @@
+# Coordenadas de relleno de GBIF (scripts/coordenadas_relleno.py). Generado: no editar.
+# Regla 3: coordenada con >= 100 registros y >= 80% con localidad vacía o que solo nombra el país o un estado.
+# Registros excluidos por motivo: coordenada_repetida_sin_localidad = 3443; localidad_solo_estado = 3605; localidad_solo_pais = 23722
+lat,lon,registros,especies,fraccion_localidad_administrativa,instituciones,localidades
+7.0758,-65.9119,26447,5391,1.0,F (26444); WoRMS Editorial Board (3),Venezuela (25388); (vacía) (1058); Sucre (1)
+7.1224,-66.1696,1395,725,0.999,NHMUK (1394); CJBG (1),(vacía) (1394); Vénézuela - Prope Caracas in monte Avila (1)
+6.3333,-63.5,1252,827,0.999,F (1251); USF (1),"Bolívar (824); (vacía) (427); Tope de cerro Bolivar, cerca de ciudad P (1)"
+3.5,-66.0,1244,840,0.997,F (1240); FTG (1); MSC (1),"Amazonas (873); (vacía) (367); Cerro Sipapo (Paraque), Territorio Amazo (1)"
+8.5,-71.1667,741,414,0.989,F (615); US (113); (sin código) (7),Mérida (555); (vacía) (173); Merida (5)
+10.0,-67.1667,222,163,0.919,F (202); FTG (17); USF (3),Aragua (118); (vacía) (85); VILLA DE CURA/S. JUAN DE LOS MOROS - ARA (1)
+7.8333,-72.0833,212,141,0.991,F (209); (sin código) (3),"Táchira (194); (vacía) (15); Cazadero, Quebrada Cazadero, 16 km NW of (2)"
+10.1667,-69.8333,178,133,0.893,F (156); FTG (13); USF (8),Lara (88); (vacía) (69); Barquisimeto. (5)
+9.4167,-70.5,154,102,0.948,F (146); USF (4); NY (1),Trujillo (118); (vacía) (28); Between Trujillo and Bocono. (3)
+9.0,-64.5,121,99,1.0,F (121),(vacía) (65); Anzoátegui (56)
+10.5667,-64.25,120,96,1.0,F (120),(vacía) (66); Sucre (54)
+8.5,-61.5,109,75,1.0,F (109),Delta Amacuro (108); (vacía) (1)

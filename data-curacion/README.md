@@ -50,6 +50,7 @@ Los archivos son de tres tipos:
 | `siglas_estados_normalizadas.csv` | `build_web_data.py` | Cada sigla de estado que el pipeline reescribió (p. ej. pegadas o con letra repetida). |
 | `auditoria_lista_roja_2020.csv` | `lista_roja_2020.py` | Cruce de cada entrada de la lista roja con el catálogo. |
 | `auditoria_gbif.csv` | `procesar_gbif.py` | Control de calidad de las coordenadas de GBIF. |
+| `coordenadas_relleno.csv` | `procesar_gbif.py` (con `coordenadas_relleno.py`) | Coordenadas de GBIF que son el centro del país o de un estado, y cuántos registros se excluyeron por cada motivo. |
 | `auditoria_fuentes_conservacion.csv` | `build_explorador_data.py` | Nombres de fuentes de conservación que no cruzan con el catálogo. |
 | `auditoria_solapes_formaciones.csv` | `build_explorador_data.py` | Solapes entre polígonos de formaciones vegetales. |
 | `auditoria_catalogo_pdf.csv` | `auditar_catalogo_pdf.py` | Auditoría anterior de la distribución por estado contra el PDF. |

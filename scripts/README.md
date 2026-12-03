@@ -21,6 +21,7 @@ Todos se ejecutan desde la carpeta raíz del proyecto: `python scripts/<nombre>.
 | `procesar_gbif.py` | Lee la descarga de GBIF (`data-fuentes/gbif_venezuela.zip`), filtra la calidad de las coordenadas y asigna estado y franja de altitud a cada registro. |
 | `procesar_pteridoportal.py` | Lo mismo con la descarga Darwin Core de PteridoPortal. |
 | `generar_ocurrencias_gps.py` | Escribe `docs/data/ocurrencias_gps.json`: cada coordenada válida, unida a su especie aceptada. |
+| `coordenadas_relleno.py` | Detecta las coordenadas de relleno de GBIF (centro del país o de un estado asignado a ejemplares sin localidad precisa). Lo usan los cuatro scripts que leen coordenadas de GBIF (`procesar_gbif`, `generar_ocurrencias_gps`, `build_web_data`, `procesar_ecosistemas`), para que el criterio sea uno solo. |
 
 ### 2. Catálogo principal (`flora.json`)
 

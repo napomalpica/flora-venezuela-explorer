@@ -8,8 +8,10 @@ title: "Flora Vascular de Venezuela: explorador botánico y geoespacial"
 type: software
 authors:
   - given-names: Napoleón Hely
-    family-names: Malpica Salazar
+    family-names: Malpica
 repository-code: "https://github.com/napomalpica/flora-venezuela-explorer"
+url: "https://github.com/napomalpica/flora-venezuela-explorer"
+date-released: 2026-12-03
 abstract: >-
   Plataforma web para consultar qué plantas vasculares hay en Venezuela, dónde se han
   registrado y con qué evidencia. Reconcilia la taxonomía de las fuentes con la World

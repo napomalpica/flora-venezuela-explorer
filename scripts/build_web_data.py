@@ -33,7 +33,7 @@ Reglas científicas y de curación:
      registros reales (incluyendo cruce espacial punto-en-polígono confirmado por GPS);
      si faltan, quedan vacíos (`[]` / `null`). Se excluyen sp., cf. y aff.
 
-Desarrollado por Napoleón Hely Malpica Salazar
+Desarrollado por Napoleón H. Malpica
 """
 
 import os
@@ -466,6 +466,7 @@ def construir_trazabilidad_lr(acc_name, lr_entries):
 # Territorio venezolano en las áreas TDWG de la WCVP (VEN + VNA): ver scripts/territorio.py
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from territorio import AREAS_VENEZUELA  # noqa: E402
+import coordenadas_relleno  # noqa: E402  (centro del país o de un estado: no es un punto GPS)
 
 
 class WCVPBackbone:
@@ -1391,7 +1392,8 @@ def enriquecer_estados_por_gps(validas_por_acc_id, backbone, overrides):
     occ_por_acc_id = defaultdict(set)
     fuentes_gps_por_acc_id = defaultdict(set)
 
-    def registrar_punto(raw_sci, raw_sp, raw_qual, lon_s, lat_s, unc_s, occ_status, fuente_tag, stat_key):
+    def registrar_punto(raw_sci, raw_sp, raw_qual, lon_s, lat_s, unc_s, occ_status, fuente_tag, stat_key,
+                        fila=None, relleno=None):
         if occ_status and str(occ_status).strip().upper() == "ABSENT":
             return
         if not lon_s or not lat_s:
@@ -1408,6 +1410,10 @@ def enriquecer_estados_por_gps(validas_por_acc_id, backbone, overrides):
         except ValueError:
             return
         if not (-74.0 <= lon <= -59.5 and 0.4 <= lat <= 12.6):
+            return
+        # Coordenada de relleno de GBIF (centro del país o de un estado): no es un lugar de colecta
+        if relleno is not None and coordenadas_relleno.motivo(fila, lat, lon, relleno):
+            resumen["gbif_coordenadas_relleno"] = resumen.get("gbif_coordenadas_relleno", 0) + 1
             return
 
         acc_id = resolver_acc_id_valido(raw_sci, raw_sp, raw_qual)
@@ -1426,6 +1432,7 @@ def enriquecer_estados_por_gps(validas_por_acc_id, backbone, overrides):
             member = _elegir_miembro_ocurrencias(zf)
             if member:
                 print(f"  Leyendo coordenadas GBIF: {os.path.basename(GBIF_ZIP_PATH)} -> {member}")
+                relleno_gbif = coordenadas_relleno.detectar_coordenadas(GBIF_ZIP_PATH, member)
                 with zf.open(member) as fh:
                     sample = fh.read(4096).decode("utf-8", errors="replace")
                     first_line = sample.splitlines()[0] if sample else ""
@@ -1447,6 +1454,8 @@ def enriquecer_estados_por_gps(validas_por_acc_id, backbone, overrides):
                             row.get("occurrenceStatus"),
                             "GBIF (GPS)",
                             "gbif_pts",
+                            row,
+                            relleno_gbif,
                         )
 
     # 2. PteridoPortal (SymbOutput_*.zip)

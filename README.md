@@ -47,8 +47,8 @@ Este proyecto:
 | Evidencia | Qué significa |
 |---|---|
 | Nuevo Catálogo | El estado figura en la distribución publicada por Hokche et al. (2008). |
-| GPS · GBIF / GPS · PteridoPortal | Hay registros con coordenadas que caen dentro del área (cruce punto-en-polígono). |
-| Herbario GBIF / Herbario Pterido | El estado aparece escrito en la etiqueta del ejemplar, sin coordenada validada. |
+| GPS · GBIF / GPS · PteridoPortal | Hay registros con coordenadas que caen dentro del área (cruce punto-en-polígono). No cuentan las coordenadas de relleno: el centro del país o de un estado asignado a ejemplares sin localidad precisa. |
+| Herbario GBIF / Herbario Pterido | GBIF: el estado donde cae la coordenada del ejemplar, tras filtrar su incertidumbre. PteridoPortal: el estado escrito en la etiqueta. |
 | Bibliografía regional / local / territorial | La especie está citada en un inventario florístico cuya área de estudio coincide con la zona. |
 | Libro Rojo de los Ecosistemas | La especie aparece nombrada al describir la formación vegetal analizada (Huber & Oliveira-Miranda 2010; Oliveira-Miranda et al. 2010). |
 | Revisión taxonómica | Citada en una revisión nacional para un estado del área (desactivada por defecto). |
@@ -131,19 +131,35 @@ Los archivos originales de terceros (descargas de WCVP, GBIF, UICN, PteridoPorta
 
 ## Tecnologías
 
-**Datos:** Python · pandas · NumPy · Shapely · GeoPandas · PyMuPDF
-**Web:** JavaScript (módulos ES) · HTML · CSS · MapLibre GL JS · Turf.js · JSZip · shpjs
-**Publicación:** Cloudflare Pages (sitio estático)
+- **SIG:** QGIS, para preparar el modelo de elevación (SRTM) y las capas vectoriales (estados, unidades de paisaje, formaciones vegetales, áreas protegidas y cuencas); rasterio y pyproj para el relieve en Python.
+- **Datos:** Python · pandas · NumPy · SciPy · Shapely · GeoPandas · PyMuPDF · Pillow
+- **Web:** JavaScript (módulos ES) · HTML · CSS · MapLibre GL JS · Turf.js · JSZip · shpjs
+- **Publicación:** Cloudflare Pages (sitio estático)
 
 ## Autor
 
-**Napoleón Hely Malpica Salazar** · [napomalpica@gmail.com](mailto:napomalpica@gmail.com)
+**Napoleón H. Malpica** · [napomalpica@gmail.com](mailto:napomalpica@gmail.com)
 
 Comentarios, correcciones y nuevas fuentes son bienvenidos.
 
 ## Cómo citar
 
-Si usas este trabajo, cítalo con los datos de [`CITATION.cff`](CITATION.cff) (GitHub los muestra en el botón *Cite this repository*), y cita también las fuentes originales de cada dato, que la web indica en cada ficha y en *Fuentes y método*.
+> Malpica, N. H. (2026). *Flora Vascular de Venezuela: explorador botánico y geoespacial* [Software y base de datos]. https://github.com/napomalpica/flora-venezuela-explorer
+
+Añade la fecha de consulta, porque los datos se actualizan. En BibTeX:
+
+```bibtex
+@software{malpica_flora_venezuela_2026,
+  author = {Malpica, Napoleón Hely},
+  title  = {Flora Vascular de Venezuela: explorador botánico y geoespacial},
+  year   = {2026},
+  url    = {https://github.com/napomalpica/flora-venezuela-explorer}
+}
+```
+
+GitHub ofrece la misma cita, en APA y en BibTeX, en el botón *Cite this repository* (sale de [`CITATION.cff`](CITATION.cff)).
+
+Si usas un dato concreto (una distribución, una categoría de amenaza, un registro), cita además la obra o la base de datos de la que procede: la web la indica en cada ficha y en *Fuentes y método*.
 
 ## Licencia
 
