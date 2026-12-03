@@ -39,7 +39,7 @@ Reglas metodológicas
 Uso
 ---
     pip install rasterio
-    python scripts/build_relieve.py --dem "RUTA/ModelodeElevacion_SRTM_WGS84.tif"
+    python scripts/build_relieve.py --dem "RUTA/ModelodeElevacion_SRTM_interp_WGS84.tif"
 
     Opciones útiles:
       --stats-overview N   lee las estadísticas desde la pirámide N (0 = ×2, 1 = ×4...).
@@ -77,7 +77,7 @@ import build_explorador_data as bed  # noqa: E402  (misma definición de estados
 
 ROOT = bed.ROOT
 OUT = bed.OUT
-DEFAULT_DEM = ROOT / "data-fuentes" / "gis" / "dem" / "ModelodeElevacion_SRTM_WGS84.tif"
+DEFAULT_DEM = ROOT / "data-fuentes" / "gis" / "dem" / "ModelodeElevacion_SRTM_interp_WGS84" / "ModelodeElevacion_SRTM_interp_WGS84.tif"
 
 BIN = 10                 # m, resolución del histograma
 ELEV_FLOOR = -500        # m, límite inferior admitido (por debajo = error del DEM)
@@ -88,7 +88,8 @@ TILE = 256
 STRIP_ROWS = 1024
 
 DEM_CITA = ("U.S. Geological Survey (USGS). 2014. Modelo digital de elevación de Venezuela de la misión SRTM "
-            "(febrero de 2000), 1 arcosegundo (≈30 m). Capa ModelodeElevacion_SRTM_WGS84, Geoportal de Provita.")
+            "(febrero de 2000), 1 arcosegundo (≈30 m). Capa ModelodeElevacion_SRTM_interp_WGS84, Geoportal de Provita: "
+            "las áreas sin dato del radar se rellenaron por interpolación (gdal_fillnodata.py -md 200).")
 # Debe coincidir con REFS.srtm.completa en docs/explorador/js/config.js (crédito de los metadatos: «USGS 2014»).
 
 log = bed.log
