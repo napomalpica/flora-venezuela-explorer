@@ -823,10 +823,34 @@ def altitude_bands():
     return out
 
 
+PAISAJE_SIMPLIFY_TOL = 0.004   # grados (~440 m): capa solo para dibujar y elegir la unidad
+
+
+def build_paisajes(bandas):
+    """Capa de unidades de paisaje (Huber & Oliveira-Miranda 2010): las bandas de altitud de cada
+    unidad unidas en un solo polígono, con su región (Costas e islas, Llanuras bajas, Colinas,
+    Montañas). Solo para dibujar y elegir la unidad en el mapa: los cálculos usan celdas.json."""
+    from shapely.ops import unary_union
+    por_unidad, region = defaultdict(list), {}
+    for props, g in bandas:
+        if props.get("u"):
+            por_unidad[props["u"]].append(g)
+            region[props["u"]] = props.get("r") or ""
+    feats = []
+    for u in sorted(por_unidad):
+        g = unary_union(por_unidad[u]).simplify(PAISAJE_SIMPLIFY_TOL, preserve_topology=True)
+        if not g.is_empty:
+            feats.append({"type": "Feature", "properties": {"unidad": u, "region": region[u]}, "geometry": round_coords(mapping(g))})
+    dump_json({"type": "FeatureCollection", "features": feats}, OUT / "paisajes.geojson")
+    log(f"   unidades de paisaje: {len(feats)}")
+
+
 def build_altitude_layer():
     log("5) Capa de bandas altitudinales por estado y unidad de paisaje...")
     feats = []
-    for props, g in altitude_bands():
+    bandas = list(altitude_bands())
+    build_paisajes(bandas)
+    for props, g in bandas:
         g = g.simplify(ALT_SIMPLIFY_TOL, preserve_topology=True)
         if g.is_empty:
             continue

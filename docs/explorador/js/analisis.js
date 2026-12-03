@@ -251,6 +251,7 @@ async function layerGeo(tipo) {
 
 // Tipos de territorio que se pueden elegir (y combinar) en el analizador.
 export const TERRITORY_TYPES = {
+  pais: { label: "País", plural: "País" },
   estado: { label: "Estado", plural: "Estados" },
   up: { label: "Unidad de paisaje", plural: "Unidades de paisaje" },
   formacion: { label: "Formación vegetal", plural: "Formaciones vegetales" },
@@ -265,6 +266,7 @@ export async function territoryCatalog(STATES) {
   const [anp, cu] = await Promise.all([layerGeo("anp"), layerGeo("cuencas")]);
   const km2 = (ids) => ids.reduce((a, i) => a + C.celdas[i][5], 0) / 1e6;
   const out = [];
+  out.push({ tipo: "pais", id: "VE", nombre: "Venezuela (todo el país)", sub: "útil con un recorte de altitud o de formación" });
   for (const [s, nm] of Object.entries(STATES)) out.push({ tipo: "estado", id: s, nombre: nm });
   for (const [u, ids] of byUp) if (u) out.push({ tipo: "up", id: u, nombre: u, sub: `${Math.round(km2(ids)).toLocaleString("es-VE")} km²` });
   C.formaciones.forEach((n, i) => out.push({ tipo: "formacion", id: String(i), nombre: n }));
@@ -340,7 +342,10 @@ async function collectCells(items, onProgress = () => {}) {
   const display = [];
   let perimKm = null, outsideM2 = 0;   // superficie de territorios parciales fuera de la capa de estados
   for (const [k, it] of items.entries()) {
-    if (it.tipo === "estado") {
+    if (it.tipo === "pais") {   // todo el país: todas las celdas, dibujado con los estados
+      C.celdas.forEach((_, i) => addWhole(i));
+      for (const f of (await layerGeo("estado")).features) display.push(f);
+    } else if (it.tipo === "estado") {
       (byState.get(it.id) || []).forEach(addWhole);
       const f = (await layerGeo("estado")).features.find((x) => x.properties.id === it.id);
       if (f) display.push(f);
