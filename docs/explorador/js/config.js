@@ -464,7 +464,7 @@ export const LAYERS = [
 
 // Mapas base y relieve: definidos en config_mapa.js (módulo propio para que la
 // configuración cartográfica crezca sin tocar este archivo).
-export { BASEMAPS, DEFAULT_BASEMAP, RELIEF } from "./config_mapa.js";
+export { BASEMAPS, DEFAULT_BASEMAP, RELIEF, CUMBRES } from "./config_mapa.js";
 
 // ---------------------------------------------------------------------------
 // Categorías de conservación
