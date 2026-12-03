@@ -111,7 +111,7 @@ export const REFS = {
   srtm: {
     nombre: "Modelo digital de elevación SRTM (1″)",
     corta: "USGS (2014)",
-    completa: "U.S. Geological Survey (USGS). (2014). Modelo digital de elevación de Venezuela de la misión SRTM (febrero de 2000), 1 arcosegundo (≈30 m). Capa ModelodeElevacion_SRTM_WGS84, Geoportal de Provita.",
+    completa: "U.S. Geological Survey (USGS). (2014). Modelo digital de elevación de Venezuela de la misión de topografía por radar del transbordador espacial (Shuttle Radar Topography Mission, SRTM), febrero de 2000, resolución de 1 arcosegundo (≈30 m). Centro de Observación y Ciencia de los Recursos Terrestres (EROS), USGS: https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-shuttle-radar-topography-mission-srtm-1-arc. Distribuido por el Geoportal de Provita (capa ModelodeElevacion_SRTM_WGS84).",
   },
   provitaEstados: {
     nombre: "Límites estatales y modelo digital de elevación",
@@ -379,6 +379,15 @@ export const GRUPOS_FORMACION = [
 // Paleta para fuentes nacionales (meta.fuentes de flora.json). Se asigna por
 // nombre; las fuentes nuevas que aparezcan en los datos reciben un color de la
 // paleta de reserva, sin tocar código.
+// Colores de las regiones de paisaje (capa «Unidades de paisaje»), en el orden de la clasificación
+// de Huber & Oliveira-Miranda (2010): A costas e islas, B llanuras bajas, C colinas, D montañas.
+export const REGIONES_PAISAJE = [
+  ["Costas e Islas", "Costas e islas", "#efd94f"],
+  ["Llanuras bajas", "Llanuras bajas", "#8fd17a"],
+  ["Colinas", "Colinas", "#dcc39a"],
+  ["Montañas", "Montañas", "#8aa6c4"],
+];
+
 export const NATIONAL_SOURCE_COLORS = {
   "Nuevo Catálogo (2008)": "#2f6fb5",
   "WCVP / POWO (Kew)": "#4b4b4b",
@@ -422,6 +431,13 @@ export const LAYERS = [
     path: PORTAL + "Altura_ecosistemas_estados_web.geojson", nameProp: "ecosistema",
     citation: "Mapa: Huber & Oliveira-Miranda (2010). Categoría de riesgo: Oliveira-Miranda et al. (2010). Ambos en Rodríguez et al. (eds., 2010), Libro Rojo de los Ecosistemas Terrestres de Venezuela.",
     info: "Las 20 formaciones vegetales naturales de Venezuela. El color indica su riesgo de desaparecer a escala nacional según el Libro Rojo. Haz clic en una para ver su descripción, altitud y plantas.",
+  },
+  {
+    id: "paisajes", group: "ecosistemas", areaType: "paisajes", selectable: true, defaultOn: false,
+    label: "Unidades de paisaje",
+    path: "data/paisajes.geojson", nameProp: "unidad",
+    citation: "Huber & Oliveira-Miranda (2010), Unidades de paisaje de Venezuela 2010 (pp. 54–85), en Rodríguez et al. (eds., 2010), Libro Rojo de los Ecosistemas Terrestres de Venezuela; capa del Geoportal de Provita.",
+    info: "Clasificación de los paisajes vegetales de Venezuela en regiones (costas e islas, llanuras bajas, colinas y montañas) y subregiones. El color indica la región. Haz clic en una unidad para analizar sus plantas.",
   },
   {
     id: "anp", group: "conservacion", areaType: "anp", selectable: true, defaultOn: false,

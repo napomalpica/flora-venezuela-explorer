@@ -184,7 +184,9 @@ export function createAnalyzer(ctx) {
       const all = (await selectionSummary(sel.items)).formaciones;
       const kept = zona.formaciones ? new Set(zona.formaciones) : null;
       const formFuera = kept ? all.filter((f) => !kept.has(f.idx)).map((f) => f.name) : [];
-      const area = { type: "custom", id: "custom", name: zoneName(zona.items), formFuera, source: "zona", note: notes.join(" "), geom: report.feature, report, zona: { ...zona, items: [...zona.items] }, opts: { disabledWorks: revs, includeNoAlt: S.includeNoAlt || false } };
+      // El nombre lleva el recorte de altitud, si lo hay («Venezuela · 2.000–3.000 m»)
+      const altNom = zona.alt ? ` · ${fmt(zona.alt[0] ?? 0)}–${zona.alt[1] == null ? "más" : fmt(zona.alt[1])} m` : "";
+      const area = { type: "custom", id: "custom", name: zoneName(zona.items) + altNom, formFuera, source: "zona", note: notes.join(" "), geom: report.feature, report, zona: { ...zona, items: [...zona.items] }, opts: { disabledWorks: revs, includeNoAlt: S.includeNoAlt || false } };
       await ctx.selectArea(area);
     } catch (err) {
       console.error(err);
@@ -209,6 +211,7 @@ export function createAnalyzer(ctx) {
     else if (area.type === "anp") it = { tipo: "anp", id: String(area.id), nombre: area.name, envolvente: area.props?.poligonal === "area envolvente" };
     else if (area.type === "cuencas") it = { tipo: "cuencas", id: String(area.id), nombre: `Cuenca ${area.name}` };
     else if (area.type === "ecosistemas") { const k = C.formaciones.indexOf(area.name); if (k >= 0) it = { tipo: "formacion", id: String(k), nombre: area.name }; }
+    else if (area.type === "paisajes") it = { tipo: "up", id: area.props?.unidad || area.name, nombre: (area.props?.unidad || area.name).replace(/\u00ad/g, "") };
     if (!it && area.geom) {
       try { it = { tipo: "poligono", id: `capa${area.type}${area.id}`, nombre: area.name, geom: normalizeUpload({ type: "Feature", properties: {}, geometry: area.geom }).feature }; } catch (err) { toast(err.message); return; }
     }
@@ -234,7 +237,7 @@ export function createAnalyzer(ctx) {
   }
 
   // ---------------------------------------------------------------- menú
-  const TIPO_ICON = { estado: "🗺️", up: "⛰️", formacion: "🌿", anp: "🛡️", cuencas: "💧", poligono: "✏️" };
+  const TIPO_ICON = { pais: "🇻🇪", estado: "🗺️", up: "⛰️", formacion: "🌿", anp: "🛡️", cuencas: "💧", poligono: "✏️" };
   async function menuHTML() {
     catalog = catalog || await territoryCatalog(STATES);
     const z = draft();
@@ -545,5 +548,7 @@ export function createAnalyzer(ctx) {
     return widget("Indicadores del área", cards) + widget("Lectura e interpretación", `<div class="narrative">${parts.join("")}</div>`);
   }
 
-  return { kpiNarrative, ensureLayers, showSelection, onDrawClick, onDrawDblClick, onZoneClick, menuHTML, bindMenu, reportWidgets, bindReport, runFromLayerArea, runFromQuery, zoneQuery, isDrawing: () => draw.active };
+  // Zona dada desde fuera (p. ej. el menú Relieve: estados o todo el país + rango de altitud)
+  function runZona(zona) { S.zona = { items: zona.items, alt: zona.alt || null, formaciones: zona.formaciones || null }; return run(S.zona); }
+  return { kpiNarrative, ensureLayers, showSelection, onDrawClick, onDrawDblClick, onZoneClick, menuHTML, bindMenu, reportWidgets, bindReport, runFromLayerArea, runFromQuery, runZona, zoneQuery, isDrawing: () => draw.active };
 }
