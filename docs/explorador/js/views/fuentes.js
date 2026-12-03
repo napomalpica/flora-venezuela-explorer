@@ -161,7 +161,7 @@ export async function render(root) {
 
     <section id="codigo"><h2>11. Código abierto y cómo citar</h2>
       <p>El código y los datos curados del explorador están en GitHub: <a href="${REPO}" target="_blank" rel="noopener">${REPO.replace("https://", "")} ↗</a>. Allí se puede ver cómo se calcula cada cifra, rehacer los datos desde las fuentes originales y proponer correcciones. Las decisiones de curación (correcciones del Catálogo con su página, equivalencias de nombres, altitudes de obras y formaciones) están en tablas abiertas, cada una con su justificación.</p>
-      <p>Los datos de terceros (WCVP, GBIF, PteridoPortal, UICN, mapas) no se redistribuyen: se descargan de sus fuentes oficiales y conservan sus propias licencias.</p>
+      <p>Los archivos de datos de esta web incluyen datos procesados de terceros (WCVP, GBIF, PteridoPortal, Lista Roja de la UICN, mapas del Geoportal de Provita y obras publicadas). Cada fuente conserva su licencia y sus condiciones de uso, y debe citarse como se indica en esta página. El código del proyecto tiene licencia MIT y la curación del autor, CC BY 4.0.</p>
       <p><b>Cómo citar.</b> Cada ficha de especie trae su cita sugerida, con la fecha de consulta. Al usar un dato concreto, cita también la fuente original que se indica junto a él.</p>
     </section>
   </div>`;

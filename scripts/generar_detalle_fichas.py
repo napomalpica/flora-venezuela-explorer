@@ -3,7 +3,7 @@
 Genera docs/data/fichas_detalle.json para enriquecer las fichas del Dossier Taxonómico
 de forma 100 % verificable (sin inventar datos) y vectorizada con Shapely 2:
   1. Cruza las ~192.000 localidades GPS reales (docs/data/ocurrencias_gps.json) con:
-     - docs/data/Altura_UP_estados.geojson -> Unidades de Paisaje y Estados confirmados por GPS.
+     - data-fuentes/gis/Altura_UP_estados.geojson -> Unidades de Paisaje y Estados confirmados por GPS.
      - docs/data/ecosistemas_lre2010.geojson o Altura_ecosistemas_estados_web.geojson
        -> Ecosistemas del Libro Rojo de los Ecosistemas Terrestres (Rodríguez et al., 2010)
           confirmados por GPS (ecos_gps).
@@ -558,8 +558,7 @@ def main():
             pts_geoms = [Point(lon, lat) for lat, lon in coords_list]
 
             up_path, up_gj = load_first_geojson([
-                DATA_DIR / "Altura_UP_estados.geojson",
-                DATA_DIR / "Altura_UP_estados.json",
+                ROOT / "data-fuentes" / "gis" / "Altura_UP_estados.geojson",
             ])
             if up_gj:
                 t_up = time.time()

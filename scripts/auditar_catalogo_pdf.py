@@ -100,7 +100,7 @@ def main():
                               "detalle": f"PDF {next(iter(falta))} -> base {next(iter(sobra))}"})
 
     # Inconsistencia interna del Catálogo: DE a altitudes imposibles para las islas
-    gj = json.loads((ROOT / "docs" / "data" / "Altura_UP_estados.geojson").read_text(encoding="utf-8"))
+    gj = json.loads((ROOT / "data-fuentes" / "gis" / "Altura_UP_estados.geojson").read_text(encoding="utf-8"))
     has_zero = any(ft["properties"].get("DN") == 0 for ft in gj["features"])
     dn_de = [ft["properties"]["DN"] for ft in gj["features"]
              if "Dependencias" in (ft["properties"].get("name") or "")]

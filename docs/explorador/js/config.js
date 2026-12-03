@@ -304,7 +304,7 @@ export const EVIDENCE = [
   {
     key: "rev", short: "Revisión taxonómica", label: "Revisión taxonómica nacional en un estado cubierto por completo (opcional)",
     color: "#b07aa1", method: "Revisión con especímenes en un estado cubierto ≥ 98 % por el área",
-    desc: "Especie tratada en una revisión taxonómica de alcance nacional que la cita en un estado que el área cubre por completo. Desactivada por defecto, como en el portal original.",
+    desc: "Especie tratada en una revisión taxonómica de alcance nacional que la cita en un estado que el área cubre por completo. Desactivada por defecto.",
     scopes: ["custom"], presence: "area", works: true,
   },
   {

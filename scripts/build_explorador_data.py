@@ -10,7 +10,7 @@ Salidas
 -------
 1. estados.geojson
    Límites estatales obtenidos por disolución (unión) de
-   docs/data/Altura_UP_estados.geojson por sigla del Catálogo, resuelta por NOMBRE
+   data-fuentes/gis/Altura_UP_estados.geojson por sigla del Catálogo, resuelta por NOMBRE
    (DF = Distrito Capital + La Guaira; DE = Dependencias Federales).
    Simplificados (tolerancia 0.003°) solo para visualización.
 
@@ -105,6 +105,8 @@ except ImportError:  # pragma: no cover
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "docs" / "data"
+# Capa de estados × unidades de paisaje × altitud (Geoportal de Provita): fuente local, no se publica
+ALTURA_UP = ROOT / "data-fuentes" / "gis" / "Altura_UP_estados.geojson"
 CUR = ROOT / "data-curacion"
 OUT = ROOT / "docs" / "explorador" / "data"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -201,7 +203,7 @@ def dissolve_states(verbose: bool = True):
     los conteos por estado y las altitudes por estado parten del mismo polígono.
     Devuelve ({sigla: geometría shapely}, {sigla: nombre}, {sigla: [componentes]}).
     """
-    gj = load_json(DATA / "Altura_UP_estados.geojson")
+    gj = load_json(ALTURA_UP)
     parts = defaultdict(list)
     comps = defaultdict(set)
     for ft in gj["features"]:
@@ -802,7 +804,7 @@ def short_up(s: str) -> str:
 def altitude_bands():
     """Bandas de Altura_UP_estados.geojson como [(propiedades, geometría a resolución completa)].
     Propiedades: s (sigla), a0/a1 (m), u (unidad de paisaje), r (región)."""
-    gj = load_json(DATA / "Altura_UP_estados.geojson")
+    gj = load_json(ALTURA_UP)
     has_zero = any((f["properties"].get("DN") == 0) for f in gj["features"])
     out = []
     for ft in gj["features"]:

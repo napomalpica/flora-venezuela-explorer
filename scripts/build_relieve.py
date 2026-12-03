@@ -433,7 +433,7 @@ def main():
             # exacta solo si se leyó a la resolución nativa del SRTM (1″), sin pirámides
             "exacta": lvl is None and abs(res - base_res) < 1e-6 and base_res <= 1.0001,
             "regla_pixel": "centro del píxel dentro del polígono estatal",
-            "capa_estados": "docs/data/Altura_UP_estados.geojson disuelto por sigla (build_explorador_data.dissolve_states)",
+            "capa_estados": "data-fuentes/gis/Altura_UP_estados.geojson disuelto por sigla (build_explorador_data.dissolve_states)",
             "area": "elipsoidal WGS84 por celda",
             "bin_m": BIN,
             "histograma": "h[i] = km² con elevación en [h0 + i·bin_m, h0 + (i+1)·bin_m) m; elevaciones enteras",

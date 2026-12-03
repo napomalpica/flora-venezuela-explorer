@@ -3,7 +3,7 @@
 // Se reexporta desde config.js, así que las vistas pueden importar de cualquiera.
 // =============================================================================
 
-// Mapas base (mismos servicios que el portal anterior, docs/js/map.js).
+// Mapas base.
 //  labels: capa opcional de nombres y límites que se dibuja ENCIMA de las capas
 //          temáticas (así los países vecinos y las ciudades siguen visibles).
 //  dark  : fondo oscuro (la interfaz ajusta contrastes).
