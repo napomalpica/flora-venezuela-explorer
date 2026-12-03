@@ -3,10 +3,10 @@
 //   carril de grupos | menú de capas/filtros | mapa | leyenda | panel de análisis
 // =============================================================================
 import { LAYERS, LAYER_GROUPS, BASEMAPS, DEFAULT_BASEMAP, STATES, CONS, CONS_ORDER, BIO_COLORS, EVIDENCE, PAGE_SIZE, WORK_KEYS, DEFAULT_EV_KEYS, CHOR_DEFAULT_KEYS, REGIONES_PAISAJE, iucnDownloadDate, consLabel, consInk, csvCons, refName, refCite, refParen, REFS } from "../config.js";
-import { DB, loadJSON, getEvidence, getGpsPoints, getEcoFlora, getObras, applyFilters, facetPools, FILTER_DEFAULTS, filtersActive, norm, multi, toggleValue, matchOne } from "../store.js";
+import { DB, loadJSON, getEvidence, getGpsPoints, getEcoFlora, getObras, applyFilters, facetPools, FILTER_DEFAULTS, filtersActive, norm, multi, toggleValue, matchOne, taxonHref } from "../store.js";
 import { resolveArea, countEvidence, evidenceDef, matchEvidence, orderedKeys, presenceClass } from "../evidence.js";
 import { setQuery } from "../nav.js";
-import { $, $$, esc, fmt, pct, h, sciName, consBadge, evBadge, barList, stackBar, widget, pager, downloadCSV, slug, toast, ICONS, loadVendor, mqPhone, mapTouchOptions } from "../ui.js";
+import { $, $$, esc, fmt, pct, h, sciName, sciAuth, consBadge, evBadge, barList, stackBar, widget, pager, downloadCSV, slug, toast, ICONS, loadVendor, mqPhone, mapTouchOptions } from "../ui.js";
 import { createAnalyzer } from "./mapa_analisis.js";
 import { perfilTerritorio } from "../analisis.js";
 import { perfilHTML } from "../perfil.js";
@@ -1037,7 +1037,7 @@ function speciesList(sel) {
     <p class="muted small">${fmt(rows.length)} especies${S.listQ || S.altLo !== "" || S.altHi !== "" || S.ecoSel.size ? " (con filtros del listado)" : ""}.</p>
     <ol class="sp-list">${slice.map(({ sp, r }) => `
       <li>
-        <div class="sp-main"><a href="#/taxon/${sp.id}">${sciName(sp.name)}</a> <span class="fam">${esc(sp.family)}</span></div>
+        <div class="sp-main"><a href="${taxonHref(sp)}">${sciAuth(sp.name, sp.author)}</a> <span class="fam">${esc(sp.family)}</span></div>
         <div class="sp-meta">${sp.bio === 0 ? '<span class="pill pill-end">Endémica</span>' : sp.bio >= 2 ? `<span class="pill pill-intro">${esc(DB.meta.bio_statuses[sp.bio].split(" /")[0])}</span>` : ""}${sp.lr !== "NE" ? consBadge(sp.lr, `${refName("libroRojo")}`) : ""}${sp.iu !== "NE" ? consBadge(sp.iu, "UICN") : ""}</div>
         <div class="sp-ev">${evBadges(r)}</div>
         <div class="sp-extra">Altitud: ${sp.altMin == null && sp.altMax == null ? "sin datos" : `${fmt(sp.altMin ?? sp.altMax)}–${fmt(sp.altMax ?? sp.altMin)} m`} · Fuentes: ${sp.src.map((i) => esc(DB.meta.fuentes[i])).join(", ")} · LR: ${esc(sp.lr)} / UICN: ${esc(sp.iu)}</div>
@@ -1062,9 +1062,9 @@ function exportCSV(sel) {
   const rows = speciesRows(sel);
   const present = orderedKeys(new Set(rows.flatMap(({ r }) => [...r.keys])));
   const workCols = present.filter((k) => WORK_KEYS.includes(k));
-  const header = ["id", "nombre_aceptado", "familia", "genero", "estatus_biogeografico", "libro_rojo_2020", "uicn", "alt_min_m", "alt_max_m", "fuentes_nacionales", "powo_id", "n_evidencias", ...present.map((k) => `ev_${k}`), "registros_gps_gbif", "registros_gps_pterido", ...workCols.map((k) => `obras_${k}`)];
+  const header = ["id", "nombre_aceptado", "autor_wcvp", "familia", "genero", "estatus_biogeografico", "libro_rojo_2020", "uicn", "alt_min_m", "alt_max_m", "fuentes_nacionales", "powo_id", "n_evidencias", ...present.map((k) => `ev_${k}`), "registros_gps_gbif", "registros_gps_pterido", ...workCols.map((k) => `obras_${k}`)];
   const out = rows.map(({ sp, r }) => [
-    sp.id, sp.name, sp.family, sp.genus, DB.meta.bio_statuses[sp.bio], csvCons(sp.lr), csvCons(sp.iu), sp.altMin ?? "", sp.altMax ?? "", sp.src.map((i) => DB.meta.fuentes[i]).join(" | "), sp.powoId, r.keys.size,
+    sp.id, sp.name, sp.author, sp.family, sp.genus, DB.meta.bio_statuses[sp.bio], csvCons(sp.lr), csvCons(sp.iu), sp.altMin ?? "", sp.altMax ?? "", sp.src.map((i) => DB.meta.fuentes[i]).join(" | "), sp.powoId, r.keys.size,
     ...present.map((k) => (r.keys.has(k) ? 1 : 0)), r.n.gg || 0, r.n.gp || 0,
     ...workCols.map((k) => (r.obrasBy?.[k] || []).map((o) => S.obras.get(o)?.cita_completa || o).join(" | ")),
   ]);

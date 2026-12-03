@@ -16,13 +16,13 @@ Lector ESTRUCTURAL del PDF del Nuevo Catálogo de la Flora Vascular de Venezuela
 
 Para cada entrada aceptada devuelve: nombre, familia, página impresa, texto literal,
 estados (siglas firmes), dudosos (siglas con «?» o precedidas de «probablemente»), altitud mínima y máxima (m) y si el
-Catálogo la da como «Endémica». Aparte, los nombres de «Sinónimos y nombres excluidos»
+Catálogo la da como «Endémica», y el autor y la publicación del nombre tal como los imprime. Aparte, los nombres de «Sinónimos y nombres excluidos»
 con su texto literal (p. ej. «= Aloe vera», «cultivada», «registro dudoso (VEN)»).
 
 No interpreta nada más: si el Catálogo no imprime estados o altitud, quedan vacíos.
 
 Uso:
-  python scripts/leer_catalogo_pdf.py <catalogo.pdf> <salida.json> [--endemicas data-curacion/catalogo_2008_endemicas.csv] [--generos data-curacion/catalogo_2008_generos.csv]
+  python scripts/leer_catalogo_pdf.py <catalogo.pdf> <salida.json> [--endemicas data-curacion/catalogo_2008_endemicas.csv] [--generos data-curacion/catalogo_2008_generos.csv] [--autores data-curacion/catalogo_2008_autores.csv]
 Requiere pymupdf (pip install pymupdf).
 """
 from __future__ import annotations
@@ -177,6 +177,37 @@ def _nombre(cab, texto):
     return nombre
 
 
+AÑO_PUB = re.compile(r"\b(1[5-9]\d\d|20[0-2]\d)[a-z]?\b")
+RANGO_EP = r"(?:var|subsp|susp|subp|f)\.?\s*"
+
+
+def _autoria(nombre, texto):
+    """Autor y publicación del nombre tal como los imprime el Catálogo:
+    «Ormosia bolivarensis (Rudd) C.H.Stirt., Fl. Venez. Guayana 5: 366. 1999.» ->
+    ("(Rudd) C.H.Stirt.", "Fl. Venez. Guayana 5: 366. 1999").
+    El autor es el texto entre el último epíteto y la primera coma (se conserva «in …», que el
+    libro imprime); la publicación, lo que sigue hasta el año. Un autónimo («var. bracteatus.»)
+    no tiene autor. Si la entrada no sigue esa forma, se devuelve vacío: nada se adivina."""
+    partes = nombre.split()
+    ep = partes[-1]
+    pre = RANGO_EP if len(partes) > 2 and partes[-2] in ("var.", "subsp.", "f.") else r"\s"
+    # el epíteto puede ir pegado al autor («caracasanaNees») o seguido de una grafía entre corchetes
+    m = re.search(rf"{pre}{re.escape(ep)}(?![a-zëñ\-–])\s*(?:\[[^\]]*\]\s*)?", texto)
+    if not m:
+        return "", ""
+    resto = texto[m.end():]
+    coma = resto.find(",")
+    if coma <= 0 or resto.startswith(".") or coma > 90:
+        return "", ""
+    autor = resto[:coma].strip()
+    if re.search(r"\d", autor) or not re.match(r"[(A-ZÁÉÍÓÚÄÖÜ\[]|(?:van|von|de|del|da|d')(?:\s(?:der|den|la))?\s?[A-Z]", autor):
+        return "", ""
+    tras = resto[coma + 1:].strip()
+    y = AÑO_PUB.search(tras[:220])
+    pub = tras[:y.end()].strip() if y and not re.match(r"(cultivad|registro|probablemente)", tras, re.I) else ""
+    return autor, pub
+
+
 def _entrada(cab, texto, familia, pagina):
     """Una entrada a partir de su texto. Si tras las siglas empieza otra entrada (nombre que el
     PDF no marcó con la tipografía de aceptado), devuelve también ese resto."""
@@ -213,8 +244,10 @@ def _entrada(cab, texto, familia, pagina):
     nums = [int(n.replace(".", "")) for n in re.findall(r"\d+(?:\.\d{3})?", alt_txt)]
     nums = [n for n in nums if n <= 6000]
     alts = [(min(nums), max(nums))] if nums else []
+    nombre = _nombre(cab, texto)
+    autor, publicacion = _autoria(nombre, propio if siguiente else texto)
     e = {
-        "nombre": _nombre(cab, texto), "familia": familia, "pagina": pagina,
+        "nombre": nombre, "autor": autor, "publicacion": publicacion, "familia": familia, "pagina": pagina,
         "estados": sorted({c for c, q in run if not q}),
         "dudosos": sorted({c for c, q in run if q}),
         "dc": any(c == "DC" for c, _ in run),
@@ -306,6 +339,24 @@ def escribir_endemicas(E, path):
     return len(filas)
 
 
+def escribir_autores(E, path):
+    """Autor y publicación de cada nombre aceptado del Catálogo, como los imprime el libro. Los
+    lee scripts/build_explorador_data.py (bloque del Catálogo en la ficha) y
+    scripts/auditar_autores_catalogo.py (cotejo con la WCVP). El autor que se muestra como
+    autoridad del nombre es siempre el de la WCVP (POWO manda)."""
+    import csv
+    filas = sorted({(e["nombre"], e["autor"], e["publicacion"], e["familia"], e["pagina"]) for e in E})
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        f.write("# Autor y publicación de cada entrada aceptada del Nuevo Catálogo (Hokche et al., 2008), "
+                "leídos del PDF con scripts/leer_catalogo_pdf.py, tal como los imprime el libro (sin corregir). "
+                "autor vacío = autónimo o entrada que no sigue la forma «Nombre Autor, Publicación. Año». "
+                "pagina = página impresa. El PDF disponible cubre dicotiledóneas y monocotiledóneas (pp. 185–830).\n")
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["nombre", "autor", "publicacion", "familia", "pagina"])
+        w.writerows(filas)
+    return len(filas), sum(1 for r in filas if r[1])
+
+
 def _lev(a, b):
     prev = list(range(len(b) + 1))
     for i, ca in enumerate(a, 1):
@@ -375,6 +426,9 @@ if __name__ == "__main__":
     if "--endemicas" in sys.argv:
         n = escribir_endemicas(E, sys.argv[sys.argv.index("--endemicas") + 1])
         print(f"endémicas según el Catálogo: {n}")
+    if "--autores" in sys.argv:
+        n, con = escribir_autores(E, sys.argv[sys.argv.index("--autores") + 1])
+        print(f"nombres con autor según el Catálogo: {con} de {n}")
     with open(sys.argv[2], "w", encoding="utf-8") as f:
         json.dump({"aceptados": E, "excluidos": X}, f, ensure_ascii=False, indent=0)
     print(f"entradas aceptadas: {len(E)} | sin estados: {sum(not e['estados'] and not e['dudosos'] for e in E)}"

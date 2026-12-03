@@ -1,6 +1,6 @@
 // Navegación compartida: lectura/escritura del hash y autocompletado.
-import { search } from "./store.js";
-import { esc, sciName, debounce } from "./ui.js";
+import { search, taxonHref } from "./store.js";
+import { esc, sciName, sciAuth, debounce } from "./ui.js";
 
 export function parseHash() {
   const raw = location.hash.replace(/^#\/?/, "");
@@ -26,13 +26,13 @@ export function attachSuggest(input, box, { onPick } = {}) {
     if (onPick) onPick(it);
     if (it.t === "fam") location.hash = `#/familia/${encodeURIComponent(it.label)}`;
     else if (it.t === "gen") location.hash = `#/especies?genus=${encodeURIComponent(it.label)}`;
-    else location.hash = `#/taxon/${it.sp.id}`;
+    else location.hash = taxonHref(it.sp);
     input.blur();
   };
   const draw = () => {
     if (!items.length) { box.hidden = true; return; }
     box.innerHTML = items.map((it, i) => `<button type="button" class="sg${i === sel ? " sel" : ""}" data-i="${i}">
-      <span class="sg-name">${it.t === "fam" || it.t === "gen" ? esc(it.label) : it.t === "vern" ? esc(it.label) : sciName(it.label)}</span>
+      <span class="sg-name">${it.t === "fam" || it.t === "gen" ? esc(it.label) : it.t === "vern" ? esc(it.label) : it.t === "sp" ? sciAuth(it.label, it.sp.author) : sciName(it.label)}</span>
       <span class="sg-meta">${TYPE[it.t]}${it.sp && it.t !== "sp" ? ` → ${sciName(it.sp.name)}` : ""}${it.sp ? ` · ${esc(it.sp.family)}` : ""}</span></button>`).join("")
       + `<button type="button" class="sg sg-all" data-all="1">Ver todos los resultados para «${esc(input.value)}»</button>`;
     box.hidden = false;

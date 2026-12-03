@@ -87,7 +87,7 @@ def leer_lista(path: str = LISTA_CSV):
         return [r for r in csv.DictReader(f) if r["grupo"] in GRUPOS_VASCULARES]
 
 
-def contradichas_por_wcvp(path: str = WCVP_JSON):
+def contradichas_por_wcvp(path: str = WCVP_JSON, flora_hash_esperado: str | None = None):
     """Ids de especies con distribución nativa en WCVP que NO es «solo Venezuela (VEN/VNA), nativa
     y no dudosa»: la misma regla del veto de endemismo de build_web_data.py, leída de
     docs/explorador/data/wcvp.json (scripts/territorio.py). None si no hay archivo."""
@@ -95,6 +95,10 @@ def contradichas_por_wcvp(path: str = WCVP_JSON):
         return None
     with open(path, encoding="utf-8") as f:
         w = json.load(f)
+    h = (w.get("meta") or {}).get("flora_hash")
+    if flora_hash_esperado and h != flora_hash_esperado:
+        raise SystemExit(f"wcvp.json lleva los ids de otro flora.json (flora_hash {h} ≠ {flora_hash_esperado}): "
+                         "regenerar con `python scripts/build_explorador_data.py --pasos wcvp` y repetir.")
     return {int(sid) for sid, t in w["taxa"].items() if endemica_wcvp(t.get("nat"), w["areas"]) is False}
 
 
@@ -227,7 +231,7 @@ def aplicar(payload: dict, path: str = LISTA_CSV, audit_path: str = AUDIT_CSV, e
 
     # ---- Endemismo del Libro Rojo: solo el «*» de la lista publicada (regla 7) ----
     if contradice_endemismo is None:
-        contradice_endemismo = contradichas_por_wcvp() or set()
+        contradice_endemismo = contradichas_por_wcvp(flora_hash_esperado=payload["meta"].get("flora_hash")) or set()
     if nativa_ven is None:
         nativa_ven = {}
         if os.path.exists(WCVP_JSON):
@@ -293,7 +297,8 @@ def main():
         payload = json.load(f)
     stats = aplicar(payload)
     import notas_endemismo   # nota en las especies que POWO no da como endémicas (POWO manda)
-    stats["notas_endemismo_vetado"] = notas_endemismo.aplicar(payload, contradichas_por_wcvp() or set())
+    stats["notas_endemismo_vetado"] = notas_endemismo.aplicar(
+        payload, contradichas_por_wcvp(flora_hash_esperado=payload["meta"].get("flora_hash")) or set())
     with open(FLORA_JSON, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
     for k, v in sorted(stats.items(), key=lambda kv: (-kv[1], kv[0])):

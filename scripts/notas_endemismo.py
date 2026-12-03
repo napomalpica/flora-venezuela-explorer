@@ -14,7 +14,8 @@ WCVP. Todo sale de las fuentes principales:
     entradas que el PDF del Catálogo da como «Endémica» (scripts/leer_catalogo_pdf.py).
   - Libro Rojo (Huérfano et al., 2020): asterisco de la lista publicada; lo calcula
     scripts/lista_roja_2020.py con su cruce de nombres y lo deja en payload["_endemica_libro"].
-  - Áreas nativas de WCVP: docs/explorador/data/wcvp.json (nombres de área de la WCVP).
+  - Áreas nativas de WCVP: docs/explorador/data/wcvp.json (nombres de área de la WCVP), con sus
+    ids traducidos por powo_id si se generó con el flora.json anterior (ver _wcvp).
 
 Una variedad o subespecie endémica no hace endémica a la especie: la nota lo dice tal
 cual («da como endémica su variedad X»), sin atribuir el endemismo a la especie.
@@ -53,12 +54,43 @@ def _es_infra(n):
     return bool(re.search(r"\s(var\.|subsp\.|f\.)\s", f" {n} "))
 
 
-def _wcvp():
+FLORA_JSON = os.path.join(BASE_DIR, "docs", "data", "flora.json")
+
+
+def _wcvp(payload=None):
+    """Áreas WCVP por id de especie del payload que se está generando.
+
+    wcvp.json lo escribe build_explorador_data.py DESPUÉS de build_web_data.py, así que puede
+    llevar los ids del flora.json anterior (sello meta.flora_hash). Si el sello no es el del
+    payload, se traducen sus ids por powo_id con el flora.json anterior, que sigue en disco
+    mientras build_web_data.py no lo reescribe. Si tampoco coincide con ese, se detiene: una nota
+    con las áreas de otra especie es peor que ninguna."""
     if not os.path.exists(WCVP_JSON):
         return [], {}
     with open(WCVP_JSON, encoding="utf-8") as f:
         w = json.load(f)
-    return w["areas"], w["taxa"]
+    h_w = (w.get("meta") or {}).get("flora_hash")
+    h_p = ((payload or {}).get("meta") or {}).get("flora_hash")
+    if not h_p or h_w == h_p:
+        return w["areas"], w["taxa"]
+    from flora_hash import flora_hash
+    previo = None
+    if os.path.exists(FLORA_JSON):
+        with open(FLORA_JSON, encoding="utf-8") as f:
+            previo = json.load(f)
+    if previo is None or flora_hash(previo) != h_w:
+        raise SystemExit(
+            f"notas_endemismo: wcvp.json (flora_hash {h_w}) no corresponde ni a este flora.json ({h_p}) ni al "
+            "anterior. Regenerar con `python scripts/build_explorador_data.py --pasos wcvp` y repetir.")
+    powo_viejo = {str(a[0]): str(a[19] or "") for a in previo["species"]}
+    id_nuevo = {str(a[19]): str(a[0]) for a in payload["species"] if a[19]}
+    taxa = {}
+    for k, v in w["taxa"].items():
+        nid = id_nuevo.get(powo_viejo.get(k, ""))
+        if nid is not None:
+            taxa[nid] = v
+    print(f"  notas_endemismo: wcvp.json traducido por powo_id al nuevo flora.json ({len(taxa):,} taxones)")
+    return w["areas"], taxa
 
 
 def endemicas_catalogo(payload, path=CAT_CSV):
@@ -116,7 +148,7 @@ def aplicar(payload, contradice_endemismo, path_cat=CAT_CSV):
     lr = payload.pop("_endemica_libro", {})
     lr_infra = payload.pop("_endemica_libro_infra", {})
     cat, cat_infra = endemicas_catalogo(payload, path_cat)
-    areas, taxa = _wcvp()
+    areas, taxa = _wcvp(payload)
     n = 0
     for a in payload["species"]:
         a[I_NOTA] = NOTAS_VIEJAS.sub("", a[I_NOTA] or "").strip(" |")

@@ -482,6 +482,7 @@ class WCVPBackbone:
         self.sa_carib_native_ids = set()
         self.acc_by_id = {}
         self.cands_by_name = defaultdict(list)
+        self.autores_pid = {}   # plant_name_id -> taxon_authors de los nombres indexados en cands_by_name
         self.names_by_genus = defaultdict(set)
         self.genera_by_family = defaultdict(set)
         self.ven_acc_species_ids = set()
@@ -573,6 +574,7 @@ class WCVPBackbone:
                         rk == "Species" and (gen_l in generos_objetivo_set or fam_u in familias_objetivo_set)
                     ):
                         tup = (pid, st, rk, fam_u, acc_id, tn)
+                        self.autores_pid[pid] = (r.get("taxon_authors") or "").strip()
                         self.cands_by_name[nl].append(tup)
                         if n_nox != nl:
                             self.cands_by_name[n_nox].append(tup)
@@ -2134,7 +2136,7 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
         # 10:iu_acc, 11:iu_tipo, 12:iu_url, 13:amn, 14:amx, 15:ests,
         # 16:nota, 17:clado_id, 18:iu_vern,
         # 19:powo_id, 20:src_idxs, 21:end_powo, 22:syn_count, 23:bio_status,
-        # 24:lr_trace
+        # 24:lr_trace, 25:autor del nombre aceptado según la WCVP (taxon_authors; POWO manda)
         species_payload.append([
             idx_num,
             fam_to_idx[x["family"]],
@@ -2161,6 +2163,7 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
             len(syn_names),
             bio_status,
             lr_trace,
+            backbone.acc_by_id.get(x["acc_id"], {}).get("authors", ""),
         ])
 
         validas_csv_rows.append({
@@ -2169,6 +2172,7 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
             "familia": x["family"],
             "genero": x["genus"],
             "nombre_cientifico_aceptado": x["name"],
+            "autor_wcvp": backbone.acc_by_id.get(x["acc_id"], {}).get("authors", ""),
             "estatus_taxonomico": "Aceptado (POWO)",
             "estatus_biogeografico": BIO_STATUS_LIST[bio_status],
             "clado": CLADOS_LISTA[x["clado_id"]],
@@ -2198,6 +2202,7 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
             syn_agrupados[k] = {
                 "syn_name": s["syn_name"],
                 "acc_num": acc_num,
+                "acc_id": s["acc_id"],
                 "status_label": s["status_label"],
                 "match_method": s["match_method"],
                 "fuentes": set(s["fuentes"]),
@@ -2205,6 +2210,16 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
             }
         else:
             syn_agrupados[k]["fuentes"].update(s["fuentes"])
+
+    def autor_wcvp_sinonimo(nombre, acc_id):
+        """Autor según la WCVP del registro de este nombre que lleva a la especie aceptada. Solo si el
+        nombre de la fuente es exactamente un nombre de la WCVP (una variante ortográfica no tiene autor
+        propio) y si los registros que llevan a la especie coinciden en el autor; si no, vacío."""
+        n = nombre.strip().lower()
+        autores = {backbone.autores_pid.get(c[0], "") for c in backbone.cands_by_name.get(n, [])
+                   if c[5].strip().lower() == n
+                   and (c[0] == acc_id or (c[4] and backbone._rollup_to_species(c[4])[0] == acc_id))}
+        return autores.pop() if len(autores) == 1 else ""
 
     synonyms_payload = []
     sinonimos_csv_rows = []
@@ -2217,9 +2232,11 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
             item["status_label"],
             src_idxs,
             item["orig_family"],
+            autor_wcvp_sinonimo(item["syn_name"], item["acc_id"]),
         ])
         sinonimos_csv_rows.append({
             "nombre_sinonimo": item["syn_name"],
+            "autor_wcvp": synonyms_payload[-1][5],
             "estatus_taxonomico": item["status_label"],
             "metodo_cruce": item["match_method"],
             "familia_original": item["orig_family"],

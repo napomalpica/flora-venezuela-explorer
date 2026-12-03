@@ -1,9 +1,9 @@
 // Ficha de especie (inspirada en POWO): nomenclatura, distribución por fuente,
 // distribución global WCVP, conservación, ecología, bibliografía y sinónimos.
-import { DB, loadJSON, getEvidence, getWcvp, getFichas, getObras, getEcoFlora, getGpsPointsOf, getPdfCitas, getConservacion } from "../store.js";
+import { DB, loadJSON, taxonHref, speciesFromArg, getEvidence, getWcvp, getCatalogoNombres, getFichas, getObras, getEcoFlora, getGpsPointsOf, getPdfCitas, getConservacion } from "../store.js";
 import { evidenceDef, orderedKeys } from "../evidence.js";
 import { STATES, CONS, BASEMAPS, EVIDENCE, REFS, refFull, STATE_LIST_KEYS, EVIDENCE_BY_KEY, refName, refIn, refCite } from "../config.js";
-import { $, $$, esc, fmt, sciName, consBadge, evBadge, toast, ICONS, loadVendor, mapTouchOptions } from "../ui.js";
+import { $, $$, esc, fmt, sciName, sciAuth, consBadge, evBadge, toast, ICONS, loadVendor, mapTouchOptions } from "../ui.js";
 
 let miniMap = null;
 let renderTok = 0;   // una ficha que termina de cargar después de abrir otra no se pinta
@@ -13,28 +13,32 @@ export function destroy() { renderTok++; if (miniMap) { miniMap.remove(); miniMa
 export async function update(ctx) { destroy(); await render(document.getElementById("view"), ctx); }
 
 export async function render(root, { args }) {
-  const sp = DB.byId.get(Number(args[0]));
+  const sp = speciesFromArg(args[0]);
   const tok = ++renderTok;
   if (!sp) { root.innerHTML = `<div class="page"><div class="alert">Especie no encontrada.</div></div>`; return; }
+  // Enlace antiguo con el id numérico: se reescribe a la dirección permanente (sin nueva entrada de historial)
+  if (!String(args[0]).startsWith("powo:") && sp.powoId) history.replaceState(history.state, "", taxonHref(sp));
   document.title = `${sp.name} · Flora de Venezuela`;
   // Cabecera inmediata (solo datos de flora.json, ya en memoria) mientras llegan los archivos de la
   // ficha; se sustituye por la ficha completa, con el mismo contenido de siempre, al terminar la carga.
   root.innerHTML = `<div class="taxon-hero"><div class="page">
       <nav class="crumbs" aria-label="Clasificación">${esc(sp.clade)} › ${esc(sp.family)} › <i>${esc(sp.genus)}</i></nav>
-      <h1>${sciName(sp.name)}</h1>
+      <h1>${sciName(sp.name)} ${sp.author ? `<span class="author">${esc(sp.author)}</span>` : ""}</h1>
     </div></div>
     <div class="page taxon-body taxon-skel" aria-busy="true"><div class="taxon-main"><div class="t-sec panel-loading"><div class="spinner"></div><p>Cargando la ficha…</p></div></div><aside class="taxon-side"><div class="side-card skel-map"></div></aside></div>`;
   loadVendor("maplibre").catch(() => null);   // el minimapa se descarga a la vez que los datos
 
-  const [ev, wcvp, fichas, obras, eco, pdfc, desc, consDB] = await Promise.all([
+  const [ev, wcvp, fichas, obras, eco, pdfc, desc, consDB, catNom] = await Promise.all([
     getEvidence(), getWcvp().catch(() => null), getFichas().catch(() => null), getObras(), getEcoFlora().catch(() => null),
-    getPdfCitas(), getDescriptions(sp.id), getConservacion(),
+    getPdfCitas(), getDescriptions(sp.id), getConservacion(), getCatalogoNombres(),
   ]);
   if (tok !== renderTok) return;
   const C = consDB?.species[String(sp.id)] || {};
   const pdfRefs = new Map((pdfc?.species[String(sp.id)] || []).map(([obra, hits]) => [obra, hits]));
   const E = ev.raw.species[String(sp.id)] || {};
   const W = wcvp?.taxa[String(sp.id)] || null;
+  // Cómo figura en el Nuevo Catálogo: [nombre, autor, publicación, página], tal como lo imprime el libro
+  const CN = catNom?.species[String(sp.id)] || [];
   const F = fichas?.species[String(sp.id)] || {};
   const M = DB.meta;
 
@@ -80,7 +84,7 @@ export async function render(root, { args }) {
         <a href="#/familia/${encodeURIComponent(sp.family)}">${esc(sp.family)}</a> ›
         <a href="#/especies?genus=${encodeURIComponent(sp.genus)}"><i>${esc(sp.genus)}</i></a>
       </nav>
-      <h1>${sciName(sp.name)} ${W?.a ? `<span class="author">${esc(W.a)}</span>` : ""}</h1>
+      <h1>${sciName(sp.name)} ${sp.author || W?.a ? `<span class="author">${esc(sp.author || W.a)}</span>` : ""}</h1>
       ${W?.pub ? `<p class="pub">Publicado por primera vez en <em>${esc(W.pub)}</em>${W.yr ? ` (${esc(W.yr)})` : ""}</p>` : ""}
       <div class="status-line">
         <span class="pill pill-acc">Nombre aceptado · ${refName("wcvp")}</span>
@@ -101,6 +105,7 @@ export async function render(root, { args }) {
           <dt>Familia</dt><dd><a href="#/familia/${encodeURIComponent(sp.family)}">${esc(sp.family)}</a></dd>
           <dt>Género</dt><dd><a href="#/especies?genus=${encodeURIComponent(sp.genus)}"><i>${esc(sp.genus)}</i></a> (${fmt(DB.genera.get(sp.genus).length)} especies en Venezuela)</dd>
           <dt>Grupo</dt><dd>${esc(sp.clade)}</dd>
+          ${CN.length ? `<dt>Nombre en el Nuevo Catálogo</dt><dd>${CN.map(([n, a, pub, p]) => `${sciAuth(n, a)}${pub ? `, ${esc(pub)}` : ""} <span class="muted">(p. ${esc(p)}${n !== sp.name ? "; nombre del Catálogo, hoy sinónimo o variante según la WCVP" : ""})</span>`).join("<br>")}<br><span class="muted small">Tal como lo imprime el ${esc(refName("catalogo"))}. La autoría que se muestra arriba es la de la ${esc(refName("wcvp"))}.</span></dd>` : ""}
           ${W?.hy ? `<dt>Origen híbrido</dt><dd>${esc(W.hy === "g" ? "Híbrido entre dos géneros (notogénero)" : "Híbrido entre dos especies (notoespecie)")}${W.hf || W.hfg ? `: ${formulaHibrido(W.hf || W.hfg)}` : ""} <span class="muted">(según WCVP${!W.hf && W.hfg ? ", fórmula del género" : ""})</span><br><span class="muted">El signo «×» del nombre lo indica.</span></dd>` : ""}
           <dt>Forma de vida</dt><dd>${esc(sp.habit)} <span class="muted">(base del proyecto)</span>${W?.lf ? `<br><span class="muted">Según WCVP: ${esc(W.lf)}</span>` : ""}</dd>
           ${W?.cl ? `<dt>Clima donde vive</dt><dd>${esc(W.cl)} <span class="muted">(según WCVP)</span></dd>` : ""}
@@ -184,8 +189,9 @@ export async function render(root, { args }) {
 
       <section id="sec-sinonimos" class="t-sec">
         <h2>Sinónimos vinculados</h2>
+        ${sp.synonyms.length ? `<p class="small muted">Autor de cada nombre según la ${esc(refName("wcvp"))}. Sin autor: el nombre de la fuente no está tal cual en la WCVP (p. ej. una variante de grafía).</p>` : ""}
         ${sp.synonyms.length ? `<div class="table-wrap"><table class="syn-table"><thead><tr><th>Nombre</th><th>Estatus</th><th>Familia original</th><th>Registrado en</th></tr></thead><tbody>
-          ${sp.synonyms.map((s) => `<tr><td>${sciName(s.name)}</td><td>${esc(s.status)}</td><td>${esc(s.origFamily)}</td><td>${s.src.map((i) => esc(M.fuentes[i])).join(", ")}</td></tr>`).join("")}</tbody></table></div>`
+          ${sp.synonyms.map((s) => `<tr><td>${sciAuth(s.name, s.author)}</td><td>${esc(s.status)}</td><td>${esc(s.origFamily)}</td><td>${s.src.map((i) => esc(M.fuentes[i])).join(", ")}</td></tr>`).join("")}</tbody></table></div>`
           : `<p class="muted">Ningún sinónimo de las fuentes nacionales se vincula a este nombre.</p>`}
       </section>
 

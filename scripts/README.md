@@ -74,7 +74,8 @@ No forman parte de los flujos: se ejecutan a mano cuando se revisa una fuente.
 | Script | Qué hace |
 |---|---|
 | `auditar_excel_vs_catalogo.py` | Coteja el Excel base, fila a fila, con el PDF del *Nuevo Catálogo* y con la lista roja publicada → `data-curacion/revision_excel_vs_catalogo.csv`. Con `--proponer` escribe las correcciones claras. |
-| `leer_catalogo_pdf.py` | Lector del PDF del *Nuevo Catálogo* por su maquetación (lo usa la auditoría). |
+| `leer_catalogo_pdf.py` | Lector del PDF del *Nuevo Catálogo* por su maquetación (lo usa la auditoría). Con `--autores` escribe el autor y la publicación de cada nombre (`data-curacion/catalogo_2008_autores.csv`). |
+| `auditar_autores_catalogo.py` | Coteja el autor de cada nombre del Catálogo con el de la WCVP y marca los posibles homónimos mal unidos → `data-curacion/autores_catalogo_vs_wcvp.csv` (conserva la columna `decision`). |
 | `auditar_catalogo_pdf.py`, `_parse_catalogo_pdf.py` | Auditoría anterior de la distribución por estado contra el PDF. |
 | `verificar_lista_roja_pdf.py` | Segunda lectura independiente de la lista roja del Libro Rojo 2020 y comparación entrada a entrada. |
 | `resolver_nombres_lista_roja.py` | Propone, con POWO/WCVP, a qué especie corresponde cada nombre del Libro Rojo que no cruza (`equivalencias_lista_roja_2020.csv`; conserva la columna `decision` del autor). |
