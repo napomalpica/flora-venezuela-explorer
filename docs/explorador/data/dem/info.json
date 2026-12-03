@@ -1,0 +1,46 @@
+{
+ "zmin": 4,
+ "zmax": 10,
+ "tile": 256,
+ "teselas": 1093,
+ "bounds": [
+  -73.3664,
+  0.6493,
+  -59.7958,
+  12.1951
+ ],
+ "codificacion": {
+  "elev": "R*256+G-10000",
+  "B": "código de estado (meta.codigos de relieve_estados.json); 0 = fuera; 255 = sin dato"
+ },
+ "formato": "webp",
+ "remuestreo": "promedio",
+ "lectura": "2.00″ (pirámide nivel 0)",
+ "codigos": {
+  "AM": 1,
+  "AN": 2,
+  "AP": 3,
+  "AR": 4,
+  "BA": 5,
+  "BO": 6,
+  "CA": 7,
+  "CO": 8,
+  "DA": 9,
+  "DE": 10,
+  "DF": 11,
+  "FA": 12,
+  "GU": 13,
+  "LA": 14,
+  "ME": 15,
+  "MI": 16,
+  "MO": 17,
+  "NE": 18,
+  "PO": 19,
+  "SU": 20,
+  "TA": 21,
+  "TR": 22,
+  "YA": 23,
+  "ZU": 24
+ },
+ "generado": "2026-12-03"
+}
