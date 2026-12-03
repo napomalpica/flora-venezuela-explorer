@@ -11,6 +11,8 @@ import build_web_data as bwd
 import altitud_obras
 
 ALTITUD_CURADA = altitud_obras.cargar()   # data-curacion/altitud_obras.csv
+import auditar_obras_regionales
+REVISION_OBRAS = auditar_obras_regionales.cargar_decisiones()   # data-curacion/revision_obras_regionales.csv
 
 ROOT = Path(__file__).resolve().parent.parent
 REG_DIR = ROOT / "data-fuentes" / "regionales"
@@ -123,6 +125,15 @@ def main():
         default_states = norm_states(o.get("estados", ""))
         default_amin = parse_int_or_none(o.get("alt_min"))
         default_amax = parse_int_or_none(o.get("alt_max"))
+        # Rango que extraer_pdf_regional.py copiaba a toda fila sin altitud propia: una fila con
+        # exactamente este rango es esa copia, no un dato de la especie (decisión del autor, 2026-12-03)
+        rango_copiado = (o.get("alt_min", "").strip(), o.get("alt_max", "").strip())
+        if ALTITUD_CURADA.get(id_obra, {}).get("filas_propias"):   # verificadas en la obra
+            rango_copiado = ("", "")
+        n_alt_copiada = 0
+        # Lista del extractor genérico sin revisar contra el PDF: sus altitudes por fila no se usan
+        # (data-curacion/revision_obras_regionales.csv, altitud_filas)
+        sin_altitud_filas = REVISION_OBRAS.get(id_obra, {}).get("altitud_filas_efectiva") == "descartar"
         alt_fuente = "catalogo_obras"
         alt_cita = alt_pagina = ""
         # Rango curado (data-curacion/altitud_obras.csv) para obras cuyo artículo no da altitud
@@ -146,6 +157,11 @@ def main():
             # un checklist sin altitudes (p. ej. Funk et al. 2007) no da altitud a ninguna especie.
             amin = parse_int_or_none(r.get("alt_min"))
             amax = parse_int_or_none(r.get("alt_max"))
+            fila_rango = ((r.get("alt_min") or "").strip(), (r.get("alt_max") or "").strip())
+            if (amin is not None or amax is not None) and (
+                    sin_altitud_filas or (any(rango_copiado) and fila_rango == rango_copiado)):
+                amin = amax = None
+                n_alt_copiada += 1
             if amin is not None and amax is not None and amin > amax:
                 amin, amax = amax, amin
             nota = (r.get("notas") or "").strip()
@@ -268,7 +284,9 @@ def main():
         index_items.append(obra_meta)
         print(
             f"  [OK] {id_obra:36s}: {len(species_list):4d} spp. POWO "
-            f"(+{n_nuevas:2d} nuevas | {n_aportan_est:3d} aportan estado | {len(unmatched):2d} sin match)"
+            f"(+{n_nuevas:2d} nuevas | {n_aportan_est:3d} aportan estado | {len(unmatched):2d} sin match"
+            + ((f" | {n_alt_copiada} altitudes por fila descartadas: "
+                + ("extractor genérico sin revisar" if sin_altitud_filas else "= rango de la obra")) if n_alt_copiada else "") + ")"
         )
 
     index_items.sort(key=lambda x: (x["categoria"], -int(x["anio"] or 0), x["titulo"]))

@@ -1,60 +1,66 @@
 nombre_original,estados,alt_min,alt_max,notas
-Acrostichum aureum,SU,0,30,
-Aechmea aquilega,SU,0,30,
-Amaranthus australis,SU,0,30,
-Annona glabra,SU,0,30,
-Anthurium jenmanii,SU,0,30,
-Blechnum serrulatum,SU,0,30,
-Campylocentrum lansbergii,SU,0,30,
-Ceratopteris pteridoides,SU,0,30,
-Chrysobalanus icaco,SU,0,30,
-Cissus verticillata,SU,0,30,
-Costus arabicus,SU,0,30,
-Crinum erubescens,SU,0,30,
-Cyperus articulatus,SU,0,30,
-Cyperus odoratus,SU,0,30,
-Dalbergia monetaria,SU,0,30,
-Desmoncus orthacanthos,SU,0,30,
-Drymonia serrulata,SU,0,30,
-Echinodorus paniculatus,SU,0,30,
-Eclipta prostrata,SU,0,30,
-Eleocharis mutata,SU,0,30,
-Epiphyllum phyllanthus,SU,0,30,
-Erythrina fusca,SU,0,30,
-Ficus amazonica,SU,0,30,
-Ficus dendrocida,SU,0,30,
-Ficus maxima,SU,0,30,
-Ficus nymphaeifolia,SU,0,30,
-Hippocratea volubilis,SU,0,30,
-Hydrocotyle umbellata,SU,0,30,
-Ilex guianensis,SU,0,30,
-Inga ingoides,SU,0,30,Citada como cf.
-Inga vera,SU,0,30,
-Lagenocarpus guianensis,SU,0,30,
-Lemna perpusilla,SU,0,30,Citada como cf.
-Ludwigia leptocarpa,SU,0,30,
-Ludwigia peruviana,SU,0,30,
-Machaerium lunatum,SU,0,30,
-Melothria pendula,SU,0,30,
-Microgramma persicariifolia,SU,0,30,
-Mikania congesta,SU,0,30,
-Monstera adansonii,SU,0,30,
-Montrichardia arborescens,SU,0,30,
-Nymphaea ampla,SU,0,30,Citada como cf.
-Nymphaea rudgeana,SU,0,30,
-Paullinia pinnata,SU,0,30,
-Peperomia glabella,SU,0,30,
-Pluchea odorata,SU,0,30,
-Polygonum punctatum,SU,0,30,
-Pterocarpus officinalis,SU,0,30,
-Rhizophora harrisonii,SU,0,30,
-Roystonea oleracea,SU,0,30,
-Sacciolepis vilvoides,SU,0,30,
-Sarcostemma glaucum,SU,0,30,
-Securidaca scandens,SU,0,30,
-Smilax cumanensis,SU,0,30,
-Smilax mexicana,SU,0,30,
-Tabebuia rosea,SU,0,30,
-Tillandsia usneoides,SU,0,30,
-Vigna peduncularis,SU,0,30,
-Zygia cataractae,SU,0,30,Citada como aff.
+Acrostichum aureum,,,,"Colonnello et al. 2012, p. 6"
+Amaranthus australis,,,,"Colonnello et al. 2012, p. 6"
+Anthurium jenmanii,,,,"Colonnello et al. 2012, p. 6"
+Boehmeria aff. cilindrica,,,,"Colonnello et al. 2012, p. 6"
+Cissus verticillata,,,,"Colonnello et al. 2012, p. 6"
+Costus arabicus,,,,"Colonnello et al. 2012, p. 6"
+Crinum erubescens,,,,"Colonnello et al. 2012, p. 6"
+Drymonia serrulata,,,,"Colonnello et al. 2012, p. 6"
+Lemna cf. perpusilla,,,,"Colonnello et al. 2012, p. 6"
+Melothria pendula,,,,"Colonnello et al. 2012, p. 6"
+Montrichardia arborescens,,,,"Colonnello et al. 2012, p. 6"
+Roystonea oleracea,,,,"Colonnello et al. 2012, p. 6"
+Smilax cumanensis,,,,"Colonnello et al. 2012, p. 6"
+Smilax mexicana,,,,"Colonnello et al. 2012, p. 6"
+Vigna peduncularis,,,,"Colonnello et al. 2012, p. 6"
+Annona glabra,,,,"Colonnello et al. 2012, p. 7"
+Chrysobalanus icaco,,,,"Colonnello et al. 2012, p. 7"
+Dalbergia hygrophila,,,,"Colonnello et al. 2012, p. 7"
+Desmoncus orthacanthos,,,,"Colonnello et al. 2012, p. 7"
+Erythrina fusca,,,,"Colonnello et al. 2012, p. 7"
+Ficus amazonica,,,,"Colonnello et al. 2012, p. 7"
+Ficus dendrocida,,,,"Colonnello et al. 2012, p. 7"
+Ficus maxima,,,,"Colonnello et al. 2012, p. 7"
+Ficus nymphaefolia,,,,"Colonnello et al. 2012, p. 7"
+Hippocratea volubilis,,,,"Colonnello et al. 2012, p. 7"
+Ilex guianensis,,,,"Colonnello et al. 2012, p. 7"
+Inga vera,,,,"Colonnello et al. 2012, p. 7"
+Machaerium lunatum,,,,"Colonnello et al. 2012, p. 7"
+Paullinia pinnata,,,,"Colonnello et al. 2012, p. 7"
+Pterocarpus officinalis,,,,"Colonnello et al. 2012, p. 7"
+Rhizophora racemosa,,,,"Colonnello et al. 2012, p. 7"
+Tabebuia rosea,,,,"Colonnello et al. 2012, p. 7"
+Echinodorus paniculatus,,,,"Colonnello et al. 2012, p. 14"
+Hydrocotyle umbellata,,,,"Colonnello et al. 2012, p. 14"
+Monstera adansonii,,,,"Colonnello et al. 2012, p. 14"
+Sarcostemma glaucum,,,,"Colonnello et al. 2012, p. 14"
+Eclipta prostrata,,,,"Colonnello et al. 2012, p. 14"
+Mikania congesta,,,,"Colonnello et al. 2012, p. 14"
+Pluchea odorata,,,,"Colonnello et al. 2012, p. 14"
+Blechnum serrulatum,,,,"Colonnello et al. 2012, p. 14"
+Aechmea aquilega,,,,"Colonnello et al. 2012, p. 14"
+Tillandsia usneoides,,,,"Colonnello et al. 2012, p. 14"
+Epiphyllum phyllanthus,,,,"Colonnello et al. 2012, p. 14"
+Cyperus articulatus,,,,"Colonnello et al. 2012, p. 14"
+Cyperus odoratus,,,,"Colonnello et al. 2012, p. 14"
+Eleocharis mutata,,,,"Colonnello et al. 2012, p. 14"
+Lagenocarpus guianensis,,,,"Colonnello et al. 2012, p. 14"
+Dalbergia monetaria,,,,"Colonnello et al. 2012, p. 14"
+Inga cf. ingoides,,,,"Colonnello et al. 2012, p. 15"
+Zygia aff. cataractae,,,,"Colonnello et al. 2012, p. 15"
+Ficus nymphaeifolia,,,,"Colonnello et al. 2012, p. 15"
+Nymphaea cf. ampla,,,,"Colonnello et al. 2012, p. 15"
+Nymphaea rudgeana,,,,"Colonnello et al. 2012, p. 15"
+Ludwigia leptocarpa,,,,"Colonnello et al. 2012, p. 15"
+Ludwigia peruviana,,,,"Colonnello et al. 2012, p. 15"
+Campylocentrum lansbergii,,,,"Colonnello et al. 2012, p. 15"
+Peperomia glabella,,,,"Colonnello et al. 2012, p. 15"
+Sacciolepis vilvoides,,,,"Colonnello et al. 2012, p. 15"
+Securidaca scandens,,,,"Colonnello et al. 2012, p. 15"
+Polygonum punctatum,,,,"Colonnello et al. 2012, p. 15"
+Campyloneurom phyllitidis,,,,"Colonnello et al. 2012, p. 15"
+Microgramma persicariifolia,,,,"Colonnello et al. 2012, p. 15"
+Ceratopteris pteridoides,,,,"Colonnello et al. 2012, p. 15"
+Rhizophora harrisonii,,,,"Colonnello et al. 2012, p. 15"
+Typha dominguensis,,,,"Colonnello et al. 2012, p. 15"

@@ -61,11 +61,14 @@ Todos se ejecutan desde la carpeta raíz del proyecto: `python scripts/<nombre>.
 |---|---|
 | `asignar_poligonos_regionales.py` | Asocia cada obra a su polígono (área protegida, cuenca). Solo escribe los enlaces revisados a mano (`MAPEO_MANUAL`). |
 | `compilar_regionales.py` | Une las listas de especies de las obras con `flora.json`. |
+| `auditar_obras_regionales.py` | Revisión de las listas regionales frente a su obra (`data-curacion/revision_obras_regionales.csv`); la lee `compilar_regionales.py`. |
 | `altitud_obras.py` | Rango de altitud curado de las obras que no lo dan (`data-curacion/altitud_obras.csv`). |
 | `enriquecer_resumenes_regionales.py` | Revisa los resúmenes de las obras y avisa de incoherencias geográficas. |
 | `indexar_pdfs_regionales.py` | Página del PDF donde cada obra cita cada especie. |
 | `extraer_pdf_regional.py` | Extrae la lista de especies de un PDF regional (se usa al añadir una obra). |
 | `extraer_guiana_shield.py`, `extraer_anexos_bolivar.py`, `extraer_cuyagua_ocr.py`, `extraer_guaramacal_dorr.py` | Extracción específica de cuatro obras (Guiana Shield; Gran Sabana e Imataca; Cuyagua; Guaramacal, con altitud por taxón). |
+| `extraer_listas_regionales.py` | Lista de una obra regional leída de sus entradas de catálogo o de su tabla de especies (por letra, párrafo o fila), con página, altitud por entrada (o en columnas propias) si la da y control contra el total de la obra; admite tablas giradas, llamadas pegadas al nombre, erratas de composición documentadas y especies de la obra fuera de la tabla (`adicionales`, transcritas en `data-curacion/transcripciones/`). |
+| `lista_desde_transcripcion.py` | Lista de una obra cuya tabla está escaneada, cuyas filas no se pueden leer del PDF o que no publica lista, desde su transcripción manual en `data-curacion/transcripciones/`. |
 | `descargar_bibliografia.py` | Descarga PDF de acceso abierto de la bibliografía regional. |
 
 ### 6. Auditorías contra los libros impresos

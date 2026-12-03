@@ -1,28 +1,33 @@
 nombre_original,estados,alt_min,alt_max,notas
-Andira surinamensis,DA,0,30,
-Brownea coccinea,DA,0,30,
-Carapa guianensis,DA,0,30,
-Clathrotropis brachypetala,DA,0,30,
-Eschweilera decolorans,DA,0,30,
-Eschweilera grata,DA,0,30,
-Eschweilera subglandulosa,DA,0,30,
-Genipa americana,DA,0,30,
-Gustavia augusta,DA,0,30,
-Inga alba,DA,0,30,
-Licania densiflora,DA,0,30,
-Ludwigia hyssopifolia,DA,0,30,
-Mabea piriri,DA,0,30,
-Manicaria saccifera,DA,0,30,
-Mauritia flexuosa,DA,0,30,
-Mora excelsa,DA,0,30,
-Ormosia paraensis,DA,0,30,
-Parinari campestris,DA,0,30,
-Pentaclethra macroloba,DA,0,30,
-Pterocarpus officinalis,DA,0,30,
-Sloanea guianensis,DA,0,30,
-Spondias mombin,DA,0,30,
-Symphonia globulifera,DA,0,30,
-Tabebuia insignis,DA,0,30,
-Terminalia dichotoma,DA,0,30,
-Virola surinamensis,DA,0,30,
-Zygia latifolia,DA,0,30,
+Terminalia dichotoma,,,,"González et al. 2023, Tabla 1 (p. 55): especie dominante"
+Pterocarpus officinalis,,,,"González et al. 2023, Tabla 1 (p. 55): especie dominante"
+Eschweilera subglandulosa,,,,"González et al. 2023, Tabla 1 (p. 55): especie dominante; impresa «Eschwielera subglandulosa»"
+Spondias mombin,,,,"González et al. 2023, Tabla 1 (p. 55): especie dominante"
+Carapa guianensis,,,,"González et al. 2023, Tabla 1 (p. 55): especie dominante"
+Catostema commune,,,,"González et al. 2023, Tabla 1 (p. 55): especie dominante"
+Brownea coccinea,,,,"González et al. 2023, Tabla 1 (p. 55): especie dominante"
+Pentaclethra macroloba,,,,"González et al. 2023, Tabla 1 (p. 55): especie dominante"
+Miconia chrysophylla,,,,"González et al. 2023, Tabla 1 (p. 55): especie dominante"
+Symphonia globulifera,,,,"González et al. 2023, Tabla 1 (p. 55): especie dominante"
+Tabebuia insignis,,,,"González et al. 2023, Tabla 2 (p. 56): especie dominante"
+Parinari campestris,,,,"González et al. 2023, Tabla 2 (p. 56): especie dominante"
+Calophyllum brasiliense,,,,"González et al. 2023, Tabla 2 (p. 56): especie dominante"
+Virola surinamensis,,,,"González et al. 2023, Tabla 3 (p. 56): especie dominante"
+Ormosia paraensis,,,,"González et al. 2023, Tabla 3 (p. 56): especie dominante"
+Mora excelsa,,,,"González et al. 2023, Tabla 3 (p. 56): especie dominante"
+Rhizophora x harrisonii,,,,"González et al. 2023, Tabla 3 (p. 56): especie dominante"
+Manicaria saccifera,,,,"González et al. 2023, Tabla 3 (p. 56): especie dominante"
+Mauritia flexuosa,,,,"González et al. 2023, Tabla 3 (p. 56): especie dominante"
+Polygonum sagittatum,,,,"González et al. 2023, Tabla 3 (p. 56): especie dominante"
+Ludwigia hyssopifolia,,,,"González et al. 2023, Tabla 3 (p. 56): especie dominante"
+Andira surinamensis,,,,"González et al. 2023, Tabla 4 (pp. 56-57): especie dominante"
+Inga alba,,,,"González et al. 2023, Tabla 4 (pp. 56-57): especie dominante"
+Licania densiflora,,,,"González et al. 2023, Tabla 4 (pp. 56-57): especie dominante"
+Eschweilera decolorans,,,,"González et al. 2023, Tabla 4 (pp. 56-57): especie dominante"
+Eschweilera grata,,,,"González et al. 2023, Tabla 4 (pp. 56-57): especie dominante; impresa «Eischweilera grata»"
+Mabea piriri,,,,"González et al. 2023, Tabla 4 (pp. 56-57): especie dominante"
+Clathrotropis brachypetala,,,,"González et al. 2023, Tabla 4 (pp. 56-57): especie dominante"
+Sloanea guianensis,,,,"González et al. 2023, Tabla 4 (pp. 56-57): especie dominante"
+Genipa americana,,,,"González et al. 2023, p. 55: especie del bosque de pantano de Las Margaritas (texto)"
+Gustavia augusta,,,,"González et al. 2023, p. 55: especie del bosque de pantano de Las Margaritas (texto)"
+Zygia latifolia,,,,"González et al. 2023, p. 55: especie del bosque de pantano de Las Margaritas (texto)"

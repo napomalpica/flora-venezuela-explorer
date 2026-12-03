@@ -6,7 +6,10 @@ Rango de altitud CURADO de obras regionales cuyo artículo no da altitud (o la d
 Sustituye a alt_min/alt_max de data-fuentes/regionales/catalogo_obras.csv, que no se toca.
 
 data-curacion/altitud_obras.csv
-  id_obra, alt_min, alt_max, fuente, cita, pagina, nota
+  id_obra, alt_min, alt_max, fuente, cita, pagina, filas_con_rango, nota
+  filas_con_rango: «propias» = las filas de la lista con exactamente el rango de la obra son datos
+  de la especie verificados en la obra (p. ej. una obra de una sola especie); vacío = son la copia
+  que hacía extraer_pdf_regional.py y compilar_regionales.py las descarta.
   cita, pagina: obligatorias con fuente «articulo» (se muestran en el informe del analizador).
   fuente: «articulo» (página citada en nota) | «dem_poligono» (calculado del modelo de elevación
   sobre el polígono de la obra en zonas_regionales.geojson, sin las franjas de borde con menos
@@ -54,8 +57,12 @@ def cargar() -> dict:
             cita, pagina = (r.get("cita") or "").strip(), (r.get("pagina") or "").strip()
             if r["fuente"] == "articulo" and not (cita and pagina):
                 raise ValueError(f"altitud_obras.csv: {r['id_obra']} con fuente «articulo» sin cita y página")
+            filas = (r.get("filas_con_rango") or "").strip()
+            if filas not in ("", "propias"):
+                raise ValueError(f"altitud_obras.csv: filas_con_rango no válido «{filas}» en {r['id_obra']}")
             out[r["id_obra"]] = {"alt_min": a0, "alt_max": a1, "fuente": r["fuente"],
-                                 "cita": cita, "pagina": pagina, "nota": r.get("nota", "")}
+                                 "cita": cita, "pagina": pagina, "filas_propias": filas == "propias",
+                                 "nota": r.get("nota", "")}
     return out
 
 

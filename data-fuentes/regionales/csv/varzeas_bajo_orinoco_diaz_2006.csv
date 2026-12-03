@@ -1,95 +1,290 @@
 nombre_original,estados,alt_min,alt_max,notas
-Adiantum latifolium,AN BO DA MO,5,50,
-Albizia subdimidiata,AN BO DA MO,5,50,
-Alchornea castaneifolia,AN BO DA MO,5,50,
-Alchornea discolor,AN BO DA MO,5,50,
-Alibertia latifolia,AN BO DA MO,5,50,
-Alternanthera pulchella,AN BO DA MO,5,50,
-Ambrosia peruviana,AN BO DA MO,5,50,
-Arrabidaea carichanensis,AN BO DA MO,5,50,
-Arrabidaea inaequalis,AN BO DA MO,5,50,
-Azolla caroliniana,AN BO DA MO,5,50,
-Bactris guineensis,AN BO DA MO,5,50,
-Byttneria aristeguietae,AN BO DA MO,5,50,
-Byttneria rhamnifolia,AN BO DA MO,5,50,
-Caperonia castaneifolia,AN BO DA MO,5,50,
-Caperonia palustris,AN BO DA MO,5,50,
-Casearia aculeata,AN BO DA MO,5,50,
-Cecropia latiloba,AN BO DA MO,5,50,
-Ceratopteris pteridoides,AN BO DA MO,5,50,
-Cleome pilosa,AN BO DA MO,5,50,
-Coccoloba ovata,AN BO DA MO,5,50,
-Cordia tetrandra,AN BO DA MO,5,50,
-Corynostylis arborea,AN BO DA MO,5,50,
-Couepia paraensis,AN BO DA MO,5,50,
-Coutoubea ramosa,AN BO DA MO,5,50,
-Coutoubea spicata,AN BO DA MO,5,50,
-Crateva tapia,AN BO DA MO,5,50,
-Crescentia amazonica,AN BO DA MO,5,50,
-Croton bolivarensis,AN BO DA MO,5,50,
-Croton trinitatis,AN BO DA MO,5,50,
-Cynanchum montevidense,AN BO DA MO,5,50,
-Cyperus odoratus,AN BO DA MO,5,50,
-Diodia apiculata,AN BO DA MO,5,50,
-Eichhornia azurea,AN BO DA MO,5,50,
-Eichhornia crassipes,AN BO DA MO,5,50,
-Entada polystachya,AN BO DA MO,5,50,
-Eragrostis glomerata,AN BO DA MO,5,50,
-Etaballia dubia,AN BO DA MO,5,50,
-Genipa americana,AN BO DA MO,5,50,
-Guazuma ulmifolia,AN BO DA MO,5,50,
-Gustavia augusta,AN BO DA MO,5,50,
-Hecatostemon completus,AN BO DA MO,5,50,
-Heliconia psittacorum,AN BO DA MO,5,50,
-Heliotropium procumbens,AN BO DA MO,5,50,
-Homalium racemosum,AN BO DA MO,5,50,
-Inga vera,AN BO DA MO,5,50,
-Lippia alba,AN BO DA MO,5,50,
-Lonchocarpus crucisrubierae,AN BO DA MO,5,50,
-Lonchocarpus densiflorus,AN BO DA MO,5,50,
-Ludwigia decurrens,AN BO DA MO,5,50,
-Ludwigia helminthorrhiza,AN BO DA MO,5,50,
-Machaerium dubium,AN BO DA MO,5,50,
-Macrolobium acaciifolium,AN BO DA MO,5,50,
-Melloa quadrivalvis,AN BO DA MO,5,50,
-Miconia bubalina,AN BO DA MO,5,50,
-Microplumeria anomala,AN BO DA MO,5,50,
-Mikania congesta,AN BO DA MO,5,50,
-Mimosa dormiens,AN BO DA MO,5,50,
-Mimosa pellita,AN BO DA MO,5,50,
-Mouriri guianensis,AN BO DA MO,5,50,
-Nectandra pichurim,AN BO DA MO,5,50,
-Oncidium cebolleta,AN BO DA MO,5,50,
-Palicourea crocea,AN BO DA MO,5,50,
-Panicum maximum,AN BO DA MO,5,50,
-Paspalum fasciculatum,AN BO DA MO,5,50,
-Paspalum repens,AN BO DA MO,5,50,
-Passiflora foetida,AN BO DA MO,5,50,
-Passiflora misera,AN BO DA MO,5,50,
-Passiflora securiclata,AN BO DA MO,5,50,
-Paullinia cururu,AN BO DA MO,5,50,
-Phyllanthus elsiae,AN BO DA MO,5,50,
-Phyllanthus fluitans,AN BO DA MO,5,50,
-Physalis angulata,AN BO DA MO,5,50,
-Psidium maribense,AN BO DA MO,5,50,
-Ruprechtia tenuiflora,AN BO DA MO,5,50,
-Rytidostylis amazonica,AN BO DA MO,5,50,
-Salvinia auriculata,AN BO DA MO,5,50,
-Sida ciliaris,AN BO DA MO,5,50,
-Sida serrata,AN BO DA MO,5,50,
-Simaba guianensis,AN BO DA MO,5,50,
-Simaba orinocensis,AN BO DA MO,5,50,
-Simira rubescens,AN BO DA MO,5,50,
-Solanum bicolor,AN BO DA MO,5,50,
-Solanum pensile,AN BO DA MO,5,50,
-Sphenoclea zeylanica,AN BO DA MO,5,50,
-Spondias mombin,AN BO DA MO,5,50,
-Strychnos panurensis,AN BO DA MO,5,50,
-Symmeria paniculata,AN BO DA MO,5,50,
-Tabernaemontana palustris,AN BO DA MO,5,50,
-Tachigali davidsei,AN BO DA MO,5,50,
-Tanaecium jaroba,AN BO DA MO,5,50,
-Tessaria integrifolia,AN BO DA MO,5,50,
-Tillandsia flexuosa,AN BO DA MO,5,50,
-Tillandsia usneoides,AN BO DA MO,5,50,
-Utricularia foliosa,AN BO DA MO,5,50,Citada como cf.
+Aphelandra scabra,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 6): Aphelandra scabra (Vahl) Sm."
+Barleria lupulina,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 6): Barleria lupulina Lindl."
+Alternanthera pulchella,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 6): Alternanthera pulchella Kunth"
+Amaranthus australis,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 6): Amaranthus australis (A.Gray) Sauer"
+Amaranthus dubius,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 6): Amaranthus dubius Mart."
+Amaranthus spinosus,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 6): Amaranthus spinosus L."
+Pfaffia iresinoides,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 6): Pfaffia iresinoides (Kunth) Spreng."
+Spondias mombin,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 6): Spondias mombin L.; común con las planicies inundables del Amazonas (Tabla 1)"
+Xylopia aromatica,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 6): Xylopia aromatica L.; común con las planicies inundables del Amazonas (Tabla 1)"
+Duguetia riberensis,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 6): Duguetia riberensis Aristeg."
+Mandevilla symphitocarpa,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 6): Mandevilla symphitocarpa (G.Mey.) Woodson"
+Mesechites trifida,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 6): Mesechites trifida (Jacq.) Müll.Arg."
+Microplumeria anomala,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 6): Microplumeria anomala (Müll.Arg.) Markgr."
+Odontadenia nitida,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 6): Odontadenia nitida (Vahl) Müll.Arg."
+Rauvolfia ligustrina,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 6): Rauvolfia ligustrina Willd."
+Rhabdadenia macrostoma,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 6): Rhabdadenia macrostoma (Benth.) Müll.Arg."
+Tabernaemontana palustris,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 6): Tabernaemontana palustris Markgr."
+Montrichardia arborescens,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 6): Montrichardia arborescens (L.) Schott"
+Pistia stratiotes,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 6): Pistia stratiotes L."
+Bactris guineensis,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 6): Bactris guineensis (L.) H.E.Moore"
+Copernicia tectorum,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 6): Copernicia tectorum (Kunth) Mart."
+Cynanchum montevidense,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 6): Cynanchum montevidense Spreng."
+Matelea maritima,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 6): Matelea maritima (Jacq.) Woodson"
+Sarcostemma clausum,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 6): Sarcostemma clausum (Jacq.) Schult."
+Tassadia berteriana,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 6): Tassadia berteriana (Spreng.) Stevens"
+Acmella ciliata,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 6): Acmella ciliata (Kunth) Cass."
+Ageratum conyzoides,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 6): Ageratum conyzoides L."
+Ambrosia peruviana,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 6): Ambrosia peruviana Willd."
+Mikania congesta,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 7): Mikania congesta DC."
+Mikania micrantha,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 7): Mikania micrantha Kunth"
+Tessaria integrifolia,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 7): Tessaria integrifolia Ruiz & Pav."
+Xiphochaeta aquatica,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 7): Xiphochaeta aquatica Poepp."
+Azolla caroliniana,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 7): Azolla caroliniana Willd."
+Adenocalymna apurense,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 7): Adenocalymna apurense (Kunth) Sandwith"
+Arrabidaea carichanensis,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 7): Arrabidaea carichanensis (Kunth) Bureau & K.Schum."
+Arrabidaea inaequalis,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 7): Arrabidaea inaequalis (DC.) K.Schum."
+Clytostoma binatum,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 7): Clytostoma binatum (Thumb.) Sandwith"
+Crescentia amazonica,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 7): Crescentia amazonica Ducke; común con las planicies inundables del Amazonas (Tabla 1)"
+Lundia corymbifera,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 7): Lundia corymbifera (Vahl) Sandwith"
+Melloa quadrivalvis,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 7): Melloa quadrivalvis (Jacq.) A.H.Gentry"
+Tanaecium jaroba,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 7): Tanaecium jaroba Sw."
+Bixa urucurana,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 7): Bixa urucurana Willd.; común con las planicies inundables del Amazonas (Tabla 1)"
+Ceiba pentandra,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 7): Ceiba pentandra Gaertn.; común con las planicies inundables del Amazonas (Tabla 1)"
+Cordia dentata,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 7): Cordia dentata Poir."
+Cordia grandiflora,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 7): Cordia grandiflora (Desv.) Kunth"
+Cordia scabrifolia,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 7): Cordia scabrifolia A.DC."
+Cordia tetrandra,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 7): Cordia tetrandra Aubl.; común con las planicies inundables del Amazonas (Tabla 1)"
+Cordia williamsii,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 7): Cordia williamsii G.Agostini"
+Heliotropium filiforme,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 7): Heliotropium filiforme Lehm."
+Heliotropium indicum,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 7): Heliotropium indicum L."
+Heliotropium procumbens,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 7): Heliotropium procumbens Mill."
+Tillandsia flexuosa,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 7): Tillandsia flexuosa Sw."
+Tillandsia usneoides,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 7): Tillandsia usneoides Sw."
+Protium heptaphyllum,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 7): Protium heptaphyllum (Aubl.) March.; común con las planicies inundables del Amazonas (Tabla 1)"
+Acanthocereus tetragonus,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 8): Acanthocereus tetragonus (L.) Hummelinck"
+Cereus hexagonus,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 8): Cereus hexagonus (L.) Mill."
+Bauhinia ungulata,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 8): Bauhinia ungulata L."
+Brownea coccinea subsp. capitella,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 8): Brownea coccinea subsp. capitella (Jacq.) D.Velázq. & G.Agostini"
+Caesalpinia coriara,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 8): Caesalpinia coriara (Jacq.) Willd."
+Campsiandra angustifolia,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 8): Campsiandra angustifolia Spruce ex Benth."
+Campsiandra implexicaulis,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 8): Campsiandra implexicaulis Stergios"
+Campsiandra taphornii,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 8): Campsiandra taphornii Stergios"
+Macrolobium acaciifolium,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 8): Macrolobium acaciifolium (Benth.) Benth.; común con las planicies inundables del Amazonas (Tabla 1)"
+Senna occidentalis,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 8): Senna occidentalis (L.) Link"
+Tachigali davidsei,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 8): Tachigali davidsei Zarucchi & Herend."
+Tamarindus indicus,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 8): Tamarindus indicus L."
+Cleome pilosa,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 8): Cleome pilosa Benth."
+Crataeva tapia,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 8): Crataeva tapia L.; común con las planicies inundables del Amazonas (Tabla 1)"
+Polycarpea corymbosa,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 8): Polycarpea corymbosa (L.) Lam."
+Polycarpon apurense,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 8): Polycarpon apurense Kunth"
+Cecropia latiloba,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 8): Cecropia latiloba Miq.; común con las planicies inundables del Amazonas (Tabla 1)"
+Maytenus guyanensis,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 8): Maytenus guyanensis Klotzsch"
+Couepia paraensis subsp. glaucescens,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 8): Couepia paraensis subsp. glaucescens (Spruce ex Hook.f.) Prance"
+Licania lata,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 8): Licania lata J.F.Macbr."
+Licania pyrifolia,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 8): Licania pyrifolia Griseb."
+Garcinia madruno,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 8): Garcinia madruno (Kunth) Hammel"
+Buchenavia congesta,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 8): Buchenavia congesta Ducke"
+Buchenavia grandis,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 8): Buchenavia grandis Ducke"
+Combretum frangulifolium,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 8): Combretum frangulifolium Kunth"
+Commelina diffusa,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 9): Commelina diffusa Burm."
+Connarus lambertii,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 9): Connarus lambertii (DC.) Sagot"
+Connarus punctatus,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 9): Connarus punctatus Planch."
+Connarus rigidus,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 9): Connarus rigidus Forero"
+Connarus venezuelanus var. venezuelanus,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 9): Connarus venezuelanus Baill. var. venezuelanus"
+Rourea glabra var. glabra,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 9): Rourea glabra Kunth var. glabra"
+Ipomoea mauritiana,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 9): Ipomoea mauritiana Jacq."
+Costus arabicus,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 9): Costus arabicus L."
+Cayaponia cruegeri,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 9): Cayaponia cruegeri (Naudin) Cogn."
+Melochia trilobata,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 9): Melochia trilobata Cogn."
+Momordica charantia,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 9): Momordica charantia L."
+Rytidostylis amazonica,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 9): Rytidostylis amazonica (Mart.) Spruce"
+Cyperus odoratus,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 9): Cyperus odoratus L."
+Fuirena umbellata,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 9): Fuirena umbellata Rottb."
+Tapura cf. capitulifera,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 9): Tapura cf. capitulifera Spruce ex Baill.; determinada como «cf.» en la obra"
+Erythroxylum havanense,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 9): Erythroxylum havanense Jacq."
+Erythroxylum steyermarkii,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 9): Erythroxylum steyermarkii Plowman"
+Alchornea castaneifolia,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 9): Alchornea castaneifolia (Willd.) A.Juss."
+Alchornea discolor,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 9): Alchornea discolor Poepp.; común con las planicies inundables del Amazonas (Tabla 1)"
+Caperonia castaneifolia,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 9): Caperonia castaneifolia (L.) A.St.Hil.; común con las planicies inundables del Amazonas (Tabla 1)"
+Caperonia palustris,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 9): Caperonia palustris (L.) A.St.Hil."
+Croton bolivarensis,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 9): Croton bolivarensis Croizat"
+Croton lobatus,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 9): Croton lobatus L."
+Croton trinitatis,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 9): Croton trinitatis Millsp."
+Phyllanthus elsiae,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 10): Phyllanthus elsiae Urb."
+Phyllanthus fluitans,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 10): Phyllanthus fluitans Benth. ex Müll.Arg."
+Phyllanthus paezensis,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 10): Phyllanthus paezensis Jabl."
+Piranhea trifoliata,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 10): Piranhea trifoliata Baill.; común con las planicies inundables del Amazonas (Tabla 1)"
+Acosmium nitens,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 10): Acosmium nitens (Vogel) Yakovlev; común con las planicies inundables del Amazonas (Tabla 1)"
+Aeschynomene fluminensis var. fluminensis,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 10): Aeschynomene fluminensis Vell. var. fluminensis"
+Aeschynomene rudis,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 10): Aeschynomene rudis Benth."
+Andira surinamensis,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 10): Andira surinamensis (Bondt.) Splitg.; común con las planicies inundables del Amazonas (Tabla 1)"
+Centrosema brasilianum,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 10): Centrosema brasilianum (L.) Benth."
+Crotalaria incana,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 10): Crotalaria incana L."
+Crotalaria retusa,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 10): Crotalaria retusa L."
+Cymbosena roseum,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 10): Cymbosena roseum Benth."
+Dalbergia amazonica,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 10): Dalbergia amazonica (Radlk. ex Köpff.) Ducke; común con las planicies inundables del Amazonas (Tabla 1)"
+Dalbergia ecastaphyllum,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 10): Dalbergia ecastaphyllum (L.) Taub.; común con las planicies inundables del Amazonas (Tabla 1)"
+Dalbergia revoluta,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 10): Dalbergia revoluta Ducke"
+Derris moniliformis,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 10): Derris moniliformis (L.f.) Ducke"
+Etaballia dubia,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 10): Etaballia dubia (Kunth) Rudd."
+Indigofera suffruticosa,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 10): Indigofera suffruticosa Mill."
+Lonchocarpus crucisrubierae,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 10): Lonchocarpus crucisrubierae Pittier"
+Lonchocarpus densiflorus,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 10): Lonchocarpus densiflorus Benth."
+Lonchocarpus fendleri,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 10): Lonchocarpus fendleri Benth."
+Machaerium aristulatum,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 10): Machaerium aristulatum (Spruce ex Benth.) Ducke; común con las planicies inundables del Amazonas (Tabla 1)"
+Machaerium biovulatum,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 10): Machaerium biovulatum Mich."
+Machaerium dubium,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 10): Machaerium dubium (Kunth) Rudd."
+Machaerium ferox,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 11): Machaerium ferox (Mart. ex Benth.) Ducke"
+Machaerium inundatum,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 11): Machaerium inundatum (Mart. ex Benth.) Ducke; común con las planicies inundables del Amazonas (Tabla 1)"
+Machaerium striatum,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 11): Machaerium striatum Johnston"
+Phaseolus vulgaris,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 11): Phaseolus vulgaris L."
+Pterocarpus acapulcensis,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 11): Pterocarpus acapulcensis Rose"
+Pterocarpus amazonum,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 11): Pterocarpus amazonum (Benth.) Amshoff."
+Pterocarpus rohrii,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 11): Pterocarpus rohrii Vahl"
+Sesbania sericea,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 11): Sesbania sericea (Willd.) Link."
+Stylosanthes angustifolia,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 11): Stylosanthes angustifolia Vogel"
+Swartzia dipetala,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 11): Swartzia dipetala Willd."
+Swartzia leptopetala,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 11): Swartzia leptopetala Benth.; común con las planicies inundables del Amazonas (Tabla 1)"
+Casearia aculeata,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 11): Casearia aculeata Jacq.; común con las planicies inundables del Amazonas (Tabla 1)"
+Casearia piitumba,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 11): Casearia piitumba Sleumer"
+Hecatostemon completus,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 11): Hecatostemon completus (Jacq.) Sleumer"
+Homalium recemosum,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 11): Homalium recemosum Jacq.; común con las planicies inundables del Amazonas (Tabla 1)"
+Laetia procera,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 11): Laetia procera (Poepp.) Eichler"
+Coutoubea ramosa,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 11): Coutoubea ramosa Aubl."
+Coutoubea spicata,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 11): Coutoubea spicata Aubl."
+Heliconia psittacorum,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 11): Heliconia psittacorum L.f."
+Hippocratea volubilis,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 11): Hippocratea volubilis L."
+Pristimera nervosa,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 11): Pristimera nervosa (Miers) A.C.Sm."
+Nectandra pichurim,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 11): Nectandra pichurim (Kunth) Mez"
+Gustavia augusta,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 12): Gustavia augusta L.; común con las planicies inundables del Amazonas (Tabla 1)"
+Gustavia pulchra,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 12): Gustavia pulchra Miers; común con las planicies inundables del Amazonas (Tabla 1)"
+Utricularia cf. foliosa,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 12): Utricularia cf. foliosa L.; determinada como «cf.» en la obra"
+Strychnos mattogrossensis,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 12): Strychnos mattogrossensis S.Moore; común con las planicies inundables del Amazonas (Tabla 1)"
+Strychnos panurensis,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 12): Strychnos panurensis Sprague & Sandwith; común con las planicies inundables del Amazonas (Tabla 1)"
+Phthirusa pyrifolia,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 12): Phthirusa pyrifolia (Kunth) Eichler"
+Byrsonima japurensis,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 12): Byrsonima japurensis A.Juss.; común con las planicies inundables del Amazonas (Tabla 1)"
+Clonodia complicata,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 12): Clonodia complicata (Kunth) W.R.Anderson"
+Malpighia glabra,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 12): Malpighia glabra L."
+Hibiscus furcellatus,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 12): Hibiscus furcellatus Desv."
+Hibiscus striatus subsp. lambertianus,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 12): Hibiscus striatus subsp. lambertianus (Kunth) O.J.Blanch."
+Sida ciliris,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 12): Sida ciliris L."
+Sida serrata,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 12): Sida serrata Willd."
+Aciotis cf. acuminata,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 12): Aciotis cf. acuminata (Mart.) Triana; determinada como «cf.» en la obra"
+Miconia bubalina,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 12): Miconia bubalina (D.Don) Naudin"
+Mouriri cf. guianensis,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 12): Mouriri cf. guianensis Aubl.; común con las planicies inundables del Amazonas (Tabla 1); determinada como «cf.» en la obra"
+Mouriri cf. nigra,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 12): Mouriri cf. nigra (DC.) Morley; determinada como «cf.» en la obra"
+Trichilia inaequilatera,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 12): Trichilia inaequilatera T.D.Penn.; común con las planicies inundables del Amazonas (Tabla 1)"
+Trichilia mazanensis,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 12): Trichilia mazanensis J.F.Macbr.; común con las planicies inundables del Amazonas (Tabla 1)"
+Trichilia quadrijuga subsp. quadrijuga,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 12): Trichilia quadrijuga Kunth subsp. quadrijuga; común con las planicies inundables del Amazonas (Tabla 1)"
+Trichilia rubra,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 12): Trichilia rubra C.DC."
+Trichilia schomburgkii subsp. schomburgkii,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 12): Trichilia schomburgkii C.DC. subsp. schomburgkii"
+Trichilia trifolia,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 12): Trichilia trifolia L."
+Cissampelos pareira,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 13): Cissampelos pareira L."
+Acacia articulata,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 13): Acacia articulata Ducke"
+Acacia macracantha,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 13): Acacia macracantha Humb. & Bonpl."
+Albizia subdimidiata,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 13): Albizia subdimidiata (Splitg.) Barneby & J.W.Grimes; común con las planicies inundables del Amazonas (Tabla 1)"
+Entada polystachya,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 13): Entada polystachya (L.) DC."
+Hydrochorea corymbosa,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 13): Hydrochorea corymbosa (Rich.) Barneby & J.W.Grimes; común con las planicies inundables del Amazonas (Tabla 1)"
+Inga ingoides,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 13): Inga ingoides (Rich.) Willd."
+Inga laurina,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 13): Inga laurina (Sw.) Willd."
+Inga nobilis,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 13): Inga nobilis Willd.; común con las planicies inundables del Amazonas (Tabla 1)"
+Inga pezizifera,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 13): Inga pezizifera Benth."
+Inga stenoptera,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 13): Inga stenoptera Benth."
+Inga vera,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 13): Inga vera Willd.; común con las planicies inundables del Amazonas (Tabla 1)"
+Inga vera subsp. affinis,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 13): Inga vera subsp. affinis (DC.) T.D.Penn."
+Leucaena leucocephala subsp. glabrata,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 13): Leucaena leucocephala subsp. glabrata (Rose) Zarate"
+Mimosa dormiens,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 13): Mimosa dormiens Humb. & Bonpl."
+Mimosa pellita,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 13): Mimosa pellita Humb. & Bonpl."
+Zygia cataractae,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 13): Zygia cataractae (Kunth) L.Rico; común con las planicies inundables del Amazonas (Tabla 1)"
+Zygia latifolia var. comunis,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 13): Zygia latifolia var. comunis Barneby & J.W.Grimes; común con las planicies inundables del Amazonas (Tabla 1)"
+Zygia latifolia var. latifolia,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 13): Zygia latifolia var. latifolia"
+Zygia unifoliolata,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 13): Zygia unifoliolata (Benth.) Pittier; común con las planicies inundables del Amazonas (Tabla 1)"
+Brosimum guianense,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 13): Brosimum guianense Aubl.; común con las planicies inundables del Amazonas (Tabla 1)"
+Ficus maxima,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 13): Ficus maxima Mill."
+Stylogyne micrantha,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 13): Stylogyne micrantha (Kunth) Mez"
+Calyptranthes multiflora,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 13): Calyptranthes multiflora O.Berg; común con las planicies inundables del Amazonas (Tabla 1)"
+Calyptranthes pullei,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 13): Calyptranthes pullei Burret.; común con las planicies inundables del Amazonas (Tabla 1)"
+Eugenia amblyosepala,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 13): Eugenia amblyosepala McVaugh"
+Eugenia cribrata,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 13): Eugenia cribrata McVaugh"
+Myrciaria dubia,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 14): Myrciaria dubia McVaugh"
+Myrciaria floribunda,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 14): Myrciaria floribunda (West. ex Willd.) O.Berg; común con las planicies inundables del Amazonas (Tabla 1)"
+Pseudanamomis umbellulifera,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 14): Pseudanamomis umbellulifera (Kunth) Kausel"
+Psidium acutangulum,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 14): Psidium acutangulum DC.; común con las planicies inundables del Amazonas (Tabla 1)"
+Psidium densiconum,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 14): Psidium densiconum DC.; común con las planicies inundables del Amazonas (Tabla 1)"
+Psidium maribense,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 14): Psidium maribense DC.; común con las planicies inundables del Amazonas (Tabla 1)"
+Syzygium cumini,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 14): Syzygium cumini (L.) Skeels."
+Ouratea grandiflora,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 14): Ouratea grandiflora (DC.) Engl."
+Cathedra acuminata,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 14): Cathedra acuminata (Benth.) Miers"
+Ludwigia decurrens,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 14): Ludwigia decurrens Walter"
+Ludwigia helminthorrhiza,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 14): Ludwigia helminthorrhiza (Mart.) Hara"
+Ludwigia hyssopifolia,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 14): Ludwigia hyssopifolia (G.Don) Exell"
+Ludwigia octovalis,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 14): Ludwigia octovalis (Jacq.) Raven"
+Ceratopteris pteridoides,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 14): Ceratopteris pteridoides (Hook.) Hieron."
+Passiflora foetida,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 14): Passiflora foetida L."
+Passiflora misera,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 14): Passiflora misera Kunth"
+Passiflora nitida,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 14): Passiflora nitida Kunth"
+Passiflora securiclata,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 14): Passiflora securiclata Mart."
+Piper marginatum,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 14): Piper marginatum Jacq."
+Plumbago scandens,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 14): Plumbago scandens L."
+Tristicha trifaria,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 14): Tristicha trifaria (Bory ex Willd.) Spreng."
+Brachiaria fasciculata,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 15): Brachiaria fasciculata (Sw.) L.Parodi"
+Eragrostis glomerata,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 15): Eragrostis glomerata (Walter) L.H.Dewey"
+Gynerium sagittatum,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 15): Gynerium sagittatum (Aubl.) Beauv."
+Panicum maximum,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 15): Panicum maximum Jacq."
+Panicum millegrana,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 15): Panicum millegrana Schrad."
+Paspalum fasciculatum,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 15): Paspalum fasciculatum Willd."
+Paspalum repens,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 15): Paspalum repens Berg."
+Setaria tenax,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 15): Setaria tenax (L.Rich.) Desv."
+Antigonon leptopus,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 15): Antigonon leptopus Hook. & Arnott."
+Coccoloba ovata,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 15): Coccoloba ovata Benth."
+Ruphrechtia cruegerii,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 15): Ruphrechtia cruegerii Griseb."
+Ruphrechtia tenuiflora,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 15): Ruphrechtia tenuiflora Benth.; común con las planicies inundables del Amazonas (Tabla 1)"
+Symmeria paniculata,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 15): Symmeria paniculata Benth.; común con las planicies inundables del Amazonas (Tabla 1)"
+Eichhornia azurea,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 15): Eichhornia azurea (Sw.) Kunth"
+Eichornia crassifolia,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 15): Eichornia crassifolia (Mart.) Solms"
+Talinum triangulare,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 15): Talinum triangulare (Jacq.) Willd."
+Adiantum latifolium,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 15): Adiantum latifolium Lam."
+Pityrogramma calomelanos,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 15): Pityrogramma calomelanos (L.) Link"
+Alibertia latifolia,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 15): Alibertia latifolia (Benth.) Schum.; común con las planicies inundables del Amazonas (Tabla 1)"
+Amaioua cf. guianensis,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 15): Amaioua cf. guianensis Aubl.; determinada como «cf.» en la obra"
+Borreria densiflora,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 15): Borreria densiflora DC."
+Diodia apiculata,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 15): Diodia apiculata (Willd.) Schum."
+Genipa americana var. americana,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 15): Genipa americana L. var. americana; común con las planicies inundables del Amazonas (Tabla 1)"
+Guettarda divaricata,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 15): Guettarda divaricata (Humb. & Bonpl.) Standl."
+Palicourea crocea,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 15): Palicourea crocea (Sw.) Roem. & Schult."
+Posoqueria panamensis,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 16): Posoqueria panamensis Walp."
+Psychotria deflexa,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 16): Psychotria deflexa DC."
+Simira rubescens,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 16): Simira rubescens (Benth.) Bremek. ex Steyerm.; común con las planicies inundables del Amazonas (Tabla 1)"
+Salvinia auriculata,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 16): Salvinia auriculata Aubl."
+Cupania cinerea,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 16): Cupania cinerea Poepp. & Endl.; común con las planicies inundables del Amazonas (Tabla 1)"
+Melicoccus bijugatus,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 16): Melicoccus bijugatus Jacq."
+Paullinia cururu,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 16): Paullinia cururu L."
+Pouteria orinocensis,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 16): Pouteria orinocensis (Aubrév.) Penn."
+Lindernia crustacea,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 16): Lindernia crustacea (L.) F.Muell."
+Scoparia dulcis,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 16): Scoparia dulcis L."
+Stemodia foliosa,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 16): Stemodia foliosa Benth."
+Simaba guianensis,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 16): Simaba guianensis Aubl.; común con las planicies inundables del Amazonas (Tabla 1)"
+Simaba orinocensis,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 16): Simaba orinocensis Kunth; común con las planicies inundables del Amazonas (Tabla 1)"
+Physalis angulata,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 16): Physalis angulata L."
+Schwenckia grandiflora,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 16): Schwenckia grandiflora Benth."
+Solanum bicolor,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 16): Solanum bicolor Roem. & Schult."
+Solanum pensile,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 16): Solanum pensile Sendth."
+Solanum rugosum,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 16): Solanum rugosum Dunal"
+Solanum schomburgkii,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 16): Solanum schomburgkii Sendth."
+Solanum subinerme,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 16): Solanum subinerme Jacq."
+Sphenoclea zeylanica,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 16): Sphenoclea zeylanica Gaertn."
+Byttneria aristeguietae,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 16): Byttneria aristeguietae Cristóbal"
+Byttneria rhamnifolia,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 16): Byttneria rhamnifolia Benth."
+Guazuma ulmifolia var. ulmifolia,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 16): Guazuma ulmifolia Lam. var. ulmifolia; común con las planicies inundables del Amazonas (Tabla 1)"
+Helicteres guazumaefolia,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 16): Helicteres guazumaefolia Kunth"
+Melochia arenosa,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 16): Melochia arenosa Benth."
+Lasiadenia rupestris,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 17): Lasiadenia rupestris Benth."
+Corchorus aestuans,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 17): Corchorus aestuans L."
+Luehea seemannii,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 17): Luehea seemannii Triana & Planch."
+Triumfetta semitriloba,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 17): Triumfetta semitriloba Jacq."
+Piriqueta undulata,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 17): Piriqueta undulata Urb."
+Celtis iguanaea,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 17): Celtis iguanaea (Jacq.) Sarg.; común con las planicies inundables del Amazonas (Tabla 1)"
+Laportea aestuans,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 17): Laportea aestuans (L.) Chew"
+Lantana camara,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 17): Lantana camara L."
+Lippia alba,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 17): Lippia alba (Mill.) N.E.Br."
+Stachytarpheta cayennensis,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 17): Stachytarpheta cayennensis (Rich.) Vahl"
+Vitex orinocensis var. multiflora,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 17): Vitex orinocensis var. multiflora (Miq.) Huber"
+Corynostylis arborea,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 17): Corynostylis arborea (L.) Blake"
+Corynostylis carthagenensis,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 17): Corynostylis carthagenensis H.Karst."
+Hybanthus oppositifolius,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 17): Hybanthus oppositifolius (L.) Taubert."
+Cissus alata,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 17): Cissus alata Jacq."
+Cissus erosa subsp. erosa,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 17): Cissus erosa L.Rich. subsp. erosa"
+Cissus sicioydes,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 17): Cissus sicioydes L."
+Cissus verticillata,,,,"Díaz & Rosales 2006, Tabla 1 (PDF p. 17): Cissus verticillata (L.) Nicholson & C.E.Jarvis"

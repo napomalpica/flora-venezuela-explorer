@@ -1,0 +1,629 @@
+# -*- coding: utf-8 -*-
+"""
+extraer_listas_regionales.py
+============================
+Lista de especies de una obra regional leída de la propia lista de la obra (entradas de un
+catálogo o filas de su tabla de especies), con la página de cada una. Sustituye, obra por obra,
+la lista del extractor genérico (extraer_pdf_regional.py), que tomaba todo binomio del texto:
+sinónimos, especies citadas en la discusión o comparadas con otras zonas.
+
+Modos (OBRAS[...]):
+  - por letra (por defecto): cada entrada empieza por el nombre en la letra de `fuente`
+    (negrita cursiva, cursiva) y sigue el autor en redonda; el nombre puede partirse en 2-3
+    líneas. Con `genero`, «P. acuminata» se completa con el último encabezado de género en esa
+    letra («Prestoea»). Los colectores en cursiva («A. Castillo 4558») no abren entrada (llevan
+    cifras). Los nombres entre corchetes (sinónimos) van en redonda y no cuentan.
+  - «bloque» (PDF sin cursivas): cada entrada es un párrafo cuya primera línea empieza por el
+    nombre y el autor.
+  - «linea» (tabla de especies): cada línea de la columna de especies que empieza por el nombre
+    (seguido del autor o sola). Solo la columna de la izquierda (no los nombres comunes). Con
+    `abreviado`, «S. italica» es especie del último género con esa inicial. `paginas_extra`:
+    otras tablas de la obra con especies registradas en el área (cuadros de IVI de las parcelas).
+
+Reglas comunes:
+  - un binomio con el género abreviado solo cuenta si sigue rango infraespecífico (var., subsp.,
+    f.), salvo con `abreviado` o `genero`;
+  - «Género sp.» no se escribe (no se puede cruzar con una especie); «cf.», «aff.» y «x» se
+    conservan en el nombre; la grafía es la de la obra (el cruce con la WCVP la resuelve o la deja
+    sin cruzar, con constancia);
+  - altitud (`altitud`: True): la que la entrada da a la especie («…; 100-1200 m snm»), con los
+    extremos impresos, paréntesis incluidos («(1500-) 1950-2600 m snm» → 1500–2600). Nunca el
+    rango de la obra;
+  - control: el número de especies distintas debe coincidir con el que declara la obra
+    (OBRAS[...]["especies"], con su página) o la diferencia debe estar explicada en
+    OBRAS[...]["diferencia"]; si no, el script se detiene.
+
+Salida: data-fuentes/regionales/csv/<id_obra>.csv (nombre_original, estados, alt_min, alt_max,
+notas), con la cita y la página de cada entrada en `notas`.
+
+Uso:
+  python scripts/extraer_listas_regionales.py <id_obra> [--salida ruta.csv] [--comparar]
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import re
+from pathlib import Path
+
+import unicodedata
+
+import pymupdf
+
+ROOT = Path(__file__).resolve().parents[1]
+REG = ROOT / "data-fuentes" / "regionales"
+TRANS = ROOT / "data-curacion" / "transcripciones"
+PDF_DIRS = [REG / "pdfs", REG / "pdfs_flora_venezuela"]
+COLS_OUT = ["nombre_original", "estados", "alt_min", "alt_max", "notas"]
+
+# Configuración por obra: páginas del PDF (1 = primera), desfase de página impresa, cómo
+# reconocer la negrita cursiva y el total de especies que declara la obra (con su página).
+OBRAS = {
+    "puerto_ayacucho_nozawa_2019": {
+        "pdf": "Check actabotanica,+Gestor_a+de+la+revista,+2.+Florística_Puerto_Ayacucho (1).pdf",
+        "paginas": (12, 54), "desfase": 30,   # pág. impresa = pág. PDF + 30 (PDF 15 = p. 45)
+        "fuente": "BoldIt",
+        "especies": 563, "pagina_total": 31,
+        "cita": "Nozawa et al. 2019",
+        "diferencia": "Se leen 559 especies frente a 563 del resumen (p. 31). Cada género en negrita tiene su "
+                      "especie en la lista y los recuentos por familia no se pueden sumar (formatos distintos; "
+                      "las familias grandes lo dan en otro sitio): las 4 restantes no se han localizado.",
+    },
+    "arbustivas_cuao_sipapo_avendano_2006": {
+        "pdf": "CATALOGO DE ESPECIES ARBUSTIVAS Cuao SIpapo.pdf",
+        "paginas": (9, 20), "desfase": 233,   # PDF 10 = p. 243
+        "fuente": "Times-Italic",             # entrada: nombre en cursiva y autor en redonda
+        "especies": 74, "pagina_total": 235,  # Resumen y p. 238
+        "cita": "Avendaño & Castillo 2006",
+        # Cada entrada da hábitat y altitud de la especie («Bosques ribereños…, 100-225 m snm»),
+        # antes de «Área de estudio»: es la altitud que la obra da a la especie.
+        "altitud": True,
+    },
+    "sipapo_camaripano_2003": {
+        "pdf": "Camaripano-Venero & Castillo 2003_Espermatofitas_Cuao-Sipapo.pdf",
+        "paginas": (16, 138), "desfase": 0,   # PDF de SciELO: sin paginación de la revista
+        "modo": "bloque",                     # sin cursivas: entrada = párrafo que empieza por el nombre
+        "especies": 614, "pagina_total": "Resumen",
+        "cita": "Camaripano-Venero & Castillo 2003, PDF de SciELO",
+        "diferencia": "Se leen 607 especies con epíteto y 3 entradas determinadas solo a género (Guatteria sp., "
+                      "Copaifera sp., Caraipa sp.): 610 frente a 614 del resumen. Las 4 restantes no se han "
+                      "localizado entre las entradas del catálogo.",
+        # «Árbol; bosque ribereño…; 100-1200 m snm. Río Sipapo: …»: altitud que la obra da a la especie
+        "altitud": True,
+    },
+    "paramos_monocot_briceno_2006": {
+        "pdf": "Catalogo_Paramos_Venezuela_Monocotiledoneas_Briceno_Morillo_2006.pdf",
+        "paginas": (5, 41), "desfase": 87,    # PDF 5 = p. 92; p. 129 ya es discusión (cita otras especies)
+        # cabeceras y pies de página que cortan una entrada («…1675-3700 m 119 Catálogo de las plantas …
+        # 6.CatalogodePlantas 4/24/06 11:22 PM Page 119 snm»)
+        "ruido": r"\s*\d*\s*(?:Catálogo de las plantas …|Briceño y Morillo)\s*\d*|\s*6\.CatalogodePlantas.*?Page \d+",
+        "fuente": "Times-Italic",             # entrada: «P. acuminata» en cursiva, autor en redonda
+        "genero": "Times-Bold",               # encabezado de género en negrita («Prestoea Hook.f.»)
+        "especies": 520, "pagina_total": 89,  # Resumen
+        "cita": "Briceño & Morillo 2006",
+        "diferencia": "Se leen 511 especies frente a 520 del resumen. La propia obra no cuadra: el resumen da "
+                      "200 Orchidaceae y el encabezado de la familia, 202 (p. 102). Las 9 restantes no se han "
+                      "localizado. Los nombres entre corchetes son sinónimos y no se toman.",
+        # «… bm, sub, (1500-) 1950-2600 m snm»: intervalo de la especie en todo el país (p. 91:
+        # «se incluye la información disponible para toda el área de distribución de la especie en el país»)
+        "altitud": True,
+    },
+    # --- Tablas de especies con autor (modo «linea») ---
+    "rio_kakada_caura_diaz_2012": {
+        "pdf": "OA_2012_Composición florística, estructura y diversidad del bosque ribereño del Río.pdf",
+        "paginas": (4, 6), "desfase": 274,    # Cuadro 1, pp. 278-280
+        "modo": "linea",
+        "especies": 110, "pagina_total": 275,  # Resumen
+        "cita": "Díaz et al. 2012",
+        "paginas_extra": [(7, 9)],            # Cuadros 3, 5 y 7 (IVI de las parcelas), pp. 281-283
+        "diferencia": "El Cuadro 1 da 80 especies y 30 filas determinadas solo a género (= 110 del resumen). "
+                      "Los cuadros de IVI de las parcelas (Cuadros 3, 5 y 7) nombran especies que el Cuadro 1 "
+                      "no incluye: se añaden, con su página.",
+    },
+    "las_delicias_bolivar_diaz_2007": {
+        "pdf": "OA_2007_Composición florística y estructura de bosques en los asentamientos campesi.pdf",
+        "paginas": (19, 24), "desfase": 0,    # Anexo 1, pp. 19-24
+        "modo": "linea",
+        "especies": None, "pagina_total": "",
+        "cita": "Díaz 2007",
+        "paginas_extra": [(9, 11)],           # tablas de IVI de los bosques deciduo y semideciduo, pp. 9-11
+        "diferencia": "La obra no da el total del Anexo 1 (lista de plantas coleccionadas y observadas). Las "
+                      "tablas de IVI de las parcelas (pp. 9-11) nombran especies que el Anexo 1 no incluye: "
+                      "se añaden, con su página.",
+    },
+    "araya_suroccidental_jimenez_2017": {
+        "pdf": "Check ASPECTOS FLORÍSTICOS, FENOLÓGICOS Y ETNOBOTÁNICOS EN EL SECTOR SUROCCIDENTAL DE LA PENÍNSULA DE ARAYA, VENEZUELA.pdf",
+        "paginas": (8, 11), "desfase": 209,   # Tabla 1, pp. 217-220
+        "modo": "linea", "abreviado": True,   # «C. dipsaceus» bajo «Cucumis anguria»
+        "especies": 93, "pagina_total": 211,  # Resumen
+        "cita": "Jiménez et al. 2017, Tabla 1",
+        "diferencia": "Se leen 90 especies frente a 93 del resumen; los recuentos por familia del texto "
+                      "(p. 220: Fabaceae 14, Poaceae 11, Euphorbiaceae 7, Cactaceae 6, Apocynaceae y Malvaceae 5) "
+                      "coinciden con la tabla. Las 3 restantes no se han localizado.",
+    },
+    "caparo_lenosas_leon_2014": {
+        "pdf": "ELEMENTOS XILEMÁTICOS DE CONDUCCIÓN EN Barinas.pdf",
+        "paginas": (7, 10), "desfase": 89,    # Tabla 1, pp. 96-99
+        "modo": "linea", "abreviado": True,
+        "especies": 69, "pagina_total": 91,   # Título y resumen
+        "cita": "León 2014, Tabla 1",
+        "diferencia": "68 especies y 1 fila determinada solo a género (Annona sp.) = 69 del título.",
+        "sustituir": {"À": "fl"},             # el PDF codifica la ligadura «fl» como «À» («grandiÀora»)
+    },
+    "sierra_baragua_mondragon_2015": {
+        "pdf": None, "paginas": (7, 11), "desfase": 90,    # Cuadro 3, pp. 97-101
+        "modo": "linea",
+        "especies": 118, "pagina_total": 103, "cita": "Mondragón & Alvarado 2015, Cuadro 3",
+        "diferencia": "103 especies y 15 filas determinadas solo a género = 118 de las Conclusiones (p. 103).",
+    },
+    "la_cumaca_varela_2015": {
+        "pdf": None, "paginas": (3, 3), "desfase": 2,      # Tabla 1, p. 5
+        "modo": "linea", "x_max": 300,
+        "especies": 95, "pagina_total": 3, "cita": "Varela et al. 2015, Tabla 1",
+        "adicionales": "la_cumaca_varela_2015_adicionales.csv", "cita_adicionales": "Varela et al. 2015",
+        "diferencia": "El PDF publicado solo trae la primera página de la Tabla 1 (p. 5), repetida como "
+                      "«Tabla 2» en la p. 6; el resto de la lista (desde Caesalpiniaceae) no está en el PDF. "
+                      "Se escriben las de esa página y las que la obra nombra en otras partes: los 20 nuevos "
+                      "registros del Apéndice 1 (con la altitud de su ejemplar en la finca) y los frutales y "
+                      "ornamentales no nativos del texto (p. 7). El resto de las 95 no puede leerse.",
+    },
+    "cienaga_la_palmita_vera_2010": {
+        "pdf": None, "paginas": (7, 8), "desfase": 21,     # Tabla 1, pp. 28-29
+        "modo": "linea", "abreviado": True, "quitar": r"^(?:a,b|a|b)(?=[A-Z][a-z])",
+        "especies": 48, "pagina_total": 23, "cita": "Vera et al. 2010, Tabla 1",
+        "diferencia": "La Tabla 1 tiene 48 filas: 45 especies, Phoradendron sp. y dos «No identificada» "
+                      "(Malpighiaceae y Menispermaceae).",
+    },
+    "arboreas_maracaibo_soto_2014": {
+        "pdf": None, "paginas": (8, 13), "desfase": 340,   # Cuadro 1, pp. 348-353
+        "modo": "linea", "abreviado": True,
+        "especies": 43, "pagina_total": 341, "cita": "Soto et al. 2014, Cuadro 1",
+        "diferencia": "El Cuadro 1 (tabla girada, pp. 348-353) tiene 41 filas, todas con especie, frente a "
+                      "las 43 del resumen y del texto (p. 347): la diferencia es de la propia obra. "
+                      "«Erythrina indica Lam. picta Hort.» (p. 350) se escribe como Erythrina indica.",
+    },
+    "cerro_platillon_meier_2005": {
+        "pdf": None, "paginas": (17, 25), "desfase": 37,   # Anexo 1, pp. 54-62
+        "modo": "linea", "x_max": 300, "quitar": r"^\*", "marca": "*",
+        "altitud": True, "alt_columna": 600,               # columnas «alt. min.» y «alt. max.»
+        "especies": None, "pagina_total": "39 (resumen: 174 reportes nuevos para Guárico, marcados con «*»)",
+        "cita": "Meier 2005, Anexo 1",
+        # «Adiantum tetraphyllum vel aff.» (p. 62): «o próxima a», se escribe como aff.
+        "sustituir": {"Adiantum tetraphyllum vel aff.": "Adiantum aff. tetraphyllum"},
+        "diferencia": "La obra no da el total de especies; el control es la marca «*» (primer reporte para "
+                      "Guárico): 174 filas marcadas = 174 reportes nuevos del resumen (p. 39). 14 filas "
+                      "determinadas solo a género y 5 «N.I.» no se escriben. Vismia baccifera subsp. dealbata "
+                      "(rango en la línea siguiente, p. 56) se escribe como Vismia baccifera.",
+    },
+    "chama_seco_aranguren_2015": {
+        "pdf": None, "paginas": (24, 24), "desfase": 61,   # Appendix 1, p. 85 (dos columnas)
+        "modo": "linea", "x_max": 600,
+        "especies": 62, "pagina_total": 63, "cita": "Aranguren et al. 2015, Appendix 1",
+    },
+    "paraguana_costera_varela_2015": {
+        "pdf": None, "paginas": (5, 7), "desfase": 247,    # Tabla I, pp. 252-254
+        "modo": "linea", "separar_pegados": True, "quitar_tildes": True, "x_min": 120,   # columna «Especie» desde ~141 pt
+        # erratas de composición del artículo impreso (espacio desplazado, pp. 252 y 253)
+        "sustituir": {"Sesuviumed monstonei": "Sesuvium edmonstonei", "Chaetocalyxs candens": "Chaetocalyx scandens"},
+        "especies": 83, "pagina_total": 249, "cita": "Varela 2015, Tabla I",
+        "diferencia": "76 especies y 7 filas determinadas solo a género = 83 del resumen.",
+    },
+    "delta_monagas_larez_2011": {
+        "pdf": None, "paginas": (14, 28), "desfase": 287,  # catálogo, pp. 301-315
+        "fuente": "Italic",                                # nombre en cursiva, autor en redonda
+        # cabecera de las páginas impares y título en cursiva de la bibliografía (p. 314)
+        "excluir": ("Plantas vasculares", "Fish community"),
+        "especies": 181, "pagina_total": 289, "cita": "Lárez et al. 2011",
+        "diferencia": "169 especies y 12 entradas determinadas solo a género = 181 del resumen (p. 289). "
+                      "Los encabezados de familia («(2 gén., 3 spp.)») suman 178: la diferencia es de la obra.",
+    },
+    "cucurital_rodriguez_2018": {
+        "pdf": None, "paginas": (36, 107), "desfase": 0,   # Anexo 1, pp. 36-107
+        "fuente": "Italic",                                # nombre en cursiva, autor en redonda
+        # cada entrada da la cota de sus ejemplares en la cuenca («420, 1150 m snm»)
+        "altitud": True,
+        "especies": 1049, "pagina_total": 1, "cita": "Rodríguez et al. 2018, Anexo 1",
+        "diferencia": "Se leen 968 especies; el texto (p. 20) da 966 taxones identificados hasta especie y el "
+                      "Anexo tiene además 54 entradas determinadas solo a género. La obra no cuadra en el total: "
+                      "la Tabla 1 y el resumen dan 1049 y los encabezados de familia del Anexo suman 1117.",
+    },
+    "fosas_petroleras_hernandez_2017": {
+        "pdf": None, "paginas": (10, 11), "desfase": 29,   # Tabla 4, pp. 39-40
+        "modo": "linea", "abreviado": True,
+        "especies": 40, "pagina_total": 31, "cita": "Hernández et al. 2017, Tabla 4",
+        "diferencia": "39 especies y 1 fila determinada solo a género = 40 del resumen.",
+    },
+    "cerro_quemado_puerto_ordaz_2023": {
+        "pdf": None, "paginas": (7, 9), "desfase": 43,     # Tabla 1, pp. 50-52
+        "modo": "linea", "abreviado": True,
+        "especies": 73, "pagina_total": "Resumen", "cita": "Cerro Quemado 2023, Tabla 1",
+        "diferencia": "La Tabla 1 da 68 especies y 6 filas determinadas solo a género (74) frente a 73 del resumen.",
+    },
+    "la_trilla_pittier_leython_2006": {
+        "pdf": None, "paginas": (5, 7), "desfase": 301,    # Tabla 1, pp. 306-308
+        "paginas_extra": [(10, 11)],                       # perfiles de las parcelas (Figs. 2-4), pp. 311-312
+        "modo": "linea", "abreviado": True,
+        "especies": None, "pagina_total": "", "cita": "Leython 2006, Tabla 1",
+        "diferencia": "La obra da la riqueza por parcela (49, 47…), no el total de la Tabla 1. Las leyendas de "
+                      "los perfiles de las parcelas (Figs. 2-4) nombran especies que la Tabla 1 no incluye: se añaden.",
+    },
+    "chaguaramal_paria_colonnello_2012": {
+        "pdf": None, "paginas": (7, 16), "desfase": -1,    # Tablas 1-4, pp. 6-15
+        "modo": "linea", "abreviado": True,
+        "especies": None, "pagina_total": "", "cita": "Colonnello et al. 2012",
+        "diferencia": "La obra no da un total de especies: se toman las de sus Tablas 1 a 4 (cobertura, IVI, "
+                      "tallos y estratos).",
+    },
+    "coromoto_cuao_guevara_2009": {
+        "pdf": None, "paginas": (14, 19), "desfase": 274,  # lista, pp. 288-293
+        "modo": "linea", "abreviado": True,
+        "especies": 240, "pagina_total": 276, "cita": "Guevara et al. 2009",
+        "diferencia": "Se leen 172 especies con epíteto y 58 filas determinadas solo a género (230) frente a 240 "
+                      "del resumen; las 10 restantes no se han localizado.",
+    },
+    "cano_kani_caura_diaz_2012": {
+        "pdf": None, "paginas": (15, 19), "desfase": 110,  # lista, pp. 125-129
+        "paginas_extra": [(6, 6)],                         # tabla de las parcelas, p. 116
+        "modo": "linea", "abreviado": True,
+        "especies": None, "pagina_total": "", "cita": "Díaz et al. 2012",
+        "diferencia": "El resumen da 29 especies en las parcelas (0,2 ha); la lista final reúne también las "
+                      "observadas fuera de ellas y no da total.",
+    },
+    "rio_el_tacal_sucre_bello_2021": {
+        "pdf": None, "paginas": (16, 30), "desfase": 42,   # Anexo 1, pp. 58-72
+        "modo": "linea", "abreviado": True,
+        "especies": 520, "pagina_total": "Resumen", "cita": "Bello Pulido et al. 2021, Anexo 1",
+        "diferencia": "511 especies y 6 filas determinadas solo a género (517) frente a 520 del resumen; las 3 "
+                      "restantes no se han localizado. El Anexo reúne el inventario de 2005-2006 y el de 2019-2021.",
+    },
+    "araya_bello_2021": {
+        "pdf": None, "paginas": (7, 23), "desfase": 0,     # Tabla 1 (PDF 7-23)
+        "modo": "linea", "abreviado": True,
+        "especies": 381, "pagina_total": "Resumen", "cita": "Bello Pulido 2021, Tabla 1 (PDF)",
+        "diferencia": "366 especies y 10 filas determinadas solo a género (376) frente a 381 del resumen; las 5 "
+                      "restantes no se han localizado.",
+    },
+    "laguna_el_morro_valerio_2013": {
+        "pdf": None, "paginas": (3, 5), "desfase": 150,    # Tabla 1, pp. 153-155
+        "modo": "linea", "abreviado": True,
+        "especies": 98, "pagina_total": 151, "cita": "Valerio et al. 2013, Tabla 1",
+        "diferencia": "86 especies y 10 filas determinadas solo a género (96) frente a 98 del resumen.",
+    },
+}
+
+INFRA = re.compile(r"^(var|subsp|ssp|f)\.$")
+
+
+def es_nombre(txt: str) -> bool:
+    """Fragmento en la letra de las entradas que puede abrir una entrada: empieza por género (o
+    inicial) y no lleva cifras (descarta los colectores de «Exsiccata», también en cursiva)."""
+    return (bool(re.match(r"^\*?[A-Z][a-z]*\.?(\s|$)", txt.strip())) and not re.search(r"\d", txt)
+            and " et al" not in txt)
+
+
+def entradas(cfg: dict, pdf: Path):
+    """[(nombre, página, texto de la entrada)]: el texto llega hasta la entrada siguiente."""
+    doc = pymupdf.open(pdf)
+    out, buf, pag, cuerpo = [], None, None, []
+    genero = ""   # género del último encabezado (cfg["genero"]: letra del encabezado de género)
+
+    def cerrar():
+        nonlocal buf
+        if buf:
+            out.append([re.sub(r"\s+", " ", buf.replace("*", "")).strip(), pag, cuerpo])
+        buf = None
+
+    p0, p1 = cfg["paginas"]
+    for pn in range(p0 - 1, p1):
+        for b in doc[pn].get_text("dict")["blocks"]:
+            for ln in b.get("lines", []):
+                sp = [s for s in ln["spans"] if s["text"].strip()]
+                if not sp:
+                    continue
+                linea = "".join(s["text"] for s in sp)
+                if cfg["fuente"] in sp[0]["font"] and (es_nombre(sp[0]["text"]) or
+                                                       (buf is not None and len(buf.replace("*", "").split()) < 2)):
+                    bi = ""
+                    resto = ln["spans"][ln["spans"].index(sp[0]):]
+                    for k, s in enumerate(resto):
+                        # no cortan el nombre (Rodríguez et al. 2018): un espacio en redonda entre
+                        # género y epíteto («Bonnetia» « » «sessilis»), «aff.» / «cf.» en redonda
+                        # («Mabea» « aff. » «nitida») y una letra suelta en redonda dentro del
+                        # epíteto («Pteridium» «aff» «. » «a» «rachnoideum», p. 40; «Ocotea» « aff. ce»
+                        # «rnua», p. 43)
+                        sig = resto[k + 1] if k + 1 < len(resto) else None
+                        if (cfg["fuente"] not in s["font"] and s["text"].strip()
+                                and not re.fullmatch(r"\s*(?:aff|cf)\.?\s*", s["text"])
+                                and not (re.fullmatch(r"\s*(?:(?:aff|cf)\.?\s*)?[a-z]{1,3}", s["text"])
+                                         and sig and cfg["fuente"] in sig["font"])):
+                            break
+                        bi += s["text"]
+                    if buf is not None and len(buf.replace("*", "").split()) < 2:
+                        buf += " " + bi          # nombre partido en varias líneas
+                    else:
+                        cerrar()
+                        # «P. acuminata» bajo el encabezado «Prestoea»: género completo
+                        if genero and re.match(r"^\*?[A-Z]\.\s", bi) and genero[0] == bi.lstrip("*")[0]:
+                            bi = genero + bi.lstrip("*")[2:]
+                        buf, pag, cuerpo = bi, pn + 1 + cfg["desfase"], []
+                        out_texto = linea[len(bi):]
+                        cuerpo.append(out_texto)
+                    if len(bi) < len(linea):
+                        cerrar()                  # tras el nombre viene el autor: entrada completa
+                else:
+                    cerrar()
+                    if cfg.get("genero") and cfg["genero"] in sp[0]["font"] and                             re.match(r"^[A-Z][a-z]+$", sp[0]["text"].strip()):
+                        genero = sp[0]["text"].strip()
+                        cuerpo = []               # el encabezado cierra la entrada anterior
+                        continue
+                    cuerpo.append(linea)          # texto de la última entrada abierta
+    cerrar()
+    ruido = re.compile(cfg["ruido"]) if cfg.get("ruido") else None
+    return [(n, p, ruido.sub("", " ".join(c)) if ruido else " ".join(c)) for n, p, c in out]
+
+
+RE_ENTRADA_BLOQUE = re.compile(
+    r"^(?!\S+ (?:de|del|y|en)(?:\s|$))([A-Z][a-z]+ (?:(?:cf|aff)\. )?(?:[x×] ?)?[a-z][a-z\-]+(?: (?:subsp|var|f)\. [a-z][a-z\-]+)?)"
+    r"(?=\s*$|\s+(?:\(|[A-Z]|ex |in |subsp\.|var\.|f\.|aff|cf))")
+
+
+def entradas_bloque(cfg: dict, pdf: Path):
+    """Modo «bloque» (PDF sin cursivas): cada entrada es un párrafo cuya primera línea empieza por
+    el nombre y su autor (o termina en el nombre); siguen hábito, hábitat y altitud, a veces en
+    otro párrafo. Un párrafo que no abre entrada se añade a la entrada abierta."""
+    doc = pymupdf.open(pdf)
+    out = []
+    p0, p1 = cfg["paginas"]
+    for pn in range(p0 - 1, p1):
+        for b in doc[pn].get_text("dict")["blocks"]:
+            lineas = ["".join(s["text"] for s in l["spans"]).strip() for l in b.get("lines", [])]
+            lineas = [l for l in lineas if l]
+            if not lineas:
+                continue
+            texto = " ".join(lineas)
+            m = RE_ENTRADA_BLOQUE.match(lineas[0])
+            if m:
+                out.append([m.group(1), pn + 1 + cfg["desfase"], [texto[len(m.group(1)):]]])
+            elif out and not re.match(r"^[A-Z]{4,}", lineas[0]):    # no es encabezado de familia
+                out[-1][2].append(texto)
+            elif re.match(r"^[A-Z]{4,}", lineas[0]):
+                out.append(["", None, []])                           # corta la entrada anterior
+    return [(n, p, " ".join(c)) for n, p, c in out if n]
+
+
+RE_ENTRADA_LINEA = re.compile(
+    r"^(?!\S+ (?:de|del|y|en)(?:\s|$))(?!(?:Area|Área|Total|Especie|Familia|Nombre|En|Caura|Estos|Estas|Este|Esta|Los|Las|El|La|Manglar|Sin|Estrato|No|Otros) )((?:[A-Z][a-z]+|[A-Z]\.) (?:(?:cf|aff)\. )?(?:[x×] ?)?(?!ex(?:\s|$))[a-z][a-z\-]+"
+    r"(?: (?:subsp|var|f)\. [a-z][a-z\-]+)?)(?=\s*$|\s+(?:\(|[A-Z]|ex |in |subsp\.|var\.|f\.))")
+
+
+def unir_fila(pagina):
+    """[(x0, y0, texto)] de las líneas de la página, uniendo las piezas de una misma fila que el
+    texto justificado separa («Aspidosperma» | «cuspa»: misma altura, separadas < 40 pt)."""
+    piezas = []
+    for b in pagina.get_text("dict")["blocks"]:
+        for l in b.get("lines", []):
+            t = " ".join("".join(s["text"] for s in l["spans"]).split())   # «Attalea  racemosa»
+            if not t:
+                continue
+            x0, y0, x1, y1 = l["bbox"]
+            if l["dir"][1] < -0.9:   # tabla girada (texto de abajo arriba): coordenadas de la tabla
+                h = pagina.rect.height
+                x0, y0, x1 = h - y1, x0, h - y0
+            piezas.append([x0, y0, x1, t])
+    piezas.sort(key=lambda p: (round(p[1]), p[0]))
+    out = []
+    for p in piezas:
+        # solo la continuación del nombre: la pieza siguiente empieza en minúscula o la anterior es
+        # una sola palabra (el género, no la familia: «Leguminosae» | «Acacia paniculata»); nunca dos
+        # entradas vecinas
+        if out and abs(p[1] - out[-1][1]) < 2 and 0 <= p[0] - out[-1][2] < 40 and                 (p[3][:1].islower() or (len(out[-1][3].split()) == 1 and not out[-1][3].lower().endswith("ae"))):
+            out[-1][2] = p[2]
+            out[-1][3] += " " + p[3]
+        else:
+            out.append(p)
+    return [(x0, y0, t) for x0, y0, _, t in out]
+
+
+RE_FAMILIA_DELANTE = re.compile(r"^(?:[A-Z][a-z]+(?:aceae|oideae)|[A-Z]+ACEAE)\s*(?:\([^)]*\)\s*)?")   # «Fabaceae (X)», «ACANTHACEAE», «Caesalpinioideae»
+
+
+def entradas_linea(cfg: dict, pdf: Path):
+    """Modo «línea» (tabla de especies con autor): cada línea de la columna de especies que
+    empieza por el nombre seguido del autor (o sola) es una fila. La columna es la de la izquierda:
+    en cada página solo cuentan las líneas que empiezan a menos de 30 pt del margen de la primera
+    columna (así no entran los nombres comunes, «Vara blanca», de la columna siguiente)."""
+    doc = pymupdf.open(pdf)
+    out, solo_genero = [], 0
+    # «paginas_extra»: otras tablas de la obra con especies registradas en el área (p. ej. cuadros
+    # de IVI de las parcelas) que la lista general omite
+    paginas = [pn for p0, p1 in [cfg["paginas"]] + list(cfg.get("paginas_extra", [])) for pn in range(p0 - 1, p1)]
+    n_marca = 0
+    for pn in paginas:
+        lineas, alts = [], []
+        for x0, y0, t in unir_fila(doc[pn]):
+            # «alt_columna»: altitud mínima y máxima en columnas propias de la fila («800 1000»,
+            # Meier 2005, Anexo 1); se toman de la pieza de la misma fila a la derecha de ese x
+            if cfg.get("alt_columna") and x0 >= cfg["alt_columna"] and re.fullmatch(r"\d{2,4}(?: \d{2,4})?", t):
+                alts.append((y0, t.split()))
+                continue
+            t = re.sub(r"^\d{1,3}\.\s+(?=[A-Z][a-z]+ [a-z])", "", t)   # leyenda numerada: «4. Erythroxylum densum»
+            for a, b_ in cfg.get("sustituir", {}).items():
+                t = t.replace(a, b_)
+            # tilde errónea en el epíteto («Batis marítima», Varela 2015, p. 252): se lee sin tilde.
+            # Solo en las obras que lo piden: en general la tilde separa títulos («Riqueza florística»)
+            if cfg.get("quitar_tildes"):
+                t = "".join(c for c in unicodedata.normalize("NFKD", t) if not unicodedata.combining(c))
+            if cfg.get("separar_pegados"):   # «Cnidoscolus urens(L.) Arthur», «Corchorus hirsutusL.»
+                t = re.sub(r"(?<=[a-z])(?=\(|[A-Z])", " ", t)
+            lineas.append((x0, y0, t))
+
+        def limpiar(t):
+            """Quita las llamadas pegadas al nombre («a,bLaguncularia», «*Hygrophila») y cuenta la
+            «marca» de la obra (p. ej. «*» = nuevo registro para el estado)."""
+            marcada = bool(cfg.get("marca") and t.startswith(cfg["marca"]))
+            if cfg.get("quitar"):
+                t = re.sub(cfg["quitar"], "", t)
+            return t, marcada
+
+        def con_alt(y, cuerpo):
+            par = next((v for ya, v in alts if abs(ya - y) < 2), None)
+            if not par:
+                return cuerpo
+            return f"{cuerpo} {par[0]}-{par[-1]} m snm"   # forma que lee altitud()
+
+        filas = []   # (x, y, texto, marcada, viene_con_familia)
+        for x, y, t in lineas:
+            mf = RE_FAMILIA_DELANTE.match(t)   # «Fabaceae (Caesalpinoideae) Senna alata (L.) Roxb.»
+            if mf:
+                resto, marcada = limpiar(t[mf.end():])
+                if RE_ENTRADA_LINEA.match(resto):
+                    filas.append((x, y, resto, marcada, True))
+                    continue
+            t2, marcada = limpiar(t)
+            filas.append((x, y, t2, marcada, False))
+        cand = [(x, y, t, mk, fam, RE_ENTRADA_LINEA.match(t)) for x, y, t, mk, fam in filas]
+        sp = [(x, t) for x, _, t, _, fam in filas if not fam and re.match(r"^[A-Z][a-z]+ (?:cf\. |aff\. )?spp?\.?(?:\s|$)", t)]
+        xs = [x for x, _, _, _, fam, m in cand if m and not fam] + [x for x, _ in sp]
+        if not xs and not any(fam for *_, fam, _ in cand):
+            continue
+        # columna de especies: margen de la primera columna + 30 pt, o «x_max» (pt) si la tabla
+        # centra los nombres (La Cumaca: nombres centrados, nombres comunes desde ~330 pt);
+        # «x_min» deja fuera el texto corrido a la izquierda de la tabla (Paraguaná, p. 252)
+        x_min = cfg.get("x_min", 0)
+        xs = [x for x in xs if x >= x_min]
+        lim = cfg["x_max"] if cfg.get("x_max") else (min(xs) + 30 if xs else 0)
+        solo_genero += sum(1 for x, _ in sp if x_min <= x <= lim)
+        for x, y, t, mk, fam, m in cand:
+            if m and (fam or x_min <= x <= lim):
+                out.append((m.group(1), pn + 1 + cfg["desfase"], con_alt(y, t[len(m.group(1)):])))
+                n_marca += mk
+    print(f"  filas determinadas solo a género («sp.»), no se escriben: {solo_genero}")
+    if cfg.get("marca"):
+        print(f"  filas con la marca «{cfg['marca']}»: {n_marca}")
+    return out
+
+
+# Altitud de la entrada: «…, 100-225 m snm», «50-1.800 m s.n.m.», «300 m snm» (punto de miles), con
+# extremos entre paréntesis («(1500-) 1950-2600 (-3100) m snm»): se toman los extremos impresos,
+# paréntesis incluidos, como en extraer_guaramacal_dorr.py.
+N = r"(\d{1,2}\.\d{3}|\d{1,4})"
+RE_ALT = re.compile(rf"(?:\(\s*{N}\s*[-–]\s*\)\s*)?{N}(?:\s*[-–]\s*{N})?(?:\s*\(\s*[-–]\s*{N}\s*\))?"
+                    rf"\s*m\.?\s*s\.?\s*n\.?\s*m")
+# Sin «snm»: «100-400m. Río Sipapo», «50-600 m Río…» (nunca «Arbusto 1-5 m de alto»)
+RE_ALT_SIN_SNM = re.compile(rf"{N}\s*[-–]\s*{N}\s*m(?=\s*\.|\s+R[ií]o\b)")
+
+
+# Lista de cotas de los ejemplares: «420, 1150 m snm», «370, 430, 476, 915, 1150 m snm» (Rodríguez
+# et al. 2018): se toman la menor y la mayor. Separador «, » con espacio (nunca «1,800»).
+RE_ALT_LISTA = re.compile(r"((?:\d{2,4}(?:\s*[-–]\s*\d{2,4})?,\s+)+\d{2,4}(?:\s*[-–]\s*\d{2,4})?)\s*m\.?\s*s\.?\s*n\.?\s*m")
+
+
+def altitud(texto: str):
+    ml = RE_ALT_LISTA.search(texto)
+    if ml:
+        cifras = [int(x) for x in re.findall(r"\d{2,4}", ml.group(1))]
+        return (min(cifras), max(cifras)) if max(cifras) <= 5000 else ("", "")
+    m = RE_ALT.search(texto) or RE_ALT_SIN_SNM.search(texto)
+    if not m:
+        return "", ""
+    cifras = [int(g.replace(".", "")) for g in m.groups() if g]
+    return (min(cifras), max(cifras)) if max(cifras) <= 5000 else ("", "")
+
+
+def normalizar(ents, abreviado: bool = False):
+    """[(nombre, página, texto)] de taxones: binomios completos y sus infraespecíficos. Con
+    `abreviado`, «T. singularis» (tabla que abrevia el género repetido) cuenta como especie del
+    último género con esa inicial; si no, un género abreviado solo cuenta con rango infraespecífico."""
+    taxones, genero_por_inicial = [], {}
+    for n, pag, txt in ents:
+        # tilde errónea en un epíteto («Crotalaria pílosa», Nozawa et al. 2019, p. 65)
+        n = "".join(c for c in unicodedata.normalize("NFKD", n) if not unicodedata.combining(c))
+        w = n.split()
+        calif = ""
+        if len(w) >= 3 and w[1] in ("cf.", "aff.", "x", "×"):    # «Rollinia cf. exsucca», «Catasetum x tapiriceps»
+            calif = w[1].replace("×", "x")
+            w = [w[0]] + w[2:]
+        if len(w) < 2 or not re.match(r"^[a-z][a-z\-]+\.?$", w[1]) or w[1] in ("et", "sp.", "sp"):
+            continue
+        if re.match(r"^[A-Z][a-z]+$", w[0]):
+            genero_por_inicial[w[0][0]] = w[0]
+            nombre = " ".join(w[:2])
+            if len(w) >= 4 and INFRA.match(w[2]) and re.match(r"^[a-z][a-z\-]+$", w[3]):
+                nombre += f" {w[2]} {w[3]}"
+        elif re.match(r"^[A-Z]\.$", w[0]) and len(w) >= 4 and INFRA.match(w[2]) and w[0][0] in genero_por_inicial:
+            nombre = f"{genero_por_inicial[w[0][0]]} {w[1]} {w[2]} {w[3]}"
+        elif abreviado and re.match(r"^[A-Z]\.$", w[0]) and w[0][0] in genero_por_inicial:
+            nombre = f"{genero_por_inicial[w[0][0]]} {w[1]}"
+            if len(w) >= 4 and INFRA.match(w[2]) and re.match(r"^[a-z][a-z\-]+$", w[3]):
+                nombre += f" {w[2]} {w[3]}"
+        else:
+            continue
+        if calif:
+            g, ep, *resto = nombre.split()
+            nombre = " ".join([g, calif, ep] + resto)
+        taxones.append((nombre.rstrip("."), pag, txt))
+    vistos, out = set(), []
+    for n, pag, txt in taxones:
+        if n not in vistos:
+            vistos.add(n)
+            out.append((n, pag, txt))
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("id_obra", choices=sorted(OBRAS))
+    ap.add_argument("--salida", type=Path)
+    ap.add_argument("--comparar", action="store_true", help="compara con la lista actual y no escribe")
+    a = ap.parse_args()
+    cfg = OBRAS[a.id_obra]
+    if not cfg.get("pdf"):   # el de catalogo_obras.csv
+        with (REG / "catalogo_obras.csv").open(encoding="utf-8-sig") as fh:
+            cfg["pdf"] = next(r["archivo_pdf"] for r in csv.DictReader(fh) if r["id_obra"] == a.id_obra)
+    pdf = next((d / cfg["pdf"] for d in PDF_DIRS if (d / cfg["pdf"]).exists()), None)
+    if not pdf:
+        raise SystemExit(f"No está el PDF {cfg['pdf']} en data-fuentes/regionales/pdfs*")
+    lector = {"bloque": entradas_bloque, "linea": entradas_linea}.get(cfg.get("modo"), entradas)
+    tax = normalizar(lector(cfg, pdf), abreviado=cfg.get("abreviado", False))
+    # «excluir»: cursivas que no son entradas (cabecera de página, título de una obra citada)
+    tax = [x for x in tax if x[0] not in cfg.get("excluir", ())]
+    especies = {" ".join([x for x in n.split() if x not in ("cf.", "aff.", "x")][:2]) for n, _, _ in tax}
+    # «adicionales»: especies de la lista que la obra da fuera de la tabla legible (transcripción
+    # curada en data-curacion/transcripciones/, con página y, si la obra la da, altitud en el área)
+    adicionales = []
+    if cfg.get("adicionales"):
+        with (TRANS / cfg["adicionales"]).open(encoding="utf-8") as fh:
+            adicionales = list(csv.DictReader(l for l in fh if not l.startswith("#")))
+        n0 = len(especies)
+        especies |= {" ".join(r["taxon_impreso"].split()[:2]) for r in adicionales}
+        print(f"  adicionales ({cfg['adicionales']}): {len(adicionales)} filas, {len(especies) - n0} especies nuevas")
+    print(f"{a.id_obra}: {len(tax)} taxones, {len(especies)} especies; la obra declara {cfg['especies']} "
+          f"(p. {cfg['pagina_total']})")
+    salida = a.salida or REG / "csv" / f"{a.id_obra}.csv"
+    if a.comparar:
+        with salida.open(encoding="utf-8-sig") as fh:
+            antes = {" ".join(r["nombre_original"].split()[:2]) for r in csv.DictReader(fh)}
+        print(f"Lista actual: {len(antes)} especies. Salen {len(antes - especies)}, entran {len(especies - antes)}")
+        print("  salen:", sorted(antes - especies))
+        print("  entran:", sorted(especies - antes))
+        return
+    if cfg["especies"] is not None and len(especies) != cfg["especies"] and not cfg.get("diferencia"):
+        raise SystemExit(f"{len(especies)} especies leídas y la obra declara {cfg['especies']}: "
+                         "revisar y explicar la diferencia en OBRAS[...]['diferencia']")
+    with salida.open("w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=COLS_OUT, lineterminator="\n")
+        w.writeheader()
+        for n, pag, txt in tax:
+            amin, amax = altitud(txt) if cfg.get("altitud") else ("", "")
+            w.writerow({"nombre_original": n, "estados": "", "alt_min": amin, "alt_max": amax,
+                        "notas": f"{cfg['cita']}, p. {pag}"})
+        for r in adicionales:
+            w.writerow({"nombre_original": r["taxon_impreso"], "estados": "", "alt_min": r["alt_min"],
+                        "alt_max": r["alt_max"], "notas": f"{cfg['cita_adicionales']}, {r['parte']}, p. {r['pagina']}"})
+    if cfg.get("altitud"):
+        print(f"  con altitud en la entrada: {sum(1 for _, _, t in tax if altitud(t)[0] != '')} de {len(tax)}")
+    print(f"Escrito {salida}")
+
+
+if __name__ == "__main__":
+    main()

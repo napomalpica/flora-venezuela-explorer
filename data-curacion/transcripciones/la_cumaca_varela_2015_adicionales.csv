@@ -1,0 +1,35 @@
+# Varela, Contreras & Vera (2015), La Cumaca: especies de la lista (95) que el PDF publicado no trae en la Tabla 1
+# (solo tiene su primera página, p. 5, repetida en la p. 6) y que la obra nombra en otras partes.
+# Apéndice 1 (pp. 9-11): los 20 nuevos registros para Carabobo, cada uno con su ejemplar de la finca; alt_min/alt_max =
+# altitud de la colecta en La Cumaca («Material examinado»), no el rango nacional que la entrada copia del Catálogo.
+# Texto (p. 7): frutales y ornamentales no nativos que la obra cita como parte de la flora de la finca, sin altitud.
+# Nombres tal como se imprimen («Hibiscus rosa-sinensi»).
+pagina,taxon_impreso,alt_min,alt_max,parte
+9,Chamissoa altissima var. altissima,400,500,Apéndice 1 (Contreras 0023)
+9,Cyathula achyranthoides,400,500,Apéndice 1 (Contreras & Carrasquero 0022)
+9,Pfaffia iresinoides,400,500,Apéndice 1 (Contreras 0025)
+9,Aspidosperma polyneuron,400,500,Apéndice 1 (Contreras & Carrasquero 0026)
+9,Milleria quinqueflora,400,500,Apéndice 1 (Contreras 0032)
+9,Senna bacillaris var. bacillaris,400,500,Apéndice 1 (Contreras 0037)
+9,Ipomoea batatas,400,500,Apéndice 1 (Vera 002)
+10,Scleria melaleuca,400,500,Apéndice 1 (Contreras 0036a)
+10,Davilla kunthii,400,500,Apéndice 1 (Contreras 0044)
+10,Hyptis pectinata,400,500,Apéndice 1 (Contreras 0045)
+10,Leonotis nepetifolia,400,500,Apéndice 1 (Vera 008)
+10,Aniba hostmanniana,600,700,Apéndice 1 (Varela 0211)
+10,Triumfetta semitriloba,600,700,Apéndice 1 (Varela 0210)
+10,Eugenia cribrata,600,700,Apéndice 1 (Varela 0213)
+10,Piper dilatatum,400,500,Apéndice 1 (Contreras 0048)
+10,Piper prunifolium subsp. prunifolium,400,500,Apéndice 1 (Vera 0014)
+10,Borreria latifolia,400,500,Apéndice 1 (Contreras 0055)
+11,Serjania atrolineata,400,500,"Apéndice 1 (Contreras, Petit & Moreno 0058)"
+11,Ampelocera macphersonii,600,700,Apéndice 1 (Varela 0200)
+11,Cissus alata,400,500,Apéndice 1 (Contreras 0066)
+7,Annona muricata,,,texto (frutal no nativo de la finca)
+7,Carica papaya,,,texto (frutal no nativo de la finca)
+7,Citrus aurantium,,,texto (frutal no nativo de la finca)
+7,Mangifera indica,,,texto (frutal no nativo de la finca)
+7,Psidium guajava,,,texto (frutal no nativo de la finca)
+7,Bougainvillea spectabilis,,,texto (ornamental no nativa de la finca)
+7,Delonix regia,,,texto (ornamental no nativa de la finca)
+7,Hibiscus rosa-sinensi,,,texto (ornamental no nativa de la finca)

@@ -1,62 +1,232 @@
 nombre_original,estados,alt_min,alt_max,notas
-Aegopogon cenchroides,GU,600,1930,
-Alonsoa meridionalis,GU,600,1930,
-Arthraxon hispidus var. hispidus,GU,1800,1800,
-Arthraxon quartinianus,GU,1800,1800,
-Bejaria aestuans,GU,600,1930,
-Berberis aristeguietae,GU,600,1930,
-Berberis discolor,GU,600,1930,
-Berberis moritzii,GU,600,1930,
-Berberis mucuchiesensis,GU,600,1930,
-Berberis prolifica,GU,600,1930,
-Berberis steyermarkii,GU,600,1930,
-Berberis truxillensis,GU,600,1930,
-Berberis vitellina,GU,600,2360,
-Bidens triplinervia,GU,600,4100,Citada como cf.
-Bocconia frutescens,GU,600,1930,
-Bocconia integrifolia,GU,600,1930,
-Bowdichia virgilioides,GU,600,1930,
-Byrsonima crassifolia,GU,600,1930,
-Castilleja fissifolia,GU,600,1930,
-Cheilanthes marginata,GU,600,4000,
-Clethra fagifolia,GU,600,1930,
-Clusia minor,GU,600,1930,
-Cochlidium serrulatum,GU,600,1930,
-Cupania cinerea,GU,600,1930,
-Curatella americana,GU,600,1930,
-Daucus montanus,GU,600,1930,
-Dodonaea viscosa,GU,600,1930,
-Echeveria bicolor,GU,600,2000,
-Echeveria bicolor var. turumiquirensis,GU,2000,2000,
-Echeveria compressicaulis,GU,600,1930,
-Echeveria pendulosa,GU,600,1930,
-Echeveria recurvata,GU,600,1930,
-Echeveria venezuelensis,GU,600,1930,
-Elaphoglossum meridense,GU,600,1930,Citada como cf.
-Euterpe precatoria,GU,1800,1930,
-Gymnosiphon suaveolens,GU,600,1930,
-Heliocarpus popayanensis,GU,600,1930,
-Huperzia hartwegiana,GU,600,1930,
-Hymenophyllum axillare,GU,600,1930,
-Hyparrhenia rufa,GU,1000,1500,
-Lellingeria apiculata,GU,1500,1500,
-Lepechinia bullata,GU,600,1930,
-Loxoscaphe theciferum,GU,600,1930,
-Mauria heterophylla,GU,600,1930,
-Melinis minutiflora,GU,1500,1600,
-Minthostachys mollis,GU,600,1930,
-Mitracarpus frigidus,GU,600,1930,
-Mitracarpus frigidus var. andinus,GU,600,1930,
-Monochaetum bonplandii,GU,600,1930,
-Morella pubescens,GU,600,1930,
-Myrsine coriacea,GU,600,1930,
-Oreopanax capitatus,GU,1500,1500,
-Oreopanax reticulatus,GU,600,1930,Citada como aff.
-Oyedaea verbesinoides,GU,1400,1400,
-Paspalum stellatum,GU,1600,1600,
-Pleopeltis macrocarpa,GU,1500,1500,
-Solanum mammosum,GU,600,1930,
-Sticherus penniger,GU,600,1930,
-Vaccinium corymbodendron,GU,600,1930,
-Vismia dealbata,GU,600,1930,
-Weinmannia glabra,GU,600,1930,
+Hygrophila costata,,800,1000,"Meier 2005, Anexo 1, p. 54"
+Ruellia macrophylla,,800,900,"Meier 2005, Anexo 1, p. 54"
+Mauria heterophylla,,1800,1850,"Meier 2005, Anexo 1, p. 54"
+Daucus montanus,,1800,1850,"Meier 2005, Anexo 1, p. 54"
+Eryngium foetidum,,1350,1400,"Meier 2005, Anexo 1, p. 54"
+Oreopanax aff. reticulatus,,1400,1500,"Meier 2005, Anexo 1, p. 54"
+Asclepias curassavica,,1300,1400,"Meier 2005, Anexo 1, p. 54"
+Acanthospermum australe,,800,1000,"Meier 2005, Anexo 1, p. 54"
+Achyrocline flaccida,,1800,1900,"Meier 2005, Anexo 1, p. 54"
+Achyrocline satureioides,,1800,1850,"Meier 2005, Anexo 1, p. 54"
+Achyrocline vargasiana,,1900,1900,"Meier 2005, Anexo 1, p. 54"
+Adenostemma verbesina,,1350,1400,"Meier 2005, Anexo 1, p. 54"
+Ageratum conyzoides,,1220,1850,"Meier 2005, Anexo 1, p. 54"
+Ayapana amygdalina,,1500,1600,"Meier 2005, Anexo 1, p. 54"
+Baccharis trinervis,,1800,1850,"Meier 2005, Anexo 1, p. 54"
+Bidens riparia,,1220,1400,"Meier 2005, Anexo 1, p. 54"
+Bidens cf. triplinervia,,1220,1900,"Meier 2005, Anexo 1, p. 54"
+Calea solidaginea,,1800,1850,"Meier 2005, Anexo 1, p. 54"
+Chromolaena odorata,,800,1000,"Meier 2005, Anexo 1, p. 54"
+Condylium iresinoides,,1800,1850,"Meier 2005, Anexo 1, p. 54"
+Conyza bonariensis,,1800,1850,"Meier 2005, Anexo 1, p. 54"
+Conyza primulifolia,,1780,1830,"Meier 2005, Anexo 1, p. 54"
+Cosmos caudatus,,800,1000,"Meier 2005, Anexo 1, p. 54"
+Delila biflora,,1300,1400,"Meier 2005, Anexo 1, p. 54"
+Fleischmannia microstemon,,1220,1850,"Meier 2005, Anexo 1, p. 54"
+Galinsoga quadriradiata,,1780,1830,"Meier 2005, Anexo 1, p. 54"
+Gamochaeta americana,,1780,1830,"Meier 2005, Anexo 1, p. 54"
+Ichthyothere terminalis,,1500,1900,"Meier 2005, Anexo 1, p. 55"
+Lepidaploa canescens,,1800,1850,"Meier 2005, Anexo 1, p. 55"
+Lycoseris triplinervia,,800,1000,"Meier 2005, Anexo 1, p. 55"
+Mikania micrantha,,1130,1130,"Meier 2005, Anexo 1, p. 55"
+Onoseris onoserioides,,1000,1100,"Meier 2005, Anexo 1, p. 55"
+Oyedaea verbesinoides,,1800,1850,"Meier 2005, Anexo 1, p. 55"
+Pseudelephantopus spicatus,,1070,1070,"Meier 2005, Anexo 1, p. 55"
+Smallanthus riparius,,1300,1400,"Meier 2005, Anexo 1, p. 55"
+Stevia caracasana,,1500,1850,"Meier 2005, Anexo 1, p. 55"
+Synedrella nodiflora,,1300,1400,"Meier 2005, Anexo 1, p. 55"
+Tagetes caracasana,,1450,1670,"Meier 2005, Anexo 1, p. 55"
+Trixis inula,,800,1000,"Meier 2005, Anexo 1, p. 55"
+Vernonanthera brasiliana,,800,1000,"Meier 2005, Anexo 1, p. 55"
+Berberis vitellina,,1800,1900,"Meier 2005, Anexo 1, p. 55"
+Tecoma stans,,900,1000,"Meier 2005, Anexo 1, p. 55"
+Cordia toqueve,,900,1000,"Meier 2005, Anexo 1, p. 55"
+Tournefortia hirsutissima,,1320,1320,"Meier 2005, Anexo 1, p. 55"
+Bauhinia glabra,,900,1000,"Meier 2005, Anexo 1, p. 55"
+Chamaecrista nictitans subsp. patellaria,,1800,1850,"Meier 2005, Anexo 1, p. 55"
+Senna pendula,,900,1000,"Meier 2005, Anexo 1, p. 55"
+Diastatea micrantha,,1800,1850,"Meier 2005, Anexo 1, p. 55"
+Siphocampylus reticulatus,,1800,1850,"Meier 2005, Anexo 1, p. 55"
+Arenaria lanuginosa,,1500,1850,"Meier 2005, Anexo 1, p. 55"
+Cecropia peltata,,900,1000,"Meier 2005, Anexo 1, p. 55"
+Clethra fagifolia,,1450,1450,"Meier 2005, Anexo 1, p. 56"
+Clusia minor,,900,1510,"Meier 2005, Anexo 1, p. 56"
+Hypericum thesiifolium,,1500,1900,"Meier 2005, Anexo 1, p. 56"
+Vismia baccifera,,1500,1500,"Meier 2005, Anexo 1, p. 56"
+Convolvulus nodiflorus,,1300,1300,"Meier 2005, Anexo 1, p. 56"
+Ipomoea hederifolia,,800,1000,"Meier 2005, Anexo 1, p. 56"
+Echeveria bicolor,,1800,1900,"Meier 2005, Anexo 1, p. 56"
+Weinmannia glabra,,1500,1600,"Meier 2005, Anexo 1, p. 56"
+Curatella americana,,900,1000,"Meier 2005, Anexo 1, p. 56"
+Bejaria aestuans,,1800,1900,"Meier 2005, Anexo 1, p. 56"
+Vaccinium corymbodendron,,1800,1850,"Meier 2005, Anexo 1, p. 56"
+Croton gossypifolius,,1400,1500,"Meier 2005, Anexo 1, p. 56"
+Croton speciosus,,1400,1500,"Meier 2005, Anexo 1, p. 56"
+Euphorbia graminea,,1300,1400,"Meier 2005, Anexo 1, p. 56"
+Phyllanthus acuminatus,,1320,1320,"Meier 2005, Anexo 1, p. 56"
+Calopogonium galactioides,,1780,1830,"Meier 2005, Anexo 1, p. 56"
+Centrosema virginianum,,1580,1580,"Meier 2005, Anexo 1, p. 56"
+Crotalaria incana,,1780,1830,"Meier 2005, Anexo 1, p. 56"
+Dalea barbata,,800,1000,"Meier 2005, Anexo 1, p. 56"
+Dalea phymatodes,,800,1000,"Meier 2005, Anexo 1, p. 56"
+Desmodium cajanifolium,,900,1000,"Meier 2005, Anexo 1, p. 56"
+Desmodium intortum,,1900,1900,"Meier 2005, Anexo 1, p. 56"
+Desmodium uncinatum,,1300,1400,"Meier 2005, Anexo 1, p. 56"
+Indigofera lespedezioides,,800,1000,"Meier 2005, Anexo 1, p. 56"
+Rhynchosia minima,,800,1000,"Meier 2005, Anexo 1, p. 56"
+Centaurium quitense,,1780,1830,"Meier 2005, Anexo 1, p. 56"
+Curtia tenuifolia,,1500,1600,"Meier 2005, Anexo 1, p. 56"
+Diastema longiflorum,,1220,1900,"Meier 2005, Anexo 1, p. 56"
+Gloxinia perennis,,900,1000,"Meier 2005, Anexo 1, p. 56"
+Kohleria hirsuta,,1220,1900,"Meier 2005, Anexo 1, p. 57"
+Wigandia caracasana,,800,900,"Meier 2005, Anexo 1, p. 57"
+Hyptis brachiata,,1800,1900,"Meier 2005, Anexo 1, p. 57"
+Hyptis mutabilis,,1300,1400,"Meier 2005, Anexo 1, p. 57"
+Hyptis pectinata,,1780,1830,"Meier 2005, Anexo 1, p. 57"
+Lepechinia bullata,,1780,1830,"Meier 2005, Anexo 1, p. 57"
+Minthostachys mollis,,1800,1850,"Meier 2005, Anexo 1, p. 57"
+Salvia angulata,,1300,1400,"Meier 2005, Anexo 1, p. 57"
+Ocotea macropoda,,1285,1285,"Meier 2005, Anexo 1, p. 57"
+Sclerothrix fasciculata,,1300,1400,"Meier 2005, Anexo 1, p. 57"
+Pehria compacta,,1140,1140,"Meier 2005, Anexo 1, p. 57"
+Byrsonima spicata,,1280,1280,"Meier 2005, Anexo 1, p. 57"
+Pavonia cf. paniculata,,1300,1400,"Meier 2005, Anexo 1, p. 57"
+Peltaea trinervis,,800,1000,"Meier 2005, Anexo 1, p. 57"
+Sida rhombifolia,,1780,1850,"Meier 2005, Anexo 1, p. 57"
+Sida urens,,1300,1400,"Meier 2005, Anexo 1, p. 57"
+Arthrostema alatum,,800,900,"Meier 2005, Anexo 1, p. 57"
+Conostegia speciosa,,800,900,"Meier 2005, Anexo 1, p. 57"
+Miconia ciliata,,1800,1900,"Meier 2005, Anexo 1, p. 57"
+Miconia dodecandra,,1540,1540,"Meier 2005, Anexo 1, p. 57"
+Miconia tuberculata,,1800,1850,"Meier 2005, Anexo 1, p. 57"
+Monochaetum bonplandii,,1900,1900,"Meier 2005, Anexo 1, p. 57"
+Tibouchina geitneriana,,1800,1850,"Meier 2005, Anexo 1, p. 57"
+Mendoncia cf. tovarensis,,1350,1400,"Meier 2005, Anexo 1, p. 57"
+Cissampelos pareira,,1320,1320,"Meier 2005, Anexo 1, p. 57"
+Calliandra glomerulata,,900,1000,"Meier 2005, Anexo 1, p. 57"
+Mimosa albida,,1730,1900,"Meier 2005, Anexo 1, p. 58"
+Mimosa invisa,,1220,1580,"Meier 2005, Anexo 1, p. 58"
+Mimosa polycarpa,,900,1000,"Meier 2005, Anexo 1, p. 58"
+Morella pubescens,,1600,1850,"Meier 2005, Anexo 1, p. 58"
+Myrsine coriacea,,1780,1830,"Meier 2005, Anexo 1, p. 58"
+Myrcia cf. fallax,,1640,1640,"Meier 2005, Anexo 1, p. 58"
+Psidium guineense,,1500,1600,"Meier 2005, Anexo 1, p. 58"
+Ludwigia peruviana,,900,1220,"Meier 2005, Anexo 1, p. 58"
+Oxalis debilis var. corymbosa,,1220,1220,"Meier 2005, Anexo 1, p. 58"
+Oxalis spiralis,,1800,1900,"Meier 2005, Anexo 1, p. 58"
+Bocconia integrifolia,,1800,1850,"Meier 2005, Anexo 1, p. 58"
+Peperomia blanda,,1300,1400,"Meier 2005, Anexo 1, p. 58"
+Peperomia galioides,,1320,1900,"Meier 2005, Anexo 1, p. 58"
+Peperomia lanceolata-peltata,,900,1000,"Meier 2005, Anexo 1, p. 58"
+Peperomia tetraphylla,,1320,1320,"Meier 2005, Anexo 1, p. 58"
+Piper aduncum,,1220,1220,"Meier 2005, Anexo 1, p. 58"
+Piper marginatum,,1350,1400,"Meier 2005, Anexo 1, p. 58"
+Piper umbellatum,,1320,1320,"Meier 2005, Anexo 1, p. 58"
+Plantago australis subsp. hirtella,,1780,1830,"Meier 2005, Anexo 1, p. 58"
+Badiera caracasana,,1220,1900,"Meier 2005, Anexo 1, p. 58"
+Monnina pubescens,,1420,1900,"Meier 2005, Anexo 1, p. 58"
+Polygala paniculata,,1220,1850,"Meier 2005, Anexo 1, p. 58"
+Clematis dioica,,800,900,"Meier 2005, Anexo 1, p. 58"
+Gouania lupuloides,,800,900,"Meier 2005, Anexo 1, p. 58"
+Rubus cf. floribundus,,1050,1050,"Meier 2005, Anexo 1, p. 59"
+Rubus robustus,,1500,1500,"Meier 2005, Anexo 1, p. 59"
+Borreria assurgens,,1300,1400,"Meier 2005, Anexo 1, p. 59"
+Coccocypselum lanceolatum,,1220,1600,"Meier 2005, Anexo 1, p. 59"
+Diodia teres,,800,1000,"Meier 2005, Anexo 1, p. 59"
+Emmeorrhiza umbellata,,1450,1450,"Meier 2005, Anexo 1, p. 59"
+Manettia calycosa,,1220,1320,"Meier 2005, Anexo 1, p. 59"
+Manettia mollis,,1800,1850,"Meier 2005, Anexo 1, p. 59"
+Mitracarpus frigidus,,1800,1850,"Meier 2005, Anexo 1, p. 59"
+Palicourea petiolaris,,1800,1850,"Meier 2005, Anexo 1, p. 59"
+Psychotria carthaginensis,,900,1000,"Meier 2005, Anexo 1, p. 59"
+Psychotria ostreophora,,1300,1400,"Meier 2005, Anexo 1, p. 59"
+Rondeletia venezuelensis,,800,900,"Meier 2005, Anexo 1, p. 59"
+Cupania cinerea,,1240,1240,"Meier 2005, Anexo 1, p. 59"
+Dodonaea viscosa,,1800,1850,"Meier 2005, Anexo 1, p. 59"
+Escallonia paniculata,,1420,1850,"Meier 2005, Anexo 1, p. 59"
+Alonsoa meridionalis,,1800,1850,"Meier 2005, Anexo 1, p. 59"
+Buchnera rosea,,1500,1600,"Meier 2005, Anexo 1, p. 59"
+Castilleja fissifolia,,1800,1900,"Meier 2005, Anexo 1, p. 59"
+Mecardonia procumbens,,1780,1830,"Meier 2005, Anexo 1, p. 59"
+Scoparia dulcis,,1220,1400,"Meier 2005, Anexo 1, p. 59"
+Browallia americana,,1780,1830,"Meier 2005, Anexo 1, p. 59"
+Physalis angulata,,1350,1400,"Meier 2005, Anexo 1, p. 59"
+Solanum acerifolium,,1350,1400,"Meier 2005, Anexo 1, p. 59"
+Solanum hirtum,,1300,1400,"Meier 2005, Anexo 1, p. 59"
+Solanum mammosum,,900,1000,"Meier 2005, Anexo 1, p. 59"
+Solanum subinerme,,1050,1050,"Meier 2005, Anexo 1, p. 59"
+Melochia aff. caracasana,,1420,1420,"Meier 2005, Anexo 1, p. 59"
+Heliocarpus popayanensis,,1420,1420,"Meier 2005, Anexo 1, p. 60"
+Triumfetta semitriloba,,1285,1285,"Meier 2005, Anexo 1, p. 60"
+Trema micrantha,,800,1000,"Meier 2005, Anexo 1, p. 60"
+Phenax rugosus,,1350,1400,"Meier 2005, Anexo 1, p. 60"
+Pilea hyalina,,900,1000,"Meier 2005, Anexo 1, p. 60"
+Lantana cf. armata,,1640,1640,"Meier 2005, Anexo 1, p. 60"
+Petrea arborea,,1100,1100,"Meier 2005, Anexo 1, p. 60"
+Stachytarphaeta cayennensis,,1220,1400,"Meier 2005, Anexo 1, p. 60"
+Stachytarphaeta mutabilis,,1300,1400,"Meier 2005, Anexo 1, p. 60"
+Verbena litoralis,,1780,1830,"Meier 2005, Anexo 1, p. 60"
+Phoradendron flavens,,1420,1420,"Meier 2005, Anexo 1, p. 60"
+Phoradendron tubulosum,,1250,1250,"Meier 2005, Anexo 1, p. 60"
+Cissus erosa,,1070,1070,"Meier 2005, Anexo 1, p. 60"
+Anthurium fendleri,,900,1000,"Meier 2005, Anexo 1, p. 60"
+Pitcairnia heterophylla,,1900,1900,"Meier 2005, Anexo 1, p. 60"
+Callisia monandra,,900,1220,"Meier 2005, Anexo 1, p. 60"
+Dioscorea polygonoides,,1300,1400,"Meier 2005, Anexo 1, p. 60"
+Dioscorea trifoliata,,800,900,"Meier 2005, Anexo 1, p. 60"
+Aegopogon cenchroides,,1800,1850,"Meier 2005, Anexo 1, p. 60"
+Aristida recurvata,,1500,1600,"Meier 2005, Anexo 1, p. 60"
+Arthraxon hispidus,,1100,1830,"Meier 2005, Anexo 1, p. 60"
+Homolepis glutinosa,,1350,1400,"Meier 2005, Anexo 1, p. 60"
+Hyparrhenia rufa,,900,1000,"Meier 2005, Anexo 1, p. 60"
+Lasiacis oaxacensis,,900,1000,"Meier 2005, Anexo 1, p. 60"
+Melinis minutiflora,,1800,1850,"Meier 2005, Anexo 1, p. 61"
+Oplismenus burmannii,,1300,1500,"Meier 2005, Anexo 1, p. 61"
+Panicum pulchellum,,1300,1400,"Meier 2005, Anexo 1, p. 61"
+Paspalum candidum,,1800,1850,"Meier 2005, Anexo 1, p. 61"
+Pennisetum cf. setosum,,1450,1450,"Meier 2005, Anexo 1, p. 61"
+Sorghum bicolor,,800,900,"Meier 2005, Anexo 1, p. 61"
+Trachypogon plumosus,,1500,1850,"Meier 2005, Anexo 1, p. 61"
+Renealmia thyrsoidea,,1220,1220,"Meier 2005, Anexo 1, p. 61"
+Asplenium auritum,,1320,1320,"Meier 2005, Anexo 1, p. 61"
+Asplenium formosum,,1100,1320,"Meier 2005, Anexo 1, p. 61"
+Asplenium praemorsum,,1780,1850,"Meier 2005, Anexo 1, p. 61"
+Loxoscaphe theciferum,,1320,1830,"Meier 2005, Anexo 1, p. 61"
+Blechnum appendiculatum,,1800,1850,"Meier 2005, Anexo 1, p. 61"
+Blechnum occidentale,,1000,1400,"Meier 2005, Anexo 1, p. 61"
+Cnemidaria integrifolia,,1350,1400,"Meier 2005, Anexo 1, p. 61"
+Elaphoglossum cf. meridense,,1780,1830,"Meier 2005, Anexo 1, p. 61"
+Sticherus bifidus,,1300,1400,"Meier 2005, Anexo 1, p. 61"
+Sticherus nudus,,1800,1850,"Meier 2005, Anexo 1, p. 61"
+Sticherus penniger,,1500,1900,"Meier 2005, Anexo 1, p. 61"
+Cochlidium serrulatum,,1780,1830,"Meier 2005, Anexo 1, p. 61"
+Lellingeria apiculata,,1780,1830,"Meier 2005, Anexo 1, p. 61"
+Hymenophyllum axillare,,1780,1850,"Meier 2005, Anexo 1, p. 61"
+Huperzia hartwegiana,,1800,1850,"Meier 2005, Anexo 1, p. 61"
+Huperzia reflexa,,1800,1850,"Meier 2005, Anexo 1, p. 61"
+Nephrolepis undulata,,1800,1850,"Meier 2005, Anexo 1, p. 61"
+Campyloneurum amphostenon,,1320,1320,"Meier 2005, Anexo 1, p. 62"
+Pecluma plumula,,900,1000,"Meier 2005, Anexo 1, p. 62"
+Pleopeltis astrolepis,,1320,1320,"Meier 2005, Anexo 1, p. 62"
+Pleopeltis macrocarpa,,1800,1850,"Meier 2005, Anexo 1, p. 62"
+Polypodium polypodioides,,1100,1100,"Meier 2005, Anexo 1, p. 62"
+Polypodium pseudoaureum,,1800,1850,"Meier 2005, Anexo 1, p. 62"
+Polypodium remotum,,1320,1320,"Meier 2005, Anexo 1, p. 62"
+Adiantum concinnum,,800,1900,"Meier 2005, Anexo 1, p. 62"
+Adiantum raddianum,,1800,1850,"Meier 2005, Anexo 1, p. 62"
+Adiantum aff. tetraphyllum,,800,900,"Meier 2005, Anexo 1, p. 62"
+Cheilanthes marginata,,1800,1900,"Meier 2005, Anexo 1, p. 62"
+Pityrogramma ebenea,,1800,1850,"Meier 2005, Anexo 1, p. 62"
+Pteris quadriaurita,,1350,1400,"Meier 2005, Anexo 1, p. 62"
+Anemia hirsuta,,1900,1900,"Meier 2005, Anexo 1, p. 62"
+Anemia humilis,,,,"Meier 2005, Anexo 1, p. 62"
+Anemia phyllitidis,,800,900,"Meier 2005, Anexo 1, p. 62"
+Anemia villosa,,1800,1900,"Meier 2005, Anexo 1, p. 62"
+Lygodium venustum,,800,1000,"Meier 2005, Anexo 1, p. 62"
+Selaginella flagellata,,800,900,"Meier 2005, Anexo 1, p. 62"
+Selaginella pallescens,,1600,1900,"Meier 2005, Anexo 1, p. 62"
+Selaginella porphyrospora,,1780,1830,"Meier 2005, Anexo 1, p. 62"
+Macrothelypteris torresiana,,1300,1400,"Meier 2005, Anexo 1, p. 62"
+Thelypteris oligocarpa,,1300,1400,"Meier 2005, Anexo 1, p. 62"
+Thelypteris patens,,1350,1400,"Meier 2005, Anexo 1, p. 62"

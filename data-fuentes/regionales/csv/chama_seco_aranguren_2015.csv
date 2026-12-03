@@ -1,58 +1,63 @@
 nombre_original,estados,alt_min,alt_max,notas
-Acacia genistifolia,ME,440,1200,
-Acacia tortuosa,ME,440,1200,
-Acanthocereus tetragonus,ME,440,1200,
-Adenaria floribunda,ME,440,1200,
-Ageratum conyzoides,ME,440,1200,
-Amyris ignea,ME,440,1200,
-Anthurium crassinervium,ME,440,1200,
-Astronium graveolens,ME,440,1200,
-Baccharis nitida,ME,440,1200,
-Berberis bicolor,ME,440,1200,
-Bromelia pinguin,ME,440,1200,
-Bursera graveolens,ME,440,1200,
-Bursera simaruba,ME,440,1200,
-Calliandra magdalenae,ME,440,1200,
-Capparis tenuisiliqua,ME,440,1200,
-Capsicum annuum,ME,440,1200,
-Cardiospermum grandiflorum,ME,440,1200,Citada como aff.
-Cereus hexagonus,ME,440,1200,
-Chrysophyllum argenteum,ME,440,1200,
-Clusia minor,ME,440,1200,
-Commelina diffusa,ME,440,1200,
-Cordia curassavica,ME,440,1200,
-Coursetia andina,ME,440,1200,
-Croton billbergianus,ME,440,1200,
-Cynophalla hastata,ME,440,1200,
-Cynophalla verrucosa,ME,440,1200,
-Euphorbia tithymaloides,ME,440,1200,
-Ficus obtusifolia,ME,440,1200,
-Guapira pacurero,ME,440,1200,Citada como aff.
-Handroanthus serratifolius,ME,440,1200,
-Heliotropium indicum,ME,440,1200,
-Hibiscus phoeniceus,ME,440,1200,
-Lantana fucata,ME,440,1200,
-Machaerium biovulatum,ME,440,1200,
-Maclura tinctoria,ME,440,1200,
-Mallotus rhamnifolius,ME,440,1200,
-Malpighia glabra,ME,440,1200,
-Melicoccus bijugatus,ME,440,1200,
-Melochia villosa,ME,440,1200,
-Momordica charantia,ME,440,1200,
-Myrcia splendens,ME,440,1200,
-Pereskia guamacho,ME,440,1200,
-Praecereus euchlorus subsp. smithianus,ME,440,1200,
-Prosopis juliflora,ME,440,1200,
-Quadrella odoratissima,ME,440,1200,
-Solanum bicolor,ME,440,1200,
-Stachytarpheta cayennensis,ME,440,1200,
-Stenocereus griseus,ME,440,1200,
-Talinum paniculatum,ME,440,1200,
-Tecoma stans,ME,440,1200,
-Tillandsia flexuosa,ME,440,1200,
-Tillandsia recurvata,ME,440,1200,
-Trichilia havanensis,ME,440,1200,
-Waltheria indica,ME,440,1200,
-Wedelia fruticosa,ME,440,1200,
-Wigandia urens var. caracasana,ME,440,1200,
-Zanthoxylum fagara,ME,440,1200,
+Acacia tortuosa,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Handroanthus serratifolius,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Acacia genistifolia,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Heliotropium indicum,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Acanthocereus tetragonus,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Hibiscus phoeniceus,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Adenaria floribunda,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Lantana fucata,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Ageratum conyzoides,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Machaerium biovulatum,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Amyris ignea,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Maclura tinctoria,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Anthurium crassinervium,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Mallotus rhamnifolius,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Astronium graveolens,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Malpighia glabra,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Baccharis nitida,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Melicoccus bijugatus,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Berberis bicolor,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Melochia villosa,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Bromelia pinguin,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Momordica charantia,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Bursera graveolens,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Myrcia splendens,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Bursera simaruba,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Pereskia guamacho,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Calliandra magdalenae,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Pilosocereus tiliannus,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Capparis tenuisiliqua,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Praecereus euchlorus subsp. smithianus,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Capsicum annuum,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Prosopis juliflora,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Cardiospermum aff. grandiflorum,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Quadrella odoratissima,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Cereus hexagonus,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Sida abutifolia,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Chrysophyllum argenteum,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Solanum bicolor,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Clusia minor,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Stachytarpheta cayennensis,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Cnidosculus urens,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Stenocereus griseus,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Commelina diffusa,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Stylosanthe hamata,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Cordia curassavica,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Talinum paniculatum,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Coursetia andina,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Tecoma stans,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Croton billbergianus,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Tillandsia flexuosa,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Cynophalla hastata,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Tillandsia recurvata,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Cynophalla verrucosa,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Trichilia havanensis,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Euphorbia tithymaloides,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Waltheria indica,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Ficus obtusifolia,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Wedelia fruticosa,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Guapira aff. pacurero,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Wigandia urens var. caracasana,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Handroanthus ocrhraceus,,,,"Aranguren et al. 2015, Appendix 1, p. 85"
+Zanthoxylum fagara,,,,"Aranguren et al. 2015, Appendix 1, p. 85"

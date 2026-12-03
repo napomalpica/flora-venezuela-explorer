@@ -1,86 +1,89 @@
 nombre_original,estados,alt_min,alt_max,notas
-Acacia paniculata,AR,150,400,
-Acalypha tenuifolia,AR,150,400,
-Alloispermum caracasanum,AR,150,400,
-Alseis labatioides,AR,150,400,
-Anemopaegma karstenii,AR,150,400,
-Aphelandra fasciculata,AR,150,400,
-Arrabidaea chica,AR,150,400,
-Astronium graveolens,AR,150,400,
-Banisteriopsis cornifolia,AR,150,400,
-Bauhinia cumanensis,AR,150,400,
-Bauhinia guianensis,AR,150,400,
-Bomarea edulis,AR,150,400,
-Bredemeyera floribunda,AR,150,400,
-Brownea coccinea,AR,150,400,
-Brownea grandiceps,AR,150,400,
-Bunchosia postuma,AR,150,400,
-Bursera simaruba,AR,150,400,
-Casearia decandra,AR,150,400,
-Casearia spinescens,AR,150,400,
-Casearia sylvestris,AR,150,400,
-Ceiba pentandra,AR,150,400,
-Coccoloba caracasana,AR,150,400,
-Coccoloba padiformis,AR,150,400,
-Cochlospermum vitifolium,AR,150,400,
-Coutarea hexandra,AR,400,400,
-Dichorisandra hexandra,AR,150,400,
-Dioscorea trichanthera,AR,150,400,
-Diospyros inconstans,AR,150,400,
-Erythroxylum densum,AR,400,400,
-Eugenia casearioides,AR,150,400,
-Eugenia egensis,AR,150,400,
-Eulophidium maculatum,AR,150,400,
-Faramea occidentalis,AR,150,400,
-Forsteronia spicata,AR,150,400,
-Genipa americana,AR,150,400,
-Genipa americana var. caruto,AR,150,400,
-Guapira ferruginea,AR,150,400,
-Guazuma ulmifolia,AR,150,400,
-Hura crepitans,AR,150,400,
-Inga laurina,AR,150,400,
-Ipomoea sericophylla,AR,150,400,
-Jacaranda caucana,AR,150,400,
-Luehea candida,AR,150,400,
-Macfadyena unguis-cati,AR,150,400,
-Machaerium acuminatum,AR,150,400,
-Machaerium robiniifolium,AR,150,400,
-Maclura tinctoria,AR,150,400,
-Mandevilla subsagittata,AR,150,400,
-Matayba opaca,AR,150,400,
-Maytenus karstenii,AR,150,400,
-Memora cladotricha,AR,150,400,
-Merremia macrocalyx,AR,150,400,
-Paullinia cauliflora,AR,150,400,
-Paullinia rufescens,AR,150,400,
-Petrea aspera,AR,150,400,
-Phryganocydia corymbosa,AR,150,400,
-Pilostyles caulotreti,AR,150,400,
-Piptocoma hypochlora,AR,150,400,
-Pleonotoma variabilis,AR,150,400,
-Pouteria reticulata,AR,150,400,Citada como aff.
-Prionostemma aspera,AR,150,400,
-Pseudobombax septenatum,AR,150,400,
-Pseudopiptadenia pittieri,AR,150,400,
-Psychotria horizontalis var. psilophylla,AR,150,400,
-Psychotria lucentifolia,AR,150,400,
-Randia armata,AR,150,400,
-Randia dioica,AR,150,400,
-Rudgea hostmanniana,AR,150,400,
-Ruellia humboldtiana,AR,150,400,
-Serjania atrolineata,AR,150,400,
-Setaria tenax,AR,150,400,Citada como aff.
-Simira erythroxylon,AR,150,400,
-Sorocea sprucei,AR,150,400,
-Spondias mombin,AR,150,400,
-Stemmadenia grandiflora,AR,150,400,
-Stigmaphyllon bogotense,AR,150,400,
-Swartzia pinnata,AR,150,400,
-Tilesia baccata,AR,150,400,
-Tillandsia recurvata,AR,150,400,
-Tillandsia usneoides,AR,150,400,
-Trichocentrum carthagenense,AR,150,400,
-Vitex compressa,AR,150,400,
-Zanthoxylum caribaeum,AR,150,400,
-Zanthoxylum monophyllum,AR,150,400,
-Zygia ocumarensis,AR,150,400,
+Aphelandra fasciculata,,,,"Leython 2006, Tabla 1, p. 306"
+Ruellia humboldtiana,,,,"Leython 2006, Tabla 1, p. 306"
+Bomarea edulis,,,,"Leython 2006, Tabla 1, p. 306"
+Astronium graveolens,,,,"Leython 2006, Tabla 1, p. 306"
+Spondias mombin,,,,"Leython 2006, Tabla 1, p. 306"
+Forsteronia spicata,,,,"Leython 2006, Tabla 1, p. 306"
+Mandevilla subsagittata,,,,"Leython 2006, Tabla 1, p. 306"
+Stemmadenia grandiflora,,,,"Leython 2006, Tabla 1, p. 306"
+Anemopaegma karstenii,,,,"Leython 2006, Tabla 1, p. 306"
+Arrabidaea chica,,,,"Leython 2006, Tabla 1, p. 306"
+Jacaranda caucana,,,,"Leython 2006, Tabla 1, p. 307"
+Macfadyena unguis-cati,,,,"Leython 2006, Tabla 1, p. 307"
+Memora cladotricha,,,,"Leython 2006, Tabla 1, p. 307"
+Phryganocydia corymbosa,,,,"Leython 2006, Tabla 1, p. 307"
+Pleonotoma variabilis,,,,"Leython 2006, Tabla 1, p. 307"
+Ceiba pentandra,,,,"Leython 2006, Tabla 1, p. 307"
+Pseudobombax septenatum,,,,"Leython 2006, Tabla 1, p. 307"
+Tillandsia recurvata,,,,"Leython 2006, Tabla 1, p. 307"
+Tillandsia usneoides,,,,"Leython 2006, Tabla 1, p. 307"
+Brunellia comocladifolia,,,,"Leython 2006, Tabla 1, p. 307"
+Bursera simaruba,,,,"Leython 2006, Tabla 1, p. 307"
+Maytenus karstenii,,,,"Leython 2006, Tabla 1, p. 307"
+Dichorisandra hexandra,,,,"Leython 2006, Tabla 1, p. 307"
+Alloispermum caracasanum,,,,"Leython 2006, Tabla 1, p. 307"
+Piptocoma hypochlora,,,,"Leython 2006, Tabla 1, p. 307"
+Tilesia baccata,,,,"Leython 2006, Tabla 1, p. 307"
+Ipomoea sericophylla,,,,"Leython 2006, Tabla 1, p. 307"
+Merremia macrocalyx,,,,"Leython 2006, Tabla 1, p. 307"
+Dioscorea trichanthera,,,,"Leython 2006, Tabla 1, p. 307"
+Diospyros inconstans,,,,"Leython 2006, Tabla 1, p. 307"
+Acalypha tenuifolia,,,,"Leython 2006, Tabla 1, p. 307"
+Hura crepitans,,,,"Leython 2006, Tabla 1, p. 307"
+Casearia decandra,,,,"Leython 2006, Tabla 1, p. 307"
+Casearia spinescens,,,,"Leython 2006, Tabla 1, p. 307"
+Casearia sylvestris,,,,"Leython 2006, Tabla 1, p. 307"
+Setaria aff. tenax,,,,"Leython 2006, Tabla 1, p. 307"
+Prionostemma aspera,,,,"Leython 2006, Tabla 1, p. 307"
+Acacia paniculata,,,,"Leython 2006, Tabla 1, p. 307"
+Bauhinia cumanensis,,,,"Leython 2006, Tabla 1, p. 307"
+Bauhinia guianensis,,,,"Leython 2006, Tabla 1, p. 307"
+Brownea coccinea,,,,"Leython 2006, Tabla 1, p. 307"
+Brownea grandiceps,,,,"Leython 2006, Tabla 1, p. 307"
+Inga laurina,,,,"Leython 2006, Tabla 1, p. 307"
+Machaerium acuminatum,,,,"Leython 2006, Tabla 1, p. 307"
+Machaerium robiniifolium,,,,"Leython 2006, Tabla 1, p. 307"
+Pseudopiptadenia pittieri,,,,"Leython 2006, Tabla 1, p. 307"
+Swartzia pinnata,,,,"Leython 2006, Tabla 1, p. 307"
+Zygia ocumarensis,,,,"Leython 2006, Tabla 1, p. 307"
+Banisteriopsis cornifolia,,,,"Leython 2006, Tabla 1, p. 307"
+Cochlospermum vitifolium,,,,"Leython 2006, Tabla 1, p. 307"
+Bunchosia postuma,,,,"Leython 2006, Tabla 1, p. 308"
+Heteropteris prunifolia,,,,"Leython 2006, Tabla 1, p. 308"
+Stigmaphyllon bogotense,,,,"Leython 2006, Tabla 1, p. 308"
+Maclura tinctoria,,,,"Leython 2006, Tabla 1, p. 308"
+Sorocea sprucei,,,,"Leython 2006, Tabla 1, p. 308"
+Eugenia casearioides,,,,"Leython 2006, Tabla 1, p. 308"
+Eugenia egensis,,,,"Leython 2006, Tabla 1, p. 308"
+Guapira ferruginea,,,,"Leython 2006, Tabla 1, p. 308"
+Eulophidium maculatum,,,,"Leython 2006, Tabla 1, p. 308"
+Trichocentrum carthagenense,,,,"Leython 2006, Tabla 1, p. 308"
+Bredemeyera floribunda,,,,"Leython 2006, Tabla 1, p. 308"
+Coccoloba caracasana,,,,"Leython 2006, Tabla 1, p. 308"
+Coccoloba padiformis,,,,"Leython 2006, Tabla 1, p. 308"
+Pilostyles caulotreti,,,,"Leython 2006, Tabla 1, p. 308"
+Zizyphus cinnamomum,,,,"Leython 2006, Tabla 1, p. 308"
+Alseis labatioides,,,,"Leython 2006, Tabla 1, p. 308"
+Faramea occidentalis,,,,"Leython 2006, Tabla 1, p. 308"
+Genipa americana var. caruto,,,,"Leython 2006, Tabla 1, p. 308"
+Psychotria horizontalis,,,,"Leython 2006, Tabla 1, p. 308"
+Psychotria lucentifolia,,,,"Leython 2006, Tabla 1, p. 308"
+Randia armata,,,,"Leython 2006, Tabla 1, p. 308"
+Randia dioica,,,,"Leython 2006, Tabla 1, p. 308"
+Rudgea hostmanniana,,,,"Leython 2006, Tabla 1, p. 308"
+Simira erythroxylon,,,,"Leython 2006, Tabla 1, p. 308"
+Zanthoxylum caribaeum,,,,"Leython 2006, Tabla 1, p. 308"
+Zanthoxylum monophyllum,,,,"Leython 2006, Tabla 1, p. 308"
+Matayba opaca,,,,"Leython 2006, Tabla 1, p. 308"
+Paullinia cauliflora,,,,"Leython 2006, Tabla 1, p. 308"
+Paullinia rufescens,,,,"Leython 2006, Tabla 1, p. 308"
+Serjania atrolineata,,,,"Leython 2006, Tabla 1, p. 308"
+Pouteria aff. reticulata,,,,"Leython 2006, Tabla 1, p. 308"
+Guazuma ulmifolia,,,,"Leython 2006, Tabla 1, p. 308"
+Luehea candida,,,,"Leython 2006, Tabla 1, p. 308"
+Petrea aspera,,,,"Leython 2006, Tabla 1, p. 308"
+Vitex compressa,,,,"Leython 2006, Tabla 1, p. 308"
+Cissus erosus,,,,"Leython 2006, Tabla 1, p. 308"
+Erythroxylum densum,,,,"Leython 2006, Tabla 1, p. 312"
+Coutarea hexandra,,,,"Leython 2006, Tabla 1, p. 312"

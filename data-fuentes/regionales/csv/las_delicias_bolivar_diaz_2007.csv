@@ -1,69 +1,80 @@
 nombre_original,estados,alt_min,alt_max,notas
-Acacia glomerosa,BO,150,400,
-Acrocomia aculeata,BO,150,400,
-Adiantum lucidum,BO,150,400,
-Adiantum tetraphyllum,BO,150,400,
-Alibertia latifolia,BO,150,400,
-Allophylus racemosus,BO,150,400,
-Amaioua corymbosa,BO,150,400,
-Anadenanthera peregrina,BO,150,400,
-Apeiba aspera,BO,150,400,
-Aphelandra pulcherrima,BO,150,400,
-Bauhinia aculeata,BO,150,400,
-Bauhinia guianensis,BO,150,400,
-Bauhinia ungulata,BO,150,400,
-Bixa urucurana,BO,150,400,
-Brownea coccinea,BO,150,400,
-Bursera simaruba,BO,150,400,
-Calathea fragilis,BO,150,400,
-Casearia spinescens,BO,150,400,
-Casearia zizyphoides,BO,150,400,
-Cassia moschata,BO,150,400,
-Ceiba pentandra,BO,150,400,
-Centrolobium paraense,BO,150,400,
-Chloroleucon mangense,BO,150,400,
-Coccoloba fallax,BO,150,400,
-Cochlospermum orinocense,BO,150,400,
-Cochlospermum vitifolium,BO,150,400,
-Combretum frangulifolium,BO,150,400,
-Cordia alliodora,BO,150,400,
-Cordia sericicalyx,BO,150,400,
-Costus scaber,BO,150,400,
-Croton megalodendron,BO,150,400,Citada como cf.
-Curatella americana,BO,150,400,
-Cyclopeltis semicordata,BO,150,400,
-Dalechampia scandens,BO,150,400,
-Genipa americana,BO,150,400,
-Guapira cuspidata,BO,150,400,
-Guarea guidonia,BO,150,400,
-Guazuma ulmifolia,BO,150,400,
-Heliconia hirsuta,BO,150,400,
-Hura crepitans,BO,150,400,
-Hymenaea courbaril,BO,150,400,
-Lantana camara,BO,150,400,
-Lepidocordia punctata,BO,150,400,
-Lonchocarpus pictus,BO,150,400,Citada como cf.
-Maclura tinctoria,BO,150,400,
-Mandevilla scabra,BO,150,400,
-Margaritaria nobilis,BO,150,400,
-Mendoncia sprucei,BO,150,400,
-Oncidium nudum,BO,150,400,
-Peltogyne floribunda,BO,150,400,
-Piper ovatum,BO,150,400,Citada como cf.
-Platymiscium trinitatis,BO,150,400,Citada como cf.
-Pouteria caimito,BO,150,400,Citada como cf.
-Pradosia surinamensis,BO,150,400,Citada como cf.
-Psychotria horizontalis,BO,150,400,
-Psychotria racemosa,BO,150,400,
-Pterocarpus acapulcensis,BO,150,400,Citada como cf.
-Sabal mauritiiformis,BO,150,400,
-Samanea saman,BO,150,400,
-Sapindus saponaria,BO,150,400,
-Schefflera morototoni,BO,150,400,
-Spondias mombin,BO,150,400,
-Stemmadenia grandiflora,BO,150,400,
-Sterculia apetala,BO,150,400,
-Stromanthe tonckat,BO,150,400,
-Trichilia lepidota,BO,150,400,
-Vitex capitata,BO,150,400,
-Vitex compressa,BO,150,400,
+Aphelandra pulcherrima,,,,"Díaz 2007, p. 19"
+Spondias mombin,,,,"Díaz 2007, p. 19"
+Mandevilla scabra,,,,"Díaz 2007, p. 19"
+Stemmadenia grandiflora,,,,"Díaz 2007, p. 19"
+Schefflera morototoni,,,,"Díaz 2007, p. 19"
+Acrocomia aculeata,,,,"Díaz 2007, p. 19"
+Sabal mauritiiformis,,,,"Díaz 2007, p. 19"
+Bixa urucurana,,,,"Díaz 2007, p. 20"
+Cochlospermum orinocense,,,,"Díaz 2007, p. 20"
+Ceiba pentandra,,,,"Díaz 2007, p. 20"
+Bourreria cumanenses,,,,"Díaz 2007, p. 20"
+Cordia alliodora,,,,"Díaz 2007, p. 20"
+Cordia sericicalyx,,,,"Díaz 2007, p. 20"
+Lepidocordia punctata,,,,"Díaz 2007, p. 20"
+Bursera simaruba,,,,"Díaz 2007, p. 20"
+Bauhinia ungulata,,,,"Díaz 2007, p. 20"
+Bauhinia guianensis,,,,"Díaz 2007, p. 20"
+Brownea coccinea,,,,"Díaz 2007, p. 20"
+Cassia moschata,,,,"Díaz 2007, p. 20"
+Hymenaea courbaril,,,,"Díaz 2007, p. 20"
+Peltogyne floribunda,,,,"Díaz 2007, p. 20"
+Combretum frangulifolium,,,,"Díaz 2007, p. 21"
+Costus scaber,,,,"Díaz 2007, p. 21"
+Curatella americana,,,,"Díaz 2007, p. 21"
+Cyclopeltis semicordata,,,,"Díaz 2007, p. 21"
+Croton cf. megalodendron,,,,"Díaz 2007, p. 21"
+Dalechampia scandens,,,,"Díaz 2007, p. 21"
+Hura crepitans,,,,"Díaz 2007, p. 21"
+Margaritaria nobilis,,,,"Díaz 2007, p. 21"
+Centrolobium paraense,,,,"Díaz 2007, p. 21"
+Lonchocarpus cf. pictus,,,,"Díaz 2007, p. 21"
+Platymiscium cf. trinitatis,,,,"Díaz 2007, p. 21"
+Pterocarpus cf. acapulcensis,,,,"Díaz 2007, p. 21"
+Casearia zizyphoides,,,,"Díaz 2007, p. 21"
+Heliconia hirsuta,,,,"Díaz 2007, p. 22"
+Calathea fragilis,,,,"Díaz 2007, p. 22"
+Guarea guidonia,,,,"Díaz 2007, p. 22"
+Trichila lepidota,,,,"Díaz 2007, p. 22"
+Mendoncia sprucei,,,,"Díaz 2007, p. 22"
+Acacia glomerosa,,,,"Díaz 2007, p. 22"
+Anadenanthera peregrina,,,,"Díaz 2007, p. 22"
+Chloroleucon mangense,,,,"Díaz 2007, p. 22"
+Samanea saman,,,,"Díaz 2007, p. 22"
+Stromanthe tonckat,,,,"Díaz 2007, p. 22"
+Maclura tinctoria,,,,"Díaz 2007, p. 23"
+Guapira cuspidata,,,,"Díaz 2007, p. 23"
+Oceoclades maculata,,,,"Díaz 2007, p. 23"
+Oncidium nudum,,,,"Díaz 2007, p. 23"
+Piper cf. ovatum,,,,"Díaz 2007, p. 23"
+Coccoloba fallax,,,,"Díaz 2007, p. 23"
+Adiantum lucidum,,,,"Díaz 2007, p. 23"
+Adiantum cajenense,,,,"Díaz 2007, p. 23"
+Adiantum tetraphyllum,,,,"Díaz 2007, p. 23"
+Alibertia latifolia,,,,"Díaz 2007, p. 23"
+Amaioua corymbosa,,,,"Díaz 2007, p. 23"
+Genipa americana,,,,"Díaz 2007, p. 23"
+Psychotria racemosa,,,,"Díaz 2007, p. 24"
+Psychotria horizontalis,,,,"Díaz 2007, p. 24"
+Allophyllus racemosus,,,,"Díaz 2007, p. 24"
+Sapindus saponaria,,,,"Díaz 2007, p. 24"
+Pouteria cf. caimito,,,,"Díaz 2007, p. 24"
+Pradosia cf. surinamensis,,,,"Díaz 2007, p. 24"
+Chrysophyllun argenteum,,,,"Díaz 2007, p. 24"
+Chrysophyllum sparciflorum,,,,"Díaz 2007, p. 24"
+Guazuma ulmifolia,,,,"Díaz 2007, p. 24"
+Sterculia apetala,,,,"Díaz 2007, p. 24"
+Apeiba aspera,,,,"Díaz 2007, p. 24"
+Lantana camara,,,,"Díaz 2007, p. 24"
+Vitex capitata,,,,"Díaz 2007, p. 24"
+Vides compressa,,,,"Díaz 2007, p. 24"
+Cochlospermum vitifolium,,,,"Díaz 2007, p. 9"
+Apeaba aspera subsp. aspera,,,,"Díaz 2007, p. 9"
+Allophylus racemosus,,,,"Díaz 2007, p. 9"
+Vitex compressa,,,,"Díaz 2007, p. 9"
+Trichilia lepidota,,,,"Díaz 2007, p. 9"
+Xanthoxylum caribaeum,,,,"Díaz 2007, p. 9"
+Bauhinia aculeata,,,,"Díaz 2007, p. 9"
+Lonchocarpus cf. heptaphyllum,,,,"Díaz 2007, p. 11"
+Casearia spinescens,,,,"Díaz 2007, p. 11"
