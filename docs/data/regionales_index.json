@@ -97,9 +97,9 @@
         "PO"
       ],
       "area_geografica": "Ecorregión de los Llanos de Venezuela (7 estados llaneros)",
-      "alt_min": 0,
-      "alt_max": 500,
-      "alt_fuente": "catalogo_obras",
+      "alt_min": 5,
+      "alt_max": 300,
+      "alt_fuente": "articulo",
       "especies_reportadas": 3200,
       "cita_completa": "Duno de Stefano, R., G. Aymard & O. Huber (eds.). 2007. Catálogo anotado e ilustrado de la Flora Vascular de los Llanos de Venezuela. FUDENA - Fundación Empresas Polar - FIBV, Caracas. 738 pp.",
       "url": "https://bibliofep.fundacionempresaspolar.org/publicaciones/libros/flora-vascular-de-los-llanos-de-venezuela/",
@@ -109,7 +109,7 @@
       "n_nuevas_para_portal": 52,
       "n_aportan_estados": 2810,
       "n_sin_match": 3,
-      "resumen_obra": "Flora / Catálogo biorregional correspondiente a Ecorregión de los Llanos de Venezuela (7 estados llaneros), abarcando un gradiente altitudinal de 0–500 m s.n.m.",
+      "resumen_obra": "Flora / Catálogo biorregional correspondiente a Ecorregión de los Llanos de Venezuela (7 estados llaneros), abarcando un gradiente altitudinal de 5–300 m s.n.m.",
       "resumen_origen": "metadatos"
     },
     {
