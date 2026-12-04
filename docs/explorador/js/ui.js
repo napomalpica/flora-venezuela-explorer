@@ -1,5 +1,5 @@
 // Utilidades de interfaz (sin dependencias).
-import { CONS } from "./config.js";
+import { CONS, RESPALDO_NIVELES } from "./config.js";
 
 const NF = new Intl.NumberFormat("es-VE");
 export const fmt = (n) => (n == null || Number.isNaN(n) ? "—" : NF.format(n));
@@ -98,6 +98,19 @@ export function consBadge(code, scheme) {
   const c = CONS[code] || CONS.NE;
   const dark = ["EX", "EW", "ER", "CR", "EN"].includes(code);
   return `<span class="cons-badge" style="background:${c.color};color:${dark ? "#fff" : "#222"}" title="${esc(scheme)}: ${esc(c.label)}">${esc(code)}</span>`;
+}
+
+// Respaldo de la presencia en Venezuela (config.js → RESPALDO_NIVELES): explicación desplegable de los
+// niveles para los selectores del catálogo y del mapa, y distintivo de los niveles con aviso.
+export function respaldoAyuda() {
+  return `<details class="facet-help"><summary>¿Qué significa cada nivel?</summary><dl>${Object.entries(RESPALDO_NIVELES)
+    .map(([n, d]) => `<dt>${n}. ${esc(d.label)}</dt><dd>${esc(d.explica)}</dd>`).join("")}</dl>
+    <p>Todas las especies cuentan en los totales del portal; el nivel resume sus fuentes, que la ficha muestra por separado.</p></details>`;
+}
+export function respaldoPill(n, larga = false) {
+  const d = RESPALDO_NIVELES[n];
+  if (!d?.aviso) return "";
+  return `<span class="pill ${d.aviso.cls}" title="${esc(d.explica)}">${esc(larga ? d.label : d.aviso.short)}</span>`;
 }
 
 export function evBadge(def, extra = "", title = "") {

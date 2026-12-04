@@ -231,8 +231,22 @@ export async function getPdfCitas() { return loadJSON("pdfCitas").catch(() => nu
 export async function getConservacion() { return loadJSON("conservacion").catch(() => null); }
 // Protólogos y literatura taxonómica: detalle de la evidencia «pro» (build_explorador_data.py → protologos.json)
 export async function getProtologos() { return loadJSON("protologos").catch(() => null); }
-// Avisos de respaldo florístico (scripts/auditar_respaldo_especies.py → respaldo.json)
-export async function getRespaldo() { return loadJSON("respaldo").catch(() => null); }
+// Respaldo de la presencia en Venezuela (scripts/auditar_respaldo_especies.py → respaldo.json). El archivo
+// solo lista las especies de nivel distinto de meta.nivel_por_defecto; al cargarlo, cada especie recibe su
+// nivel en sp.resp (filtro «resp»). Sin el archivo, sp.resp queda indefinido y el filtro no se aplica.
+export async function getRespaldo() {
+  const R = await loadJSON("respaldo").catch(() => null);
+  if (R && !R._aplicado) {
+    if (R.meta?.flora_hash && DB.meta?.flora_hash && R.meta.flora_hash !== DB.meta.flora_hash) {
+      console.warn("respaldo.json no corresponde a flora.json (flora_hash distinto): no se usa.");
+      return null;
+    }
+    const def = R.meta?.nivel_por_defecto ?? 1;
+    for (const sp of DB.species) sp.resp = R.species[String(sp.id)]?.n ?? def;
+    R._aplicado = true;
+  }
+  return R;
+}
 export async function getWcvp() { return loadJSON("wcvp"); }
 export async function getCatalogoNombres() { return loadJSON("catalogoNombres").catch(() => null); }
 export async function getFichas() { return loadJSON("fichas"); }
@@ -247,7 +261,7 @@ export async function getEcoFlora() {
 
 // -- Filtros taxonómicos globales --------------------------------------------
 export const FILTER_DEFAULTS = () => ({
-  q: "", family: "", genus: "", clade: "", habit: "", bio: "", lr: "", iu: "", src: "", threat: "", ubic: "",
+  q: "", family: "", genus: "", clade: "", habit: "", bio: "", lr: "", iu: "", src: "", threat: "", ubic: "", resp: "",
 });
 
 // Los filtros admiten VARIOS valores separados por comas (selección múltiple):
@@ -272,6 +286,7 @@ export function matchOne(key, v, sp) {
     case "src": return sp.src.includes(Number(v));
     case "threat": return v === "lr" ? sp.lrThreat : v === "iu" ? sp.iuThreat : sp.lrThreat || sp.iuThreat;
     case "ubic": return DB.locatedIds ? (v === "si") === DB.locatedIds.has(sp.id) : true;
+    case "resp": return sp.resp == null ? true : String(sp.resp) === v;
     default: return false;
   }
 }
@@ -280,7 +295,7 @@ export function applyFilters(f, list = DB.species) {
   const q = norm(f.q);
   const synHit = q ? new Set(DB.synonyms.filter((s) => (s._q ?? norm(s.name)).includes(q)).map((s) => s.accId)) : null;
   const fam = multi(f.family), gen = multi(f.genus), cla = multi(f.clade), hab = multi(f.habit), bio = multi(f.bio);
-  const lr = multi(f.lr), iu = multi(f.iu), src = multi(f.src), thr = multi(f.threat), ubic = multi(f.ubic);
+  const lr = multi(f.lr), iu = multi(f.iu), src = multi(f.src), thr = multi(f.threat), ubic = multi(f.ubic), resp = multi(f.resp);
   return list.filter((sp) => {
     if (fam && !fam.has(sp.family)) return false;
     if (gen && !gen.has(sp.genus)) return false;
@@ -295,6 +310,7 @@ export function applyFilters(f, list = DB.species) {
       const loc = DB.locatedIds.has(sp.id);
       if (!((ubic.has("si") && loc) || (ubic.has("no") && !loc))) return false;
     }
+    if (resp && sp.resp != null && !resp.has(String(sp.resp))) return false;
     if (q) {
       const n = sp._q || { name: norm(sp.name), family: norm(sp.family), vern: sp.vern ? norm(sp.vern) : "" };
       const hit = n.name.includes(q) || n.family.includes(q) || (n.vern && n.vern.includes(q)) || synHit.has(sp.id);

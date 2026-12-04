@@ -25,7 +25,8 @@ Las fuentes siguen por separado en sus columnas: el nivel es un resumen.
 Genera:
   - `data-curacion/auditoria_respaldo_especies.csv` (conserva `decision` y
     `nota_revision` del autor al regenerarse, por `powo_id`)
-  - `docs/explorador/data/respaldo.json` (sellado con `flora_hash`, solo niveles 3 y 4)
+  - `docs/explorador/data/respaldo.json` (sellado con `flora_hash`): nivel de cada especie;
+    lista las de nivel distinto de `NIVEL_POR_DEFECTO` (1), que la web toma para las demás
   - Informe reproducible en la salida estándar.
 
 Se ejecuta en los flujos de `actualizar_portal.py`, tras `build_explorador_data.py`.
@@ -108,7 +109,8 @@ NIVELES_RESPALDO = [
         "regla": lambda c: c["bio_idx"] != 3 and c["fuera_region"],
     },
 ]
-NIVELES_AVISO = (3, 4)   # los que la web marca (config.js → RESPALDO_AVISOS)
+NIVEL_POR_DEFECTO = 1   # respaldo.json solo lista las especies de otro nivel
+NIVELES_AVISO = (3, 4)   # los que la web marca con aviso (config.js → RESPALDO_NIVELES[n].aviso)
 
 
 def clasificar_nivel(ctx: dict) -> dict:
@@ -454,7 +456,7 @@ def main() -> None:
         if trunc:
             truncadas_excel[niv["num"]] += 1
 
-        if niv["num"] in NIVELES_AVISO:
+        if niv["num"] != NIVEL_POR_DEFECTO:
             web_avisos[sid] = {
                 "n": niv["num"],
                 "g": n_gbif,
@@ -463,6 +465,7 @@ def main() -> None:
                 "vec": 1 if nativa_vecino else 0,
                 "neo": 0 if fuera_region else (1 if en_neotropico else None),
                 "m": motivo,
+                **({"d": documentacion} if documentacion else {}),
             }
 
         registros.append({
@@ -541,14 +544,15 @@ def main() -> None:
                 "nota_revision": previa.get("nota_revision", ""),
             })
 
-    # Escribir derivado web sellado (solo niveles 4 y 5)
+    # Escribir derivado web sellado (nivel de cada especie; las de NIVEL_POR_DEFECTO no se listan)
     por_nivel = Counter(r["nivel_num"] for r in registros)
     payload_web = fh_mod.sellar({
         "meta": {
             "fuente": "scripts/auditar_respaldo_especies.py",
             "niveles": {str(n["num"]): n["nombre"] for n in NIVELES_RESPALDO},
             "conteos": {str(n["num"]): por_nivel[n["num"]] for n in NIVELES_RESPALDO},
-            "total_avisos": len(web_avisos),
+            "nivel_por_defecto": NIVEL_POR_DEFECTO,
+            "niveles_aviso": list(NIVELES_AVISO),
         },
         "species": web_avisos,
     }, h=hash_ok)
@@ -565,7 +569,7 @@ def main() -> None:
         print(f"[AVISO] {len(decisiones_huerfanas)} decisiones del autor sin especie en flora.json (no se escriben):")
         for p, d in sorted(decisiones_huerfanas.items()):
             print(f"    * {d['nombre']} (powo={p}): {d['decision']} | {d['nota_revision']}")
-    print(f"JSON escrito: {OUT_WEB_JSON.relative_to(ROOT)} ({len(web_avisos):,} especies con aviso, niveles {NIVELES_AVISO})")
+    print(f"JSON escrito: {OUT_WEB_JSON.relative_to(ROOT)} ({len(web_avisos):,} especies de nivel distinto de {NIVEL_POR_DEFECTO})")
     print(f"gbif_occurrence_keys: {'cargadas de ' + GBIF_ZIP.name if zip_ok else 'NO disponible'}"
           f" | tope por celda={MAX_GBIF_IDS_POR_FILA} (truncadas: {dict(truncadas_excel) or 'ninguna'})")
     print(f"Ya excluidas por filtro neotropical vigente (gbif_excluidas_filtro_biogeo.csv): {excluidas_biogeo:,}")

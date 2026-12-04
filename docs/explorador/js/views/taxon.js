@@ -2,7 +2,7 @@
 // distribución global WCVP, conservación, ecología, bibliografía y sinónimos.
 import { DB, loadJSON, taxonHref, speciesFromArg, getEvidence, getWcvp, getCatalogoNombres, getFichas, getObras, getEcoFlora, getGpsPointsOf, getPdfCitas, getConservacion, getProtologos, getRespaldo } from "../store.js";
 import { evidenceDef, orderedKeys } from "../evidence.js";
-import { STATES, CONS, BASEMAPS, EVIDENCE, REFS, refFull, STATE_LIST_KEYS, EVIDENCE_BY_KEY, refName, refIn, refCite, synStatus, RESPALDO_AVISOS } from "../config.js";
+import { STATES, CONS, BASEMAPS, EVIDENCE, REFS, refFull, STATE_LIST_KEYS, EVIDENCE_BY_KEY, refName, refIn, refCite, synStatus, RESPALDO_NIVELES } from "../config.js";
 import { $, $$, esc, fmt, sciName, sciAuth, consBadge, evBadge, toast, ICONS, loadVendor, mapTouchOptions } from "../ui.js";
 
 let miniMap = null;
@@ -36,8 +36,10 @@ export async function render(root, { args }) {
   const C = consDB?.species[String(sp.id)] || {};
   // Protólogo o literatura taxonómica: una entrada por lectura de la obra (protologos.json)
   const P = protoDB?.species[String(sp.id)] || [];
+  // Respaldo de la presencia en Venezuela (respaldo.json → sp.resp; config.js → RESPALDO_NIVELES)
   const R = respaldoDB?.species[String(sp.id)] || null;
-  const AV = R ? RESPALDO_AVISOS[R.n] || null : null;
+  const RN = sp.resp != null ? RESPALDO_NIVELES[sp.resp] || null : null;
+  const AV = RN?.aviso ? RN : null;
   const pdfRefs = new Map((pdfc?.species[String(sp.id)] || []).map(([obra, hits]) => [obra, hits]));
   const E = ev.raw.species[String(sp.id)] || {};
   const W = wcvp?.taxa[String(sp.id)] || null;
@@ -93,7 +95,7 @@ export async function render(root, { args }) {
       <div class="status-line">
         <span class="pill pill-acc">Nombre aceptado · ${refName("wcvp")}</span>
         <span class="pill bio-pill bio-${sp.bio}">${esc(M.bio_statuses[sp.bio])}</span>
-        ${AV ? `<span class="pill ${AV.cls}" title="${esc(AV.title)}">${esc(AV.pill)}</span>` : ""}
+        ${AV ? `<span class="pill ${AV.aviso.cls}" title="${esc(AV.explica)}">${esc(AV.label)}</span>` : ""}
         ${sp.lr !== "NE" ? `<span class="pill-c">Libro Rojo ${consBadge(sp.lr, `${refName("libroRojo")}`)}</span>` : ""}
         ${sp.iu !== "NE" ? `<span class="pill-c">UICN ${consBadge(sp.iu, "UICN")}</span>` : ""}
       </div>
@@ -106,8 +108,9 @@ export async function render(root, { args }) {
     <div class="taxon-main">
       <section id="sec-general" class="t-sec">
         <h2>Información general</h2>
-        ${AV ? respaldoNotice(R, AV, W) : ""}
+        ${AV && R ? respaldoNotice(R, AV, W) : ""}
         <dl class="facts">
+          ${RN ? `<dt>Respaldo de la presencia</dt><dd>${esc(RN.label)} <a class="small" href="#/especies?resp=${sp.resp}">(ver todas)</a><br><span class="small muted">${esc(RN.explica)}${R?.d ? ` Documentada por: ${esc(R.d)}.` : ""}</span></dd>` : ""}
           <dt>Familia</dt><dd><a href="#/familia/${encodeURIComponent(sp.family)}">${esc(sp.family)}</a></dd>
           <dt>Género</dt><dd><a href="#/especies?genus=${encodeURIComponent(sp.genus)}"><i>${esc(sp.genus)}</i></a> (${fmt(DB.genera.get(sp.genus).length)} especies en Venezuela)</dd>
           <dt>Grupo</dt><dd>${esc(sp.clade)}</dd>
@@ -245,17 +248,14 @@ export async function render(root, { args }) {
   loadGallery(sp);
 }
 
-function respaldoNotice(R, AV, W) {
+function respaldoNotice(R, RN, W) {
   const fnt = [
     R.g ? `${fmt(R.g)} registro${R.g === 1 ? "" : "s"} en GBIF` : "",
     R.p ? `${fmt(R.p)} registro${R.p === 1 ? "" : "s"} en PteridoPortal` : "",
   ].filter(Boolean).join(" y ");
   const gpsTxt = R.gps ? `${fmt(R.gps)} punto${R.gps === 1 ? "" : "s"} GPS válido${R.gps === 1 ? "" : "s"}` : "sin coordenadas GPS válidas";
   const geoTxt = W?.geo ? ` Según la WCVP, su distribución conocida es: ${esc(W.geo)}.` : "";
-  const extra = R.n === 4
-    ? "La WCVP no la registra como nativa en la región neotropical (Sudamérica, Centroamérica, Caribe y México): puede ser una determinación errónea, un error de etiqueta o una planta introducida que la WCVP no recoge. Conviene revisar el ejemplar."
-    : "El ejemplar es un registro de la especie en Venezuela, pero ninguna otra fuente lo corrobora: conviene revisar su identificación.";
-  return `<div class="respaldo-box ${AV.alertCls}"><strong>${esc(AV.pill)}.</strong> POWO/WCVP no registra esta especie en Venezuela y ninguna obra venezolana del portal la cita; la documentan únicamente ${fnt || "registros de herbario"} (${gpsTxt}; ${esc(R.m)}).${geoTxt} ${extra}</div>`;
+  return `<div class="respaldo-box ${RN.aviso.alertCls}"><strong>${esc(RN.label)}: hay que corroborarla.</strong> POWO/WCVP no registra esta especie en Venezuela y ninguna obra venezolana del portal la cita; la documentan únicamente ${fnt || "registros de herbario"} (${gpsTxt}; ${esc(R.m)}).${geoTxt} ${esc(RN.aviso.nota)}</div>`;
 }
 
 // --- Conservación: ficha del Libro Rojo 2020, historia desde 2003 y árboles endémicos 2022.
