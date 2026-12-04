@@ -1,6 +1,6 @@
 // Ficha de especie (inspirada en POWO): nomenclatura, distribución por fuente,
 // distribución global WCVP, conservación, ecología, bibliografía y sinónimos.
-import { DB, loadJSON, taxonHref, speciesFromArg, getEvidence, getWcvp, getCatalogoNombres, getFichas, getObras, getEcoFlora, getGpsPointsOf, getPdfCitas, getConservacion } from "../store.js";
+import { DB, loadJSON, taxonHref, speciesFromArg, getEvidence, getWcvp, getCatalogoNombres, getFichas, getObras, getEcoFlora, getGpsPointsOf, getPdfCitas, getConservacion, getProtologos } from "../store.js";
 import { evidenceDef, orderedKeys } from "../evidence.js";
 import { STATES, CONS, BASEMAPS, EVIDENCE, REFS, refFull, STATE_LIST_KEYS, EVIDENCE_BY_KEY, refName, refIn, refCite, synStatus } from "../config.js";
 import { $, $$, esc, fmt, sciName, sciAuth, consBadge, evBadge, toast, ICONS, loadVendor, mapTouchOptions } from "../ui.js";
@@ -28,12 +28,14 @@ export async function render(root, { args }) {
     <div class="page taxon-body taxon-skel" aria-busy="true"><div class="taxon-main"><div class="t-sec panel-loading"><div class="spinner"></div><p>Cargando la ficha…</p></div></div><aside class="taxon-side"><div class="side-card skel-map"></div></aside></div>`;
   loadVendor("maplibre").catch(() => null);   // el minimapa se descarga a la vez que los datos
 
-  const [ev, wcvp, fichas, obras, eco, pdfc, desc, consDB, catNom] = await Promise.all([
+  const [ev, wcvp, fichas, obras, eco, pdfc, desc, consDB, catNom, protoDB] = await Promise.all([
     getEvidence(), getWcvp().catch(() => null), getFichas().catch(() => null), getObras(), getEcoFlora().catch(() => null),
-    getPdfCitas(), getDescriptions(sp.id), getConservacion(), getCatalogoNombres(),
+    getPdfCitas(), getDescriptions(sp.id), getConservacion(), getCatalogoNombres(), getProtologos(),
   ]);
   if (tok !== renderTok) return;
   const C = consDB?.species[String(sp.id)] || {};
+  // Protólogo o literatura taxonómica: una entrada por lectura de la obra (protologos.json)
+  const P = protoDB?.species[String(sp.id)] || [];
   const pdfRefs = new Map((pdfc?.species[String(sp.id)] || []).map(([obra, hits]) => [obra, hits]));
   const E = ev.raw.species[String(sp.id)] || {};
   const W = wcvp?.taxa[String(sp.id)] || null;
@@ -127,7 +129,7 @@ export async function render(root, { args }) {
 
       <section id="sec-venezuela" class="t-sec">
         <h2>Distribución en Venezuela</h2>
-        ${!states.length ? `<div class="no-loc"><strong>Sin ubicación precisa en Venezuela.</strong> El taxón está registrado para el país en ${sp.src.map((i) => esc(M.fuentes[i])).join(", ")}, pero ninguna fuente cargada (${esc(refName("catalogo"))}, GBIF, PteridoPortal ni bibliografía regional) aporta un estado o una coordenada. <a href="#/especies?ubic=no">Ver todas las especies en esta situación</a>.</div>` : ""}
+        ${!states.length ? `<div class="no-loc"><strong>Sin ubicación precisa en Venezuela.</strong> El taxón está registrado para el país en ${sp.src.map((i) => esc(M.fuentes[i])).join(", ")}, pero ninguna fuente cargada (${esc(refName("catalogo"))}, GBIF, PteridoPortal, bibliografía regional ni protólogos leídos) aporta un estado o una coordenada. <a href="#/especies?ubic=no">Ver todas las especies en esta situación</a>.</div>` : ""}
         <p class="sentence">${states.length ? `${statesPres.length ? `Presente en <strong>${fmt(statesPres.length)}</strong> de 24 entidades federales${txtSoloDud ? ` (más ${txtSoloDud})` : ""}` : `Sin presencia confirmada en ninguna entidad federal: solo ${txtSoloDud}`}, según ${fmt(evKeys.length)} tipo${evKeys.length === 1 ? "" : "s"} de evidencia. Cada columna es un tipo de evidencia distinto y se muestra por separado (p. ej., la coordenada y el estado declarado de un mismo espécimen de GBIF aparecen en columnas distintas).` : "No hay evidencia estatal desagregada para esta especie."}</p>
         ${states.length ? `<div class="table-wrap"><table class="ev-matrix">
           <thead><tr><th>Estado</th>${evKeys.map((k) => { const d = evidenceDef(k); return `<th title="${esc(d.desc)}"><span class="sw" style="background:${d.color}"></span>${esc(d.short)}</th>`; }).join("")}</tr></thead>
@@ -139,7 +141,8 @@ export async function render(root, { args }) {
             return `<td class="yes">✓</td>`;
           }).join("")}</tr>`).join("")}</tbody></table></div>` : ""}
         ${evKeys.includes("res") ? `<p class="note">«${esc(evidenceDef("res").short)}»: ${esc(evidenceDef("res").desc)}</p>` : ""}
-        ${altitudeBySource(F, E, obras)}
+        ${protologoBlock(P)}
+        ${altitudeBySource(F, E, obras, P)}
       </section>
 
       <section id="sec-global" class="t-sec">
@@ -424,7 +427,23 @@ function obraCite(obras, id) {
   return o ? o.cita_corta : id;
 }
 
-function altitudeBySource(F, E, obras) {
+// Localidad del tipo (y material citado) en la publicación original o en una revisión taxonómica,
+// con la cita, la página y dónde se leyó (evidencia «pro»; data-curacion/protologos_ubicacion.csv)
+function protologoBlock(P) {
+  if (!P.length) return "";
+  const d = evidenceDef("pro");
+  return `<h3>${esc(d.label)}</h3>
+    <ol class="biblio">${P.map((r) => `<li>
+      <p><strong>${(r.est || []).map((s) => esc(STATES[s] || s)).join(", ")}</strong>${r.loc ? ` · ${esc(r.loc)}` : ""}${r.alt ? ` · ${altText(r.alt[0], r.alt[1])}` : ""}</p>
+      <p class="small">${esc(r.ev || "")}${r.ej ? `: ${esc(r.ej)}` : ""}</p>
+      <p class="cite">${esc(r.cita)}${r.p ? ` Página: ${esc(r.p)}.` : ""}${r.url ? ` <a href="${esc(r.url)}" target="_blank" rel="noopener">Enlace ↗</a>` : ""}</p>
+      ${r.leido ? `<p class="muted small">Leído en: ${esc(r.leido)}</p>` : ""}
+      ${r.nota ? `<p class="note">${esc(r.nota)}</p>` : ""}
+    </li>`).join("")}</ol>
+    <p class="muted small">${esc(d.desc)}</p>`;
+}
+
+function altitudeBySource(F, E, obras, P = []) {
   const rows = [];
   const fs = F.fuentes || {};
   // Altitud del Nuevo Catálogo (evidencia.json -> catAlt): es la que usa el analizador de áreas
@@ -438,6 +457,7 @@ function altitudeBySource(F, E, obras) {
   if (fs.gbif && (fs.gbif.alt_min != null || fs.gbif.alt_max != null)) rows.push(["Especímenes GBIF (elevación declarada)", fs.gbif.alt_min, fs.gbif.alt_max]);
   if (fs.pterido && (fs.pterido.alt_min != null || fs.pterido.alt_max != null)) rows.push(["Especímenes PteridoPortal (elevación declarada)", fs.pterido.alt_min, fs.pterido.alt_max]);
   for (const r of F.regionales || []) if (r.alt_min != null || r.alt_max != null) rows.push([`Obra regional: ${obraCite(obras, r.id)}`, r.alt_min, r.alt_max]);
+  for (const r of P) if (r.alt) rows.push([`Protólogo o literatura taxonómica: ${r.cita}${r.p ? `, p. ${r.p}` : ""}`, r.alt[0], r.alt[1]]);
   if (!rows.length) return "";
   return `<h3>Altitud por fuente</h3><table class="alt-table"><tbody>${rows.map(([l, a, b]) => `<tr><th>${esc(l)}</th><td>${altText(a, b)}</td></tr>`).join("")}</tbody></table>`;
 }

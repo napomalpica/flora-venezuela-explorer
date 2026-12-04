@@ -7,7 +7,7 @@ salvo las que no ubican: «?» (catQ), «Sin desglose» (res), altitudes (catAlt
 Para cada especie da la publicación del nombre y, si lo hay, del basiónimo (WCVP local), y como
 PISTAS (no evidencia) los datos del tipo que IPNI transcribe del protólogo y los ejemplares de
 GBIF con país Venezuela. Las pistas sirven para encontrar el protólogo; la ubicación solo se
-acepta leída en la obra, con página (data-curacion/ubicacion_endemicas_piloto.csv).
+acepta leída en la obra, con página (data-curacion/protologos_ubicacion.csv).
 
 El acceso de cada revista es una estimación (ACCESO): se confirma al buscar la obra.
 
@@ -30,8 +30,9 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 CACHE = RAIZ / "data-fuentes" / "protologos_cache"
 SALIDA = RAIZ / "data-curacion" / "ubicacion_endemicas_pendientes.csv"
-PILOTO = RAIZ / "data-curacion" / "ubicacion_endemicas_piloto.csv"
-NO_UBICAN = {"catQ", "res", "catAlt", "altRef", "pot", "regp", "revp"}
+PILOTO = RAIZ / "data-curacion" / "protologos_ubicacion.csv"
+# «pro» no cuenta aquí: la lista es la de trabajo (especies sin ubicación en las demás fuentes)
+NO_UBICAN = {"catQ", "res", "catAlt", "altRef", "pot", "regp", "revp", "pro"}
 UA = {"User-Agent": "curl/8.5.0"}
 
 # Estimación de acceso por publicación (prefijo de la referencia IPNI/WCVP).
@@ -148,7 +149,7 @@ def main():
             "referencia": ref, "anio": anio or "", "acceso_estimado": acceso(ref, anio),
             "pista_ipni_tipo": pista, "gbif_ve_ejemplares": g.get("count", ""),
             "gbif_ve_estados_declarados": " | ".join(g.get("estados", [])), "gbif_ve_tipos": g.get("tipos", ""),
-            "en_piloto": "sí" if pid in hechos else "",
+            "leida": "sí" if pid in hechos else "",
         })
     if args.red:
         json.dump(ipni, open(f_ipni, "w", encoding="utf-8"), ensure_ascii=False)
@@ -158,10 +159,10 @@ def main():
         w.writeheader()
         w.writerows(filas)
     n = len(filas)
-    hechas = sum(1 for f in filas if f["en_piloto"])
-    print(f"{n} endémicas sin ubicación (flora_hash {fhash}); en el piloto: {hechas}; → {SALIDA.relative_to(RAIZ)}")
+    hechas = sum(1 for f in filas if f["leida"])
+    print(f"{n} endémicas sin ubicación (flora_hash {fhash}); con protólogo ya leído: {hechas}; → {SALIDA.relative_to(RAIZ)}")
     for clase in ("abierto", "pago", "impreso", "por confirmar"):
-        print(f"  {clase}: {sum(1 for f in filas if f['acceso_estimado'] == clase and not f['en_piloto'])} pendientes")
+        print(f"  {clase}: {sum(1 for f in filas if f['acceso_estimado'] == clase and not f['leida'])} pendientes")
 
 
 def html_txt(s):

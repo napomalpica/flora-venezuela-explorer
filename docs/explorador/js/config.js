@@ -197,6 +197,8 @@ export const PATHS = {
   obras: "data/obras.json",
   pdfCitas: "data/pdf_citas.json",
   conservacion: "data/conservacion.json",
+  // Localidad del tipo y material citado en la publicación original (build_explorador_data.py → protologos.json)
+  protologos: "data/protologos.json",
   // Opcional: generado por scripts/descargar_descripciones_gbif.py
   descripciones: "data/descripciones/indice.json",
 };
@@ -276,6 +278,12 @@ export const EVIDENCE = [
     key: "arb", short: refCite("arbolesEndemicos"), label: refName("arbolesEndemicos"),
     color: "#4f6d7a", method: "Estados de la evaluación publicada en GBIF",
     desc: `El estado figura en la distribución de la especie en la Lista roja de los árboles endémicos de Venezuela ${refParen("arbolesEndemicos")}, según la evaluación UICN citada para cada especie. Si la fuente solo indica «Venezuela», la especie no se asigna a ningún estado.`,
+    scopes: ["estado", "custom"], stateList: true, presence: "area",
+  },
+  {
+    marcada: true, key: "pro", short: "Protólogo", label: "Publicación original de la especie (protólogo) o literatura taxonómica",
+    color: "#7a5195", method: "Localidad del ejemplar tipo y del material que cita la obra, leída en la publicación con su página",
+    desc: "El estado es el de la localidad del ejemplar tipo, o de otros ejemplares que la publicación cita (paratipos, material examinado), en la obra donde se describió la especie o en una revisión taxonómica. Cada dato se leyó en la obra (Biodiversity Heritage Library, Plazi o la revista) y se guarda con su cita y su página (data-curacion/protologos_ubicacion.csv). Se usa para especies sin ubicación en las demás fuentes, empezando por las endémicas.",
     scopes: ["estado", "custom"], stateList: true, presence: "area",
   },
   {
@@ -361,6 +369,7 @@ export const AREA_SUMMARY = [
   { id: "libroRojoEco", keys: ["lre"], color: "#8e5ea2", label: `Especies nombradas por el ${refName("libroRojoEco")} al describir la formación` },
   { id: "catalogo", keys: ["cat"], color: "#2f6fb5", label: `Especies del ${refName("catalogo")} en estados cubiertos por completo` },
   { id: "herbario", keys: ["hg", "hp"], color: "#d9a21b", label: "Especies con especímenes de herbario (GBIF, PteridoPortal) en estados cubiertos por completo" },
+  { id: "protologo", keys: ["pro"], color: "#7a5195", label: "Especies con la localidad de su protólogo o de una revisión taxonómica en estados cubiertos por completo" },
   { id: "listasRojas", keys: ["lrf", "arb"], color: "#b23a48", label: "Especies citadas en listas rojas con distribución por estado, en estados cubiertos por completo" },
   { id: "dudoso", keys: ["catQ"], color: "#9cbde3", label: `Registros dudosos («?») del ${refName("catalogo")} en estados cubiertos` },
   { id: "auditoria", keys: ["res"], color: "#8a8a8a", label: "Estados consolidados sin fuente desagregada (auditoría)" },

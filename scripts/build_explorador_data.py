@@ -33,6 +33,9 @@ Salidas
      arb   -> Lista roja de los árboles endémicos de Venezuela (Provita & BGCI 2022, GBIF,
               DOI 10.15468/vfkuxf): estados de cada evaluación
               (data-fuentes/listas_rojas/arboles_endemicos_provita_bgci_2022.csv).
+     pro   -> Protólogo o literatura taxonómica: estado de la localidad del tipo (y del material
+              que cita la obra), leído en la publicación original con su página
+              (data-curacion/protologos_ubicacion.csv; el detalle va a protologos.json).
      res   -> Residuo de auditoría: estados presentes en flora.json (campo 15) que no se
               explican por ninguna de las fuentes anteriores. Se publica para que no se
               oculte nada y pueda auditarse.
@@ -64,6 +67,11 @@ Salidas
    Los nombres se cruzan con flora.json (nombre aceptado o sinónimo); lo que no cruza
    se lista en data-curacion/auditoria_fuentes_conservacion.csv.
 
+9. protologos.json
+   Detalle de «pro» por especie: localidad, altitud, ejemplares, cita completa, página, enlace y
+   dónde se leyó (BHL/Internet Archive, Plazi o la revista). Cruce por powo_id, solo si el nombre
+   del CSV es el nombre aceptado de flora.json (los ids de flora.json no son estables).
+
 8. catalogo_nombres.json
    Cómo figura cada especie en el Nuevo Catálogo (Hokche et al., 2008): nombre, autor y
    publicación tal como los imprime el libro, con su página
@@ -82,7 +90,7 @@ Uso
     python scripts/build_explorador_data.py                 # todos los pasos
     python scripts/build_explorador_data.py --pasos evidencia,obras
 (desde la raíz del repositorio). Pasos: estados, evidencia, areas, wcvp, catalogo, altitud, celdas, obras.
-«evidencia» escribe evidencia.json y conservacion.json. Requiere: pandas, shapely>=2.
+«evidencia» escribe evidencia.json, conservacion.json y protologos.json. Requiere: pandas, shapely>=2.
 """
 from __future__ import annotations
 
@@ -133,7 +141,7 @@ def load_json(p: Path):
         return json.load(f)
 
 
-CON_IDS_DE_ESPECIE = {"evidencia.json", "conservacion.json", "wcvp.json", "catalogo_nombres.json", "areas_gps.json"}
+CON_IDS_DE_ESPECIE = {"evidencia.json", "conservacion.json", "protologos.json", "wcvp.json", "catalogo_nombres.json", "areas_gps.json"}
 
 
 def dump_json(obj, p: Path) -> None:
@@ -291,6 +299,7 @@ F_LR_CAMBIOS = CUR / "libro_rojo_2020_cambios_2003.csv"
 F_LR_FICHAS = CUR / "libro_rojo_2020_fichas_lara.csv"
 F_ARBOLES = ROOT / "data-fuentes" / "listas_rojas" / "arboles_endemicos_provita_bgci_2022.csv"
 F_AUDIT_CONS = CUR / "auditoria_fuentes_conservacion.csv"
+F_PROTOLOGOS = CUR / "protologos_ubicacion.csv"
 
 
 def _sin_acentos(t: str) -> str:
@@ -437,6 +446,48 @@ def load_conservation_sources(flora, valid_states):
     return estados, cons
 
 
+def load_protologos(flora, valid_states):
+    """Estados por especie de data-curacion/protologos_ubicacion.csv y protologos.json con el detalle.
+
+    Cada fila es una lectura de la obra (tipo, paratipos o distribución) con su página. Se cruza por
+    powo_id y se exige que el nombre sea el aceptado de flora.json: si no, la fila se descarta con aviso.
+    Una sigla de estado desconocida detiene el paso (nada se reinterpreta)."""
+    estados = defaultdict(set)
+    det = defaultdict(list)
+    if not F_PROTOLOGOS.exists():
+        log(f"   [omitido] no existe {F_PROTOLOGOS.relative_to(ROOT)}")
+        return estados
+    por_powo = {s[19]: s for s in flora["species"] if s[19]}
+    descartadas = []
+    for r in _leer_csv(F_PROTOLOGOS):
+        s = por_powo.get(r["powo_id"].strip())
+        if s is None or _sin_acentos(s[3]) != _sin_acentos(r["nombre_aceptado"]):
+            descartadas.append(r["nombre_aceptado"])
+            continue
+        sts = r["estados"].split()
+        malas = [x for x in sts if x not in valid_states]
+        if malas:
+            sys.exit(f"protologos_ubicacion.csv: sigla de estado desconocida {malas} en {r['nombre_aceptado']}")
+        a0, a1 = r["alt_min"].strip(), r["alt_max"].strip()
+        if (a0 or a1) and not (a0 and a1 and int(a0) <= int(a1)):
+            sys.exit(f"protologos_ubicacion.csv: altitud incompleta o invertida en {r['nombre_aceptado']}")
+        estados[s[0]] |= set(sts)
+        det[s[0]].append({k: v for k, v in {
+            "est": sts, "loc": r["localidad"], "alt": [int(a0), int(a1)] if a0 else None,
+            "ev": r["evidencia"], "ej": r["ejemplares"], "cita": r["cita"], "p": r["pagina"],
+            "url": r["url"], "leido": r["leido_en"], "nota": r["nota"],
+        }.items() if v})
+    if descartadas:
+        log(f"   AVISO protólogos sin cruce exacto (powo_id + nombre aceptado), no se usan: {', '.join(descartadas)}")
+    obras = {d["cita"] for l in det.values() for d in l}
+    dump_json({"meta": {"generado": time.strftime("%Y-%m-%d %H:%M"),
+                        "fuente": str(F_PROTOLOGOS.relative_to(ROOT)).replace("\\", "/"),
+                        "especies": len(det), "obras": len(obras)},
+               "species": {str(k): v for k, v in sorted(det.items())}}, OUT / "protologos.json")
+    log(f"   protólogos: {len(det)} especies, {len(obras)} obras")
+    return estados
+
+
 def build_conservation(cons):
     meta = {
         "generado": time.strftime("%Y-%m-%d %H:%M"),
@@ -461,7 +512,7 @@ def build_evidence(states_full, flora, fichas, points):
     valid_states = set(states_full)
 
     ev = defaultdict(lambda: {"cat": set(), "catQ": set(), "hg": set(), "hp": set(),
-                              "lrf": set(), "arb": set(),
+                              "lrf": set(), "arb": set(), "pro": set(),
                               "gg": {}, "gp": {}, "reg": [], "res": set()})
 
     # 2a. Registros originales (auditoria_taxonomia.csv)
@@ -495,6 +546,10 @@ def build_evidence(states_full, flora, fichas, points):
             ev[sp][key] |= sts
     build_conservation(cons)
 
+    # 2a-ter. Protólogos y literatura taxonómica (localidad del tipo, con página)
+    for sp, sts in load_protologos(flora, valid_states).items():
+        ev[sp]["pro"] |= sts
+
     # 2b. GPS -> estado (punto en polígono)
     idx = PolyIndex(list(states_full.values()), list(states_full.keys()))
     by_state, placed = points_by_polygon(points, idx)
@@ -517,7 +572,7 @@ def build_evidence(states_full, flora, fichas, points):
     res_pairs = 0
     for s in species:
         e = ev[s[0]]
-        explained = e["cat"] | e["hg"] | e["hp"] | e["lrf"] | e["arb"] | set(e["gg"]) | set(e["gp"])
+        explained = e["cat"] | e["hg"] | e["hp"] | e["lrf"] | e["arb"] | e["pro"] | set(e["gg"]) | set(e["gp"])
         for _, sts in e["reg"]:
             explained |= set(sts)
         rest = {x for x in s[15] if x not in explained}
@@ -532,7 +587,7 @@ def build_evidence(states_full, flora, fichas, points):
     for sp, e in ev.items():
         o = {}
         e["catQ"] -= e["cat"]  # si otra fila del Catálogo lo da como firme, prevalece la firme
-        for k in ("cat", "catQ", "hg", "hp", "lrf", "arb", "res"):
+        for k in ("cat", "catQ", "hg", "hp", "lrf", "arb", "pro", "res"):
             if e[k]:
                 o[k] = sorted(e[k])
         for k in ("gg", "gp"):
@@ -565,6 +620,7 @@ def build_evidence(states_full, flora, fichas, points):
             "reg": "docs/data/fichas_detalle.json → regionales",
             "lrf": "data-curacion/libro_rojo_2020_fichas_lara.csv (Huérfano et al. 2020, fichas)",
             "arb": "data-fuentes/listas_rojas/arboles_endemicos_provita_bgci_2022.csv (Provita & BGCI 2022, GBIF)",
+            "pro": "data-curacion/protologos_ubicacion.csv (protólogo o literatura taxonómica, con página; detalle en protologos.json)",
             "res": "docs/data/flora.json campo 15 menos todas las anteriores",
             "catAlt": "Excel base (Hoja1, Altitud min/max) con la limpieza de build_web_data.py",
             "altRef": ("Altitud de RESPALDO solo para especies con estados del Catálogo y sin altitud del "

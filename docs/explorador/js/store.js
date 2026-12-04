@@ -229,6 +229,8 @@ export async function getGpsPointsOf(spId) {
 export async function getPdfCitas() { return loadJSON("pdfCitas").catch(() => null); }
 // Historia y fuentes de la categoría de amenaza (scripts/build_explorador_data.py → conservacion.json)
 export async function getConservacion() { return loadJSON("conservacion").catch(() => null); }
+// Protólogos y literatura taxonómica: detalle de la evidencia «pro» (build_explorador_data.py → protologos.json)
+export async function getProtologos() { return loadJSON("protologos").catch(() => null); }
 export async function getWcvp() { return loadJSON("wcvp"); }
 export async function getCatalogoNombres() { return loadJSON("catalogoNombres").catch(() => null); }
 export async function getFichas() { return loadJSON("fichas"); }
