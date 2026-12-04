@@ -199,6 +199,8 @@ export const PATHS = {
   conservacion: "data/conservacion.json",
   // Localidad del tipo y material citado en la publicación original (build_explorador_data.py → protologos.json)
   protologos: "data/protologos.json",
+  // Nivel de respaldo florístico para especies sin POWO ni bibliografía venezolana (auditar_respaldo_especies.py)
+  respaldo: "data/respaldo.json",
   // Opcional: generado por scripts/descargar_descripciones_gbif.py
   descripciones: "data/descripciones/indice.json",
 };
@@ -540,3 +542,40 @@ export const SYN_STATUS_ES = {
   Orthographic: "Variante ortográfica (estatus de la WCVP)", Misapplied: "Nombre mal aplicado",
 };
 export const synStatus = (st) => SYN_STATUS_ES[st] || st;
+
+// Respaldo de la presencia en Venezuela (scripts/auditar_respaldo_especies.py → data/respaldo.json).
+// Única declaración de los niveles en la web: nombre, explicación en lenguaje llano (selector del catálogo
+// y del mapa, ficha) y aviso visible. Los nombres son los de NIVELES_RESPALDO en el script. Las especies
+// de todos los niveles cuentan en los totales; el nivel resume las fuentes, que siguen por separado.
+export const RESPALDO_NIVELES = {
+  1: {
+    label: "Reconocida por POWO",
+    explica: "POWO (Plants of the World Online, Kew), la referencia taxonómica del portal, la registra en Venezuela como nativa o introducida.",
+  },
+  2: {
+    label: "Documentada en Venezuela, fuera de POWO",
+    explica: "POWO no la registra en Venezuela, pero la documenta el Nuevo Catálogo u otra obra venezolana (obras regionales, protólogos, Libro Rojo) o varios ejemplares de herbario: al menos 2, uno con coordenadas válidas, de una especie nativa en un país vecino.",
+  },
+  3: {
+    label: "Registro de herbario sin corroborar",
+    explica: "Solo la documentan ejemplares de herbario (GBIF o PteridoPortal) que ninguna otra fuente corrobora: un único ejemplar, ninguno con coordenadas válidas o una especie que POWO no da en ningún país vecino. El registro existe; hay que corroborar su identificación.",
+    aviso: {
+      short: "Sin corroborar",
+      cls: "pill-warn",
+      alertCls: "respaldo-warn",
+      nota: "El ejemplar es un registro de la especie en Venezuela, pero ninguna otra fuente lo corrobora: hay que corroborar su identificación antes de darla por presente.",
+    },
+  },
+  4: {
+    label: "Fuera de su área conocida",
+    explica: "Solo la documentan ejemplares de herbario y POWO no la da como nativa en la región neotropical (Sudamérica, Centroamérica, Caribe y México): puede ser una identificación errónea, un error de etiqueta o una planta introducida que POWO no recoge.",
+    aviso: {
+      short: "Fuera de su área",
+      cls: "pill-doubt",
+      alertCls: "respaldo-doubt",
+      nota: "Puede ser una identificación errónea, un error de etiqueta o una planta introducida que POWO no recoge: hay que revisar el ejemplar.",
+    },
+  },
+};
+export const RESPALDO_ORDER = Object.keys(RESPALDO_NIVELES);
+export const respaldoNivel = (n) => RESPALDO_NIVELES[n] || null;

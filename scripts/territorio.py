@@ -18,6 +18,26 @@ from __future__ import annotations
 AREAS_VENEZUELA = frozenset({"VEN", "VNA"})
 FLAG_DUDOSA = 2          # wcvp.json: 1 = extinto en el área, 2 = localidad dudosa
 
+# Áreas TDWG vecinas de Venezuela (auditar_respaldo_especies.py): frontera terrestre (CLM, BZN,
+# GUY), Trinidad y Tobago (TRT), el resto del Escudo Guayanés (SUR, FRG) y las islas frente a
+# Falcón (ARU = Aruba; NLA = Bonaire y Curaçao).
+PAISES_VECINOS = frozenset({"CLM", "BZN", "GUY", "TRT", "SUR", "FRG", "ARU", "NLA"})
+
+# Región neotropical = continente TDWG 8 (Southern America: Sudamérica, Centroamérica y Caribe)
+# más la región 79 (México), que el esquema pone en el continente 7. Se deriva de la jerarquía
+# de wcvp.json["areas"] ([código, nombre, región, continente], nombres de data-curacion/tdwg_es.csv).
+CONTINENTE_NEOTROPICAL = "Sudamérica, Centroamérica y Caribe"
+REGION_MEXICO = "México"
+
+
+def areas_neotropicales(areas) -> frozenset:
+    """Códigos TDWG de nivel 3 de la región neotropical, a partir de wcvp.json["areas"]."""
+    codigos = frozenset(a[0] for a in areas if a[3] == CONTINENTE_NEOTROPICAL or a[2] == REGION_MEXICO)
+    faltan = (AREAS_VENEZUELA | PAISES_VECINOS | {"MXT"}) - codigos
+    if faltan:
+        raise ValueError(f"Jerarquía TDWG inesperada en wcvp.json: faltan {sorted(faltan)}")
+    return codigos
+
 
 def endemica_wcvp(nat, areas) -> bool | None:
     """nat: lista de wcvp.json ("nat": índice de área o [índice, flags]); areas: wcvp.json["areas"].

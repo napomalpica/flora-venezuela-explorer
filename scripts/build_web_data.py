@@ -28,7 +28,9 @@ Reglas científicas y de curación:
        2 = Introducida / Naturalizada
        3 = Cultivada (desactivada por defecto en la web y activable en 1 clic).
   6. Regla restrictiva de endemismo (veto de POWO) y filtro biogeográfico Neotropical
-     para especies silvestres exclusivas de GBIF.
+     para especies silvestres que solo aportan las colecciones de herbario (GBIF y
+     PteridoPortal): si no están ya respaldadas por el Catálogo, otra fuente curada o la
+     WCVP en Venezuela, solo entran si la WCVP las da nativas en Sudamérica/Caribe.
   7. Cero datos inventados: estados y altitudes se conjugan únicamente a partir de
      registros reales (incluyendo cruce espacial punto-en-polígono confirmado por GPS);
      si faltan, quedan vacíos (`[]` / `null`). Se excluyen sp., cf. y aff.
@@ -1249,6 +1251,11 @@ def leer_fuentes_adicionales():
     Lee cualquier CSV o XLSX adicional en `data-fuentes/adicionales/`.
     Se ordena para procesar PRIMERO fuentes bibliográficas/curadas (ej. cultivadas del Catálogo 2008)
     y DESPUÉS GBIF, de modo que GBIF enriquezca estados y altitudes de las especies ya registradas.
+
+    Las colecciones de herbario (GBIF y PteridoPortal: fuente «… (Herbario)») van a la lista de
+    herbario, que pasa por el filtro neotropical de la FASE 3; las demás, a la de fuentes curadas
+    (FASE 1). Antes PteridoPortal entraba como fuente curada y creaba especies sin filtro (p. ej.
+    helechos que la WCVP solo da en el Pacífico; auditar_respaldo_especies.py, nivel 4).
     """
     if not os.path.isdir(CARPETA_ADICIONALES):
         return [], []
@@ -1291,6 +1298,7 @@ def leer_fuentes_adicionales():
             fam = str(row[col_fam]).strip().upper() if (col_fam and pd.notna(row[col_fam])) else ""
             fnt = str(row[col_fnt]).strip() if (col_fnt and pd.notna(row[col_fnt])) else fuente_def
             es_gbif = "GBIF" in fnt.upper() or "gbif" in low
+            es_herbario = es_gbif or "(HERBARIO)" in fnt.upper() or "pteridoportal" in low
             # Fuente derivada del Catálogo (p. ej. cultivadas, transcrita a mano): si la familia no es
             # la que el propio Catálogo da al género, se usa la del Catálogo (familia vecina alfabética,
             # p. ej. ORCHIDACEAE por POACEAE). data-curacion/catalogo_2008_generos.csv, leído del PDF.
@@ -1318,6 +1326,9 @@ def leer_fuentes_adicionales():
                 "tiene_lr": False,
                 "solo_lr": False,
                 "es_gbif": es_gbif,
+                # PteridoPortal conserva el cruce por similitud que tenía como fuente curada;
+                # GBIF exige cruce exacto o curado.
+                "cruce_aproximado": es_herbario and not es_gbif,
                 "n_registros": n_reg,
                 "estatus_origen": est_orig,
                 "nombre_original": binom,
@@ -1334,7 +1345,7 @@ def leer_fuentes_adicionales():
                 "nota": "",
                 "clado_id": inferir_clado_id(fam, 0),
             }
-            if es_gbif:
+            if es_herbario:
                 registros_gbif.append(rec)
             else:
                 registros_curados.append(rec)
@@ -1908,9 +1919,15 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
             wcvp_nuevas_agregadas += 1
             wcvp_solo_ids.add(pid)
 
-    confirmadas_ven_ids = set(validas_por_acc_id.keys()) | set(backbone.ven_acc_species_ids)
+    # Confirmadas en Venezuela: ya registradas por una fuente curada o la WCVP las da nativas
+    # (FASE 2) o introducidas en VEN/VNA. Una colección de herbario solo pasa el filtro
+    # neotropical si la especie no está confirmada; una introducida que POWO registra en
+    # Venezuela no se descarta por no ser nativa de Sudamérica (p. ej. Pteris vittata).
+    confirmadas_ven_ids = (
+        set(validas_por_acc_id.keys()) | set(backbone.ven_acc_species_ids) | set(backbone.ven_introduced_ids)
+    )
 
-    # FASE 3: Procesar GBIF (Herbario / Observaciones)
+    # FASE 3: Procesar colecciones de herbario (GBIF y PteridoPortal)
     wcvp_enriquecidas_por_gbif = set()
     gbif_nuevas_neotropicales = set()
     gbif_nuevas_cultivadas = set()
@@ -1921,7 +1938,7 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
             orig_name,
             rec["familia_original"],
             overrides=overrides,
-            allow_fuzzy=False,  # GBIF exige cruce exacto o curado
+            allow_fuzzy=rec.get("cruce_aproximado", False),  # GBIF exige cruce exacto o curado
             exact_names_set=None,
         )
 
@@ -1957,7 +1974,7 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
                 motivo = (
                     "Fuera de Sudamérica/Caribe (WCVP)"
                     if not es_neotropical
-                    else f"Menos de {MIN_REGISTROS_GBIF_EXCLUSIVA} especímenes en GBIF"
+                    else f"Menos de {MIN_REGISTROS_GBIF_EXCLUSIVA} especímenes en la colección"
                 )
                 gbif_stats[f"excluidas: {motivo}"] += 1
                 gbif_excluidas_rows.append({
@@ -2003,7 +2020,11 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
             "powo_id": acc["powo_id"],
             "estados": " ".join(rec["estados"]),
             **_cols_correccion(rec),
-            "requiere_revision": "NO",
+            "requiere_revision": (
+                "VERIFICAR_ORTOGRAFIA"
+                if rec.get("cruce_aproximado") and res["match_method"] not in ("Exacto", "Exacto (desempate por autor)", "Manual (PDF/Curado)")
+                else "NO"
+            ),
         })
 
         stats_cruce[f"{res['match_method']} ({res['wcvp_status']})"] += 1
@@ -2496,7 +2517,7 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
     print(f"  - Cultivadas del Catálogo naturalizadas en las Antillas Venezolanas (WCVP), con nota: {notas_cultivada_vna:,}")
 
     if registros_gbif:
-        print("\nControl biogeográfico GBIF:")
+        print("\nControl biogeográfico de las colecciones de herbario (GBIF y PteridoPortal):")
         print(f"  - Especies WCVP-VEN enriquecidas con GBIF                      : {len(wcvp_enriquecidas_por_gbif):,}")
         print(f"  - Nuevas exclusivas de GBIF silvestres (Sudamérica/Caribe)     : {len(gbif_nuevas_neotropicales):,}")
         print(f"  - Nuevas exclusivas de GBIF etiquetadas como Cultivadas        : {len(gbif_nuevas_cultivadas):,}")

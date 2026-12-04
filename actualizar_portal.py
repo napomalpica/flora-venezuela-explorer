@@ -27,12 +27,14 @@ PIPELINES = {
         "generar_detalle_fichas.py",
         "indexar_pdfs_regionales.py",
         "build_explorador_data.py",
+        "auditar_respaldo_especies.py",   # respaldo.json: lee evidencia.json y wcvp.json
     ],
     "gis": [
         "actualizar_capa_ecosistemas.py",
         "generar_detalle_fichas.py",
         "procesar_ecosistemas.py",
         "build_explorador_data.py",
+        "auditar_respaldo_especies.py",   # respaldo.json: lee evidencia.json y wcvp.json
     ],
     "base": [
         "procesar_gbif.py",
@@ -45,6 +47,7 @@ PIPELINES = {
         "procesar_ecosistemas.py",
         "indexar_pdfs_regionales.py",
         "build_explorador_data.py",
+        "auditar_respaldo_especies.py",   # respaldo.json: lee evidencia.json y wcvp.json
     ],
 }
 
