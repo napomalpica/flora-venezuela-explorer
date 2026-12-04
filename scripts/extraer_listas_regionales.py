@@ -53,7 +53,8 @@ import pymupdf
 ROOT = Path(__file__).resolve().parents[1]
 REG = ROOT / "data-fuentes" / "regionales"
 TRANS = ROOT / "data-curacion" / "transcripciones"
-PDF_DIRS = [REG / "pdfs", REG / "pdfs_flora_venezuela"]
+PDF_DIRS = [REG / "pdfs", REG / "pdfs_flora_venezuela",
+            ROOT / "data-fuentes" / "biblioteca_referencia" / "literatura_cientifica_ve"]
 COLS_OUT = ["nombre_original", "estados", "alt_min", "alt_max", "notas"]
 
 # Configuración por obra: páginas del PDF (1 = primera), desfase de página impresa, cómo
@@ -107,6 +108,99 @@ OBRAS = {
         # «… bm, sub, (1500-) 1950-2600 m snm»: intervalo de la especie en todo el país (p. 91:
         # «se incluye la información disponible para toda el área de distribución de la especie en el país»)
         "altitud": True,
+    },
+    "paramos_dicot_briceno_2002": {
+        "pdf": "Briceno_2002_Catalogo_abreviado_plantas_flores_paramos_Venezuela_Parte.pdf",
+        "paginas": (5, 81), "desfase": 0,     # versión HTML de la revista: sin paginación impresa
+        "fuente": "Times New Roman,Italic",   # entrada: «A. crenata» en cursiva, autor en redonda
+        "genero": "Times New Roman,Bold",     # encabezado de género en negrita («Azorella Lam.»)
+        "punto_redondo": True,                # «A» «. » «leptophyllum»: el punto va en redonda
+        "genero_con_autor": True,             # «Cardamine L.» en un solo fragmento en negrita
+        "especies": 917, "pagina_total": "Resumen",
+        "cita": "Briceño & Morillo 2002, PDF de la revista",
+        "diferencia": "Se leen 909 especies y 3 entradas determinadas solo a género («C. sp. A», Asteraceae; "
+                      "«F. sp. A» y «F. sp. B», Theaceae): 912 frente a 917 del resumen; la suma de los "
+                      "encabezados de familia da 916 (la obra no cuadra en 1). Las 4-5 restantes no se han "
+                      "localizado. Los nombres entre corchetes son sinónimos y no se toman. Sin altitud legible "
+                      "en 6 entradas: Conyza perijaensis (no la da), Gamochaeta badillana («3000 m.», sin snm), "
+                      "Siphocampylus penduliflorus («100-¿3300?»), Hypericum carinosum («2600-3288 (4500)»), "
+                      "Weinmannia glabra («2000-37500», errata) y Gaultheria erecta («1700-2600 (3000 4000)»); "
+                      "no se corrigen a mano.",
+        # «… bm, sub, 900-3600 m snm»: intervalo de la especie en todo el país (Materiales y métodos:
+        # «La altitud incluida en el catálogo constituye la información disponible para toda el área
+        # de distribución de la especie en el país»)
+        "altitud": True,
+    },
+    "mucubaji_vivas_2011": {
+        "pdf": "Vivas_2012_CATALOGO_PLANTAS_VASCULARES_VALLE_MORRENICO_MUCUBAJI_ESTADO.pdf",
+        "paginas": (17, 37), "desfase": 0,    # «Catálogo de las especies», pp. 17-37 (pág. impresa = PDF)
+        "fuente": "Times-BoldItalic",         # «83.- Lachemilla ramosissima (Rothm.) Rothm.»
+        "numerado": True,
+        "especies": 89, "pagina_total": 1,    # Resumen
+        "cita": "Vivas et al. 2011",
+        "diferencia": "88 especies y 1 entrada determinada solo a género (33. Carex sp.) = 89 del resumen "
+                      "(entradas numeradas 1-89; Hesperomeles obtusifolia lleva además su variedad típica). "
+                      "El archivo se llama «Vivas_2012», pero la cabecera es Ernstia 21(1) 2011: 1-43.",
+    },
+    "ciudad_bolivar_diaz_2007": {
+        "pdf": "P_2007_Catalogo_plantas_vasculares_alrededores_estado_Bolivar_Venezuela.pdf",
+        "paginas": (7, 90), "desfase": 0,     # versión HTML de la revista: sin paginación impresa
+        "fuente": "Verdana,Italic",           # «Acrostichum danaeifolium» en cursiva, autor en redonda
+        "especies": 868, "pagina_total": "Resumen",
+        "cita": "Díaz & Delascio-Chitty 2007, PDF de la revista",
+        "prefijo": r"\*",                    # «*» en redonda: especie registrada en Flora of the Venezuelan Guayana
+        "adicionales": "ciudad_bolivar_diaz_2007_adicionales.csv",
+        "cita_adicionales": "Díaz & Delascio-Chitty 2007, PDF de la revista",
+        "diferencia": "Se leen 847 especies (5 de ellas compuestas en la línea del colector anterior, en "
+                      "transcripción) y 11 entradas determinadas solo a género (Encyclia, Epidendrum, Duguetia, "
+                      "Lonchocarpus sp. A-C, Vigna, Utricularia, Ouratea, Apinagia, Rhyncholacis): 858 frente "
+                      "a 868 del resumen; las 10 restantes no se han localizado en el catálogo. Las especies "
+                      "con «*» son las que la obra toma de Flora of the Venezuelan Guayana para el área.",
+    },
+    "caura_ven_rodriguez_2008": {
+        "pdf": "R_2011_COLECCION_PLANTAS_VASCULARES_LACUENCA_DELRIO_CAURA_ESTADO.pdf",
+        "paginas": (13, 142), "desfase": 106,  # lista comentada, pp. 119-248 (PDF 13 = p. 119)
+        "fuente": "Times-Italic",              # «Asplenium auritum» en cursiva, autor en redonda
+        "especies": 1913, "pagina_total": "Resumen",
+        "cita": "Rodríguez et al. 2008",
+        "diferencia": "Se leen 1907 especies frente a 1913 del resumen (que incluye 18 subespecies y 16 "
+                      "variedades); las 6 restantes no se han localizado. Las 9 entradas con «Cultivada.» (el "
+                      "resumen dice 10) se conservan con la nota «cultivada según la obra». 177 entradas no "
+                      "dan altitud (la obra la da «de acuerdo a su disponibilidad en el rótulo»).",
+        # «… río Caura (alrededores del salto Pará). 220-240; 300 m snm.»: altitud de los ejemplares
+        # en la cuenca, «de acuerdo a su disponibilidad en el rótulo» (Resumen); varias cotas separadas
+        # por «; » se leen todas (extremos)
+        "altitud": True, "punto_y_coma": True,
+        "cultivada": r"\bCultivad[ao]\.",
+    },
+    "hato_pinero_delascio_2001": {
+        "pdf": "CHITTY_2001_NUEVAS_ADICIONES_FLORA_ESTADOCOJEDES_VENEZUELA_COLECCIONADAS_HATO.pdf",
+        "paginas": (1, 6), "desfase": 0,      # versión HTML de la revista: sin paginación impresa
+        "fuente": "Times New Roman,Italic",   # «Abrus precatorius» en cursiva, autor en redonda
+        "especies": None, "pagina_total": "",
+        "cita": "Delascio-Chitty 2001, PDF de la revista",
+        # el PDF pone «-lineata» en redonda (p. 2): «Matelea purpureo-lineata» va en la transcripción;
+        # cabecera de página en cursiva (p. 4)
+        "excluir": ("Nuevas adiciones", "Matelea purpureo"),
+        "adicionales": "hato_pinero_delascio_2001_adicionales.csv",
+        "cita_adicionales": "Delascio-Chitty 2001, PDF de la revista",
+        "diferencia": "La obra no da el total de la lista: 29 especies (una con su subespecie, Hibiscus "
+                      "striatus subsp. lambertianus; otra, Brosimum alicastrum subsp. bolivarense).",
+        # «El Esparrame, 60 m snm, 6/02/1998, F. Delascio 17518»: altitud del ejemplar en el hato
+        "altitud": True,
+    },
+    "ruderales_san_antonio_tachira_nozawa_2008": {
+        "pdf": "NOZAWA_2011_LISTA_PRELIMINAR_HIERBAS_RUDERALES_QUE_CRECEN_SAN.pdf",
+        "paginas": (3, 5), "desfase": 306,    # lista, pp. 309-311 (PDF 4 = p. 310)
+        "fuente": "Times-Italic",             # «Sida spinosa» en cursiva, autor en redonda
+        "prefijo": r"\*{1,2}",               # «*» nuevo para Táchira, «**» nuevo para la biorregión andina
+        "excluir": ("Lista preliminar",),     # cabecera de página en cursiva
+        "especies": 90, "pagina_total": 307,  # Resumen
+        "cita": "Nozawa et al. 2008",
+        "diferencia": "87 especies distintas, «Ruellia aff. tuberosa» (que la obra cuenta aparte de R. tuberosa) "
+                      "y 2 entradas determinadas solo a género (Jacquemontia sp., Tribulus sp.) = 90 del resumen. "
+                      "El archivo se llama «NOZAWA_2011», pero el pie de la p. 307 dice Acta Bot. Venez. 31(1): "
+                      "307-314, 2008.",
     },
     # --- Tablas de especies con autor (modo «linea») ---
     "rio_kakada_caura_diaz_2012": {
@@ -467,9 +561,30 @@ def entradas(cfg: dict, pdf: Path):
                 for s in ln["spans"]:
                     for a, b_ in cfg.get("sustituir", {}).items():
                         s["text"] = s["text"].replace(a, b_)
+                # «punto_redondo»: el punto de la inicial del género va en redonda entre dos
+                # fragmentos en cursiva («A» «. » «leptophyllum», Briceño & Morillo 2002): se lee
+                # como parte del nombre
+                if cfg.get("punto_redondo"):
+                    ss = ln["spans"]
+                    for k in range(1, len(ss) - 1):
+                        if (ss[k]["text"].strip() == "." and cfg["fuente"] not in ss[k]["font"]
+                                and cfg["fuente"] in ss[k - 1]["font"] and cfg["fuente"] in ss[k + 1]["font"]
+                                and re.fullmatch(r"[A-Z][a-z]?", ss[k - 1]["text"].strip())):
+                            ss[k]["font"] = ss[k - 1]["font"]
                 sp = [s for s in ln["spans"] if s["text"].strip()]
                 if not sp:
                     continue
+                # «numerado»: la entrada empieza por su número en redonda («83.- » «Lachemilla
+                # ramosissima», Vivas et al. 2011; a veces partido: «67» «.- » «Paspalum pygmaeum»,
+                # p. 28). «prefijo»: otra marca en redonda delante del nombre («*» = especie tomada
+                # de Flora of the Venezuelan Guayana, Díaz & Delascio-Chitty 2007)
+                prefijo = cfg.get("prefijo") or (r"\d+\s*\.-?" if cfg.get("numerado") else None)
+                if prefijo:
+                    for k in (1, 2):
+                        if (len(sp) > k and cfg["fuente"] in sp[k]["font"]
+                                and re.fullmatch(r"\s*(?:" + prefijo + r")\s*", "".join(x["text"] for x in sp[:k]))):
+                            sp = sp[k:]
+                            break
                 # familia y primera especie en la misma línea («Cochlospermaceae» + «Cochlospermum
                 # orinocense», Calzadilla & Lárez 2008, p. 258): se salta la familia
                 if (cfg["fuente"] not in sp[0]["font"] and len(sp) > 1
@@ -507,6 +622,7 @@ def entradas(cfg: dict, pdf: Path):
                         bi += s["text"]
                     for a, b_ in cfg.get("sustituir", {}).items():   # también si cruza fragmentos
                         bi = bi.replace(a, b_)
+                    largo_impreso = len(bi)       # el resto de la línea empieza tras el nombre impreso
                     if buf is not None and buf.rstrip().endswith("-"):
                         buf = buf.rstrip() + bi.strip()   # epíteto partido con guion («sancto-» / «josephense»)
                     elif buf is not None and len(buf.replace("*", "").split()) < 2:
@@ -514,17 +630,23 @@ def entradas(cfg: dict, pdf: Path):
                     else:
                         cerrar()
                         # «P. acuminata» bajo el encabezado «Prestoea»: género completo
-                        if genero and re.match(r"^\*?[A-Z]\.\s", bi) and genero[0] == bi.lstrip("*")[0]:
-                            bi = genero + bi.lstrip("*")[2:]
+                        # («Ch. altissima» bajo «Chamissoa», «Ph. spectabilis» bajo «Phoradendron»)
+                        m_ab = re.match(r"^\*?([A-Z][a-z]?)\.\s*", bi)
+                        if genero and m_ab and genero.startswith(m_ab.group(1)):
+                            bi = genero + " " + bi[m_ab.end():]
                         buf, pag, cuerpo = bi, pn + 1 + cfg["desfase"], []
-                        out_texto = linea[len(bi):]
+                        out_texto = linea[largo_impreso:]
                         cuerpo.append(out_texto)
-                    if len(bi) < len(linea):
+                    if largo_impreso < len(linea):
                         cerrar()                  # tras el nombre viene el autor: entrada completa
                 else:
                     cerrar()
-                    if cfg.get("genero") and cfg["genero"] in sp[0]["font"] and                             re.match(r"^[A-Z][a-z]+$", sp[0]["text"].strip()):
-                        genero = sp[0]["text"].strip()
+                    # «genero_con_autor»: el encabezado lleva el autor en el mismo fragmento en
+                    # negrita («Cardamine L.», Briceño & Morillo 2002, p. 32)
+                    m_gen = re.match(r"^([A-Z][a-z]+)(?:\s|$)" if cfg.get("genero_con_autor") else r"^([A-Z][a-z]+)$",
+                                     sp[0]["text"].strip())
+                    if cfg.get("genero") and cfg["genero"] in sp[0]["font"] and m_gen:
+                        genero = m_gen.group(1)
                         cuerpo = []               # el encabezado cierra la entrada anterior
                         continue
                     cuerpo.append(linea)          # texto de la última entrada abierta
@@ -698,10 +820,13 @@ RE_ALT_SIN_SNM = re.compile(rf"{N}\s*[-–]\s*{N}\s*m(?=\s*\.|\s+R[ií]o\b)")
 # Lista de cotas de los ejemplares: «420, 1150 m snm», «370, 430, 476, 915, 1150 m snm» (Rodríguez
 # et al. 2018): se toman la menor y la mayor. Separador «, » con espacio (nunca «1,800»).
 RE_ALT_LISTA = re.compile(r"((?:\d{2,4}(?:\s*[-–]\s*\d{2,4})?,\s+)+\d{2,4}(?:\s*[-–]\s*\d{2,4})?)\s*m\.?\s*s\.?\s*n\.?\s*m")
+# Con «punto_y_coma» (OBRAS[...]): cotas de varias localidades separadas también por «; » («220-240;
+# 300 m snm», Rodríguez et al. 2008)
+RE_ALT_LISTA_PC = re.compile(r"((?:\d{2,4}(?:\s*[-–]\s*\d{2,4})?[,;]\s+)+\d{2,4}(?:\s*[-–]\s*\d{2,4})?)\s*m\.?\s*s\.?\s*n\.?\s*m")
 
 
-def altitud(texto: str):
-    ml = RE_ALT_LISTA.search(texto)
+def altitud(texto: str, punto_y_coma: bool = False):
+    ml = (RE_ALT_LISTA_PC if punto_y_coma else RE_ALT_LISTA).search(texto)
     if ml:
         cifras = [int(x) for x in re.findall(r"\d{2,4}", ml.group(1))]
         return (min(cifras), max(cifras)) if max(cifras) <= 5000 else ("", "")
@@ -812,14 +937,17 @@ def main():
         w = csv.DictWriter(fh, fieldnames=COLS_OUT, lineterminator="\n")
         w.writeheader()
         for n, pag, txt in tax:
-            amin, amax = altitud(txt) if cfg.get("altitud") else ("", "")
+            amin, amax = altitud(txt, cfg.get("punto_y_coma", False)) if cfg.get("altitud") else ("", "")
+            # «cultivada»: la entrada dice que el ejemplar estaba cultivado («Ll. Williams 11905.
+            # Cultivada.», Rodríguez et al. 2008): se anota, no se descarta
+            marca = ("; cultivada según la obra" if cfg.get("cultivada") and re.search(cfg["cultivada"], txt) else "")
             w.writerow({"nombre_original": n, "estados": "", "alt_min": amin, "alt_max": amax,
-                        "notas": f"{cfg['cita']}, p. {pag}"})
+                        "notas": f"{cfg['cita']}, p. {pag}{marca}"})
         for r in adicionales:
             w.writerow({"nombre_original": r["taxon_impreso"], "estados": "", "alt_min": r["alt_min"],
                         "alt_max": r["alt_max"], "notas": f"{cfg['cita_adicionales']}, {r['parte']}, p. {r['pagina']}"})
     if cfg.get("altitud"):
-        print(f"  con altitud en la entrada: {sum(1 for _, _, t in tax if altitud(t)[0] != '')} de {len(tax)}")
+        print(f"  con altitud en la entrada: {sum(1 for _, _, t in tax if altitud(t, cfg.get("punto_y_coma", False))[0] != '')} de {len(tax)}")
     print(f"Escrito {salida}")
 
 

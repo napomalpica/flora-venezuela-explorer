@@ -38,7 +38,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REG = ROOT / "data-fuentes" / "regionales"
 SALIDA = ROOT / "data-curacion" / "revision_obras_regionales.csv"
-PDF_DIRS = [REG / "pdfs", REG / "pdfs_flora_venezuela"]
+PDF_DIRS = [REG / "pdfs", REG / "pdfs_flora_venezuela",
+            ROOT / "data-fuentes" / "biblioteca_referencia" / "literatura_cientifica_ve"]
 
 # Obras con extractor propio (script que lee la estructura de la obra)
 EXTRACTOR_PROPIO = {
@@ -82,7 +83,14 @@ EXTRACTOR_PROPIO = {
     "la_increible_el_callao_diaz_2017": "extraer_listas_regionales.py",
     "villa_universitaria_trujillo_angel_2018": "extraer_listas_regionales.py",
     "cerro_el_cafe_hernandez_2017": "extraer_listas_regionales.py",
+    "paramos_dicot_briceno_2002": "extraer_listas_regionales.py",
+    "mucubaji_vivas_2011": "extraer_listas_regionales.py",
+    "ciudad_bolivar_diaz_2007": "extraer_listas_regionales.py",
+    "caura_ven_rodriguez_2008": "extraer_listas_regionales.py",
+    "hato_pinero_delascio_2001": "extraer_listas_regionales.py",
+    "ruderales_san_antonio_tachira_nozawa_2008": "extraer_listas_regionales.py",
     # lista_desde_transcripcion.py (tabla escaneada, transcrita en data-curacion/transcripciones/)
+    "passiflora_hato_pinero_delascio_2006": "lista_desde_transcripcion.py",
     "varzeas_bajo_orinoco_diaz_2006": "lista_desde_transcripcion.py",
     "las_claritas_sifontes_diaz_2014": "lista_desde_transcripcion.py",
     "bambusoideae_yaracuy_marquez_2013": "lista_desde_transcripcion.py",

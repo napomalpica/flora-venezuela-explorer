@@ -73,7 +73,9 @@ def obra_files():
     out = {}
     for r in read_csv(REG / "catalogo_obras.csv"):
         if r.get("archivo_pdf"):
-            out[r["id_obra"]] = {"files": ["pdfs/" + r["archivo_pdf"]], "p0": to_int(r.get("pag_inicio")), "p1": to_int(r.get("pag_fin"))}
+            # archivo_pdf es solo el nombre: está en pdfs/ o en pdfs_flora_venezuela/
+            carpeta = next((c for c in ("pdfs", "pdfs_flora_venezuela", "../biblioteca_referencia/literatura_cientifica_ve") if (REG / c / r["archivo_pdf"]).exists()), "pdfs")
+            out[r["id_obra"]] = {"files": [carpeta + "/" + r["archivo_pdf"]], "p0": to_int(r.get("pag_inicio")), "p1": to_int(r.get("pag_fin"))}
     for r in read_csv(ROOT / "data-curacion" / "obras_complemento.csv"):
         if r.get("archivos_pdf"):
             out[r["id_obra"]] = {"files": [x.strip() for x in r["archivos_pdf"].split("|") if x.strip()],
@@ -124,6 +126,20 @@ def main():
                     hits.append([fi, pno])
                     if len(hits) >= MAX_PAGES_PER_SPECIES:
                         break
+            if not hits:
+                # Respaldo: catálogos que abrevian el género bajo su encabezado
+                # («H. hylobius», Briceño & Morillo 2002 y 2006). Solo en páginas
+                # donde también figura el género completo.
+                abrev = []
+                for n in names:
+                    g, ep = norm(n).split()[:2]
+                    abrev.append((re.compile(r"\b" + re.escape(g) + r"\b"),
+                                  re.compile(r"\b" + re.escape(g[0]) + r"\.\s*" + re.escape(ep) + r"\b")))
+                for fi, pno, txt in pages:
+                    if any(pa.search(txt) and pg.search(txt) for pg, pa in abrev):
+                        hits.append([fi, pno])
+                        if len(hits) >= MAX_PAGES_PER_SPECIES:
+                            break
             if hits:
                 found += 1
                 sp_out[str(sp)].append([obra, hits])

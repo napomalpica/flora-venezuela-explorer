@@ -184,7 +184,7 @@ export async function render(root) {
     </section>
 
     <section id="referencias"><h2>12. Referencias</h2>
-      <p>Fuentes principales de datos, agrupadas por tema. Entre paréntesis, cómo se citan en el sitio. Las obras regionales y los protólogos están en las secciones 9 y 10.</p>
+      <p>Fuentes principales de datos, agrupadas por tema. Entre paréntesis, cómo se citan en el sitio. Las obras regionales y los protólogos están en las secciones 10 y 11.</p>
       ${referenciasAgrupadas(M)}
       <p class="small muted">Capas del mapa: ${LAYERS.map((l) => `${esc(l.label)} (${esc(l.citation)})`).join("; ")}.</p>
     </section>

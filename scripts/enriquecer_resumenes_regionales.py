@@ -7,9 +7,13 @@ posibles incoherencias geográficas entre el resumen extraído y los estados de 
 
 import json
 import re
+import sys
 import unicodedata
 from pathlib import Path
 import pymupdf
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from indexar_pdfs_regionales import obra_files, REG  # única definición de los PDF de cada obra
 
 ROOT = Path(__file__).resolve().parent.parent
 REG_INDEX = ROOT / "docs" / "data" / "regionales_index.json"
@@ -159,8 +163,21 @@ def main():
         if d.exists():
             pdf_files.extend(sorted(d.rglob("*.pdf")))
 
+    # PDF declarado por la obra (catalogo_obras.csv → archivo_pdf, obras_complemento.csv →
+    # archivos_pdf): manda sobre el emparejamiento por título. Una obra con PDF declarado
+    # nunca recibe el resumen de otro archivo, y ese archivo no se ofrece a otras obras.
+    declarados = {}
+    for oid, info in obra_files().items():
+        rutas = [(REG / rel).resolve() for rel in info["files"]]
+        rutas = [r for r in rutas if r.exists()]
+        if rutas:
+            declarados[oid] = rutas[0]
+    reservados = set(declarados.values())
+
     pdf_cache = []
     for p in pdf_files:
+        if p.resolve() in reservados:
+            continue
         p0, full = read_pdf_head(p, max_pages=3)
         p0_norm = norm(p0)
         name_norm = norm(p.stem)
@@ -200,8 +217,12 @@ def main():
 
         best = None
         best_score = 0
+        if oid in declarados:
+            ruta = declarados[oid]
+            p0, full = read_pdf_head(ruta, max_pages=3)
+            best = {"path": ruta, "full": full}
 
-        for item in pdf_cache:
+        for item in ([] if oid in declarados else pdf_cache):
             if item["path"] in used_pdfs:
                 continue
 

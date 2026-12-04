@@ -23,7 +23,8 @@ Reglas:
     diferencia debe estar explicada en OBRAS[...]["diferencia"].
 
 Salida: data-fuentes/regionales/csv/<id_obra>.csv (nombre_original, estados, alt_min, alt_max,
-notas). Sin altitud por especie (estas tablas no la dan).
+notas). Altitud por especie solo si la transcripción trae alt_min / alt_max (material examinado
+en el área); las tablas escaneadas no la dan.
 
 Uso:
   python scripts/lista_desde_transcripcion.py <id_obra>
@@ -63,6 +64,10 @@ OBRAS = {
         "especies": 83, "fuente_total": "Resumen y Resultados (pp. 96 y 100): «27 familias y 93 especies»",
         "diferencia": "83 especies con epíteto y 10 filas determinadas solo a género (no se escriben) = 93 "
                       "(19 monocotiledóneas y 74 dicotiledóneas, como dice la obra).",
+    },
+    "passiflora_hato_pinero_delascio_2006": {
+        "cita": "Delascio-Chitty 2006, PDF de la revista",
+        "especies": 7, "fuente_total": "Resumen: «siete especies y tres variedades»",
     },
     "desembocadura_rio_yaracuy_2025": {
         "cita": "Díaz-Pérez et al. 2025, Tabla 2",
@@ -113,7 +118,10 @@ def main():
         if mt["rango"]:
             nombre += f" {mt['rango']} {mt['infra']}"
         especies.add((mt["gen"], mt["ep"]))
-        filas.append({"nombre_original": nombre, "estados": "", "alt_min": "", "alt_max": "",
+        # altitud opcional (columnas alt_min / alt_max de la transcripción): la que la obra da al
+        # material examinado en el área (Delascio-Chitty 2006), nunca la de la especie en el país
+        filas.append({"nombre_original": nombre, "estados": "", "alt_min": (r.get("alt_min") or "").strip(),
+                      "alt_max": (r.get("alt_max") or "").strip(),
                       "notas": "; ".join([f"{cfg['cita']} (PDF p. {r['pagina_pdf']}): {t}"] + notas)})
     print(f"{a.id_obra}: {len(filas)} filas con epíteto, {len(especies)} especies; "
           f"{len(solo_genero)} solo a género (no se escriben). La obra declara {cfg['especies']} "
