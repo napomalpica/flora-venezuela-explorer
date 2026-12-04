@@ -32,7 +32,7 @@ CACHE = RAIZ / "data-fuentes" / "protologos_cache"
 SALIDA = RAIZ / "data-curacion" / "ubicacion_endemicas_pendientes.csv"
 PILOTO = RAIZ / "data-curacion" / "protologos_ubicacion.csv"
 # «pro» no cuenta aquí: la lista es la de trabajo (especies sin ubicación en las demás fuentes)
-NO_UBICAN = {"catQ", "res", "catAlt", "altRef", "pot", "regp", "revp", "pro"}
+NO_UBICAN = {"catQ", "res", "catAlt", "altRef", "pot", "regp", "revp", "pro", "proQ"}
 UA = {"User-Agent": "curl/8.5.0"}
 
 # Estimación de acceso por publicación (prefijo de la referencia IPNI/WCVP).

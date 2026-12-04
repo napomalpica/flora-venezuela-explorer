@@ -64,12 +64,7 @@ LEIDAS_SIN_ESTADO = {
 }
 # Discrepancia entre IPNI y la WCVP sobre el país del tipo: se revisan antes de buscar la obra.
 DUDOSAS = {
-    "Bomarea lopezii": "IPNI: tipo de Trujillo, Perú (Lomas de Virú); ¿error de la WCVP al darla como endémica de Venezuela?",
-    "Stemona hirtella": "IPNI: tipo de Vietnam (Ninh Binh)",
     "Catasetum charlesworthii": "IPNI: tipo de Perú",
-    "Asplenium caripense": "IPNI: tipo de Colombia",
-    "Boehmeria spicigera": "Syst. Veg. 3: 845 (IA mobot31753000802865, imagen): «Ad fl. Magdalen. Bertero»; el tipo es del río Magdalena (Colombia)",
-    "Cynanchum acuminatum": "El tratamiento de Plazi hallado era un homónimo (Italia); falta el protólogo correcto",
 }
 # Fuentes abiertas en principio que no se pudieron leer de forma automática (motivo comprobado).
 BLOQUEO = {

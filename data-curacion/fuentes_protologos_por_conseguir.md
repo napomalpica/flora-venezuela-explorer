@@ -440,13 +440,9 @@ La misma lista, en tabla: `data-curacion/fuentes_protologos_por_conseguir.csv`.
 
 - *Amalophyllon roezlii*: Gartenflora 26: 67, t. 896 (IA gartenflorazeit261877berl): planta de cultivo de semillas que Roezl envió «aus den Gebirgen Venezuela's», sin localidad
 - *Anthurium angustatum*: Kunth, Nov. Gen. Sp. 1: 77 (IA novageneraetspe1bonp): entre el río Mataveni y la roca de Aricagua; el Mataveni está en Colombia
-- *Asplenium caripense*: IPNI: tipo de Colombia
 - *Asplundia hookeri*: Revis. Gen. Pl. 2: 738 (PDF del autor): Kuntze solo cita el ejemplar «im herb. Kew, angeblich type zu Bot. Mag. t. 2950», sin localidad
-- *Boehmeria spicigera*: Syst. Veg. 3: 845 (IA mobot31753000802865, imagen): «Ad fl. Magdalen. Bertero»; el tipo es del río Magdalena (Colombia)
-- *Bomarea lopezii*: IPNI: tipo de Trujillo, Perú (Lomas de Virú); ¿error de la WCVP al darla como endémica de Venezuela?
 - *Catasetum charlesworthii*: IPNI: tipo de Perú
 - *Catasetum decipiens*: Lindenia 3, t. 144 (IA LindeniaIIILind): «Patria: Venezuela», planta en flor en L'Horticulture Internationale (Bruselas), sin localidad
-- *Cynanchum acuminatum*: El tratamiento de Plazi hallado era un homónimo (Italia); falta el protólogo correcto
 - *Fimbristylis leucostachya*: Kunth, Nov. Gen. Sp. 1 (IA novageneraetspe1bonp): entre Maypures y la isla Tomo; Maypures puede ser la orilla colombiana
 - *Lepanthes uncinata*: Harvard Pap. Bot. 17(2): 352 (PDF del autor): tipo «without collection data», comprado a un vivero de Alemania
 - *Lisianthius spathulatus*: Kunth, Nov. Gen. Sp. 3 (IA novageneraetspe3bonp): isla de Pararuma, en el Orinoco; ¿Bolívar o Amazonas?
@@ -457,6 +453,5 @@ La misma lista, en tabla: `data-curacion/fuentes_protologos_por_conseguir.csv`.
 - *Oncidium heterosepalum*: Linnaea 22: 850 (IA): la variedad no tiene localidad propia
 - *Palicourea laevigata*: Syst. Veg. 5: 190 (IA mobot31753002065792): «In America merid.»
 - *Scaphosepalum rinkei*: Harvard Pap. Bot. 16(2): 348 (PDF del autor): tipo de Venezuela «without collection data», de cultivo
-- *Stemona hirtella*: IPNI: tipo de Vietnam (Ninh Binh)
 - *Thelypteris praetervisa*: Linnaea 36: 111 (IA): «Venezuela (Fendler n. 371)», sin estado
 - *Vallesia hypoglauca*: J. Bot. 8: 375 (IA journalofbotanyb08trim): el artículo trata plantas de Caracas, pero la entrada no nombra la localidad

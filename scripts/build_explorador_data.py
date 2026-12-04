@@ -36,6 +36,8 @@ Salidas
      pro   -> Protólogo o literatura taxonómica: estado de la localidad del tipo (y del material
               que cita la obra), leído en la publicación original con su página
               (data-curacion/protologos_ubicacion.csv; el detalle va a protologos.json).
+     proQ  -> Protólogo con estado dudoso («AM?»: la localidad de la obra puede estar en ese estado
+              o en otro, decisión del autor). NO es presencia, como catQ.
      res   -> Residuo de auditoría: estados presentes en flora.json (campo 15) que no se
               explican por ninguna de las fuentes anteriores. Se publica para que no se
               oculte nada y pueda auditarse.
@@ -451,12 +453,16 @@ def load_protologos(flora, valid_states):
 
     Cada fila es una lectura de la obra (tipo, paratipos o distribución) con su página. Se cruza por
     powo_id y se exige que el nombre sea el aceptado de flora.json: si no, la fila se descarta con aviso.
-    Una sigla de estado desconocida detiene el paso (nada se reinterpreta)."""
+    Una sigla de estado desconocida detiene el paso (nada se reinterpreta). Una sigla con «?»
+    (p. ej. «AM?») es un estado dudoso: va a la evidencia proQ, que no cuenta como presencia.
+    La columna fuera_de_venezuela anota el país donde la obra sitúa el tipo o el material cuando
+    está fuera del país (la ficha lo explica junto al endemismo: POWO/WCVP manda)."""
     estados = defaultdict(set)  # una fila sin estado (la obra no lo da) solo va al detalle
+    dudosos = defaultdict(set)
     det = defaultdict(list)
     if not F_PROTOLOGOS.exists():
         log(f"   [omitido] no existe {F_PROTOLOGOS.relative_to(ROOT)}")
-        return estados
+        return estados, dudosos
     por_powo = {s[19]: s for s in flora["species"] if s[19]}
     descartadas = []
     for r in _leer_csv(F_PROTOLOGOS):
@@ -464,8 +470,10 @@ def load_protologos(flora, valid_states):
         if s is None or _sin_acentos(s[3]) != _sin_acentos(r["nombre_aceptado"]):
             descartadas.append(r["nombre_aceptado"])
             continue
-        sts = r["estados"].split()
-        malas = [x for x in sts if x not in valid_states]
+        todos = r["estados"].split()
+        sts = [x for x in todos if not x.endswith("?")]
+        stq = [x[:-1] for x in todos if x.endswith("?")]
+        malas = [x for x in sts + stq if x not in valid_states]
         if malas:
             sys.exit(f"protologos_ubicacion.csv: sigla de estado desconocida {malas} en {r['nombre_aceptado']}")
         a0, a1 = r["alt_min"].strip(), r["alt_max"].strip()
@@ -473,8 +481,10 @@ def load_protologos(flora, valid_states):
             sys.exit(f"protologos_ubicacion.csv: altitud incompleta o invertida en {r['nombre_aceptado']}")
         if sts:
             estados[s[0]] |= set(sts)
+        if stq:
+            dudosos[s[0]] |= set(stq)
         det[s[0]].append({k: v for k, v in {
-            "est": sts, "loc": r["localidad"], "alt": [int(a0), int(a1)] if a0 else None,
+            "est": sts, "estQ": stq, "fuera": (r.get("fuera_de_venezuela") or "").strip(), "loc": r["localidad"], "alt": [int(a0), int(a1)] if a0 else None,
             "ev": r["evidencia"], "ej": r["ejemplares"], "cita": r["cita"], "p": r["pagina"],
             "url": r["url"], "leido": r["leido_en"], "nota": r["nota"],
         }.items() if v})
@@ -487,7 +497,7 @@ def load_protologos(flora, valid_states):
                         "con_estado": sum(1 for l in det.values() if any(d.get("est") for d in l))},
                "species": {str(k): v for k, v in sorted(det.items())}}, OUT / "protologos.json")
     log(f"   protólogos: {len(det)} especies, {len(obras)} obras")
-    return estados
+    return estados, dudosos
 
 
 def build_conservation(cons):
@@ -514,7 +524,7 @@ def build_evidence(states_full, flora, fichas, points):
     valid_states = set(states_full)
 
     ev = defaultdict(lambda: {"cat": set(), "catQ": set(), "hg": set(), "hp": set(),
-                              "lrf": set(), "arb": set(), "pro": set(),
+                              "lrf": set(), "arb": set(), "pro": set(), "proQ": set(),
                               "gg": {}, "gp": {}, "reg": [], "res": set()})
 
     # 2a. Registros originales (auditoria_taxonomia.csv)
@@ -549,8 +559,11 @@ def build_evidence(states_full, flora, fichas, points):
     build_conservation(cons)
 
     # 2a-ter. Protólogos y literatura taxonómica (localidad del tipo, con página)
-    for sp, sts in load_protologos(flora, valid_states).items():
+    pro_firmes, pro_dudosos = load_protologos(flora, valid_states)
+    for sp, sts in pro_firmes.items():
         ev[sp]["pro"] |= sts
+    for sp, sts in pro_dudosos.items():
+        ev[sp]["proQ"] |= sts
 
     # 2b. GPS -> estado (punto en polígono)
     idx = PolyIndex(list(states_full.values()), list(states_full.keys()))
@@ -589,7 +602,8 @@ def build_evidence(states_full, flora, fichas, points):
     for sp, e in ev.items():
         o = {}
         e["catQ"] -= e["cat"]  # si otra fila del Catálogo lo da como firme, prevalece la firme
-        for k in ("cat", "catQ", "hg", "hp", "lrf", "arb", "pro", "res"):
+        e["proQ"] -= e["pro"]  # idem con los protólogos
+        for k in ("cat", "catQ", "hg", "hp", "lrf", "arb", "pro", "proQ", "res"):
             if e[k]:
                 o[k] = sorted(e[k])
         for k in ("gg", "gp"):
@@ -623,6 +637,7 @@ def build_evidence(states_full, flora, fichas, points):
             "lrf": "data-curacion/libro_rojo_2020_fichas_lara.csv (Huérfano et al. 2020, fichas)",
             "arb": "data-fuentes/listas_rojas/arboles_endemicos_provita_bgci_2022.csv (Provita & BGCI 2022, GBIF)",
             "pro": "data-curacion/protologos_ubicacion.csv (protólogo o literatura taxonómica, con página; detalle en protologos.json)",
+            "proQ": "data-curacion/protologos_ubicacion.csv, estados con «?» (dudosos; no son presencia)",
             "res": "docs/data/flora.json campo 15 menos todas las anteriores",
             "catAlt": "Excel base (Hoja1, Altitud min/max) con la limpieza de build_web_data.py",
             "altRef": ("Altitud de RESPALDO solo para especies con estados del Catálogo y sin altitud del "

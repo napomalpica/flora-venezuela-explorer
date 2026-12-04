@@ -287,6 +287,12 @@ export const EVIDENCE = [
     scopes: ["estado", "custom"], stateList: true, presence: "area",
   },
   {
+    key: "proQ", short: "Protólogo · dudoso", label: "Protólogo o literatura taxonómica · estado dudoso («?»)",
+    color: "#c9b3dc", method: "Localidad de la obra que puede estar en este estado o en otro",
+    desc: "La localidad que da la publicación (por ejemplo, un río o un camino que cruza un límite) puede estar en este estado o en uno vecino; el autor del proyecto la marca con «?» (data-curacion/protologos_ubicacion.csv). NO se cuenta como presencia confirmada; se muestra para que el dato sea visible y auditable.",
+    scopes: ["estado", "custom"], stateList: true, doubtful: true,
+  },
+  {
     key: "res", short: "Sin desglose", label: "Estado consolidado sin fuente desagregada",
     color: "#8a8a8a", method: "Control de auditoría",
     desc: "El estado está en la distribución consolidada (flora.json) pero no se explica por ninguna de las fuentes anteriores en los archivos de auditoría. Se muestra para no ocultarlo; requiere revisión.",
@@ -371,7 +377,7 @@ export const AREA_SUMMARY = [
   { id: "herbario", keys: ["hg", "hp"], color: "#d9a21b", label: "Especies con especímenes de herbario (GBIF, PteridoPortal) en estados cubiertos por completo" },
   { id: "protologo", keys: ["pro"], color: "#7a5195", label: "Especies con la localidad de su protólogo o de una revisión taxonómica en estados cubiertos por completo" },
   { id: "listasRojas", keys: ["lrf", "arb"], color: "#b23a48", label: "Especies citadas en listas rojas con distribución por estado, en estados cubiertos por completo" },
-  { id: "dudoso", keys: ["catQ"], color: "#9cbde3", label: `Registros dudosos («?») del ${refName("catalogo")} en estados cubiertos` },
+  { id: "dudoso", keys: ["catQ", "proQ"], color: "#9cbde3", label: `Registros dudosos («?») del ${refName("catalogo")} o de protólogos en estados cubiertos` },
   { id: "auditoria", keys: ["res"], color: "#8a8a8a", label: "Estados consolidados sin fuente desagregada (auditoría)" },
   { id: "potencial", keys: ["pot"], color: "#b9b9ae", label: `Especies potenciales según el ${refName("catalogo")} (no es presencia)` },
   { id: "potencialBiblio", keys: ["regp", "revp"], color: "#d9b8a8", label: "Especies potenciales según bibliografía regional sin localidad en el área (no es presencia)" },

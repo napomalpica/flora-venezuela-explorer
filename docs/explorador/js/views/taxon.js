@@ -111,7 +111,7 @@ export async function render(root, { args }) {
           ${W?.hy ? `<dt>Origen híbrido</dt><dd>${esc(W.hy === "g" ? "Híbrido entre dos géneros (notogénero)" : "Híbrido entre dos especies (notoespecie)")}${W.hf || W.hfg ? `: ${formulaHibrido(W.hf || W.hfg)}` : ""} <span class="muted">(según WCVP${!W.hf && W.hfg ? ", fórmula del género" : ""})</span><br><span class="muted">El signo «×» del nombre lo indica.</span></dd>` : ""}
           <dt>Forma de vida</dt><dd>${esc(sp.habit)} <span class="muted">(base del proyecto)</span>${W?.lf ? `<br><span class="muted">Según WCVP: ${esc(W.lf)}</span>` : ""}</dd>
           ${W?.cl ? `<dt>Clima donde vive</dt><dd>${esc(W.cl)} <span class="muted">(según WCVP)</span></dd>` : ""}
-          <dt>Estatus en Venezuela</dt><dd>${esc(M.bio_statuses[sp.bio])}${endSources.length ? `<br><span class="muted">Endemismo documentado en: ${endSources.map(esc).join(", ")}</span>` : ""}</dd>
+          <dt>Estatus en Venezuela</dt><dd>${esc(M.bio_statuses[sp.bio])}${endSources.length ? `<br><span class="muted">Endemismo documentado en: ${endSources.map(esc).join(", ")}</span>` : ""}${notaFuera(sp, P)}</dd>
           <dt>Altitud</dt><dd>${altText(sp.altMin, sp.altMax)} <span class="muted">(rango consolidado de todas las fuentes; detalle en «Altitud por fuente»)</span></dd>
           ${sp.note ? `<dt>Nota de curación</dt><dd>${esc(sp.note)}</dd>` : ""}
         </dl>
@@ -219,7 +219,7 @@ export async function render(root, { args }) {
           <span>Nº de tipos de evidencia por estado:</span>
           <div class="ramp sm">${EV_RAMP.slice(1).map((c, i) => `<span style="background:${c}" title="${i + 1}"></span>`).join("")}</div>
           <div class="ramp-l"><span>1</span><span>${EV_RAMP.length - 1}+</span></div>
-          ${evKeys.some((k) => evidenceDef(k).doubtful) ? `<span class="muted small">Contorno azul discontinuo: el Nuevo Catálogo de la Flora Vascular de Venezuela cita la especie con «?» (registro dudoso); no se cuenta como evidencia.</span>` : ""}
+          ${evKeys.some((k) => evidenceDef(k).doubtful) ? `<span class="muted small">Contorno azul discontinuo: registro dudoso («?») del Nuevo Catálogo de la Flora Vascular de Venezuela o de un protólogo; no se cuenta como evidencia.</span>` : ""}
           <span id="gps-legend" class="muted small"></span>
         </div>
       </div>
@@ -429,12 +429,21 @@ function obraCite(obras, id) {
 
 // Localidad del tipo (y material citado) en la publicación original o en una revisión taxonómica,
 // con la cita, la página y dónde se leyó (evidencia «pro»; data-curacion/protologos_ubicacion.csv)
+// Obra que sitúa el tipo o el material fuera de Venezuela (protologos.json → fuera): la ficha
+// mantiene el estatus de POWO/WCVP, que manda, y lo dice junto al endemismo.
+function notaFuera(sp, P) {
+  const R = P.filter((r) => r.fuera);
+  if (!R.length) return "";
+  const paises = [...new Set(R.map((r) => r.fuera))].join(", ");
+  return `<br><span class="note">${sp.bio === 0 ? "Endémica de Venezuela según POWO/WCVP, que manda en este proyecto; pero, según" : "Según"} la bibliografía, también existe fuera del país (${esc(paises)}): ${R.map((r) => `${esc(r.cita.replace(/\.\s*$/, ""))}${r.p ? `, p. ${esc(r.p)}` : ""}`).join("; ")}. Detalle en «Publicación original».</span>`;
+}
+
 function protologoBlock(P) {
   if (!P.length) return "";
   const d = evidenceDef("pro");
   return `<h3>${esc(d.label)}</h3>
     <ol class="biblio">${P.map((r) => `<li>
-      <p><strong>${r.est?.length ? r.est.map((s) => esc(STATES[s] || s)).join(", ") : "Sin estado en la obra"}</strong>${r.loc ? ` · ${esc(r.loc)}` : ""}${r.alt ? ` · ${altText(r.alt[0], r.alt[1])}` : ""}</p>
+      <p><strong>${[...(r.est || []).map((s) => esc(STATES[s] || s)), ...(r.estQ || []).map((s) => `${esc(STATES[s] || s)} (dudoso, «?»)`)].join(", ") || (r.fuera ? `Fuera de Venezuela: ${esc(r.fuera)}` : "Sin estado en la obra")}</strong>${r.loc ? ` · ${esc(r.loc)}` : ""}${r.alt ? ` · ${altText(r.alt[0], r.alt[1])}` : ""}</p>
       <p class="small">${esc(r.ev || "")}${r.ej ? `: ${esc(r.ej)}` : ""}</p>
       <p class="cite">${esc(r.cita)}${r.p ? ` Página: ${esc(r.p)}.` : ""}${r.url ? ` <a href="${esc(r.url)}" target="_blank" rel="noopener">Enlace ↗</a>` : ""}</p>
       ${r.leido ? `<p class="muted small">Leído en: ${esc(r.leido)}</p>` : ""}
