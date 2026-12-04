@@ -18,7 +18,7 @@ fosas_petroleras_hernandez_2017,Mycrostachys corniculata,Euphorbiaceae,PDF p. 10
 yuca_zulia_pacheco_2007,Chamaechrista desvauxili,Caesalpinaceae,transcripción,Chamaecrista desvauxii,Fabaceae,2,asumida,,
 yuca_zulia_pacheco_2007,Chamaechrista nictitans,Caesalpinaceae,transcripción,Chamaecrista nictitans,Fabaceae,1,asumida,,
 yuca_zulia_pacheco_2007,Cleome espinosa,Capparidaceae,transcripción,Cleome spinosa,Cleomaceae,1,asumida,,
-yuca_zulia_pacheco_2007,Melochia piramidata,Schrophulariaceae,transcripción,,"Melochia pyramidata (Malvaceae, 1)",,familia_distinta,,
+yuca_zulia_pacheco_2007,Melochia piramidata,Schrophulariaceae,transcripción,Melochia pyramidata,"Melochia pyramidata (Malvaceae, 1)",,familia_distinta,aceptar,"Mismo género; la Tabla 1 (p. 103) imprime el encabezado «Schrophulariaceae» antes de las Melochia (errata de composición). Decisión del autor, 2026-12-04."
 yuca_zulia_pacheco_2007,Corchorus pilobulus,Tiliaceae,transcripción,,,,sin_candidato,,
 yuca_zulia_pacheco_2007,Lantana armata,Verbenaceae,transcripción,,,,sin_candidato,,
 sipapo_camaripano_2003,Cordia calva,Boraginaceae,PDF p. 34 (impresa 34),,,,sin_candidato,,
@@ -70,7 +70,7 @@ rio_el_tacal_sucre_bello_2021,Monniera trifolia,Rutaceae,PDF p. 29 (impresa 71),
 arboreas_maracaibo_soto_2014,Albizzia lebbek,Mimosoideae,PDF p. 12 (impresa 352),Albizia lebbeck,Fabaceae,2,asumida,,
 varzeas_bajo_orinoco_diaz_2006,Crataeva tapia,,nombre no hallado en el PDF,,"Crateva tapia (Capparaceae, 1)",,familia_no_hallada,,
 varzeas_bajo_orinoco_diaz_2006,Polycarpea corymbosa,,nombre no hallado en el PDF,,"Polycarpaea corymbosa (Caryophyllaceae, 1)",,familia_no_hallada,,
-varzeas_bajo_orinoco_diaz_2006,Melochia trilobata,Leguminosae,PDF p. 20,,"Melothria trilobata (Cucurbitaceae, 2)",,familia_distinta,,
+varzeas_bajo_orinoco_diaz_2006,Melochia trilobata,Leguminosae,PDF p. 20,Melothria trilobata,"Melothria trilobata (Cucurbitaceae, 2)",,familia_distinta,aceptar,"Vista en la imagen: Tabla 1 (PDF p. 9), bajo Cucurbitaceae, con el autor de Melothria (Cogn.), entre Cayaponia y Momordica. Decisión del autor, 2026-12-04."
 varzeas_bajo_orinoco_diaz_2006,Cymbosena roseum,,nombre no hallado en el PDF,,"Cymbosema roseum (Fabaceae, 1)",,familia_no_hallada,,
 varzeas_bajo_orinoco_diaz_2006,Homalium recemosum,,nombre no hallado en el PDF,,"Homalium racemosum (Salicaceae, 1)",,familia_no_hallada,,
 varzeas_bajo_orinoco_diaz_2006,Aciotis acuminata,,nombre no hallado en el PDF,,"Arctotis acuminata (Asteraceae, 2)",,familia_no_hallada,,
@@ -95,7 +95,7 @@ cano_kani_caura_diaz_2012,Diplazia karatiifolia,Cyperaceae,PDF p. 16 (impresa 12
 cuyagua_pittier_alvarado_2017,Calliandra ottoana,,nombre no hallado en el PDF,,,,sin_candidato,,
 las_claritas_sifontes_diaz_2014,Payparola longifolia,Apocynaceae,PDF p. 6,,"Paypayrola longifolia (Violaceae, 1)",,familia_distinta,,
 flora_llanos_duno_2007,Canna generalis,Cannaceae,PDF p. 41,,"Calla generalis (Araceae, 2)",,familia_distinta,,
-flora_llanos_duno_2007,Anthaenantia lanata,Poaceae,PDF p. 98,Anthenantia lanata,Poaceae,1,asumida,,
+flora_llanos_duno_2007,Anthaenantia lanata,,PDF p. 98,,"Anthenantia lanata (Poaceae, 1)",,familia_no_hallada,,
 flora_llanos_duno_2007,Rhynchelytrum repens,Poaceae,PDF p. 121,Rhynchelythrum repens,Poaceae,1,asumida,,
 flora_llanos_duno_2007,Conoclinopsis prasiifolia,Asteraceae,PDF p. 175,Conocliniopsis prasiifolia,Asteraceae,1,asumida,,
 flora_llanos_duno_2007,Cuspidaria laterifolia,Bignoniaceae,PDF p. 198,,,,sin_candidato,,
@@ -105,18 +105,18 @@ flora_llanos_duno_2007,Clicoria falcata,Fabaceae,PDF p. 293,Clitoria falcata,Fab
 flora_llanos_duno_2007,Ammania auriculata,Lythraceae,PDF p. 348,Ammannia auriculata,Lythraceae,1,asumida,,
 flora_llanos_duno_2007,Ammania latifolia,Lythraceae,PDF p. 348,Ammannia latifolia,Lythraceae,1,asumida,,
 flora_llanos_duno_2007,Siphantera foliosa,Melastomataceae,PDF p. 378,Siphanthera foliosa,Melastomataceae,1,asumida,,
-flora_llanos_duno_2007,Anadenathera peregrina,Menyanthaceae,PDF p. 385,,"Anadenanthera peregrina (Fabaceae, 1)",,familia_distinta,,
+flora_llanos_duno_2007,Anadenathera peregrina,Menyanthaceae,PDF p. 385,Anadenanthera peregrina,"Anadenanthera peregrina (Fabaceae, 1)",,familia_distinta,aceptar,"Vista en la imagen: bajo MIMOSACEAE (= Fabaceae), var. peregrina. Decisión del autor, 2026-12-04."
 flora_llanos_duno_2007,Bougainvillea buttiana,Nyctaginaceae,PDF p. 412,,,,sin_candidato,,
 flora_llanos_duno_2007,Sabiacea villosa,Rubiaceae,PDF p. 465,Sabicea villosa,Rubiaceae,1,asumida,,
-flora_llanos_duno_2007,Zanthoxyluym monophyllum,Rubiaceae,PDF p. 468,,"Zanthoxylum monophyllum (Rutaceae, 1)",,familia_distinta,,
+flora_llanos_duno_2007,Zanthoxyluym monophyllum,Rubiaceae,PDF p. 468,Zanthoxylum monophyllum,"Zanthoxylum monophyllum (Rutaceae, 1)",,familia_distinta,aceptar,"Vista en la imagen: bajo RUTACEAE (lámina 207), tras Zanthoxylum fagara. Decisión del autor, 2026-12-04."
 bosque_deciduo_lopez_ramirez_2004,Astromium graveolens,Anacardiaceae,PDF p. 26 (impresa 54),Astronium graveolens,Anacardiaceae,1,asumida,,
-bosque_deciduo_lopez_ramirez_2004,Steniphoma paradoxum,Aridaceae,PDF p. 27 (impresa 55),,"Steriphoma paradoxum (Capparaceae, 1)",,familia_distinta,,
+bosque_deciduo_lopez_ramirez_2004,Steniphoma paradoxum,Aridaceae,PDF p. 27 (impresa 55),Steriphoma paradoxum,"Steriphoma paradoxum (Capparaceae, 1)",,familia_distinta,aceptar,"Vista en la imagen: Anexo 1, p. 55, bajo CAPPARIDACEAE (= Capparaceae). Decisión del autor, 2026-12-04."
 bosque_deciduo_lopez_ramirez_2004,Dolichus lablab,Fabaceae,PDF p. 28 (impresa 56),Dolichos lablab,Fabaceae,1,asumida,,
 bosque_deciduo_lopez_ramirez_2004,Prokia flava,Flacourtiaceae,PDF p. 28 (impresa 56),Prockia flava,Salicaceae,1,asumida,,
 bosque_deciduo_lopez_ramirez_2004,Struthantus aduncus,,nombre no hallado en el PDF,,"Struthanthus aduncus (Loranthaceae, 1)",,familia_no_hallada,,
 bosque_deciduo_lopez_ramirez_2004,Heteropteris alata,Malpighiaceae,PDF p. 29 (impresa 57),Heteropterys alata,Malpighiaceae,1,asumida,,
 bosque_deciduo_lopez_ramirez_2004,Heteropteris prunifolia,Malpighiaceae,PDF p. 29 (impresa 57),Heteropterys prunifolia,Malpighiaceae,1,asumida,,
-bosque_deciduo_lopez_ramirez_2004,Phytolaca rivinoides,Pintolacaceae,PDF p. 30 (impresa 58),,"Phytolacca rivinoides (Phytolaccaceae, 1)",,familia_distinta,,
+bosque_deciduo_lopez_ramirez_2004,Phytolaca rivinoides,Pintolacaceae,PDF p. 30 (impresa 58),Phytolacca rivinoides,"Phytolacca rivinoides (Phytolaccaceae, 1)",,familia_distinta,aceptar,"Vista en la imagen: Anexo 1, p. 58, bajo «PHYTOLACACEAE» (= Phytolaccaceae). Decisión del autor, 2026-12-04."
 bosque_deciduo_lopez_ramirez_2004,Zizyphus saeri,Rhamnaceae,PDF p. 30 (impresa 58),Ziziphus saeri,Rhamnaceae,1,asumida,,
 bosque_deciduo_lopez_ramirez_2004,Minilkara zapota,Sapotaceae,PDF p. 31 (impresa 59),Manilkara zapota,Sapotaceae,1,asumida,,
 bosque_deciduo_lopez_ramirez_2004,Lantana armata,Verbenaceae,PDF p. 32 (impresa 60),,,,sin_candidato,,
@@ -126,7 +126,7 @@ bosque_deciduo_lopez_ramirez_2004,Lophiaris lopezii,Liliaceae,PDF p. 33 (impresa
 bosque_deciduo_lopez_ramirez_2004,Onciduin nudum,Liliaceae,PDF p. 33 (impresa 61),,,,sin_candidato,,
 bosque_deciduo_lopez_ramirez_2004,Sorgum bicolor,Poaceae,PDF p. 33 (impresa 61),Sorghum bicolor,Poaceae,1,asumida,,
 cuenca_alta_rio_aragua_calzadilla_2008,Centratherum muricatum,Asclepiadaceae,PDF p. 5 (impresa 255),,,,sin_candidato,,
-cuenca_alta_rio_aragua_calzadilla_2008,Clibadium silvestre,Asclepiadaceae,PDF p. 5 (impresa 255),,"Clibadium sylvestre (Asteraceae, 1)",,familia_distinta,,
+cuenca_alta_rio_aragua_calzadilla_2008,Clibadium silvestre,Asclepiadaceae,PDF p. 5 (impresa 255),Clibadium sylvestre,"Clibadium sylvestre (Asteraceae, 1)",,familia_distinta,aceptar,"Vista en la imagen: Tabla 1, p. 255, «C. silvestre (Aubl.) Baill.» bajo Asteraceae. Decisión del autor, 2026-12-04."
 cuenca_alta_rio_aragua_calzadilla_2008,Pithecotecnium crucigerum,Bignoniaceae,PDF p. 6 (impresa 256),Pithecoctenium crucigerum,Bignoniaceae,2,asumida,,
 cuenca_alta_rio_aragua_calzadilla_2008,Crataeva tapia,Capparidaceae,PDF p. 8 (impresa 258),Crateva tapia,Capparaceae,1,asumida,,
 cuenca_alta_rio_aragua_calzadilla_2008,Lonchocarpus hydyosmus,Fabaceae,PDF p. 10 (impresa 260),Lonchocarpus hedyosmus,Fabaceae,1,asumida,,

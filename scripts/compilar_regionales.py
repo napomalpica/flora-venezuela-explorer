@@ -178,10 +178,13 @@ def main():
                 resto = [x for x in binom.split() if x not in ("cf.", "aff.", "x", "×")][2:]
                 res = backbone.resolver(" ".join([graf["nombre_powo"]] + resto), "", overrides=overrides,
                                         allow_fuzzy=False)
-                nota_graf = (f"Grafía de la obra: «{raw_name}» ({graf['familia_obra'] or 'familia sin leer'}); "
-                             f"se une a «{graf['nombre_powo']}» de la WCVP"
-                             + (f", a {graf['letras']} letra(s) de diferencia y de la misma familia"
-                                if graf['letras'] else " por decisión del autor"))
+                if graf["estado"] == "asumida" and (graf.get("decision") or "").strip() != "aceptar":
+                    nota_graf = (f"Grafía de la obra: «{raw_name}» ({graf['familia_obra']}); se une a "
+                                 f"«{graf['nombre_powo']}» de la WCVP, a {graf['letras']} letra(s) de diferencia "
+                                 f"y de la misma familia")
+                else:   # decisión del autor: su nota dice qué se comprobó (la familia leída sola no vale)
+                    nota_graf = (f"Grafía de la obra: «{raw_name}»; se une a «{graf['nombre_powo']}» de la WCVP "
+                                 f"por decisión del autor. {(graf.get('nota') or '').strip()}").strip()
                 nota = f"{nota}. {nota_graf}" if nota else nota_graf
                 n_grafias += 1
             else:
