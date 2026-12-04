@@ -12,6 +12,7 @@ import altitud_obras
 
 ALTITUD_CURADA = altitud_obras.cargar()   # data-curacion/altitud_obras.csv
 import auditar_obras_regionales
+import grafias_obras_regionales
 REVISION_OBRAS = auditar_obras_regionales.cargar_decisiones()   # data-curacion/revision_obras_regionales.csv
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -114,6 +115,9 @@ def main():
     if not ruta_wcvp:
         raise FileNotFoundError("No se encontró wcvp.zip / wcvp (3).zip")
 
+    GRAFIAS = grafias_obras_regionales.cargar_usables()
+    nombres_obj.update(g["nombre_powo"].lower() for g in GRAFIAS.values())
+    generos_obj.update(g["nombre_powo"].split()[0].lower() for g in GRAFIAS.values())
     backbone = bwd.WCVPBackbone(ruta_wcvp)
     backbone.cargar(nombres_obj, generos_obj, set())
 
@@ -144,6 +148,7 @@ def main():
 
         agrupadas = {}
         unmatched = []
+        n_grafias = 0
 
         for r in rows:
             raw_name = (r.get("nombre_original") or "").strip()
@@ -166,7 +171,21 @@ def main():
                 amin, amax = amax, amin
             nota = (r.get("notas") or "").strip()
 
-            res = backbone.resolver(binom, "", overrides=overrides, allow_fuzzy=True)
+            # Grafía de la obra que no está en la WCVP y que se une a un nombre POWO a <= 2 letras de
+            # la misma familia impresa (data-curacion/grafias_obras_regionales.csv; regla de CLAUDE.md)
+            graf = GRAFIAS.get((id_obra, " ".join(grafias_obras_regionales.binomio_impreso(binom))))
+            if graf:
+                resto = [x for x in binom.split() if x not in ("cf.", "aff.", "x", "×")][2:]
+                res = backbone.resolver(" ".join([graf["nombre_powo"]] + resto), "", overrides=overrides,
+                                        allow_fuzzy=False)
+                nota_graf = (f"Grafía de la obra: «{raw_name}» ({graf['familia_obra'] or 'familia sin leer'}); "
+                             f"se une a «{graf['nombre_powo']}» de la WCVP"
+                             + (f", a {graf['letras']} letra(s) de diferencia y de la misma familia"
+                                if graf['letras'] else " por decisión del autor"))
+                nota = f"{nota}. {nota_graf}" if nota else nota_graf
+                n_grafias += 1
+            else:
+                res = backbone.resolver(binom, "", overrides=overrides, allow_fuzzy=True)
             if not res["matched"] or not res["acc"]:
                 unmatched.append({
                     "nombre_original": raw_name,
@@ -271,6 +290,7 @@ def main():
             "n_nuevas_para_portal": n_nuevas,
             "n_aportan_estados": n_aportan_est,
             "n_sin_match": len(unmatched),
+            "n_grafias_unidas": n_grafias,
         }
 
         with open(OUT_DIR / f"{id_obra}.json", "w", encoding="utf-8") as f:
@@ -285,6 +305,7 @@ def main():
         print(
             f"  [OK] {id_obra:36s}: {len(species_list):4d} spp. POWO "
             f"(+{n_nuevas:2d} nuevas | {n_aportan_est:3d} aportan estado | {len(unmatched):2d} sin match"
+            + (f" | {n_grafias} grafías unidas" if n_grafias else "")
             + ((f" | {n_alt_copiada} altitudes por fila descartadas: "
                 + ("extractor genérico sin revisar" if sin_altitud_filas else "= rango de la obra")) if n_alt_copiada else "") + ")"
         )

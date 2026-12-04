@@ -1,0 +1,66 @@
+# Familias que una obra imprime con otra circunscripción y la familia de la WCVP que recibe sus géneros.
+# Las usa scripts/grafias_obras_regionales.py: una grafía de la obra solo se une a un nombre POWO parecido
+# (<= 2 letras) si la familia impresa es la del nombre en la WCVP, la del género en el Nuevo Catálogo
+# o una de estas equivalencias. Fuente: APG IV (2016, Bot. J. Linn. Soc. 181: 1-20) y la familia de cada
+# género en la WCVP (Govaerts et al. 2021); nombres conservados alternativos: ICN Art. 18.5.
+familia_obra,familia_wcvp,fuente
+Compositae,Asteraceae,ICN Art. 18.5 (nombre alternativo)
+Gramineae,Poaceae,ICN Art. 18.5 (nombre alternativo)
+Leguminosae,Fabaceae,ICN Art. 18.5 (nombre alternativo)
+Palmae,Arecaceae,ICN Art. 18.5 (nombre alternativo)
+Cruciferae,Brassicaceae,ICN Art. 18.5 (nombre alternativo)
+Labiatae,Lamiaceae,ICN Art. 18.5 (nombre alternativo)
+Umbelliferae,Apiaceae,ICN Art. 18.5 (nombre alternativo)
+Guttiferae,Clusiaceae,ICN Art. 18.5 (nombre alternativo)
+Guttiferae,Calophyllaceae,APG IV (Clusiaceae s.l. dividida)
+Guttiferae,Hypericaceae,APG IV (Clusiaceae s.l. dividida)
+Clusiaceae,Calophyllaceae,APG IV (Clusiaceae s.l. dividida)
+Clusiaceae,Hypericaceae,APG IV (Clusiaceae s.l. dividida)
+Papilionaceae,Fabaceae,APG IV (subfamilia de Fabaceae)
+Caesalpiniaceae,Fabaceae,APG IV (subfamilia de Fabaceae)
+Caesalpinaceae,Fabaceae,APG IV (subfamilia de Fabaceae; grafía de la obra)
+Mimosaceae,Fabaceae,APG IV (subfamilia de Fabaceae)
+Papilionoideae,Fabaceae,APG IV (subfamilia de Fabaceae)
+Faboideae,Fabaceae,APG IV (subfamilia de Fabaceae)
+Caesalpinioideae,Fabaceae,APG IV (subfamilia de Fabaceae)
+Mimosoideae,Fabaceae,APG IV (subfamilia de Fabaceae)
+Sterculiaceae,Malvaceae,APG IV (Malvaceae s.l.)
+Tiliaceae,Malvaceae,APG IV (Malvaceae s.l.)
+Bombacaceae,Malvaceae,APG IV (Malvaceae s.l.)
+Asclepiadaceae,Apocynaceae,APG IV
+Cecropiaceae,Urticaceae,APG IV
+Viscaceae,Santalaceae,APG IV
+Flacourtiaceae,Salicaceae,APG IV (Flacourtiaceae dividida)
+Flacourtiaceae,Achariaceae,APG IV (Flacourtiaceae dividida)
+Chenopodiaceae,Amaranthaceae,APG IV
+Capparidaceae,Capparaceae,grafía antigua de la familia
+Capparidaceae,Cleomaceae,APG IV (Capparaceae s.l. dividida)
+Capparaceae,Cleomaceae,APG IV (Capparaceae s.l. dividida)
+Verbenaceae,Lamiaceae,APG IV (géneros pasados a Lamiaceae: Aegiphila, Vitex…)
+Scrophulariaceae,Plantaginaceae,APG IV (Scrophulariaceae s.l. dividida)
+Scrophulariaceae,Linderniaceae,APG IV (Scrophulariaceae s.l. dividida)
+Scrophulariaceae,Orobanchaceae,APG IV (Scrophulariaceae s.l. dividida)
+Schrophulariaceae,Plantaginaceae,APG IV (grafía de la obra)
+Euphorbiaceae,Phyllanthaceae,APG IV (Euphorbiaceae s.l. dividida)
+Euphorbiaceae,Peraceae,APG IV (Euphorbiaceae s.l. dividida)
+Euphorbiaceae,Putranjivaceae,APG IV (Euphorbiaceae s.l. dividida)
+Euphorbiaceae,Picrodendraceae,APG IV (Euphorbiaceae s.l. dividida)
+Liliaceae,Asparagaceae,APG IV (Liliaceae s.l. dividida)
+Liliaceae,Amaryllidaceae,APG IV (Liliaceae s.l. dividida)
+Liliaceae,Smilacaceae,APG IV (Liliaceae s.l. dividida)
+Liliaceae,Asphodelaceae,APG IV (Liliaceae s.l. dividida)
+Agavaceae,Asparagaceae,APG IV
+Hippocrateaceae,Celastraceae,APG IV
+Myrsinaceae,Primulaceae,APG IV
+Theophrastaceae,Primulaceae,APG IV
+Cochlospermaceae,Bixaceae,APG IV
+Turneraceae,Passifloraceae,APG IV
+Buddlejaceae,Scrophulariaceae,APG IV
+Ulmaceae,Cannabaceae,APG IV (Celtis y Trema)
+Hydrophyllaceae,Boraginaceae,APG IV
+Aizoaceae,Molluginaceae,APG IV (Mollugo)
+Portulacaceae,Talinaceae,APG IV (Portulacaceae s.l. dividida)
+Phytolaccaceae,Petiveriaceae,APG IV
+Icacinaceae,Metteniusaceae,APG IV (Icacinaceae s.l. dividida)
+Icacinaceae,Cardiopteridaceae,APG IV (Icacinaceae s.l. dividida)
+Taccaceae,Dioscoreaceae,APG IV

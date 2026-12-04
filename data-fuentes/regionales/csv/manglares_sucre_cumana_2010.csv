@@ -1,29 +1,29 @@
 nombre_original,estados,alt_min,alt_max,notas
-Acrostichum aureum,SU,0,5,Helecho; flora acompañante de manglar
-Acrostichum danaeifolium,SU,0,5,Helecho; Laguna de Los Patos
+Acrostichum aureum,SU,0,0,Helecho; flora acompañante de manglar
+Acrostichum danaeifolium,SU,0,0,Helecho; Laguna de Los Patos
 Alternanthera canescens,SU,0,5,Bicho de sabana; flora asociada
-Atriplex pentandra,SU,0,5,Flora asociada; Araya y Laguna de Los Patos
-Avicennia germinans,SU,0,5,Mangle negro; especie de mangle
-Batis maritima,SU,0,5,Vidrio; herbazal halófilo asociado
-Blutaparon vermiculare,SU,0,10,Bicho parao; flora asociada
-Canavalia rosea,SU,0,5,Flora asociada litoral
-Coccoloba uvifera,SU,0,5,Uvero; litoral asociado
+Atriplex pentandra,SU,0,0,Flora asociada; Araya y Laguna de Los Patos
+Avicennia germinans,SU,0,0,Mangle negro; especie de mangle
+Batis maritima,SU,5,5,Vidrio; herbazal halófilo asociado
+Blutaparon vermiculare,SU,5,10,Bicho parao; flora asociada
+Canavalia rosea,SU,0,0,Flora asociada litoral
+Coccoloba uvifera,SU,0,0,Uvero; litoral asociado
 Conocarpus erectus,SU,0,5,Mangle botoncillo; especie de mangle
-Hibiscus tiliaceus var. pernambucense,SU,0,5,Majagua; Península de Paria
-Hippomane mancinella,SU,0,5,Manzanillo; Araya
-Ipomoea pes-caprae,SU,0,5,Bejuco de playa; litoral asociado
+Hibiscus tiliaceus var. pernambucense,SU,0,0,Majagua; Península de Paria
+Hippomane mancinella,SU,5,5,Manzanillo; Araya
+Ipomoea pes-caprae,SU,0,0,Bejuco de playa; litoral asociado
 Laguncularia racemosa,SU,0,5,Mangle blanco; especie de mangle
-Pavonia paludicola,SU,0,5,Desembocadura Río San Juan
+Pavonia paludicola,SU,0,0,Desembocadura Río San Juan
 Phthirusa stelis,SU,0,5,Guate pajarito; hemiparásita sobre mangle rojo
-Rhabdadenia biflora,SU,0,5,Golfo de Santa Fe y Río San Juan
-Rhizophora harrisonii,SU,0,5,Mangle rojo; especie de mangle; Golfo de Paria y Río San Juan
-Rhizophora mangle,SU,0,5,Mangle rojo; especie de mangle
-Rhizophora racemosa,SU,0,5,Mangle rojo; especie de mangle; Río San Juan
+Rhabdadenia biflora,SU,5,5,Golfo de Santa Fe y Río San Juan
+Rhizophora harrisonii,SU,0,0,Mangle rojo; especie de mangle; Golfo de Paria y Río San Juan
+Rhizophora mangle,SU,0,0,Mangle rojo; especie de mangle
+Rhizophora racemosa,SU,0,0,Mangle rojo; especie de mangle; Río San Juan
 Salicornia fruticosa,SU,0,5,Saladillo; Araya
 Sesuvium portulacastrum,SU,0,5,Hierba de vidrio; flora asociada
 Sporobolus pyramidatus,SU,0,5,Gramínea asociada al manglar
-Sporobolus virginicus,SU,0,5,Saladillo; gramínea asociada
-Stigmaphyllon bannisterioides,SU,0,5,Irapa y Río San Juan
+Sporobolus virginicus,SU,0,0,Saladillo; gramínea asociada
+Stigmaphyllon bannisterioides,SU,0,0,Irapa y Río San Juan
 Terminalia catappa,SU,0,10,Almendrón; introducida asociada en zonas intervenidas
-Thespesia populnea,SU,0,5,Clemón; introducida asociada
-Tillandsia flexuosa,SU,0,5,Parásita; epífita sobre mangle blanco
+Thespesia populnea,SU,5,5,Clemón; introducida asociada
+Tillandsia flexuosa,SU,5,5,Parásita; epífita sobre mangle blanco

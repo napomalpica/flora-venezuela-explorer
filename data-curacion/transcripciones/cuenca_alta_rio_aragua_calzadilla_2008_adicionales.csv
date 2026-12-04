@@ -1,0 +1,5 @@
+# Calzadilla & Lárez 2008: especies que el texto nombra en la vegetación de la cuenca y que la Tabla 1 no incluye.
+# Lonchocarpus hedyosmus: árbol dominante de los bosques de galería (p. 254, «(Tabla 1)»), aunque la tabla solo trae
+# «Lonchocarpus sp.» (p. 260); puede ser la misma planta. Cordia alba no se añade: solo aparece en los usos (p. 270).
+pagina,taxon_impreso,alt_min,alt_max,parte
+254,Lonchocarpus hedyosmus,,,"Vegetación, bosques de galería"

@@ -75,10 +75,18 @@ EXTRACTOR_PROPIO = {
     "delta_monagas_larez_2011": "extraer_listas_regionales.py",
     "cucurital_rodriguez_2018": "extraer_listas_regionales.py",
     "flora_llanos_duno_2007": "extraer_listas_regionales.py",
+    "bosque_deciduo_lopez_ramirez_2004": "extraer_listas_regionales.py",
+    "cuenca_alta_rio_aragua_calzadilla_2008": "extraer_listas_regionales.py",
+    "turbera_sphagnum_merida_acero_2016": "extraer_listas_regionales.py",
+    "la_increible_el_callao_diaz_2017": "extraer_listas_regionales.py",
+    "villa_universitaria_trujillo_angel_2018": "extraer_listas_regionales.py",
+    "cerro_el_cafe_hernandez_2017": "extraer_listas_regionales.py",
     # lista_desde_transcripcion.py (tabla escaneada, transcrita en data-curacion/transcripciones/)
     "varzeas_bajo_orinoco_diaz_2006": "lista_desde_transcripcion.py",
     "las_claritas_sifontes_diaz_2014": "lista_desde_transcripcion.py",
     "bambusoideae_yaracuy_marquez_2013": "lista_desde_transcripcion.py",
+    "desembocadura_rio_yaracuy_2025": "lista_desde_transcripcion.py",
+    "yuca_zulia_pacheco_2007": "lista_desde_transcripcion.py",
 }
 COLS = ["id_obra", "origen", "filas", "con_altitud", "altitud_igual_obra", "especies_segun_obra",
         "pdf_local", "altitud_filas", "lista", "nota_revision"]

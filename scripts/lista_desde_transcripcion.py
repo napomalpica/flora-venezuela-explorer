@@ -58,6 +58,17 @@ OBRAS = {
                       "20 especies y 7 determinadas solo a género. El resumen habla de 32 especies con IVI y "
                       "la Tabla III de 34: la obra no es coherente en el total.",
     },
+    "yuca_zulia_pacheco_2007": {
+        "cita": "Pacheco et al. 2007, Tabla 1",
+        "especies": 83, "fuente_total": "Resumen y Resultados (pp. 96 y 100): «27 familias y 93 especies»",
+        "diferencia": "83 especies con epíteto y 10 filas determinadas solo a género (no se escriben) = 93 "
+                      "(19 monocotiledóneas y 74 dicotiledóneas, como dice la obra).",
+    },
+    "desembocadura_rio_yaracuy_2025": {
+        "cita": "Díaz-Pérez et al. 2025, Tabla 2",
+        "especies": 8, "fuente_total": "Composición florística (p. 114): «8 especies pertenecientes a 6 familias»",
+        "diferencia": "7 especies con epíteto y 1 determinada solo a género (Attalea sp.) = 8.",
+    },
     "bambusoideae_yaracuy_marquez_2013": {
         "cita": "Márquez et al. 2013, Tabla I",
         "especies": 11, "fuente_total": "Resumen: «un total de 11 especies en los cinco municipios»",
@@ -92,7 +103,7 @@ def main():
                 t = t[len(m):].strip()
                 notas.append(txt)
         mt = RE_TAXON.match(t)
-        if not mt or mt["ep"] == "sp":
+        if not mt or mt["ep"] in ("sp", "spp"):
             solo_genero.append(t)
             continue
         nombre = f"{mt['gen']} {mt['ep']}"

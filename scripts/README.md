@@ -10,7 +10,7 @@ Todos se ejecutan desde la carpeta raíz del proyecto: `python scripts/<nombre>.
 |---|---|
 | `base` | `procesar_gbif` → `procesar_pteridoportal` → `build_web_data` → `generar_ocurrencias_gps` → `generar_detalle_fichas` → `procesar_ecosistemas` → `indexar_pdfs_regionales` → `build_explorador_data` |
 | `gis` | `actualizar_capa_ecosistemas` → `generar_detalle_fichas` → `procesar_ecosistemas` → `build_explorador_data` |
-| `regionales` | `asignar_poligonos_regionales` → `compilar_regionales` → `enriquecer_resumenes_regionales` → `generar_detalle_fichas` → `indexar_pdfs_regionales` → `build_explorador_data` |
+| `regionales` | `asignar_poligonos_regionales` → `grafias_obras_regionales` → `compilar_regionales` → `enriquecer_resumenes_regionales` → `generar_detalle_fichas` → `indexar_pdfs_regionales` → `build_explorador_data` |
 
 ## Qué hace cada script
 
@@ -60,7 +60,8 @@ Todos se ejecutan desde la carpeta raíz del proyecto: `python scripts/<nombre>.
 | Script | Qué hace |
 |---|---|
 | `asignar_poligonos_regionales.py` | Asocia cada obra a su polígono (área protegida, cuenca). Solo escribe los enlaces revisados a mano (`MAPEO_MANUAL`). |
-| `compilar_regionales.py` | Une las listas de especies de las obras con `flora.json`. |
+| `grafias_obras_regionales.py` | Grafías de las listas regionales que no están en la WCVP: propone el nombre POWO a ≤ 2 letras si es de la familia que imprime la obra (o equivalente, `data-curacion/familias_equivalentes.csv`) → `data-curacion/grafias_obras_regionales.csv` (columna `decision` del autor). |
+| `compilar_regionales.py` | Une las listas de especies de las obras con `flora.json`; cruza las grafías asumidas con nota. |
 | `auditar_obras_regionales.py` | Revisión de las listas regionales frente a su obra (`data-curacion/revision_obras_regionales.csv`); la lee `compilar_regionales.py`. |
 | `altitud_obras.py` | Rango de altitud curado de las obras que no lo dan (`data-curacion/altitud_obras.csv`). |
 | `enriquecer_resumenes_regionales.py` | Revisa los resúmenes de las obras y avisa de incoherencias geográficas. |

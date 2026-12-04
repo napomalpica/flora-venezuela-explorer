@@ -258,6 +258,79 @@ OBRAS = {
                       "y el cruce con la WCVP las resuelve; sin ellas quedan 3215 especies, 2 menos que la Tabla 8, sin localizar. Los sinónimos (cursiva bajo el nombre aceptado) ya "
                       "no se toman: la lista anterior tenía 3737 nombres.",
     },
+    "bosque_deciduo_lopez_ramirez_2004": {
+        "pdf": "OA_2004_Composición florística y abundancia de las especies en un remanente de bosque deciduo.pdf",
+        "paginas": (26, 33), "desfase": 28,                # Anexo 1, pp. 54-61 (escaneo con OCR)
+        "fuente": "Italic",
+        # errores del OCR, comprobados en la imagen de la página
+        "sustituir": {"Mandevi/la": "Mandevilla", "Emiliafosbergii": "Emilia fosbergii",
+                      "Capparisflexuosa": "Capparis flexuosa", "Prokiaflava": "Prokia flava",
+                      "Guapiraferrugínea": "Guapira ferruginea", "CojJea": "Coffea",
+                      "Tillandsiaflexuosa": "Tillandsia flexuosa", "Urochloafasciculata": "Urochloa fasciculata",
+                      "solandrijlorum": "solandriflorum", "caracas ana": "caracasana", "ni!": "nil",
+                      "corniculataL.": "corniculata L.", "gossypiifolta": "gossypiifolia", "Ntssolia": "Nissolia",
+                      "Paull inia": "Paullinia", "minutijlora": "minutiflora"},
+        # grafías del propio artículo (no del OCR), se dejan: Minilkara, Onciduin, Phoradedron, Dioscoria,
+        # Sorgum, Dolichus, Setcreasea, Steniphoma, Astromium, Phytolaca
+        "adicionales": "bosque_deciduo_lopez_ramirez_2004_adicionales.csv",
+        "cita_adicionales": "López & Ramírez 2004",
+        "especies": 308, "pagina_total": "Resumen y Anexo 1", "cita": "López & Ramírez 2004, Anexo 1",
+        "diferencia": "El Anexo 1 tiene 308 filas: 307 especies y una variedad de una especie ya listada "
+                      "(Setaria setosa var. leiophylla, en redonda tras el autor, p. 61); la obra cuenta las 308 "
+                      "filas como especies. Se añaden 3 especies de los censos (Anexos 2 y 3) que el Anexo 1 no "
+                      "incluye (Furcraea geminispina, F. humboldtiana, Ocimum micranthum): 310.",
+    },
+    "cuenca_alta_rio_aragua_calzadilla_2008": {
+        "pdf": "OA_2008_FLORA Y VEGETACIÓN DE LA CUENCA ALTA DEL RÍO ARAGUA, MUNICIPIO PIAR, ESTADO MONAGAS, .pdf",
+        "paginas": (5, 18), "desfase": 250,                # Tabla 1, pp. 255-268
+        "fuente": "Italic", "abreviado": True,             # «A. pulcherrima» = género de la fila anterior
+        "sustituir": {"Zanthxy lum": "Zanthxylum"},       # espacio de composición en «Zanthxy lum sp.» (p. 265)
+        "adicionales": "cuenca_alta_rio_aragua_calzadilla_2008_adicionales.csv",
+        "cita_adicionales": "Calzadilla & Lárez 2008",
+        "especies": 522, "pagina_total": 251, "cita": "Calzadilla & Lárez 2008, Tabla 1",
+        "diferencia": "La Tabla 1 tiene 509 especies (3 solo con su subespecie o variedad) y 16 filas determinadas "
+                      "solo a género (525 filas) frente a 522 del resumen. Se añade Lonchocarpus hedyosmus, que el "
+                      "texto da como árbol dominante de los bosques de galería (p. 254) y la tabla trae solo como "
+                      "«Lonchocarpus sp.»; Cordia alba, nombrada solo entre los usos (p. 270), no se añade.",
+    },
+    "turbera_sphagnum_merida_acero_2016": {
+        "pdf": "OA_2016_Characterization of a Sphagnum L. peat bog associated to a montane forest in Mérida, .pdf",
+        "paginas": (12, 18), "desfase": 203,               # Tabla 3, pp. 215-221
+        "fuente": "Italic",
+        # la columna «Distribución altitudinal» es el rango general de cada especie (literatura), no su
+        # altitud en la turbera: no se usa
+        "especies": 57, "pagina_total": 204, "cita": "Acero-Rodríguez & León Vargas 2016, Tabla 3",
+        "adicionales": "turbera_sphagnum_merida_acero_2016_adicionales.csv",
+        "cita_adicionales": "Acero-Rodríguez & León Vargas 2016",
+        "diferencia": "51 especies y 6 filas determinadas solo a género = 57 del resumen. Incluye musgos y "
+                      "hepáticas, que no cruzan con la WCVP. Se añaden 3 especies que la descripción del área "
+                      "nombra en el bosque que rodea la turbera (p. 206).",
+    },
+    "la_increible_el_callao_diaz_2017": {
+        "pdf": "OA_2017_CARACTERIZACIÓN FLORÍSTICA Y ESTRUCTURAL DEL BOSQUE SEMICADUCIFOLIO ‘LA INCREIBLE 6’,.pdf",
+        "paginas": (25, 28), "desfase": 10,                # Anexo 1, pp. 35-38
+        "fuente": "BoldItal",                              # nombre en negrita cursiva, autor en redonda
+        "adicionales": "la_increible_el_callao_diaz_2017_adicionales.csv", "cita_adicionales": "Díaz et al. 2017",
+        "especies": 72, "pagina_total": 11, "cita": "Díaz et al. 2017, Anexo 1",
+        "diferencia": "58 especies y 14 filas determinadas solo a género = 72 del resumen. Se añaden 7 especies "
+                      "de las parcelas (Tablas II y IV) y del sotobosque (p. 25) que el Anexo 1 no incluye; las "
+                      "especies de la p. 14 son de otros estudios de la región y no se toman.",
+    },
+    "villa_universitaria_trujillo_angel_2018": {
+        "pdf": "OA_2018_COMPOSICIÓN FLORÍSTICA Y ESTRUCTURA DEL BOSQUE SEMIDECIDUO DE LA VILLA UNIVERSITARIA,.pdf",
+        "paginas": (10, 13), "desfase": 110,               # Tabla I, pp. 120-123
+        "fuente": "BoldItal",                              # nombre en negrita cursiva, autor en redonda
+        "especies": 71, "pagina_total": 119, "cita": "Angel et al. 2018, Tabla I",
+        "diferencia": "62 especies y 9 filas determinadas solo a género = 71 del texto.",
+    },
+    "cerro_el_cafe_hernandez_2017": {
+        "pdf": "INVENTARIO FLORÍSTICO DEL CERRO EL CAFÉ,.pdf",
+        "paginas": (23, 34), "desfase": 144,               # Anexo 1, pp. 167-178
+        "fuente": "BoldItal",                              # nombre en negrita cursiva, autor en redonda
+        "especies": 153, "pagina_total": 151, "cita": "Hernández & Varela 2017, Anexo 1",
+        "diferencia": "131 taxones y 22 filas solo a género o indeterminadas = 153 del texto; el anexo "
+                      "repite la fila de Peltastes colombianus (pp. 170 y 172).",
+    },
     "fosas_petroleras_hernandez_2017": {
         "pdf": None, "paginas": (10, 11), "desfase": 29,   # Tabla 4, pp. 39-40
         "modo": "linea", "abreviado": True,
@@ -382,12 +455,30 @@ def entradas(cfg: dict, pdf: Path):
             for ln in b.get("lines", []):
                 if cfg.get("desplazado"):
                     decodificar(ln["spans"])
+                # «sustituir»: errores de lectura del OCR, comprobados en la imagen de la página
+                # («Mandevi/la», «Capparisflexuosa»; López & Ramírez 2004)
+                for s in ln["spans"]:
+                    for a, b_ in cfg.get("sustituir", {}).items():
+                        s["text"] = s["text"].replace(a, b_)
                 sp = [s for s in ln["spans"] if s["text"].strip()]
                 if not sp:
                     continue
+                # familia y primera especie en la misma línea («Cochlospermaceae» + «Cochlospermum
+                # orinocense», Calzadilla & Lárez 2008, p. 258): se salta la familia
+                if (cfg["fuente"] not in sp[0]["font"] and len(sp) > 1
+                        and re.fullmatch(r"[A-Z][a-z]+(?:aceae|ae)", sp[0]["text"].strip())
+                        and cfg["fuente"] in sp[1]["font"]):
+                    sp = sp[1:]
                 linea = "".join(s["text"] for s in sp)
-                if cfg["fuente"] in sp[0]["font"] and (es_nombre(sp[0]["text"]) or
-                                                       (buf is not None and len(buf.replace("*", "").split()) < 2)):
+                # género solo en una línea y «aff. aduncus» en la siguiente, que empieza en redonda
+                # («Struthantus» / «aff.» «aduncus», López & Ramírez 2004, p. 57)
+                sigue_aff = (buf is not None and len(buf.replace("*", "").split()) < 2
+                             and re.fullmatch(r"\s*(?:aff|cf)\.\s*", sp[0]["text"]) and len(sp) > 1
+                             and cfg["fuente"] in sp[1]["font"])
+                if sigue_aff or cfg["fuente"] in sp[0]["font"] and (es_nombre(sp[0]["text"]) or
+                                                       (buf is not None and len(buf.replace("*", "").split()) < 2)
+                                                       or (buf is not None and buf.rstrip().endswith("-")
+                                                           and re.match(r"[a-z]", sp[0]["text"].strip()))):
                     bi = ""
                     resto = ln["spans"][ln["spans"].index(sp[0]):]
                     for k, s in enumerate(resto):
@@ -407,7 +498,11 @@ def entradas(cfg: dict, pdf: Path):
                                          and sig and cfg["fuente"] in sig["font"])):
                             break
                         bi += s["text"]
-                    if buf is not None and len(buf.replace("*", "").split()) < 2:
+                    for a, b_ in cfg.get("sustituir", {}).items():   # también si cruza fragmentos
+                        bi = bi.replace(a, b_)
+                    if buf is not None and buf.rstrip().endswith("-"):
+                        buf = buf.rstrip() + bi.strip()   # epíteto partido con guion («sancto-» / «josephense»)
+                    elif buf is not None and len(buf.replace("*", "").split()) < 2:
                         buf += " " + bi          # nombre partido en varias líneas
                     else:
                         cerrar()
@@ -612,7 +707,11 @@ def normalizar(ents, abreviado: bool = False):
         if len(w) >= 3 and w[1] in ("cf.", "aff.", "x", "×"):    # «Rollinia cf. exsucca», «Catasetum x tapiriceps»
             calif = w[1].replace("×", "x")
             w = [w[0]] + w[2:]
-        if len(w) < 2 or not re.match(r"^[a-z][a-z\-]+\.?$", w[1]) or w[1] in ("et", "sp.", "sp"):
+        if len(w) < 2 or not re.match(r"^[a-z][a-z\-]+\.?$", w[1]) or w[1] in ("et", "sp.", "sp", "spp.", "spp"):
+            # «Tabernaemontana sp.» (o el género solo) fija el género de la abreviatura siguiente
+            # («T. amigdalifolia», Calzadilla & Lárez 2008, p. 255)
+            if w and re.match(r"^[A-Z][a-z]{2,}$", w[0]):
+                genero_por_inicial[w[0][0]] = w[0]
             continue
         if re.match(r"^[A-Z][a-z]+$", w[0]):
             genero_por_inicial[w[0][0]] = w[0]
