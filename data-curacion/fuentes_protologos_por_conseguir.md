@@ -1,7 +1,7 @@
 # Fuentes por conseguir: protólogos de las endémicas sin ubicación
 
 Generado por `scripts/fuentes_protologos_por_conseguir.py` desde `data-curacion/ubicacion_endemicas_pendientes.csv`.
-160 especies en 132 publicaciones. El DOI solo figura si Crossref coincide en volumen y página (o el título nombra la especie); si no hay DOI, se da la referencia completa de IPNI/WCVP.
+159 especies en 132 publicaciones. El DOI solo figura si Crossref coincide en volumen y página (o el título nombra la especie); si no hay DOI, se da la referencia completa de IPNI/WCVP.
 La misma lista, en tabla: `data-curacion/fuentes_protologos_por_conseguir.csv`.
 
 ## De pago (suscripción)
@@ -118,7 +118,6 @@ La misma lista, en tabla: `data-curacion/fuentes_protologos_por_conseguir.csv`.
 ## Solo impreso (libro o revista sin edición en línea conocida)
 
 ### Orchids Venezuela, ed. 2 3 (2000)
-- *Acianthera pariaensis* (publicada como *Pleurothallis pariaensis Carnevali & G.A.Romero*): Orchids Venezuela, ed. 2 3: 1144. 2000 [15 Jul 2000]
 - *Cyclopogon macrobracteatus* (publicada como *Stigmatosema longibracteata Carnevali & G.A.Romero*): Orchids Venezuela, ed. 2 3: 1147. 2000 [15 Jul 2000]
 - *Epidendrum perijaense*: Orchids Venezuela, ed. 2 3: 1133. 2000 [15 Jul 2000]
 - *Maxillaria mejiae*: Orchids Venezuela, ed. 2 3: 1139 (-1140). 2000 [15 Jul 2000]
