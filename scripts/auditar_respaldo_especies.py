@@ -46,7 +46,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import flora_hash as fh_mod  # noqa: E402
-from territorio import AREAS_VENEZUELA, FLAG_DUDOSA, PAISES_VECINOS, areas_neotropicales  # noqa: E402
+from territorio import AREAS_VENEZUELA, FLAG_DUDOSA, PAISES_VECINOS, areas_neotropicales, nombre_area  # noqa: E402
 
 try:
     csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
@@ -369,10 +369,18 @@ def main() -> None:
     gbif_por_powo, pt_por_powo, gbif_nombre_a_powo = cargar_ejemplares()
     gbif_ids_por_powo, zip_ok = cargar_gbif_occurrence_keys(gbif_nombre_a_powo)
 
+    # Especies que el filtro de herbario de build_web_data.py dejó fuera (una fila por nombre de la
+    # colección; se cuentan especies POWO distintas, y por colección)
     excluidas_biogeo = 0
+    excluidas_especies: set[str] = set()
+    excluidas_por_fuente: dict[str, set[str]] = defaultdict(set)
     if EXCLUIDAS_BIOGEO_CSV.exists():
         with EXCLUIDAS_BIOGEO_CSV.open(encoding="utf-8-sig", newline="") as fh:
-            excluidas_biogeo = sum(1 for _ in csv.DictReader(fh))
+            for r in csv.DictReader(fh):
+                excluidas_biogeo += 1
+                if r.get("powo_id"):
+                    excluidas_especies.add(r["powo_id"])
+                    excluidas_por_fuente[(r.get("fuente") or "").split(" (")[0]].add(r["powo_id"])
 
     registros = []
     ven_dudosas_wcvp = []
@@ -553,6 +561,14 @@ def main() -> None:
             "conteos": {str(n["num"]): por_nivel[n["num"]] for n in NIVELES_RESPALDO},
             "nivel_por_defecto": NIVEL_POR_DEFECTO,
             "niveles_aviso": list(NIVELES_AVISO),
+            # Criterio del nivel 2 por herbario (lo cita «Fuentes y método»)
+            "umbral_herbario": {"ejemplares": MIN_EJEMPLARES_HERBARIO, "gps": MIN_GPS_HERBARIO},
+            "paises_vecinos": sorted(nombre_area(c, c) for c in PAISES_VECINOS),
+            "excluidas_filtro_herbario": {
+                "especies": len(excluidas_especies),
+                "por_coleccion": {k: len(v) for k, v in sorted(excluidas_por_fuente.items())},
+                "archivo": "data-curacion/gbif_excluidas_filtro_biogeo.csv",
+            },
         },
         "species": web_avisos,
     }, h=hash_ok)
@@ -572,7 +588,8 @@ def main() -> None:
     print(f"JSON escrito: {OUT_WEB_JSON.relative_to(ROOT)} ({len(web_avisos):,} especies de nivel distinto de {NIVEL_POR_DEFECTO})")
     print(f"gbif_occurrence_keys: {'cargadas de ' + GBIF_ZIP.name if zip_ok else 'NO disponible'}"
           f" | tope por celda={MAX_GBIF_IDS_POR_FILA} (truncadas: {dict(truncadas_excel) or 'ninguna'})")
-    print(f"Ya excluidas por filtro neotropical vigente (gbif_excluidas_filtro_biogeo.csv): {excluidas_biogeo:,}")
+    print(f"Excluidas por el filtro de herbario (gbif_excluidas_filtro_biogeo.csv): {excluidas_biogeo:,} filas, "
+          f"{len(excluidas_especies):,} especies ({ {k: len(v) for k, v in sorted(excluidas_por_fuente.items())} })")
     if sin_conteo_gbif or sin_conteo_pt:
         print(f"[AVISO] Sin conteo de ejemplares -> GBIF={len(sin_conteo_gbif)}, Pterido={len(sin_conteo_pt)}")
 
