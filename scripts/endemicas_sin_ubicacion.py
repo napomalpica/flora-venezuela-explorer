@@ -160,7 +160,7 @@ def main():
         w.writerows(filas)
     n = len(filas)
     hechas = sum(1 for f in filas if f["leida"])
-    print(f"{n} endémicas sin ubicación (flora_hash {fhash}); con protólogo ya leído: {hechas}; → {SALIDA.relative_to(RAIZ)}")
+    print(f"{n} endémicas sin ubicación (flora_hash {fhash}); con protólogo ya leído: {hechas}; -> {SALIDA.relative_to(RAIZ)}")
     for clase in ("abierto", "pago", "impreso", "por confirmar"):
         print(f"  {clase}: {sum(1 for f in filas if f['acceso_estimado'] == clase and not f['leida'])} pendientes")
 
