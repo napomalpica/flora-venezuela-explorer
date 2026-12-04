@@ -435,7 +435,7 @@ function notaFuera(sp, P) {
   const R = P.filter((r) => r.fuera);
   if (!R.length) return "";
   const paises = [...new Set(R.map((r) => r.fuera))].join(", ");
-  return `<br><span class="note">${sp.bio === 0 ? "Endémica de Venezuela según POWO/WCVP, que manda en este proyecto; pero, según" : "Según"} la bibliografía, también existe fuera del país (${esc(paises)}): ${R.map((r) => `${esc(r.cita.replace(/\.\s*$/, ""))}${r.p ? `, p. ${esc(r.p)}` : ""}`).join("; ")}. Detalle en «Publicación original».</span>`;
+  return `<br><span class="note">${sp.bio === 0 ? "Endémica de Venezuela según Plants of the World Online (POWO), la referencia taxonómica de este portal. Sin embargo, según" : "Según"} la bibliografía, también existe fuera de Venezuela (${esc(paises)}): ${R.map((r) => `${esc(r.cita.replace(/\.\s*$/, ""))}${r.p ? `, p. ${esc(r.p)}` : ""}`).join("; ")}. Detalle en «Publicación original».</span>`;
 }
 
 function protologoBlock(P) {

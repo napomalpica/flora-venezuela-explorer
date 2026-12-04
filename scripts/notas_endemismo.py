@@ -40,7 +40,7 @@ I_ID, I_NAME, I_NOTA = 0, 3, 16
 REF_CAT, REF_LR = "Hokche et al., 2008", "Huérfano et al., 2020"
 # notas antiguas, genéricas, que esta nota sustituye
 NOTAS_VIEJAS = re.compile(r"\s*(\|\s*)?(Reportada históricamente como endémica en fuentes nacionales[^|]*"
-                          r"|Endemismo: [^|]*Siguiendo a POWO[^|]*)")
+                          r"|Endemismo: [^|]*(?:Siguiendo a POWO|aquí no se considera endémica)[^|]*)")
 
 
 def _k(t):
@@ -179,27 +179,43 @@ def aplicar(payload, contradice_endemismo, path_cat=CAT_CSV):
                 continue
             (dudosas if fl & FLAG_DUDOSA else fuera).append(nombre)
         if fuera:
-            donde = f"la registra como nativa también en {_lista(fuera[:6])}" + (f" y {len(fuera) - 6} áreas más" if len(fuera) > 6 else "")
+            donde = "la registra como nativa también de " + (
+                _lista(fuera) if len(fuera) <= 6 else f"{', '.join(fuera[:6])} y de {len(fuera) - 6} regiones más")
+            if dudosas:
+                donde += f", y con presencia dudosa en {_lista(dudosas)}"
+        elif dudosas:
+            donde = f"la registra también en {_lista(dudosas)}, aunque con presencia dudosa"
         else:
-            donde = "no la confirma como nativa exclusiva de Venezuela"
-        if dudosas:
-            donde += f" (presencia dudosa en {_lista(dudosas)})"
-        partes = []
-        if refs:
-            partes.append(f"{_lista(refs)} la {'citan' if len(refs) > 1 else 'cita'} como endémica de Venezuela")
+            donde = "no la registra como exclusiva de Venezuela"
+        # Qué dice cada obra. Si varias obras dicen lo mismo (la especie, o las mismas variedades),
+        # se nombran juntas en una sola frase.
+        grupos = {}
+        for txt in refs:
+            grupos.setdefault("la considera endémica de Venezuela", []).append(txt)
         for obra, ref, vs in refs_infra:
             pags = ", ".join(sorted({p for _, p in vs}, key=int))
             rangos = sorted({_rango(v) for v, _ in vs})
             plural = len(rangos) > 1
             tipos = {r.split()[0] for r in rangos}
             palabra = ("variedad" if tipos == {"var."} else "subespecie" if tipos == {"subsp."}
-                       else "forma" if tipos == {"f."} else "variedad o subespecie")
-            palabra = {"variedad": "variedades", "subespecie": "subespecies", "forma": "formas",
-                       "variedad o subespecie": "variedades y subespecies"}[palabra] if plural else palabra
-            partes.append(f"{obra} ({ref}, p. {pags}) da como endémica{'s' if plural else ''} de Venezuela "
-                          f"{'sus' if plural else 'su'} {palabra} {_lista(rangos)}")
-        nota = (f"Endemismo: {'; '.join(partes)}. Pero POWO/WCVP {donde} (áreas TDWG de la WCVP). "
-                "Siguiendo a POWO, aquí no se cuenta como endémica.")
+                       else "forma" if tipos == {"f."} else None)
+            if palabra:   # «su variedad brevifolia»: la palabra ya dice el rango
+                nombres = [r.split(None, 1)[1] for r in rangos]
+                if plural:
+                    palabra = {"variedad": "variedades", "subespecie": "subespecies", "forma": "formas"}[palabra]
+            else:         # rangos mezclados: se deja la abreviatura de cada uno
+                nombres, palabra = rangos, "variedades y subespecies"
+            que = (f"considera endémica{'s' if plural else ''} de Venezuela {'sus' if plural else 'su'} "
+                   f"{palabra} {_lista(nombres)}, no la especie completa")
+            grupos.setdefault(que, []).append(f"{obra} ({ref}, p. {pags})")
+        frases = []
+        for que, obras in grupos.items():
+            verbo = que if len(obras) == 1 else que.replace("considera ", "consideran ", 1)
+            frases.append(f"{_lista(obras)} {verbo}")
+        texto = "; ".join(frases)
+        nota = (f"Endemismo: {texto}. Sin embargo, Plants of the World Online "
+                f"(POWO, Real Jardín Botánico de Kew), la referencia taxonómica de este portal, {donde}. "
+                "Por eso, aquí no se considera endémica de Venezuela.")
         a[I_NOTA] = " | ".join(filter(None, [a[I_NOTA], nota]))
         n += 1
     payload.setdefault("meta", {})["notas_endemismo_vetado"] = n
