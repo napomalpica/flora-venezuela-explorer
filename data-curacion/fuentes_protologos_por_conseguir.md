@@ -1,7 +1,7 @@
 # Fuentes por conseguir: protólogos de las endémicas sin ubicación
 
 Generado por `scripts/fuentes_protologos_por_conseguir.py` desde `data-curacion/ubicacion_endemicas_pendientes.csv`.
-215 especies en 173 publicaciones. El DOI solo figura si Crossref coincide en volumen y página (o el título nombra la especie); si no hay DOI, se da la referencia completa de IPNI/WCVP.
+207 especies en 170 publicaciones. El DOI solo figura si Crossref coincide en volumen y página (o el título nombra la especie); si no hay DOI, se da la referencia completa de IPNI/WCVP.
 La misma lista, en tabla: `data-curacion/fuentes_protologos_por_conseguir.csv`.
 
 ## De pago (suscripción)
@@ -11,12 +11,6 @@ La misma lista, en tabla: `data-curacion/fuentes_protologos_por_conseguir.csv`.
 - *Cephalocarpus marahuacensis*: Phytotaxa 670(2): 121. 2024 [30 Oct 2024] [epublished] — DOI: https://doi.org/10.11646/phytotaxa.670.2.4
 - *Cephalocarpus martinhae*: Phytotaxa 670(2): 122. 2024 [30 Oct 2024] [epublished] — DOI: https://doi.org/10.11646/phytotaxa.670.2.4
 - *Cephalocarpus pyramidalis*: Phytotaxa 670(2): 124. 2024 [30 Oct 2024] [epublished] — DOI: https://doi.org/10.11646/phytotaxa.670.2.4
-
-### Syst. Bot. 43(1) (2018) — **PDF recibido** (cabral2018.pdf)
-- *Caraipa acutata*: Syst. Bot. 43(1): 240. 2018 [18 Apr 2018] [epublished] — DOI: https://doi.org/10.1600/036364418x696941
-- *Caraipa kubitzkii*: Syst. Bot. 43(1): 242. 2018 [18 Apr 2018] [epublished] — DOI: https://doi.org/10.1600/036364418x696941
-- *Caraipa nigrolineata*: Syst. Bot. 43(1): 244. 2018 [18 Apr 2018] [epublished] — DOI: https://doi.org/10.1600/036364418x696941
-- *Caraipa yutajensis*: Syst. Bot. 43(1): 247. 2018 [18 Apr 2018] [epublished] — DOI: https://doi.org/10.1600/036364418x696941
 
 ### Syst. Bot. Monogr. 66 (2003)
 - *Phoradendron botryoides*: Syst. Bot. Monogr. 66: 125 (2003).
@@ -28,11 +22,6 @@ La misma lista, en tabla: `data-curacion/fuentes_protologos_por_conseguir.csv`.
 - *Habenaria lisenarum*: Harvard Pap. Bot. 14(2): 207 (-209; figs. 1, 4). 2009 [10 Dec 2009] — DOI: https://doi.org/10.3100/025.014.0215
 - *Microchilus meridanus*: Harvard Pap. Bot. 14(2): 124 (fig. 12). 2009 [10 Dec 2009] — DOI: https://doi.org/10.3100/025.014.0203
 - *Ornithocephalus dunstervillei*: Harvard Pap. Bot. 14(2): 199 (-202; fig. 1). 2009 [10 Dec 2009] — DOI: https://doi.org/10.3100/025.014.0214
-
-### Novon 21(4) (2011) — **PDF recibido** (kuijt2011.pdf)
-- *Dendrophthora mirandensis*: Novon 21(4): 447. 2011 [29 Dec 2011] — DOI: https://doi.org/10.3417/2010105
-- *Phoradendron concinnum*: Novon 21(4): 455. 2011 [29 Dec 2011] — DOI: https://doi.org/10.3417/2010105
-- *Phoradendron mirandense*: Novon 21(4): 455. 2011 [29 Dec 2011] (as mirandensis) — DOI: https://doi.org/10.3417/2010105
 
 ### Novon 29 (2021)
 - *Anthurium alfcardozoi*: Novon 29: 288. 2021 [8 Nov 2021] [epublished] — DOI: https://doi.org/10.3417/2021645
@@ -304,9 +293,6 @@ La misma lista, en tabla: `data-curacion/fuentes_protologos_por_conseguir.csv`.
 
 ### Carniv. Pl. Newslett. 53(1) (2024)
 - *Heliamphora electrum*: Carniv. Pl. Newslett. 53(1): 19. 2024 [Mar 2024] — DOI: https://doi.org/10.55360/cpn531.mg102
-
-### Contr. Gray Herb. 64 (1922)
-- *Mikania johnstonii*: Contr. Gray Herb. 64: 14. 1922
 
 ### Delect. Sem. Hort. Amstelod. (1853); ex Schott, Syn. Aroid. 95 (1853)
 - *Philodendron obtusilobum*: Delect. Sem. Hort. Amstelod. (1853); ex Schott, Syn. Aroid. 95.
