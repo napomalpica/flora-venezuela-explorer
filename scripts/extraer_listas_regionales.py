@@ -195,6 +195,13 @@ OBRAS = {
                       "determinadas solo a género y 5 «N.I.» no se escriben. Vismia baccifera subsp. dealbata "
                       "(rango en la línea siguiente, p. 56) se escribe como Vismia baccifera.",
     },
+    "cerro_copey_xena_1998": {
+        "pdf": "Bolmmf_s05A_1998_pp147-166.pdf",
+        "paginas": (8, 11), "desfase": 146,                # Appendix 1, pp. 154-157 (PDF 8 = p. 154)
+        "modo": "linea", "abreviado": True,                # «W. fruticosa» = Wedelia, fila anterior
+        "paginas_cifradas": (8,),                          # p. 154: fuente desplazada 29 posiciones
+        "especies": 117, "pagina_total": "147 (resumen) y 150", "cita": "Xena de Enrech et al. 1998, Appendix 1",
+    },
     "chama_seco_aranguren_2015": {
         "pdf": None, "paginas": (24, 24), "desfase": 61,   # Appendix 1, p. 85 (dos columnas)
         "modo": "linea", "x_max": 600,
@@ -560,13 +567,23 @@ RE_ENTRADA_LINEA = re.compile(
     r"(?: (?:subsp|var|f)\. [a-z][a-z\-]+)?)(?=\s*$|\s+(?:\(|[A-Z]|ex |in |subsp\.|var\.|f\.))")
 
 
-def unir_fila(pagina):
+def descifrar_pagina(t: str) -> str:
+    """Página entera con la fuente desplazada 29 posiciones (Xena de Enrech et al. 1998, Apéndice 1,
+    p. 154: «-XVWLFLDVHFXQGD» = Justicia secunda): cada carácter salvo el espacio."""
+    return "".join(c if c == " " else chr(ord(c) + 29) for c in t)
+
+
+def unir_fila(pagina, cifrada: bool = False):
     """[(x0, y0, texto)] de las líneas de la página, uniendo las piezas de una misma fila que el
-    texto justificado separa («Aspidosperma» | «cuspa»: misma altura, separadas < 40 pt)."""
+    texto justificado separa («Aspidosperma» | «cuspa»: misma altura, separadas < 40 pt).
+    `cifrada`: la página entera viene con la fuente desplazada (descifrar_pagina)."""
     piezas = []
     for b in pagina.get_text("dict")["blocks"]:
         for l in b.get("lines", []):
-            t = " ".join("".join(s["text"] for s in l["spans"]).split())   # «Attalea  racemosa»
+            t = "".join(s["text"] for s in l["spans"])
+            if cifrada:
+                t = descifrar_pagina(t)
+            t = " ".join(t.split())   # «Attalea  racemosa»
             if not t:
                 continue
             x0, y0, x1, y1 = l["bbox"]
@@ -604,13 +621,14 @@ def entradas_linea(cfg: dict, pdf: Path):
     n_marca = 0
     for pn in paginas:
         lineas, alts = [], []
-        for x0, y0, t in unir_fila(doc[pn]):
+        for x0, y0, t in unir_fila(doc[pn], cifrada=pn + 1 in cfg.get("paginas_cifradas", ())):
             # «alt_columna»: altitud mínima y máxima en columnas propias de la fila («800 1000»,
             # Meier 2005, Anexo 1); se toman de la pieza de la misma fila a la derecha de ese x
             if cfg.get("alt_columna") and x0 >= cfg["alt_columna"] and re.fullmatch(r"\d{2,4}(?: \d{2,4})?", t):
                 alts.append((y0, t.split()))
                 continue
-            t = re.sub(r"^\d{1,3}\.\s+(?=[A-Z][a-z]+ [a-z])", "", t)   # leyenda numerada: «4. Erythroxylum densum»
+            # leyenda numerada: «4. Erythroxylum densum», «60. C. minor» (Xena de Enrech et al. 1998)
+            t = re.sub(r"^\d{1,3}\.\s+(?=[A-Z](?:[a-z]+|\.) ?[a-z])", "", t)
             for a, b_ in cfg.get("sustituir", {}).items():
                 t = t.replace(a, b_)
             # tilde errónea en el epíteto («Batis marítima», Varela 2015, p. 252): se lee sin tilde.

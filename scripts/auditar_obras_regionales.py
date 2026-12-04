@@ -42,6 +42,7 @@ PDF_DIRS = [REG / "pdfs", REG / "pdfs_flora_venezuela"]
 
 # Obras con extractor propio (script que lee la estructura de la obra)
 EXTRACTOR_PROPIO = {
+    "cerro_copey_xena_1998": "extraer_listas_regionales.py",
     "guiana_shield_venezuela_funk_2007": "extraer_guiana_shield.py",
     "guaramacal_monocot_dorr_2014": "extraer_guaramacal_dorr.py",
     "gran_sabana_ramirez_2012": "extraer_anexos_bolivar.py",

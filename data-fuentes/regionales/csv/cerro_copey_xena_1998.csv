@@ -1,87 +1,118 @@
-nombre_original
-Andropogon leucostachyus
-Axonopus affinis
-Blakea monticola
-Blepharocalyx eggersii
-Canavalia dictyota
-Caracasia tremadena
-Cassia chamaecrista
-Cestrum megalophyllum
-Chamaesyce lasiocarpa
-Chamaesyce thymifolia
-Clidemia urceolata
-Clusia alata
-Clusia minor
-Coutoubea spicata
-Croton hircinus
-Cuphea denticulata
-Cyperus surinamensis
-Daphnopsis americana
-Desmanthus virgatus
-Desmodium axillare
-Diodia apiculata
-Eleocharis caribaea
-Enicostema verticillatum
-Epidendrum elongatum
-Epidendrum johnstonii
-Epidendrum nocturnum
-Erythrodes venezuelana
-Erythroxylum densum
-Fimbristylis complanata
-Fimbristylis spathacea
-Guapira olfersiana
-Guapira pacurero
-Guettarda scabra
-Habenaria monorrhiza
-Hillia parasitica
-Hippobroma longiflora
-Ichnanthus nemorosus
-Inga macrantha
-Lantana camara
-Lasiacis divaricata
-Ludwigia octovalvis
-Machaonia ottonis
-Margaritaria nobilis
-Maxillaria melina
-Maytenus karstenii
-Melochia caracasana
-Melochia tomentosa
-Miconia minutiflora
-Mimosa pudica
-Mitracarpus hirtus
-Myrcia citrifolia
-Ocotea leucoxylon
-Olyra latifolia
-Oxalis frutescens
-Paspalum conjugatum
-Passiflora cyanea
-Passiflora suberosa
-Persea caerulea
-Plantago major
-Pleurothallis pluriracemosa
-Polygala paniculata
-Rapanea guianensis
-Rhynchosia minima
-Rhynchospora nervosa
-Rhynchospora pusilla
-Rhynchospora rugosa
-Roupala montana
-Sacoila lanceolata
-Sauvagesia erecta
-Scleria bracteata
-Scleria latifolia
-Senna fruticosa
-Sida acuta
-Solanum arboreum
-Solanum asperum
-Solanum brachyacanthum
-Solanum extensum
-Sporobolus indicus
-Stachytarpheta jamaicensis
-Stachytarpheta trinitensis
-Stylosanthes viscosa
-Styrax pallidus
-Symplocos suaveolens
-Utricularia alpina
-Vaccinium latifolium
-Zornia diphylla
+nombre_original,estados,alt_min,alt_max,notas
+Justicia secunda,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 154"
+Ilex sideroxyloides,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 154"
+Anthurium hookeri,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 154"
+Euterpe karsteniana,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 154"
+Ditassa subulata,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 154"
+Ageratum conizoides,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 154"
+Baccharis trinervis,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 154"
+Bidens pilosa,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 154"
+Calea solidaginea,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 154"
+Conyza bonariensis,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 154"
+Eclipta alba,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 154"
+Emilia fosbergii,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 154"
+Erechtites hieracifolia,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 154"
+Eupatorium ballotaefolium,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 154"
+Mikania johnstonii,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 154"
+Neurolaena lobata,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 154"
+Vernonia cinerea,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 154"
+Wedelia calycina,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 154"
+Wedelia fruticosa,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 154"
+Wulffia baccata,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 154"
+Tabebuia chrysantha,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 154"
+Cordia curassavica,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 154"
+Cordia polycephala,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 154"
+Tournefortia volubilis,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 154"
+Aechmea fendleri,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 154"
+Glomeropitcairnia erectiflora,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 154"
+Centropogon cornutus,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 154"
+Hippobroma longiflora,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 155"
+Maytenus karstenii,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 155"
+Lycania membranosa,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 155"
+Cyperus surinamensis,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 155"
+Eleocharis caribaea,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 155"
+Fibristylis complanata,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 155"
+Fibristylis spathacea,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 155"
+Rhynchospora nervosa,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 155"
+Rhynchospora pusilla,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 155"
+Rhynchospora rugosa,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 155"
+Scleria bracteata,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 155"
+Scleria latifolia,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 155"
+Vaccinium latifolium,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 155"
+Erytroxilum densum,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 155"
+Chamaesyce thymifolia,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 155"
+Chamaesyce lasiocarpa,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 155"
+Chamaesyce dioica,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 155"
+Croton hircinus,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 155"
+Margaritaria nobilis,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 155"
+Canavalia dictiota,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 155"
+Cassia chamaecrista,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 155"
+Desmanthus virgatus,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 155"
+Desmodium axilare,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 155"
+Inga macrantha,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 155"
+Mimosa pudica,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 155"
+Rhynchosia minima,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 155"
+Senna fruticosa,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 155"
+Stylosanthes viscosa,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 155"
+Zornia diphylla,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 155"
+Coutobea spicata,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 155"
+Enicostema verticilatum,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 155"
+Clusia alata,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 155"
+Clusia minor,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 156"
+Ocotea leucoxilum,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 156"
+Persea caerulea,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 156"
+Utricularia alpina,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 156"
+Cuphea denticulata,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 156"
+Heteropteris laurifolia,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 156"
+Sida acuta,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 156"
+Caracasia tremadena,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 156"
+Blakea monticola,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 156"
+Clidemia urceolata,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 156"
+Miconia minutiflora,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 156"
+Rapanea guianensis,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 156"
+Blepharocalix eggersii,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 156"
+Myrcia citrifolia,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 156"
+Guapira olfersioana,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 156"
+Guapira pacurero,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 156"
+Sauvagesia erecta,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 156"
+Ludwigia octovalvis,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 156"
+Epidendrum elongatum,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 156"
+Epidendrum johnstonii,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 156"
+Epidendrum nocturnum,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 156"
+Erythrodes venezuelana,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 156"
+Habenaria monorrhiza,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 156"
+Maxillaria melina,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 156"
+Pleurothallis pluriracemosa,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 156"
+Sacoila lanceolata,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 156"
+Oxalis frutescens,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 156"
+Passiflora cyanea,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 157"
+Passiflora suberosa,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 157"
+Plantago major,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 157"
+Andropogon leucostachyus,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 157"
+Axonopus affinis,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 157"
+Ichnanthus nemorosus,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 157"
+Lasiacis divaricata,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 157"
+Olyra latifolia,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 157"
+Paspalum conjugatum,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 157"
+Sporolobus indicus,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 157"
+Polygala paniculata,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 157"
+Roupala montana,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 157"
+Borreria ocimoides,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 157"
+Diodia apiculata,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 157"
+Guettarda scabra,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 157"
+Hillia parasitica,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 157"
+Machaonia ottonis,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 157"
+Mitracarpus hirtus,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 157"
+Cestrum megalophylum,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 157"
+Solanum arboreum,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 157"
+Solanum asperum,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 157"
+Solanum brachyacanthum,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 157"
+Solanum extensum,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 157"
+Melochia caracasana,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 157"
+Melochia tomentosa,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 157"
+Styrax pallidus,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 157"
+Symplocos suaveolens,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 157"
+Daphnopsis americana,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 157"
+Lantana camara var. moritziana,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 157"
+Stachytarpheta jamaicensis,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 157"
+Stachytarpheta trinitensis,,,,"Xena de Enrech et al. 1998, Appendix 1, p. 157"

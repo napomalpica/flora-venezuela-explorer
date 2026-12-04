@@ -15,7 +15,7 @@ Para cada nombre que el resolutor de build_web_data.py no cruza (el mismo que us
 compilar_regionales.py):
   1. candidatos: nombres de la WCVP a <= 2 letras del binomio impreso (sin espacios ni guiones),
      con la misma inicial del género; un epíteto con 2 letras de diferencia exige >= 7 letras;
-  2. familia de la obra: la de la transcripción («Nombre Autor (Familia)») o el último
+  2. familia de la obra: la de la transcripción (columna `familia` o «Nombre Autor (Familia)») o el último
      encabezado de familia que precede al nombre en el PDF de la obra (en la página que da la
      nota de la fila, «p. N», si se conoce; si no, en todas sus apariciones, que deben coincidir);
   3. el candidato vale si su familia en la WCVP es la de la obra, la que el Nuevo Catálogo da a su
@@ -186,15 +186,16 @@ class TextoObra:
 
 
 def familias_transcripcion(id_obra: str) -> dict:
-    """{binomio impreso: familia} de las transcripciones con «Nombre Autor (Familia)»."""
+    """{binomio impreso: familia} de las transcripciones: columna `familia` o «Nombre Autor (Familia)»."""
     out = {}
     for f in TRANS.glob(f"{id_obra}*.csv"):
         with f.open(encoding="utf-8") as fh:
             for r in csv.DictReader(l for l in fh if not l.startswith("#")):
-                t = r.get("taxon_impreso") or ""
+                t = (r.get("taxon_impreso") or "").lstrip("*")
                 m = re.search(r"\(([A-Z][a-z]+(?:aceae|ae))\)\s*$", t)
-                if m:
-                    out[" ".join(binomio_impreso(t))] = norm_familia(m.group(1))
+                fam = (r.get("familia") or "").strip() or (m.group(1) if m else "")
+                if fam:
+                    out[" ".join(binomio_impreso(t))] = norm_familia(fam)
     return out
 
 
