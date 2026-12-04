@@ -257,16 +257,14 @@ def excel(grupos, claves, recibido, aparte):
         for fila in ws.iter_rows(min_row=2):
             for c in fila:
                 c.alignment = Alignment(wrap_text=True, vertical="top")
-                if isinstance(c.value, str) and c.value.startswith("https://doi.org/") and "
-" not in c.value:
+                if isinstance(c.value, str) and c.value.startswith("https://doi.org/") and "\n" not in c.value:
                     c.hyperlink = c.value
                     c.font = Font(color="0563C1", underline="single")
         ws.freeze_panes = "A2"
         ws.auto_filter.ref = ws.dimensions
 
     def doi_de(v):  # varios artículos en el mismo número → todos sus DOI, uno por línea
-        return "
-".join(dict.fromkeys("https://doi.org/" + r["doi"] for r in v if r["doi"]))
+        return "\n".join(dict.fromkeys("https://doi.org/" + r["doi"] for r in v if r["doi"]))
 
     ws = wb.active
     ws.title = "Faltan"
