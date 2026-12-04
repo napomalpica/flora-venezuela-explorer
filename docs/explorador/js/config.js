@@ -283,7 +283,7 @@ export const EVIDENCE = [
   {
     marcada: true, key: "pro", short: "Protólogo", label: "Publicación original de la especie (protólogo) o literatura taxonómica",
     color: "#7a5195", method: "Localidad del ejemplar tipo y del material que cita la obra, leída en la publicación con su página",
-    desc: "El estado es el de la localidad del ejemplar tipo, o de otros ejemplares que la publicación cita (paratipos, material examinado), en la obra donde se describió la especie o en una revisión taxonómica. Cada dato se leyó en la obra (Biodiversity Heritage Library, Plazi o la revista) y se guarda con su cita y su página (data-curacion/protologos_ubicacion.csv). Se usa para especies sin ubicación en las demás fuentes, empezando por las endémicas.",
+    desc: "El estado es el de la localidad del ejemplar tipo, o de otros ejemplares que la publicación cita (paratipos, material examinado), en la obra donde se describió la especie o en una revisión taxonómica. Cada dato se leyó en la obra (Biodiversity Heritage Library, Plazi o la revista) y se guarda con su cita y su página (data-curacion/protologos_ubicacion.csv). Empezó por las especies sin ubicación en las demás fuentes (las endémicas primero) y se amplía a las claves y revisiones que documentan la especie en otros estados (p. ej. la clave de las Orchidaceae de Sucre, Leopardi & Cumana 2009).",
     scopes: ["estado", "custom"], stateList: true, presence: "area",
   },
   {
