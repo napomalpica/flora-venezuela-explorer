@@ -543,21 +543,23 @@ export const SYN_STATUS_ES = {
 };
 export const synStatus = (st) => SYN_STATUS_ES[st] || st;
 
-// Avisos de respaldo florístico para especies sin registro en POWO ni en bibliografía venezolana
-// (niveles 4 y 5 generados por scripts/auditar_respaldo_especies.py → data/respaldo.json).
+// Avisos de respaldo de la presencia en Venezuela (scripts/auditar_respaldo_especies.py → data/respaldo.json).
+// Solo los niveles 3 y 4: POWO no registra la especie en Venezuela y ninguna obra venezolana del portal
+// la cita; figura solo por ejemplares de herbario insuficientes (3) o de una especie que la WCVP no da
+// como nativa en la región neotropical (4). El nivel 2 (documentada fuera de POWO) no lleva aviso.
 export const RESPALDO_AVISOS = {
-  4: {
+  3: {
     short: "Por confirmar",
     pill: "Presencia en Venezuela por confirmar",
     cls: "pill-warn",
     alertCls: "respaldo-warn",
-    title: "POWO no registra esta especie en Venezuela y ninguna obra venezolana del portal la cita; figura solo por registros de herbario con respaldo limitado.",
+    title: "POWO no registra esta especie en Venezuela y ninguna obra venezolana del portal la cita; figura solo por ejemplares de herbario insuficientes.",
   },
-  5: {
-    short: "Muy dudosa",
-    pill: "Presencia muy dudosa · fuera de América",
+  4: {
+    short: "Fuera de su área",
+    pill: "Fuera de su área conocida",
     cls: "pill-doubt",
     alertCls: "respaldo-doubt",
-    title: "POWO no registra esta especie en América Latina ni el Caribe y ninguna obra venezolana del portal la cita; podría tratarse de una determinación errónea o un error de etiqueta.",
+    title: "La WCVP no la registra como nativa en la región neotropical (Sudamérica, Centroamérica, Caribe y México) y ninguna obra venezolana del portal la cita; conviene revisar el ejemplar.",
   },
 };

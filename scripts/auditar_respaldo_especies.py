@@ -10,14 +10,25 @@ ejemplares de GBIF/PteridoPortal (`data-fuentes/adicionales/` +
 `data-curacion/auditoria_taxonomia.csv`) y las claves `gbifID` originales de
 `data-fuentes/gbif_venezuela.zip`.
 
-Clasifica las 19.459 especies en una escala realista de 5 niveles (de mayor a
-menor respaldo florístico, definida en `NIVELES_RESPALDO`), sin eliminar especies
-ni alterar parámetros del pipeline.
+Clasifica cada especie en una escala de 4 niveles de respaldo de su presencia en
+Venezuela (definida en `NIVELES_RESPALDO`), sin eliminar especies ni alterar
+parámetros del pipeline:
+  1. Reconocida por POWO (nativa o introducida en VEN/VNA).
+  2. Documentada en Venezuela, fuera de POWO: por una obra venezolana y/o por
+     ejemplares de herbario suficientes (columna `documentacion`: obra, herbario
+     u obra y herbario). Un ejemplar es evidencia primaria y las obras se basan
+     en ejemplares: por eso van en el mismo nivel.
+  3. Por confirmar.
+  4. Fuera de su área conocida (la WCVP no la da nativa en la región neotropical).
+Las fuentes siguen por separado en sus columnas: el nivel es un resumen.
 
 Genera:
-  - `data-curacion/auditoria_respaldo_especies.csv`
-  - `docs/explorador/data/respaldo.json` (sellado con `flora_hash`, solo niveles 4 y 5)
+  - `data-curacion/auditoria_respaldo_especies.csv` (conserva `decision` y
+    `nota_revision` del autor al regenerarse, por `powo_id`)
+  - `docs/explorador/data/respaldo.json` (sellado con `flora_hash`, solo niveles 3 y 4)
   - Informe reproducible en la salida estándar.
+
+Se ejecuta en los flujos de `actualizar_portal.py`, tras `build_explorador_data.py`.
 
 Uso:
   python scripts/auditar_respaldo_especies.py
@@ -34,7 +45,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import flora_hash as fh_mod  # noqa: E402
-from territorio import AREAS_VENEZUELA, FLAG_DUDOSA  # noqa: E402
+from territorio import AREAS_VENEZUELA, FLAG_DUDOSA, PAISES_VECINOS, areas_neotropicales  # noqa: E402
 
 try:
     csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
@@ -55,67 +66,46 @@ GBIF_ZIP = ROOT / "data-fuentes" / "gbif_venezuela.zip"
 OUT_CSV = ROOT / "data-curacion" / "auditoria_respaldo_especies.csv"
 OUT_WEB_JSON = ROOT / "docs" / "explorador" / "data" / "respaldo.json"
 
-# Países y territorios vecinos a Venezuela en el esquema TDWG nivel 3
-PAISES_VECINOS_TDWG = frozenset({"CLM", "GUY", "BZN", "TRT", "SUR", "FRG"})
-
-# América Latina y el Caribe en el esquema TDWG nivel 3 (para distinguir errores de otro continente)
-NEOTROP_TDWG = frozenset({
-    "CLM", "GUY", "BZN", "TRT", "SUR", "FRG", "VEN", "VNA",
-    "ECU", "PER", "BOL", "BZC", "BZE", "BZL", "BZS", "PAR", "URU",
-    "AGE", "AGW", "AGS", "CLC", "CLN", "CLS",
-    "PAN", "COS", "NIC", "HON", "ELS", "GUA", "BLZ",
-    "MXT", "MXS", "MXG", "MXC", "MXE", "MXN",
-    "CUB", "JAM", "HAI", "DOM", "PUE", "LEE", "WIN", "BAH", "NLA", "ARU", "CAY", "SWC", "TCI",
-})
+MIN_EJEMPLARES_HERBARIO = 2   # mismo umbral que MIN_EJEMPLARES_GBIF (altitud de respaldo)
+MIN_GPS_HERBARIO = 1
 
 CLAVES_ALTITUD = frozenset({"catAlt", "altRef"})
 CLAVES_NO_PRESENCIA_ESTADO = frozenset({"catQ", "proQ", "res"})
 FLAG_EXTINTO = 1
 MAX_GBIF_IDS_POR_FILA = 200
 
-# Escala realista de 5 niveles (única fuente de verdad, evaluada en orden de prioridad)
+# Escala de 4 niveles (única fuente de verdad, evaluada en orden de prioridad)
 NIVELES_RESPALDO = [
     {
         "num": 1,
-        "codigo": "1_Confirmada_POWO",
-        "nombre": "Confirmada por POWO",
-        "descripcion": "WCVP/POWO la registra como nativa (VEN/VNA sin duda) o introducida en Venezuela.",
+        "nombre": "Reconocida por POWO",
+        "descripcion": "WCVP/POWO la registra como nativa (VEN/VNA, sin marca de duda) o introducida en Venezuela.",
         "regla": lambda c: c["powo_nativa_ven"] or c["powo_introducida_ven"],
     },
     {
         "num": 2,
-        "codigo": "2_Respaldada_biblio_VE",
-        "nombre": "Respaldada por bibliografía venezolana",
-        "descripcion": "Sin POWO en Venezuela, pero citada en alguna obra venezolana (Catálogo 2008, obras regionales, protólogos o Libros Rojos).",
-        "regla": lambda c: c["en_biblio_venezolana"],
+        "nombre": "Documentada en Venezuela, fuera de POWO",
+        "descripcion": (
+            "POWO no la registra en Venezuela, pero la documenta una obra venezolana (Catálogo 2008, "
+            "obras regionales, protólogos, Libros Rojos) o el herbario (silvestre con "
+            f">= {MIN_EJEMPLARES_HERBARIO} ejemplares, >= {MIN_GPS_HERBARIO} punto GPS válido y nativa en un país vecino)."
+        ),
+        "regla": lambda c: bool(c["documentacion"]),
     },
     {
         "num": 3,
-        "codigo": "3_Solo_herbario_plausible",
-        "nombre": "Solo herbario, plausible",
-        "descripcion": "Sin POWO ni obra venezolana; silvestre con >= 2 ejemplares, >= 1 punto GPS válido y nativa en país vecino.",
-        "regla": lambda c: (
-            c["bio_idx"] != 3
-            and c["n_ejemplares_total"] >= 2
-            and c["puntos_gps_validos"] >= 1
-            and c["nativa_pais_vecino"]
-        ),
+        "nombre": "Presencia por confirmar",
+        "descripcion": "Solo ejemplares de herbario insuficientes (1 ejemplar, sin GPS válido, no nativa en un país vecino, o cultivada solo según GBIF).",
+        "regla": lambda c: not (c["bio_idx"] != 3 and c["fuera_region"]),
     },
     {
         "num": 4,
-        "codigo": "4_Por_confirmar",
-        "nombre": "Presencia por confirmar",
-        "descripcion": "Sin POWO ni obra venezolana; solo herbario en América/sin área (1 ejemplar, sin GPS válido, sin país vecino o cultivada GBIF).",
-        "regla": lambda c: not (c["bio_idx"] != 3 and c["fuera_de_america"]),
-    },
-    {
-        "num": 5,
-        "codigo": "5_Probable_error_fuera_America",
-        "nombre": "Probable error (fuera de América)",
-        "descripcion": "Sin POWO ni obra venezolana; silvestre cuya distribución nativa WCVP queda fuera de América Latina y el Caribe.",
-        "regla": lambda c: c["bio_idx"] != 3 and c["fuera_de_america"],
+        "nombre": "Fuera de su área conocida",
+        "descripcion": "Solo herbario, y la WCVP no la registra como nativa en la región neotropical (Sudamérica, Centroamérica, Caribe y México).",
+        "regla": lambda c: c["bio_idx"] != 3 and c["fuera_region"],
     },
 ]
+NIVELES_AVISO = (3, 4)   # los que la web marca (config.js → RESPALDO_AVISOS)
 
 
 def clasificar_nivel(ctx: dict) -> dict:
@@ -284,17 +274,18 @@ def construir_motivo(ctx: dict, nivel_num: int, detalle_biblio: list[str]) -> st
     if nivel_num == 1:
         return "POWO nativa en Venezuela" if ctx["powo_nativa_ven"] else "POWO introducida en Venezuela"
     if nivel_num == 2:
-        return "; ".join(detalle_biblio)
-    if nivel_num == 3:
-        return f"{ctx['n_ejemplares_total']} ej., {ctx['puntos_gps_validos']} GPS, nativa en país vecino"
-    if nivel_num == 5:
-        return f"fuera de América en WCVP; {ctx['n_ejemplares_total']} ej., {ctx['puntos_gps_validos']} GPS"
+        partes = list(detalle_biblio)
+        if ctx["herbario_suficiente"]:
+            partes.append(f"herbario: {ctx['n_ejemplares_total']} ej., {ctx['puntos_gps_validos']} GPS, nativa en país vecino")
+        return "; ".join(partes)
+    if nivel_num == 4:
+        return f"no nativa en la región neotropical según la WCVP; {ctx['n_ejemplares_total']} ej., {ctx['puntos_gps_validos']} GPS"
     if ctx["bio_idx"] == 3:
         return "cultivada solo por GBIF (sin cita en obras venezolanas)"
     razones = []
-    if ctx["n_ejemplares_total"] < 2:
+    if ctx["n_ejemplares_total"] < MIN_EJEMPLARES_HERBARIO:
         razones.append(f"solo {ctx['n_ejemplares_total']} ejemplar")
-    if ctx["puntos_gps_validos"] == 0:
+    if ctx["puntos_gps_validos"] < MIN_GPS_HERBARIO:
         razones.append("sin GPS válido")
     if not ctx["nativa_pais_vecino"]:
         razones.append("no nativa en país vecino" if ctx["n_areas_wcvp"] else "sin distribución nativa WCVP")
@@ -329,7 +320,24 @@ def imprimir_top_dudosas(titulo: str, lista: list[dict]) -> None:
         )
 
 
+def leer_decisiones_previas() -> dict[str, dict]:
+    """decision y nota_revision del autor en el CSV anterior, por powo_id (se conservan al regenerar)."""
+    if not OUT_CSV.exists():
+        return {}
+    previas = {}
+    with OUT_CSV.open(encoding="utf-8-sig", newline="") as fh:
+        for r in csv.DictReader(fh):
+            dec, nota = (r.get("decision") or "").strip(), (r.get("nota_revision") or "").strip()
+            if dec or nota:
+                previas[r["powo_id"]] = {"decision": dec, "nota_revision": nota, "nombre": r.get("nombre", "")}
+    return previas
+
+
 def main() -> None:
+    for req in (GBIF_HERB_CSV, PTERIDO_CSV, AUDITORIA_TAX_CSV):
+        if not req.exists():
+            sys.exit(f"[ERROR] Falta {req.relative_to(ROOT)} (se genera en el flujo «base»).")
+    decisiones_previas = leer_decisiones_previas()
     flora = json.loads(FLORA_JSON.read_text(encoding="utf-8"))
     wcvp = json.loads(WCVP_JSON.read_text(encoding="utf-8"))
     evidencia = json.loads(EVIDENCIA_JSON.read_text(encoding="utf-8"))
@@ -343,6 +351,7 @@ def main() -> None:
     bio_statuses = meta["bio_statuses"]
     fuentes_nombres = meta["fuentes"]
     areas_wcvp = wcvp["areas"]
+    region_neotropical = areas_neotropicales(areas_wcvp)
     lre_ids = {sid for ids in (eco_flora.get("libroRojo") or {}).values() for sid in ids}
 
     ev_meta = evidencia.get("meta") or {}
@@ -403,29 +412,37 @@ def main() -> None:
         ven_dict = w.get("ven") or {}
         powo_nativa_ven = bool(areas_conf & AREAS_VENEZUELA)
         powo_introducida_ven = (not powo_nativa_ven) and ("i" in ven_dict.values())
-        nativa_vecino = bool(areas_conf & PAISES_VECINOS_TDWG)
+        nativa_vecino = bool(areas_conf & PAISES_VECINOS)
         estado_wcvp_ven = "n" if powo_nativa_ven else ("i" if powo_introducida_ven else "")
-        en_neotropico = bool(areas_conf & NEOTROP_TDWG) if areas_conf else None
-        fuera_america = (en_neotropico is False)
+        en_neotropico = bool(areas_conf & region_neotropical) if areas_conf else None
+        fuera_region = (en_neotropico is False)
 
         if ven_dud:
             ven_dudosas_wcvp.append((nombre, pid, fuentes_txt, estatus, areas_txt))
 
         det_biblio = detalle_biblio_venezolana(srcs, e, lr_code, sp_id in lre_ids)
         en_biblio_ve = bool(det_biblio)
+        herbario_suficiente = (
+            bio_idx != 3
+            and n_gbif + n_pt >= MIN_EJEMPLARES_HERBARIO
+            and gps_validos >= MIN_GPS_HERBARIO
+            and nativa_vecino
+        )
+        documentacion = " y ".join(t for t, ok in (("obra", en_biblio_ve), ("herbario", herbario_suficiente)) if ok)
 
         ctx = {
             "nombre": nombre,
             "bio_idx": bio_idx,
             "powo_nativa_ven": powo_nativa_ven,
             "powo_introducida_ven": powo_introducida_ven,
-            "en_biblio_venezolana": en_biblio_ve,
+            "documentacion": documentacion,
+            "herbario_suficiente": herbario_suficiente,
             "tiene_evidencia_estado": tiene_ev_pres,
             "n_ejemplares_total": n_gbif + n_pt,
             "puntos_gps_validos": gps_validos,
             "nativa_pais_vecino": nativa_vecino,
             "n_areas_wcvp": len(areas_conf),
-            "fuera_de_america": fuera_america,
+            "fuera_region": fuera_region,
         }
         niv = clasificar_nivel(ctx)
         motivo = construir_motivo(ctx, niv["num"], det_biblio)
@@ -434,14 +451,14 @@ def main() -> None:
         if trunc:
             truncadas_excel[niv["num"]] += 1
 
-        if niv["num"] in (4, 5):
+        if niv["num"] in NIVELES_AVISO:
             web_avisos[sid] = {
                 "n": niv["num"],
                 "g": n_gbif,
                 "p": n_pt,
                 "gps": gps_validos,
                 "vec": 1 if nativa_vecino else 0,
-                "neo": 0 if fuera_america else (1 if en_neotropico else None),
+                "neo": 0 if fuera_region else (1 if en_neotropico else None),
                 "m": motivo,
             }
 
@@ -462,7 +479,7 @@ def main() -> None:
             "puntos_gps_pterido": gps_pt,
             "cols_estado": cols_estado,
             "tiene_evidencia_estado": tiene_ev_pres,
-            "en_biblio_venezolana": en_biblio_ve,
+            "documentacion": documentacion,
             "biblio_venezolana_detalle": "; ".join(det_biblio),
             "areas_nativas_wcvp": areas_txt,
             "n_areas_wcvp": len(areas_conf),
@@ -482,15 +499,18 @@ def main() -> None:
         "n_ejemplares_gbif", "n_ejemplares_pterido",
         "puntos_gps_validos", "puntos_gps_gbif", "puntos_gps_pterido",
         *[f"est_{k}" for k in claves_estado],
-        "tiene_evidencia_estado", "en_biblio_venezolana", "biblio_venezolana_detalle",
+        "tiene_evidencia_estado", "documentacion", "biblio_venezolana_detalle",
         "areas_nativas_wcvp", "nativa_en_pais_vecino", "en_neotropico_wcvp", "estado_wcvp_en_venezuela",
         "nivel_num", "nivel_respaldo", "motivo_respaldo",
         "gbif_occurrence_keys", "decision", "nota_revision",
     ]
+    pids_actuales = {r["powo_id"] for r in registros}
+    decisiones_huerfanas = {p: d for p, d in decisiones_previas.items() if p not in pids_actuales}
     with OUT_CSV.open("w", encoding="utf-8-sig", newline="") as fh:
         wtr = csv.DictWriter(fh, fieldnames=fieldnames)
         wtr.writeheader()
         for r in registros:
+            previa = decisiones_previas.get(r["powo_id"], {})
             wtr.writerow({
                 "nombre": r["nombre"],
                 "powo_id": r["powo_id"],
@@ -504,7 +524,7 @@ def main() -> None:
                 "puntos_gps_pterido": r["puntos_gps_pterido"],
                 **r["cols_estado"],
                 "tiene_evidencia_estado": "sí" if r["tiene_evidencia_estado"] else "no",
-                "en_biblio_venezolana": "sí" if r["en_biblio_venezolana"] else "no",
+                "documentacion": r["documentacion"],
                 "biblio_venezolana_detalle": r["biblio_venezolana_detalle"],
                 "areas_nativas_wcvp": r["areas_nativas_wcvp"],
                 "nativa_en_pais_vecino": r["nativa_en_pais_vecino"],
@@ -514,8 +534,8 @@ def main() -> None:
                 "nivel_respaldo": r["nivel_respaldo"],
                 "motivo_respaldo": r["motivo_respaldo"],
                 "gbif_occurrence_keys": r["gbif_occurrence_keys"],
-                "decision": "",
-                "nota_revision": "",
+                "decision": previa.get("decision", ""),
+                "nota_revision": previa.get("nota_revision", ""),
             })
 
     # Escribir derivado web sellado (solo niveles 4 y 5)
@@ -533,27 +553,39 @@ def main() -> None:
 
     # Informe reproducible
     print("=" * 78)
-    print("AUDITORÍA DE RESPALDO FLORÍSTICO (5 NIVELES REALISTAS)")
+    print(f"AUDITORÍA DE RESPALDO FLORÍSTICO ({len(NIVELES_RESPALDO)} NIVELES)")
     print("=" * 78)
     print(f"meta.flora_hash verificado: {hash_ok}")
-    print(f"CSV escrito : {OUT_CSV.relative_to(ROOT)} ({len(registros):,} filas)")
-    print(f"JSON escrito: {OUT_WEB_JSON.relative_to(ROOT)} ({len(web_avisos):,} especies con aviso)")
+    print(f"CSV escrito : {OUT_CSV.relative_to(ROOT)} ({len(registros):,} filas; "
+          f"{sum(1 for p in decisiones_previas if p in pids_actuales):,} decisiones del autor conservadas)")
+    if decisiones_huerfanas:
+        print(f"[AVISO] {len(decisiones_huerfanas)} decisiones del autor sin especie en flora.json (no se escriben):")
+        for p, d in sorted(decisiones_huerfanas.items()):
+            print(f"    * {d['nombre']} (powo={p}): {d['decision']} | {d['nota_revision']}")
+    print(f"JSON escrito: {OUT_WEB_JSON.relative_to(ROOT)} ({len(web_avisos):,} especies con aviso, niveles {NIVELES_AVISO})")
     print(f"gbif_occurrence_keys: {'cargadas de ' + GBIF_ZIP.name if zip_ok else 'NO disponible'}"
           f" | tope por celda={MAX_GBIF_IDS_POR_FILA} (truncadas: {dict(truncadas_excel) or 'ninguna'})")
     print(f"Ya excluidas por filtro neotropical vigente (gbif_excluidas_filtro_biogeo.csv): {excluidas_biogeo:,}")
     if sin_conteo_gbif or sin_conteo_pt:
         print(f"[AVISO] Sin conteo de ejemplares -> GBIF={len(sin_conteo_gbif)}, Pterido={len(sin_conteo_pt)}")
 
-    print("\n--- ESCALA DE 5 NIVELES (NIVELES_RESPALDO) ---")
+    print("\n--- ESCALA (NIVELES_RESPALDO) ---")
     for n in NIVELES_RESPALDO:
-        print(f"  {n['num']}. {n['nombre']:<40s} : {por_nivel[n['num']]:>6,}  ({n['descripcion']})")
+        print(f"  {n['num']}. {n['nombre']:<42s} : {por_nivel[n['num']]:>6,}  ({n['descripcion']})")
+    por_doc = Counter(r["documentacion"] for r in registros if r["nivel_num"] == 2)
+    for doc, cnt in sorted(por_doc.items()):
+        print(f"       nivel 2, documentada por {doc:<16s}: {cnt:>6,}")
 
+    # Control independiente: el nivel 1 «nativa» debe coincidir con la fuente WCVP de flora.json (campo 20)
+    n_src_wcvp = sum(1 for s in spp if 1 in s[20])
     n_powo_nat = sum(1 for r in registros if r["nivel_num"] == 1 and r["estado_wcvp_en_venezuela"] == "n")
     n_powo_int = sum(1 for r in registros if r["nivel_num"] == 1 and r["estado_wcvp_en_venezuela"] == "i")
+    suma = sum(por_nivel.values())
     print("\n--- COMPROBACIÓN DE TOTALES ---")
     print(f"  Total especies flora.json : {len(spp):,}")
-    print(f"  Suma de los 5 niveles     : {sum(por_nivel.values()):,} ({'OK' if sum(por_nivel.values()) == len(spp) == 19459 else 'DIFIERE'})")
-    print(f"  Nivel 1 POWO              : {por_nivel[1]:,} (nativas VEN/VNA = {n_powo_nat:,} [{'OK = 16.397' if n_powo_nat == 16397 else 'DIFIERE'}], introducidas = {n_powo_int:,})")
+    print(f"  Suma de los niveles       : {suma:,} ({'OK' if suma == len(spp) else 'DIFIERE'})")
+    print(f"  Nivel 1 POWO              : {por_nivel[1]:,} (nativas VEN/VNA = {n_powo_nat:,}; "
+          f"fuente WCVP en flora.json = {n_src_wcvp:,} [{'OK' if n_powo_nat == n_src_wcvp else 'DIFIERE'}]; introducidas = {n_powo_int:,})")
     print(f"  Nota VEN/VNA dudosa (flag=2 en wcvp.json): {len(ven_dudosas_wcvp)}")
     for nom, pid, fnt, est, ar in ven_dudosas_wcvp:
         print(f"    * {nom} (powo={pid}) | {est} | {fnt} | areas=[{ar}]")
@@ -561,18 +593,16 @@ def main() -> None:
     print("\n--- RECUENTO POR NIVEL x ESTATUS x ¿TIENE ESTADO? ---")
     por_ne = Counter((r["nivel_num"], r["nivel_respaldo"], r["estatus"], "con estado" if r["tiene_evidencia_estado"] else "sin estado") for r in registros)
     for (num, nom, est, ev_txt), cnt in sorted(por_ne.items()):
-        print(f"  {num}. {nom:<38s} | {est:<35s} | {ev_txt:<10s} : {cnt:>6,}")
+        print(f"  {num}. {nom:<40s} | {est:<35s} | {ev_txt:<10s} : {cnt:>6,}")
 
     print("\n--- RECUENTO POR NIVEL x COMBINACIÓN DE FUENTES ---")
     por_nf = Counter((r["nivel_num"], r["fuentes_cortas"]) for r in registros)
     for (num, fnt), cnt in sorted(por_nf.items(), key=lambda x: (x[0][0], -x[1], x[0][1])):
         print(f"  Nivel {num} | {fnt:<30s} : {cnt:>6,}")
 
-    n4 = [r for r in registros if r["nivel_num"] == 4]
-    n5 = [r for r in registros if r["nivel_num"] == 5]
-    imprimir_top_dudosas("Nivel 5: Probable error (fuera de América en WCVP)", n5)
-    imprimir_top_dudosas("Nivel 4: Presencia en Venezuela por confirmar", n4)
-
+    for n in sorted(NIVELES_AVISO, reverse=True):
+        nombre = next(x["nombre"] for x in NIVELES_RESPALDO if x["num"] == n)
+        imprimir_top_dudosas(f"Nivel {n}: {nombre}", [r for r in registros if r["nivel_num"] == n])
 
 if __name__ == "__main__":
     main()

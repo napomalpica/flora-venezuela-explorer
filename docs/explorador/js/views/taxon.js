@@ -252,9 +252,9 @@ function respaldoNotice(R, AV, W) {
   ].filter(Boolean).join(" y ");
   const gpsTxt = R.gps ? `${fmt(R.gps)} punto${R.gps === 1 ? "" : "s"} GPS válido${R.gps === 1 ? "" : "s"}` : "sin coordenadas GPS válidas";
   const geoTxt = W?.geo ? ` Según la WCVP, su distribución conocida es: ${esc(W.geo)}.` : "";
-  const extra = R.n === 5
-    ? "La WCVP no la registra como nativa en América Latina ni el Caribe, por lo que es muy probable que se trate de una determinación errónea o un error de etiqueta."
-    : "Conviene revisar los ejemplares originales antes de dar por confirmada su presencia natural en Venezuela.";
+  const extra = R.n === 4
+    ? "La WCVP no la registra como nativa en la región neotropical (Sudamérica, Centroamérica, Caribe y México): puede ser una determinación errónea, un error de etiqueta o una planta introducida que la WCVP no recoge. Conviene revisar el ejemplar."
+    : "Conviene revisar los ejemplares originales antes de dar por confirmada su presencia en Venezuela.";
   return `<div class="respaldo-box ${AV.alertCls}"><strong>${esc(AV.pill)}.</strong> POWO/WCVP no registra esta especie en Venezuela y ninguna obra venezolana del portal la cita; figura únicamente por ${fnt || "registros de herbario"} (${gpsTxt}; ${esc(R.m)}).${geoTxt} ${extra}</div>`;
 }
 
