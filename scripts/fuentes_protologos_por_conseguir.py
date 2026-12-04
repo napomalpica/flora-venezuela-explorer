@@ -54,7 +54,6 @@ LEIDAS_SIN_ESTADO = {
     "Myrcia gollmeriana": "Linnaea 29: 221 (IA mobot31753002428578): «ad Galipán prope Caracas»; ¿Distrito Capital o Miranda?",
     "Vallesia hypoglauca": "J. Bot. 8: 375 (IA journalofbotanyb08trim): el artículo trata plantas de Caracas, pero la entrada no nombra la localidad",
     "Oncidium heterosepalum": "Linnaea 22: 850 (IA): la variedad no tiene localidad propia",
-    "Metastelma suaveolens": "Linnaea 26: 667 (IA): localidad ilegible en el OCR («ad Gmareyma»); hace falta ver la imagen",
     "Thelypteris praetervisa": "Linnaea 36: 111 (IA): «Venezuela (Fendler n. 371)», sin estado",
     "Masdevallia cracens": "Harvard Pap. Bot. 16(2): 317 (PDF del autor): tipo «without collection data», comprado a un colector cerca de Caracas y florecido en cultivo",
     "Scaphosepalum rinkei": "Harvard Pap. Bot. 16(2): 348 (PDF del autor): tipo de Venezuela «without collection data», de cultivo",
@@ -67,6 +66,7 @@ DUDOSAS = {
     "Stemona hirtella": "IPNI: tipo de Vietnam (Ninh Binh)",
     "Catasetum charlesworthii": "IPNI: tipo de Perú",
     "Asplenium caripense": "IPNI: tipo de Colombia",
+    "Boehmeria spicigera": "Syst. Veg. 3: 845 (IA mobot31753000802865, imagen): «Ad fl. Magdalen. Bertero»; el tipo es del río Magdalena (Colombia)",
     "Cynanchum acuminatum": "El tratamiento de Plazi hallado era un homónimo (Italia); falta el protólogo correcto",
 }
 # Fuentes abiertas en principio que no se pudieron leer de forma automática (motivo comprobado).

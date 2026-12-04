@@ -1,7 +1,7 @@
 # Fuentes por conseguir: protólogos de las endémicas sin ubicación
 
 Generado por `scripts/fuentes_protologos_por_conseguir.py` desde `data-curacion/ubicacion_endemicas_pendientes.csv`.
-168 especies en 139 publicaciones. El DOI solo figura si Crossref coincide en volumen y página (o el título nombra la especie); si no hay DOI, se da la referencia completa de IPNI/WCVP.
+163 especies en 135 publicaciones. El DOI solo figura si Crossref coincide en volumen y página (o el título nombra la especie); si no hay DOI, se da la referencia completa de IPNI/WCVP.
 La misma lista, en tabla: `data-curacion/fuentes_protologos_por_conseguir.csv`.
 
 ## De pago (suscripción)
@@ -355,10 +355,6 @@ La misma lista, en tabla: `data-curacion/fuentes_protologos_por_conseguir.csv`.
 - *Lachnostoma bricenoi*: Pittieria 44: 16. 2020 [epublished]
 - *Lachnostoma costanense*: Pittieria 44: 19. 2020 [epublished]
 
-### Syst. Veg., ed. 16 3 (1826)
-- *Boehmeria spicigera*: Syst. Veg., ed. 16 [Sprengel] 3: 845. 1826 [Jan-Mar 1826]
-- *Pseudognaphalium dichotomum* (publicada como *Gnaphalium dichotomum Willd. ex Roem. & Spreng.*): Syst. Veg., ed. 16 [Sprengel] 3: 473. 1826 [Jan-Mar 1826]
-
 ### Abh. Königl. Akad. Wiss. Berlin 1854 (1855)
 - *Begonia wageneriana* (publicada como *Moschkowitzia wageneriana Klotzsch*): Abh. Königl. Akad. Wiss. Berlin 1854: 197. 1855
 
@@ -425,12 +421,6 @@ La misma lista, en tabla: `data-curacion/fuentes_protologos_por_conseguir.csv`.
 ### Monogr. Syst. Bot. Missouri Bot. Gard. 76 (1999) — volumen no escaneado en Internet Archive o lámina sin OCR
 - *Pleurothallis tenebrosa*: Monogr. Syst. Bot. Missouri Bot. Gard. 76: 25 (-26; fig. 35). 1999 [Nov 1999] Alt. title: Icon. Pleurothallidinarium XVIII
 
-### Nov. Gen. Sp. 2 (1818)
-- *Salvia glabrata*: Nov. Gen. Sp. [H.B.K.] 2: 299. 1818
-
-### Nov. Gen. Sp. iii. 366 (1819)
-- *Palicourea costata*: Nov. Gen. Sp. [H.B.K.] iii. 366.
-
 ### Orchid. Linden. 22. 1846 (1846) — la p. 22 falta en el escaneo de Internet Archive
 - *Maxillaria sanguinolenta* (publicada como *Ornithidium sanguinolentum Lindl.*): Orchid. Linden. 22. 1846 [Nov-Dec 1846]
 
@@ -442,9 +432,6 @@ La misma lista, en tabla: `data-curacion/fuentes_protologos_por_conseguir.csv`.
 
 ### Proc. Soc. Amer. Florists 83. 1892 (1892)
 - *Cattleya × gravesiana*: Proc. Soc. Amer. Florists 83. 1892
-
-### Prodr. 16(1) (1869)
-- *Piper funckii*: Prodr. 16(1): 310. 1869 [mid Nov 1869]
 
 ### Repert. Spec. Nov. Regni Veg. 35 (1934) — volumen no localizado en Internet Archive
 - *Iresine laurifolia*: Repert. Spec. Nov. Regni Veg. 35: 321. 1934
@@ -463,6 +450,7 @@ La misma lista, en tabla: `data-curacion/fuentes_protologos_por_conseguir.csv`.
 - *Anthurium angustatum*: Kunth, Nov. Gen. Sp. 1: 77 (IA novageneraetspe1bonp): entre el río Mataveni y la roca de Aricagua; el Mataveni está en Colombia
 - *Asplenium caripense*: IPNI: tipo de Colombia
 - *Asplundia hookeri*: Revis. Gen. Pl. 2: 738 (PDF del autor): Kuntze solo cita el ejemplar «im herb. Kew, angeblich type zu Bot. Mag. t. 2950», sin localidad
+- *Boehmeria spicigera*: Syst. Veg. 3: 845 (IA mobot31753000802865, imagen): «Ad fl. Magdalen. Bertero»; el tipo es del río Magdalena (Colombia)
 - *Bomarea lopezii*: IPNI: tipo de Trujillo, Perú (Lomas de Virú); ¿error de la WCVP al darla como endémica de Venezuela?
 - *Catasetum charlesworthii*: IPNI: tipo de Perú
 - *Cynanchum acuminatum*: El tratamiento de Plazi hallado era un homónimo (Italia); falta el protólogo correcto
@@ -470,7 +458,6 @@ La misma lista, en tabla: `data-curacion/fuentes_protologos_por_conseguir.csv`.
 - *Lepanthes uncinata*: Harvard Pap. Bot. 17(2): 352 (PDF del autor): tipo «without collection data», comprado a un vivero de Alemania
 - *Lisianthius spathulatus*: Kunth, Nov. Gen. Sp. 3 (IA novageneraetspe3bonp): isla de Pararuma, en el Orinoco; ¿Bolívar o Amazonas?
 - *Masdevallia cracens*: Harvard Pap. Bot. 16(2): 317 (PDF del autor): tipo «without collection data», comprado a un colector cerca de Caracas y florecido en cultivo
-- *Metastelma suaveolens*: Linnaea 26: 667 (IA): localidad ilegible en el OCR («ad Gmareyma»); hace falta ver la imagen
 - *Microchilus brachyrrhynchus*: Xenia Orchid. 2: 184 (IA mobot31753002072210): «Fendler in Venezuela», sin estado
 - *Microchilus hyphaematicus*: Xenia Orchid. 2: 184 (IA mobot31753002072210): «Fendler in Venezuela», sin estado
 - *Myrcia gollmeriana*: Linnaea 29: 221 (IA mobot31753002428578): «ad Galipán prope Caracas»; ¿Distrito Capital o Miranda?
