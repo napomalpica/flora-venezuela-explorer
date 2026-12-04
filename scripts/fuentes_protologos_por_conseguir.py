@@ -58,6 +58,8 @@ LEIDAS_SIN_ESTADO = {
     "Masdevallia cracens": "Harvard Pap. Bot. 16(2): 317 (PDF del autor): tipo «without collection data», comprado a un colector cerca de Caracas y florecido en cultivo",
     "Scaphosepalum rinkei": "Harvard Pap. Bot. 16(2): 348 (PDF del autor): tipo de Venezuela «without collection data», de cultivo",
     "Lepanthes uncinata": "Harvard Pap. Bot. 17(2): 352 (PDF del autor): tipo «without collection data», comprado a un vivero de Alemania",
+    "Amalophyllon roezlii": "Gartenflora 26: 67, t. 896 (IA gartenflorazeit261877berl): planta de cultivo de semillas que Roezl envió «aus den Gebirgen Venezuela's», sin localidad",
+    "Catasetum decipiens": "Lindenia 3, t. 144 (IA LindeniaIIILind): «Patria: Venezuela», planta en flor en L'Horticulture Internationale (Bruselas), sin localidad",
     "Asplundia hookeri": "Revis. Gen. Pl. 2: 738 (PDF del autor): Kuntze solo cita el ejemplar «im herb. Kew, angeblich type zu Bot. Mag. t. 2950», sin localidad",
 }
 # Discrepancia entre IPNI y la WCVP sobre el país del tipo: se revisan antes de buscar la obra.

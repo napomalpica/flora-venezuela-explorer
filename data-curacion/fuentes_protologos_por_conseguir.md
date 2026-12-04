@@ -1,7 +1,7 @@
 # Fuentes por conseguir: protólogos de las endémicas sin ubicación
 
 Generado por `scripts/fuentes_protologos_por_conseguir.py` desde `data-curacion/ubicacion_endemicas_pendientes.csv`.
-163 especies en 135 publicaciones. El DOI solo figura si Crossref coincide en volumen y página (o el título nombra la especie); si no hay DOI, se da la referencia completa de IPNI/WCVP.
+160 especies en 132 publicaciones. El DOI solo figura si Crossref coincide en volumen y página (o el título nombra la especie); si no hay DOI, se da la referencia completa de IPNI/WCVP.
 La misma lista, en tabla: `data-curacion/fuentes_protologos_por_conseguir.csv`.
 
 ## De pago (suscripción)
@@ -364,9 +364,6 @@ La misma lista, en tabla: `data-curacion/fuentes_protologos_por_conseguir.csv`.
 ### Acta Bot. Venez. 2 (1966) — los números de 1966–1968 no están en línea en abierto
 - *Ixora venezuelica*: Acta Bot. Venez. 2: 76. 1966
 
-### Bot. Mag. 76: t. 4552. 1850 (1850)
-- *Paradrymonia glabra* (publicada como *Centrosolenia glabra Benth.*): Bot. Mag. 76: t. 4552. 1850
-
 ### Candollea 63(2) (2008)
 - *Machaerium meridanum*: Candollea 63(2): 170 (-173; fig. 1, map). 2008 [Dec 2008]
 
@@ -375,9 +372,6 @@ La misma lista, en tabla: `data-curacion/fuentes_protologos_por_conseguir.csv`.
 
 ### Gard. Chron. ser. 3 (1888)
 - *Anthurium chamberlainii*: Gard. Chron. ser. 3, 3: 462, figs. 66, 67. 1888
-
-### Gartenflora (1877) 67 (2009)
-- *Amalophyllon roezlii* (publicada como *Niphaea roezlii Regel*): Gartenflora (1877) 67.
 
 ### J. Bot. Res. Inst. Texas 7(1) (2013) — copia de BHL/Internet Archive con OCR ilegible en el artículo
 - *Aulonemia notata*: J. Bot. Res. Inst. Texas 7(1): 138. 2013 [27 Aug 2013]
@@ -399,9 +393,6 @@ La misma lista, en tabla: `data-curacion/fuentes_protologos_por_conseguir.csv`.
 
 ### J. Bromeliad Soc. 66(2) (2017) — sin copia en abierto localizada (ni Internet Archive ni BHL)
 - *Cipuropsis asmussii*: J. Bromeliad Soc. 66(2): 81. 2017 [Apr-Jun 2017]
-
-### Lindenia 3 (1887)
-- *Catasetum decipiens*: Lindenia 3: 99, t.144. 1887
 
 ### Loudon's Hort. Brit. 170. 1830 (1830)
 - *Bunchosia cumanensis*: Loudon's Hort. Brit. 170. 1830
@@ -447,12 +438,14 @@ La misma lista, en tabla: `data-curacion/fuentes_protologos_por_conseguir.csv`.
 
 ## No hace falta conseguirlas: ya leídas sin estado o con discrepancia
 
+- *Amalophyllon roezlii*: Gartenflora 26: 67, t. 896 (IA gartenflorazeit261877berl): planta de cultivo de semillas que Roezl envió «aus den Gebirgen Venezuela's», sin localidad
 - *Anthurium angustatum*: Kunth, Nov. Gen. Sp. 1: 77 (IA novageneraetspe1bonp): entre el río Mataveni y la roca de Aricagua; el Mataveni está en Colombia
 - *Asplenium caripense*: IPNI: tipo de Colombia
 - *Asplundia hookeri*: Revis. Gen. Pl. 2: 738 (PDF del autor): Kuntze solo cita el ejemplar «im herb. Kew, angeblich type zu Bot. Mag. t. 2950», sin localidad
 - *Boehmeria spicigera*: Syst. Veg. 3: 845 (IA mobot31753000802865, imagen): «Ad fl. Magdalen. Bertero»; el tipo es del río Magdalena (Colombia)
 - *Bomarea lopezii*: IPNI: tipo de Trujillo, Perú (Lomas de Virú); ¿error de la WCVP al darla como endémica de Venezuela?
 - *Catasetum charlesworthii*: IPNI: tipo de Perú
+- *Catasetum decipiens*: Lindenia 3, t. 144 (IA LindeniaIIILind): «Patria: Venezuela», planta en flor en L'Horticulture Internationale (Bruselas), sin localidad
 - *Cynanchum acuminatum*: El tratamiento de Plazi hallado era un homónimo (Italia); falta el protólogo correcto
 - *Fimbristylis leucostachya*: Kunth, Nov. Gen. Sp. 1 (IA novageneraetspe1bonp): entre Maypures y la isla Tomo; Maypures puede ser la orilla colombiana
 - *Lepanthes uncinata*: Harvard Pap. Bot. 17(2): 352 (PDF del autor): tipo «without collection data», comprado a un vivero de Alemania
