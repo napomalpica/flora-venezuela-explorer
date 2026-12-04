@@ -18,7 +18,7 @@ parámetros del pipeline:
      ejemplares de herbario suficientes (columna `documentacion`: obra, herbario
      u obra y herbario). Un ejemplar es evidencia primaria y las obras se basan
      en ejemplares: por eso van en el mismo nivel.
-  3. Por confirmar.
+  3. Registro de herbario sin corroborar.
   4. Fuera de su área conocida (la WCVP no la da nativa en la región neotropical).
 Las fuentes siguen por separado en sus columnas: el nivel es un resumen.
 
@@ -94,8 +94,11 @@ NIVELES_RESPALDO = [
     },
     {
         "num": 3,
-        "nombre": "Presencia por confirmar",
-        "descripcion": "Solo ejemplares de herbario insuficientes (1 ejemplar, sin GPS válido, no nativa en un país vecino, o cultivada solo según GBIF).",
+        "nombre": "Registro de herbario sin corroborar",
+        "descripcion": (
+            "La documentan solo ejemplares de herbario que ninguna otra fuente corrobora y que no alcanzan el umbral "
+            "del nivel 2 (1 ejemplar, sin GPS válido, no nativa en un país vecino, o cultivada solo según GBIF)."
+        ),
         "regla": lambda c: not (c["bio_idx"] != 3 and c["fuera_region"]),
     },
     {

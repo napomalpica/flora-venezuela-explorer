@@ -545,15 +545,15 @@ export const synStatus = (st) => SYN_STATUS_ES[st] || st;
 
 // Avisos de respaldo de la presencia en Venezuela (scripts/auditar_respaldo_especies.py → data/respaldo.json).
 // Solo los niveles 3 y 4: POWO no registra la especie en Venezuela y ninguna obra venezolana del portal
-// la cita; figura solo por ejemplares de herbario insuficientes (3) o de una especie que la WCVP no da
+// la cita; la documentan solo ejemplares de herbario que nada corrobora (3) o de una especie que la WCVP no da
 // como nativa en la región neotropical (4). El nivel 2 (documentada fuera de POWO) no lleva aviso.
 export const RESPALDO_AVISOS = {
   3: {
-    short: "Por confirmar",
-    pill: "Presencia en Venezuela por confirmar",
+    short: "Sin corroborar",
+    pill: "Registro de herbario sin corroborar",
     cls: "pill-warn",
     alertCls: "respaldo-warn",
-    title: "POWO no registra esta especie en Venezuela y ninguna obra venezolana del portal la cita; figura solo por ejemplares de herbario insuficientes.",
+    title: "La documentan ejemplares de herbario, pero POWO no registra esta especie en Venezuela y ninguna obra venezolana del portal la cita; los ejemplares no alcanzan el umbral (al menos 2, uno con GPS válido, y nativa en un país vecino).",
   },
   4: {
     short: "Fuera de su área",
