@@ -1,0 +1,6 @@
+# López & Ramírez 2004: especies de los censos de abundancia (Anexos 2 y 3) que el Anexo 1 no incluye.
+# Leídas en la imagen del PDF (el texto es OCR). Páginas impresas (PDF = impresa - 28).
+pagina,taxon_impreso,alt_min,alt_max,parte
+63,Furcraea geminispina,,,Anexo 2
+63,Furcraea humboldtiana,,,Anexo 2
+66,Ocimum micranthum,,,"Anexo 2 (también Anexo 3, p. 70)"

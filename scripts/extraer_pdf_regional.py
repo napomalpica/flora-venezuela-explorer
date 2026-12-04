@@ -255,8 +255,10 @@ def extract_species_from_pdf(
             for n in re.findall(r"\d{2,4}", mlist.group(1)):
                 alt_nums.append(int(n))
 
-        a_min = str(min(alt_nums)) if alt_nums else default_alt_min
-        a_max = str(max(alt_nums)) if alt_nums else default_alt_max
+        # sin cifra junto al nombre, la especie queda sin altitud: el rango de la obra es el de su
+        # área de estudio, no un dato de la especie (decisión del autor, 2026-12-03)
+        a_min = str(min(alt_nums)) if alt_nums else ""
+        a_max = str(max(alt_nums)) if alt_nums else ""
 
         estados = default_estados
         if filtrar_ve_guiana:

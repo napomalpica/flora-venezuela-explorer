@@ -1,81 +1,66 @@
-nombre_original
-Acacia glomerosa
-Acacia macracantha
-Actinostemon schomburgkii
-Alseis labatioides
-Angostura trifoliata
-Apeiba tibourbou
-Bauhinia guianensis
-Bourreria bolivarensis
-Bourreria cumanensis
-Bromelia chrysantha
-Brownea coccinea
-Bursera simaruba
-Caesalpinia coriaria
-Carapa guianensis
-Casearia guianensis
-Casearia sylvestris
-Cassia moschata
-Ceiba pentandra
-Chloroleucon mangense
-Chloroleucon tortum
-Clavija lancifolia
-Coccoloba fallax
-Coccoloba striata
-Cochlospermum orinocense
-Copaifera officinalis
-Cordia exaltata
-Cordia sericicalyx
-Crateva tapia
-Croton megalodendron
-Doliocarpus dentatus
-Eschweilera decolorans
-Genipa americana
-Guapira ferruginea
-Guarea guidonia
-Handroanthus chrysanthus
-Helicteres guazumifolia
-Hippocratea volubilis
-Hirtella triandra
-Lecythis corrugata
-Lepidocordia punctata
-Licania apetala
-Licania densiflora
-Lithachne pauciflora
-Lonchocarpus hedyosmus
-Luehea candida
-Machaerium robiniifolium
-Macrolobium bifolium
-Manilkara bidentata
-Maprounea guianensis
-Maytenus guyanensis
-Melicoccus bijugatus
-Micropholis egensis
-Micropholis venulosa
-Mimosa sensitiva
-Momordica charantia
-Mouriri rhizophorifolia
-Myrcia fallax
-Neea bernardii
-Olyra ciliatifolia
-Peltogyne floribunda
-Pentaclethra macroloba
-Pereskia guamacho
-Pilocarpus racemosus
-Piranhea longepedunculata
-Pityrocarpa leucoxylon
-Pouteria reticulata
-Protium crenatum
-Randia armata
-Randia nitida
-Rinorea melanodonta
-Sapindus saponaria
-Scleria latifolia
-Spondias mombin
-Swartzia dipetala
-Tabebuia ochracea
-Tetragastris panamensis
-Tillandsia usneoides
-Trichilia lepidota
-Vitex compressa
-Zanthoxylum rhoifolium
+nombre_original,estados,alt_min,alt_max,notas
+Anisacanthus secundum,,,,"Díaz et al. 2017, Anexo 1, p. 35"
+Arrabidaea grossourdyana,,,,"Díaz et al. 2017, Anexo 1, p. 35"
+Tabebuia ochracea,,,,"Díaz et al. 2017, Anexo 1, p. 35"
+Bourreria cumanensis,,,,"Díaz et al. 2017, Anexo 1, p. 35"
+Cordia sericicalyx,,,,"Díaz et al. 2017, Anexo 1, p. 35"
+Lepidocordia punctata,,,,"Díaz et al. 2017, Anexo 1, p. 35"
+Bromelia chrysantha,,,,"Díaz et al. 2017, Anexo 1, p. 35"
+Tillandsia usneoides,,,,"Díaz et al. 2017, Anexo 1, p. 35"
+Bursera simaruba,,,,"Díaz et al. 2017, Anexo 1, p. 35"
+Protium crenatum,,,,"Díaz et al. 2017, Anexo 1, p. 35"
+Tetragastris panamensis,,,,"Díaz et al. 2017, Anexo 1, p. 35"
+Bauhinia guianensis,,,,"Díaz et al. 2017, Anexo 1, p. 35"
+Brownea coccinea,,,,"Díaz et al. 2017, Anexo 1, p. 35"
+Cassia moschata,,,,"Díaz et al. 2017, Anexo 1, p. 35"
+Copaifera officinalis,,,,"Díaz et al. 2017, Anexo 1, p. 35"
+Hymenaea courbaryl,,,,"Díaz et al. 2017, Anexo 1, p. 35"
+Peltogyne floribunda,,,,"Díaz et al. 2017, Anexo 1, p. 35"
+Crateva tapia,,,,"Díaz et al. 2017, Anexo 1, p. 35"
+Maytenus guyanensis,,,,"Díaz et al. 2017, Anexo 1, p. 35"
+Momordica charantia,,,,"Díaz et al. 2017, Anexo 1, p. 36"
+Scleria latifolia,,,,"Díaz et al. 2017, Anexo 1, p. 36"
+Doliocarpus dentatus,,,,"Díaz et al. 2017, Anexo 1, p. 36"
+Erythroxylum impressun,,,,"Díaz et al. 2017, Anexo 1, p. 36"
+Actinostemon schomburgkii,,,,"Díaz et al. 2017, Anexo 1, p. 36"
+Maprounea guianensis,,,,"Díaz et al. 2017, Anexo 1, p. 36"
+Piranhea longipedunculata,,,,"Díaz et al. 2017, Anexo 1, p. 36"
+Lonchocarpus hedyosmus,,,,"Díaz et al. 2017, Anexo 1, p. 36"
+Swartzia dipetala,,,,"Díaz et al. 2017, Anexo 1, p. 36"
+Casearia guianensis,,,,"Díaz et al. 2017, Anexo 1, p. 36"
+Casearia sylvestris,,,,"Díaz et al. 2017, Anexo 1, p. 36"
+Hippocratea volubilis,,,,"Díaz et al. 2017, Anexo 1, p. 36"
+Lecythis corrugata,,,,"Díaz et al. 2017, Anexo 1, p. 36"
+Mouriri rhizophorifolia,,,,"Díaz et al. 2017, Anexo 1, p. 36"
+Guarea guidonia,,,,"Díaz et al. 2017, Anexo 1, p. 37"
+Trichilia lepidota,,,,"Díaz et al. 2017, Anexo 1, p. 37"
+Acacia glomerosa,,,,"Díaz et al. 2017, Anexo 1, p. 37"
+Chloroleucon mangense,,,,"Díaz et al. 2017, Anexo 1, p. 37"
+Mimosa sensitiva,,,,"Díaz et al. 2017, Anexo 1, p. 37"
+Guapira ferruginea,,,,"Díaz et al. 2017, Anexo 1, p. 37"
+Lithachne pauciflora,,,,"Díaz et al. 2017, Anexo 1, p. 37"
+Olyra ciliatifolia,,,,"Díaz et al. 2017, Anexo 1, p. 37"
+Coccoloba fallax,,,,"Díaz et al. 2017, Anexo 1, p. 37"
+Coccoloba striata,,,,"Díaz et al. 2017, Anexo 1, p. 37"
+Alseis labatioides,,,,"Díaz et al. 2017, Anexo 1, p. 37"
+Genipa americana,,,,"Díaz et al. 2017, Anexo 1, p. 37"
+Randia armata,,,,"Díaz et al. 2017, Anexo 1, p. 37"
+Angostura trifoliata,,,,"Díaz et al. 2017, Anexo 1, p. 37"
+Esembeckia pilocarpoides,,,,"Díaz et al. 2017, Anexo 1, p. 37"
+Pilocarpus racemosus,,,,"Díaz et al. 2017, Anexo 1, p. 37"
+Zanthoxylum rhoifolium,,,,"Díaz et al. 2017, Anexo 1, p. 37"
+Melicoccus bijugatus,,,,"Díaz et al. 2017, Anexo 1, p. 38"
+Pouteria reticulata,,,,"Díaz et al. 2017, Anexo 1, p. 38"
+Helicteres guazumifolia,,,,"Díaz et al. 2017, Anexo 1, p. 38"
+Clavija lancifolia,,,,"Díaz et al. 2017, Anexo 1, p. 38"
+Apeiba tibourbou,,,,"Díaz et al. 2017, Anexo 1, p. 38"
+Luehea candida,,,,"Díaz et al. 2017, Anexo 1, p. 38"
+Vitex compressa,,,,"Díaz et al. 2017, Anexo 1, p. 38"
+Rinorea melanodonta,,,,"Díaz et al. 2017, Anexo 1, p. 38"
+Machaerium robiniifolium,,,,"Díaz et al. 2017, Tabla II (también Tabla IV, p. 23), p. 21"
+Licania densiflora,,,,"Díaz et al. 2017, Tabla II (también Tabla IV, p. 24), p. 21"
+Chrysophyllum sparciflorum,,,,"Díaz et al. 2017, Tabla II, p. 21"
+Myrcia fallax,,,,"Díaz et al. 2017, Tabla II, p. 21"
+Micropholis egensis,,,,"Díaz et al. 2017, Tabla IV, p. 23"
+Chloroleucon tortum,,,,"Díaz et al. 2017, Tabla IV, p. 23"
+Randia nitida,,,,"Díaz et al. 2017, Estructura, sotobosque (también p. 26), p. 25"

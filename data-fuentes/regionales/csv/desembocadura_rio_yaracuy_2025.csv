@@ -1,8 +1,8 @@
-nombre_original
-Annona glabra
-Avicennia germinans
-Cocos nucifera
-Conocarpus erectus
-Laguncularia racemosa
-Pterocarpus officinalis
-Rhizophora mangle
+nombre_original,estados,alt_min,alt_max,notas
+Pterocarpus officinalis,,,,"Díaz-Pérez et al. 2025, Tabla 2 (PDF p. 3): Pterocarpus officinalis Jacq. (Fabaceae)"
+Annona glabra,,,,"Díaz-Pérez et al. 2025, Tabla 2 (PDF p. 3): Annona glabra L. (Annonaceae)"
+Laguncularia racemosa,,,,"Díaz-Pérez et al. 2025, Tabla 2 (PDF p. 3): Laguncularia racemosa (L.) C.F. Gaertn. (Combretaceae)"
+Rhizophora mangle,,,,"Díaz-Pérez et al. 2025, Tabla 2 (PDF p. 3): Rhizophora mangle L. (Rhizophoraceae)"
+Cocos nucifera,,,,"Díaz-Pérez et al. 2025, Tabla 2 (PDF p. 3): Cocos nucifera L. (Arecaceae)"
+Avicennia germinans,,,,"Díaz-Pérez et al. 2025, Tabla 2 (PDF p. 3): Avicennia germinans (L.) L. (Acanthaceae)"
+Conocarpus erectus,,,,"Díaz-Pérez et al. 2025, Tabla 2 (PDF p. 3): Conocarpus erectus L. (Combretaceae)"

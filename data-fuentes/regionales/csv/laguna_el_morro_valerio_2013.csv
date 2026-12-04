@@ -1,93 +1,88 @@
 nombre_original,estados,alt_min,alt_max,notas
-Amaranthus dubius,NE,0,15,
-Asparagus setaceus,NE,0,15,
-Avicennia germinans,NE,0,15,
-Batis maritima,NE,0,15,
-Blutaparon vermiculare,NE,0,15,
-Boerhavia diffusa,NE,0,15,
-Bromelia humilis,NE,0,15,
-Bulnesia arborea,NE,0,15,
-Calotropis gigantea,NE,0,15,
-Calotropis procera,NE,0,15,
-Canavalia rosea,NE,0,15,
-Capparis indica,NE,0,15,
-Capparis linearis,NE,0,15,
-Capraria biflora,NE,0,15,
-Castela erecta,NE,0,15,
-Cenchrus echinatus,NE,0,15,
-Cenchrus incertus,NE,0,15,
-Chloris barbata,NE,0,15,
-Citrullus lanatus,NE,0,15,
-Clitoria ternatea,NE,0,15,
-Cnidoscolus urens,NE,0,15,
-Coccoloba uvifera,NE,0,15,
-Cocos nucifera,NE,0,15,
-Commelina erecta,NE,0,15,
-Conocarpus erectus,NE,0,15,
-Conocarpus erectus var. argenteus,NE,0,15,
-Croton flavens,NE,0,15,
-Croton hircinus,NE,0,15,
-Croton populifolius,NE,0,15,
-Cynodon dactylon,NE,0,15,
-Cyperus ligularis,NE,0,15,
-Cyperus oxylepis,NE,0,15,
-Cyperus rotundus,NE,0,15,
-Dactyloctenium aegyptium,NE,0,15,
-Echinochloa colona,NE,0,15,
-Egletes florida,NE,0,15,
-Euphorbia hirta,NE,0,15,
-Euphorbia thymifolia,NE,0,15,
-Evolvulus alsinoides,NE,0,15,
-Fimbristylis cymosa,NE,0,15,
-Gossypium barbadense,NE,0,15,
-Heliotropium curassavicum,NE,0,15,
-Heliotropium indicum,NE,0,15,
-Ipomoea pes-caprae,NE,0,15,
-Jatropha gossypiifolia,NE,0,15,
-Laguncularia racemosa,NE,0,15,
-Lantana camara,NE,0,15,
-Lantana camara var. moritziana,NE,0,15,
-Lantana canescens,NE,0,15,
-Launaea intybacea,NE,0,15,
-Leucaena leucocephala,NE,0,15,
-Lippia origanoides,NE,0,15,
-Lycium nodosum,NE,0,15,
-Matelea cumanensis,NE,0,15,
-Melinis minutiflora,NE,0,15,
-Melocactus caesius,NE,0,15,
-Melochia tomentosa,NE,0,15,
-Mollugo verticillata,NE,0,15,
-Momordica charantia,NE,0,15,
-Morinda citrifolia,NE,0,15,
-Panicum maximum,NE,0,15,
-Parkinsonia aculeata,NE,0,15,
-Passiflora cyanea,NE,0,15,
-Pereskia guamacho,NE,0,15,
-Phyllanthus niruri,NE,0,15,
-Piptadenia flava,NE,0,15,
-Pithecellobium unguis-cati,NE,0,15,
-Portulaca oleracea,NE,0,15,
-Portulaca pilosa,NE,0,15,
-Prosopis juliflora,NE,0,15,
-Rhizophora mangle,NE,0,15,
-Rhynchosia minima,NE,0,15,
-Ruellia tuberosa,NE,0,15,
-Salicornia perennis,NE,0,15,
-Scaevola plumieri,NE,0,15,
-Senegalia tamarindifolia,NE,0,15,
-Sesbania sericea,NE,0,15,
-Sesuvium portulacastrum,NE,0,15,
-Setaria parviflora,NE,0,15,
-Solanum agrarium,NE,0,15,
-Sphagneticola trilobata,NE,0,15,
-Sporobolus pyramidatus,NE,0,15,
-Sporobolus virginicus,NE,0,15,
-Syzygium cumini,NE,0,15,
-Tabebuia rosea,NE,0,15,
-Tephrosia cinerea,NE,0,15,
-Terminalia catappa,NE,0,15,
-Thespesia populnea,NE,0,15,
-Trianthema portulacastrum,NE,0,15,
-Tribulus cistoides,NE,0,15,
-Urera baccifera,NE,0,15,
-Ziziphus mauritiana,NE,0,15,
+Ruellia tuberosa,,,,"Valerio et al. 2013, Tabla 1, p. 153"
+Sesuvium portulacastrum,,,,"Valerio et al. 2013, Tabla 1, p. 153"
+Trianthema portulacastrum,,,,"Valerio et al. 2013, Tabla 1, p. 153"
+Amaranthus dubius,,,,"Valerio et al. 2013, Tabla 1, p. 153"
+Blutaparon vermiculare,,,,"Valerio et al. 2013, Tabla 1, p. 153"
+Calotropis gigantea,,,,"Valerio et al. 2013, Tabla 1, p. 153"
+Calotropis procera,,,,"Valerio et al. 2013, Tabla 1, p. 153"
+Matelea cumanensis,,,,"Valerio et al. 2013, Tabla 1, p. 153"
+Egletes florida,,,,"Valerio et al. 2013, Tabla 1, p. 153"
+Launaea intybacea,,,,"Valerio et al. 2013, Tabla 1, p. 153"
+Sphagneticola trilobata,,,,"Valerio et al. 2013, Tabla 1, p. 153"
+Batis maritima,,,,"Valerio et al. 2013, Tabla 1, p. 153"
+Tabebuia rosea,,,,"Valerio et al. 2013, Tabla 1, p. 153"
+Heliotropium curassavicum,,,,"Valerio et al. 2013, Tabla 1, p. 153"
+Heliotropium indicum,,,,"Valerio et al. 2013, Tabla 1, p. 153"
+Opuntia caracasana,,,,"Valerio et al. 2013, Tabla 1, p. 153"
+Parkinsonia aculeata,,,,"Valerio et al. 2013, Tabla 1, p. 153"
+Capparis indica,,,,"Valerio et al. 2013, Tabla 1, p. 153"
+Capparis linearis,,,,"Valerio et al. 2013, Tabla 1, p. 153"
+Salicornia perennis,,,,"Valerio et al. 2013, Tabla 1, p. 153"
+Conocarpus erectus,,,,"Valerio et al. 2013, Tabla 1, p. 153"
+Conocarpus erectus var. argenteus,,,,"Valerio et al. 2013, Tabla 1, p. 153"
+Laguncularia racemosa,,,,"Valerio et al. 2013, Tabla 1, p. 153"
+Terminalia catappa,,,,"Valerio et al. 2013, Tabla 1, p. 153"
+Evolvulus alsinoides,,,,"Valerio et al. 2013, Tabla 1, p. 153"
+Ipomoea pes-caprae,,,,"Valerio et al. 2013, Tabla 1, p. 153"
+Jacquemontia pentantha,,,,"Valerio et al. 2013, Tabla 1, p. 153"
+Citrullus lanatus,,,,"Valerio et al. 2013, Tabla 1, p. 153"
+Momordica charantia,,,,"Valerio et al. 2013, Tabla 1, p. 153"
+Cnidoscolus urens,,,,"Valerio et al. 2013, Tabla 1, p. 154"
+Croton flavens,,,,"Valerio et al. 2013, Tabla 1, p. 154"
+Euphorbia hirta,,,,"Valerio et al. 2013, Tabla 1, p. 154"
+Euphorbia thymifolia,,,,"Valerio et al. 2013, Tabla 1, p. 154"
+Jatropha gossypiifolia,,,,"Valerio et al. 2013, Tabla 1, p. 154"
+Phyllanthus niruri,,,,"Valerio et al. 2013, Tabla 1, p. 154"
+Canavalia rosea,,,,"Valerio et al. 2013, Tabla 1, p. 154"
+Clitoria ternatea,,,,"Valerio et al. 2013, Tabla 1, p. 154"
+Rhynchosia minima,,,,"Valerio et al. 2013, Tabla 1, p. 154"
+Sesbania sericea,,,,"Valerio et al. 2013, Tabla 1, p. 154"
+Tephrosia cinerea,,,,"Valerio et al. 2013, Tabla 1, p. 154"
+Scaevola plumieri,,,,"Valerio et al. 2013, Tabla 1, p. 154"
+Gossypium barbadense,,,,"Valerio et al. 2013, Tabla 1, p. 154"
+Thespesia populnea,,,,"Valerio et al. 2013, Tabla 1, p. 154"
+Leucaena leucocephala,,,,"Valerio et al. 2013, Tabla 1, p. 154"
+Piptadenia flava,,,,"Valerio et al. 2013, Tabla 1, p. 154"
+Prosopis juliflora,,,,"Valerio et al. 2013, Tabla 1, p. 154"
+Senegalia tamarindifolia,,,,"Valerio et al. 2013, Tabla 1, p. 154"
+Mollugo verticillata,,,,"Valerio et al. 2013, Tabla 1, p. 154"
+Syzygium cumini,,,,"Valerio et al. 2013, Tabla 1, p. 154"
+Boerhavia diffusa,,,,"Valerio et al. 2013, Tabla 1, p. 154"
+Passiflora cyanea,,,,"Valerio et al. 2013, Tabla 1, p. 154"
+Coccoloba uvifera,,,,"Valerio et al. 2013, Tabla 1, p. 154"
+Portulaca oleracea,,,,"Valerio et al. 2013, Tabla 1, p. 154"
+Portulaca pilosa,,,,"Valerio et al. 2013, Tabla 1, p. 154"
+Zizyphus mauritiana,,,,"Valerio et al. 2013, Tabla 1, p. 154"
+Rhizophora mangle,,,,"Valerio et al. 2013, Tabla 1, p. 154"
+Morinda citrifolia,,,,"Valerio et al. 2013, Tabla 1, p. 154"
+Capraria biflora,,,,"Valerio et al. 2013, Tabla 1, p. 154"
+Castela erecta,,,,"Valerio et al. 2013, Tabla 1, p. 154"
+Lycium nodosum,,,,"Valerio et al. 2013, Tabla 1, p. 154"
+Solanum agrarium,,,,"Valerio et al. 2013, Tabla 1, p. 154"
+Melochia tomentosa,,,,"Valerio et al. 2013, Tabla 1, p. 154"
+Avicennia germinans,,,,"Valerio et al. 2013, Tabla 1, p. 154"
+Lantana camara var. moritziana,,,,"Valerio et al. 2013, Tabla 1, p. 155"
+Lantana canescens,,,,"Valerio et al. 2013, Tabla 1, p. 155"
+Lippia origanoides,,,,"Valerio et al. 2013, Tabla 1, p. 155"
+Cissus verticcillata,,,,"Valerio et al. 2013, Tabla 1, p. 155"
+Bulnesia arborea,,,,"Valerio et al. 2013, Tabla 1, p. 155"
+Tribulus cistoides,,,,"Valerio et al. 2013, Tabla 1, p. 155"
+Cocos nucifera,,,,"Valerio et al. 2013, Tabla 1, p. 155"
+Asparagus setaceus,,,,"Valerio et al. 2013, Tabla 1, p. 155"
+Commelina erecta,,,,"Valerio et al. 2013, Tabla 1, p. 155"
+Cyperus ligularis,,,,"Valerio et al. 2013, Tabla 1, p. 155"
+Cyperus oxylepis,,,,"Valerio et al. 2013, Tabla 1, p. 155"
+Cyperus rotundus,,,,"Valerio et al. 2013, Tabla 1, p. 155"
+Fimbristylis cymosa,,,,"Valerio et al. 2013, Tabla 1, p. 155"
+Cenchrus echinatus,,,,"Valerio et al. 2013, Tabla 1, p. 155"
+Cenchrus incertus,,,,"Valerio et al. 2013, Tabla 1, p. 155"
+Chloris barbata,,,,"Valerio et al. 2013, Tabla 1, p. 155"
+Cynodon dactylon,,,,"Valerio et al. 2013, Tabla 1, p. 155"
+Dactyloctenium aegyptium,,,,"Valerio et al. 2013, Tabla 1, p. 155"
+Echinochloa colona,,,,"Valerio et al. 2013, Tabla 1, p. 155"
+Melinis minutiflora,,,,"Valerio et al. 2013, Tabla 1, p. 155"
+Setaria parviflora,,,,"Valerio et al. 2013, Tabla 1, p. 155"
+Sporobolus pyramidatus,,,,"Valerio et al. 2013, Tabla 1, p. 155"
+Sporobolus virginicus,,,,"Valerio et al. 2013, Tabla 1, p. 155"
+Typha dominguensis,,,,"Valerio et al. 2013, Tabla 1, p. 155"

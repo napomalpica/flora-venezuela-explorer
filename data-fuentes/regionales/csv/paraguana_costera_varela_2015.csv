@@ -1,78 +1,77 @@
 nombre_original,estados,alt_min,alt_max,notas
-Aloe vera,FA,0,50,
-Alternanthera brasiliana,FA,0,50,
-Alternanthera halimifolia,FA,0,50,
-Apocynum cumanense,FA,0,50,
-Avicennia germinans,FA,0,50,
-Bastardia viscosa,FA,0,50,
-Bourreria cumanensis,FA,0,50,
-Calotropis gigantea,FA,0,50,
-Calotropis procera,FA,0,50,
-Capparis linearis,FA,0,50,
-Capparis odoratissima,FA,0,50,
-Capraria biflora,FA,0,50,
-Castela erecta,FA,0,50,
-Ceratosanthes palmata,FA,0,50,
-Cercidium praecox,FA,0,50,
-Chaetocalyx scandens,FA,0,50,
-Chenopodium murale,FA,0,50,
-Cissus trifoliata,FA,0,50,
-Cnidoscolus urens,FA,0,50,
-Coccoloba uvifera,FA,0,50,
-Cocos nucifera,FA,0,50,
-Conocarpus erectus,FA,0,50,
-Corchorus hirsutus,FA,0,50,
-Cordia bullata,FA,0,50,
-Coronilla scandens,FA,0,50,
-Crotalaria incana,FA,0,50,
-Croton conduplicatus,FA,0,50,
-Croton deserticola,FA,0,50,
-Croton lobatus,FA,0,50,
-Croton punctatus,FA,0,50,
-Datura innoxia,FA,0,50,
-Egletes prostrata,FA,0,50,
-Euphorbia mesembryanthemifolia,FA,0,50,
-Evolvulus alsinoides,FA,0,50,
-Gomphrena brasiliana,FA,0,50,
-Gomphrena globosa var. albiflora,FA,0,50,
-Guaiacum officinale,FA,0,50,
-Heliotropium gnaphalodes,FA,0,50,
-Heliotropium indicum,FA,0,50,
-Ipomoea carnea,FA,0,50,
-Ipomoea pes-caprae,FA,0,50,
-Jacquinia frutescens,FA,0,50,
-Jatropha gossypiifolia,FA,0,50,
-Kallstroemia maxima,FA,0,50,
-Laguncularia racemosa,FA,0,50,
-Lantana camara,FA,0,50,
-Lantana canescens,FA,0,50,
-Lycium nodosum,FA,0,50,
-Malpighia emarginata,FA,0,50,
-Malvastrum americanum,FA,0,50,
-Matelea cumanensis,FA,0,50,
-Medicago sativa,FA,0,50,
-Melochia tomentosa,FA,0,50,
-Metastelma parviflorum,FA,0,50,
-Mimosa distachya var. oligacantha,FA,0,50,
-Opuntia caracassana,FA,0,50,
-Passiflora foetida,FA,0,50,
-Pereskia guamacho,FA,0,50,
-Pithecellobium dulce,FA,0,50,
-Portulaca oleracea,FA,0,50,
-Prosopis juliflora,FA,0,50,
-Rhizophora mangle,FA,0,50,
-Rhynchosia minima,FA,0,50,
-Senna occidentalis,FA,0,50,
-Sesuvium edmonstonei,FA,0,50,
-Sesuvium portulacastrum,FA,0,50,
-Sida abutilifolia,FA,0,50,
-Sporobolus virginicus,FA,0,50,
-Stenocereus griseus,FA,0,50,
-Stylosanthes humilis,FA,0,50,
-Suriana maritima,FA,0,50,
-Tephrosia cinerea,FA,0,50,
-Tribulus cistoides,FA,0,50,
-Turnera curassavica,FA,0,50,
-Vachellia tortuosa,FA,0,50,
-Varronia curassavica,FA,0,50,
-Waltheria indica,FA,0,50,
+Sesuvium edmonstonei,,,,"Varela 2015, Tabla I, p. 252"
+Sesuvium portulacastrum,,,,"Varela 2015, Tabla I, p. 252"
+Aloe vera,,,,"Varela 2015, Tabla I, p. 252"
+Alternanthera brasiliana,,,,"Varela 2015, Tabla I, p. 252"
+Alternanthera halimifolia,,,,"Varela 2015, Tabla I, p. 252"
+Gomphrena globosa,,,,"Varela 2015, Tabla I, p. 252"
+Cocos nucifera,,,,"Varela 2015, Tabla I, p. 252"
+Metastelma parviflorum,,,,"Varela 2015, Tabla I, p. 252"
+Calotropis gigantea,,,,"Varela 2015, Tabla I, p. 252"
+Calotropis procera,,,,"Varela 2015, Tabla I, p. 252"
+Matelea cumanensis,,,,"Varela 2015, Tabla I, p. 252"
+Egletes prostrata,,,,"Varela 2015, Tabla I, p. 252"
+Batis maritima,,,,"Varela 2015, Tabla I, p. 252"
+Bourreria cumanensis,,,,"Varela 2015, Tabla I, p. 252"
+Cordia bullata,,,,"Varela 2015, Tabla I, p. 252"
+Heliotropium gnaphalodes,,,,"Varela 2015, Tabla I, p. 252"
+Heliotropium indicum,,,,"Varela 2015, Tabla I, p. 252"
+Varronia curassavica,,,,"Varela 2015, Tabla I, p. 252"
+Opuntia caracassana,,,,"Varela 2015, Tabla I, p. 252"
+Pereskia guamacho,,,,"Varela 2015, Tabla I, p. 252"
+Stenocereus griseus,,,,"Varela 2015, Tabla I, p. 252"
+Cercidium praecox,,,,"Varela 2015, Tabla I, p. 253"
+Senna occidentalis,,,,"Varela 2015, Tabla I, p. 253"
+Chenopodium murale,,,,"Varela 2015, Tabla I, p. 253"
+Capparis linearis,,,,"Varela 2015, Tabla I, p. 253"
+Capparis odoratissima,,,,"Varela 2015, Tabla I, p. 253"
+Conocarpus erectus,,,,"Varela 2015, Tabla I, p. 253"
+Laguncularia racemosa,,,,"Varela 2015, Tabla I, p. 253"
+Evolvulus alsinoides,,,,"Varela 2015, Tabla I, p. 253"
+Ipomoea carnea,,,,"Varela 2015, Tabla I, p. 253"
+Ipomoea pes-caprae,,,,"Varela 2015, Tabla I, p. 253"
+Ceratosanthes palmata,,,,"Varela 2015, Tabla I, p. 253"
+Cnidoscolus urens,,,,"Varela 2015, Tabla I, p. 253"
+Croton conduplicatus,,,,"Varela 2015, Tabla I, p. 253"
+Croton deserticola,,,,"Varela 2015, Tabla I, p. 253"
+Croton lobatus,,,,"Varela 2015, Tabla I, p. 253"
+Croton punctatus,,,,"Varela 2015, Tabla I, p. 253"
+Euphorbia mesembryanthemifolia,,,,"Varela 2015, Tabla I, p. 253"
+Jatropha gossypiifolia,,,,"Varela 2015, Tabla I, p. 253"
+Chaetocalyx scandens,,,,"Varela 2015, Tabla I, p. 253"
+Crotalaria incana,,,,"Varela 2015, Tabla I, p. 253"
+Medicago sativa,,,,"Varela 2015, Tabla I, p. 253"
+Rhynchosia minima,,,,"Varela 2015, Tabla I, p. 253"
+Stylosanthes humilis,,,,"Varela 2015, Tabla I, p. 253"
+Tephrosia cinerea,,,,"Varela 2015, Tabla I, p. 253"
+Scaevola plumeri,,,,"Varela 2015, Tabla I, p. 253"
+Malpighia emarginata,,,,"Varela 2015, Tabla I, p. 253"
+Bastardia viscosa,,,,"Varela 2015, Tabla I, p. 253"
+Malvastrum americanum,,,,"Varela 2015, Tabla I, p. 253"
+Sida abutilifolia,,,,"Varela 2015, Tabla I, p. 253"
+Mimosa distachya var. oligacantha,,,,"Varela 2015, Tabla I, p. 253"
+Pithecellobium dulce,,,,"Varela 2015, Tabla I, p. 253"
+Prosopis juliflora,,,,"Varela 2015, Tabla I, p. 253"
+Vachellia tortuosa,,,,"Varela 2015, Tabla I, p. 253"
+Passiflora foetida,,,,"Varela 2015, Tabla I, p. 253"
+Sporobolus virginicus,,,,"Varela 2015, Tabla I, p. 253"
+Coccoloba uvifera,,,,"Varela 2015, Tabla I, p. 253"
+Portulaca oleracea,,,,"Varela 2015, Tabla I, p. 253"
+Rhizophora mangle,,,,"Varela 2015, Tabla I, p. 253"
+Capraria biflora,,,,"Varela 2015, Tabla I, p. 254"
+Castela erecta,,,,"Varela 2015, Tabla I, p. 254"
+Suriana maritima,,,,"Varela 2015, Tabla I, p. 254"
+Datura innoxia,,,,"Varela 2015, Tabla I, p. 254"
+Lycium nodosum,,,,"Varela 2015, Tabla I, p. 254"
+Melochia tomentosa,,,,"Varela 2015, Tabla I, p. 254"
+Waltheria indica,,,,"Varela 2015, Tabla I, p. 254"
+Jacquinia frutescens,,,,"Varela 2015, Tabla I, p. 254"
+Corchorus hirsutus,,,,"Varela 2015, Tabla I, p. 254"
+Turnera curassavica,,,,"Varela 2015, Tabla I, p. 254"
+Avicennia germinans,,,,"Varela 2015, Tabla I, p. 254"
+Lantana camara,,,,"Varela 2015, Tabla I, p. 254"
+Lantana canescens,,,,"Varela 2015, Tabla I, p. 254"
+Cissus trifoliata,,,,"Varela 2015, Tabla I, p. 254"
+Guaiacum officinale,,,,"Varela 2015, Tabla I, p. 254"
+Kallstroemia maxima,,,,"Varela 2015, Tabla I, p. 254"
+Tribulus cistoides,,,,"Varela 2015, Tabla I, p. 254"

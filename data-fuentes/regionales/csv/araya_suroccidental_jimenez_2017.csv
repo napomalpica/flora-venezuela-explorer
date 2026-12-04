@@ -1,94 +1,91 @@
 nombre_original,estados,alt_min,alt_max,notas
-Achyranthes aspera,SU,0,120,
-Agave cocui,SU,0,120,
-Allionia incarnata,SU,0,120,
-Aloe vera,SU,0,120,
-Alternanthera canescens,SU,0,120,
-Alternanthera lanceolata,SU,0,120,
-Amaranthus dubius,SU,0,120,
-Anthephora hermaphrodita,SU,0,120,
-Aristida adscensionis,SU,0,120,
-Bastardia viscosa,SU,0,120,
-Boerhavia erecta,SU,0,120,
-Bourreria exsucca,SU,0,120,
-Bursera karsteniana,SU,0,120,
-Calotropis procera,SU,0,120,
-Capraria biflora,SU,0,120,
-Castela erecta,SU,0,120,
-Cenchrus echinatus,SU,0,120,
-Cereus repandus,SU,0,120,
-Chaetocalyx scandens,SU,0,120,
-Chloris barbata,SU,0,120,
-Cissus verticillata,SU,0,120,
-Cnidoscolus urens,SU,0,120,
-Commicarpus scandens,SU,0,120,
-Cordia dentata,SU,0,120,
-Cryptostegia madagascariensis,SU,0,120,
-Cucumis anguria,SU,0,120,
-Cucumis dipsaceus,SU,0,120,
-Cylindropuntia caribaea,SU,0,120,
-Cynophalla flexuosa,SU,0,120,
-Cynophalla hastata,SU,0,120,
-Dactyloctenium aegyptium,SU,0,120,
-Desmanthus virgatus,SU,0,120,
-Desmodium scorpiurus,SU,0,120,
-Digitaria insularis,SU,0,120,
-Dinebra panicea,SU,0,120,
-Ditaxis rubricaulis,SU,0,120,
-Euphorbia hirta,SU,0,120,
-Euphorbia prostrata,SU,0,120,
-Euphorbia thymifolia,SU,0,120,
-Evolvulus convolvuloides,SU,0,120,
-Funastrum clausum,SU,0,120,
-Guaiacum officinale,SU,0,120,
-Haematoxylum brasiletto,SU,0,120,
-Heliotropium angiospermum,SU,0,120,
-Herissantia crispa,SU,0,120,
-Ibatia maritima,SU,0,120,
-Jatropha gossypiifolia,SU,0,120,
-Libidibia coriaria,SU,0,120,
-Lippia micromera,SU,0,120,
-Lycium nodosum,SU,0,120,
-Malvastrum americanum,SU,0,120,
-Melocactus curvispinus,SU,0,120,
-Melocactus curvispinus subsp. caesius,SU,0,120,
-Melochia tomentosa,SU,0,120,
-Merremia aegyptia,SU,0,120,
-Metastelma parviflorum,SU,0,120,
-Mollugo verticillata,SU,0,120,
-Moricandia moricandioides,SU,0,120,
-Murdannia nudiflora,SU,0,120,
-Neoraimondia arequipensis subsp. roseiflora,SU,0,120,
-Opuntia caracassana,SU,0,120,
-Opuntia elatior,SU,0,120,
-Parkinsonia praecox,SU,0,120,
-Passiflora foetida,SU,0,120,
-Phyla nodiflora,SU,0,120,
-Physalis angulata,SU,0,120,
-Pilosocereus lanuginosus,SU,0,120,
-Pithecellobium unguis-cati,SU,0,120,
-Portulaca elatior,SU,0,120,
-Portulaca halimoides,SU,0,120,
-Portulaca oleracea,SU,0,120,
-Prosopis juliflora,SU,0,120,
-Pseudanamomis umbellulifera,SU,0,120,
-Quadrella odoratissima,SU,0,120,
-Rhynchosia minima,SU,0,120,
-Ricinus communis,SU,0,120,
-Ruellia tuberosa,SU,0,120,
-Senna atomaria,SU,0,120,
-Senna italica,SU,0,120,
-Senna occidentalis,SU,0,120,
-Senna pallida,SU,0,120,
-Sida abutilifolia,SU,0,120,
-Solanum agrarium,SU,0,120,
-Solanum americanum,SU,0,120,
-Sporobolus pyramidatus,SU,0,120,
-Sporobolus virginicus,SU,0,120,
-Stenocereus griseus,SU,0,120,
-Stylosanthes hamata,SU,0,120,
-Talinum fruticosum,SU,0,120,
-Tragus berteronianus,SU,0,120,
-Trianthema portulacastrum,SU,0,120,
-Tribulus cistoides,SU,0,120,
-Urochloa fusca,SU,0,120,
+Ruellia tuberosa,,,,"Jiménez et al. 2017, Tabla 1, p. 217"
+Trianthema portulacastrum,,,,"Jiménez et al. 2017, Tabla 1, p. 217"
+Achyranthes aspera,,,,"Jiménez et al. 2017, Tabla 1, p. 217"
+Alternanthera canescens,,,,"Jiménez et al. 2017, Tabla 1, p. 217"
+Alternanthera lanceolata,,,,"Jiménez et al. 2017, Tabla 1, p. 217"
+Amaranthus dubius,,,,"Jiménez et al. 2017, Tabla 1, p. 217"
+Calotropis procera,,,,"Jiménez et al. 2017, Tabla 1, p. 217"
+Cryptostegia madagascariensis,,,,"Jiménez et al. 2017, Tabla 1, p. 217"
+Ibatia maritima,,,,"Jiménez et al. 2017, Tabla 1, p. 217"
+Metastelma parviflorum,,,,"Jiménez et al. 2017, Tabla 1, p. 217"
+Funastrum clausum,,,,"Jiménez et al. 2017, Tabla 1, p. 217"
+Bourreria exsucca,,,,"Jiménez et al. 2017, Tabla 1, p. 217"
+Cordia dentata,,,,"Jiménez et al. 2017, Tabla 1, p. 217"
+Heliotropium angiospermum,,,,"Jiménez et al. 2017, Tabla 1, p. 217"
+Bursera karsteniana,,,,"Jiménez et al. 2017, Tabla 1, p. 217"
+Cereus repandus,,,,"Jiménez et al. 2017, Tabla 1, p. 217"
+Cylindropuntia caribaea,,,,"Jiménez et al. 2017, Tabla 1, p. 217"
+Melocactus curvispinus subsp. caesius,,,,"Jiménez et al. 2017, Tabla 1, p. 217"
+Opuntia caracassana,,,,"Jiménez et al. 2017, Tabla 1, p. 217"
+Opuntia elatior,,,,"Jiménez et al. 2017, Tabla 1, p. 217"
+Stenocereus griseus,,,,"Jiménez et al. 2017, Tabla 1, p. 217"
+Cynophalla flexuosa,,,,"Jiménez et al. 2017, Tabla 1, p. 217"
+Cynophalla hastata,,,,"Jiménez et al. 2017, Tabla 1, p. 217"
+Quadrella odoratissima,,,,"Jiménez et al. 2017, Tabla 1, p. 217"
+Evolvulus convolvuloides,,,,"Jiménez et al. 2017, Tabla 1, p. 217"
+Merremia aegyptia,,,,"Jiménez et al. 2017, Tabla 1, p. 217"
+Cucumis anguria,,,,"Jiménez et al. 2017, Tabla 1, p. 217"
+Cucumis dipsaceus,,,,"Jiménez et al. 2017, Tabla 1, p. 217"
+Cnidoscolus urens,,,,"Jiménez et al. 2017, Tabla 1, p. 218"
+Ditaxis rubricaulis,,,,"Jiménez et al. 2017, Tabla 1, p. 218"
+Euphorbia hirta,,,,"Jiménez et al. 2017, Tabla 1, p. 218"
+Euphorbia thymifolia,,,,"Jiménez et al. 2017, Tabla 1, p. 218"
+Euphorbia prostrata,,,,"Jiménez et al. 2017, Tabla 1, p. 218"
+Jatropha gossypiifolia,,,,"Jiménez et al. 2017, Tabla 1, p. 218"
+Ricinus communis,,,,"Jiménez et al. 2017, Tabla 1, p. 218"
+Chaetocalyx scandens,,,,"Jiménez et al. 2017, Tabla 1, p. 218"
+Desmanthus virgatus,,,,"Jiménez et al. 2017, Tabla 1, p. 218"
+Desmodium scorpiurus,,,,"Jiménez et al. 2017, Tabla 1, p. 218"
+Haematoxylum brasiletto,,,,"Jiménez et al. 2017, Tabla 1, p. 218"
+Libidibia coriaria,,,,"Jiménez et al. 2017, Tabla 1, p. 218"
+Parkinsonia praecox,,,,"Jiménez et al. 2017, Tabla 1, p. 218"
+Pithecellobium unguis-cati,,,,"Jiménez et al. 2017, Tabla 1, p. 218"
+Prosopis juliflora,,,,"Jiménez et al. 2017, Tabla 1, p. 218"
+Rhynchosia minima,,,,"Jiménez et al. 2017, Tabla 1, p. 218"
+Senna atomaria,,,,"Jiménez et al. 2017, Tabla 1, p. 218"
+Senna italica,,,,"Jiménez et al. 2017, Tabla 1, p. 218"
+Senna occidentalis,,,,"Jiménez et al. 2017, Tabla 1, p. 218"
+Senna pallida,,,,"Jiménez et al. 2017, Tabla 1, p. 218"
+Stylosanthes hamata,,,,"Jiménez et al. 2017, Tabla 1, p. 218"
+Bastardia viscosa,,,,"Jiménez et al. 2017, Tabla 1, p. 218"
+Herissantia crispa,,,,"Jiménez et al. 2017, Tabla 1, p. 218"
+Malvastrum americanum,,,,"Jiménez et al. 2017, Tabla 1, p. 218"
+Melochia tomentosa,,,,"Jiménez et al. 2017, Tabla 1, p. 218"
+Sida abutilifolia,,,,"Jiménez et al. 2017, Tabla 1, p. 218"
+Mollugo verticillata,,,,"Jiménez et al. 2017, Tabla 1, p. 218"
+Pseudanamomis umbellulifera,,,,"Jiménez et al. 2017, Tabla 1, p. 218"
+Allionia incarnata,,,,"Jiménez et al. 2017, Tabla 1, p. 218"
+Boerhavia erecta,,,,"Jiménez et al. 2017, Tabla 1, p. 218"
+Commicarpus scandens,,,,"Jiménez et al. 2017, Tabla 1, p. 218"
+Passiflora foetida,,,,"Jiménez et al. 2017, Tabla 1, p. 218"
+Portulaca halimoides,,,,"Jiménez et al. 2017, Tabla 1, p. 219"
+Portulaca elatior,,,,"Jiménez et al. 2017, Tabla 1, p. 219"
+Portulaca oleracea,,,,"Jiménez et al. 2017, Tabla 1, p. 219"
+Zizyphus mauritiana,,,,"Jiménez et al. 2017, Tabla 1, p. 219"
+Capraria biflora,,,,"Jiménez et al. 2017, Tabla 1, p. 219"
+Castela erecta,,,,"Jiménez et al. 2017, Tabla 1, p. 219"
+Lycium nodosum,,,,"Jiménez et al. 2017, Tabla 1, p. 219"
+Physalis angulata,,,,"Jiménez et al. 2017, Tabla 1, p. 219"
+Solanum americanum,,,,"Jiménez et al. 2017, Tabla 1, p. 219"
+Solanum agrarium,,,,"Jiménez et al. 2017, Tabla 1, p. 219"
+Talinum fruticosum,,,,"Jiménez et al. 2017, Tabla 1, p. 219"
+Lippia micromera,,,,"Jiménez et al. 2017, Tabla 1, p. 219"
+Phyla nodiflora,,,,"Jiménez et al. 2017, Tabla 1, p. 219"
+Cissus verticillata,,,,"Jiménez et al. 2017, Tabla 1, p. 219"
+Guaiacum officinale,,,,"Jiménez et al. 2017, Tabla 1, p. 219"
+Tribulus cistoides,,,,"Jiménez et al. 2017, Tabla 1, p. 219"
+Agave cocui,,,,"Jiménez et al. 2017, Tabla 1, p. 219"
+Aloe vera,,,,"Jiménez et al. 2017, Tabla 1, p. 219"
+Murdannia nudiflora,,,,"Jiménez et al. 2017, Tabla 1, p. 219"
+Anthephora hermaphrodita,,,,"Jiménez et al. 2017, Tabla 1, p. 219"
+Aristida adscensionis,,,,"Jiménez et al. 2017, Tabla 1, p. 219"
+Cenchrus echinatus,,,,"Jiménez et al. 2017, Tabla 1, p. 219"
+Chloris barbata,,,,"Jiménez et al. 2017, Tabla 1, p. 219"
+Dactyloctenium aegyptium,,,,"Jiménez et al. 2017, Tabla 1, p. 219"
+Digitara insularis,,,,"Jiménez et al. 2017, Tabla 1, p. 219"
+Dinebra panicea,,,,"Jiménez et al. 2017, Tabla 1, p. 220"
+Sporobolus pyramidatus,,,,"Jiménez et al. 2017, Tabla 1, p. 220"
+Sporobolus virginicus,,,,"Jiménez et al. 2017, Tabla 1, p. 220"
+Tragus berteronianus,,,,"Jiménez et al. 2017, Tabla 1, p. 220"
+Urochloa fusca,,,,"Jiménez et al. 2017, Tabla 1, p. 220"

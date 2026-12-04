@@ -11,6 +11,9 @@ import build_web_data as bwd
 import altitud_obras
 
 ALTITUD_CURADA = altitud_obras.cargar()   # data-curacion/altitud_obras.csv
+import auditar_obras_regionales
+import grafias_obras_regionales
+REVISION_OBRAS = auditar_obras_regionales.cargar_decisiones()   # data-curacion/revision_obras_regionales.csv
 
 ROOT = Path(__file__).resolve().parent.parent
 REG_DIR = ROOT / "data-fuentes" / "regionales"
@@ -112,6 +115,9 @@ def main():
     if not ruta_wcvp:
         raise FileNotFoundError("No se encontró wcvp.zip / wcvp (3).zip")
 
+    GRAFIAS = grafias_obras_regionales.cargar_usables()
+    nombres_obj.update(g["nombre_powo"].lower() for g in GRAFIAS.values())
+    generos_obj.update(g["nombre_powo"].split()[0].lower() for g in GRAFIAS.values())
     backbone = bwd.WCVPBackbone(ruta_wcvp)
     backbone.cargar(nombres_obj, generos_obj, set())
 
@@ -123,14 +129,26 @@ def main():
         default_states = norm_states(o.get("estados", ""))
         default_amin = parse_int_or_none(o.get("alt_min"))
         default_amax = parse_int_or_none(o.get("alt_max"))
+        # Rango que extraer_pdf_regional.py copiaba a toda fila sin altitud propia: una fila con
+        # exactamente este rango es esa copia, no un dato de la especie (decisión del autor, 2026-12-03)
+        rango_copiado = (o.get("alt_min", "").strip(), o.get("alt_max", "").strip())
+        if ALTITUD_CURADA.get(id_obra, {}).get("filas_propias"):   # verificadas en la obra
+            rango_copiado = ("", "")
+        n_alt_copiada = 0
+        # Lista del extractor genérico sin revisar contra el PDF: sus altitudes por fila no se usan
+        # (data-curacion/revision_obras_regionales.csv, altitud_filas)
+        sin_altitud_filas = REVISION_OBRAS.get(id_obra, {}).get("altitud_filas_efectiva") == "descartar"
         alt_fuente = "catalogo_obras"
+        alt_cita = alt_pagina = ""
         # Rango curado (data-curacion/altitud_obras.csv) para obras cuyo artículo no da altitud
         if id_obra in ALTITUD_CURADA:
             default_amin, default_amax = ALTITUD_CURADA[id_obra]["alt_min"], ALTITUD_CURADA[id_obra]["alt_max"]
             alt_fuente = ALTITUD_CURADA[id_obra]["fuente"]
+            alt_cita, alt_pagina = ALTITUD_CURADA[id_obra].get("cita", ""), ALTITUD_CURADA[id_obra].get("pagina", "")
 
         agrupadas = {}
         unmatched = []
+        n_grafias = 0
 
         for r in rows:
             raw_name = (r.get("nombre_original") or "").strip()
@@ -139,15 +157,38 @@ def main():
                 continue
 
             ests = norm_states(r.get("estados", "")) or default_states
+            # Altitud por especie: solo la que trae la fila de la obra. El rango de la obra
+            # (área de estudio) NO se copia a sus especies (decisión del autor, 2026-12-03):
+            # un checklist sin altitudes (p. ej. Funk et al. 2007) no da altitud a ninguna especie.
             amin = parse_int_or_none(r.get("alt_min"))
             amax = parse_int_or_none(r.get("alt_max"))
-            if amin is None and amax is None:
-                amin, amax = default_amin, default_amax
+            fila_rango = ((r.get("alt_min") or "").strip(), (r.get("alt_max") or "").strip())
+            if (amin is not None or amax is not None) and (
+                    sin_altitud_filas or (any(rango_copiado) and fila_rango == rango_copiado)):
+                amin = amax = None
+                n_alt_copiada += 1
             if amin is not None and amax is not None and amin > amax:
                 amin, amax = amax, amin
             nota = (r.get("notas") or "").strip()
 
-            res = backbone.resolver(binom, "", overrides=overrides, allow_fuzzy=True)
+            # Grafía de la obra que no está en la WCVP y que se une a un nombre POWO a <= 2 letras de
+            # la misma familia impresa (data-curacion/grafias_obras_regionales.csv; regla de CLAUDE.md)
+            graf = GRAFIAS.get((id_obra, " ".join(grafias_obras_regionales.binomio_impreso(binom))))
+            if graf:
+                resto = [x for x in binom.split() if x not in ("cf.", "aff.", "x", "×")][2:]
+                res = backbone.resolver(" ".join([graf["nombre_powo"]] + resto), "", overrides=overrides,
+                                        allow_fuzzy=False)
+                if graf["estado"] == "asumida" and (graf.get("decision") or "").strip() != "aceptar":
+                    nota_graf = (f"Grafía de la obra: «{raw_name}» ({graf['familia_obra']}); se une a "
+                                 f"«{graf['nombre_powo']}» de la WCVP, a {graf['letras']} letra(s) de diferencia "
+                                 f"y de la misma familia")
+                else:   # decisión del autor: su nota dice qué se comprobó (la familia leída sola no vale)
+                    nota_graf = (f"Grafía de la obra: «{raw_name}»; se une a «{graf['nombre_powo']}» de la WCVP "
+                                 f"por decisión del autor. {(graf.get('nota') or '').strip()}").strip()
+                nota = f"{nota}. {nota_graf}" if nota else nota_graf
+                n_grafias += 1
+            else:
+                res = backbone.resolver(binom, "", overrides=overrides, allow_fuzzy=True)
             if not res["matched"] or not res["acc"]:
                 unmatched.append({
                     "nombre_original": raw_name,
@@ -242,6 +283,7 @@ def main():
             "alt_min": default_amin,
             "alt_max": default_amax,
             "alt_fuente": alt_fuente,
+            **({"alt_cita": alt_cita, "alt_pagina": alt_pagina} if alt_cita else {}),
             "especies_reportadas": parse_int_or_none(o.get("especies_reportadas")),
             "cita_completa": o["cita_completa"],
             "url": o.get("url", ""),
@@ -251,6 +293,7 @@ def main():
             "n_nuevas_para_portal": n_nuevas,
             "n_aportan_estados": n_aportan_est,
             "n_sin_match": len(unmatched),
+            "n_grafias_unidas": n_grafias,
         }
 
         with open(OUT_DIR / f"{id_obra}.json", "w", encoding="utf-8") as f:
@@ -264,7 +307,10 @@ def main():
         index_items.append(obra_meta)
         print(
             f"  [OK] {id_obra:36s}: {len(species_list):4d} spp. POWO "
-            f"(+{n_nuevas:2d} nuevas | {n_aportan_est:3d} aportan estado | {len(unmatched):2d} sin match)"
+            f"(+{n_nuevas:2d} nuevas | {n_aportan_est:3d} aportan estado | {len(unmatched):2d} sin match"
+            + (f" | {n_grafias} grafías unidas" if n_grafias else "")
+            + ((f" | {n_alt_copiada} altitudes por fila descartadas: "
+                + ("extractor genérico sin revisar" if sin_altitud_filas else "= rango de la obra")) if n_alt_copiada else "") + ")"
         )
 
     index_items.sort(key=lambda x: (x["categoria"], -int(x["anio"] or 0), x["titulo"]))

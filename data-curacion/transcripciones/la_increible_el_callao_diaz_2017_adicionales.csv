@@ -1,0 +1,11 @@
+# Díaz, Fernández & Toledo 2017: especies de las parcelas (Tablas II y IV, IVI) y de la descripción del sotobosque
+# que el Anexo 1 no incluye. El Anexo trae «Machaerium sp.», «Licania sp.» y «Chrysophyllum sp.»: pueden ser las
+# mismas plantas. Maytenus guianensis (Tablas II y IV) es la M. guyanensis del Anexo 1 (p. 35), no se repite.
+pagina,taxon_impreso,alt_min,alt_max,parte
+21,Machaerium robiniifolium,,,"Tabla II (también Tabla IV, p. 23)"
+21,Licania densiflora,,,"Tabla II (también Tabla IV, p. 24)"
+21,Chrysophyllum sparciflorum,,,Tabla II
+21,Myrcia fallax,,,Tabla II
+23,Micropholis egensis,,,Tabla IV
+23,Chloroleucon tortum,,,Tabla IV
+25,Randia nitida,,,"Estructura, sotobosque (también p. 26)"

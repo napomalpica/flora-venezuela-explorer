@@ -21,6 +21,7 @@ SCRIPTS = ROOT / "scripts"
 PIPELINES = {
     "regionales": [
         "asignar_poligonos_regionales.py",
+        "grafias_obras_regionales.py",
         "compilar_regionales.py",
         "enriquecer_resumenes_regionales.py",
         "generar_detalle_fichas.py",

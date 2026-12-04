@@ -8,8 +8,9 @@ import * as especies from "./views/especies.js";
 import * as taxon from "./views/taxon.js";
 import * as familias from "./views/familias.js";
 import * as fuentes from "./views/fuentes.js";
+import * as sinonimos from "./views/sinonimos.js";
 
-const ROUTES = { "": home, mapa, especies, taxon, familias, familia: familias, fuentes };
+const ROUTES = { "": home, mapa, especies, taxon, familias, familia: familias, fuentes, sinonimos };
 let current = null;
 
 // --- Posición de lectura con Atrás/Adelante ----------------------------------
@@ -30,7 +31,7 @@ async function router() {
   document.body.classList.remove("nav-open", "search-open");
   $("#nav-toggle")?.setAttribute("aria-expanded", "false");
   $("#search-toggle")?.setAttribute("aria-expanded", "false");
-  $$(".mainnav a").forEach((a) => a.classList.toggle("active", a.dataset.nav === route || (route === "taxon" && a.dataset.nav === "especies") || (route === "familia" && a.dataset.nav === "familias")));
+  $$(".mainnav a").forEach((a) => a.classList.toggle("active", a.dataset.nav === route || (route === "taxon" && a.dataset.nav === "especies") || (route === "familia" && a.dataset.nav === "familias") || (route === "sinonimos" && a.dataset.nav === "especies")));
 
   // Posición de la página que se deja (su contenido todavía no ha cambiado)
   if (shownKey && shownKey !== keyOf()) scrollPos.set(shownKey, window.scrollY);

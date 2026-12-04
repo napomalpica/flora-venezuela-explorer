@@ -34,7 +34,7 @@ guiana_shield_revision.csv
 
 Salida: data-fuentes/regionales/csv/guiana_shield_venezuela_funk_2007.csv
 (nombre_original, estados, alt_min, alt_max, notas), el formato que lee
-scripts/compilar_regionales.py; la altitud se deja vacía (usa la de la obra).
+scripts/compilar_regionales.py; la altitud se deja vacía (el Checklist no da altitudes).
 
 Uso:
   python scripts/extraer_guiana_shield.py <checklist.pdf> [--salida ruta.csv] [--revision ruta.csv]

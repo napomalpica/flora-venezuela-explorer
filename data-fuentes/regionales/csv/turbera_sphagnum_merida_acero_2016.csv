@@ -1,44 +1,55 @@
-nombre_original
-Acineta superba
-Anaectocalyx bracteosa
-Anthurium formosum
-Banisteriopsis martiniana
-Bejaria resinosa
-Blakea schlimii
-Carex polystachya
-Cavendishia bracteata
-Clusia minor
-Cybianthus fendleri
-Elleanthus lupulinus
-Epidendrum dendrobii
-Epidendrum secundum
-Gaultheria erecta
-Gaultheria marginata
-Ladenbergia undata
-Laurembergia tetrandra
-Lycopodiella cernua
-Macleania rupestris
-Macrocarpaea papillosa
-Marcetia taxifolia
-Maxillaria graminifolia
-Maxillaria miniata
-Maxillaria ruberrima
-Miconia theaezans
-Oncidium globuliferum
-Pernettya marginata
-Piper caracasanum
-Pleurothallis meridana
-Podocarpus oleifolius
-Psammisia guianensis
-Psammisia hookeriana
-Psychotria aubletiana
-Pteridium aquilinum
-Ruyschia tremadena
-Sorghum halepense
-Sphyrospermum cordifolium
-Sphyrospermum sessiliflorum
-Symbolanthus tricolor
-Themistoclesia dependens
-Viburnum tinoides
-Weinmannia pinnata
-Wettinia praemorsa
+nombre_original,estados,alt_min,alt_max,notas
+Viburnum tinoides,,,,"Acero-Rodríguez & León Vargas 2016, Tabla 3, p. 215"
+Anthurium formosum,,,,"Acero-Rodríguez & León Vargas 2016, Tabla 3, p. 215"
+Clusia minor,,,,"Acero-Rodríguez & León Vargas 2016, Tabla 3, p. 215"
+Weinmannia pinnata,,,,"Acero-Rodríguez & León Vargas 2016, Tabla 3, p. 215"
+Carex polystachya,,,,"Acero-Rodríguez & León Vargas 2016, Tabla 3, p. 215"
+Bejaria resinosa,,,,"Acero-Rodríguez & León Vargas 2016, Tabla 3, p. 215"
+Cavendishia bracteata,,,,"Acero-Rodríguez & León Vargas 2016, Tabla 3, p. 215"
+Gaultheria erecta,,,,"Acero-Rodríguez & León Vargas 2016, Tabla 3, p. 215"
+Macleania rupestris,,,,"Acero-Rodríguez & León Vargas 2016, Tabla 3, p. 216"
+Pernettya marginata,,,,"Acero-Rodríguez & León Vargas 2016, Tabla 3, p. 216"
+Psammisia guianensis,,,,"Acero-Rodríguez & León Vargas 2016, Tabla 3, p. 216"
+Psammisia hookeriana,,,,"Acero-Rodríguez & León Vargas 2016, Tabla 3, p. 216"
+Sphyrospermum cordifolium,,,,"Acero-Rodríguez & León Vargas 2016, Tabla 3, p. 216"
+Sphyrospermum sessiliflorum,,,,"Acero-Rodríguez & León Vargas 2016, Tabla 3, p. 216"
+Themistoclesia dependens,,,,"Acero-Rodríguez & León Vargas 2016, Tabla 3, p. 216"
+Macrocarpaea papillosa,,,,"Acero-Rodríguez & León Vargas 2016, Tabla 3, p. 216"
+Symbolanthus tricolor,,,,"Acero-Rodríguez & León Vargas 2016, Tabla 3, p. 217"
+Laurenbergia tetrandra,,,,"Acero-Rodríguez & León Vargas 2016, Tabla 3, p. 217"
+Juncus articus,,,,"Acero-Rodríguez & León Vargas 2016, Tabla 3, p. 217"
+Banisteriopsis martiniana,,,,"Acero-Rodríguez & León Vargas 2016, Tabla 3, p. 217"
+Ruyschia tremadena,,,,"Acero-Rodríguez & León Vargas 2016, Tabla 3, p. 217"
+Anaectocalyx bracteosa,,,,"Acero-Rodríguez & León Vargas 2016, Tabla 3, p. 217"
+Blakea schlimii,,,,"Acero-Rodríguez & León Vargas 2016, Tabla 3, p. 217"
+Marcetia taxifolia,,,,"Acero-Rodríguez & León Vargas 2016, Tabla 3, p. 217"
+Miconia theaezans,,,,"Acero-Rodríguez & León Vargas 2016, Tabla 3, p. 217"
+Monochaetum bonplandii,,,,"Acero-Rodríguez & León Vargas 2016, Tabla 3, p. 217"
+Cybianthus fendleri,,,,"Acero-Rodríguez & León Vargas 2016, Tabla 3, p. 217"
+Acineta superba,,,,"Acero-Rodríguez & León Vargas 2016, Tabla 3, p. 218"
+Elleanthus lupulinus,,,,"Acero-Rodríguez & León Vargas 2016, Tabla 3, p. 218"
+Epidendrum dendrobii,,,,"Acero-Rodríguez & León Vargas 2016, Tabla 3, p. 218"
+Epidendrum secundum,,,,"Acero-Rodríguez & León Vargas 2016, Tabla 3, p. 218"
+Maxillaria graminifolia,,,,"Acero-Rodríguez & León Vargas 2016, Tabla 3, p. 218"
+Maxillaria miniata,,,,"Acero-Rodríguez & León Vargas 2016, Tabla 3, p. 218"
+Maxillaria ruberrima,,,,"Acero-Rodríguez & León Vargas 2016, Tabla 3, p. 218"
+Oncidium globuliferum,,,,"Acero-Rodríguez & León Vargas 2016, Tabla 3, p. 218"
+Pleurothallis meridana,,,,"Acero-Rodríguez & León Vargas 2016, Tabla 3, p. 218"
+Arthrostylidium venezuelae,,,,"Acero-Rodríguez & León Vargas 2016, Tabla 3, p. 218"
+Sorghum halepense,,,,"Acero-Rodríguez & León Vargas 2016, Tabla 3, p. 219"
+Ladenbergia undata,,,,"Acero-Rodríguez & León Vargas 2016, Tabla 3, p. 219"
+Psychotria aubletiana,,,,"Acero-Rodríguez & León Vargas 2016, Tabla 3, p. 219"
+Eccremis coarctata,,,,"Acero-Rodríguez & León Vargas 2016, Tabla 3, p. 219"
+Pteridium aquilinum,,,,"Acero-Rodríguez & León Vargas 2016, Tabla 3, p. 219"
+Lycopodiella cernua,,,,"Acero-Rodríguez & León Vargas 2016, Tabla 3, p. 220"
+Campylopus argyrocaulon,,,,"Acero-Rodríguez & León Vargas 2016, Tabla 3, p. 220"
+Squamidium leucotrichum,,,,"Acero-Rodríguez & León Vargas 2016, Tabla 3, p. 220"
+Phyllogonium fulgens,,,,"Acero-Rodríguez & León Vargas 2016, Tabla 3, p. 220"
+Sphagnum cuspidatum,,,,"Acero-Rodríguez & León Vargas 2016, Tabla 3, p. 220"
+Sphagnum recurvum,,,,"Acero-Rodríguez & León Vargas 2016, Tabla 3, p. 221"
+Sphagnum sancto-josephense,,,,"Acero-Rodríguez & León Vargas 2016, Tabla 3, p. 221"
+Colura tenuicornis,,,,"Acero-Rodríguez & León Vargas 2016, Tabla 3, p. 221"
+Microlejeunea epiphylla,,,,"Acero-Rodríguez & León Vargas 2016, Tabla 3, p. 221"
+Piper caracasanum,,,,"Acero-Rodríguez & León Vargas 2016, Área de estudio, bosque que rodea la turbera, p. 206"
+Podocarpus oleifolius,,,,"Acero-Rodríguez & León Vargas 2016, Área de estudio, bosque que rodea la turbera, p. 206"
+Wettinia praemorsa,,,,"Acero-Rodríguez & León Vargas 2016, Área de estudio, bosque que rodea la turbera, p. 206"

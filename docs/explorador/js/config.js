@@ -197,6 +197,8 @@ export const PATHS = {
   obras: "data/obras.json",
   pdfCitas: "data/pdf_citas.json",
   conservacion: "data/conservacion.json",
+  // Localidad del tipo y material citado en la publicación original (build_explorador_data.py → protologos.json)
+  protologos: "data/protologos.json",
   // Opcional: generado por scripts/descargar_descripciones_gbif.py
   descripciones: "data/descripciones/indice.json",
 };
@@ -277,6 +279,18 @@ export const EVIDENCE = [
     color: "#4f6d7a", method: "Estados de la evaluación publicada en GBIF",
     desc: `El estado figura en la distribución de la especie en la Lista roja de los árboles endémicos de Venezuela ${refParen("arbolesEndemicos")}, según la evaluación UICN citada para cada especie. Si la fuente solo indica «Venezuela», la especie no se asigna a ningún estado.`,
     scopes: ["estado", "custom"], stateList: true, presence: "area",
+  },
+  {
+    marcada: true, key: "pro", short: "Protólogo", label: "Publicación original de la especie (protólogo) o literatura taxonómica",
+    color: "#7a5195", method: "Localidad del ejemplar tipo y del material que cita la obra, leída en la publicación con su página",
+    desc: "El estado es el de la localidad del ejemplar tipo, o de otros ejemplares que la publicación cita (paratipos, material examinado), en la obra donde se describió la especie o en una revisión taxonómica. Cada dato se leyó en la obra (Biodiversity Heritage Library, Plazi o la revista) y se guarda con su cita y su página (data-curacion/protologos_ubicacion.csv). Se usa para especies sin ubicación en las demás fuentes, empezando por las endémicas.",
+    scopes: ["estado", "custom"], stateList: true, presence: "area",
+  },
+  {
+    key: "proQ", short: "Protólogo · dudoso", label: "Protólogo o literatura taxonómica · estado dudoso («?»)",
+    color: "#c9b3dc", method: "Localidad de la obra que puede estar en este estado o en otro",
+    desc: "La localidad que da la publicación (por ejemplo, un río o un camino que cruza un límite) puede estar en este estado o en uno vecino; el autor del proyecto la marca con «?» (data-curacion/protologos_ubicacion.csv). NO se cuenta como presencia confirmada; se muestra para que el dato sea visible y auditable.",
+    scopes: ["estado", "custom"], stateList: true, doubtful: true,
   },
   {
     key: "res", short: "Sin desglose", label: "Estado consolidado sin fuente desagregada",
@@ -361,8 +375,9 @@ export const AREA_SUMMARY = [
   { id: "libroRojoEco", keys: ["lre"], color: "#8e5ea2", label: `Especies nombradas por el ${refName("libroRojoEco")} al describir la formación` },
   { id: "catalogo", keys: ["cat"], color: "#2f6fb5", label: `Especies del ${refName("catalogo")} en estados cubiertos por completo` },
   { id: "herbario", keys: ["hg", "hp"], color: "#d9a21b", label: "Especies con especímenes de herbario (GBIF, PteridoPortal) en estados cubiertos por completo" },
+  { id: "protologo", keys: ["pro"], color: "#7a5195", label: "Especies con la localidad de su protólogo o de una revisión taxonómica en estados cubiertos por completo" },
   { id: "listasRojas", keys: ["lrf", "arb"], color: "#b23a48", label: "Especies citadas en listas rojas con distribución por estado, en estados cubiertos por completo" },
-  { id: "dudoso", keys: ["catQ"], color: "#9cbde3", label: `Registros dudosos («?») del ${refName("catalogo")} en estados cubiertos` },
+  { id: "dudoso", keys: ["catQ", "proQ"], color: "#9cbde3", label: `Registros dudosos («?») del ${refName("catalogo")} o de protólogos en estados cubiertos` },
   { id: "auditoria", keys: ["res"], color: "#8a8a8a", label: "Estados consolidados sin fuente desagregada (auditoría)" },
   { id: "potencial", keys: ["pot"], color: "#b9b9ae", label: `Especies potenciales según el ${refName("catalogo")} (no es presencia)` },
   { id: "potencialBiblio", keys: ["regp", "revp"], color: "#d9b8a8", label: "Especies potenciales según bibliografía regional sin localidad en el área (no es presencia)" },
@@ -517,3 +532,11 @@ export const STATES = {
 };
 
 export const PAGE_SIZE = 50;
+
+// Estatus de la WCVP con que se guarda un sinónimo (flora.json → synonyms[i][2]), en español.
+// Las etiquetas «Sinónimo» y «Variante ortográfica» ya las escribe build_web_data.py.
+export const SYN_STATUS_ES = {
+  Illegitimate: "Nombre ilegítimo", Invalid: "Nombre inválido",
+  Orthographic: "Variante ortográfica (estatus de la WCVP)", Misapplied: "Nombre mal aplicado",
+};
+export const synStatus = (st) => SYN_STATUS_ES[st] || st;

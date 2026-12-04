@@ -32,6 +32,15 @@ Reglas científicas y de curación:
   7. Cero datos inventados: estados y altitudes se conjugan únicamente a partir de
      registros reales (incluyendo cruce espacial punto-en-polígono confirmado por GPS);
      si faltan, quedan vacíos (`[]` / `null`). Se excluyen sp., cf. y aff.
+  8. Homónimos de la WCVP: el cruce es por nombre sin autor. Si la WCVP tiene ese nombre
+     para VARIAS especies aceptadas y la fuente trae el autor (hoy, el Nuevo Catálogo:
+     data-curacion/catalogo_2008_autores.csv, leído del PDF), se usa el registro cuyo autor
+     coincide (igual, misma persona o mismo autor principal; scripts/autores.py), solo si
+     lleva a una única especie; si ese registro no lleva a ninguna especie aceptada (nombre
+     «sin ubicar»), la entrada no se une. Si no, se cruza como siempre. Las equivalencias manuales
+     mandan sobre esta regla. Cada desempate que cambia la especie queda en
+     data-curacion/homonimos_desempatados.csv y en una nota de la ficha (decisión del
+     autor, 2026-12-03). GBIF no lo necesita: agrupa por la especie que GBIF ya asignó.
 
 Desarrollado por Napoleón H. Malpica
 """
@@ -466,6 +475,7 @@ def construir_trazabilidad_lr(acc_name, lr_entries):
 # Territorio venezolano en las áreas TDWG de la WCVP (VEN + VNA): ver scripts/territorio.py
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from territorio import AREAS_VENEZUELA  # noqa: E402
+from autores import COINCIDE, ORDEN, comparar  # noqa: E402  (regla 8: homónimos)
 import coordenadas_relleno  # noqa: E402  (centro del país o de un estado: no es un punto GPS)
 
 
@@ -636,7 +646,33 @@ class WCVPBackbone:
             return pid, st, rk, f_u, None, tn
         return min(validos, key=score)
 
-    def resolver(self, binomio_limpio, fam_up="", overrides=None, allow_fuzzy=True, exact_names_set=None):
+    def _desempatar_por_autor(self, cands, autor, fam_up):
+        """Regla 8: si los registros de este nombre llevan a varias especies aceptadas, el que
+        tiene el autor de la fuente (clase COINCIDE de scripts/autores.py). None si no hay
+        homonimia, si ningún autor coincide o si los que coinciden llevan a especies distintas.
+        SIN_UBICAR si el autor identifica un registro que no lleva a ninguna especie aceptada (p. ej.
+        ilegítimo que remite a un nombre «Unplaced»): como todo nombre sin ubicar, no se une."""
+        destino = {}
+        for c in cands:
+            if c[1] == "Misapplied":
+                continue
+            sp = self._rollup_to_species(c[4])[0] if c[4] else None
+            destino[c] = sp
+        if len({d for d in destino.values() if d}) < 1 or len(set(destino.values())) < 2:
+            return None
+        clase = {c: comparar(autor, self.autores_pid.get(c[0], "")) for c in destino}
+        mejor = min(clase.values(), key=ORDEN.get)
+        if mejor not in COINCIDE:
+            return None
+        top = [c for c in destino if clase[c] == mejor]
+        dest_top = {destino[c] for c in top}
+        if dest_top == {None}:
+            return SIN_UBICAR
+        if len(dest_top) != 1:
+            return None
+        return self._elegir_mejor_candidato(top, fam_up)
+
+    def resolver(self, binomio_limpio, fam_up="", overrides=None, allow_fuzzy=True, exact_names_set=None, autor=""):
         key = binomio_limpio.lower().strip()
         if not key:
             return {"matched": False, "acc_id": None, "acc": None, "wcvp_status": "Inválido", "match_method": "Vacío", "matched_name": ""}
@@ -661,7 +697,39 @@ class WCVPBackbone:
 
         cands = self.cands_by_name.get(key)
         if cands:
-            pid, st, rk, f_u, acc_id, tn = self._elegir_mejor_candidato(cands, fam_up)
+            elegido = self._elegir_mejor_candidato(cands, fam_up)
+            metodo, desempate = "Exacto", None
+            por_autor = self._desempatar_por_autor(cands, autor, fam_up) if autor else None
+            if por_autor is SIN_UBICAR:
+                sin_autor = self._rollup_to_species(elegido[4])[0] if elegido[4] else None
+                sp_sin = self.acc_by_id.get(sin_autor) if sin_autor else None
+                return {
+                    "matched": False, "acc_id": None, "acc": None,
+                    "wcvp_status": "Unplaced", "match_method": "Sin ubicar (desempate por autor)",
+                    "matched_name": elegido[5],
+                    "desempate": {
+                        "autor_fuente": autor, "autor_wcvp_elegido": "", "estatus_wcvp_elegido": "sin ubicar",
+                        "autor_wcvp_sin_desempate": self.autores_pid.get(elegido[0], ""),
+                        "especie_sin_desempate": sp_sin["name"] if sp_sin else "",
+                        "powo_sin_desempate": sp_sin["powo_id"] if sp_sin else "",
+                    },
+                }
+            if por_autor is not None:
+                sin_autor = self._rollup_to_species(elegido[4])[0] if elegido[4] else None
+                con_autor = self._rollup_to_species(por_autor[4])[0]
+                if con_autor != sin_autor:
+                    sp_sin = self.acc_by_id.get(sin_autor) if sin_autor else None
+                    desempate = {
+                        "autor_fuente": autor,
+                        "autor_wcvp_elegido": self.autores_pid.get(por_autor[0], ""),
+                        "estatus_wcvp_elegido": por_autor[1],
+                        "autor_wcvp_sin_desempate": self.autores_pid.get(elegido[0], ""),
+                        "especie_sin_desempate": sp_sin["name"] if sp_sin else "",
+                        "powo_sin_desempate": sp_sin["powo_id"] if sp_sin else "",
+                    }
+                    metodo = "Exacto (desempate por autor)"
+                elegido = por_autor
+            pid, st, rk, f_u, acc_id, tn = elegido
             acc_id, acc = self._rollup_to_species(acc_id) if acc_id else (None, None)
             if acc:
                 return {
@@ -669,8 +737,9 @@ class WCVPBackbone:
                     "acc_id": acc_id,
                     "acc": acc,
                     "wcvp_status": st,
-                    "match_method": "Exacto",
+                    "match_method": metodo,
                     "matched_name": tn,
+                    "desempate": desempate,
                 }
             return {
                 "matched": False,
@@ -1150,6 +1219,28 @@ def _cargar_familias_genero_catalogo():
 
 
 FAMILIA_GENERO_CATALOGO = _cargar_familias_genero_catalogo()
+
+
+def _cargar_autores_catalogo():
+    """nombre (minúsculas) -> (autor, página) tal como los imprime el Catálogo (regla 8).
+    Un nombre impreso con dos autores distintos no se usa para desempatar."""
+    out, dudosos = {}, set()
+    p = os.path.join(CARPETA_CURACION, "catalogo_2008_autores.csv")
+    if os.path.exists(p):
+        with open(p, encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(line for line in f if not line.startswith("#")):
+                k, a = r["nombre"].strip().lower(), r["autor"].strip()
+                if not a:
+                    continue
+                if k in out and out[k][0] != a:
+                    dudosos.add(k)
+                out.setdefault(k, (a, r["pagina"]))
+    return {k: v for k, v in out.items() if k not in dudosos}
+
+
+AUTORES_CATALOGO = _cargar_autores_catalogo()
+HOMONIMOS_DESEMPATADOS = []   # filas de data-curacion/homonimos_desempatados.csv
+SIN_UBICAR = object()         # regla 8: el autor de la fuente identifica un nombre sin ubicar
 FAMILIAS_ADICIONALES_CORREGIDAS = []   # (archivo, nombre, familia de la fuente, familia del Catálogo)
 
 
@@ -1724,15 +1815,26 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
         return True
 
     # FASE 1: Procesar fuentes florísticas curadas nacionales (Nuevo Catálogo 2008 + adicionales curados)
+    ids_excel = {id(r) for r in registros_excel}
     for rec in registros_excel + registros_adicionales_curados:
         orig_name = rec["nombre_original"]
+        # Regla 8: autor del nombre tal como lo imprime el Catálogo (solo filas del Catálogo)
+        autor_cat, pag_cat = AUTORES_CATALOGO.get(orig_name.lower(), ("", "")) if id(rec) in ids_excel else ("", "")
         res = backbone.resolver(
             orig_name,
             rec["familia_original"],
             overrides=overrides,
             allow_fuzzy=True,
-            exact_names_set=nombres_excel_exactos if rec in registros_excel else None,
+            exact_names_set=nombres_excel_exactos if id(rec) in ids_excel else None,
+            autor=autor_cat,
         )
+        if res.get("desempate"):
+            HOMONIMOS_DESEMPATADOS.append({
+                "fuente": "Nuevo Catálogo (2008)", "nombre": orig_name, "pagina": pag_cat,
+                **res["desempate"],
+                "especie_asignada": res["acc"]["name"] if res["acc"] else "(sin unir: nombre sin ubicar en la WCVP)",
+                "powo_asignado": res["acc"]["powo_id"] if res["acc"] else "",
+            })
 
         fuentes_aud = list(rec["fuentes"]) + (["Libro Rojo (2020)"] if rec.get("tiene_lr") else [])
         auditoria_rows.append({
@@ -1749,7 +1851,7 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
             "estados": " ".join(rec["estados"]),
             **_cols_correccion(rec),
             "requiere_revision": (
-                "NO" if (res["matched"] and res["match_method"] in ("Exacto", "Manual (PDF/Curado)"))
+                "NO" if (res["matched"] and res["match_method"] in ("Exacto", "Exacto (desempate por autor)", "Manual (PDF/Curado)"))
                 else ("VERIFICAR_ORTOGRAFIA" if res["matched"] else "SI")
             ),
         })
@@ -1780,6 +1882,15 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
 
         stats_cruce[f"{res['match_method']} ({res['wcvp_status']})"] += 1
         _aplicar_registro(rec, res, res["acc_id"], res["acc"], crear_si_falta=True)
+        if res.get("desempate") and res["acc_id"] in validas_por_acc_id:
+            d = res["desempate"]
+            nota = (f"Homónimo resuelto por el autor: el Nuevo Catálogo (Hokche et al., 2008, p. {pag_cat}) cita "
+                    f"«{orig_name} {d['autor_fuente']}», que en la WCVP es {'el nombre aceptado' if d['estatus_wcvp_elegido'] == 'Accepted' else 'sinónimo'} "
+                    f"de esta especie. La WCVP usa el mismo nombre, con otro autor ({d['autor_wcvp_sin_desempate'] or 'sin autor'}), "
+                    f"para {d['especie_sin_desempate'] or 'otro taxón'}; sin el autor, la entrada del Catálogo se habría unido a esa especie.")
+            notas_sp = validas_por_acc_id[res["acc_id"]]["notas"]
+            if nota not in notas_sp:
+                notas_sp.append(nota)
 
     # FASE 2: Incorporar especies vasculares nativas de Venezuela en WCVP (VEN)
     wcvp_nuevas_agregadas = 0
@@ -2302,6 +2413,14 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
     pd.DataFrame(auditoria_rows).to_csv(
         os.path.join(CARPETA_CURACION, "auditoria_taxonomia.csv"), index=False, encoding="utf-8-sig"
     )
+    # Regla 8: homónimos de la WCVP resueltos por el autor de la fuente (solo los que cambian la especie)
+    cols_hom = ["fuente", "nombre", "pagina", "autor_fuente", "autor_wcvp_elegido", "estatus_wcvp_elegido",
+                "especie_asignada", "powo_asignado", "autor_wcvp_sin_desempate", "especie_sin_desempate",
+                "powo_sin_desempate"]
+    pd.DataFrame(HOMONIMOS_DESEMPATADOS, columns=cols_hom).sort_values(["nombre", "pagina"]).to_csv(
+        os.path.join(CARPETA_CURACION, "homonimos_desempatados.csv"), index=False, encoding="utf-8-sig"
+    )
+    print(f"Homónimos de la WCVP resueltos por el autor del Catálogo (regla 8): {len(HOMONIMOS_DESEMPATADOS)}")
     if INFORME_CORRECCIONES_CATALOGO:
         pd.DataFrame(INFORME_CORRECCIONES_CATALOGO).to_csv(
             ARCHIVO_INFORME_CORRECCIONES, index=False, encoding="utf-8-sig"

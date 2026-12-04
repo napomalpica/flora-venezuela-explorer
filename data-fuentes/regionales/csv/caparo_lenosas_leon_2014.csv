@@ -1,64 +1,69 @@
 nombre_original,estados,alt_min,alt_max,notas
-Acacia articulata,BA,140,140,
-Albizia pistaciifolia,BA,140,140,
-Annona montana,BA,140,140,
-Astronium graveolens,BA,140,140,
-Brosimum alicastrum,BA,140,140,
-Cecropia peltata,BA,140,140,
-Cedrela odorata,BA,140,140,
-Ceiba pentandra,BA,140,140,
-Chrysophyllum argenteum,BA,140,140,
-Citharexylum poeppigii,BA,140,140,
-Clavija ornata,BA,140,140,
-Coccoloba caracasana,BA,140,140,
-Coccoloba padiformis,BA,140,140,
-Cochlospermum orinocense,BA,140,140,
-Cochlospermum vitifolium,BA,140,140,
-Cordia thaisiana,BA,140,140,
-Crescentia amazonica,BA,140,140,
-Dendropanax arboreus,BA,140,140,
-Ficus donnell-smithii,BA,140,140,
-Fissicalyx fendleri,BA,140,140,
-Goethalsia meiantha,BA,140,140,
-Guarea guidonia,BA,140,140,
-Guazuma ulmifolia,BA,140,140,
-Gustavia tejerae,BA,140,140,
-Hybanthus prunifolius,BA,140,140,
-Inga acuminata,BA,140,140,
-Inga laurina,BA,140,140,
-Inga marginata,BA,140,140,
-Inga punctata,BA,140,140,
-Licania apetala,BA,140,140,Citada como aff.
-Lonchocarpus hedyosmus,BA,140,140,
-Luehea cymulosa,BA,140,140,
-Margaritaria nobilis,BA,140,140,
-Mouriri barinensis,BA,140,140,
-Muellera crucisrubierae,BA,140,140,
-Ochroma pyramidale,BA,140,140,
-Pachira quinata,BA,140,140,
-Phyllanthus elsiae,BA,140,140,
-Platymiscium pinnatum,BA,140,140,
-Pouteria procera,BA,140,140,
-Pouteria reticulata,BA,140,140,
-Protium crenatum,BA,140,140,
-Pterocarpus acapulcensis,BA,140,140,
-Sapium glandulosum,BA,140,140,
-Senna alata,BA,140,140,
-Sloanea guianensis,BA,140,140,
-Spondias mombin,BA,140,140,
-Sterculia apetala,BA,140,140,
-Swietenia macrophylla,BA,140,140,
-Tabebuia rosea,BA,140,140,
-Terminalia oblonga,BA,140,140,
-Trichanthera gigantea,BA,140,140,
-Trichilia martiana,BA,140,140,
-Trichilia maynasiana,BA,140,140,
-Trichilia micrantha,BA,140,140,
-Trichilia singularis,BA,140,140,
-Trichilia trifolia,BA,140,140,
-Triplaris weigeltiana,BA,140,140,
-Trophis racemosa,BA,140,140,
-Vitex orinocensis,BA,140,140,
-Zanthoxylum caribaeum,BA,140,140,
-Zanthoxylum setulosum,BA,140,140,
-Zygia longifolia,BA,140,140,
+Trichanthera gigantea,,,,"León 2014, Tabla 1, p. 96"
+Astronium graveolens,,,,"León 2014, Tabla 1, p. 96"
+Spondias mombin,,,,"León 2014, Tabla 1, p. 96"
+Annona montana,,,,"León 2014, Tabla 1, p. 96"
+Stemmadenia grandiflora,,,,"León 2014, Tabla 1, p. 96"
+Dendropanax arboreus,,,,"León 2014, Tabla 1, p. 96"
+Crescentia amazonica,,,,"León 2014, Tabla 1, p. 96"
+Tabebuia rosea,,,,"León 2014, Tabla 1, p. 96"
+Cochlospermum orinocense,,,,"León 2014, Tabla 1, p. 96"
+Cochlospermum vitifolium,,,,"León 2014, Tabla 1, p. 96"
+Cordia thaisiana,,,,"León 2014, Tabla 1, p. 96"
+Protium crenatum,,,,"León 2014, Tabla 1, p. 96"
+Licania aff. apetala,,,,"León 2014, Tabla 1, p. 96"
+Terminalia oblonga,,,,"León 2014, Tabla 1, p. 96"
+Sloanea guianensis,,,,"León 2014, Tabla 1, p. 96"
+Sapium glandulosum,,,,"León 2014, Tabla 1, p. 96"
+Acacia articulata,,,,"León 2014, Tabla 1, p. 96"
+Senna alata,,,,"León 2014, Tabla 1, p. 96"
+Albizia pistaciifolia,,,,"León 2014, Tabla 1, p. 97"
+Inga acuminata,,,,"León 2014, Tabla 1, p. 97"
+Inga laurina,,,,"León 2014, Tabla 1, p. 97"
+Inga marginata,,,,"León 2014, Tabla 1, p. 97"
+Inga punctata,,,,"León 2014, Tabla 1, p. 97"
+Zygia longifolia,,,,"León 2014, Tabla 1, p. 97"
+Fissicalyx fendleri,,,,"León 2014, Tabla 1, p. 97"
+Lonchocarpus hedyosmus,,,,"León 2014, Tabla 1, p. 97"
+Muellera crucisrubierae,,,,"León 2014, Tabla 1, p. 97"
+Platymiscium pinnatum,,,,"León 2014, Tabla 1, p. 97"
+Pterocarpus acapulcensis,,,,"León 2014, Tabla 1, p. 97"
+Vitex orinocensis,,,,"León 2014, Tabla 1, p. 97"
+Gustavia tejerae,,,,"León 2014, Tabla 1, p. 97"
+Ochroma pyramidale,,,,"León 2014, Tabla 1, p. 97"
+Pachira quinata,,,,"León 2014, Tabla 1, p. 97"
+Goethalsia meiantha,,,,"León 2014, Tabla 1, p. 97"
+Luehea cymulosa,,,,"León 2014, Tabla 1, p. 97"
+Luehea semanni,,,,"León 2014, Tabla 1, p. 97"
+Guazuma ulmifolia,,,,"León 2014, Tabla 1, p. 97"
+Herrania albiflora,,,,"León 2014, Tabla 1, p. 97"
+Ceiba pentandra,,,,"León 2014, Tabla 1, p. 97"
+Sterculia apetala,,,,"León 2014, Tabla 1, p. 98"
+Mouriri barinensis,,,,"León 2014, Tabla 1, p. 98"
+Cedrela odorata,,,,"León 2014, Tabla 1, p. 98"
+Guarea guidonia,,,,"León 2014, Tabla 1, p. 98"
+Swietenia macrophylla,,,,"León 2014, Tabla 1, p. 98"
+Trichilia martiana,,,,"León 2014, Tabla 1, p. 98"
+Trichilia maynasiana,,,,"León 2014, Tabla 1, p. 98"
+Trichilia micrantha,,,,"León 2014, Tabla 1, p. 98"
+Trichilia singularis,,,,"León 2014, Tabla 1, p. 98"
+Trichilia trifolia,,,,"León 2014, Tabla 1, p. 98"
+Brosimum alicastrum,,,,"León 2014, Tabla 1, p. 98"
+Clarisia biflora,,,,"León 2014, Tabla 1, p. 98"
+Ficus donnell-smithii,,,,"León 2014, Tabla 1, p. 98"
+Trophis racemosa,,,,"León 2014, Tabla 1, p. 98"
+Margaritaria nobilis,,,,"León 2014, Tabla 1, p. 98"
+Phyllanthus elsiae,,,,"León 2014, Tabla 1, p. 98"
+Coccoloba caracasana,,,,"León 2014, Tabla 1, p. 98"
+Coccoloba padiformis,,,,"León 2014, Tabla 1, p. 98"
+Triplaris weigeltiana,,,,"León 2014, Tabla 1, p. 98"
+Ruprechtia ramiflora,,,,"León 2014, Tabla 1, p. 98"
+Clavija ornata,,,,"León 2014, Tabla 1, p. 98"
+Zanthoxylum caribaeum,,,,"León 2014, Tabla 1, p. 98"
+Zanthoxylum setulosum,,,,"León 2014, Tabla 1, p. 98"
+Chrysophyllum argenteum,,,,"León 2014, Tabla 1, p. 98"
+Pouteria procera,,,,"León 2014, Tabla 1, p. 98"
+Pouteria reticulata,,,,"León 2014, Tabla 1, p. 98"
+Cecropia peltata,,,,"León 2014, Tabla 1, p. 99"
+Citharexylum poeppigii,,,,"León 2014, Tabla 1, p. 99"
+Hybanthus prunifolius,,,,"León 2014, Tabla 1, p. 99"

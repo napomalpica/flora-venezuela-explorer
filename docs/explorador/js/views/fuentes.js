@@ -4,7 +4,7 @@
 // Las cifras, la tabla de evidencias, las obras y las referencias se generan desde la
 // configuración (config.js) y los datos, nunca escritas a mano.
 // =============================================================================
-import { DB, getEvidence, loadJSON, getPdfCitas, getObras } from "../store.js";
+import { DB, getEvidence, loadJSON, getPdfCitas, getObras, getProtologos, taxonHref } from "../store.js";
 import { EVIDENCE, LAYERS, STATES, REFS, refFull, refIn, refName } from "../config.js";
 import { evidenceDef } from "../evidence.js";
 import { $, $$, esc, fmt, evBadge, downloadCSV, ICONS } from "../ui.js";
@@ -23,7 +23,15 @@ const GRUPOS_REF = [
 
 export async function render(root) {
   root.innerHTML = `<div class="page"><div class="panel-loading"><div class="spinner"></div></div></div>`;
-  const [ev, idx, pdfc, descIdx] = await Promise.all([getEvidence(), getObras(), getPdfCitas(), loadJSON("descripciones").catch(() => null)]);
+  const [ev, idx, pdfc, descIdx, proto] = await Promise.all([getEvidence(), getObras(), getPdfCitas(), loadJSON("descripciones").catch(() => null), getProtologos()]);
+  // Bibliografía de protólogos y literatura taxonómica: una fila por obra, con sus especies (protologos.json)
+  const protoObras = new Map();
+  for (const [id, lst] of Object.entries(proto?.species || {})) for (const r of lst) {
+    if (!protoObras.has(r.cita)) protoObras.set(r.cita, { cita: r.cita, url: r.url, leido: r.leido, sp: new Map() });
+    const sp = DB.byId.get(Number(id));
+    if (sp) protoObras.get(r.cita).sp.set(sp.id, sp);
+  }
+  const protoList = [...protoObras.values()].sort((a, b) => a.cita.localeCompare(b.cita, "es"));
   const pdfRes = pdfc?.meta?.resumen || {};
   const lowPdf = Object.entries(pdfRes).filter(([, r]) => r.especies_citadas && r.localizadas_en_pdf / r.especies_citadas < 0.5);
   const noLoc = DB.species.filter((s) => !DB.locatedIds.has(s.id)).length;
@@ -57,7 +65,7 @@ export async function render(root) {
 
   const toc = [["construccion", "Cómo se construye"], ["nombres", "Los nombres"], ["evidencia", "¿Cómo sabemos dónde está una planta?"], ["areas", "Analizar un área"],
     ["conservacion", "Conservación y endemismo"], ["ecosistemas", "Ecosistemas y paisaje"], ["fichas", "Descripciones e imágenes"], ["limites", "Límites de los datos"],
-    ["obras", "Obras regionales"], ["referencias", "Referencias"], ["codigo", "Código abierto"]];
+    ["obras", "Obras regionales"], ["protologos", "Protólogos"], ["referencias", "Referencias"], ["codigo", "Código abierto"]];
 
   root.innerHTML = `<div class="page prose-page">
     <header class="page-head"><h1>Fuentes y método</h1>
@@ -77,7 +85,7 @@ export async function render(root) {
     </section>
 
     <section id="nombres"><h2>2. Los nombres de las plantas</h2>
-      <p>La autoridad para los nombres es la <strong>${esc(refName("wcvp"))}</strong>, la lista mundial de plantas vasculares de los Jardines Botánicos de Kew, que también es la base de ${esc(refName("powo"))}. Cuando un nombre del Catálogo o de una obra regional es hoy un sinónimo, la planta se cuenta bajo su nombre aceptado y el nombre antiguo queda como sinónimo buscable. Así, el explorador reúne <strong>${fmt(DB.species.length)}</strong> especies aceptadas y <strong>${fmt(DB.synonyms.length)}</strong> sinónimos.</p>
+      <p>La autoridad para los nombres es la <strong>${esc(refName("wcvp"))}</strong>, la lista mundial de plantas vasculares de los Jardines Botánicos de Kew, que también es la base de ${esc(refName("powo"))}. Cuando un nombre del Catálogo o de una obra regional es hoy un sinónimo, la planta se cuenta bajo su nombre aceptado y el nombre antiguo queda como sinónimo buscable. Así, el explorador reúne <strong>${fmt(DB.species.length)}</strong> especies aceptadas y <strong>${fmt(DB.synonyms.length)}</strong> <a href="#/sinonimos">sinónimos</a>.</p>
       <p>Hay tres reglas fijas:</p>
       <ul class="plain-list">
         <li><b>La WCVP es el criterio de referencia.</b> Si la WCVP (y POWO, que la publica) trata dos nombres como especies distintas, aquí también se consideran distintas, aunque una obra los trate como una sola.</li>
@@ -155,13 +163,22 @@ export async function render(root) {
       </tbody></table></div>
     </section>
 
-    <section id="referencias"><h2>10. Referencias</h2>
-      <p>Fuentes principales de datos, agrupadas por tema. Entre paréntesis, cómo se citan en el sitio. Las obras regionales están en la sección anterior.</p>
+    <section id="protologos"><h2>10. Protólogos y literatura taxonómica (${fmt(protoList.length)})</h2>
+      <p>Publicaciones donde se describió una especie (su <em>protólogo</em>) o revisiones taxonómicas que citan ejemplares. De cada una se toma el estado de la localidad del ejemplar tipo, y de los demás ejemplares que cite, con la altitud que imprime y la página. Se usan para las especies que ninguna otra fuente ubica en un estado, empezando por las endémicas; cada obra se leyó en la Biodiversity Heritage Library (a través de Internet Archive), en Plazi o en la propia revista. Hoy aportan la ubicación de ${fmt(proto?.meta?.con_estado ?? proto?.meta?.especies ?? 0)} especies; las obras que no dan estado se muestran igual en la ficha. Si la localidad puede estar en un estado o en el vecino (un río o un camino que cruza un límite), el estado se marca con «?» y no cuenta como presencia. Si la obra sitúa el tipo fuera de Venezuela y POWO/WCVP la da como endémica, la especie sigue endémica (POWO manda) y la ficha lo explica con una nota.</p>
+      ${protoList.length ? `<div class="results-tools"><button type="button" class="btn-ghost" id="proto-csv">${ICONS.download} Descargar tabla</button></div>
+      <div class="table-wrap"><table class="data-table obras"><thead><tr><th>Obra</th><th>Especies</th><th>Leída en</th></tr></thead><tbody>
+        ${protoList.map((o) => `<tr><td>${esc(o.cita)}${o.url ? ` <a href="${esc(o.url)}" target="_blank" rel="noopener">↗</a>` : ""}</td>
+          <td>${[...o.sp.values()].map((s) => `<a href="${taxonHref(s)}"><i>${esc(s.name)}</i></a>`).join(", ")}</td><td class="small">${esc(o.leido || "")}</td></tr>`).join("")}
+      </tbody></table></div>` : `<p class="muted">Aún no hay protólogos cargados.</p>`}
+    </section>
+
+    <section id="referencias"><h2>11. Referencias</h2>
+      <p>Fuentes principales de datos, agrupadas por tema. Entre paréntesis, cómo se citan en el sitio. Las obras regionales y los protólogos están en las secciones 9 y 10.</p>
       ${referenciasAgrupadas(M)}
       <p class="small muted">Capas del mapa: ${LAYERS.map((l) => `${esc(l.label)} (${esc(l.citation)})`).join("; ")}.</p>
     </section>
 
-    <section id="codigo"><h2>11. Código abierto y cómo citar</h2>
+    <section id="codigo"><h2>12. Código abierto y cómo citar</h2>
       <p>El código y los datos curados del explorador están en GitHub: <a href="${REPO}" target="_blank" rel="noopener">${REPO.replace("https://", "")} ↗</a>. Allí se puede ver cómo se calcula cada cifra, rehacer los datos desde las fuentes originales y proponer correcciones. Las decisiones de curación (correcciones del Catálogo con su página, equivalencias de nombres, altitudes de obras y formaciones) están en tablas abiertas, cada una con su justificación.</p>
       <p>Los archivos de datos de esta web incluyen datos procesados de terceros (WCVP, GBIF, PteridoPortal, Lista Roja de la UICN, mapas del Geoportal de Provita y obras publicadas). Cada fuente conserva su licencia y sus condiciones de uso, y debe citarse como se indica en esta página. El código del proyecto tiene licencia MIT y la curación del autor, CC BY 4.0.</p>
       <p><b>Cómo citar.</b> Cada ficha de especie trae su cita sugerida, con la fecha de consulta. Al usar un dato concreto, cita también la fuente original que se indica junto a él.</p>
@@ -172,6 +189,8 @@ export async function render(root) {
   $("#obras-csv", root).addEventListener("click", () => downloadCSV("obras_regionales.csv",
     ["id_obra", "cita_corta", "cita_completa", "verificacion_cita", "categoria", "estados", "n_en_base", "n_nuevas_para_portal", "tiene_poligono", "url"],
     obras.map((o) => [o.id_obra, o.cita_corta, o.cita_completa, o.cita_verificacion || "", o.categoria, (o.estados || []).join(" "), o.n_en_base, o.n_nuevas_para_portal, o.tiene_poligono ? 1 : 0, o.url])));
+  $("#proto-csv", root)?.addEventListener("click", () => downloadCSV("protologos.csv", ["cita", "url", "leido_en", "especies"],
+    protoList.map((o) => [o.cita, o.url || "", o.leido || "", [...o.sp.values()].map((s) => s.name).join("; ")])));
 }
 
 function referenciasAgrupadas(M) {

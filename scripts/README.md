@@ -10,7 +10,7 @@ Todos se ejecutan desde la carpeta raíz del proyecto: `python scripts/<nombre>.
 |---|---|
 | `base` | `procesar_gbif` → `procesar_pteridoportal` → `build_web_data` → `generar_ocurrencias_gps` → `generar_detalle_fichas` → `procesar_ecosistemas` → `indexar_pdfs_regionales` → `build_explorador_data` |
 | `gis` | `actualizar_capa_ecosistemas` → `generar_detalle_fichas` → `procesar_ecosistemas` → `build_explorador_data` |
-| `regionales` | `asignar_poligonos_regionales` → `compilar_regionales` → `enriquecer_resumenes_regionales` → `generar_detalle_fichas` → `indexar_pdfs_regionales` → `build_explorador_data` |
+| `regionales` | `asignar_poligonos_regionales` → `grafias_obras_regionales` → `compilar_regionales` → `enriquecer_resumenes_regionales` → `generar_detalle_fichas` → `indexar_pdfs_regionales` → `build_explorador_data` |
 
 ## Qué hace cada script
 
@@ -30,6 +30,7 @@ Todos se ejecutan desde la carpeta raíz del proyecto: `python scripts/<nombre>.
 | `build_web_data.py` | **El script central.** Une el Excel del *Nuevo Catálogo*, WCVP/POWO, GBIF, PteridoPortal, el Libro Rojo y la UICN; aplica las correcciones de `data-curacion/`; escribe `docs/data/flora.json` y los informes de auditoría. **Las reglas de curación están escritas al principio del archivo.** |
 | `lista_roja_2020.py` | Categorías y endemismo del Libro Rojo de la Flora Venezolana 2020, desde su lista publicada (la usa `build_web_data.py`). |
 | `notas_endemismo.py` | Nota de la ficha cuando una obra nacional da una especie como endémica y POWO la registra fuera de Venezuela. |
+| `autores.py` | Comparación de autores de nombres científicos (única definición): la usan `build_web_data.py` (regla 8, homónimos) y `auditar_autores_catalogo.py`. |
 | `territorio.py` | Definición única de «Venezuela» en las áreas de WCVP (VEN + VNA) y regla de endemismo según WCVP. |
 | `flora_hash.py` | Sello `flora_hash`: garantiza que todos los archivos derivados corresponden al mismo `flora.json`. |
 | `reindexar_ids.py` | Repara un archivo derivado antiguo cuyos ids de especie quedaron desfasados. |
@@ -59,12 +60,16 @@ Todos se ejecutan desde la carpeta raíz del proyecto: `python scripts/<nombre>.
 | Script | Qué hace |
 |---|---|
 | `asignar_poligonos_regionales.py` | Asocia cada obra a su polígono (área protegida, cuenca). Solo escribe los enlaces revisados a mano (`MAPEO_MANUAL`). |
-| `compilar_regionales.py` | Une las listas de especies de las obras con `flora.json`. |
+| `grafias_obras_regionales.py` | Grafías de las listas regionales que no están en la WCVP: propone el nombre POWO a ≤ 2 letras si es de la familia que imprime la obra (o equivalente, `data-curacion/familias_equivalentes.csv`) → `data-curacion/grafias_obras_regionales.csv` (columna `decision` del autor). |
+| `compilar_regionales.py` | Une las listas de especies de las obras con `flora.json`; cruza las grafías asumidas con nota. |
+| `auditar_obras_regionales.py` | Revisión de las listas regionales frente a su obra (`data-curacion/revision_obras_regionales.csv`); la lee `compilar_regionales.py`. |
 | `altitud_obras.py` | Rango de altitud curado de las obras que no lo dan (`data-curacion/altitud_obras.csv`). |
 | `enriquecer_resumenes_regionales.py` | Revisa los resúmenes de las obras y avisa de incoherencias geográficas. |
 | `indexar_pdfs_regionales.py` | Página del PDF donde cada obra cita cada especie. |
 | `extraer_pdf_regional.py` | Extrae la lista de especies de un PDF regional (se usa al añadir una obra). |
-| `extraer_guiana_shield.py`, `extraer_anexos_bolivar.py`, `extraer_cuyagua_ocr.py` | Extracción específica de tres obras (Guiana Shield; Gran Sabana e Imataca; Cuyagua). |
+| `extraer_guiana_shield.py`, `extraer_anexos_bolivar.py`, `extraer_cuyagua_ocr.py`, `extraer_guaramacal_dorr.py` | Extracción específica de cuatro obras (Guiana Shield; Gran Sabana e Imataca; Cuyagua; Guaramacal, con altitud por taxón). |
+| `extraer_listas_regionales.py` | Lista de una obra regional leída de sus entradas de catálogo o de su tabla de especies (por letra, párrafo o fila), con página, altitud por entrada (o en columnas propias) si la da y control contra el total de la obra; admite tablas giradas, llamadas pegadas al nombre, erratas de composición documentadas y especies de la obra fuera de la tabla (`adicionales`, transcritas en `data-curacion/transcripciones/`), obras repartidas en varios PDF (`partes`) y texto con el código de la fuente desplazado (`decodificar`, helechos de *Flora de los Llanos*). |
+| `lista_desde_transcripcion.py` | Lista de una obra cuya tabla está escaneada, cuyas filas no se pueden leer del PDF o que no publica lista, desde su transcripción manual en `data-curacion/transcripciones/`. |
 | `descargar_bibliografia.py` | Descarga PDF de acceso abierto de la bibliografía regional. |
 
 ### 6. Auditorías contra los libros impresos

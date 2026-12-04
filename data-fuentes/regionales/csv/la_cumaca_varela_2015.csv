@@ -1,51 +1,56 @@
 nombre_original,estados,alt_min,alt_max,notas
-Achyranthes altissima,CA,450,700,
-Alternanthera iresinoides,CA,450,700,
-Amaranthus spinosus,CA,450,700,
-Ampelocera macphersonii,CA,450,700,
-Anacardium occidentale,CA,450,700,
-Aniba hostmanniana,CA,450,700,
-Annona muricata,CA,450,700,
-Aspidosperma polyneuron,CA,450,700,
-Begonia humilis,CA,450,700,
-Bidens reptans,CA,450,700,
-Blechum pyramidatum,CA,450,700,
-Borreria latifolia,CA,450,700,
-Bougainvillea spectabilis,CA,450,700,
-Brownea coccinea,CA,450,700,
-Carica papaya,CA,450,700,
-Cassia bacillaris,CA,450,700,
-Chamissoa altissima,CA,450,700,
-Chromolaena odorata,CA,450,700,
-Cissus alata,CA,450,700,
-Citrus aurantium,CA,450,700,
-Convolvulus batatas,CA,450,700,
-Cordia curassavica,CA,450,700,
-Cyathula achyranthoides,CA,450,700,
-Cyrtocarpa velutinifolia,CA,450,700,
-Davilla kunthii,CA,450,700,
-Delonix regia,CA,450,700,
-Desmochaeta achyranthoides,CA,450,700,
-Eryngium foetidum,CA,450,700,
-Eugenia cribrata,CA,450,700,
-Heliotropium procumbens,CA,450,700,
-Hyptis pectinata,CA,450,700,
-Ipomoea batatas,CA,450,700,
-Leonotis nepetifolia,CA,450,700,
-Mangifera indica,CA,450,700,
-Milleria quinqueflora,CA,450,700,
-Nepeta pectinata,CA,450,700,
-Pfaffia iresinoides,CA,450,700,
-Piper dilatatum,CA,450,700,
-Piper prunifolium,CA,450,700,
-Psidium guajava,CA,450,700,
-Scleria melaleuca,CA,450,700,
-Senna bacillaris,CA,450,700,
-Senna obtusifolia,CA,450,700,
-Serjania atrolineata,CA,450,700,
-Spermacoce latifolia,CA,450,700,
-Tabebuia chrysantha,CA,450,700,
-Tabebuia rosea,CA,450,700,
-Tournefortia hirsutissima,CA,450,700,
-Tournefortia maculata,CA,450,700,
-Triumfetta semitriloba,CA,450,700,
+Blechum pyramidatum,,,,"Varela et al. 2015, Tabla 1, p. 5"
+Amaranthus spinosus,,,,"Varela et al. 2015, Tabla 1, p. 5"
+Chamissoa altissima,,,,"Varela et al. 2015, Tabla 1, p. 5"
+Cyathula achyranthoides,,,,"Varela et al. 2015, Tabla 1, p. 5"
+Pfaffia iresinoides,,,,"Varela et al. 2015, Tabla 1, p. 5"
+Anacardium occidentale,,,,"Varela et al. 2015, Tabla 1, p. 5"
+Cyrtocarpa velutinifolia,,,,"Varela et al. 2015, Tabla 1, p. 5"
+Mangifera indica,,,,"Varela et al. 2015, Tabla 1, p. 5"
+Annona murica,,,,"Varela et al. 2015, Tabla 1, p. 5"
+Eryngium foetidum,,,,"Varela et al. 2015, Tabla 1, p. 5"
+Aspidosperma polyneuron,,,,"Varela et al. 2015, Tabla 1, p. 5"
+Bidens reptans,,,,"Varela et al. 2015, Tabla 1, p. 5"
+Chromolaena odorata,,,,"Varela et al. 2015, Tabla 1, p. 5"
+Milleria quinqueflora,,,,"Varela et al. 2015, Tabla 1, p. 5"
+Pseudoelephantopus spicatus,,,,"Varela et al. 2015, Tabla 1, p. 5"
+Begonia humilis,,,,"Varela et al. 2015, Tabla 1, p. 5"
+Tabebuia chrysantha,,,,"Varela et al. 2015, Tabla 1, p. 5"
+Tabebuia rosea,,,,"Varela et al. 2015, Tabla 1, p. 5"
+Cordia curassavica,,,,"Varela et al. 2015, Tabla 1, p. 5"
+Heliotropium procumbens,,,,"Varela et al. 2015, Tabla 1, p. 5"
+Tournefortia hirsutissima,,,,"Varela et al. 2015, Tabla 1, p. 5"
+Tournefortia maculata,,,,"Varela et al. 2015, Tabla 1, p. 5"
+Trema micrantha,,,,"Varela et al. 2015, Tabla 1, p. 5"
+Brownea coccinea,,,,"Varela et al. 2015, Tabla 1, p. 5"
+Delonix regia,,,,"Varela et al. 2015, Tabla 1, p. 5"
+Senna bacillaris,,,,"Varela et al. 2015, Tabla 1, p. 5"
+Senna obtusifolia,,,,"Varela et al. 2015, Tabla 1, p. 5"
+Chamissoa altissima var. altissima,,400,500,"Varela et al. 2015, Apéndice 1 (Contreras 0023), p. 9"
+Cyathula achyranthoides,,400,500,"Varela et al. 2015, Apéndice 1 (Contreras & Carrasquero 0022), p. 9"
+Pfaffia iresinoides,,400,500,"Varela et al. 2015, Apéndice 1 (Contreras 0025), p. 9"
+Aspidosperma polyneuron,,400,500,"Varela et al. 2015, Apéndice 1 (Contreras & Carrasquero 0026), p. 9"
+Milleria quinqueflora,,400,500,"Varela et al. 2015, Apéndice 1 (Contreras 0032), p. 9"
+Senna bacillaris var. bacillaris,,400,500,"Varela et al. 2015, Apéndice 1 (Contreras 0037), p. 9"
+Ipomoea batatas,,400,500,"Varela et al. 2015, Apéndice 1 (Vera 002), p. 9"
+Scleria melaleuca,,400,500,"Varela et al. 2015, Apéndice 1 (Contreras 0036a), p. 10"
+Davilla kunthii,,400,500,"Varela et al. 2015, Apéndice 1 (Contreras 0044), p. 10"
+Hyptis pectinata,,400,500,"Varela et al. 2015, Apéndice 1 (Contreras 0045), p. 10"
+Leonotis nepetifolia,,400,500,"Varela et al. 2015, Apéndice 1 (Vera 008), p. 10"
+Aniba hostmanniana,,600,700,"Varela et al. 2015, Apéndice 1 (Varela 0211), p. 10"
+Triumfetta semitriloba,,600,700,"Varela et al. 2015, Apéndice 1 (Varela 0210), p. 10"
+Eugenia cribrata,,600,700,"Varela et al. 2015, Apéndice 1 (Varela 0213), p. 10"
+Piper dilatatum,,400,500,"Varela et al. 2015, Apéndice 1 (Contreras 0048), p. 10"
+Piper prunifolium subsp. prunifolium,,400,500,"Varela et al. 2015, Apéndice 1 (Vera 0014), p. 10"
+Borreria latifolia,,400,500,"Varela et al. 2015, Apéndice 1 (Contreras 0055), p. 10"
+Serjania atrolineata,,400,500,"Varela et al. 2015, Apéndice 1 (Contreras, Petit & Moreno 0058), p. 11"
+Ampelocera macphersonii,,600,700,"Varela et al. 2015, Apéndice 1 (Varela 0200), p. 11"
+Cissus alata,,400,500,"Varela et al. 2015, Apéndice 1 (Contreras 0066), p. 11"
+Annona muricata,,,,"Varela et al. 2015, texto (frutal no nativo de la finca), p. 7"
+Carica papaya,,,,"Varela et al. 2015, texto (frutal no nativo de la finca), p. 7"
+Citrus aurantium,,,,"Varela et al. 2015, texto (frutal no nativo de la finca), p. 7"
+Mangifera indica,,,,"Varela et al. 2015, texto (frutal no nativo de la finca), p. 7"
+Psidium guajava,,,,"Varela et al. 2015, texto (frutal no nativo de la finca), p. 7"
+Bougainvillea spectabilis,,,,"Varela et al. 2015, texto (ornamental no nativa de la finca), p. 7"
+Delonix regia,,,,"Varela et al. 2015, texto (ornamental no nativa de la finca), p. 7"
+Hibiscus rosa-sinensi,,,,"Varela et al. 2015, texto (ornamental no nativa de la finca), p. 7"

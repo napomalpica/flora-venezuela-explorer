@@ -1,44 +1,46 @@
 nombre_original,estados,alt_min,alt_max,notas
-Achatocarpus gracilis,ZU,0,20,
-Achatocarpus nigricans,ZU,0,20,
-Acrostichum aureum,ZU,0,20,
-Alternanthera brasiliana,ZU,0,20,
-Alternanthera sessilis,ZU,0,20,
-Annona glabra,ZU,0,20,
-Avicennia germinans,ZU,0,20,
-Azadirachta indica,ZU,0,20,
-Banisteriopsis lucida,ZU,0,20,Citada como cf.
-Ceiba pentandra,ZU,0,20,
-Coccoloba uvifera,ZU,0,20,
-Combretum decandrum,ZU,0,20,
-Conocarpus erectus,ZU,0,20,
-Copernicia tectorum,ZU,0,20,
-Coursetia ferruginea,ZU,0,20,
-Crinum erubescens,ZU,0,20,
-Dactyloctenium aegyptium,ZU,0,20,
-Dalbergia ecastophyllum,ZU,0,20,
-Erythroxylum cumanense,ZU,0,20,
-Fimbristylis spadicea,ZU,0,20,
-Gomphrena vermicularis,ZU,0,20,
-Guapira ferruginea,ZU,0,20,
-Hibiscus pernambucensis,ZU,0,20,
-Hibiscus tiliaceus,ZU,0,20,
-Hippocratea volubilis,ZU,0,20,
-Inga vera subsp. vera,ZU,0,20,
-Laguncularia racemosa,ZU,0,20,
-Lepidesmia squarrosa,ZU,0,20,
-Paullinia fuscescens,ZU,0,20,
-Pavonia paludicola,ZU,0,20,
-Peltophorum pterocarpum,ZU,0,20,
-Phoradendron mucronatum,ZU,0,20,
-Pterocarpus officinalis,ZU,0,20,
-Quadrella odoratissima,ZU,0,20,
-Rhabdadenia biflora,ZU,0,20,
-Rhizophora mangle,ZU,0,20,
-Ruellia paniculata,ZU,0,20,
-Sesuvium portulacastrum,ZU,0,20,
-Sporobolus virginicus,ZU,0,20,
-Struthanthus dichotrianthus,ZU,0,20,Citada como aff.
-Terminalia catappa,ZU,0,20,
-Thespesia populnea,ZU,0,20,
-Trianthema portulacastrum,ZU,0,20,
+Ruellia paniculata,,,,"Vera et al. 2010, Tabla 1, p. 28"
+Achatocarpus nigricans,,,,"Vera et al. 2010, Tabla 1, p. 28"
+Sesuvium portulacastrum,,,,"Vera et al. 2010, Tabla 1, p. 28"
+Trianthema portulacastrum,,,,"Vera et al. 2010, Tabla 1, p. 28"
+Alternanthera brasiliana,,,,"Vera et al. 2010, Tabla 1, p. 28"
+Alternanthera sessilis,,,,"Vera et al. 2010, Tabla 1, p. 28"
+Gomphrena vermicularis,,,,"Vera et al. 2010, Tabla 1, p. 28"
+Crinum erubescens,,,,"Vera et al. 2010, Tabla 1, p. 28"
+Annona glabra,,,,"Vera et al. 2010, Tabla 1, p. 28"
+Rhabdadenia biflora,,,,"Vera et al. 2010, Tabla 1, p. 28"
+Copernicia tectorum,,,,"Vera et al. 2010, Tabla 1, p. 28"
+Lepidesmia squarrosa,,,,"Vera et al. 2010, Tabla 1, p. 28"
+Ceiba pentandra,,,,"Vera et al. 2010, Tabla 1, p. 28"
+Opuntia caracasana,,,,"Vera et al. 2010, Tabla 1, p. 28"
+Peltophorum pterocarpum,,,,"Vera et al. 2010, Tabla 1, p. 28"
+Combretum decandrum,,,,"Vera et al. 2010, Tabla 1, p. 28"
+Conocarpus erectus,,,,"Vera et al. 2010, Tabla 1, p. 28"
+Laguncularia racemosa,,,,"Vera et al. 2010, Tabla 1, p. 28"
+Terminalia catappa,,,,"Vera et al. 2010, Tabla 1, p. 28"
+Fimbristylis cymosa,,,,"Vera et al. 2010, Tabla 1, p. 28"
+Fimbristylis spadicea,,,,"Vera et al. 2010, Tabla 1, p. 28"
+Erythroxylum cumanense,,,,"Vera et al. 2010, Tabla 1, p. 28"
+Coursetia ferruginea,,,,"Vera et al. 2010, Tabla 1, p. 28"
+Dalbergia ecastophyllum,,,,"Vera et al. 2010, Tabla 1, p. 28"
+Pterocarpus officinalis,,,,"Vera et al. 2010, Tabla 1, p. 28"
+Hippocratea volubilis,,,,"Vera et al. 2010, Tabla 1, p. 28"
+Struthanthus aff. dichotrianthus,,,,"Vera et al. 2010, Tabla 1, p. 28"
+Banisteriopsis cf. lucida,,,,"Vera et al. 2010, Tabla 1, p. 28"
+Hibiscus pernambucensis,,,,"Vera et al. 2010, Tabla 1, p. 28"
+Pavonia paludicola,,,,"Vera et al. 2010, Tabla 1, p. 28"
+Thespesia populnea,,,,"Vera et al. 2010, Tabla 1, p. 28"
+Azadirachta indica,,,,"Vera et al. 2010, Tabla 1, p. 28"
+Cocos nucifera,,,,"Vera et al. 2010, Tabla 1, p. 28"
+Avicennia germinans,,,,"Vera et al. 2010, Tabla 1, p. 28"
+Quadrella odoratissima,,,,"Vera et al. 2010, Tabla 1, p. 28"
+Cyperus ligularis,,,,"Vera et al. 2010, Tabla 1, p. 28"
+Inga vera,,,,"Vera et al. 2010, Tabla 1, p. 29"
+Guapira ferruginea,,,,"Vera et al. 2010, Tabla 1, p. 29"
+Dactyloctenium aegyptium,,,,"Vera et al. 2010, Tabla 1, p. 29"
+Sporobolus virginicus,,,,"Vera et al. 2010, Tabla 1, p. 29"
+Rhizophora mangle,,,,"Vera et al. 2010, Tabla 1, p. 29"
+Paullinia fuscescens,,,,"Vera et al. 2010, Tabla 1, p. 29"
+Phoradendron mucronatum,,,,"Vera et al. 2010, Tabla 1, p. 29"
+Coccoloba uvifera,,,,"Vera et al. 2010, Tabla 1, p. 29"
+Acrostichum aureum,,,,"Vera et al. 2010, Tabla 1, p. 29"

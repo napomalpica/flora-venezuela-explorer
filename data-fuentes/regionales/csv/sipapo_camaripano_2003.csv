@@ -1,593 +1,610 @@
 nombre_original,estados,alt_min,alt_max,notas
-Abarema microcalyx,AM,100,300,
-Abuta grisebachii,AM,90,900,
-Abuta obovata,AM,100,1300,
-Acacallis cyanea,AM,100,500,
-Acanthella pulchra,AM,50,400,
-Acanthella sprucei,AM,50,1900,
-Acosmium nitens,AM,50,200,
-Adenolisianthus arboreus,AM,100,200,
-Aechmea brevicollis,AM,100,200,
-Aechmea politii,AM,100,600,
-Aechmea tillandsioides,AM,50,800,
-Alchornea discolor,AM,50,600,
-Aldina kunhardtiana,AM,100,200,
-Aldina latifolia,AM,100,200,
-Alibertia bertierifolia,AM,50,200,
-Allantoma lineata,AM,50,200,
-Amanoa almerindae,AM,100,300,
-Amanoa glaucophylla,AM,50,200,
-Amanoa guianensis,AM,0,500,
-Amanoa oblongifolia,AM,100,300,
-Ambelania acida,AM,100,900,
-Amphirrhox longifolia,AM,100,100,
-Ananas parguazensis,AM,100,1300,
-Anaxagorea acuminata,AM,50,200,
-Anaxagorea brevipes,AM,100,1300,
-Anaxagorea rufa,AM,100,400,
-Anemopaegma chrysoleucum,AM,50,500,
-Aniba panurensis,AM,100,400,
-Annona atabapensis,AM,100,100,
-Anthodiscus obovatus,AM,100,1500,
-Aparisthmium cordatum,AM,50,100,
-Aphelandra scabra,AM,50,500,
-Arrabidaea carichanensis,AM,50,200,
-Arrabidaea nigrescens,AM,700,700,
-Aspidosperma excelsum,AM,100,1000,
-Aspidosperma leucocymosum,AM,100,100,
-Aspidosperma marcgravianum,AM,600,600,
-Astrocaryum acaule,AM,50,300,
-Astrocaryum gynacanthum,AM,50,300,
-Astrocaryum jauari,AM,50,200,
-Attalea butyracea,AM,50,200,
-Attalea maripa,AM,50,500,
-Bactris balanophora,AM,200,200,
-Bactris hirta,AM,100,1000,
-Bactris maraja,AM,50,1000,
-Bactris simplicifrons,AM,100,1600,
-Bauhinia guianensis,AM,50,500,
-Bellucia grossularioides,AM,50,800,
-Bifrenaria longicornis,AM,80,150,
-Billbergia macrolepis,AM,100,800,
-Blastemanthus gemmiflorus,AM,100,200,
-Bocageopsis multiflora,AM,100,500,
-Bonyunia aquatica,AM,100,300,
-Borreria latifolia,AM,80,150,
-Borreria pygmaea,AM,50,200,
-Brassavola martiana,AM,50,400,
-Bredemeyera lucida,AM,100,600,
-Buchenavia congesta,AM,100,200,
-Buchenavia grandis,AM,100,1300,
-Buchenavia suaveolens,AM,100,200,
-Buchenavia viridiflora,AM,300,300,
-Bulbophyllum oerstedii,AM,50,500,
-Bulbostylis leucostachya,AM,50,800,
-Burdachia prismatocarpa,AM,50,200,
-Byrsonima concinna,AM,100,2100,
-Byrsonima cuprea,AM,100,200,
-Byrsonima laevis,AM,100,1500,
-Calathea cyclophora,AM,700,700,
-Calophyllum brasiliense,AM,0,1400,
-Calycolpus calophyllus,AM,50,800,
-Calyptranthes forsteri,AM,50,200,
-Calyptranthes multiflora,AM,50,400,
-Calyptranthes pullei var. immaculata,AM,100,500,
-Campsiandra implexicaulis,AM,0,100,
-Campsiandra macrocarpa var. macrocarpa,AM,50,200,
-Campsiandra wurdackiana,AM,30,100,
-Capparis sola,AM,50,300,
-Caraipa densifolia subsp. densifolia,AM,50,1400,
-Caraipa heterocarpa,AM,100,200,
-Caraipa llanorum subsp. llanorum,AM,0,300,
-Caraipa longipedicellata,AM,100,1300,
-Caraipa parvielliptica,AM,50,100,
-Caraipa richardiana,AM,50,600,
-Caraipa savannarum,AM,50,500,
-Cardiospermum halicacabum var. microcarpum,AM,0,200,
-Caryocar glabrum,AM,50,200,
-Caryocar microcarpum,AM,0,300,
-Cassipourea guianensis,AM,0,1000,
-Catasetum barbatum,AM,50,1200,
-Catasetum pileatum,AM,50,200,
-Cathedra acuminata,AM,50,200,
-Catostemma ebracteolatum,AM,80,1300,
-Cattleya violacea,AM,0,600,
-Chomelia volubilis,AM,100,100,
-Cissus erosa,AM,50,300,
-Clathrotropis nitida,AM,50,400,
-Clidemia novemnervia,AM,100,600,
-Clitoria javitensis,AM,50,700,
-Clusia candelabrum,AM,50,1600,
-Clusia chiribiquetensis,AM,0,2000,
-Clusia columnaris,AM,100,800,
-Clusia microstemon,AM,50,200,
-Clusia obovata,AM,50,2000,
-Clusia octandra,AM,100,200,
-Clusia renggerioides,AM,100,200,
-Clusia schomburgkiana,AM,100,2000,
-Coccoloba dugandiana,AM,100,400,
-Combretum laurifolium,AM,300,300,
-Comolia microphylla,AM,50,1300,
-Compsoneura debilis,AM,100,200,
-Connarus lambertii,AM,50,500,
-Connarus ruber var. sprucei,AM,100,600,
-Couepia guianensis,AM,300,300,
-Couepia guianensis subsp. guianensis,AM,100,400,
-Couepia paraensis,AM,80,150,
-Couepia paraensis subsp. glaucescens,AM,100,300,
-Couma catingae,AM,50,200,
-Couma macrocarpa,AM,1000,1000,
-Couma utilis,AM,200,200,
-Coutoubea ramosa,AM,0,200,
-Croton cuneatus,AM,100,700,
-Croton mollis,AM,50,100,
-Crudia oblonga,AM,100,300,
-Curtia obtusifolia,AM,50,200,
-Cybianthus amplus,AM,100,1100,
-Cybianthus fulvopulverulentus,AM,50,1200,
-Cybianthus guyanensis subsp. pseudoicacoreus,AM,100,600,
-Cybianthus spicatus,AM,100,600,
-Cymbosema roseum,AM,0,200,
-Cynometra bauhiniifolia,AM,50,300,
-Cyperus articulatus,AM,0,800,
-Dalbergia foliosa,AM,100,500,
-Dalbergia monetaria,AM,50,1000,
-Dalbergia riedelii,AM,50,100,
-Davilla nitida,AM,100,700,
-Decagonocarpus oppositifolius,AM,100,300,
-Dendrophthora tepuiana,AM,100,1720,
-Derris amazonica,AM,100,800,
-Derris negrensis,AM,50,300,
-Derris pterocarpus,AM,50,300,
-Dichaea panamensis,AM,100,300,
-Dichaea trinitensis,AM,100,200,
-Dichaea trulla,AM,100,1500,
-Dichorisandra hexandra,AM,0,800,
-Dicranostyles scandens,AM,100,300,
-Dictyostega orobanchoides,AM,100,1600,
-Dimorphandra unijuga,AM,100,200,
-Dioclea guianensis,AM,50,800,
-Diospyros poeppigiana,AM,50,200,
-Diplotropis martiusii,AM,50,200,
-Distictella magnoliifolia,AM,0,1000,
-Doliocarpus carnevaliorum,AM,50,200,
-Doliocarpus dentatus,AM,100,200,
-Doliocarpus spraguei,AM,80,1600,
-Duguetia lepidota,AM,100,100,
-Dulacia guianensis,AM,100,300,
-Duroia fusifera,AM,50,200,
-Elaeoluma glabrescens,AM,80,400,
-Elaeoluma nuda,AM,100,2300,Citada como aff.
-Elaeoluma schomburgkiana,AM,90,1300,
-Elvasia elvasioides,AM,100,400,
-Elvasia quinqueloba,AM,100,200,
-Emmotum floribundum,AM,100,200,
-Encyclia chloroleuca,AM,0,800,
-Endlicheria anomala,AM,100,400,
-Endlicheria multiflora,AM,100,200,
-Epidendrum compressum,AM,60,700,
-Epidendrum nocturnum,AM,0,1000,
-Epidendrum stamfordianum,AM,100,200,
-Epidendrum strobiliferum,AM,0,1400,
-Epistephium parviflorum,AM,100,1400,
-Eriocaulon tenuifolium,AM,50,200,
-Eriopsis biloba,AM,100,2300,
-Eriopsis sceptrum,AM,100,1800,
-Erisma blancoa,AM,100,200,
-Erisma calcaratum,AM,100,200,
-Erythroxylum citrifolium,AM,50,1300,
-Erythroxylum roraimae,AM,100,1200,
-Eschweilera parviflora,AM,100,600,
-Eschweilera parvifolia,AM,50,200,
-Eschweilera subglandulosa,AM,100,500,
-Eschweilera tenuifolia,AM,50,200,
-Eugenia amblyosepala,AM,100,100,
-Eugenia cachoeirensis,AM,100,100,
-Eugenia chrysophyllum,AM,100,300,
-Eugenia egensis,AM,100,500,
-Eugenia feijoi,AM,50,200,
-Eugenia lambertiana,AM,100,500,
-Eugenia punicifolia,AM,100,1700,
-Eugenia roseiflora,AM,100,300,
-Euterpe precatoria,AM,0,400,
-Exellodendron coriaceum,AM,80,300,
-Faramea corymbosa,AM,100,200,
-Faramea occidentalis,AM,50,800,
-Faramea sessilifolia,AM,50,200,
-Ferdinandusa guainiae,AM,100,200,
-Ficus mathewsii,AM,50,1100,
-Forsteronia laurifolia,AM,50,200,
-Fusaea longifolia,AM,100,400,
-Galactophora crassifolia,AM,50,200,
-Galeandra devoniana,AM,50,200,
-Galeandra stangeana,AM,50,200,
-Garcinia madruno,AM,100,1000,
-Glandonia williamsii,AM,100,200,
-Glycydendron amazonicum,AM,50,100,
-Gnetum paniculatum,AM,200,1200,
-Gnetum urens,AM,100,1700,
-Gossypium barbadense,AM,0,600,
-Graffenrieda caryophyllea,AM,100,1900,
-Graffenrieda rupestris,AM,0,900,
-Guadua angustifolia,AM,100,100,
-Guapira sipapoana,AM,80,200,
-Guatteria cardoniana,AM,100,800,
-Guatteria inundata,AM,100,100,
-Guatteria maypurensis,AM,50,800,
-Guatteria riparia,AM,100,200,
-Guatteria schomburgkiana,AM,100,900,
-Guatteria stenopetala,AM,100,700,
-Gustavia augusta,AM,0,400,
-Gustavia pulchra,AM,50,300,
-Guzmania lingulata,AM,50,1000,
-Heisteria acuminata,AM,100,200,
-Heisteria barbata,AM,100,600,
-Heisteria maytenoides,AM,100,200,
-Helianthostylis steyermarkii,AM,100,200,
-Helicostylis tomentosa,AM,100,1000,
-Henriettea martiusii,AM,100,200,
-Henriquezia nitida var. nitida,AM,50,100,
-Heteropsis flexuosa,AM,100,1000,
-Heteropterys nervosa,AM,50,300,
-Heteropterys orinocensis,AM,50,200,
-Heterostemon mimosoides var. mimosoides,AM,100,200,
-Hevea benthamiana,AM,50,300,
-Hevea pauciflora var. coriacea,AM,400,400,
-Himatanthus attenuatus,AM,50,200,
-Himatanthus bracteatus,AM,100,1300,
-Himatanthus semilunatus,AM,100,100,
-Hiraea apaporiensis,AM,100,200,
-Hirtella brachystachya,AM,100,200,
-Hirtella elongata,AM,100,200,
-Hirtella racemosa var. hexandra,AM,0,1200,
-Humiriastrum piraparanense,AM,80,200,
-Hydrochorea marginata,AM,100,300,
-Hylaeorchis petiolaris,AM,80,1200,
-Hymenolobium heterocarpum,AM,50,200,
-Hypolytrum longifolium,AM,50,1200,
-Hypolytrum pulchrum,AM,100,1100,
-Hyptis parkeri,AM,100,900,
-Inga pilosula,AM,100,1200,
-Inga ulei,AM,100,200,
-Iriartella setigera,AM,100,1200,
-Iryanthera juruensis,AM,100,900,
-Iryanthera laevis,AM,100,700,
-Iryanthera macrophylla,AM,100,200,
-Ixora acuminatissima,AM,50,700,
-Lacistema aggregatum,AM,0,1200,
-Lacmellea microcarpa,AM,100,100,
-Laetia cupulata,AM,100,600,
-Laetia suaveolens,AM,50,200,
-Lasiadenia rupestris,AM,50,200,
-Lecythis chartacea,AM,100,300,
-Lecythis corrugata subsp. rosea,AM,50,400,
-Leopoldinia piassaba,AM,50,300,
-Leopoldinia pulchra,AM,50,200,
-Lepidocaryum tenue,AM,200,200,
-Licania apetala,AM,50,200,
-Licania canescens,AM,100,400,
-Licania coriacea,AM,100,1000,
-Licania egleri,AM,100,500,
-Licania gracilipes,AM,100,200,
-Licania heteromorpha,AM,100,1600,
-Licania hypoleuca var. hypoleuca,AM,80,150,
-Licania intrapetiolaris,AM,100,1000,
-Licania kunthiana,AM,100,1000,
-Licania licaniiflora,AM,100,100,
-Licania micrantha subsp. micrantha,AM,100,1000,
-Licania mollis,AM,100,200,
-Licania octandra,AM,100,1000,
-Licania parviflora,AM,100,500,
-Licania pyrifolia,AM,50,200,
-Licania savannarum,AM,100,200,
-Licaria cannella,AM,100,500,
-Lissocarpa benthamii,AM,50,200,
-Loreya mespiloides,AM,100,900,
-Ludwigia hyssopifolia,AM,0,200,
-Lueheopsis althaeiflora,AM,50,200,
-Mabea anomala,AM,100,200,
-Mabea montana,AM,50,800,
-Mabea nitida,AM,100,200,
-Mabea occidentalis,AM,100,200,
-Mabea taquari,AM,100,900,
-Machaerium leiophyllum,AM,50,100,
-Machaerium madeirense,AM,500,500,
-Macrolobium angustifolium,AM,100,900,
-Macrolobium bifolium,AM,100,1200,
-Macrolobium discolor var. discolor,AM,100,800,
-Macrolobium gracile,AM,100,1000,
-Macrolobium molle,AM,100,200,
-Macrolobium multijugum,AM,50,600,
-Macrosamanea discolor,AM,100,200,
-Malouetia calva,AM,100,100,
-Malouetia glandulifera,AM,50,200,
-Malouetia tamaquarina,AM,100,400,
-Malouetia virescens,AM,50,200,
-Mandevilla lancifolia,AM,100,200,
-Mandevilla steyermarkii,AM,100,800,
-Manilkara bidentata subsp. surinamensis,AM,130,130,
-Mansoa kerere,AM,50,200,
-Maprounea amazonica,AM,100,200,
-Maripa paniculata,AM,100,300,
-Markea formicarum,AM,100,300,
-Marlierea karuaiensis,AM,100,300,
-Marlierea spruceana,AM,100,200,
-Marlierea suborbicularis,AM,50,200,
-Marlierea umbraticola,AM,100,200,
-Matayba inelegans,AM,100,400,
-Matayba scrobiculata,AM,50,200,
-Matelea amazonica,AM,100,200,
-Matisia ochrocalyx,AM,50,1500,
-Mauritiella aculeata,AM,50,200,
-Maxillaria camaridii,AM,50,400,
-Maxillaria conferta,AM,100,1000,
-Maxillaria parkeri,AM,50,900,
-Maxillaria setigera,AM,50,600,
-Maxillaria superflua,AM,50,400,
-Maxillaria violaceopunctata,AM,0,300,
-Mayaca fluviatilis,AM,0,1200,
-Maytenus laevis,AM,100,300,
-Memora patula,AM,50,200,
-Memora pseudopatula,AM,50,200,
-Memora schomburgkii,AM,100,500,
-Miconia aplostachya,AM,50,900,
-Miconia gratissima,AM,100,1800,
-Miconia holosericea,AM,100,1200,
-Miconia lepidota,AM,1200,1200,
-Miconia prasina,AM,100,1400,
-Miconia splendens,AM,100,1000,
-Miconia tomentosa,AM,50,900,
-Miconia truncata,AM,100,200,
-Micropholis humboldtiana,AM,50,100,
-Micropholis venulosa,AM,50,200,
-Mikania parviflora,AM,50,100,
-Mimosa camporum,AM,50,500,
-Mimosa microcephala subsp. cataractae,AM,100,1200,
-Mollia lepidota,AM,100,300,
-Mollia speciosa,AM,100,200,
-Montrichardia arborescens,AM,0,200,
-Morinda peduncularis,AM,100,200,
-Mouriri acutiflora,AM,50,300,
-Mouriri collocarpa,AM,50,200,
-Mouriri grandiflora,AM,100,400,
-Mouriri vernicosa,AM,100,200,
-Moutabea guianensis,AM,100,800,
-Myrcia citrifolia,AM,100,1500,
-Myrcia deflexa,AM,100,200,
-Myrcia dichasialis,AM,50,300,
-Myrcia fallax,AM,50,200,
-Myrcia grandis,AM,100,200,
-Myrcia inaequiloba,AM,1300,1300,
-Myrcia pyrifolia,AM,100,500,
-Myrcia subsessilis,AM,100,200,
-Nectandra pichurim,AM,0,300,
-Norantea guianensis subsp. japurensis,AM,50,500,
-Ocotea cernua,AM,100,900,
-Ocotea cymbarum,AM,50,300,
-Ocotea myriantha,AM,100,500,
-Ocotea neesiana,AM,100,400,
-Octomeria gemmula,AM,50,100,
-Odontadenia nitida,AM,50,500,
-Odontadenia verrucosa,AM,100,500,
-Oenocarpus bataua,AM,50,500,
-Orleanesia yauaperyensis,AM,50,200,
-Ormosia macrocalyx,AM,100,200,
-Orthomene schomburgkii,AM,1300,1300,
-Oryctanthus alveolatus,AM,0,1200,
-Oryctanthus florulentus,AM,0,900,
-Ouratea acuminata,AM,100,250,
-Ouratea evoluta,AM,100,200,
-Ouratea guianensis,AM,300,300,
-Ouratea inconformis,AM,100,300,
-Ouratea polyantha,AM,100,200,
-Oxandra xylopioides,AM,100,200,
-Pachira humilis,AM,100,200,
-Pachira nitida,AM,100,900,
-Pachyloma huberioides,AM,50,800,
-Pagamea coriacea,AM,50,500,
-Pagamea guianensis var. guianensis,AM,100,200,
-Palicourea corymbifera,AM,50,700,
-Palicourea crocea,AM,50,1800,
-Palicourea grandifolia var. sprucei,AM,100,1400,
-Palicourea nitidella,AM,100,300,
-Panopsis rubescens,AM,50,500,
-Parahancornia negroensis,AM,50,100,
-Parahancornia oblonga,AM,50,600,
-Parinari sprucei,AM,50,200,
-Parkia discolor,AM,50,200,
-Parkia panurensis,AM,100,300,
-Paullinia caloptera,AM,50,200,
-Paullinia rugosa,AM,100,400,
-Peltogyne paniculata,AM,50,300,
-Peltogyne venosa,AM,50,200,
-Peperomia maypurensis,AM,1000,1000,
-Pera decipiens,AM,50,1200,
-Pera distichophylla,AM,200,200,
-Peritassa laevigata,AM,100,1000,
-Philodendron dyscarpium,AM,100,200,
-Phoradendron crassifolium,AM,100,2200,
-Phoradendron piperoides,AM,0,1100,
-Phoradendron strongyloclados,AM,50,500,
-Phryganocydia corymbosa,AM,100,900,
-Phthirusa stelis,AM,0,2200,
-Phyllanthus atabapoensis,AM,50,200,
-Phyllanthus myrsinites subsp. myrsinites,AM,50,600,
-Piptocarpha opaca,AM,50,600,
-Piptocoma schomburgkii,AM,100,1500,
-Platonia insignis,AM,50,200,
-Plectrophora iridifolia,AM,50,500,
-Pleurisanthes flava,AM,50,500,
-Pleurothallis fockei,AM,100,400,
-Pleurothallis grobyi,AM,100,1000,
-Pleurothallis lanceana,AM,50,800,
-Plumeria inodora,AM,100,200,
-Podocalyx loranthoides,AM,400,400,
-Poecilanthe amazonica,AM,100,200,
-Pogonophora schomburgkiana,AM,100,200,
-Polygala longicaulis,AM,50,1600,
-Polygala sanariapoana,AM,100,1600,
-Polygala violacea,AM,0,1300,
-Polystachya amazonica,AM,50,100,
-Polystachya foliosa,AM,0,1000,
-Posoqueria longiflora,AM,50,400,
-Posoqueria williamsii,AM,100,200,
-Potalia elegans,AM,50,200,
-Pouteria caimito,AM,100,1000,
-Pouteria cuspidata,AM,50,500,
-Pouteria elegans,AM,50,200,
-Pouteria maguirei,AM,100,200,
-Pouteria minima,AM,100,700,
-Pouteria plicata,AM,0,300,
-Prosthechea vespa,AM,0,1000,
-Protium aracouchini,AM,50,1700,
-Protium heptaphyllum,AM,80,150,
-Protium llanorum,AM,50,200,
-Protium paniculatum,AM,50,300,
-Protium trifoliolatum,AM,50,900,
-Pseudolmedia laevigata,AM,100,1300,
-Pseudoxandra coriacea,AM,100,200,
-Psittacanthus julianus,AM,100,200,
-Psittacanthus robustus,AM,100,400,
-Psychotria adderleyi,AM,50,200,
-Psychotria amplectens,AM,100,200,
-Psychotria cordifolia,AM,100,900,
-Psychotria hoffmannseggiana,AM,50,500,
-Psychotria lupulina,AM,50,350,
-Psychotria lupulina subsp. rhodoleuca,AM,50,300,
-Psychotria poeppigiana,AM,50,1300,
-Psychotria puberulenta,AM,100,800,
-Pterocarpus santalinoides,AM,300,300,
-Pterogastra minor,AM,50,200,
-Qualea acuminata,AM,100,200,
-Qualea dinizii,AM,50,500,
-Qualea paraensis,AM,100,1000,
-Quiina longifolia,AM,50,200,
-Rapatea spruceana,AM,50,600,
-Rauvolfia polyphylla,AM,100,200,
-Remijia firmula,AM,100,1000,
-Remijia longifolia,AM,50,400,
-Remijia morilloi,AM,100,200,
-Remijia pacimonica,AM,100,400,
-Remijia wurdackii,AM,50,150,
-Rhigospira quadrangularis,AM,100,1000,
-Rhynchospora agostiniana,AM,100,200,
-Rhynchospora amazonica subsp. guianensis,AM,50,400,
-Rhynchospora pubera,AM,50,600,
-Richeria grandis,AM,100,2000,
-Rinorea camptoneura,AM,100,200,
-Rinorea sprucei,AM,100,200,
-Rollinia exsucca,AM,50,900,Citada como cf.
-Roucheria calophylla,AM,50,200,
-Roupala obtusata,AM,100,200,
-Rourea cuspidata var. cuspidata,AM,200,200,
-Rudgea duidae,AM,100,300,
-Rudgea laurifolia,AM,50,200,
-Rudolfiella aurantiaca,AM,80,1000,
-Ruizterania retusa,AM,50,200,
-Ryania angustifolia,AM,50,300,
-Ryania dentata,AM,50,100,
-Ryania speciosa,AM,50,400,
-Ryania spruceana,AM,50,500,
-Sacoglottis ceratocarpa,AM,100,500,
-Sacoglottis guianensis,AM,50,1300,
-Sagotia racemosa,AM,100,200,
-Salacia impressifolia,AM,50,300,
-Sauvagesia ramosissima,AM,100,1000,
-Scaphyglottis sickii,AM,50,800,
-Scleria cyperina,AM,50,2000,
-Securidaca diversifolia,AM,50,500,
-Securidaca pendula,AM,50,200,
-Securidaca warmingiana,AM,50,600,
-Senefelderopsis chiribiquetensis,AM,100,1400,
-Simaba guianensis,AM,50,670,
-Simaba multiflora,AM,120,230,
-Simaba obovata,AM,50,150,
-Simira rubescens,AM,80,200,
-Sipanea glomerata,AM,90,200,
-Sipanea veris,AM,50,200,
-Sloanea davidsei,AM,80,150,
-Sloanea eichleri,AM,50,200,
-Smilax maypurensis,AM,50,900,
-Sobralia elisabethae,AM,50,1800,
-Solanum subinerme,AM,0,1300,
-Souroubea guianensis,AM,50,1400,
-Spathanthus bicolor,AM,50,600,
-Spigelia humilis,AM,100,500,
-Spongiosperma cataractarum,AM,80,600,
-Stachyarrhena duckei,AM,100,300,
-Stachyarrhena penduliflora,AM,90,200,
-Stachyarrhena reticulata,AM,10,300,
-Struthanthus gracilis,AM,90,2000,
-Strychnos bredemeyeri,AM,50,1100,
-Strychnos guianensis,AM,50,1000,
-Stylogyne orinocensis,AM,100,900,
-Swartzia argentea,AM,100,200,
-Swartzia cupavenensis,AM,80,300,
-Swartzia dipetala,AM,50,200,
-Swartzia laxiflora,AM,100,100,
-Swartzia macrocarpa,AM,100,200,
-Swartzia microcarpa,AM,50,200,
-Swartzia panacoco var. cardonae,AM,100,1400,
-Swartzia sericea,AM,100,600,
-Syagrus orinocensis,AM,50,200,
-Symphonia globulifera,AM,0,1700,
-Syngonanthus tenuis,AM,100,1200,
-Tabebuia barbata,AM,50,300,
-Tabebuia stenocalyx,AM,100,600,
-Tabernaemontana undulata,AM,0,1000,
-Tacca parkeri,AM,100,400,
-Tachigali cavipes,AM,100,200,
-Tachigali chrysophylla,AM,100,200,
-Tachigali odoratissima,AM,100,200,
-Tachigali paniculata,AM,100,200,
-Tachigali rigida,AM,100,200,
-Talisia firma,AM,50,200,
-Tapirira guianensis,AM,100,1200,
-Tapura amazonica var. amazonica,AM,100,300,
-Taralea oppositifolia,AM,100,400,
-Terminalia crispialata,AM,100,200,
-Terminalia virens,AM,50,200,
-Tetracera volubilis,AM,50,300,
-Thurnia polycephala,AM,50,200,
-Tillandsia flexuosa,AM,50,1200,
-Tococa aristata,AM,100,1600,
-Tococa coronata,AM,80,150,
-Tococa guianensis,AM,50,1600,
-Tococa lancifolia,AM,50,200,
-Tococa subciliata,AM,50,200,
-Tovomita brevistaminea,AM,0,600,
-Tovomita foldatsii,AM,80,200,
-Tovomita longifolia,AM,50,1300,
-Tovomita macrophylla,AM,100,200,
-Tovomita spruceana,AM,50,1200,
-Tovomita stergiosii,AM,50,200,
-Trichilia mazanensis,AM,50,200,
-Trigonia spruceana,AM,100,200,
-Trigonidium acuminatum,AM,50,1200,
-Trigonidium obtusum,AM,100,800,
-Trymatococcus amazonicus,AM,100,700,
-Tuberculocarpus ruber,AM,50,200,
-Turnera acuta,AM,50,800,
-Turnera castilloi,AM,50,200,
-Unonopsis guatterioides,AM,100,500,
-Unonopsis stipitata,AM,100,300,
-Utricularia neottioides,AM,50,1800,
-Vatairea guianensis,AM,50,200,
-Virola duckei,AM,100,200,
-Virola elongata,AM,80,150,
-Virola pavonis,AM,100,400,
-Virola sebifera,AM,80,150,
-Virola surinamensis,AM,80,150,
-Vismia japurensis,AM,50,1000,
-Vismia macrophylla,AM,0,600,
-Vochysia calophylla,AM,50,200,
-Vochysia glaberrima,AM,50,900,
-Vochysia obscura,AM,50,200,
-Vriesea sulcata,AM,90,1500,
-Xylopia amazonica,AM,100,800,
-Xylopia benthamii,AM,100,300,
-Xylopia emarginata,AM,100,200,
-Zornia diphylla,AM,50,200,
-Zygia cataractae,AM,500,500,
-Zygia claviflora,AM,100,300,
-Zygia unifoliolata,AM,100,200,
+Gnetum urens,,100,1700,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 16"
+Aphelandra scabra,,50,500,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 16"
+Tapirira guianensis,,100,1200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 16"
+Anaxagorea acuminata,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 16"
+Anaxagorea brevipes,,100,1300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 17"
+Anaxagorea rufa,,100,400,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 17"
+Annona atabapensis,,100,100,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 17"
+Bocageopsis multiflora,,100,500,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 17"
+Duguetia lepidota,,100,100,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 17"
+Fusaea longifolia,,100,400,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 17"
+Guatteria cardoniana,,100,800,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 18"
+Guatteria inundata,,100,100,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 18"
+Guatteria maypurensis,,50,800,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 18"
+Guatteria riparia,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 18"
+Guatteria schomburgkiana,,100,900,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 18"
+Guatteria stenopetala,,100,700,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 19"
+Oxandra xylopioides,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 19"
+Pseudoxandra coriacea,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 19"
+Rollinia cf. exsucca,,50,900,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 19"
+Unonopsis guatterioides,,100,500,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 19"
+Unonopsis stipitata,,100,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 19"
+Xylopia amazonica,,100,800,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 20"
+Xylopia benthamii,,100,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 20"
+Xylopia emarginata,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 20"
+Ambelania acida,,100,900,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 20"
+Aspidosperma excelsum,,100,1000,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 20"
+Aspidosperma leucocymosum,,100,100,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 21"
+Aspidosperma marcgravianum,,50,600,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 21"
+Couma catingae,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 21"
+Couma macrocarpa,,100,1000,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 21"
+Couma utilis,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 22"
+Forsteronia laurifolia,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 22"
+Galactophora crassifolia,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 22"
+Himatanthus attenuatus,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 22"
+Himatanthus bracteatus,,100,1300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 22"
+Himatanthus semilunatus,,100,100,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 23"
+Lacmellea microcarpa,,100,100,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 23"
+Malouetia calva,,100,100,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 23"
+Malouetia glandulifera,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 23"
+Malouetia tamaquarina,,100,400,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 23"
+Malouetia virescens,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 24"
+Mandevilla lancifolia,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 24"
+Mandevilla steyermarkii,,100,800,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 24"
+Odontadenia nitida,,50,500,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 24"
+Odontadenia verrucosa,,100,500,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 24"
+Parahancornia negroensis,,50,100,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 24"
+Parahancornia oblonga,,50,600,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 25"
+Plumeria inodora,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 25"
+Rauvolfia polyphylla,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 25"
+Rhigospira quadrangularis,,100,1000,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 25"
+Spongiosperma cataractarum,,100,600,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 25"
+Tabernaemontana undulata,,0,1000,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 26"
+Heteropsis flexuosa,,100,1000,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 26"
+Montrichardia arborescens,,0,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 26"
+Philodendron dyscarpium,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 26"
+Astrocaryum acaule,,50,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 27"
+Astrocaryum gynacanthum,,50,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 27"
+Astrocaryum jauari,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 27"
+Attalea butyracea,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 27"
+Attalea maripa,,50,500,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 27"
+Bactris balanophora,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 28"
+Bactris hirta,,100,1000,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 28"
+Bactris maraja,,50,1000,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 28"
+Bactris simplicifrons,,100,1600,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 28"
+Euterpe precatoria,,0,400,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 28"
+Iriartella setigera,,100,1200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 29"
+Leopoldinia piassaba,,50,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 29"
+Leopoldinia pulchra,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 29"
+Lepidocaryum tenue,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 29"
+Mauritiella aculeata,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 29"
+Oenocarpus bataua,,50,500,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 30"
+Syagrus orinocensis,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 30"
+Matelea amazonica,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 30"
+Mikania parviflora,,50,100,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 30"
+Piptocarpha opaca,,50,600,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 30"
+Piptocoma schomburgkii,,100,1500,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 31"
+Tuberculocarpus ruber,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 31"
+Anemopaegma chrysoleucum,,50,500,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 31"
+Arrabidaea carichanensis,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 31"
+Arrabidaea nigrescens,,100,700,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 31"
+Distictella magnoliifolia,,0,1000,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 31"
+Mansoa kerere,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 32"
+Memora patula,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 32"
+Memora pseudopatula,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 32"
+Memora schomburgkii,,100,500,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 32"
+Phryganocydia corymbosa,,100,900,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 32"
+Tabebuia barbata,,50,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 32"
+Tabebuia stenocalyx,,100,600,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 33"
+Catostemma ebracteolatum,,100,1300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 33"
+Matisia ochrocalyx,,50,1500,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 33"
+Pachira humilis,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 33"
+Pachira nitida,,100,900,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 33"
+Cordia calva,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 34"
+Ananas parguazensis,,100,1300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 34"
+Aechmea brevicollis,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 34"
+Aechmea politii,,100,600,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 34"
+Aechmea tillandsioides,,50,800,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 34"
+Billbergia macrolepis,,100,800,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 35"
+Guzmania lingulata,,50,1000,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 35"
+Tillandsia flexuosa,,50,1200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 35"
+Vriesea sulcata,,90,1500,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 35"
+Dictyostega orobanchoides,,100,1600,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 35"
+Protium aracouchini,,50,1700,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 36"
+Protium heptaphyllum,,100,1000,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 36"
+Protium llanorum,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 36"
+Protium paniculatum,,50,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 36"
+Protium trifoliolatum,,50,900,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 37"
+Bauhinia guianensis,,50,500,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 37"
+Campsiandra implexicaulis,,0,100,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 37"
+Campsiandra macrocarpa,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 37"
+Campsiandra wurdackiana,,30,100,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 37"
+Crudia oblonga,,100,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 38"
+Cynometra bauhiniifolia,,50,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 38"
+Dimorphandra unijuga,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 38"
+Heterostemon mimosoides,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 38"
+Macrolobium angustifolium,,100,900,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 39"
+Macrolobium bifolium,,100,1200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 39"
+Macrolobium discolor,,100,800,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 39"
+Macrolobium gracile,,100,1000,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 39"
+Macrolobium molle,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 39"
+Macrolobium multijugum,,50,600,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 40"
+Peltogyne paniculata,,50,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 40"
+Peltogyne venosa,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 40"
+Tachigali cavipes,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 40"
+Tachigali chrysophylla,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 40"
+Tachigali odoratissima,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 41"
+Tachigali paniculata,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 41"
+Tachigali rigida,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 41"
+Capparis sola,,50,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 41"
+Anthodiscus obovatus,,100,1500,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 42"
+Caryocar glabrum,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 42"
+Caryocar microcarpum,,0,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 42"
+Maytenus laevis,,100,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 42"
+Couepia guianensis subsp. divaricada,,100,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 43"
+Couepia guianensis,,100,400,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 43"
+Couepia paraensis subsp. glaucescens,,100,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 43"
+Exellodendron coriaceum,,100,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 43"
+Hirtella brachystachya,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 43"
+Hirtella elongata,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 44"
+Hirtella racemosa var. hexandra,,0,1200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 44"
+Licania apetala,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 44"
+Licania canescens,,100,400,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 44"
+Licania coriacea,,100,1000,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 44"
+Licania egleri,,100,500,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 45"
+Licania gracilipes,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 45"
+Licania heteromorpha,,100,1600,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 45"
+Licania hypoleuca,,100,400,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 45"
+Licania intrapetiolaris,,100,1000,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 45"
+Licania kunthiana,,100,1000,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 46"
+Licania licaniiflora,,100,100,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 46"
+Licania micrantha,,100,1000,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 46"
+Licania mollis,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 46"
+Licania octandra,,100,1000,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 46"
+Licania parviflora,,100,500,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 47"
+Licania pyrifolia,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 47"
+Licania savannarum,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 47"
+Parinari sprucei,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 47"
+Calophyllum brasiliense,,0,1400,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 48"
+Caraipa densifolia,,50,1400,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 48"
+Caraipa heterocarpa,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 48"
+Caraipa llanorum,,0,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 48"
+Caraipa longipedicellata,,100,1300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 48"
+Caraipa parvielliptica,,50,100,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 49"
+Caraipa richardiana,,50,600,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 49"
+Caraipa savannarum,,50,500,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 49"
+Clusia candelabrum,,50,1600,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 49"
+Clusia chiribiquetensis,,0,2000,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 49"
+Clusia columnaris,,100,800,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 50"
+Clusia microstemon,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 50"
+Clusia obovata,,50,2000,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 50"
+Clusia octandra,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 50"
+Clusia renggerioides,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 50"
+Clusia schomburgkiana,,100,2000,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 51"
+Garcinia madruno,,100,1000,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 51"
+Platonia insignis,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 51"
+Symphonia globulifera,,0,1700,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 51"
+Tovomita brevistaminea,,0,600,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 51"
+Tovomita foldatsii,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 52"
+Tovomita longifolia,,50,1300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 52"
+Tovomita macrophylla,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 52"
+Tovomita spruceana,,50,1200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 52"
+Tovomita stergiosii,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 52"
+Vismia japurensis,,50,1000,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 52"
+Vismia macrophylla,,0,600,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 53"
+Buchenavia congesta,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 53"
+Buchenavia grandis,,100,1300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 53"
+Buchenavia suaveolens,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 53"
+Buchenavia viridiflora,,50,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 53"
+Combretum laurifolium,,0,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 54"
+Terminalia crispialata,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 54"
+Terminalia virens,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 54"
+Dichorisandra hexandra,,0,800,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 54"
+Connarus lambertii,,50,500,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 54"
+Connarus ruber var. sprucei,,100,600,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 55"
+Rourea cuspidata,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 55"
+Dicranostyles scandens,,100,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 55"
+Maripa paniculata,,100,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 55"
+Jacquemontia guyanensis,,0,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 56"
+Bulbostylis leucostachya,,50,800,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 56"
+Cyperus articulatus,,0,800,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 56"
+Hypolytrum longifolium,,50,1200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 56"
+Hypolytrum pulchrum,,100,1100,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 56"
+Rhynchospora agostiniana,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 57"
+Rhynchospora amazonica subsp. guianensis,,50,400,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 57"
+Rhynchospora pubera,,50,600,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 57"
+Scleria cyperina,,50,2000,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 57"
+Tapura amazonica,,100,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 57"
+Davilla nitida,,100,700,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 58"
+Doliocarpus carnevaliorum,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 58"
+Doliocarpus dentatus,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 58"
+Doliocarpus spraguei,,200,1600,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 58"
+Tetracera volubilis,,50,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 58"
+Diospyros poeppigiana,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 58"
+Sloanea davidsei,,,,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 59"
+Sloanea eichleri,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 59"
+Eriocaulon tenuifolium,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 59"
+Syngonanthus tenuis,,100,1200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 59"
+Erythroxylum citrifolium,,50,1300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 60"
+Erythroxylum roraimae,,100,1200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 60"
+Alchornea discolor,,50,600,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 60"
+Amanoa almerindae,,100,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 60"
+Amanoa glaucophylla,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 60"
+Amanoa guianensis,,0,500,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 60"
+Amanoa oblongifolia,,100,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 61"
+Aparisthmium cordatum,,50,100,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 61"
+Croton cuneatus,,100,700,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 61"
+Croton mollis,,50,100,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 61"
+Glycydendron amazonicum,,50,100,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 61"
+Hevea benthamiana,,50,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 62"
+Hevea pauciflora var. coriacea,,50,400,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 62"
+Mabea anomala,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 62"
+Mabea montana,,50,800,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 62"
+Mabea nitida,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 62"
+Mabea occidentalis,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 63"
+Mabea taquari,,100,900,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 63"
+Maprounea amazonica,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 63"
+Micranda inundata,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 63"
+Pera decipiens,,50,1200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 63"
+Pera distichophylla,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 64"
+Phyllanthus atabapoensis,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 64"
+Phyllanthus myrsinites,,50,600,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 64"
+Podocalyx loranthoides,,50,400,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 64"
+Pogonophora schomburgkiana,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 64"
+Richeria grandis,,100,2000,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 65"
+Sagotia racemosa,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 65"
+Senefelderopsis chiribiquetensis,,100,1400,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 65"
+Acosmium nitens,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 65"
+Aldina kunhardtiana,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 65"
+Aldina latifolia,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 66"
+Clathrotropis nitida,,50,400,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 66"
+Clitoria javitensis,,50,700,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 66"
+Cymbosema roseum,,0,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 66"
+Dalbergia foliosa,,100,500,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 66"
+Dalbergia monetaria,,50,1000,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 67"
+Dalbergia riedelii,,50,100,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 67"
+Derris amazonica,,100,800,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 67"
+Derris negrensis,,50,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 67"
+Derris pterocarpus,,50,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 67"
+Dioclea guianensis,,50,800,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 68"
+Diplotropis martiusii,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 68"
+Hymenolobium heterocarpum,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 68"
+Machaerium leiophyllum,,50,100,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 68"
+Machaerium madeirense,,100,500,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 68"
+Ormosia macrocalyx,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 69"
+Poecilanthe amazonica,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 69"
+Pterocarpus santalinoides,,0,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 69"
+Swartzia argentea,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 69"
+Swartzia cupavenensis,,100,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 69"
+Swartzia dipetala,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 70"
+Swartzia laxiflora,,50,100,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 70"
+Swartzia macrocarpa,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 70"
+Swartzia microcarpa,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 70"
+Swartzia panacoco var. cardonae,,100,1400,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 71"
+Swartzia sericea,,100,600,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 71"
+Taralea oppositifolia,,100,400,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 71"
+Vatairea guianensis,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 71"
+Zornia diphylla,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 72"
+Laetia cupulata,,100,600,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 72"
+Laetia suaveolens,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 72"
+Ryania angustifolia,,50,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 72"
+Ryania dentata,,50,100,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 72"
+Ryania speciosa subsp. subuliflora,,50,400,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 73"
+Ryania spruceana,,50,500,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 73"
+Adenolisianthus arboreus,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 73"
+Coutoubea ramosa,,0,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 73"
+Curtia obtusifolia,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 74"
+Potalia elegans,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 74"
+Schieckia orinocensis,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 74"
+Peritassa laevigata,,100,1000,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 74"
+Salacia impressifolia,,50,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 74"
+Roucheria calophylla,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 75"
+Humiriastrum piraparanense,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 75"
+Sacoglottis ceratocarpa,,100,500,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 75"
+Sacoglottis guianensis,,50,1300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 75"
+Schistostemon oblongifolium,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 75"
+Emmotum floribundum,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 76"
+Pleurisanthes flava,,50,500,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 76"
+Lacistema aggregatum,,0,1200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 76"
+Hyptis parkeri,,100,900,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 76"
+Aniba panurensis,,100,400,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 77"
+Endlicheria anomala,,100,400,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 77"
+Endlicheria multiflora,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 77"
+Licaria cannella,,100,500,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 77"
+Nectandra pichurim,,0,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 77"
+Ocotea cernua,,100,900,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 78"
+Ocotea cymbarum,,50,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 78"
+Ocotea myriantha,,100,500,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 78"
+Ocotea neesiana,,100,400,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 78"
+Allantoma lineata,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 78"
+Eschweilera parviflora,,100,600,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 79"
+Eschweilera parvifolia,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 79"
+Eschweilera subglandulosa,,100,500,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 79"
+Eschweilera tenuifolia,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 79"
+Gustavia augusta,,0,400,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 79"
+Gustavia pulchra,,50,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 80"
+Lecythis chartacea,,100,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 80"
+Lecythis corrugata subsp. rosea,,50,400,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 80"
+Utricularia neottioides,,50,1800,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 80"
+Lissocarpa benthamii,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 81"
+Bonyunia aquatica,,100,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 81"
+Spigelia humilis,,100,500,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 81"
+Strychnos bredemeyeri,,50,1100,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 81"
+Strychnos guianensis,,50,1000,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 81"
+Oryctanthus alveolatus,,0,1200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 82"
+Oryctanthus florulentus,,0,900,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 82"
+Phthirusa stelis,,0,2200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 82"
+Psittacanthus julianus,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 82"
+Psittacanthus robustus,,100,400,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 82"
+Struthanthus gracilis,,90,2000,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 83"
+Burdachia prismatocarpa,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 83"
+Byrsonima concinna,,100,2100,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 83"
+Byrsonima cuprea,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 83"
+Byrsonima laevis,,100,1500,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 83"
+Glandonia williamsii,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 84"
+Heteropterys nervosa,,50,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 84"
+Heteropterys orinocensis,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 84"
+Hiraea apaporiensis,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 84"
+Tetrapteris mucronata,,50,400,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 84"
+Tetrapteris styloptera,,0,1200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 85"
+Gossypium barbadense,,0,600,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 85"
+Calathea cyclophora,,50,700,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 85"
+Norantea guianensis subsp. japurensis,,50,500,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 85"
+Souroubea guianensis,,50,1400,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 85"
+Mayaca fluviatilis,,0,1200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 86"
+Acanthella pulchra,,50,400,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 86"
+Acanthella sprucei,,50,1900,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 86"
+Bellucia grossularioides,,50,800,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 86"
+Clidemia novemnervia,,100,600,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 87"
+Comolia microphylla,,50,1300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 87"
+Graffenrieda caryophyllea,,100,1900,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 87"
+Graffenrieda rupestris,,0,900,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 87"
+Henriettea martiusii,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 87"
+Loreya mespiloides,,100,900,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 87"
+Miconia aplostachya,,50,900,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 88"
+Miconia gratissima,,100,1800,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 88"
+Miconia holosericea,,100,1200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 88"
+Miconia lepidota,,50,1200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 88"
+Miconia prasina,,100,1400,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 89"
+Miconia splendens,,100,1000,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 89"
+Miconia tomentosa,,50,900,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 89"
+Miconia truncata,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 89"
+Mouriri acutiflora,,50,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 89"
+Mouriri collocarpa,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 90"
+Mouriri grandiflora,,100,400,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 90"
+Mouriri vernicosa,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 90"
+Pachyloma huberioides,,50,800,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 90"
+Pterogastra minor,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 90"
+Tibouchinia aspera,,100,1000,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 91"
+Tibouchinia spruceana,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 91"
+Tococa aristata,,100,1600,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 91"
+Tococa coronata,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 91"
+Tococa guianensis,,50,1600,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 91"
+Tococa lancifolia,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 92"
+Tococa subciliata,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 92"
+Trichilia mazanensis,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 92"
+Abuta grisebachii,,90,900,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 92"
+Abuta obovata,,100,1300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 92"
+Orthomene schomburgkii,,50,1300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 92"
+Abarema microcalyx,,100,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 93"
+Hydrochorea marginata,,100,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 93"
+Inga pilosula,,100,1200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 93"
+Inga ulei,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 93"
+Macrosamanea discolor,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 94"
+Mimosa camporum,,50,500,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 94"
+Mimosa microcephala subsp. cataractae,,100,1200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 94"
+Parkia discolor,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 94"
+Parkia panurensis,,100,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 94"
+Zygia cataractae,,0,500,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 94"
+Zygia claviflora,,100,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 95"
+Zygia unifoliolata,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 95"
+Ficus mathewsii,,50,1100,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 95"
+Helicostylis tomentosa,,100,1000,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 95"
+Helianthostylis steyermarkii,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 95"
+Pseudolmedia laevigata,,100,1300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 96"
+Trymatococcus amazonicus,,100,700,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 96"
+Compsoneura debilis,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 96"
+Iryanthera juruensis,,100,900,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 96"
+Iryanthera laevis,,100,700,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 97"
+Iryanthera macrophylla,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 97"
+Virola duckei,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 97"
+Virola elongata,,0,800,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 97"
+Virola pavonis,,100,400,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 97"
+Virola sebifera,,50,1400,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 98"
+Virola surinamensis,,0,400,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 98"
+Cybianthus amplus,,100,1100,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 98"
+Cybianthus fulvopulverulentus subsp. magnolifolius,,50,1200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 99"
+Cybianthus guyanensis subsp. pseudoicacoreus,,100,600,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 99"
+Cybianthus prieurei,,100,900,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 99"
+Cybianthus spicatus,,100,600,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 99"
+Stylogyne orinocensis,,100,900,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 99"
+Calycolpus calophyllus,,50,800,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 99"
+Calyptranthes forsteri,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 100"
+Calyptranthes multiflora,,50,400,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 100"
+Calyptranthes pullei var. immaculata,,100,500,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 100"
+Eugenia amblyosepala,,100,100,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 100"
+Eugenia cachoeirensis,,100,100,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 100"
+Eugenia chrysophyllum,,100,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 100"
+Eugenia egensis,,100,500,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 101"
+Eugenia feijoi,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 101"
+Eugenia lambertiana,,100,500,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 101"
+Eugenia punicifolia,,100,1700,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 101"
+Eugenia roseiflora,,100,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 101"
+Marlierea karuaiensis,,100,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 102"
+Marlierea spruceana,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 102"
+Marlierea suborbicularis,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 102"
+Marlierea umbraticola,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 102"
+Myrcia citrifolia,,100,1500,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 103"
+Myrcia deflexa,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 103"
+Myrcia dichasialis,,50,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 103"
+Myrcia fallax,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 103"
+Myrcia grandis,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 103"
+Myrcia inaequiloba,,100,1300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 103"
+Myrcia pyrifolia,,100,500,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 104"
+Myrcia subsessilis,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 104"
+Guapira sipapoana,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 104"
+Blastemanthus gemmiflorus,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 104"
+Elvasia elvasioides,,100,400,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 104"
+Elvasia quinqueloba,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 105"
+Ouratea acuminata,,100,250,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 105"
+Ouratea evoluta,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 105"
+Ouratea guianensis,,0,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 105"
+Ouratea inconformis,,100,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 105"
+Ouratea polyantha,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 106"
+Sauvagesia ramosissima,,100,1000,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 106"
+Cathedra acuminata,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 106"
+Dulacia guianensis,,100,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 106"
+Heisteria acuminata,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 106"
+Heisteria barbata,,100,600,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 106"
+Heisteria maytenoides,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 107"
+Ludwigia hyssopifolia,,0,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 107"
+Acacallis cyanea,,100,500,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 107"
+Bifrenaria longicornis,,50,600,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 107"
+Brassavola martiana,,50,400,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 108"
+Bulbophyllum oerstedii,,50,500,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 108"
+Catasetum barbatum,,50,1200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 108"
+Catasetum pileatum,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 108"
+Catasetum x roseo-album,,50,100,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 108"
+Catasetum x tapiriceps,,50,100,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 108"
+Cattleya violacea,,0,600,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 109"
+Dichaea panamensis,,100,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 109"
+Dichaea trinitensis,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 109"
+Dichaea trulla,,100,1500,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 109"
+Encyclia chloroleuca,,0,800,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 109"
+Epidendrum compressum,,60,700,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 110"
+Epidendrum nocturnum,,0,1000,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 110"
+Epidendrum stamfordianum,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 110"
+Epidendrum strobiliferum,,0,1400,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 110"
+Epistephium parviflorum,,100,1400,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 110"
+Eriopsis biloba,,100,2300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 110"
+Eriopsis sceptrum,,100,1800,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 111"
+Galeandra devoniana,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 111"
+Galeandra stangeana,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 111"
+Hylaeorchis petiolaris,,80,1200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 111"
+Maxillaria camaridii,,50,400,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 111"
+Maxillaria conferta,,100,1000,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 112"
+Maxillaria parkeri,,50,900,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 112"
+Maxillaria setigera,,50,600,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 112"
+Maxillaria superflua,,50,400,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 112"
+Maxillaria violaceopunctata,,0,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 112"
+Maxillaria xilobiiflora,,100,1000,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 113"
+Octomeria gemmula,,50,100,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 113"
+Orleanesia yauaperyensis,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 113"
+Plectrophora iridifolia,,50,500,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 113"
+Pleurothallis fockei,,100,400,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 113"
+Pleurothallis grobyi,,100,1000,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 113"
+Pleurothallis lanceana,,50,800,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 113"
+Polystachya amazonica,,50,100,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 114"
+Polystachya foliosa,,0,1000,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 114"
+Prosthechea vespa,,0,1000,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 114"
+Rudolfiella aurantiaca,,80,1000,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 114"
+Scaphyglottis sickii,,50,800,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 114"
+Sobralia elisabethae,,50,1800,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 115"
+Trigonidium acuminatum,,50,1200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 115"
+Trigonidium obtusum,,100,800,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 115"
+Peperomia maypurensis,,100,1000,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 115"
+Guadua angustifolia,,100,100,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 115"
+Bredemeyera lucida,,100,600,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 116"
+Moutabea guianensis,,100,800,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 116"
+Polygala longicaulis,,50,1600,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 116"
+Polygala sanariapoana,,100,1600,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 116"
+Polygala violacea,,0,1300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 116"
+Securidaca diversifolia,,50,500,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 117"
+Securidaca pendula,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 117"
+Securidaca warmingiana,,50,600,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 117"
+Coccoloba dugandiana,,100,400,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 117"
+Panopsis rubescens,,50,500,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 118"
+Roupala obtusata,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 118"
+Quiina longifolia,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 118"
+Rapatea spruceana,,50,600,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 119"
+Spathanthus bicolor,,50,600,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 119"
+Cassipourea guianensis,,0,1000,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 119"
+Alibertia bertierifolia,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 119"
+Borreria intrincata,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 119"
+Borreria latifolia,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 120"
+Borreria ocimoides,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 120"
+Borreria pygmaea,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 120"
+Chomelia volubilis,,100,100,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 120"
+Duroia fusifera,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 120"
+Faramea corymbosa,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 120"
+Faramea occidentalis subsp. occidentales,,50,800,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 121"
+Faramea orinocensis,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 121"
+Faramea sessilifolia,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 121"
+Ferdinandusa guainiae,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 121"
+Henriquezia nitida,,50,100,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 121"
+Ixora acuminatissima,,50,700,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 122"
+Morinda peduncularis,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 122"
+Pagamea coriacea,,50,500,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 122"
+Pagamea guianensis,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 122"
+Palicourea corymbifera,,50,700,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 122"
+Palicourea crocea,,50,1800,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 123"
+Palicourea grandifolia var. sprucei,,100,1400,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 123"
+Palicourea nitidella,,100,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 123"
+Posoqueria longiflora,,50,400,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 123"
+Posoqueria williamsii,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 123"
+Psychotria adderleyi,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 123"
+Psychotria amplectens,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 124"
+Psychotria cordifolia,,100,900,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 124"
+Psychotria hoffmannseggiana,,50,500,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 124"
+Psychotria lupulina,,50,350,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 124"
+Psychotria lupulina subsp. rhodoleuca,,50,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 124"
+Psychotria poeppigiana,,50,1300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 124"
+Psychotria puberulenta,,100,800,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 125"
+Psychotria vasivensis,,100,150,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 125"
+Remijia firmula,,100,1000,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 125"
+Remijia longifolia,,50,400,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 125"
+Remijia morilloi,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 125"
+Remijia pacimonica,,100,400,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 125"
+Remijia wurdackii,,50,150,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 126"
+Rudgea duidae,,100,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 126"
+Rudgea laurifolia,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 126"
+Simira rubescens,,80,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 126"
+Sipanea glomerata,,90,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 126"
+Sipanea veris,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 127"
+Stachyarrhena duckei,,100,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 127"
+Stachyarrhena penduliflora,,90,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 127"
+Stachyarrhena reticulata,,10,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 127"
+Warscewiczia coccinea,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 128"
+Decagonocarpus oppositifolius,,100,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 128"
+Cardiospermum halicacabum var. microcarpum,,0,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 128"
+Matayba inelegans,,100,400,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 128"
+Matayba scrobiculata,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 128"
+Paullinia caloptera,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 129"
+Paullinia rugosa,,100,400,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 129"
+Talisia firma,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 129"
+Elaeoluma glabrescens,,80,400,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 129"
+Elaeoluma aff. nuda,,100,2300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 129"
+Elaeoluma schomburgkiana,,90,1300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 129"
+Manilkara bidentata subsp. surinamensis,,80,130,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 130"
+Micropholis humboldtiana,,50,100,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 130"
+Micropholis venulosa,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 130"
+Pouteria caimito,,100,1000,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 131"
+Pouteria cuspidata,,50,500,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 131"
+Pouteria elegans,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 131"
+Pouteria gomphiaefolia,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 131"
+Pouteria maguirei,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 131"
+Pouteria minima,,100,700,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 132"
+Pouteria plicata,,0,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 132"
+Simaba guianensis,,50,670,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 132"
+Simaba multiflora,,120,230,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 132"
+Simaba obovata,,50,150,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 132"
+Smilax maypurensis,,50,900,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 132"
+Markea formicarum,,100,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 133"
+Solanum subinerme,,0,1300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 133"
+Tacca parkeri,,100,400,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 133"
+Thurnia polycephala,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 133"
+Lasiadenia rupestris,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 133"
+Lueheopsis althaeiflora,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 134"
+Mollia lepidota,,100,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 134"
+Mollia speciosa,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 134"
+Trigonia spruceana,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 134"
+Turnera acuta,,50,800,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 135"
+Turnera castilloi,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 135"
+Amphirrhox longifolia,,100,100,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 135"
+Rinorea camptoneura,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 135"
+Rinorea sprucei,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 135"
+Dendrophthora tepuiana,,100,1720,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 136"
+Phoradendron crassifolium,,100,2200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 136"
+Phoradendron piperoides,,0,1100,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 136"
+Phoradendron strongyloclados,,50,500,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 136"
+Cissus erosa,,50,300,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 136"
+Erisma blancoa,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 137"
+Erisma calcaratum,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 137"
+Qualea acuminata,,100,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 137"
+Qualea dinizii,,50,500,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 137"
+Qualea paraensis,,100,1000,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 137"
+Ruizterania retusa,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 138"
+Vochysia calophylla,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 138"
+Vochysia glaberrima,,50,900,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 138"
+Vochysia obscura,,50,200,"Camaripano-Venero & Castillo 2003, PDF de SciELO, p. 138"
