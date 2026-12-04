@@ -1,7 +1,7 @@
 # Fuentes por conseguir: protólogos de las endémicas sin ubicación
 
 Generado por `scripts/fuentes_protologos_por_conseguir.py` desde `data-curacion/ubicacion_endemicas_pendientes.csv`.
-207 especies en 170 publicaciones. El DOI solo figura si Crossref coincide en volumen y página (o el título nombra la especie); si no hay DOI, se da la referencia completa de IPNI/WCVP.
+172 especies en 143 publicaciones. El DOI solo figura si Crossref coincide en volumen y página (o el título nombra la especie); si no hay DOI, se da la referencia completa de IPNI/WCVP.
 La misma lista, en tabla: `data-curacion/fuentes_protologos_por_conseguir.csv`.
 
 ## De pago (suscripción)
@@ -18,11 +18,6 @@ La misma lista, en tabla: `data-curacion/fuentes_protologos_por_conseguir.csv`.
 - *Phoradendron rigidifolium*: Syst. Bot. Monogr. 66: 391 (2003).
 - *Phoradendron validum*: Syst. Bot. Monogr. 66: 468 (2003).
 
-### Harvard Pap. Bot. 14(2) (2009)
-- *Habenaria lisenarum*: Harvard Pap. Bot. 14(2): 207 (-209; figs. 1, 4). 2009 [10 Dec 2009] — DOI: https://doi.org/10.3100/025.014.0215
-- *Microchilus meridanus*: Harvard Pap. Bot. 14(2): 124 (fig. 12). 2009 [10 Dec 2009] — DOI: https://doi.org/10.3100/025.014.0203
-- *Ornithocephalus dunstervillei*: Harvard Pap. Bot. 14(2): 199 (-202; fig. 1). 2009 [10 Dec 2009] — DOI: https://doi.org/10.3100/025.014.0214
-
 ### Novon 29 (2021)
 - *Anthurium alfcardozoi*: Novon 29: 288. 2021 [8 Nov 2021] [epublished] — DOI: https://doi.org/10.3417/2021645
 - *Anthurium georgetatei*: Novon 29: 295. 2021 [8 Nov 2021] [epublished] — DOI: https://doi.org/10.3417/2021645
@@ -33,17 +28,9 @@ La misma lista, en tabla: `data-curacion/fuentes_protologos_por_conseguir.csv`.
 - *Lepanthes mononeura*: Orchid Rev. 105: 206, fig. 1997
 - *Lepanthes retusa*: Orchid Rev. 105: 209, fig. 1997
 
-### Harvard Pap. Bot. 16(2) (2011)
-- *Masdevallia cracens* (publicada como *Alaticaulia cracens Luer, Sijm & V.N.M.Rao*): Harvard Pap. Bot. 16(2): 317 (fig. 9). 2011 [Dec 2011] — DOI: https://doi.org/10.3100/0.25.016.0206
-- *Scaphosepalum rinkei*: Harvard Pap. Bot. 16(2): 348 (fig. 47). 2011 [Dec 2011] — DOI: https://doi.org/10.3100/0.25.016.0206
-
-### Harvard Pap. Bot. 17(2) (2012)
-- *Lepanthes uncinata*: Harvard Pap. Bot. 17(2): 352. 2012 [28 Dec 2012] — DOI: https://doi.org/10.3100/025.017.0214
-- *Ormosia mataridek*: Harvard Pap. Bot. 17(2): 276, fig. 1. 2012 [28 Dec 2012] — DOI: https://doi.org/10.3100/025.017.0206
-
-### Novon 21(2) (2011)
-- *Bonamia jiviorum*: Novon 21(2): 184 (183-186; fig. 1). 2011 [27 Jun 2011] — DOI: https://doi.org/10.3417/2008097
-- *Trichocentrum croizatii* (publicada como *Cohniella croizatii Cetzal & Carnevali*): Novon 21(2): 179 (178-181; fig. 1). 2011 [27 Jun 2011] — DOI: https://doi.org/10.3417/2009063
+### Harvard Pap. Bot. 14(2) (2009)
+- *Microchilus meridanus*: Harvard Pap. Bot. 14(2): 124 (fig. 12). 2009 [10 Dec 2009] — DOI: https://doi.org/10.3100/025.014.0203
+- *Ornithocephalus dunstervillei*: Harvard Pap. Bot. 14(2): 199 (-202; fig. 1). 2009 [10 Dec 2009] — DOI: https://doi.org/10.3100/025.014.0214
 
 ### Orchidee (Hamburg) 43 (1992)
 - *Platystele aianthera*: Orchidee (Hamburg) 43: 216, figs. 1992
@@ -52,12 +39,6 @@ La misma lista, en tabla: `data-curacion/fuentes_protologos_por_conseguir.csv`.
 ### Phytotaxa 400(3) (2019)
 - *Clusia dickinsoniana*: Phytotaxa 400(3): 192. 2019 [5 Apr 2019] [epublished]
 - *Clusia tetramera*: Phytotaxa 400(3): 200. 2019 [5 Apr 2019] [epublished]
-
-### Ann. Missouri Bot. Gard. 103(4) (2018)
-- *Draba humbertii*: Ann. Missouri Bot. Gard. 103(4): 521. 2018 [15 Nov 2018] [epublished] — DOI: https://doi.org/10.3417/2018184
-
-### Bot. J. Linn. Soc. 197(1) (2021)
-- *Poa bricenoi*: Bot. J. Linn. Soc. 197(1): 123, f. 5-6. 2021 [20 Apr 2021] [epublished] — DOI: https://doi.org/10.1093/botlinnean/boab027
 
 ### Brittonia 33 (1981)
 - *Odontocarya septemfida*: Brittonia 33: 2(-4), fig. 1981
@@ -71,11 +52,8 @@ La misma lista, en tabla: `data-curacion/fuentes_protologos_por_conseguir.csv`.
 ### Fl. Neotrop. Monogr. no. 30 (1982)
 - *Bronwenia llanensis* (publicada como *Banisteriopsis acapulcensis var. llanensis B.Gates*): Fl. Neotrop. Monogr. no. 30: 46, fig. 1982
 
-### Harvard Pap. Bot. 11(1) (2006)
-- *Stelis bricenorum*: Harvard Pap. Bot. 11(1): 122 (121-124; fig. 1). 2006 [Jul 2006] — DOI: https://doi.org/10.3100/1043-4534(2006)11[121:ansoso]2.0.co;2
-
-### Harvard Pap. Bot. 13(1) (2008)
-- *Microchilus unicornis* (publicada como *Ligeophila unicornis Ormerod*): Harvard Pap. Bot. 13(1): 63 (fig. 9). 2008 [30 Jun 2008] — DOI: https://doi.org/10.3100/1043-4534(2008)13[55:songo]2.0.co;2
+### Harvard Pap. Bot. 17(2) (2012)
+- *Ormosia mataridek*: Harvard Pap. Bot. 17(2): 276, fig. 1. 2012 [28 Dec 2012] — DOI: https://doi.org/10.3100/025.017.0206
 
 ### Harvard Pap. Bot. 18(2) (2013)
 - *Lepanthes holoserica*: Harvard Pap. Bot. 18(2): 177, fig. 7. 2013 [30 Dec 2013] — DOI: https://doi.org/10.3100/025.018.0212
@@ -95,14 +73,11 @@ La misma lista, en tabla: `data-curacion/fuentes_protologos_por_conseguir.csv`.
 ### Kew Bull. 43(1) (1988)
 - *Pseudoplantago bisteriliflora*: Kew Bull. 43(1): 110, fig. 1988 [28 Mar 1988]
 
-### Kew Bull. 63(2) (2008)
-- *Bulbophyllum fendlerianum*: Kew Bull. 63(2): 339 (-340). 2008 [30 Sep 2008] — DOI: https://doi.org/10.1007/s12225-008-9036-8
-
-### Kew Bull. 67(3) (2012)
-- *Octomeria platytylis*: Kew Bull. 67(3): 487. 2012 [27 Jul 2012] [epublished] — DOI: https://doi.org/10.1007/s12225-012-9394-0
-
 ### Kew Bull. 79(2) (2024)
 - *Clusia reginae*: Kew Bull. 79(2): 192. 2024 [1 Mar 2024] [epublished] — DOI: https://doi.org/10.1007/s12225-023-10150-8
+
+### Novon 21(2) (2011)
+- *Trichocentrum croizatii* (publicada como *Cohniella croizatii Cetzal & Carnevali*): Novon 21(2): 179 (178-181; fig. 1). 2011 [27 Jun 2011] — DOI: https://doi.org/10.3417/2009063
 
 ### Orchid Digest 64(1) (2000)
 - *Maxillaria tonsbergii*: Orchid Digest 64(1): 13. 2000 [13 Dec 1999]
@@ -125,17 +100,11 @@ La misma lista, en tabla: `data-curacion/fuentes_protologos_por_conseguir.csv`.
 ### Orchideeën 44(1) (1982)
 - *Cypholoron convexum*: Orchideeën 44(1): 20. 1982
 
-### Phytotaxa 161(2) (2014)
-- *Heliconia × rauliniana*: Phytotaxa 161(2): 173. 2014 [24 Feb 2014] [epublished] — DOI: https://doi.org/10.11646/phytotaxa.161.2.10
-
 ### Phytotaxa 175(5) (2014)
 - *Lepanthes dubbeldamii*: Phytotaxa 175(5): 275. 2014 [15 Aug 2014] [epublished]
 
 ### Phytotaxa 239(2) (2015)
 - *Kefersteinia carolorum*: Phytotaxa 239(2): 166. 2015 [23 Dec 2015] [epublished]
-
-### Phytotaxa 48 (2012)
-- *Encyclia lopezii*: Phytotaxa 48: 24 (-27; fig. 1). 2012 [7 Mar 2012] [epublished] — DOI: https://doi.org/10.11646/phytotaxa.48.1.3
 
 ### Phytotaxa 501(1) (2021)
 - *Callitriche hegelmaieriana*: Phytotaxa 501(1): 98. 2021 [19 May 2021] [epublished]
@@ -146,22 +115,7 @@ La misma lista, en tabla: `data-curacion/fuentes_protologos_por_conseguir.csv`.
 ### Schlechteriana 4(3) (1993)
 - *Cattleya braemii* (publicada como *Cattleya gaskelliana Braem*): Schlechteriana [N.S.] 4(3): 104 (1993).
 
-### Syst. Bot. 37(4) (2012)
-- *Matelea sanojana*: Syst. Bot. 37(4): 994. 2012 [26 Oct 2012] — DOI: https://doi.org/10.1600/036364412x656572
-
-### Syst. Bot. 43(4) (2018)
-- *Trichocentrum × lurigenense* (publicada como *Lophiaris × lurigenensis Cetzal & Carnevali*): Syst. Bot. 43(4): 942. 2018 [28 Nov 2018] [epublished] — DOI: https://doi.org/10.1600/036364418x697599
-
-### Syst. Bot. 44(1) (2019)
-- *Cuphea trisperma*: Syst. Bot. 44(1): 180. 2019 [5 Feb 2019] [epublished] — DOI: https://doi.org/10.1600/036364419x697994
-
 ## Solo impreso (libro o revista sin edición en línea conocida)
-
-### Mem. Fund. La Salle Ci. Nat. 81(190) (2023)
-- *Matelea casiquiarensis*: Mem. Fund. La Salle Ci. Nat. 81(190): 70. 2023 [19 Apr 2023] [epublished]
-- *Matelea meridensis*: Mem. Fund. La Salle Ci. Nat. 81(190): 70. 2023 [19 Apr 2023] [epublished]
-- *Matelea trichocorolla*: Mem. Fund. La Salle Ci. Nat. 81(190): 73. 2023 [19 Apr 2023] [epublished]
-- *Matelea wingfieldii*: Mem. Fund. La Salle Ci. Nat. 81(190): 75. 2023 [19 Apr 2023] [epublished]
 
 ### Orchids Venezuela, ed. 2 3 (2000)
 - *Acianthera pariaensis* (publicada como *Pleurothallis pariaensis Carnevali & G.A.Romero*): Orchids Venezuela, ed. 2 3: 1144. 2000 [15 Jul 2000]
@@ -178,22 +132,12 @@ La misma lista, en tabla: `data-curacion/fuentes_protologos_por_conseguir.csv`.
 - *Dalbergia enneaphylla*: Bol. Soc. Venez. Ci. Nat. 8: 261. 1943
 - *Salpinga monostachya*: Bol. Soc. Venez. Ci. Nat. 8: 136. 1943
 
-### Ernstia 24(2) (2014)
-- *Pentacalia sabinoi*: Ernstia 24(2): 144. 2014 [Dec 2014]
-- *Pentacalia xavialba*: Ernstia 24(2): 147. 2014 [Dec 2014]
-
 ### Fl. Venez. 2(2) (1984)
 - *Piper canovillosum*: Fl. Venez. 2(2): 362. 1984
 - *Piper pseudovulgatum*: Fl. Venez. 2(2): 543(-545), fig. 1984
 
 ### Bol. Soc. Venez. Ci. Nat. 7 (1942)
 - *Guatteria choroniensis*: Bol. Soc. Venez. Ci. Nat. 7: 210, in obs. 1942
-
-### Ernstia  26 (2016)
-- *Pentacalia tatuyorum*: Ernstia  26: 4
-
-### Ernstia  28 (2018)
-- *Pentacalia cardenasiana*: Ernstia  28: 117
 
 ### Ernstia 13(3-4) (2003)
 - *Oyedaea niquitaensis*: Ernstia 13(3-4): 132 (-134; fig. 4). 2003 [Dec 2003]
@@ -243,9 +187,6 @@ La misma lista, en tabla: `data-curacion/fuentes_protologos_por_conseguir.csv`.
 - *Restrepia jesupiana*: Orquideologia 20: 146, fig. 1996
 - *Restrepia roseola*: Orquideologia 20: 170, fig. 1996
 
-### Acta Bot. Neerl. 6 (1957)
-- *Lindsaea steyermarkiana* (publicada como *Lindsaea parkeri subsp. steyermarkiana K.U.Kramer*): Acta Bot. Neerl. 6: 184. 1957 — DOI: https://doi.org/10.1111/j.1438-8677.1957.tb00576.x
-
 ### Allg. Bot. Z. Syst. 2 (1896)
 - *Fuirena moritziana*: Allg. Bot. Z. Syst. 2: 77. 1896 as Fuirea
 
@@ -263,9 +204,6 @@ La misma lista, en tabla: `data-curacion/fuentes_protologos_por_conseguir.csv`.
 
 ### Arcula 17 (2008)
 - *Oncidium heinzelii*: Arcula 17: 397 (-400; fig.). 2008 [17 Jun 2008]
-
-### Bonplandia (Corrientes) 17(2) (2008)
-- *Turnera venezuelana*: Bonplandia (Corrientes) 17(2): 303 (-305, 185; figs. 38 & 82). 2008 — DOI: https://doi.org/10.30972/bon.1721354
 
 ### Bot. Jahrb. Syst. 54(2, Beibl. 118) (1916)
 - *Halenia subinvolucrata*: Bot. Jahrb. Syst. 54(2, Beibl. 118): 99. 1916 [27 Jun 1916]
@@ -291,9 +229,6 @@ La misma lista, en tabla: `data-curacion/fuentes_protologos_por_conseguir.csv`.
 ### Bull. Torrey Bot. Club 58 (1931)
 - *Monnina duidae*: Bull. Torrey Bot. Club 58: 381. 1931
 
-### Carniv. Pl. Newslett. 53(1) (2024)
-- *Heliamphora electrum*: Carniv. Pl. Newslett. 53(1): 19. 2024 [Mar 2024] — DOI: https://doi.org/10.55360/cpn531.mg102
-
 ### Delect. Sem. Hort. Amstelod. (1853); ex Schott, Syn. Aroid. 95 (1853)
 - *Philodendron obtusilobum*: Delect. Sem. Hort. Amstelod. (1853); ex Schott, Syn. Aroid. 95.
 
@@ -306,26 +241,14 @@ La misma lista, en tabla: `data-curacion/fuentes_protologos_por_conseguir.csv`.
 ### Fontqueria 55(57) (2008)
 - *Cnidoscolus fimbriatus*: Fontqueria 55(57): 451 (-455; fig. 1). 2008 [26 Apr 2008]
 
-### Icon. Orchid. 13: t. 1314. 2010 (2010)
-- *Epidendrum charpinii*: Icon. Orchid. 13: t. 1314. 2010 [10 Dec 2010]
-
 ### Icon. Orchid. 13: t. 1359. 2010 (2010)
 - *Epidendrum morilloi*: Icon. Orchid. 13: t. 1359. 2010 [10 Dec 2010]
 
 ### Icon. Orchid. 13: t. 1366. 2010 (2010)
 - *Epidendrum paniculovenezolanum*: Icon. Orchid. 13: t. 1366. 2010 [10 Dec 2010]
 
-### Icon. Orchid. 16(1): t. 1627. 2018 , as 'igneosicolum' (2018)
-- *Epidendrum igneosicola*: Icon. Orchid. 16(1): t. 1627. 2018 [24 Jan 2018] , as 'igneosicolum'
-
-### Icon. Orchid. 18(1): t. 1822. 2020 (2020)
-- *Epidendrum meridense*: Icon. Orchid. 18(1): t. 1822. 2020 [8 Dec 2020]
-
 ### Icon. Orchid. 19(2): t. 1961. 2022 (2022)
 - *Epidendrum tamborense*: Icon. Orchid. 19(2): t. 1961. 2022 [28 Jun 2022]
-
-### Icon. Orchid. 2 (1993)
-- *Epidendrum garcia-esquivelii*: Icon. Orchid. 2: 135 fig. 1993 [11 Oct 1993]
 
 ### Index Seminum (B, Berolinensis) 1855(App.) (1855)
 - *Philodendron latifolium*: Index Seminum (B, Berolinensis) 1855(App.): 3.
@@ -365,9 +288,6 @@ La misma lista, en tabla: `data-curacion/fuentes_protologos_por_conseguir.csv`.
 
 ### Pl. Asperif. Nucif. 59. 1818 (1818)
 - *Euploca ottonii* (publicada como *Heliotropium ottonii Lehm.*): Pl. Asperif. Nucif. 59. 1818
-
-### Pl. Diversity Evol. 129(2) (2011)
-- *Passovia biloba*: Pl. Diversity Evol. 129(2): 185 (fig. 11). 2011 [20 Jul 2011] — DOI: https://doi.org/10.1127/1869-6155/2011/0129-0049
 
 ### Rev. Hort. (Paris) sér. 2 (1845)
 - *Encyclia hermentiana*: Rev. Hort. (Paris) sér. 2, 4: 138. [1845-46]
@@ -451,9 +371,6 @@ La misma lista, en tabla: `data-curacion/fuentes_protologos_por_conseguir.csv`.
 ### Acta Bot. Venez. 2 (1966) — los números de 1966–1968 no están en línea en abierto
 - *Ixora venezuelica*: Acta Bot. Venez. 2: 76. 1966
 
-### Bot. Mag. 19(4) (2002)
-- *Echeveria compressicaulis*: Bot. Mag. 19(4): 224 (222-226; fig., t. 450). 2002 [Oct 2002] — DOI: https://doi.org/10.1111/1467-8748.00352
-
 ### Bot. Mag. 76: t. 4552. 1850 (1850)
 - *Paradrymonia glabra* (publicada como *Centrosolenia glabra Benth.*): Bot. Mag. 76: t. 4552. 1850
 
@@ -523,12 +440,6 @@ La misma lista, en tabla: `data-curacion/fuentes_protologos_por_conseguir.csv`.
 ### Nov. Gen. Sp. iii. 366 (1819)
 - *Palicourea costata*: Nov. Gen. Sp. [H.B.K.] iii. 366.
 
-### Novon 18(3) (2008) — los números de 2008–2010 están incompletos en Internet Archive
-- *Ilex guaramacalensis*: Novon 18(3): 320 (319-324; fig. 1). 2008 [2 Sep 2008] — DOI: https://doi.org/10.3417/2006167
-
-### Novon 18(4) (2008) — los números de 2008–2010 están incompletos en Internet Archive
-- *Malaxis medinae*: Novon 18(4): 425 (-428; fig. 1). 2008 [16 Dec 2008] — DOI: https://doi.org/10.3417/2006171
-
 ### Orchid. Linden. 22. 1846 (1846) — la p. 22 falta en el escaneo de Internet Archive
 - *Maxillaria sanguinolenta* (publicada como *Ornithidium sanguinolentum Lindl.*): Orchid. Linden. 22. 1846 [Nov-Dec 1846]
 
@@ -564,16 +475,21 @@ La misma lista, en tabla: `data-curacion/fuentes_protologos_por_conseguir.csv`.
 - *Anthurium angustatum*: Kunth, Nov. Gen. Sp. 1: 77 (IA novageneraetspe1bonp): entre el río Mataveni y la roca de Aricagua; el Mataveni está en Colombia
 - *Asplenium caripense*: IPNI: tipo de Colombia
 - *Bomarea lopezii*: IPNI: tipo de Trujillo, Perú (Lomas de Virú); ¿error de la WCVP al darla como endémica de Venezuela?
+- *Bulbophyllum fendlerianum*: Kew Bull. 63: 339 (PDF del autor): tipo «Venezuela» (Fendler 2129) sin localidad; el otro ejemplar, «Fila Las Delicias, N flank of Naiguatá», sin estado
 - *Catasetum charlesworthii*: IPNI: tipo de Perú
 - *Cynanchum acuminatum*: El tratamiento de Plazi hallado era un homónimo (Italia); falta el protólogo correcto
 - *Fimbristylis leucostachya*: Kunth, Nov. Gen. Sp. 1 (IA novageneraetspe1bonp): entre Maypures y la isla Tomo; Maypures puede ser la orilla colombiana
+- *Lepanthes uncinata*: Harvard Pap. Bot. 17(2): 352 (PDF del autor): tipo «without collection data», comprado a un vivero de Alemania
 - *Lisianthius spathulatus*: Kunth, Nov. Gen. Sp. 3 (IA novageneraetspe3bonp): isla de Pararuma, en el Orinoco; ¿Bolívar o Amazonas?
+- *Masdevallia cracens*: Harvard Pap. Bot. 16(2): 317 (PDF del autor): tipo «without collection data», comprado a un colector cerca de Caracas y florecido en cultivo
 - *Metastelma suaveolens*: Linnaea 26: 667 (IA): localidad ilegible en el OCR («ad Gmareyma»); hace falta ver la imagen
 - *Microchilus brachyrrhynchus*: Xenia Orchid. 2: 184 (IA mobot31753002072210): «Fendler in Venezuela», sin estado
 - *Microchilus hyphaematicus*: Xenia Orchid. 2: 184 (IA mobot31753002072210): «Fendler in Venezuela», sin estado
 - *Myrcia gollmeriana*: Linnaea 29: 221 (IA mobot31753002428578): «ad Galipán prope Caracas»; ¿Distrito Capital o Miranda?
 - *Oncidium heterosepalum*: Linnaea 22: 850 (IA): la variedad no tiene localidad propia
 - *Palicourea laevigata*: Syst. Veg. 5: 190 (IA mobot31753002065792): «In America merid.»
+- *Scaphosepalum rinkei*: Harvard Pap. Bot. 16(2): 348 (PDF del autor): tipo de Venezuela «without collection data», de cultivo
 - *Stemona hirtella*: IPNI: tipo de Vietnam (Ninh Binh)
 - *Thelypteris praetervisa*: Linnaea 36: 111 (IA): «Venezuela (Fendler n. 371)», sin estado
+- *Trichocentrum × lurigenense*: Syst. Bot. 43(4): 942 (PDF del autor): tipo «collected in northern Venezuela, elev. 2000 ft», cultivado en el NYBG, sin estado
 - *Vallesia hypoglauca*: J. Bot. 8: 375 (IA journalofbotanyb08trim): el artículo trata plantas de Caracas, pero la entrada no nombra la localidad
