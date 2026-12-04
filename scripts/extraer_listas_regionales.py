@@ -227,6 +227,37 @@ OBRAS = {
                       "Anexo tiene además 54 entradas determinadas solo a género. La obra no cuadra en el total: "
                       "la Tabla 1 y el resumen dan 1049 y los encabezados de familia del Anexo suman 1117.",
     },
+    "flora_llanos_duno_2007": {
+        "pdf": None,
+        # catálogo sistemático (parte 2), un PDF por grupo; las notas (parte 06) no son entradas
+        "partes": [
+            "Flora_Llanos_VE_07_7catllanos_parte_02_catalogo_sis_pteridophyta.pdf",
+            "Flora_Llanos_VE_08_8catllanos_parte_02_catalogo_sis_liliopsida.pdf",
+            "9catllanos_parte_02_catalogo_sis_magnoliopsida_a.pdf",
+            "Flora_Llanos_VE_10_10catllanos_parte_02_catalogo_sis_magnoliopsida_b.pdf",
+            "Flora_Llanos_VE_11_11catllanos_parte_02_catalogo_sis_magnoliopsida_c.pdf",
+            "Flora_Llanos_VE_12_12catllanos_parte_02_catalogo_sis_magnoliopsida_de.pdf",
+            "Flora_Llanos_VE_13_13catllanos_parte_02_catalogo_sis_magnoliopsida_f.pdf",
+            "Flora_Llanos_VE_14_14catllanos_parte_02_catalogo_sis_magnoliopsida_ghkl.pdf",
+            "Flora_Llanos_VE_15_15catllanos_parte_02_catalogo_sis_magnoliopsida_m.pdf",
+            "Flora_Llanos_VE_16_16catllanos_parte_02_catalogo_sis_magnoliopsida_nopq.pdf",
+            "Flora_Llanos_VE_17_17catllanos_parte_02_catalogo_sis_magnoliopsida_r.pdf",
+            "Flora_Llanos_VE_18_18catllanos_parte_02_catalogo_sis_magnoliopsida_s.pdf",
+            "Flora_Llanos_VE_19_19catllanos_parte_02_catalogo_sis_magnoliopsida_tuvz.pdf",
+        ],
+        "fuente_pagina": "Hoefler",                        # número de página impreso
+        "fuente": "Palatino-Bold",                         # entrada: nombre en negrita, autor en redonda
+        "desplazado": True,
+        "excluir": ("Referencias bibliograficas",),       # encabezado de la bibliografía de cada familia
+        "especies": 3219, "pagina_total": "Diversidad, Tabla 5", "cita": "Duno de Stefano et al. 2007",
+        "diferencia": "Se leen 3528 taxones y 3217 binomios distintos: la suma de las especies por familia de "
+                      "la Tabla 8 (Diversidad) es 3217, aunque su fila TOTAL y la Tabla 5 dicen 3219 (la obra "
+                      "no cuadra en 2). Dos de los binomios son erratas del libro en la línea de una variedad "
+                      "(«Clicoria falcata var. falcata», magnoliopsida f, y «Sabiacea villosa var. adpressa», "
+                      "magnoliopsida r, bajo Clitoria falcata y Sabicea villosa): se dejan tal como se imprimen "
+                      "y el cruce con la WCVP las resuelve; sin ellas quedan 3215 especies, 2 menos que la Tabla 8, sin localizar. Los sinónimos (cursiva bajo el nombre aceptado) ya "
+                      "no se toman: la lista anterior tenía 3737 nombres.",
+    },
     "fosas_petroleras_hernandez_2017": {
         "pdf": None, "paginas": (10, 11), "desfase": 29,   # Tabla 4, pp. 39-40
         "modo": "linea", "abreviado": True,
@@ -296,9 +327,41 @@ INFRA = re.compile(r"^(var|subsp|ssp|f)\.$")
 
 def es_nombre(txt: str) -> bool:
     """Fragmento en la letra de las entradas que puede abrir una entrada: empieza por género (o
-    inicial) y no lleva cifras (descarta los colectores de «Exsiccata», también en cursiva)."""
+    inicial) y no lleva cifras (descarta los colectores de «Exsiccata», también en cursiva).
+    Las ligaduras (ﬂ, ﬀ: «Passiﬂora», «Wolfﬁa», Flora de los Llanos) se descomponen antes."""
+    txt = unicodedata.normalize("NFKD", txt)
     return (bool(re.match(r"^\*?[A-Z][a-z]*\.?(\s|$)", txt.strip())) and not re.search(r"\d", txt)
             and " et al" not in txt)
+
+
+def decodificar(spans):
+    """Texto con el código desplazado (Flora de los Llanos, helechos: «A» + «VSOHQLXP IRUPRVXP» =
+    Asplenium formosum): la fuente incrustada pone cada minúscula 29 posiciones antes
+    («s» → «V»). Solo se decodifica el fragmento que sigue a la inicial del género en un fragmento
+    propio y que consta únicamente de esos caracteres, para no tocar texto en mayúsculas real.
+    También: el género que empieza por H, cifrado entero («+XSHU]LD» = Huperzia, p. 203), y el
+    epíteto infraespecífico en negrita tras «var.» / «subsp.» en redonda («var. IDOFDWD» = falcata)."""
+    cifra = r"[A-Z\[\\\]^_` ÀÁs\x10]{3,}"
+    # «À» y «Á» son las ligaduras fi y fl («PWHULGRÀWDV» = pteridofitas, «GHÁHFWHQV» = deflectens);
+    # «s» es la «ë» («I» + «VRsWHV» = Isoëtes, p. 201) y «\x10» el guion («VDQFWD\x10PDUWDH»)
+    tabla = {" ": " ", "À": "fi", "Á": "fl", "s": "e", "\x10": "-"}
+
+    def dec(s):
+        return "".join(tabla.get(c) or chr(ord(c) + 29) for c in s)
+
+    for k in range(len(spans)):
+        s = spans[k]["text"]
+        ant = spans[k - 1] if k else None
+        if "Bold" not in spans[k]["font"]:
+            continue
+        if (ant and re.fullmatch(r"[A-Z]", ant["text"]) and ant["font"] == spans[k]["font"]
+                and re.fullmatch(cifra, s)):
+            spans[k]["text"] = dec(s)
+        elif k == 0 and re.fullmatch(r"\+" + cifra, s):
+            spans[k]["text"] = dec(s)
+        elif (ant and ant["text"].strip() in ("var.", "subsp.", "f.") and "Bold" not in ant["font"]
+              and re.fullmatch(r"[A-Z\[\\\]^_`ÀÁs\x10]{3,} ?", s)):
+            spans[k]["text"] = dec(s)
 
 
 def entradas(cfg: dict, pdf: Path):
@@ -317,6 +380,8 @@ def entradas(cfg: dict, pdf: Path):
     for pn in range(p0 - 1, p1):
         for b in doc[pn].get_text("dict")["blocks"]:
             for ln in b.get("lines", []):
+                if cfg.get("desplazado"):
+                    decodificar(ln["spans"])
                 sp = [s for s in ln["spans"] if s["text"].strip()]
                 if not sp:
                     continue
@@ -332,8 +397,12 @@ def entradas(cfg: dict, pdf: Path):
                         # epíteto («Pteridium» «aff» «. » «a» «rachnoideum», p. 40; «Ocotea» « aff. ce»
                         # «rnua», p. 43)
                         sig = resto[k + 1] if k + 1 < len(resto) else None
+                        # ni el rango infraespecífico en redonda seguido del epíteto en la letra de
+                        # las entradas («Lindsaea lancea» « var. » «falcata», Flora de los Llanos)
                         if (cfg["fuente"] not in s["font"] and s["text"].strip()
                                 and not re.fullmatch(r"\s*(?:aff|cf)\.?\s*", s["text"])
+                                and not (re.fullmatch(r"\s*(?:var|subsp|ssp|f)\.\s*", s["text"])
+                                         and sig and cfg["fuente"] in sig["font"])
                                 and not (re.fullmatch(r"\s*(?:(?:aff|cf)\.?\s*)?[a-z]{1,3}", s["text"])
                                          and sig and cfg["fuente"] in sig["font"])):
                             break
@@ -584,7 +653,19 @@ def main():
     if not pdf:
         raise SystemExit(f"No está el PDF {cfg['pdf']} en data-fuentes/regionales/pdfs*")
     lector = {"bloque": entradas_bloque, "linea": entradas_linea}.get(cfg.get("modo"), entradas)
-    tax = normalizar(lector(cfg, pdf), abreviado=cfg.get("abreviado", False))
+    if cfg.get("partes"):
+        # obra repartida en varios PDF (Flora de los Llanos): cada parte entera, con la página
+        # impresa leída de su primera página
+        ents = []
+        for nombre in cfg["partes"]:
+            f = next(d / nombre for d in PDF_DIRS if (d / nombre).exists())
+            doc = pymupdf.open(f)
+            impresa = next(int(s["text"]) for b in doc[0].get_text("dict")["blocks"] for l in b.get("lines", [])
+                           for s in l["spans"] if cfg["fuente_pagina"] in s["font"] and s["text"].strip().isdigit())
+            ents += lector({**cfg, "paginas": (1, len(doc)), "desfase": impresa - 1}, f)
+    else:
+        ents = lector(cfg, pdf)
+    tax = normalizar(ents, abreviado=cfg.get("abreviado", False))
     # «excluir»: cursivas que no son entradas (cabecera de página, título de una obra citada)
     tax = [x for x in tax if x[0] not in cfg.get("excluir", ())]
     especies = {" ".join([x for x in n.split() if x not in ("cf.", "aff.", "x")][:2]) for n, _, _ in tax}

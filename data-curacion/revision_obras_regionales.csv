@@ -8,7 +8,6 @@ la_increible_el_callao_diaz_2017,desconocido,80,0,0,,no,,,
 turbera_sphagnum_merida_acero_2016,desconocido,43,0,0,,no,,,
 villa_universitaria_trujillo_angel_2018,desconocido,62,0,0,,no,,,
 chaguaramales_aroa_colonnello_2015,extractor_generico,100,100,100,,sí,,verificada,"Lista revisada contra el PDF: 98 de sus 100 nombres aparecen con autor en las Tablas 2-3, en las listas por estrato (pp. 56-57) o en la descripción de las comunidades estudiadas (resumen, p. 35; epífitas, p. 45). El «66» del resumen es la riqueza máxima por parcela, no el total. Se mantiene la lista."
-flora_llanos_duno_2007,extractor_generico,3743,0,0,3200,sí,,,
 araya_bello_2021,extractor_propio,366,0,0,381,sí,,verificada,Lista rehecha con extraer_listas_regionales.py: Tabla 1 (PDF pp. 7-23; texto justificado: género y epíteto se leen unidos): 366 especies y 10 «sp.» (376) frente a 381 del resumen. La lista anterior coincidía salvo 4 especies.
 araya_suroccidental_jimenez_2017,extractor_propio,90,0,0,,sí,,verificada,Lista rehecha con extraer_listas_regionales.py: Tabla 1 (pp. 217-220): 90 especies frente a 93 del resumen; los recuentos por familia del texto (p. 220) coinciden con la tabla. Salen Moricandia moricandioides (bibliografía) y Pilosocereus lanuginosus (texto).
 arboreas_maracaibo_soto_2014,extractor_propio,41,0,0,,sí,,verificada,"Rehecha desde el Cuadro 1 (tabla girada, pp. 348-353): 41 filas frente a 43 del texto (diferencia de la obra). La lista anterior incluía especies de la bibliografía (Moringa oleifera, Vachellia macracantha)."
@@ -25,6 +24,7 @@ coromoto_cuao_guevara_2009,extractor_propio,172,0,0,240,sí,,verificada,Lista re
 cucurital_rodriguez_2018,extractor_propio,968,962,0,1049,sí,,verificada,"Rehecha desde el Anexo 1 (pp. 36-107), con la cota de los ejemplares de cada entrada en la cuenca: 968 especies (966 identificadas hasta especie según el texto, p. 20) + 54 a género. La obra no cuadra en el total (1049 en la Tabla 1; 1117 en los encabezados de familia)."
 cuyagua_pittier_alvarado_2017,extractor_propio,92,0,0,,sí,,,
 delta_monagas_larez_2011,extractor_propio,169,0,0,181,sí,,verificada,Rehecha desde el catálogo (pp. 301-314): 169 especies + 12 «sp.» = 181 del resumen (los encabezados de familia suman 178).
+flora_llanos_duno_2007,extractor_propio,3528,0,0,3200,sí,,verificada,"Rehecha desde el catálogo sistemático (parte 2, pp. 197-710): nombre aceptado en negrita; los sinónimos (cursiva bajo él) ya no se toman (la lista anterior, 3743 nombres, los mezclaba). 3528 taxones, 3217 binomios = suma de la Tabla 8 por familia (su TOTAL dice 3219); dos son erratas del libro en una variedad (Clicoria, Sabiacea): sin ellas, 3215, y las 2 que faltan no se han localizado. Los helechos tienen el texto cifrado en la fuente del PDF y se decodifican. Sin altitud por especie."
 fosas_petroleras_hernandez_2017,extractor_propio,39,0,0,40,sí,,verificada,"Lista rehecha con extraer_listas_regionales.py: Tabla 4 (pp. 39-40): 39 especies y 1 «sp.» = 40 del resumen. Grafías de la obra (Borreria verticilata, Ricinus comunis)."
 gran_sabana_ramirez_2012,extractor_propio,356,0,0,356,sí,,,
 guaramacal_monocot_dorr_2014,extractor_propio,316,312,0,,no,,,

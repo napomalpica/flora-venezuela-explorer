@@ -74,6 +74,7 @@ EXTRACTOR_PROPIO = {
     "paraguana_costera_varela_2015": "extraer_listas_regionales.py",
     "delta_monagas_larez_2011": "extraer_listas_regionales.py",
     "cucurital_rodriguez_2018": "extraer_listas_regionales.py",
+    "flora_llanos_duno_2007": "extraer_listas_regionales.py",
     # lista_desde_transcripcion.py (tabla escaneada, transcrita en data-curacion/transcripciones/)
     "varzeas_bajo_orinoco_diaz_2006": "lista_desde_transcripcion.py",
     "las_claritas_sifontes_diaz_2014": "lista_desde_transcripcion.py",
