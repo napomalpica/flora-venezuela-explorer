@@ -139,6 +139,11 @@ button { font-family: inherit; }
 .pill-end { background: #fbe9e4; color: #9a3a26; }
 .pill-intro { background: #fdf3dc; color: #7a5a0c; }
 .pill-acc { background: #eaf2d6; color: var(--green-dd); }
+.pill-warn { background: #fdf3dc; color: #7a5a0c; border: 1px solid #e6c675; }
+.pill-doubt { background: #fde8e4; color: #9a2618; border: 1px solid #e3a296; }
+.respaldo-box { font-size: 13px; padding: 10px 12px; border-radius: 4px; margin: 0 0 14px; line-height: 1.45; }
+.respaldo-warn { background: #fbf7e9; border-left: 4px solid #d9a21b; color: #5b4a12; }
+.respaldo-doubt { background: #fff4f1; border-left: 4px solid var(--accent-warm); color: #6e2215; }
 .pill-c { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--ink-2); margin-right: 8px; }
 .bio-pill.bio-0 { background: #fbe9e4; color: #9a3a26; }
 .bio-pill.bio-1 { background: #eef5dc; color: #3e5f12; }

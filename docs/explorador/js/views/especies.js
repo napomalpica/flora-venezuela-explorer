@@ -1,13 +1,14 @@
 // Catálogo de especies con facetas (conteos exactos, excluyendo la propia faceta).
-import { DB, facetPools, FILTER_DEFAULTS, getEvidence, getConservacion, multi, toggleValue, norm, taxonHref } from "../store.js";
+import { DB, facetPools, FILTER_DEFAULTS, getEvidence, getConservacion, getRespaldo, multi, toggleValue, norm, taxonHref } from "../store.js";
 import { setQuery } from "../nav.js";
 import { evidenceDef } from "../evidence.js";
-import { CONS, CONS_ORDER, PAGE_SIZE, BIO_COLORS, STATE_LIST_KEYS, consLabel, csvCons, refName } from "../config.js";
+import { CONS, CONS_ORDER, PAGE_SIZE, BIO_COLORS, STATE_LIST_KEYS, consLabel, csvCons, refName, RESPALDO_AVISOS } from "../config.js";
 import { $, $$, esc, fmt, sciName, sciAuth, consBadge, evBadge, pager, downloadCSV, ICONS, debounce, mqCompact } from "../ui.js";
 
 let st = { f: FILTER_DEFAULTS(), page: 1, sort: "name", famQ: "", res: [], P: null };
 let root;
 let renderTok = 0;
+let respaldoDB = null;
 
 const FACETS = [
   { key: "bio", label: "Estatus biogeográfico", values: () => DB.meta.bio_statuses.map((l, i) => [String(i), l]), get: (s) => String(s.bio), color: (v) => BIO_COLORS[v] },
@@ -24,7 +25,7 @@ export async function render(r, { query }) {
   root = r;
   root.innerHTML = `<div class="page"><div class="panel-loading"><div class="spinner"></div></div></div>`;
   const tok = ++renderTok;
-  await getEvidence().catch(() => null);
+  [, respaldoDB] = await Promise.all([getEvidence().catch(() => null), getRespaldo()]);
   if (tok !== renderTok) return;   // el lector ya cambió de página
   readQuery(query);
   shell();
@@ -186,10 +187,11 @@ function chipLabel(k, v) {
 
 function row(s) {
   const bio = DB.meta.bio_statuses[s.bio];
+  const av = RESPALDO_AVISOS[respaldoDB?.species[String(s.id)]?.n];
   return `<li class="result">
     <div class="r-name"><a href="${taxonHref(s)}">${sciAuth(s.name, s.author)}</a>${s.vern ? ` <span class="vern">${esc(s.vern.split(/[,;]/)[0])}</span>` : ""}</div>
     <div class="r-meta"><a href="#/familia/${encodeURIComponent(s.family)}">${esc(s.family)}</a> · ${esc(s.habit)} · <span class="bio bio-${s.bio}">${esc(bio)}</span>${s.synCount ? ` · ${fmt(s.synCount)} sinónimo${s.synCount > 1 ? "s" : ""}` : ""}</div>
-    <div class="r-badges">${s.lr !== "NE" ? consBadge(s.lr, refName("libroRojo")) : ""}${s.iu !== "NE" ? consBadge(s.iu, "UICN") : ""}${s.src.map((i) => evBadge(evidenceDef(`src${i}`))).join("")}</div>
+    <div class="r-badges">${s.lr !== "NE" ? consBadge(s.lr, refName("libroRojo")) : ""}${s.iu !== "NE" ? consBadge(s.iu, "UICN") : ""}${s.src.map((i) => evBadge(evidenceDef(`src${i}`))).join("")}${av ? `<span class="pill ${av.cls}" title="${esc(av.title)}">${esc(av.short)}</span>` : ""}</div>
   </li>`;
 }
 

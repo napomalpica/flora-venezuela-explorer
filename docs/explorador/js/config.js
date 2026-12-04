@@ -199,6 +199,8 @@ export const PATHS = {
   conservacion: "data/conservacion.json",
   // Localidad del tipo y material citado en la publicación original (build_explorador_data.py → protologos.json)
   protologos: "data/protologos.json",
+  // Nivel de respaldo florístico para especies sin POWO ni bibliografía venezolana (auditar_respaldo_especies.py)
+  respaldo: "data/respaldo.json",
   // Opcional: generado por scripts/descargar_descripciones_gbif.py
   descripciones: "data/descripciones/indice.json",
 };
@@ -540,3 +542,22 @@ export const SYN_STATUS_ES = {
   Orthographic: "Variante ortográfica (estatus de la WCVP)", Misapplied: "Nombre mal aplicado",
 };
 export const synStatus = (st) => SYN_STATUS_ES[st] || st;
+
+// Avisos de respaldo florístico para especies sin registro en POWO ni en bibliografía venezolana
+// (niveles 4 y 5 generados por scripts/auditar_respaldo_especies.py → data/respaldo.json).
+export const RESPALDO_AVISOS = {
+  4: {
+    short: "Por confirmar",
+    pill: "Presencia en Venezuela por confirmar",
+    cls: "pill-warn",
+    alertCls: "respaldo-warn",
+    title: "POWO no registra esta especie en Venezuela y ninguna obra venezolana del portal la cita; figura solo por registros de herbario con respaldo limitado.",
+  },
+  5: {
+    short: "Muy dudosa",
+    pill: "Presencia muy dudosa · fuera de América",
+    cls: "pill-doubt",
+    alertCls: "respaldo-doubt",
+    title: "POWO no registra esta especie en América Latina ni el Caribe y ninguna obra venezolana del portal la cita; podría tratarse de una determinación errónea o un error de etiqueta.",
+  },
+};

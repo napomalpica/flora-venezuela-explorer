@@ -1,8 +1,8 @@
 // Ficha de especie (inspirada en POWO): nomenclatura, distribución por fuente,
 // distribución global WCVP, conservación, ecología, bibliografía y sinónimos.
-import { DB, loadJSON, taxonHref, speciesFromArg, getEvidence, getWcvp, getCatalogoNombres, getFichas, getObras, getEcoFlora, getGpsPointsOf, getPdfCitas, getConservacion, getProtologos } from "../store.js";
+import { DB, loadJSON, taxonHref, speciesFromArg, getEvidence, getWcvp, getCatalogoNombres, getFichas, getObras, getEcoFlora, getGpsPointsOf, getPdfCitas, getConservacion, getProtologos, getRespaldo } from "../store.js";
 import { evidenceDef, orderedKeys } from "../evidence.js";
-import { STATES, CONS, BASEMAPS, EVIDENCE, REFS, refFull, STATE_LIST_KEYS, EVIDENCE_BY_KEY, refName, refIn, refCite, synStatus } from "../config.js";
+import { STATES, CONS, BASEMAPS, EVIDENCE, REFS, refFull, STATE_LIST_KEYS, EVIDENCE_BY_KEY, refName, refIn, refCite, synStatus, RESPALDO_AVISOS } from "../config.js";
 import { $, $$, esc, fmt, sciName, sciAuth, consBadge, evBadge, toast, ICONS, loadVendor, mapTouchOptions } from "../ui.js";
 
 let miniMap = null;
@@ -28,14 +28,16 @@ export async function render(root, { args }) {
     <div class="page taxon-body taxon-skel" aria-busy="true"><div class="taxon-main"><div class="t-sec panel-loading"><div class="spinner"></div><p>Cargando la ficha…</p></div></div><aside class="taxon-side"><div class="side-card skel-map"></div></aside></div>`;
   loadVendor("maplibre").catch(() => null);   // el minimapa se descarga a la vez que los datos
 
-  const [ev, wcvp, fichas, obras, eco, pdfc, desc, consDB, catNom, protoDB] = await Promise.all([
+  const [ev, wcvp, fichas, obras, eco, pdfc, desc, consDB, catNom, protoDB, respaldoDB] = await Promise.all([
     getEvidence(), getWcvp().catch(() => null), getFichas().catch(() => null), getObras(), getEcoFlora().catch(() => null),
-    getPdfCitas(), getDescriptions(sp.id), getConservacion(), getCatalogoNombres(), getProtologos(),
+    getPdfCitas(), getDescriptions(sp.id), getConservacion(), getCatalogoNombres(), getProtologos(), getRespaldo(),
   ]);
   if (tok !== renderTok) return;
   const C = consDB?.species[String(sp.id)] || {};
   // Protólogo o literatura taxonómica: una entrada por lectura de la obra (protologos.json)
   const P = protoDB?.species[String(sp.id)] || [];
+  const R = respaldoDB?.species[String(sp.id)] || null;
+  const AV = R ? RESPALDO_AVISOS[R.n] || null : null;
   const pdfRefs = new Map((pdfc?.species[String(sp.id)] || []).map(([obra, hits]) => [obra, hits]));
   const E = ev.raw.species[String(sp.id)] || {};
   const W = wcvp?.taxa[String(sp.id)] || null;
@@ -91,6 +93,7 @@ export async function render(root, { args }) {
       <div class="status-line">
         <span class="pill pill-acc">Nombre aceptado · ${refName("wcvp")}</span>
         <span class="pill bio-pill bio-${sp.bio}">${esc(M.bio_statuses[sp.bio])}</span>
+        ${AV ? `<span class="pill ${AV.cls}" title="${esc(AV.title)}">${esc(AV.pill)}</span>` : ""}
         ${sp.lr !== "NE" ? `<span class="pill-c">Libro Rojo ${consBadge(sp.lr, `${refName("libroRojo")}`)}</span>` : ""}
         ${sp.iu !== "NE" ? `<span class="pill-c">UICN ${consBadge(sp.iu, "UICN")}</span>` : ""}
       </div>
@@ -103,6 +106,7 @@ export async function render(root, { args }) {
     <div class="taxon-main">
       <section id="sec-general" class="t-sec">
         <h2>Información general</h2>
+        ${AV ? respaldoNotice(R, AV, W) : ""}
         <dl class="facts">
           <dt>Familia</dt><dd><a href="#/familia/${encodeURIComponent(sp.family)}">${esc(sp.family)}</a></dd>
           <dt>Género</dt><dd><a href="#/especies?genus=${encodeURIComponent(sp.genus)}"><i>${esc(sp.genus)}</i></a> (${fmt(DB.genera.get(sp.genus).length)} especies en Venezuela)</dd>
@@ -239,6 +243,19 @@ export async function render(root, { args }) {
   }));
   drawMap(sp, matrix);
   loadGallery(sp);
+}
+
+function respaldoNotice(R, AV, W) {
+  const fnt = [
+    R.g ? `${fmt(R.g)} registro${R.g === 1 ? "" : "s"} en GBIF` : "",
+    R.p ? `${fmt(R.p)} registro${R.p === 1 ? "" : "s"} en PteridoPortal` : "",
+  ].filter(Boolean).join(" y ");
+  const gpsTxt = R.gps ? `${fmt(R.gps)} punto${R.gps === 1 ? "" : "s"} GPS válido${R.gps === 1 ? "" : "s"}` : "sin coordenadas GPS válidas";
+  const geoTxt = W?.geo ? ` Según la WCVP, su distribución conocida es: ${esc(W.geo)}.` : "";
+  const extra = R.n === 5
+    ? "La WCVP no la registra como nativa en América Latina ni el Caribe, por lo que es muy probable que se trate de una determinación errónea o un error de etiqueta."
+    : "Conviene revisar los ejemplares originales antes de dar por confirmada su presencia natural en Venezuela.";
+  return `<div class="respaldo-box ${AV.alertCls}"><strong>${esc(AV.pill)}.</strong> POWO/WCVP no registra esta especie en Venezuela y ninguna obra venezolana del portal la cita; figura únicamente por ${fnt || "registros de herbario"} (${gpsTxt}; ${esc(R.m)}).${geoTxt} ${extra}</div>`;
 }
 
 // --- Conservación: ficha del Libro Rojo 2020, historia desde 2003 y árboles endémicos 2022.

@@ -231,6 +231,8 @@ export async function getPdfCitas() { return loadJSON("pdfCitas").catch(() => nu
 export async function getConservacion() { return loadJSON("conservacion").catch(() => null); }
 // Protólogos y literatura taxonómica: detalle de la evidencia «pro» (build_explorador_data.py → protologos.json)
 export async function getProtologos() { return loadJSON("protologos").catch(() => null); }
+// Avisos de respaldo florístico (scripts/auditar_respaldo_especies.py → respaldo.json)
+export async function getRespaldo() { return loadJSON("respaldo").catch(() => null); }
 export async function getWcvp() { return loadJSON("wcvp"); }
 export async function getCatalogoNombres() { return loadJSON("catalogoNombres").catch(() => null); }
 export async function getFichas() { return loadJSON("fichas"); }
