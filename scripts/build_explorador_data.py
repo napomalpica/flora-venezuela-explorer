@@ -452,7 +452,7 @@ def load_protologos(flora, valid_states):
     Cada fila es una lectura de la obra (tipo, paratipos o distribución) con su página. Se cruza por
     powo_id y se exige que el nombre sea el aceptado de flora.json: si no, la fila se descarta con aviso.
     Una sigla de estado desconocida detiene el paso (nada se reinterpreta)."""
-    estados = defaultdict(set)
+    estados = defaultdict(set)  # una fila sin estado (la obra no lo da) solo va al detalle
     det = defaultdict(list)
     if not F_PROTOLOGOS.exists():
         log(f"   [omitido] no existe {F_PROTOLOGOS.relative_to(ROOT)}")
@@ -471,7 +471,8 @@ def load_protologos(flora, valid_states):
         a0, a1 = r["alt_min"].strip(), r["alt_max"].strip()
         if (a0 or a1) and not (a0 and a1 and int(a0) <= int(a1)):
             sys.exit(f"protologos_ubicacion.csv: altitud incompleta o invertida en {r['nombre_aceptado']}")
-        estados[s[0]] |= set(sts)
+        if sts:
+            estados[s[0]] |= set(sts)
         det[s[0]].append({k: v for k, v in {
             "est": sts, "loc": r["localidad"], "alt": [int(a0), int(a1)] if a0 else None,
             "ev": r["evidencia"], "ej": r["ejemplares"], "cita": r["cita"], "p": r["pagina"],
@@ -482,7 +483,8 @@ def load_protologos(flora, valid_states):
     obras = {d["cita"] for l in det.values() for d in l}
     dump_json({"meta": {"generado": time.strftime("%Y-%m-%d %H:%M"),
                         "fuente": str(F_PROTOLOGOS.relative_to(ROOT)).replace("\\", "/"),
-                        "especies": len(det), "obras": len(obras)},
+                        "especies": len(det), "obras": len(obras),
+                        "con_estado": sum(1 for l in det.values() if any(d.get("est") for d in l))},
                "species": {str(k): v for k, v in sorted(det.items())}}, OUT / "protologos.json")
     log(f"   protólogos: {len(det)} especies, {len(obras)} obras")
     return estados

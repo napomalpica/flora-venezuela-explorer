@@ -59,8 +59,7 @@ LEIDAS_SIN_ESTADO = {
     "Masdevallia cracens": "Harvard Pap. Bot. 16(2): 317 (PDF del autor): tipo «without collection data», comprado a un colector cerca de Caracas y florecido en cultivo",
     "Scaphosepalum rinkei": "Harvard Pap. Bot. 16(2): 348 (PDF del autor): tipo de Venezuela «without collection data», de cultivo",
     "Lepanthes uncinata": "Harvard Pap. Bot. 17(2): 352 (PDF del autor): tipo «without collection data», comprado a un vivero de Alemania",
-    "Trichocentrum × lurigenense": "Syst. Bot. 43(4): 942 (PDF del autor): tipo «collected in northern Venezuela, elev. 2000 ft», cultivado en el NYBG, sin estado",
-    "Bulbophyllum fendlerianum": "Kew Bull. 63: 339 (PDF del autor): tipo «Venezuela» (Fendler 2129) sin localidad; el otro ejemplar, «Fila Las Delicias, N flank of Naiguatá», sin estado",
+    "Asplundia hookeri": "Revis. Gen. Pl. 2: 738 (PDF del autor): Kuntze solo cita el ejemplar «im herb. Kew, angeblich type zu Bot. Mag. t. 2950», sin localidad",
 }
 # Discrepancia entre IPNI y la WCVP sobre el país del tipo: se revisan antes de buscar la obra.
 DUDOSAS = {

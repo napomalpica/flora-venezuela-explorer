@@ -434,7 +434,7 @@ function protologoBlock(P) {
   const d = evidenceDef("pro");
   return `<h3>${esc(d.label)}</h3>
     <ol class="biblio">${P.map((r) => `<li>
-      <p><strong>${(r.est || []).map((s) => esc(STATES[s] || s)).join(", ")}</strong>${r.loc ? ` · ${esc(r.loc)}` : ""}${r.alt ? ` · ${altText(r.alt[0], r.alt[1])}` : ""}</p>
+      <p><strong>${r.est?.length ? r.est.map((s) => esc(STATES[s] || s)).join(", ") : "Sin estado en la obra"}</strong>${r.loc ? ` · ${esc(r.loc)}` : ""}${r.alt ? ` · ${altText(r.alt[0], r.alt[1])}` : ""}</p>
       <p class="small">${esc(r.ev || "")}${r.ej ? `: ${esc(r.ej)}` : ""}</p>
       <p class="cite">${esc(r.cita)}${r.p ? ` Página: ${esc(r.p)}.` : ""}${r.url ? ` <a href="${esc(r.url)}" target="_blank" rel="noopener">Enlace ↗</a>` : ""}</p>
       ${r.leido ? `<p class="muted small">Leído en: ${esc(r.leido)}</p>` : ""}

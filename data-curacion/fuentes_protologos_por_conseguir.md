@@ -1,7 +1,7 @@
 # Fuentes por conseguir: protólogos de las endémicas sin ubicación
 
 Generado por `scripts/fuentes_protologos_por_conseguir.py` desde `data-curacion/ubicacion_endemicas_pendientes.csv`.
-172 especies en 143 publicaciones. El DOI solo figura si Crossref coincide en volumen y página (o el título nombra la especie); si no hay DOI, se da la referencia completa de IPNI/WCVP.
+168 especies en 139 publicaciones. El DOI solo figura si Crossref coincide en volumen y página (o el título nombra la especie); si no hay DOI, se da la referencia completa de IPNI/WCVP.
 La misma lista, en tabla: `data-curacion/fuentes_protologos_por_conseguir.csv`.
 
 ## De pago (suscripción)
@@ -138,9 +138,6 @@ La misma lista, en tabla: `data-curacion/fuentes_protologos_por_conseguir.csv`.
 
 ### Bol. Soc. Venez. Ci. Nat. 7 (1942)
 - *Guatteria choroniensis*: Bol. Soc. Venez. Ci. Nat. 7: 210, in obs. 1942
-
-### Ernstia 13(3-4) (2003)
-- *Oyedaea niquitaensis*: Ernstia 13(3-4): 132 (-134; fig. 4). 2003 [Dec 2003]
 
 ### Ernstia 50 (1988)
 - *Lucilia saxatilis*: Ernstia 50: 9 (-11), fig. 1988
@@ -380,9 +377,6 @@ La misma lista, en tabla: `data-curacion/fuentes_protologos_por_conseguir.csv`.
 ### Edwards's Bot. Reg. 33 (1847)
 - *Brassavola retusa*: Edwards's Bot. Reg. 33: sub t. 20. 1847
 
-### Fl. Serres Jard. Eur. Ser. I, viii. (1852-53) 145 (1852)
-- *Centropogon tovarensis*: Fl. Serres Jard. Eur. Ser. I, viii. (1852-53) 145.
-
 ### Gard. Chron. ser. 3 (1888)
 - *Anthurium chamberlainii*: Gard. Chron. ser. 3, 3: 462, figs. 66, 67. 1888
 
@@ -434,9 +428,6 @@ La misma lista, en tabla: `data-curacion/fuentes_protologos_por_conseguir.csv`.
 ### Nov. Gen. Sp. 2 (1818)
 - *Salvia glabrata*: Nov. Gen. Sp. [H.B.K.] 2: 299. 1818
 
-### Nov. Gen. Sp. i. 255 (sp. dub.) (1816)
-- *Xyris vivipara*: Nov. Gen. Sp. [H.B.K.] i. 255 (sp. dub.).
-
 ### Nov. Gen. Sp. iii. 366 (1819)
 - *Palicourea costata*: Nov. Gen. Sp. [H.B.K.] iii. 366.
 
@@ -461,9 +452,6 @@ La misma lista, en tabla: `data-curacion/fuentes_protologos_por_conseguir.csv`.
 ### Repert. Spec. Nov. Regni Veg. Beih. 6 (1919) — volumen no localizado en Internet Archive
 - *Cleistes nana* (publicada como *Pogonia nana Schltr.*): Repert. Spec. Nov. Regni Veg. Beih. 6: 28. 1919
 
-### Revis. Gen. Pl. 2 (1891)
-- *Asplundia hookeri* (publicada como *Carludovica hookeri H.Wendl. ex Kuntze*): Revis. Gen. Pl. 2: 738. 1891 [5 Nov 1891]
-
 ### Selbyana 7 (1982) — journals.flvc.org deniega el acceso tras la primera descarga
 - *Masdevallia dunstervillei*: Selbyana 7: 106 (-108), fig. 1982
 
@@ -474,8 +462,8 @@ La misma lista, en tabla: `data-curacion/fuentes_protologos_por_conseguir.csv`.
 
 - *Anthurium angustatum*: Kunth, Nov. Gen. Sp. 1: 77 (IA novageneraetspe1bonp): entre el río Mataveni y la roca de Aricagua; el Mataveni está en Colombia
 - *Asplenium caripense*: IPNI: tipo de Colombia
+- *Asplundia hookeri*: Revis. Gen. Pl. 2: 738 (PDF del autor): Kuntze solo cita el ejemplar «im herb. Kew, angeblich type zu Bot. Mag. t. 2950», sin localidad
 - *Bomarea lopezii*: IPNI: tipo de Trujillo, Perú (Lomas de Virú); ¿error de la WCVP al darla como endémica de Venezuela?
-- *Bulbophyllum fendlerianum*: Kew Bull. 63: 339 (PDF del autor): tipo «Venezuela» (Fendler 2129) sin localidad; el otro ejemplar, «Fila Las Delicias, N flank of Naiguatá», sin estado
 - *Catasetum charlesworthii*: IPNI: tipo de Perú
 - *Cynanchum acuminatum*: El tratamiento de Plazi hallado era un homónimo (Italia); falta el protólogo correcto
 - *Fimbristylis leucostachya*: Kunth, Nov. Gen. Sp. 1 (IA novageneraetspe1bonp): entre Maypures y la isla Tomo; Maypures puede ser la orilla colombiana
@@ -491,5 +479,4 @@ La misma lista, en tabla: `data-curacion/fuentes_protologos_por_conseguir.csv`.
 - *Scaphosepalum rinkei*: Harvard Pap. Bot. 16(2): 348 (PDF del autor): tipo de Venezuela «without collection data», de cultivo
 - *Stemona hirtella*: IPNI: tipo de Vietnam (Ninh Binh)
 - *Thelypteris praetervisa*: Linnaea 36: 111 (IA): «Venezuela (Fendler n. 371)», sin estado
-- *Trichocentrum × lurigenense*: Syst. Bot. 43(4): 942 (PDF del autor): tipo «collected in northern Venezuela, elev. 2000 ft», cultivado en el NYBG, sin estado
 - *Vallesia hypoglauca*: J. Bot. 8: 375 (IA journalofbotanyb08trim): el artículo trata plantas de Caracas, pero la entrada no nombra la localidad
