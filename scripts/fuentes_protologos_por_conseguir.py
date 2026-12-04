@@ -14,7 +14,12 @@ discrepancia de tipo con la WCVP van aparte, con el motivo: no hace falta conseg
 Uso:
     python scripts/fuentes_protologos_por_conseguir.py          # solo caché
     python scripts/fuentes_protologos_por_conseguir.py --red    # consulta Crossref
-Salida: data-curacion/fuentes_protologos_por_conseguir.md y .csv
+Salida: data-curacion/fuentes_protologos_por_conseguir.md, .csv y .xlsx (Excel, para descargar).
+
+PDF recibidos: los que el autor deja en data-fuentes/biblioteca_referencia/protologos/ (carpeta ignorada
+por Git: no se redistribuyen). Una publicación cuenta como recibida si el DOI de sus especies aparece en
+las dos primeras páginas de algún PDF de esa carpeta; las que no tienen DOI se marcan a mano en
+RECIBIDOS_SIN_DOI (publicación → archivo).
 """
 import argparse
 import csv
@@ -32,6 +37,10 @@ PEND = RAIZ / "data-curacion" / "ubicacion_endemicas_pendientes.csv"
 CACHE = RAIZ / "data-fuentes" / "protologos_cache" / "crossref.json"
 SAL_MD = RAIZ / "data-curacion" / "fuentes_protologos_por_conseguir.md"
 SAL_CSV = RAIZ / "data-curacion" / "fuentes_protologos_por_conseguir.csv"
+SAL_XLSX = RAIZ / "data-curacion" / "fuentes_protologos_por_conseguir.xlsx"
+CARPETA_PDF = RAIZ / "data-fuentes" / "biblioteca_referencia" / "protologos"
+# Publicaciones sin DOI cuyo PDF ya está en CARPETA_PDF (clave = «publicacion» del CSV → nombre del archivo).
+RECIBIDOS_SIN_DOI = {}
 UA = {"User-Agent": "curl/8.5.0"}
 
 # Leídas en la obra original (o en una copia completa) sin poder asignar estado: no hace falta otra copia.
@@ -138,6 +147,23 @@ def crossref(r, cache, red):
     return elegir_doi(r, cache[clave])
 
 
+def pdfs_recibidos():
+    """DOI (en minúsculas) → archivo, leídos en las dos primeras páginas de cada PDF de CARPETA_PDF."""
+    try:
+        import pymupdf as fitz
+    except ImportError:
+        import fitz  # type: ignore
+    dois = {}
+    for f in sorted(CARPETA_PDF.glob("*")):
+        if f.suffix.lower() != ".pdf":
+            continue
+        with fitz.open(f) as doc:
+            texto = " ".join(doc[i].get_text() for i in range(min(2, doc.page_count)))
+        for d in re.findall(r"10\.\d{4,9}/[^\s\"<>]+", texto):
+            dois.setdefault(d.rstrip(".,;)").lower(), f.name)
+    return dois
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--red", action="store_true")
@@ -158,16 +184,24 @@ def main():
         if args.red:
             json.dump(cache, open(CACHE, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
 
+    dois_pdf = pdfs_recibidos() if CARPETA_PDF.exists() else {}
+    recibido = {}
+    for k, v in grupos.items():
+        archivo = RECIBIDOS_SIN_DOI.get(k) or next((dois_pdf[r["doi"].lower()] for r in v if r["doi"] and r["doi"].lower() in dois_pdf), "")
+        if archivo:
+            recibido[k] = archivo
     orden_acceso = {"pago": 0, "impreso": 1, "por confirmar": 2, "abierto": 3}
     claves = sorted(grupos, key=lambda k: (orden_acceso.get(grupos[k][0]["acceso_estimado"], 9), -len(grupos[k]), k))
     with open(SAL_CSV, "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
-        w.writerow(["publicacion", "acceso_estimado", "motivo_no_leida", "especie", "nombre_del_protologo", "referencia", "anio", "doi"])
+        w.writerow(["publicacion", "acceso_estimado", "motivo_no_leida", "especie", "nombre_del_protologo", "referencia", "anio", "doi",
+                    "pdf_recibido"])
         for k in claves:
             for r in grupos[k]:
                 motivo = next((v for p, v in BLOQUEO.items() if r["referencia"].startswith(p)), "")
                 w.writerow([k, r["acceso_estimado"], motivo, r["nombre_aceptado"], r["protologo"], r["referencia"], r["anio"],
-                            ("https://doi.org/" + r["doi"]) if r["doi"] else ""])
+                            ("https://doi.org/" + r["doi"]) if r["doi"] else "", recibido.get(k, "")])
+    excel(grupos, claves, recibido, aparte)
 
     titulos = {"pago": "De pago (suscripción)", "impreso": "Solo impreso (libro o revista sin edición en línea conocida)",
                "por confirmar": "Acceso por confirmar", "abierto": "En abierto en principio, pero no se pudieron leer"}
@@ -183,7 +217,8 @@ def main():
             actual = acc
             L += [f"## {titulos.get(acc, acc)}", ""]
         motivo = next((v for p, v in BLOQUEO.items() if k.startswith(p)), "")
-        L.append(f"### {k} ({grupos[k][0]['anio']})" + (f" — {motivo}" if motivo and acc != "pago" else ""))
+        L.append(f"### {k} ({grupos[k][0]['anio']})" + (f" — {motivo}" if motivo and acc != "pago" else "")
+                 + (f" — **PDF recibido** ({recibido[k]})" if k in recibido else ""))
         for r in grupos[k]:
             doi = f" — DOI: https://doi.org/{r['doi']}" if r["doi"] else ""
             prot = f" (publicada como *{r['protologo']}*)" if r["protologo"] and r["protologo"].split()[:2] != r["nombre_aceptado"].split()[:2] else ""
@@ -196,7 +231,62 @@ def main():
     SAL_MD.write_text("\n".join(L) + "\n", encoding="utf-8")
     con_doi = sum(1 for v in grupos.values() for r in v if r["doi"])
     print(f"{sum(len(v) for v in grupos.values())} especies, {len(grupos)} publicaciones, {con_doi} con DOI; aparte: {len(aparte)}")
-    print("->", SAL_MD.relative_to(RAIZ), "y", SAL_CSV.relative_to(RAIZ))
+    falta = [k for k in claves if k not in recibido]
+    print(f"PDF recibidos: {len(recibido)} publicaciones ({sum(len(grupos[k]) for k in recibido)} especies); "
+          f"faltan {len(falta)} publicaciones ({sum(len(grupos[k]) for k in falta)} especies)")
+    print("->", SAL_MD.relative_to(RAIZ), ",", SAL_CSV.relative_to(RAIZ), "y", SAL_XLSX.relative_to(RAIZ))
+
+
+def excel(grupos, claves, recibido, aparte):
+    """Libro de Excel: «Faltan» (una fila por publicación), «Por especie», «Recibidos» y «No hace falta»."""
+    from openpyxl import Workbook
+    from openpyxl.styles import Alignment, Font, PatternFill
+    acceso_txt = {"pago": "De pago", "impreso": "Solo impreso", "por confirmar": "Por confirmar",
+                  "abierto": "Abierto, pero no se pudo leer"}
+    wb = Workbook()
+
+    def hoja(ws, cab, filas, anchos):
+        ws.append(cab)
+        for f in filas:
+            ws.append(f)
+        for c in ws[1]:
+            c.font = Font(bold=True, color="FFFFFF")
+            c.fill = PatternFill("solid", fgColor="2F5D50")
+        for i, a in enumerate(anchos, start=1):
+            ws.column_dimensions[ws.cell(1, i).column_letter].width = a
+        for fila in ws.iter_rows(min_row=2):
+            for c in fila:
+                c.alignment = Alignment(wrap_text=True, vertical="top")
+                if isinstance(c.value, str) and c.value.startswith("https://doi.org/") and "
+" not in c.value:
+                    c.hyperlink = c.value
+                    c.font = Font(color="0563C1", underline="single")
+        ws.freeze_panes = "A2"
+        ws.auto_filter.ref = ws.dimensions
+
+    def doi_de(v):  # varios artículos en el mismo número → todos sus DOI, uno por línea
+        return "
+".join(dict.fromkeys("https://doi.org/" + r["doi"] for r in v if r["doi"]))
+
+    ws = wb.active
+    ws.title = "Faltan"
+    hoja(ws, ["Acceso", "Publicación", "Año", "DOI", "Nº especies", "Especies (nombre aceptado)", "Referencia (IPNI/WCVP)",
+              "Motivo por el que no se leyó"],
+         [[acceso_txt.get(grupos[k][0]["acceso_estimado"], grupos[k][0]["acceso_estimado"]), k, grupos[k][0]["anio"],
+           doi_de(grupos[k]), len(grupos[k]), "; ".join(r["nombre_aceptado"] for r in grupos[k]),
+           grupos[k][0]["referencia"], next((v for p, v in BLOQUEO.items() if k.startswith(p)), "")]
+          for k in claves if k not in recibido], [16, 34, 7, 38, 9, 45, 50, 40])
+    hoja(wb.create_sheet("Por especie"), ["Especie", "Publicada como", "Familia", "Acceso", "Referencia", "Año", "DOI"],
+         [[r["nombre_aceptado"], r["protologo"], r["familia"], acceso_txt.get(r["acceso_estimado"], r["acceso_estimado"]),
+           r["referencia"], r["anio"], ("https://doi.org/" + r["doi"]) if r["doi"] else ""]
+          for k in claves if k not in recibido for r in grupos[k]], [30, 34, 18, 16, 55, 7, 38])
+    hoja(wb.create_sheet("Recibidos"), ["Publicación", "Archivo", "DOI", "Especies"],
+         [[k, recibido[k], doi_de(grupos[k]), "; ".join(r["nombre_aceptado"] for r in grupos[k])] for k in claves if k in recibido],
+         [34, 28, 38, 60])
+    hoja(wb.create_sheet("No hace falta"), ["Especie", "Motivo"],
+         [[r["nombre_aceptado"], LEIDAS_SIN_ESTADO.get(r["nombre_aceptado"]) or DUDOSAS.get(r["nombre_aceptado"])] for r in aparte],
+         [30, 100])
+    wb.save(SAL_XLSX)
 
 
 if __name__ == "__main__":

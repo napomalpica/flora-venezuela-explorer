@@ -12,7 +12,7 @@ La misma lista, en tabla: `data-curacion/fuentes_protologos_por_conseguir.csv`.
 - *Cephalocarpus martinhae*: Phytotaxa 670(2): 122. 2024 [30 Oct 2024] [epublished] — DOI: https://doi.org/10.11646/phytotaxa.670.2.4
 - *Cephalocarpus pyramidalis*: Phytotaxa 670(2): 124. 2024 [30 Oct 2024] [epublished] — DOI: https://doi.org/10.11646/phytotaxa.670.2.4
 
-### Syst. Bot. 43(1) (2018)
+### Syst. Bot. 43(1) (2018) — **PDF recibido** (cabral2018.pdf)
 - *Caraipa acutata*: Syst. Bot. 43(1): 240. 2018 [18 Apr 2018] [epublished] — DOI: https://doi.org/10.1600/036364418x696941
 - *Caraipa kubitzkii*: Syst. Bot. 43(1): 242. 2018 [18 Apr 2018] [epublished] — DOI: https://doi.org/10.1600/036364418x696941
 - *Caraipa nigrolineata*: Syst. Bot. 43(1): 244. 2018 [18 Apr 2018] [epublished] — DOI: https://doi.org/10.1600/036364418x696941
@@ -29,7 +29,7 @@ La misma lista, en tabla: `data-curacion/fuentes_protologos_por_conseguir.csv`.
 - *Microchilus meridanus*: Harvard Pap. Bot. 14(2): 124 (fig. 12). 2009 [10 Dec 2009] — DOI: https://doi.org/10.3100/025.014.0203
 - *Ornithocephalus dunstervillei*: Harvard Pap. Bot. 14(2): 199 (-202; fig. 1). 2009 [10 Dec 2009] — DOI: https://doi.org/10.3100/025.014.0214
 
-### Novon 21(4) (2011)
+### Novon 21(4) (2011) — **PDF recibido** (kuijt2011.pdf)
 - *Dendrophthora mirandensis*: Novon 21(4): 447. 2011 [29 Dec 2011] — DOI: https://doi.org/10.3417/2010105
 - *Phoradendron concinnum*: Novon 21(4): 455. 2011 [29 Dec 2011] — DOI: https://doi.org/10.3417/2010105
 - *Phoradendron mirandense*: Novon 21(4): 455. 2011 [29 Dec 2011] (as mirandensis) — DOI: https://doi.org/10.3417/2010105
