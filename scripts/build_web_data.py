@@ -2230,9 +2230,10 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
         # (decisión del autor, 2026-12-01).
         if (bio_status == 2 and x["marcado_cultivada"] and not x["marcado_introducida"]
                 and backbone.introducida_en.get(acc_id) == {"VNA"}):
-            notas_list.append("Estatus: el Nuevo Catálogo (Hokche et al., 2008) la da como cultivada; POWO/WCVP la "
-                              "registra como introducida (naturalizada) en las Antillas Venezolanas. Siguiendo a POWO, "
-                              "figura como Introducida / Naturalizada.")
+            notas_list.append("Estatus: el Nuevo Catálogo (Hokche et al., 2008) la considera cultivada. Sin embargo, "
+                              "Plants of the World Online (POWO, Real Jardín Botánico de Kew), la referencia "
+                              "taxonómica de este portal, la registra como introducida y naturalizada en las "
+                              "Antillas Venezolanas. Por eso, aquí figura como Introducida / Naturalizada.")
             notas_cultivada_vna += 1
         # Especies con veto: la nota la escribe scripts/notas_endemismo.py (obra, página y áreas WCVP)
         nota = " | ".join(notas_list)
