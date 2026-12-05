@@ -89,6 +89,8 @@ EXTRACTOR_PROPIO = {
     "caura_ven_rodriguez_2008": "extraer_listas_regionales.py",
     "hato_pinero_delascio_2001": "extraer_listas_regionales.py",
     "ruderales_san_antonio_tachira_nozawa_2008": "extraer_listas_regionales.py",
+    "trepadoras_cuao_sipapo_fedon_2005": "extraer_listas_regionales.py",
+    "planicie_orinoco_monagas_larez_2017": "extraer_listas_regionales.py",
     # lista_desde_transcripcion.py (tabla escaneada, transcrita en data-curacion/transcripciones/)
     "passiflora_hato_pinero_delascio_2006": "lista_desde_transcripcion.py",
     "varzeas_bajo_orinoco_diaz_2006": "lista_desde_transcripcion.py",
@@ -96,6 +98,8 @@ EXTRACTOR_PROPIO = {
     "bambusoideae_yaracuy_marquez_2013": "lista_desde_transcripcion.py",
     "desembocadura_rio_yaracuy_2025": "lista_desde_transcripcion.py",
     "yuca_zulia_pacheco_2007": "lista_desde_transcripcion.py",
+    "polylepis_merida_delgado_2025": "lista_desde_transcripcion.py",
+    "cerro_la_gruta_noguera_2004": "lista_desde_transcripcion.py",
 }
 COLS = ["id_obra", "origen", "filas", "con_altitud", "altitud_igual_obra", "especies_segun_obra",
         "pdf_local", "altitud_filas", "lista", "nota_revision"]

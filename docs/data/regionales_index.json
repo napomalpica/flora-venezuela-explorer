@@ -1,5 +1,5 @@
 {
-  "total_obras": 63,
+  "total_obras": 67,
   "obras": [
     {
       "id_obra": "guaramacal_monocot_dorr_2014",
@@ -120,6 +120,35 @@
       "resumen_obra": "Como parte del proyecto \"Integridad y Conservación de los ríos en la vertiente Caribe de Venezuela\", se presenta la caracterización florística estructural de una parte de los bosques de la desembocadura del río Yaracuy en el mar Caribe, estado Carabobo, Venezuela.",
       "resumen_origen": "pdf_verificado",
       "pdf_verificado": "OA_2025_COMPOSICIÓN FLORÍSTICA Y ESTRUCTURA DE COMUNIDADES BOSCOSAS EN LA DESEMBOCADURA DEL R.pdf"
+    },
+    {
+      "id_obra": "polylepis_merida_delgado_2025",
+      "titulo": "Diversidad florística en fragmentos de bosques de Polylepis sericea Wedd. (Rosaceae) en los Andes de Mérida, Venezuela",
+      "autores": "J. F. Delgado & Y. León-Vargas",
+      "anio": "2025",
+      "categoria": "Inventario regional",
+      "estados": [
+        "ME"
+      ],
+      "area_geografica": "Cuatro fragmentos de bosque de Polylepis sericea: Sierra Nevada de Mérida (Loma Redonda, Alto de la Cruz, laguna Los Anteojos) y Sierra de La Culata (laguna La Barrosa, páramo El Escorial)",
+      "alt_min": 3618,
+      "alt_max": 4122,
+      "alt_fuente": "articulo",
+      "alt_cita": "Delgado & León-Vargas (2023 [2025]), Tabla 1",
+      "alt_pagina": "46",
+      "especies_reportadas": 133,
+      "cita_completa": "Delgado, J. F. & Y. León-Vargas. 2023 [2025]. Diversidad florística en fragmentos de bosques de Polylepis sericea Wedd. (Rosaceae) en los Andes de Mérida, Venezuela. Acta Bot. Venez. 46(1-2): 43-66.",
+      "url": "https://saber.ucv.ve/ojs/index.php/rev_abv/article/view/30478",
+      "tiene_poligono": false,
+      "n_especies_powo": 130,
+      "n_en_base": 125,
+      "n_nuevas_para_portal": 5,
+      "n_aportan_estados": 2,
+      "n_sin_match": 2,
+      "n_grafias_unidas": 0,
+      "resumen_obra": "Se presenta un análisis de la riqueza florística de cuatro fragmentos de bosques de Polylepis sericea ubicados en la Cordillera de Mérida, Venezuela. Se reporta un total de 133 especies distribuidas en 87 géneros y 37 familias, donde Asteraceae es la familia más rica. Las formas de vida dominantes son las hierbas y los arbustos, y el componente fitogeográfico más representativo es el tropical (48,13 %); se reporta un 12 % de endemismos y ca.",
+      "resumen_origen": "pdf_verificado",
+      "pdf_verificado": "DELGADO_2025_DIVERSIDAD_FLORISTICA_FRAGMENTOS_BOSQUES_POLYLEPIS_SERICEA_WEDD.pdf"
     },
     {
       "id_obra": "cerro_quemado_puerto_ordaz_2023",
@@ -361,6 +390,35 @@
       "n_grafias_unidas": 1,
       "resumen_obra": "Inventario regional correspondiente a Bosque semicaducifolio La Increíble 6, El Callao, estado Bolívar, abarcando un gradiente altitudinal de 150–350 m s.n.m.",
       "resumen_origen": "metadatos"
+    },
+    {
+      "id_obra": "planicie_orinoco_monagas_larez_2017",
+      "titulo": "Florística y estructura de la vegetación en un sector de la planicie aluvial del río Orinoco, estado Monagas, Venezuela",
+      "autores": "A. Lárez, E. Prada, J. Marcano & C. Lárez",
+      "anio": "2017",
+      "categoria": "Inventario regional",
+      "estados": [
+        "MO"
+      ],
+      "area_geografica": "Sector de la planicie aluvial del Orinoco, municipio Sotillo (Monagas)",
+      "alt_min": 4,
+      "alt_max": 66,
+      "alt_fuente": "articulo",
+      "alt_cita": "Lárez et al. (2017)",
+      "alt_pagina": "62",
+      "especies_reportadas": 262,
+      "cita_completa": "Lárez, A., E. Prada, J. Marcano & C. Lárez. 2017. Florística y estructura de la vegetación en un sector de la planicie aluvial del río Orinoco, estado Monagas, Venezuela. Ernstia 27(1): 59-91.",
+      "url": "https://saber.ucv.ve/ojs/index.php/rev_erns/article/view/14840",
+      "tiene_poligono": false,
+      "n_especies_powo": 247,
+      "n_en_base": 246,
+      "n_nuevas_para_portal": 1,
+      "n_aportan_estados": 56,
+      "n_sin_match": 2,
+      "n_grafias_unidas": 4,
+      "resumen_obra": "The vegetation of a sector of the zone of contact between the mesa formation and the flood plains of the Orinoco River was characterized floristically and structurally. The sector is located in the Sotillo municipality of the state of Monagas, Venezuela. The information was collected through successive botanical collections (2010-2014) in the selected area and structural surveys in demarcated plots in each observed landscape.",
+      "resumen_origen": "pdf_verificado",
+      "pdf_verificado": "Larez_2018_FLORISTICA_ESTRUCTURA_VEGETACION_SECTOR_PLANICIE_ALUVIAL_RIO.pdf"
     },
     {
       "id_obra": "cerro_el_cafe_hernandez_2017",
@@ -1165,6 +1223,35 @@
       "pdf_verificado": "DELASCIOCHITTY_2006_GENERO_PASSIFLORA_L_HATO_PINERO_ESTADO_COJEDES.pdf"
     },
     {
+      "id_obra": "trepadoras_cuao_sipapo_fedon_2005",
+      "titulo": "Angiospermas trepadoras de los bosques ribereños de una sección de la cuenca baja de los ríos Cuao-Sipapo (estado Amazonas, Venezuela)",
+      "autores": "I. C. Fedón & A. Castillo Suárez",
+      "anio": "2005",
+      "categoria": "Inventario regional",
+      "estados": [
+        "AM"
+      ],
+      "area_geografica": "Bosques ribereños de la cuenca baja de los ríos Cuao y Sipapo y su confluencia con el Orinoco medio",
+      "alt_min": 210,
+      "alt_max": 250,
+      "alt_fuente": "articulo",
+      "alt_cita": "Fedón & Castillo (2005)",
+      "alt_pagina": "2 del PDF",
+      "especies_reportadas": 109,
+      "cita_completa": "Fedón, I. C. & A. Castillo Suárez. 2005. Angiospermas trepadoras de los bosques ribereños de una sección de la cuenca baja de los ríos Cuao-Sipapo (Estado Amazonas, Venezuela). Acta Bot. Venez. 28(1).",
+      "url": "https://saber.ucv.ve/ojs/index.php/rev_abv/article/view/742",
+      "tiene_poligono": false,
+      "n_especies_powo": 108,
+      "n_en_base": 108,
+      "n_nuevas_para_portal": 0,
+      "n_aportan_estados": 1,
+      "n_sin_match": 0,
+      "n_grafias_unidas": 1,
+      "resumen_obra": "Se presenta una lista de las especies trepadoras de los bosques ribereños de los ríos Cuao-Sipapo-Orinoco Medio. El sitio de estudio se ubica en el área de confluencia de los ríos antes mencionados, en el Municipio Autana, estado Amazonas (4°54’ y 5°3’ Lat. N, 67°34’y 67°46’ Long. O, aprox. 100-250 m snm). El clima es biestacional y la vegetación corresponde a bosques siempreverdes macrotérmicos de tierras bajas estacionalmente inundables.",
+      "resumen_origen": "pdf_verificado",
+      "pdf_verificado": "FEDON_2005_Angiospermas_Trepadoras_bosques_riberenos_seccion_cuenca_baja.pdf"
+    },
+    {
       "id_obra": "cerro_platillon_meier_2005",
       "titulo": "Aspectos de la flora y vegetación del Monumento Natural Cerro Platillón (Guárico)",
       "autores": "W. Meier",
@@ -1188,6 +1275,34 @@
       "n_sin_match": 1,
       "n_grafias_unidas": 7,
       "resumen_obra": "Inventario regional correspondiente a Monumento Natural Cerro Platillón (Juan Germán Roscio, estado Guárico), abarcando un gradiente altitudinal de 600–1930 m s.n.m.",
+      "resumen_origen": "metadatos"
+    },
+    {
+      "id_obra": "cerro_la_gruta_noguera_2004",
+      "titulo": "Caracterización florística y fisonómica de tres parcelas ubicadas en el cerro «La Gruta», San Sebastián, estado Aragua, Venezuela",
+      "autores": "E. Noguera & T. Ruiz-Zapata",
+      "anio": "2004",
+      "categoria": "Inventario regional",
+      "estados": [
+        "AR"
+      ],
+      "area_geografica": "Cerro «La Gruta», municipio San Sebastián (Aragua): tres parcelas de 0,1 ha en matorral deciduo",
+      "alt_min": 380,
+      "alt_max": 500,
+      "alt_fuente": "articulo",
+      "alt_cita": "Noguera & Ruiz-Zapata (2004)",
+      "alt_pagina": "83",
+      "especies_reportadas": 94,
+      "cita_completa": "Noguera, E. & T. Ruiz-Zapata. 2004. Caracterización florística y fisonómica de tres parcelas ubicadas en el cerro «La Gruta», San Sebastián, estado Aragua, Venezuela. Ernstia 14(1-4): 83-108.",
+      "url": "https://saber.ucv.ve/ojs/index.php/rev_erns/article/view/12065",
+      "tiene_poligono": false,
+      "n_especies_powo": 84,
+      "n_en_base": 83,
+      "n_nuevas_para_portal": 1,
+      "n_aportan_estados": 9,
+      "n_sin_match": 1,
+      "n_grafias_unidas": 6,
+      "resumen_obra": "Inventario regional correspondiente a Cerro «La Gruta», municipio San Sebastián (Aragua): tres parcelas de 0,1 ha en matorral deciduo, abarcando un gradiente altitudinal de 380–500 m s.n.m.",
       "resumen_origen": "metadatos"
     },
     {

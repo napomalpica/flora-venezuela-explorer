@@ -1,0 +1,97 @@
+# Noguera & Ruiz-Zapata (2004), Tabla I (pp. 98-103; PDF pp. 16-21): familias y especies de las tres parcelas del cerro «La Gruta», San Sebastián (Aragua).
+# El PDF es un escaneo sin capa de texto: transcrito a mano leyendo la imagen de cada página (2026-12-05). Filas tal como se imprimen (grafía y autor). pagina_pdf = página del PDF (impresa = PDF + 82).
+# «Trema micrantha» (p. 102) no tiene marca en ninguna parcela; «Poulzolzia occidentalis» (p. 103) se imprime bajo ULMACEAE, antes del encabezado URTICACEAE.
+pagina_pdf,taxon_impreso,familia
+16,Agave cocui Trel.,Agavaceae
+16,Cyrtocarpa velutinifolia (Cowan) Mictchel et Daly,Anacardiaceae
+16,Aspidosperma cuspa (H.B.K.) S.F. Blake ex Pittier,Apocynaceae
+16,Sciadodendron excelsum Griseb.,Araliaceae
+16,Cydista diversifolia (H.B.K.) Miers,Bignoniaceae
+16,Macfadyena sp.,Bignoniaceae
+16,Tecoma stans (L.) Juss. ex H.B.K.,Bignoniaceae
+16,Tillandsia flexuosa Sw.,Bromeliaceae
+16,Tillandsia recurvata (L.) L.,Bromeliaceae
+16,Bursera tomentosa (Jacq.) Triana et Planch.,Burseraceae
+16,Capparis flexuosa (L.) L.,Capparaceae
+16,Maytenus cf. karstenii (Klotzch) Reiss.,Celastraceae
+16,Combretum fruticosum (Loefl.) Stuntz,Combretaceae
+17,Aldama dentata (La Llave et Lex.) DC.,Compositae
+17,Bidens bipinnata L.,Compositae
+17,Bidens pilosa L.,Compositae
+17,Bidens tenera O. E. Schultz,Compositae
+17,Isocarpha oppositifolia (L.) Cass.,Compositae
+17,Lepidoploa trinitatis (Ekman) H. Rob.,Compositae
+17,Lycoseris triplinervia Less.,Compositae
+17,Porophyllum ruderale (Jacq.) Cass.,Compositae
+17,Tagetes caracasana Humb. et Bonpl. ex Willd.,Compositae
+17,Tridax procumbens L.,Compositae
+17,Trixis inula Crantz,Compositae
+17,Verbesina caracasana H. Rob. ex Greenm,Compositae
+17,Convolvulus nodiflorus Desr.,Convolvulaceae
+17,Ipomoea minutiflora (Mart. et Gal.) House,Convolvulaceae
+17,Rynchospora nervosa (Vahl) Boeck.,Cyperaceae
+17,Curatella americana L.,Dilleniaceae
+17,Dioscorea pilosiuscula Bertero,Dioscoreaceae
+17,Dioscorea polygonoides Humb. et Bonpl. ex Willd.,Dioscoreaceae
+17,Erythroxylum havanense Jacq.,Erythroxylaceae
+18,Erythroxylum orinocense H.B.K.,Erythroxylaceae
+18,Croton niveus Jacq.,Euphorbiaceae
+18,Dalechampia sp.,Euphorbiaceae
+18,Chamaescyse cf. hypericifolia (L.) Millsp.,Euphorbiaceae
+18,Casearia decandra Jacq.,Flacourtiaceae
+18,Koellikeria erinoides (DC.) Mansf.,Gesneriaceae
+18,Bouteloua repens (Kunth) Scribn. ex Merr.,Gramineae
+18,Lasciasis cf ruscifolia (Desv.) Hitchc. et Chase,Gramineae
+18,Melinis minutiflora P. Beauv.,Gramineae
+18,Paspalum trachycoleon Steud.,Gramineae
+18,Urochloa fusca (Sw.) B. F. Hansen & Wunderlin,Gramineae
+18,Gramineae indeterminada,Gramineae
+18,Gyrocarpus americanus Jacq.,Hernandiaceae
+18,Hyptis suaveolens (L.) Poit,Labiatae
+18,Ocimum campechianum Mill.,Labiatae
+18,Acacia polyphylla DC.,Leguminosae
+18,Canavalia brasiliensis Mart. et Benth,Leguminosae
+18,Dalea barbata Oersterd,Leguminosae
+18,Desmodium tortuosum (Sw.) DC.,Leguminosae
+19,Haematoxylum brasiletto Karst.,Leguminosae
+19,Lonchocarpus punctatus H.B.K.,Leguminosae
+19,Machaerium robiniifolium (DC.) Vog,Leguminosae
+19,Phaseolus peduncularis H.B.K.,Leguminosae
+19,Rynchosia minima (L.) DC.,Leguminosae
+19,Senna atomaria (L.) Irwin et Barneby,Leguminosae
+19,Senna pallida (Vahl) Irwin et Barneby,Leguminosae
+19,Bomarea edulis (Tussac) Herb.,Liliaceae
+19,Smilax cf. cumanensis H.B.K.,Liliaceae
+19,Phoradendron caracasanum Urb.,Loranthaceae
+19,Struthantus sp.,Loranthaceae
+19,Cissampelos pareira L.,Menispermaceae
+19,Sorocea cf. sprucei subsp. sprucei (Ball.) Macbr.,Moraceae
+19,Psidium guineense Sw.,Myrtaceae
+19,Myrtaceae indeterminada,Myrtaceae
+19,Mirabilis violacea (L.) Heimerl,Nyctaginaceae
+19,Agonandra brasiliensis Miers,Opiliaceae
+19,Habenaria quinqueseta (Michx.) Sw.,Orchidaceae
+20,Orchidaceae indeterminada 2,Orchidaceae
+20,Orchidaceae indeterminada 3,Orchidaceae
+20,Polygala monticola H.B.K.,Polygalaceae
+20,Securidaca diversifolia (L.) Blake,Polygalaceae
+20,Borreria cf. latifolia (Aubl.) Schum.,Rubiaceae
+20,Chiococca alba (L.) Hitchc.,Rubiaceae
+20,Guettarda divaricata (H. et B. ex Roem. et Schult.) Standl.,Rubiaceae
+20,Randia dioica Karsten,Rubiaceae
+20,Rondeletia venezuelensis Steyerm.,Rubiaceae
+20,Zanthoxylum caribaeum (Lam.) Krug. et Urb.,Rutaceae
+20,Paullinia micrantha Camb.,Sapindaceae
+20,Serjania atrolineata Sauv. et Wright.,Sapindaceae
+20,Physalis pubescens L.,Solanaceae
+20,Solanum sp.,Solanaceae
+20,Guazuma ulmifolia Lam.,Sterculiaceae
+20,Turnera ulmifolia L.,Turneraceae
+20,Trema micrantha (L.) Blume,Ulmaceae
+21,Poulzolzia occidentalis (Liebm.) Wedd.,Urticaceae
+21,Pilea microphylla (L.) Liebm.,Urticaceae
+21,Lantana achyranthifolia Desf.,Verbenaceae
+21,Priva lappulacea (L.) Pers.,Verbenaceae
+21,Stachytarpheta mutabilis (Jacq.) Vahl,Verbenaceae
+21,Cissus alata Jacq.,Vitaceae
+21,Cissus cf. sycioides L.,Vitaceae

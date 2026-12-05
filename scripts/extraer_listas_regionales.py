@@ -80,6 +80,28 @@ OBRAS = {
         # antes de «Área de estudio»: es la altitud que la obra da a la especie.
         "altitud": True,
     },
+    "trepadoras_cuao_sipapo_fedon_2005": {
+        "pdf": "FEDON_2005_Angiospermas_Trepadoras_bosques_riberenos_seccion_cuenca_baja.pdf",
+        "paginas": (5, 38), "desfase": 0,     # versión HTML de la revista: sin paginación impresa
+        "fuente": "Times New Roman,Italic",   # «Forsteronia laurifolia» en cursiva, autor en redonda
+        "especies": 109, "pagina_total": "Resumen",
+        "cita": "Fedón & Castillo 2005, PDF de la revista",
+        # Como Avendaño & Castillo 2006 y Camaripano-Venero & Castillo 2003 (mismo grupo y formato):
+        # «Bosques ribereños de aguas negras; 50-200 m snm. Río Sipapo: …», altitud que la obra da a la especie
+        "altitud": True,
+    },
+    "planicie_orinoco_monagas_larez_2017": {
+        "pdf": "Larez_2018_FLORISTICA_ESTRUCTURA_VEGETACION_SECTOR_PLANICIE_ALUVIAL_RIO.pdf",
+        "paginas": (20, 33), "desfase": 58,   # Anexo 1; PDF 1 = p. 59 (Ernstia 27(1) 2017: 59-91)
+        "fuente": "BoldItal",                 # nombre en negrita cursiva, autor en redonda
+        "especies": 262, "pagina_total": 59,  # Resumen
+        "cita": "Lárez et al. 2017, Anexo 1",
+        "diferencia": "Se leen 250 especies; el Anexo 1 tiene además 10 entradas determinadas solo a género "
+                      "(«Fymbristilis», Leptochloa, Panicum, Arrabidaea, Dimorphandra, Phaseolus, Marlierea, "
+                      "Elvasia, Triplaris y Lantana) y «Ruprechtia aff. tenuiflora», "
+                      "que no se escribe (determinación no segura; el nombre está partido en tres tipos de letra). "
+                      "250 + 10 + 1 = 261 frente a 262 del resumen: 1 sin localizar.",
+    },
     "sipapo_camaripano_2003": {
         "pdf": "Camaripano-Venero & Castillo 2003_Espermatofitas_Cuao-Sipapo.pdf",
         "paginas": (16, 138), "desfase": 0,   # PDF de SciELO: sin paginación de la revista

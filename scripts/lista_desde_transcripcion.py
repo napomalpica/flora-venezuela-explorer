@@ -13,12 +13,15 @@ autor y su grafía; «*» u otras marcas al principio, según OBRAS[...]["marcas
 empiezan por «#» = comentario.
 
 Reglas:
-  - «Género sp.», «sp. 1» (sin género) y similares: determinados solo a género; no se escriben
+  - «Género sp.», «sp. 1» (sin género), «Familia indeterminada» y similares: determinados solo a género; no se escriben
     (no se pueden cruzar con una especie) y se informan;
   - «cf.» / «aff.» se conservan en el nombre y se anotan;
   - rango infraespecífico (subsp., var., f.) se conserva;
   - la grafía es la de la obra; el cruce con la WCVP la resuelve (y deja constancia) o la deja
     sin cruzar. No se corrige aquí.
+  - con OBRAS[...]["abreviado"], «E. spicata» es especie del último género escrito completo con esa
+    inicial (y se comprueba que lo haya); OBRAS[...]["marcas_final"]: marcas al final del nombre
+    («Azorella julianii Mathias & Constance*»), que se anotan;
   - control: el número de especies distintas debe coincidir con el que declara la obra o la
     diferencia debe estar explicada en OBRAS[...]["diferencia"].
 
@@ -65,6 +68,14 @@ OBRAS = {
         "diferencia": "83 especies con epíteto y 10 filas determinadas solo a género (no se escriben) = 93 "
                       "(19 monocotiledóneas y 74 dicotiledóneas, como dice la obra).",
     },
+    "cerro_la_gruta_noguera_2004": {
+        "cita": "Noguera & Ruiz-Zapata 2004, Tabla I",
+        "especies": 85, "fuente_total": "Compendio y Resultados (pp. 83 y 87): «42 familias, 85 géneros y 94 especies»",
+        "diferencia": "93 filas en la Tabla I (pp. 98-103): 85 especies con epíteto (7 «cf.», anotadas), 4 solo a "
+                      "género (Macfadyena, Dalechampia, Struthantus, Solanum) y 4 indeterminadas (Gramineae, Myrtaceae, "
+                      "Orchidaceae 2 y 3) = 93 frente a 94 del texto: 1 sin localizar (la tabla no imprime "
+                      "«Orchidaceae indeterminada 1»). Trema micrantha figura sin marca de parcela (p. 102) y se escribe.",
+    },
     "passiflora_hato_pinero_delascio_2006": {
         "cita": "Delascio-Chitty 2006, PDF de la revista",
         "especies": 7, "fuente_total": "Resumen: «siete especies y tres variedades»",
@@ -73,6 +84,15 @@ OBRAS = {
         "cita": "Díaz-Pérez et al. 2025, Tabla 2",
         "especies": 8, "fuente_total": "Composición florística (p. 114): «8 especies pertenecientes a 6 familias»",
         "diferencia": "7 especies con epíteto y 1 determinada solo a género (Attalea sp.) = 8.",
+    },
+    "polylepis_merida_delgado_2025": {
+        "cita": "Delgado & León-Vargas 2023 [2025], Tabla 3",
+        "abreviado": True,
+        "marcas_final": {"**": "especie introducida y naturalizada según la obra (Tabla 3)",
+                         "*": "endémica según la obra (Tabla 3)"},
+        "especies": 133, "fuente_total": "Resumen: «un total de 133 especies distribuidas en 87 géneros y 37 familias»",
+        "diferencia": "133 filas = 132 binomios + Lycopodium clavatum subsp. contiguum, que la obra cuenta como "
+                      "taxón aparte (133 del resumen). La discusión (p. 57) habla de 134: errata de la obra.",
     },
     "bambusoideae_yaracuy_marquez_2013": {
         "cita": "Márquez et al. 2013, Tabla I",
@@ -84,7 +104,7 @@ OBRAS = {
 
 INFRA = r"(?:subsp|ssp|var|f)\."
 RE_TAXON = re.compile(
-    rf"^(?P<gen>[A-Z][a-z]+)\s+(?P<q>(?:cf|aff)\.\s+)?(?P<ep>[a-z][a-z\-]+)"
+    rf"^(?P<gen>[A-Z][a-z]+)\s+(?P<q>(?:cf|aff)\.?\s+)?(?P<ep>[a-z][a-z\-]+)"
     rf"(?:.*?\s(?P<rango>{INFRA})\s+(?P<infra>[a-z][a-z\-]+))?")
 
 
@@ -100,29 +120,44 @@ def main():
     a = ap.parse_args()
     cfg = OBRAS[a.id_obra]
     filas, solo_genero, especies = [], [], set()
+    ultimo_genero = None
     for r in leer(a.id_obra):
         t = r["taxon_impreso"].strip()
         notas = []
+        for m, txt in sorted(cfg.get("marcas_final", {}).items(), key=lambda x: -len(x[0])):
+            if t.endswith(m):
+                notas.append(txt)
+                break
         for m, txt in cfg.get("marcas", {}).items():
             if t.startswith(m):
                 t = t[len(m):].strip()
                 notas.append(txt)
+        ma = re.match(r"^([A-Z])\.\s+(?=[a-z])", t)
+        if cfg.get("abreviado") and ma:
+            if not ultimo_genero or ultimo_genero[0] != ma.group(1):
+                raise SystemExit(f"Género abreviado sin género previo con esa inicial: {t}")
+            t_lista = t
+            t = ultimo_genero + " " + t[ma.end():]
+        else:
+            t_lista = t
         mt = RE_TAXON.match(t)
-        if not mt or mt["ep"] in ("sp", "spp"):
+        if not mt or mt["ep"] in ("sp", "spp", "indeterminada", "indeterminado", "indet"):
             solo_genero.append(t)
             continue
         nombre = f"{mt['gen']} {mt['ep']}"
         if mt["q"]:
-            nombre = f"{mt['gen']} {mt['q'].strip()} {mt['ep']}"
-            notas.append(f"determinada como «{mt['q'].strip()}» en la obra")
+            q = mt["q"].strip().rstrip(".") + "."
+            nombre = f"{mt['gen']} {q} {mt['ep']}"
+            notas.append(f"determinada como «{q}» en la obra")
         if mt["rango"]:
             nombre += f" {mt['rango']} {mt['infra']}"
         especies.add((mt["gen"], mt["ep"]))
+        ultimo_genero = mt["gen"]
         # altitud opcional (columnas alt_min / alt_max de la transcripción): la que la obra da al
         # material examinado en el área (Delascio-Chitty 2006), nunca la de la especie en el país
         filas.append({"nombre_original": nombre, "estados": "", "alt_min": (r.get("alt_min") or "").strip(),
                       "alt_max": (r.get("alt_max") or "").strip(),
-                      "notas": "; ".join([f"{cfg['cita']} (PDF p. {r['pagina_pdf']}): {t}"] + notas)})
+                      "notas": "; ".join([f"{cfg['cita']} (PDF p. {r['pagina_pdf']}): {t_lista}"] + notas)})
     print(f"{a.id_obra}: {len(filas)} filas con epíteto, {len(especies)} especies; "
           f"{len(solo_genero)} solo a género (no se escriben). La obra declara {cfg['especies']} "
           f"({cfg['fuente_total']}).")
