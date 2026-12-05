@@ -95,7 +95,7 @@ cano_kani_caura_diaz_2012,Diplazia karatiifolia,Cyperaceae,PDF p. 16 (impresa 12
 cuyagua_pittier_alvarado_2017,Calliandra ottoana,,nombre no hallado en el PDF,,,,sin_candidato,,
 las_claritas_sifontes_diaz_2014,Payparola longifolia,Apocynaceae,PDF p. 6,Paypayrola longifolia,"Paypayrola longifolia (Violaceae, 1)",,familia_distinta,aceptar,"La obra no imprime familia junto al nombre (Tabla II, IVI, p. 74); candidato único a 2 letras de la WCVP. Decisión del autor, 2026-12-04."
 flora_llanos_duno_2007,Canna generalis,Cannaceae,PDF p. 41,,"Calla generalis (Araceae, 2)",,familia_distinta,,
-flora_llanos_duno_2007,Anthaenantia lanata,,PDF p. 98,,"Anthenantia lanata (Poaceae, 1)",,familia_no_hallada,,
+flora_llanos_duno_2007,Anthaenantia lanata,Poaceae,PDF p. 98,Anthenantia lanata,Poaceae,1,asumida,,
 flora_llanos_duno_2007,Rhynchelytrum repens,Poaceae,PDF p. 121,Rhynchelythrum repens,Poaceae,1,asumida,,
 flora_llanos_duno_2007,Conoclinopsis prasiifolia,Asteraceae,PDF p. 175,Conocliniopsis prasiifolia,Asteraceae,1,asumida,,
 flora_llanos_duno_2007,Cuspidaria laterifolia,Bignoniaceae,PDF p. 198,,,,sin_candidato,,
@@ -216,7 +216,7 @@ caura_ven_rodriguez_2008,Piptadenia viridifolia,Mimosaceae,PDF p. 96 (impresa 20
 caura_ven_rodriguez_2008,Cybianthus luteynianus,Myrsinaceae,PDF p. 99 (impresa 205),,,,sin_candidato,,
 caura_ven_rodriguez_2008,Guapira megalophylla,Nyctaginaceae,PDF p. 103 (impresa 209),,,,sin_candidato,,
 caura_ven_rodriguez_2008,Stelis alusa,Orchidaceae,PDF p. 112 (impresa 218),,,,sin_candidato,,
-caura_ven_rodriguez_2008,Peperomia gabella,Piperaceae,PDF p. 114 (impresa 220),,"Peperomia glabella (Piperaceae, 1); Peperomia rubella (Piperaceae, 2); Peperomia gemella (Piperaceae, 2)",,varios_destinos,,
+caura_ven_rodriguez_2008,Peperomia gabella,Piperaceae,PDF p. 114 (impresa 220),,"Peperomia glabella (Piperaceae, 1); Peperomia gemella (Piperaceae, 2); Peperomia rubella (Piperaceae, 2)",,varios_destinos,,
 caura_ven_rodriguez_2008,Ryncholasis hydrocichorium,Podostemaceae,PDF p. 120 (impresa 226),Rhyncholacis hydrocichorium,Podostemaceae,2,asumida,,
 caura_ven_rodriguez_2008,Kotchubaea morilloi,Rubiaceae,PDF p. 125 (impresa 231),Kutchubaea morilloi,Rubiaceae,1,asumida,,
 caura_ven_rodriguez_2008,Amazonia campestris,Verbenaceae,PDF p. 137 (impresa 243),Amasonia campestris,Lamiaceae,1,asumida,,

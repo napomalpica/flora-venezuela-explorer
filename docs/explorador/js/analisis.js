@@ -745,7 +745,13 @@ function applicableWorks({ obras, ev, withGeom, spatialHit, fullCover, stSet, fu
     }
     if (!ids.length && !potIds.length) continue;
     if (meta.alt_fuente === "dem_poligono" && meta.alt_min != null) reason += ` El artículo no da altitud: su rango (${fmtAlt(Number(meta.alt_min))}–${fmtAlt(Number(meta.alt_max))} m) se calculó del modelo de elevación sobre su área de estudio (data-curacion/altitud_obras.csv).`;
-    else if (meta.alt_fuente === "articulo" && meta.alt_cita && meta.alt_min != null) reason += ` Rango de altitud del área de estudio según la obra: ${fmtAlt(Number(meta.alt_min))}–${fmtAlt(Number(meta.alt_max))} m (${meta.alt_cita}, p. ${meta.alt_pagina}).`;
+    else if ((meta.alt_fuente === "articulo" || meta.alt_fuente === "bibliografia") && meta.alt_cita && meta.alt_min != null) {
+      // alt_max = null: la fuente solo da el límite inferior (sin techo; data-curacion/altitud_obras.csv)
+      const rango = meta.alt_max == null ? `por encima de ${fmtAlt(Number(meta.alt_min))} m` : `${fmtAlt(Number(meta.alt_min))}–${fmtAlt(Number(meta.alt_max))} m`;
+      reason += meta.alt_fuente === "articulo"
+        ? ` Rango de altitud del área de estudio según la obra: ${rango} (${meta.alt_cita}, p. ${meta.alt_pagina}).`
+        : ` La obra no da el rango de altitud de su área de estudio; se toma de la bibliografía: ${rango} (${meta.alt_cita}, p. ${meta.alt_pagina}).`;
+    }
     if (type !== "rega" && potIds.length) reason += ` ${potIds.length.toLocaleString("es-VE")} especies citadas en estados que el área cubre solo en parte cuentan como potenciales (estado + altitud, como el Catálogo), no como presencia.`;
     if (fueraAlt) reason += ` Se omiten ${fueraAlt.toLocaleString("es-VE")} especies de la obra cuya altitud (Catálogo o respaldo) no coincide con la del área.`;
     if (acotar) reason += ` La obra no indica en qué estado está cada especie: solo se cuentan las ${(ids.length + potIds.length).toLocaleString("es-VE")} que otra fuente (Catálogo, herbario o GPS) registra en ${[...estadosArea].join(", ")} con altitud compatible; quedan fuera ${descartadas.toLocaleString("es-VE")}.`;

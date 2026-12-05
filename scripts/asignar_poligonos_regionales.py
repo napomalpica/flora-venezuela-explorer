@@ -32,6 +32,16 @@ MAPEO_MANUAL = {
     # Dorr (2014) estudia el PN «General Cruz Carrillo en Guaramacal» (215 km², pág. iii del
     # libro); el título de la obra no repite el nombre oficial de la capa ANP.
     "guaramacal_monocot_dorr_2014": ("anp", "General Cruz Carrillo en Guaramacal"),
+    # Rodríguez et al. (2008) reúnen los ejemplares de VEN de «la cuenca del río Caura»
+    # (3°37'-7°47' N, 63°23'-65°35' O, unas 4.533.600 ha; Materiales y métodos, PDF p. 4,
+    # impresa 110). La cuenca «Caura» de la capa oficial mide 52.807 km² y llega a 65°54' O:
+    # misma cuenca con otra delimitación. No el PN Caura (2017), que no es el área de la obra.
+    "caura_ven_rodriguez_2008": ("cuenca", "Caura"),
+    # Sin polígono, revisado (2026-12-05): paramos_dicot_briceno_2002 (páramos de varios estados,
+    # no el PN Perijá), mucubaji_vivas_2011 (un valle morrénico, no todo el PN Sierra Nevada),
+    # ciudad_bolivar_diaz_2007, hato_pinero_delascio_2001, passiflora_hato_pinero_delascio_2006 y
+    # ruderales_san_antonio_tachira_nozawa_2008 (ninguna capa delimita su área): se analizan por
+    # estado y altitud.
 }
 
 

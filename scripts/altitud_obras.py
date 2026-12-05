@@ -10,8 +10,13 @@ data-curacion/altitud_obras.csv
   filas_con_rango: «propias» = las filas de la lista con exactamente el rango de la obra son datos
   de la especie verificados en la obra (p. ej. una obra de una sola especie); vacío = son la copia
   que hacía extraer_pdf_regional.py y compilar_regionales.py las descarta.
-  cita, pagina: obligatorias con fuente «articulo» (se muestran en el informe del analizador).
-  fuente: «articulo» (página citada en nota) | «dem_poligono» (calculado del modelo de elevación
+  cita, pagina: obligatorias con fuente «articulo» o «bibliografia» (se muestran en el informe
+  del analizador).
+  alt_max vacío = sin techo: la fuente solo da el límite inferior (como los parameros en
+  altitud_formaciones.csv); solo con «articulo» o «bibliografia».
+  fuente: «articulo» (página citada en nota) | «bibliografia» (la obra no da el rango de su área:
+  se toma de otra obra seria, con cita y página; p. ej. el de la formación en el Libro Rojo de
+  los Ecosistemas, decisión del autor 2026-12-04) | «dem_poligono» (calculado del modelo de elevación
   sobre el polígono de la obra en zonas_regionales.geojson, sin las franjas de borde con menos
   del 2 % de su superficie: misma regla que las formaciones vegetales, BORDE_FORMACION_PCT)
   | «sin_altitud» (alt_min y alt_max vacíos: la obra no da altitud y el valor de
@@ -49,14 +54,17 @@ def cargar() -> dict:
                     raise ValueError(f"altitud_obras.csv: {r['id_obra']} «sin_altitud» con alt_min/alt_max")
                 out[r["id_obra"]] = {"alt_min": None, "alt_max": None, "fuente": "sin_altitud", "nota": r.get("nota", "")}
                 continue
-            a0, a1 = int(r["alt_min"]), int(r["alt_max"])
-            if a0 > a1:
-                raise ValueError(f"altitud_obras.csv: {r['id_obra']} con alt_min > alt_max")
-            if r["fuente"] not in ("articulo", "dem_poligono"):
+            if r["fuente"] not in ("articulo", "bibliografia", "dem_poligono"):
                 raise ValueError(f"altitud_obras.csv: fuente no válida «{r['fuente']}» en {r['id_obra']}")
+            a0 = int(r["alt_min"])
+            a1 = int(r["alt_max"]) if (r["alt_max"] or "").strip() else None   # None = sin techo
+            if a1 is None and r["fuente"] == "dem_poligono":
+                raise ValueError(f"altitud_obras.csv: {r['id_obra']} «dem_poligono» sin alt_max")
+            if a1 is not None and a0 > a1:
+                raise ValueError(f"altitud_obras.csv: {r['id_obra']} con alt_min > alt_max")
             cita, pagina = (r.get("cita") or "").strip(), (r.get("pagina") or "").strip()
-            if r["fuente"] == "articulo" and not (cita and pagina):
-                raise ValueError(f"altitud_obras.csv: {r['id_obra']} con fuente «articulo» sin cita y página")
+            if r["fuente"] in ("articulo", "bibliografia") and not (cita and pagina):
+                raise ValueError(f"altitud_obras.csv: {r['id_obra']} con fuente «{r['fuente']}» sin cita y página")
             filas = (r.get("filas_con_rango") or "").strip()
             if filas not in ("", "propias"):
                 raise ValueError(f"altitud_obras.csv: filas_con_rango no válido «{filas}» en {r['id_obra']}")
