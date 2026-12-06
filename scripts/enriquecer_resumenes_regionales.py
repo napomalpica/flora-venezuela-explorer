@@ -133,7 +133,7 @@ def build_factual_fallback(obra: dict) -> str:
     if a_min not in (None, "") and a_max not in (None, ""):
         alt_str = f", abarcando un gradiente altitudinal de {a_min}–{a_max} m s.n.m."
     spp_str = (
-        f" Incluye {int(n_spp):,} especies vasculares con nombres estandarizados bajo WCVP/POWO (Govaerts, 2026)."
+        f" Incluye {int(n_spp):,} especies vasculares con nombres estandarizados bajo WCVP/POWO (Govaerts 2026)."
         if n_spp
         else ""
     )

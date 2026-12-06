@@ -68,7 +68,7 @@ FLORA_JSON = os.path.join(BASE_DIR, "docs", "data", "flora.json")
 GRUPOS_VASCULARES = {"PTERIDÓFITOS", "GIMNOSPERMAS", "DICOTILEDÓNEAS", "MONOCOTILEDÓNEAS"}
 AMENAZADAS = {"EX", "ER", "CR", "EN", "VU"}   # las mismas que THREAT_LR de la web (config.js)
 PRIORIDAD = {"EX": 1, "EW": 2, "ER": 3, "CR": 4, "EN": 5, "VU": 6, "NT": 7, "LC": 8, "DD": 9, "NE": 99}
-REF = "Huérfano et al., 2020"   # cita APA entre paréntesis (ver REFS.libroRojo en config.js)
+REF = "Huérfano et al. 2020"   # cita en el texto, estilo botánico (ver REFS.libroRojo en config.js)
 # Posiciones en flora.json -> species (ver species_payload en build_web_data.py)
 I_ID, I_END_CAT, I_END_LR, I_NAME, I_LR, I_LR_EXTRA, I_NOTA, I_END_POWO, I_BIO, I_LR_TRACE = 0, 5, 6, 3, 7, 8, 16, 21, 23, 24
 WCVP_JSON = os.path.join(BASE_DIR, "docs", "explorador", "data", "wcvp.json")

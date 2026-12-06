@@ -75,7 +75,7 @@ Salidas
    del CSV es el nombre aceptado de flora.json (los ids de flora.json no son estables).
 
 8. catalogo_nombres.json
-   Cómo figura cada especie en el Nuevo Catálogo (Hokche et al., 2008): nombre, autor y
+   Cómo figura cada especie en el Nuevo Catálogo (Hokche et al. 2008): nombre, autor y
    publicación tal como los imprime el libro, con su página
    (data-curacion/catalogo_2008_autores.csv, leído del PDF con scripts/leer_catalogo_pdf.py).
    Cruce exacto por nombre con flora.json (aceptado o sinónimo; IndiceNombres). Es un dato
@@ -491,10 +491,15 @@ def load_protologos(flora, valid_states):
     if descartadas:
         log(f"   AVISO protólogos sin cruce exacto (powo_id + nombre aceptado), no se usan: {', '.join(descartadas)}")
     obras = {d["cita"] for l in det.values() for d in l}
+    # Citas que no se han podido completar (data-curacion/citas_protologos.csv, estado «incompleta»):
+    # la web las marca como tales (scripts/citas_protologos.py)
+    import citas_protologos
+    incompletas = sorted({r["cita"] for r in citas_protologos.cargar() if r["estado"] == "incompleta"} & obras)
     dump_json({"meta": {"generado": time.strftime("%Y-%m-%d %H:%M"),
                         "fuente": str(F_PROTOLOGOS.relative_to(ROOT)).replace("\\", "/"),
                         "especies": len(det), "obras": len(obras),
-                        "con_estado": sum(1 for l in det.values() if any(d.get("est") for d in l))},
+                        "con_estado": sum(1 for l in det.values() if any(d.get("est") for d in l)),
+                        "citas_incompletas": incompletas},
                "species": {str(k): v for k, v in sorted(det.items())}}, OUT / "protologos.json")
     log(f"   protólogos: {len(det)} especies, {len(obras)} obras")
     return estados, dudosos

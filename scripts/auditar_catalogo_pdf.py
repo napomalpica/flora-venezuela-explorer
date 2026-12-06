@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Auditoría de la distribución estatal del Nuevo Catálogo (Hokche, Berry & Huber, 2008)
+Auditoría de la distribución estatal del Nuevo Catálogo (Hokche, Berry & Huber 2008)
 =====================================================================================
 Compara los estados que la base del proyecto atribuye a cada nombre del Catálogo
 (data-curacion/auditoria_taxonomia.csv, filas "Nuevo Catálogo (2008)", que provienen del

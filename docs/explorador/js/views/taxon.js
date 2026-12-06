@@ -2,7 +2,7 @@
 // distribución global WCVP, conservación, ecología, bibliografía y sinónimos.
 import { DB, loadJSON, taxonHref, speciesFromArg, getEvidence, getWcvp, getCatalogoNombres, getFichas, getObras, getEcoFlora, getGpsPointsOf, getPdfCitas, getConservacion, getProtologos, getRespaldo } from "../store.js";
 import { evidenceDef, orderedKeys } from "../evidence.js";
-import { STATES, CONS, BASEMAPS, EVIDENCE, REFS, refFull, STATE_LIST_KEYS, EVIDENCE_BY_KEY, refName, refIn, refCite, synStatus, RESPALDO_NIVELES } from "../config.js";
+import { STATES, CONS, BASEMAPS, EVIDENCE, REFS, refFull, STATE_LIST_KEYS, EVIDENCE_BY_KEY, refName, refIn, refCite, synStatus, RESPALDO_NIVELES, citaFicha } from "../config.js";
 import { $, $$, esc, fmt, sciName, sciAuth, consBadge, evBadge, toast, ICONS, loadVendor, mapTouchOptions } from "../ui.js";
 
 let miniMap = null;
@@ -215,7 +215,7 @@ export async function render(root, { args }) {
           <li><a href="${tropicosUrl}" target="_blank" rel="noopener">Tropicos ↗</a></li>
           ${iucnUrl ? `<li><a href="${iucnUrl}" target="_blank" rel="noopener">UICN ↗</a></li>` : ""}
         </ul>
-        <p class="cite">Cita sugerida de esta ficha: Flora de Venezuela · Explorador de plantas vasculares. «${esc(sp.name)}». Consultado el ${new Date().toLocaleDateString("es-VE")}.</p>
+        <p class="cite">Cita sugerida de esta ficha: ${esc(citaFicha(`${sp.name}${sp.author ? ` ${sp.author}` : ""}`, location.href.split("#")[0] + taxonHref(sp)))} Al usar un dato concreto, cita también su fuente original, que se indica junto a él.</p>
       </section>
     </div>
 
@@ -261,7 +261,7 @@ function respaldoNotice(R, RN, W) {
 // --- Conservación: ficha del Libro Rojo 2020, historia desde 2003 y árboles endémicos 2022.
 // Texto llano; cada dato lleva su fuente y página. Nada se muestra si la fuente no lo trae.
 const catTxt = (c) => (CONS[c] ? `${CONS[c].label.toLowerCase()} (${c})` : c);
-const inText = refIn;   // «Huérfano et al., 2020» (para «(…, p. 247)»)
+const inText = refIn;   // «Huérfano et al. 2020» (para «(…, p. 247)»)
 
 // Especie evaluada en el Libro Rojo bajo varios nombres con categorías distintas
 // (flora.json → meta.libro_rojo_lista.varias_evaluaciones, escrito por lista_roja_2020.py).

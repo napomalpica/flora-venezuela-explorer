@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
-Procesa la capa de Ecosistemas Terrestres de Venezuela (Huber & Oliveira-Miranda, 2010;
-Rodríguez et al., 2010) y cruza las especies vasculares válidas del portal (`flora.json`)
+Procesa la capa de Ecosistemas Terrestres de Venezuela (Huber & Oliveira-Miranda 2010;
+Rodríguez et al. 2010) y cruza las especies vasculares válidas del portal (`flora.json`)
 usando únicamente evidencia verificable (sin asignaciones artificiales solo por altitud):
 
   1. Evidencia espacial (Herbario GPS): cruce punto-en-polígono con índice R-tree (STRtree)

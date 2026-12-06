@@ -115,20 +115,30 @@ Los archivos originales de terceros (descargas de WCVP, GBIF, UICN, PteridoPorta
 
 ### Sobre el Excel base
 
-`data-fuentes/Base de datos, Plantas vasculares VE.xlsx` es la transcripción manual del *Nuevo Catálogo de la Flora Vascular de Venezuela* (Hokche et al., 2008), hecha por el autor del proyecto entre 2015 y 2020. Puede contener errores de transcripción: los hallados al cotejarla con el PDF del Catálogo se corrigen en `data-curacion/correcciones_catalogo.csv`, con la página de cada corrección. El cotejo completo, fila a fila (estados, altitud y endemismo contra el Catálogo; categorías del Libro Rojo y «Endemica LR» contra la lista publicada en Huérfano et al., 2020), está en `data-curacion/revision_excel_vs_catalogo.csv`.
+`data-fuentes/Base de datos, Plantas vasculares VE.xlsx` es la transcripción manual del *Nuevo Catálogo de la Flora Vascular de Venezuela* (Hokche et al. 2008), hecha por el autor del proyecto entre 2015 y 2020. Puede contener errores de transcripción: los hallados al cotejarla con el PDF del Catálogo se corrigen en `data-curacion/correcciones_catalogo.csv`, con la página de cada corrección. El cotejo completo, fila a fila (estados, altitud y endemismo contra el Catálogo; categorías del Libro Rojo y «Endemica LR» contra la lista publicada en Huérfano et al. 2020), está en `data-curacion/revision_excel_vs_catalogo.csv`.
 
 ## Fuentes de datos
 
-- Hokche, O., P. E. Berry & O. Huber (eds.). 2008. *Nuevo Catálogo de la Flora Vascular de Venezuela*. Fundación Instituto Botánico de Venezuela Dr. Tobías Lasser, Caracas.
-- Huérfano, A., I. Fedón & J. Mostacero (eds.). 2020. *Libro Rojo de la Flora Venezolana*. 2.ª ed. Instituto Experimental Jardín Botánico Dr. Tobías Lasser, UCV, Caracas.
-- Govaerts, R. et al. 2021. The World Checklist of Vascular Plants. *Scientific Data* 8: 215. https://doi.org/10.1038/s41597-021-00997-6
-- POWO. 2026. *Plants of the World Online*. Royal Botanic Gardens, Kew. https://powo.science.kew.org/
-- IUCN. 2026. *The IUCN Red List of Threatened Species*. https://www.iucnredlist.org
-- GBIF.org. 2026. GBIF Occurrence Download. https://www.gbif.org
-- PteridoPortal. https://pteridoportal.org/portal (consultado el 2026-11-23).
-- Huber, O. & M. A. Oliveira-Miranda. 2010. Ambientes terrestres. En: Rodríguez, J. P., F. Rojas-Suárez & D. Giraldo Hernández (eds.). *Libro Rojo de los Ecosistemas Terrestres de Venezuela*. Provita, Caracas.
-- Provita. Geoportal de Provita: límites estatales, modelo digital de elevación, áreas naturales protegidas y cuencas hidrográficas.
-- Bibliografía florística regional: las citas completas de cada obra están en `data-curacion/citas_obras.csv` y en la sección *Fuentes y método* de la web.
+Las citas siguen el estilo de las revistas botánicas venezolanas (*Acta Botanica Venezuelica*, *Ernstia*); su única definición está en [`scripts/citas.py`](scripts/citas.py) y las referencias de la web, en `docs/explorador/js/config.js` (`REFS`).
+
+- Hokche, O., P. E. Berry & O. Huber (eds.). 2008. Nuevo catálogo de la flora vascular de Venezuela. Fundación Instituto Botánico de Venezuela Dr. Tobías Lasser, Caracas. 859 pp.
+- Huérfano, A., I. Fedón & J. Mostacero (eds.). 2020. Libro rojo de la flora venezolana. Segunda edición. Instituto Experimental Jardín Botánico, Universidad Central de Venezuela, Caracas. Publicación electrónica. ISBN 978-980-18-1409-2.
+- Llamozas, S., R. Duno de Stefano, W. Meier, R. Riina, F. Stauffer, G. Aymard, O. Huber & R. Ortiz. 2003. Libro rojo de la flora venezolana. Provita, Fundación Polar y Fundación Instituto Botánico de Venezuela Dr. Tobías Lasser, Caracas. ISBN 980-6355-03-2.
+- Govaerts, R., E. Nic Lughadha, N. Black, R. Turner & A. Paton. 2021. The World Checklist of Vascular Plants, a continuously updated resource for exploring global plant diversity. Sci. Data 8: 215. https://doi.org/10.1038/s41597-021-00997-6
+- Govaerts, R. (ed.). 2026. WCVP: World Checklist of Vascular Plants. Royal Botanic Gardens, Kew. https://doi.org/10.34885/egs6-cp24
+- POWO. 2026. Plants of the World Online. Facilitated by the Royal Botanic Gardens, Kew. https://powo.science.kew.org/
+- IUCN. 2026. The IUCN Red List of Threatened Species. Version 2026-1. https://www.iucnredlist.org.
+- GBIF.org. 2026. GBIF Occurrence Download, 22 de noviembre de 2026 (especímenes de herbario de Venezuela). https://doi.org/10.15468/dl.ap459n
+- PteridoPortal. 2026. Pteridological Collections Consortium: occurrence dataset for Venezuela. Symbiota. https://pteridoportal.org/portal (consultado: 23 de noviembre de 2026).
+- Rothfels, C. J., J. Lee, M. A. Sundue et al. 2025. The PteridoPortal: a publicly accessible collection of over three million records of extant and extinct pteridophytes. Appl. Plant Sci. 13(2): e70003. https://doi.org/10.1002/aps3.70003
+- Provita & Botanic Gardens Conservation International (BGCI). 2022. Lista roja de los árboles endémicos de Venezuela (versión 1.17). Checklist dataset. Provita. https://doi.org/10.15468/vfkuxf (consultado en GBIF.org; licencia CC BY 4.0).
+- Rodríguez, J. P., F. Rojas-Suárez & D. Giraldo Hernández (eds.). 2010. Libro rojo de los ecosistemas terrestres de Venezuela. Provita, Shell Venezuela y Lenovo (Venezuela), Caracas. 324 pp. ISBN 978-980-6774-05-6.
+- Huber, O. & M. A. Oliveira-Miranda. 2010. Ambientes terrestres. Pp. 29-89. En: J. P. Rodríguez, F. Rojas-Suárez & D. Giraldo Hernández (eds.), Libro rojo de los ecosistemas terrestres de Venezuela. Provita, Shell Venezuela y Lenovo (Venezuela), Caracas.
+- Oliveira-Miranda, M. A., O. Huber, J. P. Rodríguez, F. Rojas-Suárez, R. De Oliveira-Miranda, M. Hernández-Montilla & S. Zambrano-Martínez. 2010. Riesgo de eliminación de los ecosistemas terrestres de Venezuela. Pp. 109-235. En: J. P. Rodríguez, F. Rojas-Suárez & D. Giraldo Hernández (eds.), Libro rojo de los ecosistemas terrestres de Venezuela. Provita, Shell Venezuela y Lenovo (Venezuela), Caracas.
+- Huber, O. 1988. Vegetación y flora de Pantepui, Región Guayana. Acta Bot. Brasil. 1(2, supl.): 41-52. https://doi.org/10.1590/S0102-33061987000300005
+- Brummitt, R. K. 2001. World geographical scheme for recording plant distributions. 2.ª ed. Hunt Institute for Botanical Documentation, Pittsburgh.
+- Provita. Geoportal de Provita: límites estatales, modelo digital de elevación (SRTM de 1″, USGS EROS, 2000), áreas naturales protegidas y cuencas hidrográficas.
+- Bibliografía florística regional: las citas completas de cada obra están en `data-curacion/citas_obras.csv`; las de protólogos y revisiones taxonómicas, en `data-curacion/citas_protologos.csv`, con dónde se comprobó cada dato. Ambas se muestran en la sección *Fuentes y método* de la web.
 
 ## Tecnologías
 
@@ -145,9 +155,9 @@ Comentarios, correcciones y nuevas fuentes son bienvenidos.
 
 ## Cómo citar
 
-> Malpica, N. H. (2026). *Flora Vascular de Venezuela: explorador botánico y geoespacial* [Software y base de datos]. https://github.com/napomalpica/flora-venezuela-explorer
+> Malpica, N. H. 2026. Flora vascular de Venezuela: explorador botánico y geoespacial. Software y base de datos. https://github.com/napomalpica/flora-venezuela-explorer (consultado: fecha).
 
-Añade la fecha de consulta, porque los datos se actualizan. En BibTeX:
+Pon la fecha de consulta, porque los datos se actualizan. Cada ficha de especie de la web trae su propia cita, con su dirección permanente (`#/taxon/powo:…`) y la fecha. En BibTeX:
 
 ```bibtex
 @software{malpica_flora_venezuela_2026,
@@ -158,7 +168,7 @@ Añade la fecha de consulta, porque los datos se actualizan. En BibTeX:
 }
 ```
 
-GitHub ofrece la misma cita, en APA y en BibTeX, en el botón *Cite this repository* (sale de [`CITATION.cff`](CITATION.cff)).
+GitHub ofrece también una cita en APA y en BibTeX en el botón *Cite this repository* (sale de [`CITATION.cff`](CITATION.cff)).
 
 Si usas un dato concreto (una distribución, una categoría de amenaza, un registro), cita además la obra o la base de datos de la que procede: la web la indica en cada ficha y en *Fuentes y método*.
 

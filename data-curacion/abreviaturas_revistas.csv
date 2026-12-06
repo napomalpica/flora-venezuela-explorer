@@ -1,0 +1,68 @@
+# Abreviatura de cada revista o serie citada en el proyecto (estilo botánico; scripts/citas.py la usa al formatear y al verificar las citas). Los libros se citan con su título completo y no van aquí.
+# Fuente: «IPNI <id>» = registro de publicación de IPNI, que reproduce Botanico-Periodicum-Huntianum (BPH-2) y TL-2 (consultado el 2026-12-06);
+# «NLM <id>» = abreviatura MEDLINE del NLM Catalog, con puntos (revistas no botánicas, que IPNI no registra); «revista» = forma que usa la propia revista (ni IPNI ni NLM la registran).
+# titulo = título completo, tal como lo dan Crossref o la portada, o una forma abreviada que no es la normalizada (fuente «variante de …»: el verificador la señala); un mismo título puede tener variantes (otra línea con la misma abreviatura).
+titulo,abreviatura,fuente
+Acta Biologica Venezuelica,Acta Biol. Venez.,IPNI 3444-2
+Acta Botanica Brasilica,Acta Bot. Brasil.,IPNI 1225-2
+Acta Botanica Mexicana,Acta Bot. Mex.,IPNI 7662-2
+Acta Botanica Neerlandica,Acta Bot. Neerl.,IPNI 1640-2
+Acta Botanica Venezuelica,Acta Bot. Venez.,IPNI 1342-2
+Acta Botánica Venezuelica,Acta Bot. Venez.,IPNI 1342-2
+Anales del Jardín Botánico de Madrid,Anales Jard. Bot. Madrid,IPNI 1740-2
+Annals of the Missouri Botanical Garden,Ann. Missouri Bot. Gard.,IPNI 1-2
+Applications in Plant Sciences,Appl. Plant Sci.,NLM 101590473
+BioLlania,BioLlania,IPNI 3833-2
+BioLlania. Edición Especial,"BioLlania, Ed. Espec.",IPNI 17761-2
+Blumea,Blumea,IPNI 549-2
+Blumea - Biodiversity Evolution and Biogeography of Plants,Blumea,IPNI 549-2
+Boletim do Museu Municipal do Funchal,Bol. Mus. Munic. Funchal,IPNI 66-2
+Boletín del Centro de Investigaciones Biológicas,Bol. Centro Invest. Biol. Univ. Zulia,IPNI 20022329-2
+Bonplandia,Bonplandia (Corrientes),IPNI 13502-2
+Botanical Journal of the Linnean Society,Bot. J. Linn. Soc.,IPNI 1172-2
+Caldasia,Caldasia,IPNI 883-2
+Candollea,Candollea,IPNI 885-2
+Carnivorous Plant Newsletter,Carniv. Pl. Newslett.,IPNI 1990-2
+Check List,Check List,NLM 101293728
+Contributions from the United States National Herbarium,Contr. U.S. Natl. Herb.,IPNI 605-2
+Curtis's Botanical Magazine,Bot. Mag.,IPNI 864-2
+Ernstia,Ernstia,IPNI 1281-2
+Faraute de Ciencias y Tecnología,Faraute Cienc. Tecnol.,revista
+Flore des Serres et des Jardins de l'Europe,Fl. Serres Jard. Eur.,IPNI 1443-2
+Harvard Papers in Botany,Harvard Pap. Bot.,IPNI 10651-2
+Icones Orchidacearum,Icon. Orchid.,IPNI 15175-2
+Journal of Botany British and Foreign,J. Bot.,IPNI 678-2
+Journal of the Botanical Research Institute of Texas,J. Bot. Res. Inst. Texas,IPNI 20007714-1
+Kew Bulletin,Kew Bull.,IPNI 987-2
+Lankesteriana,Lankesteriana,IPNI 19040-2
+Lilloa,Lilloa,IPNI 1250-2
+Linnaea,Linnaea,IPNI 703-2
+Memoria de la Fundación La Salle de Ciencias Naturales,Mem. Fund. La Salle Ci. Nat.,IPNI 20038476-1
+Monographs in Systematic Botany from the Missouri Botanical Garden,Monogr. Syst. Bot. Missouri Bot. Gard.,IPNI 1340-2
+Multiciencias,Multiciencias,revista
+Novon,Novon,IPNI 14256-2
+Novon: A Journal for Botanical Nomenclature,Novon,IPNI 14256-2
+Phytokeys,PhytoKeys,IPNI 20011997-1
+PhytoKeys,PhytoKeys,IPNI 20011997-1
+Phytologia,Phytologia,IPNI 1034-2
+Phytotaxa,Phytotaxa,IPNI 20011462-1
+Pittieria,Pittieria,IPNI 1463-2
+Plant Diversity and Evolution,Pl. Diversity Evol.,IPNI 20011975-1
+PLOS ONE,PLoS ONE,IPNI 20011707-1
+Proceedings of the American Academy of Arts and Sciences,Proc. Amer. Acad. Arts,IPNI 775-2
+Proceedings of the Biological Society of Washington,Proc. Biol. Soc. Washington,IPNI 1044-2
+Revista Científica UDO Agrícola,Revista Ci. UDO Agríc.,IPNI 20009268-2
+Revista de la Facultad de Agronomía (LUZ),Revista Fac. Agron. Univ. Zulia,IPNI 17008-2
+Revista Peruana de Biología,Revista Peru. Biol.,IPNI 20003089-2
+Rodriguésia,Rodriguésia,IPNI 1167-2
+Saber,Saber,revista
+Scientific Data,Sci. Data,NLM 101640192
+Selbyana,Selbyana,IPNI 1216-2
+Smithsonian Contributions to Botany,Smithsonian Contr. Bot.,IPNI 1335-2
+Systematic Botany,Syst. Bot.,IPNI 1295-2
+Willdenowia,Willdenowia,IPNI 3087-2
+Bol. Centro Invest. Biol.,Bol. Centro Invest. Biol. Univ. Zulia,variante de IPNI 20022329-2
+Rev. Fac. Agron. (LUZ),Revista Fac. Agron. Univ. Zulia,variante de IPNI 17008-2
+Rev. Cient. UDO Agríc.,Revista Ci. UDO Agríc.,variante de IPNI 20009268-2
+Mem. Fund. La Salle Cienc. Nat.,Mem. Fund. La Salle Ci. Nat.,variante de IPNI 20038476-1
+Bol. Mus. Mun. Funchal,Bol. Mus. Munic. Funchal,variante de IPNI 66-2

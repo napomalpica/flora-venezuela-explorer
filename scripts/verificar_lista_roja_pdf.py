@@ -3,7 +3,7 @@
 verificar_lista_roja_pdf.py
 ===========================
 Segunda lectura, INDEPENDIENTE, de la «Lista roja por categoría de riesgo» del Libro Rojo
-de la Flora Venezolana, 2.ª ed. (Huérfano et al., 2020, pp. 81-127) directamente del PDF,
+de la Flora Venezolana, 2.ª ed. (Huérfano et al. 2020, pp. 81-127) directamente del PDF,
 y comparación entrada a entrada con data-curacion/libro_rojo_2020_lista_roja.csv, que es
 la transcripción que usa la web.
 

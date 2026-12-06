@@ -1,15 +1,31 @@
 // =============================================================================
 // fuentes.js · «Fuentes y método»
-// Explica, en lenguaje claro pero preciso, de dónde sale cada dato y cómo se combina.
-// Las cifras, la tabla de evidencias, las obras y las referencias se generan desde la
-// configuración (config.js) y los datos, nunca escritas a mano.
+// Explica de dónde sale cada dato y cómo se combina, para cualquier lector y sin perder
+// precisión: cada sección empieza con lo esencial en lenguaje llano y deja el detalle
+// técnico en un desplegable. Las cifras, la tabla de evidencias, las obras y las
+// referencias se generan desde la configuración (config.js) y los datos, nunca a mano.
+// Las secciones se numeran solas (SECCIONES): las remisiones internas usan num(id).
 // =============================================================================
 import { DB, getEvidence, loadJSON, getPdfCitas, getObras, getProtologos, getRespaldo, taxonHref } from "../store.js";
-import { EVIDENCE, LAYERS, STATES, REFS, RESPALDO_NIVELES, refFull, refIn, refName } from "../config.js";
+import { EVIDENCE, LAYERS, STATES, REFS, CONS, RESPALDO_NIVELES, refFull, refIn, refName, citaProyecto } from "../config.js";
 import { evidenceDef } from "../evidence.js";
 import { $, $$, esc, fmt, evBadge, downloadCSV, ICONS } from "../ui.js";
 
 const REPO = "https://github.com/napomalpica/flora-venezuela-explorer";
+
+// Índice de la página, en tres bloques. El número de cada sección sale de su posición.
+const SECCIONES = [
+  ["Lo esencial", [["construccion", "Cómo se construye"], ["nombres", "Los nombres"], ["respaldo", "¿Qué especies están en la lista?"],
+    ["evidencia", "¿Cómo sabemos dónde está una planta?"], ["areas", "Analizar un área"]]],
+  ["Más detalle", [["conservacion", "Conservación y endemismo"], ["ecosistemas", "Ecosistemas y paisaje"], ["fichas", "Descripciones e imágenes"],
+    ["limites", "Límites de los datos"], ["glosario", "Glosario"]]],
+  ["Bibliografía", [["obras", "Obras regionales"], ["protologos", "Protólogos y revisiones"], ["referencias", "Referencias"], ["codigo", "Código abierto y cómo citar"]]],
+];
+const ORDEN = SECCIONES.flatMap(([, s]) => s.map(([id]) => id));
+const num = (id) => ORDEN.indexOf(id) + 1;
+const h2 = (id, titulo) => `<h2>${num(id)}. ${titulo}</h2>`;
+const enPocas = (txt) => `<p class="en-pocas"><b>En pocas palabras.</b> ${txt.charAt(0).toUpperCase()}${txt.slice(1)}</p>`;
+const detalle = (html, titulo = "Detalle técnico") => `<details class="method"><summary>${titulo}</summary>${html}</details>`;
 
 // Referencias agrupadas por tema. Una referencia de REFS que no esté en ningún grupo va a «Otras»,
 // así la lista siempre está completa aunque se añadan fuentes nuevas.
@@ -32,6 +48,7 @@ export async function render(root) {
     if (sp) protoObras.get(r.cita).sp.set(sp.id, sp);
   }
   const protoList = [...protoObras.values()].sort((a, b) => a.cita.localeCompare(b.cita, "es"));
+  const protoIncompletas = new Set(proto?.meta?.citas_incompletas || []);
   const pdfRes = pdfc?.meta?.resumen || {};
   const lowPdf = Object.entries(pdfRes).filter(([, r]) => r.especies_citadas && r.localizadas_en_pdf / r.especies_citadas < 0.5);
   const noLoc = DB.species.filter((s) => !DB.locatedIds.has(s.id)).length;
@@ -70,10 +87,7 @@ export async function render(root) {
   const iWcvp = (M.fuentesRaw || []).findIndex((f) => /WCVP/.test(f));
   const nPowoNativas = iWcvp < 0 ? null : DB.species.filter((s) => s.src.includes(iWcvp)).length;
   const RM = resp?.meta || {};
-
-  const toc = [["construccion", "Cómo se construye"], ["nombres", "Los nombres"], ["respaldo", "¿Qué especies están en la lista?"], ["evidencia", "¿Cómo sabemos dónde está una planta?"], ["areas", "Analizar un área"],
-    ["conservacion", "Conservación y endemismo"], ["ecosistemas", "Ecosistemas y paisaje"], ["fichas", "Descripciones e imágenes"], ["limites", "Límites de los datos"],
-    ["obras", "Obras regionales"], ["protologos", "Protólogos"], ["referencias", "Referencias"], ["codigo", "Código abierto"]];
+  const presencia = EVIDENCE.filter((e) => e.presence).length;
 
   root.innerHTML = `<div class="page prose-page">
     <header class="page-head"><h1>Fuentes y método</h1>
@@ -83,63 +97,87 @@ export async function render(root) {
         <div><b>${fmt(nEnd)}</b><span>endémicas de Venezuela</span></div>
         <div><b>${fmt(m.puntos_gps_total)}</b><span>coordenadas de herbario y observación</span></div>
         <div><b>${fmt(obras.length)}</b><span>obras florísticas regionales</span></div>
+        <div><b>${fmt(protoList.length)}</b><span>protólogos y revisiones taxonómicas</span></div>
       </div></header>
 
-    <nav class="toc">${toc.map(([id, l]) => `<a href="#" data-to="${id}">${l}</a>`).join("")}</nav>
+    <section class="claves"><h2>Cinco ideas para leer el explorador</h2>
+      <ol class="claves-list">
+        <li><b>Un nombre por especie.</b> Las obras antiguas y las modernas a veces llaman distinto a la misma planta. Aquí cada planta se cuenta una sola vez, con el nombre que hoy acepta la lista mundial de Kew (WCVP).</li>
+        <li><b>Cada dato dice de dónde viene.</b> Un catálogo, un ejemplar de herbario o un inventario regional se guardan y se muestran por separado. En el mapa y en las fichas se puede elegir qué fuentes ver.</li>
+        <li><b>Presencia no es lo mismo que posibilidad.</b> Una coordenada o una cita en un estado documentan que la planta está allí. Una especie «potencial» solo <em>podría</em> estar, por su estado y su altitud: nunca se cuenta como presencia.</li>
+        <li><b>Cada especie tiene un nivel de respaldo.</b> Va del 1 (reconocida por POWO) al 4 (fuera de su área conocida), para saber con qué seguridad está en Venezuela (sección ${num("respaldo")}).</li>
+        <li><b>Todo se puede comprobar.</b> Cada obra se cita con su página, y el código y las tablas de curación están abiertos (sección ${num("codigo")}).</li>
+      </ol>
+      <p class="small muted">Cada sección empieza con lo esencial. Los detalles del método se abren en «Detalle técnico».</p>
+    </section>
 
-    <section id="construccion"><h2>1. Cómo se construye</h2>
-      <p>El trabajo tiene cuatro pasos. Primero se reúnen las fuentes. Después se unifican los nombres científicos, porque una misma planta aparece con nombres distintos en obras de épocas diferentes. Luego cada registro se guarda junto con la fuente de la que procede, sin mezclarlo con los de otras fuentes. Por ejemplo: «el Nuevo Catálogo cita esta especie en Mérida» y «este ejemplar de herbario se recolectó en estas coordenadas» quedan como dos datos distintos. Por último, esos registros alimentan el mapa, las fichas de especie y los informes de área.</p>
+    <nav class="toc toc-grupos">${SECCIONES.map(([g, s]) => `<div><span>${g}</span>${s.map(([id, l]) => `<a href="#" data-to="${id}">${num(id)}. ${l}</a>`).join("")}</div>`).join("")}</nav>
+
+    <section id="construccion">${h2("construccion", "Cómo se construye")}
+      ${enPocas("Se reúnen las fuentes, se unifican los nombres, cada registro se guarda con su fuente y con eso se hacen el mapa, las fichas y los informes.")}
+      <p>Una misma planta aparece con nombres distintos en obras de épocas diferentes, y sus registros vienen de fuentes muy distintas: un catálogo nacional, un ejemplar de herbario, un inventario de una montaña concreta. Por eso cada registro queda unido a su fuente. «El Nuevo Catálogo cita esta especie en Mérida» y «este ejemplar se recolectó en estas coordenadas» son dos datos distintos, y así se muestran.</p>
       ${diagramaFlujo()}
     </section>
 
-    <section id="nombres"><h2>2. Los nombres de las plantas</h2>
-      <p>La autoridad para los nombres es la <strong>${esc(refName("wcvp"))}</strong>, la lista mundial de plantas vasculares de los Jardines Botánicos de Kew, que también es la base de ${esc(refName("powo"))}. Cuando un nombre del Catálogo o de una obra regional es hoy un sinónimo, la planta se cuenta bajo su nombre aceptado y el nombre antiguo queda como sinónimo buscable. Así, el explorador reúne <strong>${fmt(DB.species.length)}</strong> especies aceptadas y <strong>${fmt(DB.synonyms.length)}</strong> <a href="#/sinonimos">sinónimos</a>.</p>
-      <p>Hay tres reglas fijas:</p>
-      <ul class="plain-list">
+    <section id="nombres">${h2("nombres", "Los nombres de las plantas")}
+      ${enPocas(`el nombre que vale es el que acepta hoy la <strong>${esc(refName("wcvp"))}</strong>, la lista mundial de los Jardines Botánicos de Kew, que también publica ${esc(refName("powo"))}.`)}
+      <p>Si el Catálogo o una obra regional usan un nombre que hoy es un sinónimo, la planta se cuenta bajo su nombre aceptado y el nombre antiguo sigue siendo buscable. Así, el explorador reúne <strong>${fmt(DB.species.length)}</strong> especies aceptadas y <strong>${fmt(DB.synonyms.length)}</strong> <a href="#/sinonimos">sinónimos</a>.</p>
+      ${detalle(`<ul class="plain-list">
         <li><b>La WCVP es el criterio de referencia.</b> Si la WCVP (y POWO, que la publica) trata dos nombres como especies distintas, aquí también se consideran distintas, aunque una obra los trate como una sola.</li>
-        <li><b>No se fuerza ningún nombre.</b> Un nombre que la WCVP deja «sin ubicar» no se une a ningún otro. Un nombre que no aparece en la WCVP solo se considera igual a otro casi idéntico de la misma familia (como mucho dos letras de diferencia), y la ficha lo avisa.</li>
-        <li><b>El autor del nombre es el de la WCVP.</b> Junto a cada nombre aceptado y a cada sinónimo se muestra su autor según la WCVP, con las abreviaturas normalizadas de IPNI. La ficha muestra aparte cómo figura la especie en el Nuevo Catálogo (nombre, autor, publicación y página, tal como los imprime el libro), solo para dicotiledóneas y monocotiledóneas.</li>
+        <li><b>No se fuerza ningún nombre.</b> Un nombre que la WCVP deja «sin ubicar» no se une a ningún otro. Un nombre que no aparece en la WCVP solo se considera igual a otro casi idéntico de la misma familia (como mucho dos letras de diferencia), y la ficha lo avisa. Los nombres mal aplicados (<i>auct., non</i>) no se usan para cruzar.</li>
+        <li><b>El autor del nombre es el de la WCVP</b>, con las abreviaturas normalizadas de IPNI. La ficha muestra aparte cómo figura la especie en el Nuevo Catálogo (nombre, autor, publicación y página, tal como los imprime el libro), solo para dicotiledóneas y monocotiledóneas.</li>
         <li><b>Cada ficha tiene una dirección permanente</b>, basada en el identificador de POWO (<code>#/taxon/powo:…</code>), que no cambia cuando se añaden especies.</li>
         <li><b>Los híbridos llevan el signo «×».</b> Delante del género indica un cruce entre géneros; delante del epíteto, entre especies. La ficha nombra a los padres según la WCVP.</li>
       </ul>
-      <h3>Bases de datos principales</h3>
-      <p>Las cuatro bases de datos nacionales del proyecto y el número de especies que registra cada una para Venezuela. Una misma especie puede estar en varias.</p>
+      <p>Bases de datos nacionales del proyecto y número de especies que registra cada una para Venezuela (una misma especie puede estar en varias):</p>
       <div class="table-wrap"><table class="data-table"><thead><tr><th>Base de datos</th><th>Especies que registra</th></tr></thead><tbody>
         ${M.fuentes.map((f, i) => `<tr><td>${evBadge(evidenceDef(`src${i}`))}</td><td>${fmt(srcCount[i])}</td></tr>`).join("")}
-      </tbody></table></div>
+      </tbody></table></div>`)}
     </section>
 
     ${resp ? seccionRespaldo({ respN, respDoc, nPowoNativas, RM }) : ""}
 
-    <section id="evidencia"><h2>4. ¿Cómo sabemos dónde está una planta?</h2>
-      <p>No todos los registros dan la misma información sobre la ubicación de una planta. Algunos tienen las coordenadas exactas del lugar donde se recolectó u observó (una <em>ocurrencia</em>); otros solo indican el estado donde se ha registrado la especie; y otros solo permiten estimar, por el estado y la altitud, dónde <em>podría</em> encontrarse. El explorador muestra cada tipo por separado, del más preciso al menos preciso:</p>
+    <section id="evidencia">${h2("evidencia", "¿Cómo sabemos dónde está una planta?")}
+      ${enPocas("no todos los registros dicen lo mismo. Unos dan el punto exacto; otros, solo el estado; otros solo permiten suponer que la planta podría estar. El explorador los muestra por separado, del más preciso al menos preciso.")}
       ${diagramaEvidencia()}
-      <p>En el mapa, al elegir un área, cada tipo de evidencia es una casilla. Vienen marcadas las <b>fuentes base</b> (el Nuevo Catálogo y los registros de GBIF y PteridoPortal, con o sin coordenadas) y la bibliografía que documenta presencia. La WCVP, cuarta fuente base, no aparece porque solo indica la distribución por país. Las especies <b>potenciales</b> y los registros dudosos se pueden añadir, pero nunca se cuentan como presencia.</p>
-      <details class="method"><summary>Ver todos los tipos de evidencia y cuántas especies tiene cada uno</summary>
+      <p>En el mapa, al elegir un área, cada tipo de evidencia es una casilla. Vienen marcadas las <b>fuentes base</b> (el Nuevo Catálogo y los registros de GBIF y PteridoPortal, con o sin coordenadas) y la bibliografía que documenta presencia. La WCVP no aparece porque solo indica la distribución por país. Las especies <b>potenciales</b> y los registros dudosos se pueden añadir, pero nunca se cuentan como presencia.</p>
+      ${detalle(`<p>${fmt(EVIDENCE.length)} tipos de evidencia, ${fmt(presencia)} de ellos de presencia. La columna «Especies» cuenta las especies con al menos un registro de ese tipo en todo el país.</p>
         <div class="table-wrap"><table class="data-table"><thead><tr><th>Evidencia</th><th>Qué significa</th><th>Especies</th></tr></thead><tbody>
           ${EVIDENCE.map((e) => `<tr><td>${evBadge(e)}</td><td class="small">${esc(e.desc)}</td><td>${evCount[e.key] != null ? fmt(evCount[e.key]) : "<span class=\"muted\">según el área</span>"}</td></tr>`).join("")}
-        </tbody></table></div>
-      </details>
+        </tbody></table></div>`, "Ver todos los tipos de evidencia y cuántas especies tiene cada uno")}
     </section>
 
-    <section id="areas"><h2>5. Analizar un área</h2>
-      <p>Con el botón <b>Analizar</b> del mapa se puede estudiar cualquier zona: un estado, un área protegida, una cuenca, una formación vegetal, un polígono dibujado o un archivo propio. Para hacer los cálculos exactos, Venezuela está dividida en pequeñas piezas que combinan <b>estado</b>, <b>unidad de paisaje</b>, <b>franja de altitud de 200 m</b> y <b>formación vegetal</b>, cada una con su superficie real. La zona elegida es la suma de sus piezas, y por eso se puede recortar por altitud o por tipo de vegetación.</p>
+    <section id="areas">${h2("areas", "Analizar un área")}
+      ${enPocas("puedes elegir cualquier zona del país y obtener la lista de plantas registradas en ella, cada una con su evidencia.")}
+      <p>Con el botón <b>Analizar</b> del mapa se puede estudiar un estado, un área protegida, una cuenca, una formación vegetal, un polígono dibujado o un archivo propio. Para hacer los cálculos exactos, Venezuela está dividida en pequeñas piezas que combinan <b>estado</b>, <b>unidad de paisaje</b>, <b>franja de altitud de 200 m</b> y <b>formación vegetal</b>, cada una con su superficie real. La zona elegida es la suma de sus piezas, y por eso se puede recortar por altitud o por tipo de vegetación.</p>
       ${diagramaArea()}
-      <p>La regla clave es la del <b>estado completo</b>. El Catálogo y muchas obras regionales indican en qué estado se ha registrado la especie, no en qué punto. Si la zona cubre un estado entero (al menos el 98 %), sus registros estatales cuentan como presencia. Si lo cubre solo en parte, la especie queda como <b>potencial</b>, y solo cuando su rango de altitud coincide con el de la zona: su presencia es posible, pero ningún registro la confirma.</p>
-      <p>Al abrir un área, un resumen describe su paisaje, su vegetación y su flora con los datos del mapa de formaciones vegetales y del modelo de elevación, siempre con la fuente de cada cifra.</p>
+      <p>La regla clave es la del <b>estado completo</b>. El Catálogo y muchas obras regionales dicen en qué estado se ha registrado la especie, no en qué punto. Si la zona cubre un estado entero (al menos el 98 %), esos registros cuentan como presencia. Si lo cubre solo en parte, la especie queda como <b>potencial</b>, y solo cuando su rango de altitud coincide con el de la zona.</p>
+      ${detalle(`<ul class="plain-list">
+        <li><b>Obras regionales sin desglose por especie.</b> Si una obra da los mismos estados para todas sus especies (por ejemplo, una flora de varios estados), en un área solo cuentan las especies que otra fuente registra en ese estado, con altitud compatible; nunca la obra entera.</li>
+        <li><b>Altitud de cada especie.</b> La compatibilidad se mide con la altitud de la especie (la del Catálogo o, si falta, la de los ejemplares de GBIF o la de la bibliografía, y el sitio dice cuál), nunca con el rango de la obra entera.</li>
+        <li><b>Resumen del área.</b> Al abrir un área, un texto describe su paisaje, su vegetación y su flora con los datos del mapa de formaciones vegetales y del modelo de elevación, siempre con la fuente de cada cifra; nada se escribe a mano para un área concreta.</li>
+      </ul>`)}
     </section>
 
-    <section id="conservacion"><h2>6. Conservación y endemismo</h2>
-      <p><b>Estado de conservación.</b> La fuente principal es el ${esc(refName("libroRojo"))}: su lista roja completa se transcribió y se verificó entrada por entrada contra el libro impreso. Se muestra al lado, siempre por separado, la Lista Roja de la UICN (${esc(refIn("iucn"))}), y también la categoría de la edición anterior del Libro Rojo (${esc(refIn("libroRojo2003"))}) y la ${esc(refName("arbolesEndemicos"))}. Si el libro evaluó una especie bajo varios nombres con categorías distintas, se usa la de mayor amenaza y la ficha lo explica.${amenTxt}</p>
-      <p><b>Endemismo.</b> En este explorador, endémica significa <b>endémica de Venezuela</b>: una especie cuya distribución natural conocida está únicamente en el territorio venezolano (incluidas sus islas), verificado con la distribución de la WCVP/POWO. La ficha indica también qué obras la consideran endémica (el Nuevo Catálogo, el Libro Rojo). Si la WCVP registra la especie como nativa de otro país, no se presenta como endémica, aunque una obra lo diga; en ese caso la ficha explica la diferencia y cita la página de la obra.</p>
+    <section id="conservacion">${h2("conservacion", "Conservación y endemismo")}
+      ${enPocas("la categoría de amenaza sale del Libro Rojo de la Flora Venezolana; la de la UICN se muestra aparte. «Endémica» quiere decir que, según la WCVP, solo crece de forma natural en Venezuela.")}
+      <p><b>Estado de conservación.</b> La fuente principal es el ${esc(refName("libroRojo"))}: su lista roja completa se transcribió y se verificó entrada por entrada contra el libro impreso. Al lado, siempre por separado, se muestran la Lista Roja de la UICN (${esc(refIn("iucn"))}), la categoría de la edición anterior del Libro Rojo (${esc(refIn("libroRojo2003"))}) y la ${esc(refName("arbolesEndemicos"))}.${amenTxt}</p>
+      <p><b>Endemismo.</b> Una especie es endémica de Venezuela cuando su distribución natural conocida está únicamente en el territorio venezolano (incluidas sus islas), según la WCVP/POWO. Si la WCVP la registra como nativa de otro país, no se presenta como endémica, aunque una obra nacional lo diga; la ficha explica la diferencia y cita la página de esa obra.</p>
+      ${detalle(`<ul class="plain-list">
+        <li>Si el Libro Rojo evaluó una especie bajo varios nombres (sinónimos o variedades) con categorías distintas, se usa la de mayor amenaza y la ficha lo explica.</li>
+        <li>El asterisco de endemismo de una variedad no hace endémica a la especie: la nota de la ficha lo dice tal cual.</li>
+        <li>Categorías de amenaza (las de la UICN, que usa también el Libro Rojo): ${["CR", "EN", "VU"].map((c) => `${c} = ${esc(CONS[c].label.toLowerCase())}`).join(", ")} son las amenazadas; ${["NT", "LC", "DD"].map((c) => `${c} = ${esc(CONS[c].label.toLowerCase())}`).join(", ")}.</li>
+      </ul>`)}
     </section>
 
-    <section id="ecosistemas"><h2>7. Ecosistemas y paisaje</h2>
-      <p>El mapa de las 20 formaciones vegetales naturales y el de unidades de paisaje son los del ${esc(refName("libroRojoEco"))}. De ese libro salen también, con su página, la descripción breve de cada formación, su categoría de riesgo y su rango de altitud. Cuando el libro no da la altitud, el sitio lo dice y usa la del mapa sin sus extremos más escasos; para los arbustales tepuyanos se usa ${esc(refIn("huber1988"))}.</p>
-      <p>El mapa nacional es una generalización: en sus bordes hay zonas que caen fuera del rango de altitud propio de cada formación. Al analizar una formación, esas zonas se dejan fuera y el informe dice cuánta superficie se omitió.</p>
+    <section id="ecosistemas">${h2("ecosistemas", "Ecosistemas y paisaje")}
+      ${enPocas(`el mapa de vegetación y su riesgo de desaparecer son los del ${esc(refName("libroRojoEco"))}.`)}
+      <p>De ese libro salen el mapa de las 20 formaciones vegetales naturales, el de unidades de paisaje y, con su página, la descripción breve de cada formación, su categoría de riesgo y su rango de altitud. Cuando el libro no da la altitud, el sitio lo dice y usa la del mapa sin sus extremos más escasos; para los arbustales tepuyanos se usa ${esc(refIn("huber1988"))}.</p>
+      ${detalle(`<p>El mapa nacional es una generalización: en sus bordes hay zonas que caen fuera del rango de altitud propio de cada formación. Al analizar una formación sin fijar la altitud, se omiten en cada extremo las franjas de 200 m que suman menos del 2 % de su superficie, y el informe dice cuánta superficie se omitió. Fijar la altitud en «Afinar» anula esa regla.</p>`)}
     </section>
 
-    <section id="fichas"><h2>8. Descripciones e imágenes</h2>
+    <section id="fichas">${h2("fichas", "Descripciones e imágenes")}
+      ${enPocas("las descripciones vienen de monografías publicadas con licencia abierta y las fotos de GBIF, siempre con su autor y su licencia.")}
       <p><b>Descripciones.</b> ${descGbif
         ? `Proceden de monografías y revisiones taxonómicas publicadas con licencia abierta, reunidas por GBIF: ${fmt(descIdx.meta.con_descripcion)} especies tienen al menos una. Solo se toman la descripción de la planta y su hábitat, nunca distribuciones ni altitudes de otros países, y cada texto muestra su obra, su licencia y su idioma original.`
         : "Las descripciones se están integrando desde monografías y revisiones taxonómicas publicadas con licencia abierta (GBIF), con su obra, su licencia y su idioma original."} Muchas se escribieron con plantas de otros países, por lo que las medidas o el hábitat pueden no coincidir del todo con las poblaciones venezolanas. Toda ficha enlaza además a POWO y a GBIF.</p>
@@ -147,52 +185,72 @@ export async function render(root) {
       <p><b>Imágenes.</b> Se consultan en GBIF al abrir cada ficha, solo con licencias Creative Commons, y se muestran con su autor, su licencia y un enlace al registro original. No se guardan copias.</p>
     </section>
 
-    <section id="limites"><h2>9. Límites de los datos</h2>
-      <p>Ningún conjunto de datos es perfecto. Estos son los límites conocidos, para que cada lector pueda valorar los resultados:</p>
+    <section id="limites">${h2("limites", "Límites de los datos")}
+      ${enPocas("ningún conjunto de datos es perfecto. Estos son los límites conocidos, para que cada lector pueda valorar los resultados.")}
       <ul class="plain-list">
         <li><b>La escala del estado.</b> El Catálogo, los ejemplares de herbario sin coordenadas y la mayoría de la bibliografía solo dicen en qué estado está una planta. En áreas protegidas y cuencas, que no coinciden con estados, solo cuentan las coordenadas.</li>
+        <li><b>Áreas muy pequeñas.</b> Al analizar una zona muy pequeña (por ejemplo, un polígono de 1 km²), la lista puede incluir especies que no están en ese lugar concreto, porque muchos registros solo indican el estado. Para áreas pequeñas, los registros con coordenadas son lo más fiable.</li>
         <li><b>La precisión de las coordenadas.</b> Se redondean a unos 110 m; un punto en el borde entre dos zonas puede caer en una u otra. Las coordenadas de herbario con mucha incertidumbre, o cuya altitud de etiqueta no coincide con el terreno, no se usan para asignar estados.</li>
+        <li><b>Errores de georreferenciación.</b> Algunos registros tienen coordenadas erróneas; por ejemplo, plantas de agua salada ubicadas en estados sin costa. Se depuran de forma progresiva.</li>
         <li><b>Especies sin ubicación.</b> ${fmt(noLoc)} especies están registradas para Venezuela, pero ninguna fuente confirma en qué estado ni en qué punto (a lo sumo tienen un registro dudoso o sin desglose). Se pueden listar con el filtro <a href="#/especies?ubic=no">«Sin ubicación precisa»</a>.</li>
-        <li><b>Registros por revisar.</b> ${fmt(m.pares_residuo)} combinaciones de especie y estado aparecen en la distribución consolidada sin que ninguna fuente concreta las explique${resEstTxt ? `: ${esc(resEstTxt)}` : ""}. No se ocultan: se muestran con la etiqueta «Sin desglose» para auditarlas.</li>
-        ${respN[3] ? `<li><b>Registros de herbario sin corroborar.</b> ${fmt(respN[3])} especies solo las documentan ejemplares de herbario que ninguna otra fuente corrobora (sección 3). Cuentan en todos los totales, pero hay que corroborar su identificación; la ficha lo avisa y se pueden listar con el filtro <a href="#/especies?resp=3">«${esc(RESPALDO_NIVELES[3].label)}»</a>.</li>` : ""}
+        ${respN[3] ? `<li><b>Registros de herbario sin corroborar.</b> ${fmt(respN[3])} especies solo las documentan ejemplares de herbario que ninguna otra fuente corrobora (sección ${num("respaldo")}). Cuentan en todos los totales, pero hay que corroborar su identificación; la ficha lo avisa y se pueden listar con el filtro <a href="#/especies?resp=3">«${esc(RESPALDO_NIVELES[3].label)}»</a>.</li>` : ""}
+        <li><b>Mapas a escala nacional.</b> Los mapas de formaciones vegetales y de paisaje sirven para comparar regiones, no para saber qué vegetación hay en una parcela concreta.</li>
         <li><b>Nombres comunes.</b> Vienen de la UICN y pueden incluir nombres usados en otros países.</li>
+      </ul>
+      ${detalle(`<ul class="plain-list">
+        <li><b>Registros por revisar.</b> ${fmt(m.pares_residuo)} combinaciones de especie y estado aparecen en la distribución consolidada sin que ninguna fuente concreta las explique${resEstTxt ? `: ${esc(resEstTxt)}` : ""}. No se ocultan: se muestran con la etiqueta «Sin desglose» para auditarlas.</li>
         ${lowPdf.length ? `<li><b>Obras escaneadas.</b> En ${fmt(lowPdf.length)} ${lowPdf.length === 1 ? "obra" : "obras"} el PDF no tiene texto reconocible y no siempre se encuentra la página donde se cita cada especie.</li>` : ""}
         ${incompletas.length ? `<li><b>Áreas de estudio incompletas.</b> En ${fmt(incompletas.length)} ${incompletas.length === 1 ? "obra regional" : "obras regionales"}, el área de estudio dibujada no cubre todos los estados que la obra declara; allí se aplica la regla de estado y altitud.</li>` : ""}
-        <li><b>Escala y granularidad.</b> Este trabajo tiene escala regional y nacional. Muchos registros indican solo el estado, y algunas obras regionales tienen áreas de estudio muy grandes. Por eso, al analizar un área muy pequeña (por ejemplo, un polígono de 1 km²), la lista puede incluir muchas especies que no están en ese lugar concreto. Para áreas pequeñas, los registros con coordenadas son la información más fiable.</li>
-        <li><b>Mapas a escala nacional.</b> Los mapas de formaciones vegetales y de paisaje sirven para comparar regiones, no para determinar qué vegetación hay en una parcela concreta.</li>
-        <li><b>Errores de georreferenciación.</b> Algunos registros tienen coordenadas erróneas. Por ejemplo, aparecen plantas de agua salada o salobre ubicadas en Amazonas o en otros estados sin costa. Estos casos se están depurando de forma progresiva.</li>
-        <li><b>Datos en mejora continua.</b> Se siguen incorporando bases de datos y obras florísticas, y revisando los registros existentes, para mejorar la precisión de la información.</li>
-      </ul>
+        <li><b>Datos en mejora continua.</b> Se siguen incorporando bases de datos y obras, y revisando los registros existentes.</li>
+      </ul>`, "Más límites, con cifras")}
     </section>
 
-    <section id="obras"><h2>10. Obras florísticas regionales (${fmt(obras.length)})</h2>
-      <p>Inventarios, catálogos y revisiones de regiones concretas del país. Cada cita se comprobó contra la portada o los encabezados del PDF de la obra (pasa el cursor sobre ⓘ). «Especies» es el número de nombres de la obra que corresponden a una especie aceptada del explorador; «Nuevas» son las que no registra ninguna fuente nacional.</p>
+    <section id="glosario">${h2("glosario", "Glosario")}
+      ${enPocas("los términos técnicos que aparecen en el explorador, explicados en una línea.")}
+      <dl class="glosario">${GLOSARIO.map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join("")}</dl>
+    </section>
+
+    <section id="obras">${h2("obras", `Obras florísticas regionales (${fmt(obras.length)})`)}
+      ${enPocas("inventarios, catálogos y revisiones de regiones concretas del país. Cada cita se comprobó contra la propia obra.")}
+      <p>«Especies» es el número de nombres de la obra que corresponden a una especie aceptada del explorador; «Nuevas» son las que no registra ninguna fuente nacional. Pasa el cursor sobre ⓘ para ver dónde se comprobó cada cita.</p>
       <div class="results-tools"><button type="button" class="btn-ghost" id="obras-csv">${ICONS.download} Descargar tabla</button></div>
       <div class="table-wrap"><table class="data-table obras"><thead><tr><th>Obra</th><th>Estados</th><th>Especies</th><th>Nuevas</th><th>Área de estudio en el mapa</th></tr></thead><tbody>
-        ${obras.map((o) => `<tr><td>${esc(o.cita_completa)}${o.cita_verificacion ? ` <span class="muted" title="Verificación: ${esc(o.cita_verificacion)}">ⓘ</span>` : o.cita_provisional ? ` <span class="note-inline">cita sin verificar</span>` : ""}${o.url ? ` <a href="${esc(o.url)}" target="_blank" rel="noopener">↗</a>` : ""}</td>
+        ${obras.map((o) => `<tr><td>${esc(o.cita_completa)}${o.cita_verificacion ? ` <span class="muted" title="Verificación: ${esc(o.cita_verificacion)}">ⓘ</span>` : o.cita_provisional ? ` <span class="note-inline">cita sin verificar</span>` : ""}${/Cita incompleta/.test(o.cita_verificacion || "") ? ` <span class="note-inline">Cita incompleta: falta el rango de páginas, que no se ha podido comprobar.</span>` : ""}${o.url ? ` <a href="${esc(o.url)}" target="_blank" rel="noopener">↗</a>` : ""}</td>
           <td>${(o.estados || []).map((s) => esc(STATES[s] || s)).join(", ")}</td><td>${fmt(o.n_en_base)}</td><td>${fmt(o.n_nuevas_para_portal)}</td><td>${o.tiene_poligono ? `<a href="#/mapa?capas=estados,zonas">Sí</a>` : "No"}</td></tr>`).join("")}
       </tbody></table></div>
     </section>
 
-    <section id="protologos"><h2>11. Protólogos y literatura taxonómica (${fmt(protoList.length)})</h2>
-      <p>Publicaciones donde se describió una especie (su <em>protólogo</em>) o revisiones taxonómicas que citan ejemplares. De cada una se toma el estado de la localidad del ejemplar tipo, y de los demás ejemplares que cite, con la altitud que imprime y la página. Empezaron por las especies que ninguna otra fuente ubica en un estado (las endémicas primero) y se amplían a claves y revisiones de un estado o de un grupo que documentan la especie en estados donde las demás fuentes no la registran; cada obra se leyó en la Biodiversity Heritage Library (a través de Internet Archive), en Plazi o en la propia revista. Hoy aportan la ubicación de ${fmt(proto?.meta?.con_estado ?? proto?.meta?.especies ?? 0)} especies; las obras que no dan estado se muestran igual en la ficha. Si la localidad puede estar en un estado o en el vecino (un río o un camino que cruza un límite), el estado se marca con «?» y no cuenta como presencia. Si la obra sitúa el tipo fuera de Venezuela y POWO/WCVP la da como endémica, la especie sigue endémica (POWO manda) y la ficha lo explica con una nota.</p>
+    <section id="protologos">${h2("protologos", `Protólogos y revisiones taxonómicas (${fmt(protoList.length)})`)}
+      ${enPocas("la publicación donde se describió una especie (su <em>protólogo</em>) dice dónde se recolectó el ejemplar original. Esa localidad, y la de otros ejemplares que citan las revisiones, ubica a la especie en un estado.")}
+      <p>De cada obra se toma el estado de la localidad del ejemplar tipo y de los demás ejemplares que cite, con la altitud que imprime y la página. Se empezó por las especies que ninguna otra fuente ubica en un estado (las endémicas primero) y se amplía a claves y revisiones que documentan la especie en estados donde las demás fuentes no la registran. Hoy aportan la ubicación de ${fmt(proto?.meta?.con_estado ?? proto?.meta?.especies ?? 0)} especies.</p>
+      ${detalle(`<ul class="plain-list">
+        <li>Cada obra se leyó en la Biodiversity Heritage Library (a través de Internet Archive), en Plazi o en la propia revista, y la tabla dice dónde.</li>
+        <li>Si la localidad puede estar en un estado o en el vecino (un río o un camino que cruza un límite), el estado se marca con «?» y no cuenta como presencia.</li>
+        <li>Las obras que no dan estado se muestran igual en la ficha, sin contar como presencia.</li>
+        <li>Si la obra sitúa el tipo fuera de Venezuela y POWO/WCVP da la especie como endémica, sigue siendo endémica (POWO manda) y la ficha lo explica.</li>
+        <li>Cada cita se completó con la propia obra o con Crossref, IPNI, SciELO o el escaneo de la obra (título, volumen y páginas)${protoIncompletas.size ? `; ${fmt(protoIncompletas.size)} ${protoIncompletas.size === 1 ? "queda marcada como incompleta porque falta un dato" : "quedan marcadas como incompletas porque falta un dato"} que no se ha podido comprobar` : ""}.</li>
+      </ul>`)}
       ${protoList.length ? `<div class="results-tools"><button type="button" class="btn-ghost" id="proto-csv">${ICONS.download} Descargar tabla</button></div>
       <div class="table-wrap"><table class="data-table obras"><thead><tr><th>Obra</th><th>Especies</th><th>Leída en</th></tr></thead><tbody>
-        ${protoList.map((o) => `<tr><td>${esc(o.cita)}${o.url ? ` <a href="${esc(o.url)}" target="_blank" rel="noopener">↗</a>` : ""}</td>
+        ${protoList.map((o) => `<tr><td>${esc(o.cita)}${protoIncompletas.has(o.cita) ? ` <span class="note-inline">Cita incompleta: falta un dato que no se ha podido comprobar.</span>` : ""}${o.url ? ` <a href="${esc(o.url)}" target="_blank" rel="noopener">↗</a>` : ""}</td>
           <td>${[...o.sp.values()].map((s) => `<a href="${taxonHref(s)}"><i>${esc(s.name)}</i></a>`).join(", ")}</td><td class="small">${esc(o.leido || "")}</td></tr>`).join("")}
       </tbody></table></div>` : `<p class="muted">Aún no hay protólogos cargados.</p>`}
     </section>
 
-    <section id="referencias"><h2>12. Referencias</h2>
-      <p>Fuentes principales de datos, agrupadas por tema. Entre paréntesis, cómo se citan en el sitio. Las obras regionales y los protólogos están en las secciones 10 y 11.</p>
+    <section id="referencias">${h2("referencias", "Referencias")}
+      ${enPocas(`las fuentes principales de datos, agrupadas por tema. Las obras regionales y los protólogos están en las secciones ${num("obras")} y ${num("protologos")}.`)}
+      ${comoLeerCita()}
       ${referenciasAgrupadas(M)}
       <p class="small muted">Capas del mapa: ${LAYERS.map((l) => `${esc(l.label)} (${esc(l.citation)})`).join("; ")}.</p>
     </section>
 
-    <section id="codigo"><h2>13. Código abierto y cómo citar</h2>
+    <section id="codigo">${h2("codigo", "Código abierto y cómo citar")}
+      ${enPocas("todo el método es público y se puede revisar, repetir y corregir.")}
       <p>El código y los datos curados del explorador están en GitHub: <a href="${REPO}" target="_blank" rel="noopener">${REPO.replace("https://", "")} ↗</a>. Allí se puede ver cómo se calcula cada cifra, rehacer los datos desde las fuentes originales y proponer correcciones. Las decisiones de curación (correcciones del Catálogo con su página, equivalencias de nombres, altitudes de obras y formaciones) están en tablas abiertas, cada una con su justificación.</p>
       <p>Los archivos de datos de esta web incluyen datos procesados de terceros (WCVP, GBIF, PteridoPortal, Lista Roja de la UICN, mapas del Geoportal de Provita y obras publicadas). Cada fuente conserva su licencia y sus condiciones de uso, y debe citarse como se indica en esta página. El código del proyecto tiene licencia MIT y la curación del autor, CC BY 4.0.</p>
-      <p><b>Cómo citar.</b> Cada ficha de especie trae su cita sugerida, con la fecha de consulta. Al usar un dato concreto, cita también la fuente original que se indica junto a él.</p>
+      <p><b>Cómo citar el explorador.</b></p>
+      <p class="cita-bloque">${esc(citaProyecto())}</p>
+      <p>Cada ficha de especie trae su propia cita, con su dirección permanente y la fecha de consulta. Al usar un dato concreto, cita también la fuente original que se indica junto a él.</p>
     </section>
   </div>`;
 
@@ -200,11 +258,30 @@ export async function render(root) {
   $("#obras-csv", root).addEventListener("click", () => downloadCSV("obras_regionales.csv",
     ["id_obra", "cita_corta", "cita_completa", "verificacion_cita", "categoria", "estados", "n_en_base", "n_nuevas_para_portal", "tiene_poligono", "url"],
     obras.map((o) => [o.id_obra, o.cita_corta, o.cita_completa, o.cita_verificacion || "", o.categoria, (o.estados || []).join(" "), o.n_en_base, o.n_nuevas_para_portal, o.tiene_poligono ? 1 : 0, o.url])));
-  $("#proto-csv", root)?.addEventListener("click", () => downloadCSV("protologos.csv", ["cita", "url", "leido_en", "especies"],
-    protoList.map((o) => [o.cita, o.url || "", o.leido || "", [...o.sp.values()].map((s) => s.name).join("; ")])));
+  $("#proto-csv", root)?.addEventListener("click", () => downloadCSV("protologos.csv", ["cita", "cita_incompleta", "url", "leido_en", "especies"],
+    protoList.map((o) => [o.cita, protoIncompletas.has(o.cita) ? 1 : 0, o.url || "", o.leido || "", [...o.sp.values()].map((s) => s.name).join("; ")])));
 }
 
-// Sección 3: respaldo de la presencia de cada especie en Venezuela. Cifras de respaldo.json y flora.json;
+// Glosario: solo términos que usa el explorador, con la definición que aplica el método.
+const GLOSARIO = [
+  ["Especie aceptada", "El nombre que la WCVP reconoce hoy como el correcto para una especie. Es el que encabeza cada ficha."],
+  ["Sinónimo", "Otro nombre que se ha usado para la misma planta. Se puede buscar, pero la planta se cuenta bajo su nombre aceptado."],
+  ["Autor del nombre", "Quien publicó el nombre científico (por ejemplo, «Kunth» o «Steyerm.»), abreviado según el Índice Internacional de Nombres de Plantas (IPNI)."],
+  ["Ejemplar de herbario", "Una planta prensada y seca, conservada en una colección científica con su etiqueta: lugar, fecha y colector. Es la prueba material de que la planta creció en ese lugar."],
+  ["Ocurrencia", "Un ejemplar u observación con las coordenadas del lugar donde se recolectó o se vio."],
+  ["Protólogo", "Todo lo que se publicó junto con la descripción original de un nombre: el texto, las figuras y el ejemplar tipo."],
+  ["Ejemplar tipo", "El ejemplar al que queda ligado un nombre científico. Los <i>paratipos</i> y el <i>material examinado</i> son otros ejemplares que cita la misma obra."],
+  ["Nativa, introducida, cultivada", "Nativa: crece de forma natural en el país. Introducida: llegó por acción humana y vive sin cultivo. Cultivada: solo se conoce sembrada."],
+  ["Endémica", "Especie que, según la WCVP, solo crece de forma natural en Venezuela."],
+  ["Presencia", "Hay un registro que sitúa la especie en el área: una coordenada, un ejemplar o una cita de una obra para un estado que el área cubre entero."],
+  ["Potencial", "La especie podría estar en el área (está citada en un estado que el área cubre solo en parte y su altitud coincide), pero ningún registro lo confirma. Nunca cuenta como presencia."],
+  ["Registro dudoso «?»", "La fuente no deja claro el estado (por ejemplo, una localidad en el límite entre dos estados). Se muestra, pero no cuenta como presencia."],
+  ["Sin desglose", "Un estado de la distribución consolidada que ninguna fuente concreta explica. Se muestra para revisarlo, no cuenta como presencia."],
+  ["Formación vegetal", "Un tipo de vegetación del mapa nacional (por ejemplo, bosques siempreverdes o herbazales tepuyanos), con su riesgo de desaparecer según el Libro Rojo de los Ecosistemas."],
+  ["Unidad de paisaje", "Una región natural del país con relieve, clima y vegetación propios, según el mapa del Libro Rojo de los Ecosistemas."],
+];
+
+// Sección del respaldo de la presencia de cada especie en Venezuela. Cifras de respaldo.json y flora.json;
 // nombres y explicaciones de config.js → RESPALDO_NIVELES (nada escrito a mano aquí).
 function seccionRespaldo({ respN, respDoc, nPowoNativas, RM }) {
   const total = DB.species.length;
@@ -214,17 +291,19 @@ function seccionRespaldo({ respN, respDoc, nPowoNativas, RM }) {
   const exCol = Object.entries(ex.por_coleccion || {}).map(([k, v]) => `${fmt(v)} de ${esc(k)}`).join(" y ");
   const docTxt = { obra: "solo por una obra", herbario: "solo por ejemplares de herbario", "obra y herbario": "por una obra y por ejemplares" };
   const docs = Object.entries(respDoc).map(([d, n]) => `${fmt(n)} ${docTxt[d] || esc(d)}`).join(", ").replace(/, ([^,]*)$/, " y $1");
-  return `<section id="respaldo"><h2>3. ¿Qué especies están en la lista?</h2>
-      <p>La lista reúne las especies que registra para Venezuela al menos una de las cuatro bases de datos nacionales. Por eso es más larga que la de POWO: ${nPowoNativas != null ? `POWO da <b>${fmt(nPowoNativas)}</b> especies como nativas de Venezuela, y el explorador reúne <b>${fmt(total)}</b>` : `el explorador reúne <b>${fmt(total)}</b> especies`}. La diferencia son plantas introducidas o cultivadas y especies que documentan el Nuevo Catálogo, otras obras venezolanas o los herbarios, pero que POWO no registra en el país. Para que se vea con qué respaldo figura cada una, todas las especies tienen un <b>nivel de respaldo de su presencia en Venezuela</b>:</p>
+  return `<section id="respaldo">${h2("respaldo", "¿Qué especies están en la lista?")}
+      ${enPocas("están todas las especies que registra para Venezuela al menos una fuente nacional. Cada una lleva un nivel que dice con qué respaldo figura.")}
+      <p>Por eso la lista es más larga que la de POWO: ${nPowoNativas != null ? `POWO da <b>${fmt(nPowoNativas)}</b> especies como nativas de Venezuela, y el explorador reúne <b>${fmt(total)}</b>` : `el explorador reúne <b>${fmt(total)}</b> especies`}. La diferencia son plantas introducidas o cultivadas y especies que documentan el Nuevo Catálogo, otras obras venezolanas o los herbarios, pero que POWO no registra en el país.</p>
+      ${diagramaRespaldo(respN)}
       <div class="table-wrap"><table class="data-table"><thead><tr><th>Nivel</th><th>Qué significa</th><th>Especies</th></tr></thead><tbody>
         ${Object.entries(RESPALDO_NIVELES).map(([n, d]) => `<tr><td><b>${n}. ${esc(d.label)}</b></td><td class="small">${esc(d.explica)}${n === "2" && docs ? ` Documentadas ${docs}.` : ""}</td><td>${respN[n] ? `<a href="#/especies?resp=${n}">${fmt(respN[n])}</a>` : "0"}</td></tr>`).join("")}
       </tbody></table></div>
-      <ul class="plain-list">
+      ${detalle(`<ul class="plain-list">
         <li><b>Un ejemplar de herbario es un registro.</b> Por eso el herbario y la bibliografía venezolana van en el mismo nivel: las obras se basan, a su vez, en ejemplares. Para el nivel 2, el herbario necesita al menos ${fmt(U.ejemplares ?? 2)} ejemplares, ${fmt(U.gps ?? 1)} con coordenadas válidas, de una especie que POWO da como nativa en un país vecino${vecinos ? `: ${esc(vecinos)}` : ""}.</li>
         <li><b>Sin corroborar no es lo mismo que ausente.</b> Las especies del nivel 3 cuentan en todos los totales del sitio, igual que las demás. La ficha avisa de que hay que corroborar su identificación, con el número de ejemplares, si tienen coordenadas y la distribución que da POWO.</li>
         <li><b>Control de las colecciones de herbario.</b> Una especie que solo aportan GBIF o PteridoPortal, y que ni el Catálogo ni otra fuente curada ni POWO registran en Venezuela, solo entra si POWO la da como nativa de Sudamérica o el Caribe. Si POWO la registra en Venezuela como introducida, entra siempre. Así se descartan ejemplares con una identificación o una etiqueta probablemente errónea (por ejemplo, helechos que POWO solo conoce en el Pacífico)${ex.especies ? `: hoy quedan fuera ${fmt(ex.especies)} especies${exCol ? ` (${exCol}; una especie puede venir de las dos)` : ""}. La lista, con el motivo de cada una, está en el repositorio (<code>${esc(ex.archivo || "")}</code>)` : ""}.</li>
         <li><b>El nivel resume; no sustituye a las fuentes.</b> Cada fuente sigue por separado en la ficha y en el mapa. El filtro «Respaldo de la presencia» del catálogo y del mapa permite ver o excluir cada nivel, y la descarga del catálogo incluye la columna <code>respaldo_presencia</code>.</li>
-      </ul>
+      </ul>`)}
     </section>`;
 }
 
@@ -233,9 +312,29 @@ function referenciasAgrupadas(M) {
   const otras = Object.keys(REFS).filter((k) => !usadas.has(k));
   const grupos = [...GRUPOS_REF, ...(otras.length ? [["Otras", otras]] : [])];
   return grupos.map(([titulo, ks]) => {
-    const items = ks.filter((k) => REFS[k]).map((k) => `<li>${esc(refFull(k, M))} <span class="muted">(${esc(REFS[k].corta)})</span></li>`);
+    const items = ks.filter((k) => REFS[k]).map((k) => `<li>${enlazar(refFull(k, M))} <span class="muted">(${esc(refIn(k))})</span></li>`);
     return items.length ? `<h3>${esc(titulo)}</h3><ul class="ref-list">${items.join("")}</ul>` : "";
   }).join("");
+}
+
+// Texto de una cita con sus direcciones (DOI, web) como enlaces.
+function enlazar(txt) {
+  return esc(txt).replace(/https?:\/\/[^\s<]+[^\s<.,;)]/g, (u) => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
+}
+
+// «Cómo leer una cita»: una referencia real de REFS, partida en sus elementos. Si la cita no tiene
+// la forma esperada (autores. año. título. revista vol(núm): páginas. doi) no se muestra.
+function comoLeerCita() {
+  const c = REFS.huber1988?.completa || "";
+  const m = /^(.+?\.) (\d{4})\. (.+?\.) (.+?) (\d+(?:\([^)]*\))?): ([\d-]+)\. (https:\/\/doi\.org\/\S+)$/.exec(c);
+  if (!m) return "";
+  const [, aut, anio, tit, rev, vol, pags, doi] = m;
+  const partes = [["c-aut", aut, "Autor o autores"], ["c-anio", anio + ".", "Año de publicación"], ["c-tit", tit, "Título de la obra"],
+    ["c-rev", rev, "Revista, con su abreviatura normalizada"], ["c-vol", `${vol}: ${pags}.`, "Volumen(número): páginas"], ["c-doi", doi, "Identificador permanente (DOI)"]];
+  return `<figure class="cita-anotada"><p>${partes.map(([k, t]) => `<span class="${k}">${esc(t)}</span>`).join(" ")}</p>
+    <figcaption>Cómo leer una cita, con una de las referencias del sitio. Las citas siguen el estilo de las revistas botánicas venezolanas (<i>Acta Botanica Venezuelica</i>, <i>Ernstia</i>):
+      <ul>${partes.map(([k, , l]) => `<li><span class="${k}">■</span> ${l}</li>`).join("")}</ul>
+      En el texto, la misma obra se cita como «${esc(refIn("huber1988"))}», y con la página si hace falta: «(${esc(refIn("huber1988"))}, p. 45)».</figcaption></figure>`;
 }
 
 // ---------------------------------------------------------------------------
@@ -312,4 +411,22 @@ function diagramaArea() {
     <text x="540" y="182" class="d-s">Sus registros por estado solo dan</text>
     <text x="540" y="200" class="d-s" fill="#9a3b2a">especies potenciales, si la altitud coincide</text>
   </svg><figcaption>A la izquierda, la zona analizada (línea discontinua) formada por piezas. A la derecha, la regla del estado completo.</figcaption></figure>`;
+}
+
+// Niveles de respaldo: una barra por nivel, proporcional al número de especies (respaldo.json).
+// Los niveles 3 y 4 (los que hay que corroborar) van en color cálido y con borde discontinuo.
+function diagramaRespaldo(respN) {
+  const niveles = Object.entries(RESPALDO_NIVELES);
+  const max = Math.max(1, ...niveles.map(([n]) => respN[n] || 0));
+  const h = 40, x0 = 350, w = 370;
+  const col = { 1: "#6f9a24", 2: "#97bd3d", 3: "#d9a21b", 4: "#c8553d" };
+  return `<figure class="diagrama"><svg viewBox="0 0 800 ${niveles.length * h + 16}" role="img" aria-label="Número de especies en cada nivel de respaldo de su presencia en Venezuela">
+    ${niveles.map(([n, d], i) => {
+      const y = 8 + i * h, v = respN[n] || 0, bw = v ? Math.max(3, (v / max) * w) : 0, duda = Number(n) >= 3;
+      return `<text x="${x0 - 12}" y="${y + 21}" text-anchor="end" class="d-t">${n}. ${esc(d.label)}</text>
+        <rect x="${x0}" y="${y + 6}" width="${w}" height="22" rx="3" fill="#f4f4f0"/>
+        ${bw ? `<rect x="${x0}" y="${y + 6}" width="${bw}" height="22" rx="3" fill="${col[n] || "#999"}"${duda ? ' stroke="#7a3b10" stroke-dasharray="4 3"' : ""}/>` : ""}
+        <text x="${x0 + bw + 8}" y="${y + 22}" class="d-tag" fill="#333">${fmt(v)}</text>`;
+    }).join("")}
+  </svg><figcaption>Número de especies en cada nivel. Del 1 al 2, la presencia está documentada; en los niveles 3 y 4 (en color cálido) hay que corroborarla, aunque esas especies también cuentan en los totales.</figcaption></figure>`;
 }

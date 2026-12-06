@@ -20,6 +20,11 @@ definición de cada regla (altitud_obras.cargar, build_explorador_data.load_prot
       python scripts/build_explorador_data.py --pasos evidencia
       Las filas que no cruzan (powo_id + nombre aceptado) se listan como aviso, no como error,
       igual que en el pipeline.
+  C4  Citas en el estilo botánico del proyecto (scripts/citas.py, revisar): REFS de config.js,
+      citas_obras.csv (y que obras.json lleve esas citas) y citas_protologos.csv; cada cita de
+      protologos_ubicacion.csv debe estar en citas_protologos.csv (scripts/citas_protologos.py).
+      El estilo se comprueba aquí; que los datos sean ciertos se comprobó contra la obra y queda
+      escrito en la columna de verificación de cada tabla.
 
 Uso: python scripts/verificar_curacion.py      (sale con código 1 si alguna comprobación falla)
 """
@@ -136,10 +141,63 @@ def c3_protologos() -> None:
                             + (f"; difieren ids {difieren[:10]}" if difieren else ""))
 
 
+def _refs_config() -> dict[str, str]:
+    """{clave: cita completa} de REFS en docs/explorador/js/config.js."""
+    import re
+    t = (ROOT / "docs" / "explorador" / "js" / "config.js").read_text(encoding="utf-8")
+    bloque = t.split("export const REFS = {", 1)[1].split("\n};", 1)[0]
+    return dict(re.findall(r'\n  (\w+): \{\n(?:    (?!completa).*\n)*?    completa: "([^\n]*)",\n', bloque + "\n"))
+
+
+def c4_citas() -> None:
+    print("\n== C4 Citas (estilo de scripts/citas.py)")
+    import citas
+    import citas_protologos
+
+    tabla = citas.abreviaturas()
+    def revisar(origen: str, cita: str) -> int:
+        problemas = citas.revisar(cita, tabla)
+        for p in problemas:
+            check(False, f"{origen}: {p} · «{cita[:90]}»")
+        return len(problemas)
+
+    refs = _refs_config()
+    n = sum(revisar(f"config.js REFS.{k}", c) for k, c in refs.items())
+    check(n == 0 and len(refs) > 10, f"config.js: {len(refs)} referencias de REFS en estilo botánico")
+
+    with (CUR / "citas_obras.csv").open("r", encoding="utf-8-sig", newline="") as f:
+        obras_csv = {r["id_obra"]: r for r in csv.DictReader(f)}
+    n = sum(revisar(f"citas_obras.csv {k}", r["cita_completa"]) for k, r in obras_csv.items())
+    check(n == 0, f"citas_obras.csv: {len(obras_csv)} obras en estilo botánico")
+    publicadas = json.loads((EXP / "obras.json").read_text(encoding="utf-8"))["obras"]
+    distintas = [o["id_obra"] for o in publicadas
+                 if o.get("id_obra") in obras_csv and o.get("cita_completa") != obras_csv[o["id_obra"]]["cita_completa"].strip()]
+    check(not distintas, "obras.json lleva la cita de citas_obras.csv"
+                         + (f"; difieren {distintas[:8]} (regenerar: build_explorador_data.py --pasos obras)" if distintas else ""))
+
+    try:
+        t = citas_protologos.tabla()
+    except SystemExit as e:
+        check(False, str(e))
+        return
+    filas = citas_protologos.cargar()
+    n = sum(revisar("citas_protologos.csv", r["cita"]) for r in filas)
+    check(n == 0, f"citas_protologos.csv: {len(filas)} citas en estilo botánico "
+                  f"({sum(r['estado'] == 'incompleta' for r in filas)} marcadas como incompletas)")
+    with (CUR / "protologos_ubicacion.csv").open("r", encoding="utf-8-sig", newline="") as f:
+        usadas = {r["cita"] for r in csv.DictReader(f)}
+    nuevas = {r["cita"] for r in filas}
+    sin_tabla = sorted(usadas - nuevas)
+    check(not sin_tabla, f"protologos_ubicacion.csv: sus {len(usadas)} citas están en citas_protologos.csv"
+                         + (f"; faltan o son la cita anterior: {[c[:60] for c in sin_tabla[:5]]} "
+                            "(añadirlas a la tabla y ejecutar scripts/citas_protologos.py)" if sin_tabla else ""))
+
+
 def main() -> int:
     c1_estructura()
     c2_altitud_obras()
     c3_protologos()
+    c4_citas()
     print()
     if fallos:
         print(f"{len(fallos)} comprobaciones fallidas.")

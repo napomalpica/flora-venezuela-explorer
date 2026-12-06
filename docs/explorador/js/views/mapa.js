@@ -2,7 +2,7 @@
 // Vista Mapa (inspirada en Global Forest Watch):
 //   carril de grupos | menú de capas/filtros | mapa | leyenda | panel de análisis
 // =============================================================================
-import { LAYERS, LAYER_GROUPS, BASEMAPS, DEFAULT_BASEMAP, STATES, CONS, CONS_ORDER, BIO_COLORS, EVIDENCE, PAGE_SIZE, WORK_KEYS, DEFAULT_EV_KEYS, CHOR_DEFAULT_KEYS, REGIONES_PAISAJE, RESPALDO_NIVELES, iucnDownloadDate, consLabel, consInk, csvCons, refName, refCite, refParen, REFS } from "../config.js";
+import { LAYERS, LAYER_GROUPS, BASEMAPS, DEFAULT_BASEMAP, STATES, CONS, CONS_ORDER, BIO_COLORS, EVIDENCE, PAGE_SIZE, WORK_KEYS, DEFAULT_EV_KEYS, CHOR_DEFAULT_KEYS, REGIONES_PAISAJE, RESPALDO_NIVELES, iucnDownloadDate, consLabel, consInk, csvCons, refName, refCite, refParen, refIn, citaEnTexto, REFS } from "../config.js";
 import { DB, loadJSON, getEvidence, getGpsPoints, getEcoFlora, getObras, getRespaldo, applyFilters, facetPools, FILTER_DEFAULTS, filtersActive, norm, multi, toggleValue, matchOne, taxonHref } from "../store.js";
 import { resolveArea, countEvidence, evidenceDef, matchEvidence, orderedKeys, presenceClass } from "../evidence.js";
 import { setQuery } from "../nav.js";
@@ -693,7 +693,7 @@ function ecoInfo(name) {
 function formacionLines(name, { altitud = true } = {}) {
   const lines = [];
   const pag = (p) => `${/[–,-]/.test(p) ? "pp." : "p."} ${p}`;
-  const paren = (cita, p) => `(${cita.replace(/\s*\((.*)\)$/, ", $1")}, ${pag(p)})`;   // «(Huber & Oliveira-Miranda, 2010, p. 49)»
+  const paren = (cita, p) => `(${citaEnTexto(cita)}, ${pag(p)})`;   // «(Huber & Oliveira-Miranda 2010, p. 49)»
   const e = ecoInfo(name);
   if (!e) return ["Esta zona del mapa no es una formación vegetal natural, así que no tiene categoría de riesgo."];
   if (e.name !== name) lines.push(`<span class="muted">En el libro forma parte de «${esc(e.name)}».</span>`);
@@ -782,7 +782,7 @@ function renderPanel() {
   const isCustom = S.area.type === "custom";
   const perfil = S.tab === "resumen" && S.perfil
     ? perfilHTML(S.perfil, { nombre: formacionDeZona(S.area) || S.area.name, formacion: !!formacionDeZona(S.area), ecoInfo, especies: sel.map((id) => DB.byId.get(id)).filter(Boolean) }) : "";
-  body.innerHTML = (perfil ? widget("Paisaje, vegetación y flora", perfil, { info: "Descripción generada a partir de los datos: superficies exactas de las unidades de paisaje y de las formaciones vegetales (Huber & Oliveira-Miranda, 2010), franjas de altitud de 200 m del modelo de elevación, categoría de riesgo de cada formación (Libro Rojo de los Ecosistemas Terrestres de Venezuela) y especies del área con las fuentes marcadas." }) : "")
+  body.innerHTML = (perfil ? widget("Paisaje, vegetación y flora", perfil, { info: "Descripción generada a partir de los datos: superficies exactas de las unidades de paisaje y de las formaciones vegetales (" + refIn("ecosistemas") + "), franjas de altitud de 200 m del modelo de elevación, categoría de riesgo de cada formación (Libro Rojo de los Ecosistemas Terrestres de Venezuela) y especies del área con las fuentes marcadas." }) : "")
     + (isCustom && S.tab === "resumen" ? AN.kpiNarrative() : "")
     + evidenceWidget(ev, base.length, sel.length, base)
     + (S.tab === "resumen" ? (isCustom ? AN.reportWidgets() : "") + summaryWidgets(scoped(sel), base) : speciesList(sel));

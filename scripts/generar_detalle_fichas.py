@@ -5,13 +5,13 @@ de forma 100 % verificable (sin inventar datos) y vectorizada con Shapely 2:
   1. Cruza las ~192.000 localidades GPS reales (docs/data/ocurrencias_gps.json) con:
      - data-fuentes/gis/Altura_UP_estados.geojson -> Unidades de Paisaje y Estados confirmados por GPS.
      - docs/data/ecosistemas_lre2010.geojson o Altura_ecosistemas_estados_web.geojson
-       -> Ecosistemas del Libro Rojo de los Ecosistemas Terrestres (Rodríguez et al., 2010)
+       -> Ecosistemas del Libro Rojo de los Ecosistemas Terrestres (Rodríguez et al. 2010)
           confirmados por GPS (ecos_gps).
   2. Construye un modelo de compatibilidad (estado + franja altitudinal de 200 m -> ecosistemas)
      para estimar los ecosistemas potenciales (ecos_est) de las especies que aún no cuentan
      con coordenadas GPS georreferenciadas sobre la capa de Rodríguez et al. (2010).
   3. Extrae distribución y cotas altitudinales por fuente (GBIF tabulado, PteridoPortal
-     y Nuevo Catálogo de Hokche et al., 2008).
+     y Nuevo Catálogo de Hokche et al. 2008).
   4. Vincula todas las citas de los Catálogos Regionales (docs/data/regionales_index.json
      y docs/data/regionales/<id_obra>.json) con referencia bibliográfica completa.
 """
@@ -540,7 +540,7 @@ def main():
     ])
     state_band_ecos, state_only_ecos, eco_cat_lookup = build_state_band_eco_index(eco_gj)
 
-    # 2) Cruce espacial vectorizado GPS -> Unidades de Paisaje, Estados y Ecosistemas (Rodríguez et al., 2010)
+    # 2) Cruce espacial vectorizado GPS -> Unidades de Paisaje, Estados y Ecosistemas (Rodríguez et al. 2010)
     if GPS_JSON.exists():
         with GPS_JSON.open("r", encoding="utf-8") as f:
             gps_payload = json.load(f)
@@ -589,7 +589,7 @@ def main():
                         if ename:
                             if ename not in coord_to_eco[coord] or (ecat and not coord_to_eco[coord][ename]):
                                 coord_to_eco[coord][ename] = ecat
-                log(f"      -> Ecosistemas (Rodríguez et al., 2010) listos en {time.time() - t_ec:.1f}s ({len(coord_to_eco):,} coord. asignadas)")
+                log(f"      -> Ecosistemas (Rodríguez et al. 2010) listos en {time.time() - t_ec:.1f}s ({len(coord_to_eco):,} coord. asignadas)")
         elif not HAS_SHAPELY:
             log("   [AVISO] Instala shapely (`pip install shapely`) para cruzar GPS con Unidades de Paisaje y Ecosistemas.")
 
@@ -821,7 +821,7 @@ def main():
     log(f"\nListo -> {OUT_JSON} ({size_mb:.2f} MB) en {time.time() - t0:.1f}s")
     log(f"   Especies enriquecidas: {payload['meta']['total_species_enriched']:,}")
     log(f"   Con Unidades de Paisaje GPS: {payload['meta']['with_ups_gps']:,}")
-    log(f"   Con Ecosistemas GPS (Rodríguez et al., 2010): {payload['meta']['with_ecos_gps']:,}")
+    log(f"   Con Ecosistemas GPS (Rodríguez et al. 2010): {payload['meta']['with_ecos_gps']:,}")
     log(f"   Con Ecosistemas estimados (estado/altitud): {payload['meta']['with_ecos_est']:,}")
     log(f"   Con citas en Catálogos Regionales: {payload['meta']['with_regionales']:,}")
 

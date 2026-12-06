@@ -651,6 +651,34 @@ abbr.hib { text-decoration: underline dotted; text-underline-offset: 2px; cursor
 .plain-list li { margin-bottom: 6px; }
 .prose-page section h3 { font-size: 15px; margin-top: 14px; }
 
+/* «Fuentes y método»: lo esencial arriba, el detalle técnico plegado */
+.en-pocas { background: #f4f8ea; border-left: 3px solid var(--green-d); padding: 8px 12px; border-radius: 0 6px 6px 0; color: var(--ink); }
+.prose-page .method { margin: 10px 0 4px; }
+.prose-page .method summary { font-size: 13px; padding: 4px 0; }
+.prose-page .method[open] { border-top: 1px dashed var(--line); padding-top: 4px; }
+.claves-list { padding-left: 22px; margin: 6px 0 8px; }
+.claves-list li { margin-bottom: 8px; }
+.toc-grupos { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+.toc-grupos > div { display: flex; flex-direction: column; gap: 5px; align-items: flex-start; }
+.toc-grupos span { font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.glosario { display: grid; grid-template-columns: minmax(150px, 220px) 1fr; gap: 6px 16px; margin: 8px 0 0; max-width: 900px; }
+.glosario dt { font-weight: 500; }
+.glosario dd { margin: 0; color: var(--ink-2); }
+.cita-bloque { font-size: 14px; background: #f7f7f3; border: 1px solid var(--line); border-radius: 6px; padding: 10px 14px; }
+.cita-anotada { margin: 8px 0 14px; max-width: 820px; }
+.cita-anotada > p { font-size: 14px; line-height: 1.9; background: #f7f7f3; border: 1px solid var(--line); border-radius: 6px; padding: 10px 14px; margin: 0; }
+.cita-anotada > p span { border-bottom: 3px solid; padding-bottom: 1px; }
+.cita-anotada figcaption { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+.cita-anotada figcaption ul { list-style: none; padding: 0; margin: 4px 0; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.cita-anotada .c-aut { border-color: #6f9a24; } .cita-anotada li .c-aut { color: #6f9a24; }
+.cita-anotada .c-anio { border-color: #2f6fb5; } .cita-anotada li .c-anio { color: #2f6fb5; }
+.cita-anotada .c-tit { border-color: #d9a21b; } .cita-anotada li .c-tit { color: #d9a21b; }
+.cita-anotada .c-rev { border-color: #c8553d; } .cita-anotada li .c-rev { color: #c8553d; }
+.cita-anotada .c-vol { border-color: #7a5aa6; } .cita-anotada li .c-vol { color: #7a5aa6; }
+.cita-anotada .c-doi { border-color: #888; } .cita-anotada li .c-doi { color: #888; }
+.cita-anotada li span { border: 0; }
+@media (max-width: 640px) { .glosario { grid-template-columns: 1fr; } .glosario dd { margin-bottom: 6px; } }
+
 /* Filtro por fuente (barras con casillas): nombre en una línea completa, barra y cifra debajo */
 .bars.checks li { grid-template-columns: 1fr auto; row-gap: 4px; align-items: start; padding: 7px 6px; }
 .bars.checks .bar-label { grid-column: 1 / -1; display: block; line-height: 1.35; }

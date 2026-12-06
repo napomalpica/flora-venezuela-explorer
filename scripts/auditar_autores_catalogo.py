@@ -2,7 +2,7 @@
 """
 auditar_autores_catalogo.py
 ===========================
-Cotejo del autor de cada nombre del Nuevo Catálogo (Hokche et al., 2008), tal como lo imprime
+Cotejo del autor de cada nombre del Nuevo Catálogo (Hokche et al. 2008), tal como lo imprime
 el libro (data-curacion/catalogo_2008_autores.csv, leído del PDF con scripts/leer_catalogo_pdf.py),
 con el autor del mismo nombre en la WCVP (data-wcvp/wcvp*.zip).
 
@@ -185,7 +185,7 @@ def main():
                    "autor_parcial": 3, "difiere_basionimo": 4, "nombre_sin_wcvp": 5, "misma_persona": 6}
     filas.sort(key=lambda x: (orden_clase[x["clase"]], x["familia"], x["nombre"]))
     with OUT.open("w", encoding="utf-8", newline="") as f:
-        f.write(f"# Autor del Nuevo Catálogo (Hokche et al., 2008; data-curacion/catalogo_2008_autores.csv) frente al "
+        f.write(f"# Autor del Nuevo Catálogo (Hokche et al. 2008; data-curacion/catalogo_2008_autores.csv) frente al "
                 f"de la WCVP ({zname}). Generado por scripts/auditar_autores_catalogo.py; no cambia ningún dato. "
                 f"Resumen: {', '.join(f'{k} {v}' for k, v in sorted(cuenta.items()))}. "
                 f"Se omiten «igual» y «sin_autor». decision / nota_autor: del autor del proyecto (se conservan al regenerar).\n")

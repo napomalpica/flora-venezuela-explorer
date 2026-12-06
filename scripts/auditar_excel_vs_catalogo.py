@@ -5,10 +5,10 @@ auditar_excel_vs_catalogo.py
 Cotejo, FILA A FILA, del Excel base (transcripción manual hecha por el autor entre 2015 y
 2020) con sus dos fuentes impresas, que son las que mandan:
 
-  - Nuevo Catálogo de la Flora Vascular de Venezuela (Hokche, Berry & Huber, 2008):
+  - Nuevo Catálogo de la Flora Vascular de Venezuela (Hokche, Berry & Huber 2008):
     columnas Especie, Estados, Altitud min/max y Endemica. Se lee el PDF con
     scripts/leer_catalogo_pdf.py (dicotiledóneas y monocotiledóneas, igual que el Excel).
-  - Libro Rojo de la Flora Venezolana, 2.ª ed. (Huérfano et al., 2020), lista roja
+  - Libro Rojo de la Flora Venezolana, 2.ª ed. (Huérfano et al. 2020), lista roja
     publicada (pp. 81-127) transcrita en data-curacion/libro_rojo_2020_lista_roja.csv:
     columnas EX, ER, CR, EN, VU, NT y Endemica LR.
 
@@ -54,8 +54,8 @@ CUR = ROOT / "data-curacion"
 OUT = CUR / "revision_excel_vs_catalogo.csv"
 EXCEL = ROOT / "data-fuentes" / "Base de datos, Plantas vasculares VE.xlsx"
 LISTA_LR = CUR / "libro_rojo_2020_lista_roja.csv"
-CAT = "Hokche et al., 2008"
-LR = "Huérfano et al., 2020"
+CAT = "Hokche et al. 2008"
+LR = "Huérfano et al. 2020"
 SIGLAS = set("AM AN AP AR BA BO CA CO DA DE DF FA GU LA ME MI MO NE PO SU TA TR YA ZU".split())
 COLS_LR = ["EX", "ER", "CR", "EN", "VU", "NT"]
 AMENAZA = {"EX": 1, "EW": 2, "ER": 3, "CR": 4, "EN": 5, "VU": 6, "NT": 7, "LC": 8, "DD": 9}

@@ -1940,7 +1940,7 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
         _aplicar_registro(rec, res, res["acc_id"], res["acc"], crear_si_falta=True)
         if res.get("desempate") and res["acc_id"] in validas_por_acc_id:
             d = res["desempate"]
-            nota = (f"Homónimo resuelto por el autor: el Nuevo Catálogo (Hokche et al., 2008, p. {pag_cat}) cita "
+            nota = (f"Homónimo resuelto por el autor: el Nuevo Catálogo (Hokche et al. 2008, p. {pag_cat}) cita "
                     f"«{orig_name} {d['autor_fuente']}», que en la WCVP es {'el nombre aceptado' if d['estatus_wcvp_elegido'] == 'Accepted' else 'sinónimo'} "
                     f"de esta especie. La WCVP usa el mismo nombre, con otro autor ({d['autor_wcvp_sin_desempate'] or 'sin autor'}), "
                     f"para {d['especie_sin_desempate'] or 'otro taxón'}; sin el autor, la entrada del Catálogo se habría unido a esa especie.")
@@ -2298,7 +2298,7 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
         # (decisión del autor, 2026-12-01).
         if (bio_status == 2 and x["marcado_cultivada"] and not x["marcado_introducida"]
                 and backbone.introducida_en.get(acc_id) == {"VNA"}):
-            notas_list.append("Estatus: el Nuevo Catálogo (Hokche et al., 2008) la da como cultivada; POWO/WCVP la "
+            notas_list.append("Estatus: el Nuevo Catálogo (Hokche et al. 2008) la da como cultivada; POWO/WCVP la "
                               "registra como introducida (naturalizada) en las Antillas Venezolanas. Siguiendo a POWO, "
                               "figura como Introducida / Naturalizada.")
             notas_cultivada_vna += 1

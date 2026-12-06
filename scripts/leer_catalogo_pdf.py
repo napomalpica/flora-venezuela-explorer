@@ -3,7 +3,7 @@
 leer_catalogo_pdf.py
 ====================
 Lector ESTRUCTURAL del PDF del Nuevo Catálogo de la Flora Vascular de Venezuela
-(Hokche, Berry & Huber, 2008). Usa la maquetación del libro, no heurísticas de texto:
+(Hokche, Berry & Huber 2008). Usa la maquetación del libro, no heurísticas de texto:
 
   - Página a dos columnas de texto más un margen izquierdo con los encabezados de
     familia («FAMILIA / Revisada por…», «Sinónimos y nombres excluidos», «Referencias
@@ -331,7 +331,7 @@ def escribir_endemicas(E, path):
     import csv
     filas = sorted({(e["nombre"], e["familia"], e["pagina"]) for e in E if e["endemica"]})
     with open(path, "w", encoding="utf-8", newline="") as f:
-        f.write("# Entradas que el Nuevo Catálogo (Hokche et al., 2008) da como «Endémica», leídas del PDF "
+        f.write("# Entradas que el Nuevo Catálogo (Hokche et al. 2008) da como «Endémica», leídas del PDF "
                 "con scripts/leer_catalogo_pdf.py. pagina = página impresa.\n")
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["nombre", "familia", "pagina"])
@@ -347,7 +347,7 @@ def escribir_autores(E, path):
     import csv
     filas = sorted({(e["nombre"], e["autor"], e["publicacion"], e["familia"], e["pagina"]) for e in E})
     with open(path, "w", encoding="utf-8", newline="") as f:
-        f.write("# Autor y publicación de cada entrada aceptada del Nuevo Catálogo (Hokche et al., 2008), "
+        f.write("# Autor y publicación de cada entrada aceptada del Nuevo Catálogo (Hokche et al. 2008), "
                 "leídos del PDF con scripts/leer_catalogo_pdf.py, tal como los imprime el libro (sin corregir). "
                 "autor vacío = autónimo o entrada que no sigue la forma «Nombre Autor, Publicación. Año». "
                 "pagina = página impresa. El PDF disponible cubre dicotiledóneas y monocotiledóneas (pp. 185–830).\n")
@@ -400,7 +400,7 @@ def escribir_generos(E, X, path, cuota=0.8, familias_reales=None):
             if n / sum(c.values()) >= cuota:
                 filas.append((gen, fam, n, sum(c.values()), "aceptadas" if fuente is E else "excluidas"))
     with open(path, "w", encoding="utf-8", newline="") as f:
-        f.write("# Familia de cada género según el Nuevo Catálogo (Hokche et al., 2008), leída del PDF con "
+        f.write("# Familia de cada género según el Nuevo Catálogo (Hokche et al. 2008), leída del PDF con "
                 "scripts/leer_catalogo_pdf.py (familia mayoritaria >= 80 % de las entradas; erratas del encabezado normalizadas).\n")
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["genero", "familia", "entradas_familia", "entradas_genero", "base"])

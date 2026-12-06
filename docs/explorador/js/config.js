@@ -13,7 +13,9 @@ export const PORTAL = (typeof window !== "undefined" && window.FLORA_PORTAL_DATA
 
 // ---------------------------------------------------------------------------
 // Referencias bibliográficas de las fuentes principales. Es la ÚNICA fuente de
-// verdad para nombrarlas y citarlas en la interfaz (estilo APA):
+// verdad para nombrarlas y citarlas en la interfaz. Estilo botánico (el de Acta Bot.
+// Venez. y Ernstia; decisión del autor, 2026-12-06), definido en scripts/citas.py:
+//   «Apellido, I., I. Apellido & I. Apellido. Año. Título. Abrev. Revista Vol(núm): pp.»
 //   nombre   : nombre correcto de la obra o base de datos
 //   sigla    : sigla habitual (opcional), «WCVP»
 //   corta    : cita narrativa, «Hokche et al. (2008)»
@@ -27,106 +29,106 @@ export const REFS = {
   catalogo: {
     nombre: "Nuevo Catálogo de la Flora Vascular de Venezuela",
     corta: "Hokche et al. (2008)",
-    completa: "Hokche, O., Berry, P. E., & Huber, O. (Eds.). (2008). Nuevo Catálogo de la Flora Vascular de Venezuela. Fundación Instituto Botánico de Venezuela Dr. Tobías Lasser, Caracas. 859 pp.",
+    completa: "Hokche, O., P. E. Berry & O. Huber (eds.). 2008. Nuevo catálogo de la flora vascular de Venezuela. Fundación Instituto Botánico de Venezuela Dr. Tobías Lasser, Caracas. 859 pp.",
   },
-  // WCVP: se citan por separado el artículo metodológico (Govaerts et al., 2021) y la
-  // base de datos de Kew (Govaerts, 2026; DOI 10.34885/egs6-cp24, verificado por el autor).
+  // WCVP: se citan por separado el artículo metodológico (Govaerts et al. 2021) y la
+  // base de datos de Kew (Govaerts 2026; DOI 10.34885/egs6-cp24, verificado por el autor).
   wcvp: {
     nombre: "World Checklist of Vascular Plants", sigla: "WCVP",
     corta: "Govaerts et al. (2021)",
-    completa: "Govaerts, R., Nic Lughadha, E., Black, N., Turner, R., & Paton, A. (2021). The World Checklist of Vascular Plants, a continuously updated resource for exploring global plant diversity. Scientific Data, 8, 215. https://doi.org/10.1038/s41597-021-00997-6",
+    completa: "Govaerts, R., E. Nic Lughadha, N. Black, R. Turner & A. Paton. 2021. The World Checklist of Vascular Plants, a continuously updated resource for exploring global plant diversity. Sci. Data 8: 215. https://doi.org/10.1038/s41597-021-00997-6",
   },
   wcvpDatos: {
     nombre: "WCVP: World Checklist of Vascular Plants (base de datos)",
     corta: "Govaerts (2026)",
-    completa: "Govaerts, R. (ed.) (2026). WCVP: World Checklist of Vascular Plants. Royal Botanic Gardens, Kew. https://doi.org/10.34885/egs6-cp24",
+    completa: "Govaerts, R. (ed.). 2026. WCVP: World Checklist of Vascular Plants. Royal Botanic Gardens, Kew. https://doi.org/10.34885/egs6-cp24",
   },
   powo: {
     nombre: "Plants of the World Online", sigla: "POWO",
     corta: "POWO (2026)",
-    completa: "POWO. (2026). Plants of the World Online. Facilitated by the Royal Botanic Gardens, Kew. https://powo.science.kew.org/",
+    completa: "POWO. 2026. Plants of the World Online. Facilitated by the Royal Botanic Gardens, Kew. https://powo.science.kew.org/",
   },
   gbif: {
     nombre: "Global Biodiversity Information Facility", sigla: "GBIF",
     corta: "GBIF.org (2026)",
     // DOI verificado en la API de GBIF: corresponde a la descarga 0007594-261118162104854 (22-11-2026)
-    completa: "GBIF.org. (2026). GBIF Occurrence Download (especímenes de herbario de Venezuela). https://doi.org/10.15468/dl.ap459n",
+    completa: "GBIF.org. 2026. GBIF Occurrence Download, 22 de noviembre de 2026 (especímenes de herbario de Venezuela). https://doi.org/10.15468/dl.ap459n",
   },
   pterido: {
     nombre: "PteridoPortal",
     corta: "PteridoPortal (2026)",
-    completa: "PteridoPortal. (2026). Pteridological Collections Consortium: Occurrence dataset for Venezuela. Symbiota. https://pteridoportal.org/portal (consultado el 23 de noviembre de 2026).",
+    completa: "PteridoPortal. 2026. Pteridological Collections Consortium: occurrence dataset for Venezuela. Symbiota. https://pteridoportal.org/portal (consultado: 23 de noviembre de 2026).",
   },
   pteridoArticulo: {
     nombre: "The PteridoPortal (artículo descriptivo del portal)",
     corta: "Rothfels et al. (2025)",
-    completa: "Rothfels, C. J., Lee, J., Sundue, M. A., et al. (2025). The PteridoPortal: A publicly accessible collection of over three million records of extant and extinct pteridophytes. Applications in Plant Sciences, 13(2), e70003. https://doi.org/10.1002/aps3.70003",
+    completa: "Rothfels, C. J., J. Lee, M. A. Sundue et al. 2025. The PteridoPortal: a publicly accessible collection of over three million records of extant and extinct pteridophytes. Appl. Plant Sci. 13(2): e70003. https://doi.org/10.1002/aps3.70003",
   },
   libroRojo: {
     nombre: "Libro Rojo de la Flora Venezolana, 2.ª edición",
     corta: "Huérfano et al. (2020)",
-    completa: "Huérfano, A., Fedón, I., & Mostacero, J. (Eds.). (2020). Libro Rojo de la Flora Venezolana (2.ª ed.). Instituto Experimental Jardín Botánico Dr. Tobías Lasser, Universidad Central de Venezuela, Caracas. ISBN: 978-980-18-1409-2.",
+    completa: "Huérfano, A., I. Fedón & J. Mostacero (eds.). 2020. Libro rojo de la flora venezolana. Segunda edición. Instituto Experimental Jardín Botánico, Universidad Central de Venezuela, Caracas. Publicación electrónica. ISBN 978-980-18-1409-2.",
   },
   libroRojo2003: {
     nombre: "Libro Rojo de la Flora Venezolana, 1.ª edición",
     corta: "Llamozas et al. (2003)",
-    completa: "Llamozas, S., Duno de Stefano, R., Meier, W., Riina, R., Stauffer, F., Aymard, G., Huber, O., & Ortiz, R. (2003). Libro Rojo de la Flora Venezolana. Provita, Fundación Polar y Fundación Instituto Botánico de Venezuela Dr. Tobías Lasser, Caracas. ISBN: 980-6355-03-2.",
+    completa: "Llamozas, S., R. Duno de Stefano, W. Meier, R. Riina, F. Stauffer, G. Aymard, O. Huber & R. Ortiz. 2003. Libro rojo de la flora venezolana. Provita, Fundación Polar y Fundación Instituto Botánico de Venezuela Dr. Tobías Lasser, Caracas. ISBN 980-6355-03-2.",
   },
   iucn: {
     nombre: "Lista Roja de Especies Amenazadas de la UICN",
     corta: "UICN (2026)",
     // «Version 2026-1» indicada por el autor del proyecto; la fecha de descarga sale de flora.json
-    completa: "IUCN. (2026). The IUCN Red List of Threatened Species. Version 2026-1. https://www.iucnredlist.org (datos descargados el {iucn_fecha}).",
+    completa: "IUCN. 2026. The IUCN Red List of Threatened Species. Version 2026-1. https://www.iucnredlist.org (datos descargados: {iucn_fecha}).",
   },
   arbolesEndemicos: {
     nombre: "Lista roja de los árboles endémicos de Venezuela",
     corta: "Provita & BGCI (2022)",
-    completa: "Provita & Botanic Gardens Conservation International (BGCI). (2022). Lista roja de los árboles endémicos de Venezuela (versión 1.17) [Checklist dataset]. Provita. https://doi.org/10.15468/vfkuxf (consultado a través de GBIF.org; licencia CC BY 4.0).",
+    completa: "Provita & Botanic Gardens Conservation International (BGCI). 2022. Lista roja de los árboles endémicos de Venezuela (versión 1.17). Checklist dataset. Provita. https://doi.org/10.15468/vfkuxf (consultado en GBIF.org; licencia CC BY 4.0).",
   },
   ecosistemas: {
     nombre: "Ambientes terrestres (Libro Rojo de los Ecosistemas Terrestres de Venezuela)",
     corta: "Huber & Oliveira-Miranda (2010)",
-    completa: "Huber, O., & Oliveira-Miranda, M. A. (2010). Ambientes terrestres. En J. P. Rodríguez, F. Rojas-Suárez & D. Giraldo Hernández (Eds.), Libro Rojo de los Ecosistemas Terrestres de Venezuela (pp. 29–89). Provita, Shell Venezuela y Lenovo (Venezuela), Caracas.",
+    completa: "Huber, O. & M. A. Oliveira-Miranda. 2010. Ambientes terrestres. Pp. 29-89. En: J. P. Rodríguez, F. Rojas-Suárez & D. Giraldo Hernández (eds.), Libro rojo de los ecosistemas terrestres de Venezuela. Provita, Shell Venezuela y Lenovo (Venezuela), Caracas.",
   },
   ecoFichas: {
     nombre: "Fichas de las formaciones vegetales (Libro Rojo de los Ecosistemas Terrestres de Venezuela)",
     corta: "Oliveira-Miranda et al. (2010)",
-    completa: "Oliveira-Miranda, M. A., Huber, O., Rodríguez, J. P., Rojas-Suárez, F., De Oliveira-Miranda, R., Hernández-Montilla, M., & Zambrano-Martínez, S. (2010). Riesgo de eliminación de los ecosistemas terrestres de Venezuela. En J. P. Rodríguez, F. Rojas-Suárez & D. Giraldo Hernández (Eds.), Libro Rojo de los Ecosistemas Terrestres de Venezuela (pp. 109–235). Provita, Shell Venezuela y Lenovo (Venezuela), Caracas.",
+    completa: "Oliveira-Miranda, M. A., O. Huber, J. P. Rodríguez, F. Rojas-Suárez, R. De Oliveira-Miranda, M. Hernández-Montilla & S. Zambrano-Martínez. 2010. Riesgo de eliminación de los ecosistemas terrestres de Venezuela. Pp. 109-235. En: J. P. Rodríguez, F. Rojas-Suárez & D. Giraldo Hernández (eds.), Libro rojo de los ecosistemas terrestres de Venezuela. Provita, Shell Venezuela y Lenovo (Venezuela), Caracas.",
   },
   tdwg: {
     nombre: "World Geographical Scheme for Recording Plant Distributions (TDWG)",
     corta: "Brummitt (2001)",
-    completa: "Brummitt, R. K. (2001). World Geographical Scheme for Recording Plant Distributions (2.ª ed.). Hunt Institute for Botanical Documentation, Pittsburgh.",
+    completa: "Brummitt, R. K. 2001. World geographical scheme for recording plant distributions. 2.ª ed. Hunt Institute for Botanical Documentation, Pittsburgh.",
   },
   huber1988: {
     nombre: "Vegetación y flora de Pantepui, Región Guayana",
     corta: "Huber (1988)",
-    completa: "Huber, O. (1988). Vegetación y flora de Pantepui, Región Guayana. Acta Botanica Brasilica, 1(2, supl.), 41–52.",
+    completa: "Huber, O. 1988. Vegetación y flora de Pantepui, Región Guayana. Acta Bot. Brasil. 1(2, supl.): 41-52. https://doi.org/10.1590/S0102-33061987000300005",
   },
   libroRojoEco: {
     nombre: "Libro Rojo de los Ecosistemas Terrestres de Venezuela",
     corta: "Rodríguez et al. (2010)",
-    completa: "Rodríguez, J. P., Rojas-Suárez, F., & Giraldo Hernández, D. (Eds.). (2010). Libro Rojo de los Ecosistemas Terrestres de Venezuela. Provita, Shell Venezuela y Lenovo (Venezuela), Caracas. 324 pp.",
+    completa: "Rodríguez, J. P., F. Rojas-Suárez & D. Giraldo Hernández (eds.). 2010. Libro rojo de los ecosistemas terrestres de Venezuela. Provita, Shell Venezuela y Lenovo (Venezuela), Caracas. 324 pp. ISBN 978-980-6774-05-6.",
   },
   srtm: {
     nombre: "Modelo digital de elevación SRTM (1″)",
     corta: "USGS (2014)",
-    completa: "U.S. Geological Survey (USGS). (2014). Modelo digital de elevación de Venezuela de la misión de topografía por radar del transbordador espacial (Shuttle Radar Topography Mission, SRTM), febrero de 2000, resolución de 1 arcosegundo (≈30 m). Centro de Observación y Ciencia de los Recursos Terrestres (EROS), USGS: https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-shuttle-radar-topography-mission-srtm-1-arc. Distribuido por el Geoportal de Provita (capa ModelodeElevacion_SRTM_interp_WGS84), con las áreas sin dato del radar rellenadas por interpolación (gdal_fillnodata.py -md 200).",
+    completa: "U.S. Geological Survey (USGS). 2014. Modelo digital de elevación de Venezuela de la misión de topografía por radar del transbordador espacial (Shuttle Radar Topography Mission, SRTM), febrero de 2000, resolución de 1 arcosegundo (≈30 m). Centro de Observación y Ciencia de los Recursos Terrestres (EROS), USGS: https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-shuttle-radar-topography-mission-srtm-1-arc. Distribuido por el Geoportal de Provita (capa ModelodeElevacion_SRTM_interp_WGS84), con las áreas sin dato del radar rellenadas por interpolación (gdal_fillnodata.py -md 200).",
   },
   provitaEstados: {
     nombre: "Límites estatales y modelo digital de elevación",
     corta: "Geoportal de Provita",
-    completa: "Provita. (s. f.). Geoportal de Provita: límites estatales de Venezuela y modelo digital de elevación (capa combinada Altura_UP_estados). Año de publicación no indicado en los metadatos disponibles.",
+    completa: "Provita. s. f. Geoportal de Provita: límites estatales de Venezuela y modelo digital de elevación (capa combinada Altura_UP_estados). Año de publicación no indicado en los metadatos disponibles.",
   },
   provitaANP: {
     nombre: "Áreas naturales protegidas",
     corta: "Provita (2017)",
-    completa: "Provita. (2017). Áreas naturales protegidas de Venezuela (capa ANP). Geoportal de Provita.",
+    completa: "Provita. 2017. Áreas naturales protegidas de Venezuela (capa ANP). Geoportal de Provita.",
   },
   provitaCuencas: {
     nombre: "Cuencas hidrográficas",
     corta: "Geoportal de Provita (s. f.)",
-    completa: "Provita. (s. f.). Cuencas hidrográficas de Venezuela (capa 241115_Cuencas_hidrograficas_WGS84). Geoportal de Provita. Año de publicación no indicado en los metadatos disponibles.",
+    completa: "Provita. s. f. Cuencas hidrográficas de Venezuela (capa 241115_Cuencas_hidrograficas_WGS84). Geoportal de Provita. Año de publicación no indicado en los metadatos disponibles.",
   },
 };
 
@@ -146,14 +148,16 @@ export function iucnDownloadDate(meta = {}) {
   return `${Number(m[3])} de ${mes} de ${m[1]}`;
 }
 
-// Formas de cita (APA) derivadas de REFS:
+// Formas de cita en el texto (estilo botánico: sin coma entre autor y año) derivadas de REFS:
 //   refCite("catalogo")  → «Hokche et al. (2008)»               (narrativa)
-//   refParen("catalogo") → «(Hokche et al., 2008)»              (entre paréntesis)
-//   refName("catalogo")  → «Nuevo Catálogo de la Flora Vascular de Venezuela (Hokche et al., 2008)»
-//   refName("wcvp")      → «World Checklist of Vascular Plants (WCVP; Govaerts et al., 2021)»
-//   refIn("catalogo")    → «Hokche et al., 2008»                (para «(…, p. 82)»)
+//   refParen("catalogo") → «(Hokche et al. 2008)»               (entre paréntesis)
+//   refName("catalogo")  → «Nuevo Catálogo de la Flora Vascular de Venezuela (Hokche et al. 2008)»
+//   refName("wcvp")      → «World Checklist of Vascular Plants (WCVP; Govaerts et al. 2021)»
+//   refIn("catalogo")    → «Hokche et al. 2008»                 (para «(…, p. 82)»)
+// citaEnTexto convierte cualquier cita narrativa («Lárez et al. (2011)») a la forma entre paréntesis.
+export const citaEnTexto = (cita) => (cita || "").replace(/\s*\((.*)\)$/, " $1");
 export const refCite = (key) => REFS[key]?.corta || "";
-export const refIn = (key) => refCite(key).replace(/\s*\((.*)\)$/, ", $1");
+export const refIn = (key) => citaEnTexto(refCite(key));
 export const refParen = (key) => `(${refIn(key)})`;
 export const refName = (key) => {
   const r = REFS[key];
@@ -162,6 +166,23 @@ export const refName = (key) => {
   return r ? `${r.nombre} (${sigla}${cita})` : "";
 };
 export const refNamed = refName;   // compatibilidad
+
+// Cita del propio explorador: los mismos datos que CITATION.cff (autor, año de publicación,
+// título y repositorio), en el estilo botánico del proyecto. La ficha de especie y «Fuentes y
+// método» la toman de aquí; con la fecha de consulta, porque los datos se actualizan.
+export const PROYECTO = {
+  autores: "Malpica, N. H.",
+  anio: "2026",
+  titulo: "Flora vascular de Venezuela: explorador botánico y geoespacial",
+  repositorio: "https://github.com/napomalpica/flora-venezuela-explorer",
+};
+export const fechaConsulta = (d = new Date()) => d.toLocaleDateString("es-VE", { day: "numeric", month: "long", year: "numeric" });
+// «Malpica, N. H. 2026. Flora vascular de Venezuela: … Software y base de datos. https://… (consultado: 6 de diciembre de 2026).»
+export const citaProyecto = (fecha = fechaConsulta()) =>
+  `${PROYECTO.autores} ${PROYECTO.anio}. ${PROYECTO.titulo}. Software y base de datos. ${PROYECTO.repositorio} (consultado: ${fecha}).`;
+// Ficha de una especie: «Malpica, N. H. 2026. Ficha de Aechmea fendleri Baker. En: Flora vascular … https://…/#/taxon/powo:… (consultado: …).»
+export const citaFicha = (nombre, url, fecha = fechaConsulta()) =>
+  `${PROYECTO.autores} ${PROYECTO.anio}. Ficha de ${nombre.replace(/\.$/, "")}. En: ${PROYECTO.titulo}. ${url} (consultado: ${fecha}).`;
 
 // Etiquetas de las fuentes nacionales de flora.json (meta.fuentes). La clave es la
 // etiqueta tal como la escribe el pipeline; «label» se usa en leyendas y barras,

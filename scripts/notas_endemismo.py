@@ -10,9 +10,9 @@ Venezuela, NO se cuenta como endémica (veto de build_web_data.py). La ficha lo 
 una nota que dice qué obra la cita como endémica, en qué página, y en qué áreas la registra
 WCVP. Todo sale de las fuentes principales:
 
-  - Nuevo Catálogo (Hokche et al., 2008): data-curacion/catalogo_2008_endemicas.csv,
+  - Nuevo Catálogo (Hokche et al. 2008): data-curacion/catalogo_2008_endemicas.csv,
     entradas que el PDF del Catálogo da como «Endémica» (scripts/leer_catalogo_pdf.py).
-  - Libro Rojo (Huérfano et al., 2020): asterisco de la lista publicada; lo calcula
+  - Libro Rojo (Huérfano et al. 2020): asterisco de la lista publicada; lo calcula
     scripts/lista_roja_2020.py con su cruce de nombres y lo deja en payload["_endemica_libro"].
   - Áreas nativas de WCVP: docs/explorador/data/wcvp.json (nombres de área de la WCVP), con sus
     ids traducidos por powo_id si se generó con el flora.json anterior (ver _wcvp).
@@ -37,7 +37,7 @@ CAT_CSV = os.path.join(BASE_DIR, "data-curacion", "catalogo_2008_endemicas.csv")
 AUD_TAX = os.path.join(BASE_DIR, "data-curacion", "auditoria_taxonomia.csv")
 WCVP_JSON = os.path.join(BASE_DIR, "docs", "explorador", "data", "wcvp.json")
 I_ID, I_NAME, I_NOTA = 0, 3, 16
-REF_CAT, REF_LR = "Hokche et al., 2008", "Huérfano et al., 2020"
+REF_CAT, REF_LR = "Hokche et al. 2008", "Huérfano et al. 2020"
 # notas antiguas, genéricas, que esta nota sustituye
 NOTAS_VIEJAS = re.compile(r"\s*(\|\s*)?(Reportada históricamente como endémica en fuentes nacionales[^|]*"
                           r"|Endemismo: [^|]*Siguiendo a POWO[^|]*)")
