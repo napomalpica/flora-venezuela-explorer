@@ -1,0 +1,57 @@
+# Verificación automática en cada push y pull request.
+#
+# Solo usa lo que está en el repositorio: los datos de terceros (data-fuentes/, data-wcvp/,
+# data-iucn/) no se suben, así que aquí no se ejecuta el pipeline completo. Se comprueba:
+#   1. Que formaciones_alt.json y catalogo_nombres.json salen idénticos de su CSV de curación
+#      (si no, alguien cambió el CSV y no regeneró).
+#   2. La curación manual (scripts/verificar_curacion.py): estructura de los CSV, altitud de las
+#      obras y protólogos frente a protologos.json y evidencia.json.
+#   3. El analizador de áreas y el sello flora_hash (scripts/verificar_analisis_areas.mjs, R1–R12).
+# Cómo leer un fallo: guias/06_verificacion_automatica.md
+
+name: Verificar datos
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      # Solo lo que importan los pasos de abajo (versiones de requirements.txt).
+      - name: Instalar dependencias de Python
+        run: pip install shapely==2.2.0 numpy==2.3.1
+
+      - name: Regenerar lo que depende solo de la curación
+        run: |
+          python scripts/altitud_formaciones.py
+          python scripts/build_explorador_data.py --pasos catalogo
+
+      - name: Lo regenerado coincide con lo publicado
+        run: |
+          if ! git diff --exit-code --stat -- docs/; then
+            echo "::error::Hay archivos de docs/ que no coinciden con su CSV de curación. Regenera en local (los dos comandos del paso anterior) y haz commit."
+            exit 1
+          fi
+
+      - name: Curación manual
+        run: python scripts/verificar_curacion.py
+
+      - name: Analizador de áreas y sello flora_hash
+        run: node scripts/verificar_analisis_areas.mjs

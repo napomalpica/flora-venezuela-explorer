@@ -55,6 +55,10 @@ python scripts/build_explorador_data.py    # datos del explorador
 
 # Verificar los conteos del analizador de áreas contra los datos reales (Node ≥ 22)
 node scripts/verificar_analisis_areas.mjs
+
+# Verificar la curación manual sin datos de terceros (lo ejecuta también GitHub Actions,
+# .github/workflows/verificar.yml, en cada push; guía 6)
+python scripts/verificar_curacion.py
 ```
 
 ## 6. Flujo de trabajo

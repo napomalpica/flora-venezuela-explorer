@@ -83,6 +83,7 @@ Los procedimientos están escritos paso a paso, en lenguaje llano, en la carpeta
 | [3 · Corregir un dato](guias/03_corregir_un_dato.md) | Corregir un estado, una altitud, un nombre o una familia, con su fuente. |
 | [4 · Publicar y compartir la web](guias/04_publicar_y_compartir.md) | Publicar los cambios, cambiar la contraseña, dar acceso. |
 | [5 · Guardar los cambios con Git y GitHub](guias/05_guardar_cambios_con_git.md) | Ramas, commits, pull requests. |
+| [6 · Verificación automática en GitHub](guias/06_verificacion_automatica.md) | Qué comprueba GitHub en cada cambio y qué hacer si falla. |
 
 Lo más rápido, para ver la web en local:
 

@@ -9,6 +9,7 @@ Procedimientos paso a paso, escritos para que los pueda seguir cualquier persona
 | [3 · Corregir un dato](03_corregir_un_dato.md) | Encuentras un error (un estado, una altitud, un nombre, una familia) y quieres corregirlo con su fuente. |
 | [4 · Publicar y compartir la web](04_publicar_y_compartir.md) | Quieres que tus cambios salgan en la web, cambiar la contraseña o dar acceso a alguien. |
 | [5 · Guardar los cambios con Git y GitHub](05_guardar_cambios_con_git.md) | Terminaste un cambio y quieres guardarlo en el historial y subirlo a GitHub. |
+| [6 · Verificación automática en GitHub](06_verificacion_automatica.md) | GitHub marca un commit con una cruz roja, o quieres saber qué se comprueba solo en cada cambio. |
 
 ## Mapa del repositorio
 

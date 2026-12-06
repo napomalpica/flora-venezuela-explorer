@@ -90,6 +90,7 @@ No forman parte de los flujos: se ejecutan a mano cuando se revisa una fuente.
 | Script | Qué hace |
 |---|---|
 | `verificar_analisis_areas.mjs` | **Se ejecuta siempre tras regenerar datos** (`node scripts/verificar_analisis_areas.mjs`, Node ≥ 22). Recalcula los conteos del analizador de áreas con el mismo código de la web y comprueba los sellos `flora_hash`. |
+| `verificar_curacion.py` | Comprueba la curación manual sin datos de terceros: estructura de todos los CSV de `data-curacion/`, reglas de `altitud_obras.csv` y que `protologos.json` y la evidencia `pro`/`proQ` sean las de `protologos_ubicacion.csv` (reutiliza los lectores del pipeline). Lo ejecuta GitHub Actions en cada push (`.github/workflows/verificar.yml`, guía 6). |
 
 ## `_archivo/`
 
