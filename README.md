@@ -73,8 +73,8 @@ Every species carries a support level for its presence in Venezuela ([`scripts/a
 | Level | Meaning | Species |
 |---|---|---|
 | 1 | Recognised for Venezuela by POWO/WCVP | 16,962 |
-| 2 | Documented in Venezuela by a Venezuelan publication and/or by herbarium material (≥ 2 specimens, ≥ 1 valid coordinate, native in a neighbouring country), but not by POWO | 1,366 |
-| 3 | Herbarium record not corroborated by any other source | 1,088 |
+| 2 | Documented in Venezuela by a Venezuelan publication and/or by herbarium material (≥ 2 specimens, ≥ 1 valid coordinate, native in a neighbouring country), but not by POWO | 1,365 |
+| 3 | Herbarium record not corroborated by any other source | 1,089 |
 | 4 | Outside its known range (not native to the Neotropics according to WCVP); kept as a control | 0 |
 
 All levels are included in totals; levels 3 and 4 carry a warning on the species page.
@@ -266,7 +266,7 @@ Comments, corrections and new sources are welcome.
 
 - **Alcance:** 19.416 especies aceptadas y 4.525 sinónimos en la versión actual (`flora.json → meta`), con nombres reconciliados contra WCVP/POWO. Territorio = áreas TDWG VEN + VNA.
 - **Regla central:** cada fuente de evidencia se guarda, se cuenta y se muestra por separado. Un registro GPS no es una cita del Catálogo, ni un ejemplar sin coordenada, ni una cita bibliográfica. Lo «potencial» nunca cuenta como presencia, y lo «sin desglose» se muestra para poder auditarlo.
-- **Respaldo de la presencia:** cada especie tiene un nivel (1: reconocida por POWO, 16.962; 2: documentada en Venezuela fuera de POWO, 1.366; 3: registro de herbario sin corroborar, 1.088; 4: fuera de su área conocida, 0).
+- **Respaldo de la presencia:** cada especie tiene un nivel (1: reconocida por POWO, 16.962; 2: documentada en Venezuela fuera de POWO, 1.365; 3: registro de herbario sin corroborar, 1.089; 4: fuera de su área conocida, 0).
 - **Funciones:** mapa con capas (riqueza, GPS, formaciones vegetales, paisaje, relieve, áreas protegidas, cuencas); análisis de cualquier zona (estado, formación, franja de altitud o polígono propio en KML/KMZ/GeoJSON/GPX/Shapefile); fichas de especie con cada dato citado; exportación CSV.
 - **Tecnología:** pipeline en Python (pandas, Shapely, GeoPandas, PyMuPDF, rasterio); web en JavaScript sin compilación con MapLibre GL y Turf; publicada en Cloudflare Pages.
 - **Uso local:** `python actualizar_portal.py servidor` y abrir http://localhost:8000/explorador/. Las guías paso a paso están en [`guias/`](guias/README.md), en español.
