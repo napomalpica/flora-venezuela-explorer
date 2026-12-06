@@ -100,11 +100,90 @@ OBRAS = {
         "diferencia": "9 especies con epíteto (Bambusa vulgaris con sus variedades vulgaris y vittata) y 2 "
                       "determinadas solo a género (Fargesia sp., Pleioblastus sp.) = 11.",
     },
+    "maigualida_zent_2004": {
+        "cita": "Zent & Zent 2004, Tabla 2",
+        "abreviado": True,
+        "especies": 533, "fuente_total": "Resumen (p. 2453): «65 families, 232 genera and 533 species» en las 4 ha",
+        "diferencia": "La obra no publica la lista completa: solo la Tabla 2, con las 25 especies de mayor IVI de "
+                      "cada parcela (100 filas). Se escriben las que tienen epíteto; cada fila lleva el estado de "
+                      "su parcela.",
+    },
+    "unellez_guanare_aponte_2017": {
+        "cita": "Aponte et al. 2017, Anexo A",
+        "marcas_final": {"*+": "en las parcelas de este estudio y en las de Falcón (2010) (Anexo A)",
+                         "*": "en las parcelas de este estudio (Anexo A)",
+                         "+": "en las parcelas de Falcón (2010), en el mismo campus y la finca San Miguel (Anexo A)"},
+        "especies": 98, "fuente_total": "Resultados (p. 453): «un listado de 98 especies, 84 géneros y 41 familias», "
+                                         "con «cinco especies identificadas hasta género o familia y dos sin identificar»",
+        "diferencia": "El Anexo A tiene 95 filas: 89 con epíteto, 4 solo a género (Mikania, Cordia, Eugenia, Marlierea) "
+                      "y 2 lianas sin identificar. Frente a las 98 del texto faltan 3 filas en el anexo: diferencia "
+                      "de la propia obra.",
+    },
+    "paramo_guaramacal_cuello_2010": {
+        "cita": "Cuello et al. 2010, Appendix 1",
+        "abreviado": True,
+        "marcas_final": {"*": "introducida según la obra (Appendix 1)"},
+        "especies": 229, "fuente_total": "Methods (p. 179): «255 vascular plant taxa» en el Appendix 1; "
+                                          "229 determinadas a especie o infraespecie (p. 180)",
+        "diferencia": "255 filas = 255 taxones de la p. 179: 230 con epíteto (4 marcadas «*», introducidas; la obra excluye 3 malezas de sus análisis y cuenta 229). Se escriben las que "
+                      "tienen epíteto; no se escriben las determinadas solo a género, «Puya sp. nov.» ni la fórmula "
+                      "de híbrido Hypericum juniperinum × cardonae. Los nombres «ined.» (no publicados) se escriben "
+                      "tal como los imprime la obra y el cruce con la WCVP los deja sin unir.",
+    },
+    "tercer_puente_orinoco_diaz_2009": {
+        "cita": "Díaz-Pérez 2009, Anexo 1",
+        "especies": 110, "fuente_total": "Resumen y Resultados (pp. 337 y 340): «110 especies pertenecientes a 92 géneros y 49 familias»",
+        "diferencia": "El Anexo 1 (pp. 348-354) tiene 109 filas: 1 sin localizar frente a las 110 del texto. "
+                      "Se escriben las que tienen epíteto (no las «sp.»); el nombre común entre paréntesis no se toma.",
+    },
+    "laguna_ojo_agua_diaz_perez_2021": {
+        "cita": "Díaz-Pérez et al. 2021, Tabla 2",
+        "especies": 18, "fuente_total": "Resultados (p. 191): «11 familias, 17 géneros y 18 especies (Tabla 2)»",
+        "diferencia": "18 filas en la Tabla 2 (p. 192): 13 con epíteto (1 «cf.»), 4 solo a género y 1 Myrtaceae indeterminada.",
+    },
+    "bochinche_corregente_diaz_perez_2022": {
+        "cita": "Díaz-Pérez & Rivero 2022, Tablas 1-2",
+        "especies": 133, "fuente_total": "Discusión (p. 114): «53 familias, 103 géneros y 133 especies»",
+        "diferencia": "Tabla 1 (bosque, 98 especies) y Tabla 2 (matorral, 38), con especies comunes a ambas. Se escriben las "
+                      "que tienen epíteto; las determinadas solo a género no se escriben.",
+    },
+    "yudi_erebato_diaz_perez_2022": {
+        "cita": "Díaz-Pérez et al. 2022, Tabla 2",
+        "especies": 149, "fuente_total": "Resultados (p. 232): «42 familias y 111 géneros de plantas representadas por 149 especies»",
+        "diferencia": "Tabla 2 («Lista preliminar», pp. 232-237): se escriben las que tienen epíteto; las determinadas solo a "
+                      "género («sp.», «cf. Guarea sp.») no se escriben.",
+    },
+    "supamo_parapapoy_diaz_perez_2026": {
+        "cita": "Díaz-Pérez et al. 2026, Tablas 1-5",
+        "especies": 196, "fuente_total": "Resultados (p. 17): «71 familias, 155 géneros y 196 especies»",
+        "diferencia": "Tablas 1-5 (una por comunidad, pp. 7-17), con especies repetidas entre comunidades. Se escriben las "
+                      "que tienen epíteto; las determinadas solo a género no se escriben.",
+    },
+    "dendrologico_cuao_sipapo_morales_2005": {
+        "cita": "Morales Rojas & Castillo Suárez 2005, catálogo",
+        "especies": 137, "fuente_total": "Resumen: «35 familias repartidas en 95 géneros y 137 especies arbóreas»",
+    },
+    "isla_zapara_villarreal_2014": {
+        "cita": "Villarreal et al. 2014, Tabla 2",
+        "marcas_final": {"**": "nuevo reporte para el estado Zulia según la obra (Tabla 2)",
+                         "*": "no reportada por Hokche et al. (2008) para el Zulia según la obra (Tabla 2)"},
+        "especies": 33, "fuente_total": "Resumen y Resultados (p. 7): «20 familias, 31 géneros y 33 especies»",
+    },
+    "prosopis_luz_maracaibo_vera_2022": {
+        "cita": "Vera 2022, Tabla 1",
+        "especies": 25, "fuente_total": "Resumen y Resultados (p. 282): «25 especies»",
+    },
+    "aguaro_guariquito_montes_2013": {
+        "cita": "Montes et al. 2013, Tabla 1",
+        "especies": 264, "fuente_total": "Resultados (p. 225): «264 especies pertenecientes a 60 familias (Tabla 1)»",
+        "diferencia": "La Tabla 1 (pp. 229-234) da 256 filas con nombre de especie en la capa de texto: 8 sin localizar "
+                      "frente a las 264 del texto (filas partidas o con caracteres ilegibles en el PDF).",
+    },
 }
 
 INFRA = r"(?:subsp|ssp|var|f)\."
 RE_TAXON = re.compile(
-    rf"^(?P<gen>[A-Z][a-z]+)\s+(?P<q>(?:cf|aff)\.?\s+)?(?P<ep>[a-z][a-z\-]+)"
+    rf"^(?P<gen>[A-Z][a-zäëïöü]+)\s+(?P<q>(?:cf|aff)\.?\s+)?(?P<ep>[a-z][a-z\-]+)"
     rf"(?:.*?\s(?P<rango>{INFRA})\s+(?P<infra>[a-z][a-z\-]+))?")
 
 
@@ -140,7 +219,16 @@ def main():
             t = ultimo_genero + " " + t[ma.end():]
         else:
             t_lista = t
+        q_inicial = re.match(r"^(cf|aff)\.\s+", t)
+        if q_inicial:
+            # «cf. Aspidosperma megalocarpon»: la obra pone la marca delante del género
+            resto = t[q_inicial.end():].split(None, 1)
+            t = f"{resto[0]} {q_inicial.group(1)}. {resto[1] if len(resto) > 1 else ''}".strip()
         mt = RE_TAXON.match(t)
+        if mt and re.match(r"^\S+\s+[a-z\-]+\s+[×x]\s", t):
+            # fórmula de híbrido entre dos especies («H. juniperinum × cardonae»): no es una especie
+            solo_genero.append(t)
+            continue
         if not mt or mt["ep"] in ("sp", "spp", "indeterminada", "indeterminado", "indet"):
             solo_genero.append(t)
             continue
@@ -155,7 +243,7 @@ def main():
         ultimo_genero = mt["gen"]
         # altitud opcional (columnas alt_min / alt_max de la transcripción): la que la obra da al
         # material examinado en el área (Delascio-Chitty 2006), nunca la de la especie en el país
-        filas.append({"nombre_original": nombre, "estados": "", "alt_min": (r.get("alt_min") or "").strip(),
+        filas.append({"nombre_original": nombre, "estados": (r.get("estados") or "").strip(), "alt_min": (r.get("alt_min") or "").strip(),
                       "alt_max": (r.get("alt_max") or "").strip(),
                       "notas": "; ".join([f"{cfg['cita']} (PDF p. {r['pagina_pdf']}): {t_lista}"] + notas)})
     print(f"{a.id_obra}: {len(filas)} filas con epíteto, {len(especies)} especies; "

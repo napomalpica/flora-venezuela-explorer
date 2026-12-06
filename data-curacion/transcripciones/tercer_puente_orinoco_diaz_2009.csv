@@ -1,0 +1,112 @@
+# Díaz-Pérez 2009, Anexo 1 (PDF pp. 12-18, impresas 348-354): capa de texto del PDF, una fila por entrada.
+# forma_vida, habitat y coleccion como los imprime la obra (WD = colección de W. Díaz; «Obser.» = observada). Nombre común entre paréntesis en el nombre.
+pagina_pdf,taxon_impreso,familia,forma_vida,habitat,coleccion
+12,Echinodorus tenellus (Mart.) Buchenau,Alismataceae,H,Sim,WD8482
+12,Amaranthus dubius Mart. ex Thell.,Amaranthaceae,S,ArPM,WD8523
+12,Mesechites trifida (Jacq.) Mull. Arg.,Apocynaceae,B,Br,WD8539
+12,Astrocaryum jauari Mart. (Palma Macanilla),Arecaceae,P,Sim,WD8497
+12,Attalea butyracea (Mutis ex L. f.) Wess. (Coroba),Arecaceae,P,SuC,WD8530
+12,Sarcostemma clausum (Jacq.) Schult.,Asclepiadaceae,B,ÁrPM,"WD8508, 8519"
+12,Acmella ciliata (Kunth) Cass.,Asteraceae,H,ÁrPM,WD8510
+12,Ageratum conizoides L.,Asteraceae,H,CuVs,Obser.
+12,Ambrosia peruviana Willd. (Altamisa),Asteraceae,S,ÁrPM,WD8514
+12,Egletes florida Shinners (Manzanilla),Asteraceae,H,CuVs,Obser.
+12,Mikania congesta DC.,Asteraceae,B,Br,Obser.
+12,Azolla caroliniana Willd.,Azollaceae,H,Pm,Obser.
+12,Arrabidaea carichanensis (Kunth) Bureau & K. Schum.,Bignoniaceae,L,Ol,WD8492
+12,Clytostoma binatum (Thunb.) Sandwith,Bignoniaceae,L,Br,"WD8465, 8536"
+12,Blechnum serrulatum Rich.,Blechnaceae,h,Pm,Obser.
+13,Cordia tetrandra Aubl. (Alatrique),Boraginaceae,A,ÁrPMs,WD8505
+13,Heliotropium indicum L. (Rabo de Alacrán),Boraginaceae,H,ÁrPM,WD8522
+13,Campsiandra implexicaulis Stergios (Chiga) A,Caesalpiniaceae,"Br,",Sim,"WD8467, 8475"
+13,Cleome spinosa Jacq.,Capparaceae,S,CuVs,Obser.
+13,Couepia paraensis subsp. paraensis (Spruce ex Hook. f.) Prance (Querebero),Chrysobalanaceae,A,Br,WD8464
+13,Hirtella racemosa var. hexandra (Willd. ex Roem & Schult.) Prance,Chrysobalanaceae,S,Br,WD8494
+13,Licania sp.,Chrysobalanaceae,A,Br,WD8544
+13,Combretum frangulifolium Kunth (Melero de Rebalse),Combretaceae,A,SiM,WD8481
+13,Aniseia minor (Choysi) J. A. McDonald,Convolvulaceae,B,Sim,WD8478
+13,Cyperus rotundus L.,Cyperaceae,H,Sim,WD8470
+13,Eleocharis filiculmis Kunth (Junco),Cyperaceae,H,Sim,WD8471
+13,Fimbristylis miliacea (L.) Vahl,Cyperaceae,H,Sim,WD8485
+13,Scleria melaleuca Rchb. ex Schltdl. & Cham,Cyperaceae,H,Sim,WD8472
+13,Curatellla americana L. (Chaparro),Dilleniaceae,a,Suc,Obser.
+14,Caperonia castaneifolia (L.) A. St. Hil.,Euphorbiaceae,H,ArPM,WD8513
+14,Chamaesyce thymifolia (L.) Millsp.,Euphorbiaceae,H,ArPM,WD8518
+14,Croton lobatus L.,Euphorbiaceae,S,Sim,WD8474
+14,Croton sp.,Euphorbiaceae,S,ArPM,WD8516
+14,Mabea piriri Aubl.,Euphorbiaceae,A,Br,WD8533
+14,Phyllanthus elsiae Urb. (Pimientillo),Euphorbiaceae,A,ArPM,WD8503
+14,Phyllanthus paezensis Jabl.,Euphorbiaceae,A,Br,WD8468
+14,Phyllanthus sp. (Guebo Abajo),Euphorbiaceae,H,Br,WD8543
+14,Piranhea trifoliata Baill. (Caramacate Negro),Euphorbiaceae,A,Br,Obser.
+14,Acosmium nitens (Vogel) Yakovlev (Congrio) A,Fabaceae,"Br,",Sim,"WD8463, 8466,"
+14,Aeschynomene rudis Benth.,Fabaceae,S,ArPM,WD8511
+14,Bowdichia virgilioides Kunth (Alcomoco),Fabaceae,a,Suc,Obser.
+14,Centrosema pascuorum Mart. ex Benth.,Fabaceae,B,ArPM,WD8509
+14,Dalbergia amazonica (Radlk. ex Kopff) Ducke,Fabaceae,A,Sim,WD8500
+14,Dalbergia foliosa (Benth.) A.M. Carvalho,Fabaceae,A,Br,WD8537
+14,Eriosema crinitum (Kunth) G. Don,Fabaceae,H,Suc,WD8527
+14,Galactia jussiaeana Kunth (Generala),Fabaceae,H,Suc,Obser.
+14,Indigofera hirsuta L. (Añil),Fabaceae,S,Suc,WD8528
+14,Machaerium inundatum (Mart. ex Benth.) Ducke (Cascarón),Fabaceae,A,Br,WD8531
+15,Pterocarpus acapulcensis Rose (Drago),Fabaceae,A,Br,WD8532
+15,Stylosanthes guianensis (Aubl.) Sw. (Cadillo),Fabaceae,H,Suc,Obser.
+15,Hecatostemon completus (Jacq.) Sleumer (Lagunero),Flacourtiaceae,A,Br,Obser.
+15,Homallium racemosum Jacq. (Caramacate Blanco),Flacourtiaceae,A,Br,Obser.
+15,Coutoubea spicata Aubl.,Gentianaceae,S,Br,WD8493
+15,Hyptis suaveolens (L.) Poit. (Mastranto),Lamiaceae,S,Suc,WD8526
+15,Eschweilera sp.,Lecythidaceae,A,Br,Obser.
+15,Gustavia augusta L. (Coco de Mono),Lecythidaceae,A,Br,Obser.
+15,Byrsonima crassifolia (L.) H.B.K. (Manteco),Malpighiaceae,a,Suc,Obser.
+15,Byrsonima japurensis A. Juss. (Manteco de Agua),Malpighiaceae,A,Br,WD8534
+15,Clonodia complicata (Kunth) W.R. Anderson,Malpighiaceae,a,Ol,WD8491
+15,Trichilia trifolia L.,Meliaceae,A,Br,WD8501
+15,Mimosa pellita Humb.& Bonpl.,Mimosaceae,S,CuVs,Obser.
+15,Zygia unifoliolata (Benth.) Pittier,Mimosaceae,A,Br,"WD8538, 8545"
+16,Calyptranthes multiflora O. Berg.,Myrtaceae,A,Br,WD8469
+16,Psidium maribense  DC.,Myrtaceae,a,Ai,Obser.
+16,Ouratea sp.,Ochnaceae,A,Br,WD8541
+16,Cathedra acuminata (Benth.) Miers,Olacaceae,A,Br,Obser.
+16,Ludwigia affinis (DC.) Hara (Clavo de Pozo),Onagraceae,S,Si,WD8480
+16,Ludwigia erecta (L.) Hara (Clavo de Pozo),Onagraceae,S,Sim,WD8477
+16,Ludwigia hyssopifolia (G.Don.) Exell (Clavo de Pozo),Onagraceae,S,ArPM,WD8525
+16,Passiflora foetida L.,Passifloraceae,B,ArPM,WD8515
+16,Sesamum orientale L. (Ajonjoli),Pedaliaceae,S,ArPM,WD8512
+16,Andropogon selloanus (Hack) Hack (Cola de Zorro),Poaceae,H,SuC,WD8529
+16,Andropogon sp.,Poaceae,H,Suc,Obser.
+16,Eragrostis japonica (Thunb) Trin.,Poaceae,H,ArPM,WD8520
+16,Guadua venezuelae Munro (Bambucillo),Poaceae,a,Br,WD8461
+16,Hymenachne amplexicaulis (Rudge) Nees in Mart.,Poaceae,H,Pm,Obser.
+16,Oryza rufipogon Griff. (Arrocillo),Poaceae,H,Sim,WD8476
+16,Oryza sativa L. (Arrocillo),Poaceae,H,ArPM,WD8506
+16,Panicum maximum Jacq.,Poaceae,H,CuVs,Obser.
+16,Panicum pilosum Sw.,Poaceae,H,Sim),"WD8483, 8484,"
+17,Panicum sp.,Poaceae,H,Sim,WD8489
+17,Paspalum fasciculatum Willd. (Chiguirera),Poaceae,H,Pm,Obser.
+17,Paspalum millegrana Schrad,Poaceae,H,Pm,Obser.
+17,Paspalum repens Berg.,Poaceae,H,Pm,Obser.
+17,Coccoloba ovata Benth. (Jariso),Polygonaceae,a,Br,Obser.
+17,Ruprechtia cruegeri Griseb. ex Lindau (Palo de Agua),Polygonaceae,A,Br,"Obser,"
+17,Ruprechtia tenuiflora Benth. (Muela de Gallina),Polygonaceae,A,Br,Obser.
+17,Symmeria paniculata Benth.,Polygonaceae,A,Br,Obser.
+17,Eichhornia azurea (Sw.) Kunth (Bora),Pontederiaceae,H,ArPM,WD8504
+17,Eichhornia crasipes (Mart.) Solms (Bora),Pontederiaceae,H,ArPM,WD8502
+17,Ceratopteris pteridoides (Hook.) (Hieron),Parkeriaceae,h,Pm,Obser.
+17,Borreria verticillata (L.) G. Mey. (Botonera),Rubiaceae,S,Sim,WD8462
+17,Duroia micrantha (Zarucchi & J.H. Kirkbr. (Canilla de Venado),Rubiaceae,A,Br,WD8535
+17,Simira rubescens (Benth.) Bremek (Paraguatan),Rubiaceae,A,Br,Obser.
+17,Salvinia auriculata Aubl.,Salviniaceae,h,Pm,Obser.
+17,Cardiospermum halicacabum L. var. halicacabum,Sapindaceae,B,ArPM,WD8507
+18,Micropholis egensis (A.DC.) Pierre,Sapotaceae,A,Br,WD8495
+18,Pouteria sp.,Sapotaceae,A,Br,WD8540
+18,Scoparia dulcis L.,Scrophulariaceae,S,CuVs,Obser.
+18,Simaba orinocensis Kunth (Zarcillo),Simaroubaceae,a,Ai,Obser.
+18,Solanum americanum Mill.,Solanaceae,S,ArPM,WD8517
+18,Solanum bicolor Roem. & Schult.,Solanaceae,S,Br,WD8542
+18,Solanum subinerme Jacq.,Solanaceae,S,Br,WD8496
+18,Sphenoclea zeylanica Gaertn.,Sphenocleaceae,H,ArPM,WD8521
+18,Melochia tomentosa L. (Bretonica),Sterculiaceae,S,Sim,WD8473
+18,Piriqueta cistoides (L.) Griseb.,Turneraceae,H,Sim,WD8479
+18,Lippia alba (Mill.) N.E.Br.,Verbenaceae,S,ArPM,WD8524
+18,Cissus erosa Rich. (Mano de Sapo),Vitaceae,L,Sim,WD8486
+18,Vochysia surinamensis Stafleu var. surinamensis (Salao),Vochysiaceae,A,Sim),WD8499

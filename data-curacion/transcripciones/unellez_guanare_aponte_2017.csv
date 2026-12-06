@@ -1,0 +1,99 @@
+# Aponte, Cuello & Falcón 2017, Anexo A (PDF pp. 20-22, impresas 467-469): texto del PDF, una fila por entrada.
+# «*» = parcelas de este estudio; «+» = parcelas de Falcón (2010) en el mismo campus y la finca San Miguel (Anexo A).
+# familia = encabezado bajo el que la obra imprime la fila (Bauhinia, Fissicalyx e Inga quedan bajo EUPHORBIACEAE por la maquetación de la p. 467).
+pagina_pdf,taxon_impreso,familia
+20,Anacardium excelsum (Bertero & Balb. ex Kunth) Skeels +,ANACARDIACEAE
+20,Astronium graveolens Jacq. *+,ANACARDIACEAE
+20,Cyrtocarpa velutinifolia (Cowan) J.D. Mitch & Daly *+,ANACARDIACEAE
+20,Mangifera indica L. *,ANACARDIACEAE
+20,Annona purpurea Dunal *+,ANNONACEAE
+20,Guatteria hirsuta Ruiz & Pav. *,ANNONACEAE
+20,Xylopia aromatica (Lam.) Mart. *,ANNONACEAE
+20,Allamanda cathartica L. *,APOCYNACEAE
+20,Aspidosperma cuspa (Kunth) S.F. Blake ex Pittier *+,APOCYNACEAE
+20,Aralia excelsa (Griseb.) J. Wen *,ARALIACEAE
+20,Attalea butyracea (L.f.) Wes. Boer+,ARECACEAE
+20,Mikania sp. *,ASTERACEAE
+20,Oyedaea verbesinoides DC. *,ASTERACEAE
+20,Piptocoma acuminata (Kunth) Pruski *+,ASTERACEAE
+20,Amphilophium paniculatum (L) Kunth *+,BIGNONIACEAE
+20,Fridericia oxycarpa (Urb.) L. G. Lohmann +,BIGNONIACEAE
+20,Jacaranda caucana Pittier +,BIGNONIACEAE
+20,Cochlospermum vitifolium (Willd.) Spreng. *+,BIXACEAE
+20,Cordia sp. *,BORAGINACEAE
+20,Protium heptaphyllum (Aubl.) Marchand *,BURSERACEAE
+20,Bursera simaruba (L.) Sarg. +,BURSERACEAE
+20,liana sin identificar *,CELASTRACEAE
+20,Hirtella racemosa Lam. *,CHRYSOBALANACEAE
+20,Licania apetala (E. Mey.) Fritsch var. aperta (Benth.) Prance*+,CHRYSOBALANACEAE
+20,Clusia minor L. *+,CLUSIACEAE
+20,Vismia baccifera (L.) Triana & Planch. subsp. dealbata (Kunth) Ewan*,CLUSIACEAE
+20,Terminalia amazonia (J.F. Gmel.) Exell *,COMBRETACEAE
+20,Curatella americana Loefling *,DILLENIACEAE
+20,Davilla nitida (Vahl) Kub. *+,DILLENIACEAE
+20,Tetracera volubilis L. var. voluvilis +,DILLENIACEAE
+20,Erythroxylum orinocense Kunth *,ERYTHROXYLACEAE
+20,Croton fragrans Kunth *,EUPHORBIACEAE
+20,Croton gossypifolius Vahl *+,EUPHORBIACEAE
+20,Bauhinia aculeata L. +,EUPHORBIACEAE
+20,Fissicalyx fendleri Benth. +,EUPHORBIACEAE
+20,Inga ynga (Vell.) J. W. Moore +,EUPHORBIACEAE
+21,Cassia moschata Kunth *,FABACEAE
+21,Clitoria dendrina Pittier *,FABACEAE
+21,Hymenaea courbaril L. *,FABACEAE
+21,Lonchocarpus pictus Pittier *+,FABACEAE
+21,Machaerium acuminatum Kunth *,FABACEAE
+21,Machaerium biovulatum Mich. *+,FABACEAE
+21,Machaerium humboldtianum Vogel *,FABACEAE
+21,Machaerium latialatum Pittier +,FABACEAE
+21,Machaerium robiniifolium (DC) Vogel +,FABACEAE
+21,Ormosia macrocalyx Ducke *+,FABACEAE
+21,Platymiscium diadelphum S. F. Blake +,FABACEAE
+21,Senna saeri (Britton & Rose ex Pittier) H.S. Irwin & Barneby *+,FABACEAE
+21,Swartzia pittieri Schery *+,FABACEAE
+21,Lacistema aggregatum (Berg.) Rusby *,LACISTEMATACEAE
+21,Vitex compressa Turcz *+,LAMIACEAE
+21,Ocotea bofo Kunth +,LAURACEAE
+21,Byrsonima crassifolia (L.) Kunth in Kunt. *,MALPIGHIACEAE
+21,Heteropterys macradena (DC.) W.R. Anderson *,MALPIGHIACEAE
+21,Guazuma ulmifolia Lam.+,MALVACEAE
+21,Pachira fendleri (Seem.) W. S. Alverson & M. C. Duarte +,MALVACEAE
+21,Pseudobombax septenatum (Jacq.) Dugand *,MALVACEAE
+21,Souroubea sympetala Gilg *,MARCGRAVIACEAE
+21,Miconia tuberculata (Naudin) Triana +,MELASTOMATACEAE
+21,Siparuna guianensis Aubl. *,MONIMIACEAE
+21,Ficus broadwayi Urb. *,MORACEAE
+21,Sorocea sprucei (Baill) J.F. Macbr. *+,MORACEAE
+21,Calycolpus moritzianus (O. Berg) Burret *,MYRTACEAE
+21,Eugenia sp. *,MYRTACEAE
+21,Marlierea sp.+,MYRTACEAE
+21,Myrcia fallax (Rith.) DC. *+,MYRTACEAE
+21,Pseudanamomis umbellulifera (Kunth) Kausel +,MYRTACEAE
+21,Neea amplifolia Donn. Sw. *+,NYCTAGINACEAE
+21,Agonandra brasiliensis Miers ex Benth. *+,OPILIACEAE
+21,Securidaca tenuifolia Chodat+,POLYGALACEAE
+21,Ardisia foetida Kunth *+,PRIMULACEAE
+21,Colubrina retusa (Pittier) Cowan +,RHAMNACEAE
+21,Chiococca alba (L.) Hitchc +,RUBIACEAE
+21,Genipa americana L. var. caruto (Kunth) K. Schum. *,RUBIACEAE
+21,Gonzalagunia cornifolia (Kunth) Standl *,RUBIACEAE
+21,Guettarda divaricata (Humb. & Bonpl. ex Schult.) Standl. *+,RUBIACEAE
+21,Rosenbergiodendron formosum (Jacq.) Fagerl. +,RUBIACEAE
+21,Rudgea crassiloba (Benth.) B. L. Rob. *+,RUBIACEAE
+21,Rudgea trujilloi Steyerm. *+,RUBIACEAE
+21,Zanthoxylum caribaeum Lam. +,RUTACEAE
+21,Zanthoxylum culantrillo Kunth +,RUTACEAE
+21,Zanthoxylum syncarpum Tul. *+,RUTACEAE
+21,Banara guianensis Aubl. *,SALICACEAE
+21,Casearia guianensis (Aubl.) Urb. +,SALICACEAE
+21,Casearia mollis Kunth *,SALICACEAE
+21,Casearia sylvestris Sw. var. silvestris*+,SALICACEAE
+22,Xylosma benthamii (Tul.) Tr. & Planch. *+,SALICACEAE
+22,Allophyllus racemosus +,SAPINDACEAE
+22,Cupania americana L. *+,SAPINDACEAE
+22,Paullinia leiocarpa Griseb. +,SAPINDACEAE
+22,Chrysophyllum argenteum Jacq.+,SAPOTACEAE
+22,Petrea pubescens Turcz *+,VERBENACEAE
+22,Cissus erosa Rich. +,VITACEAE
+22,Vochysia lehmannii Hier. *,VOCHYSIACEAE
+22,liana desconocida *,Desconocida

@@ -1,0 +1,133 @@
+# Díaz-Pérez & Rivero 2022, Tablas 1 (bosque medio siempreverde) y 2 (matorral bajo) (PDF pp. 10-15, impresas 109-114): capa de texto del PDF, una fila por entrada.
+pagina_pdf,taxon_impreso,familia
+10,Spondias monbin L.,Anacardiaceae
+10,Tapirira guianensis Aubl.,Anacardiaceae
+10,Anaxagorea rufa Timmerman,Annonaceae
+10,Duguetia pycnastera Sandw.,Annonaceae
+10,Duguetia sp.,Annonaceae
+10,Unonopsis glaucopetala R.E. Fr.,Annonaceae
+10,Aspidosperma sp.,Apocynaceae
+10,Anthurium obtusum (Engl.) Grayum,Araceae
+10,Heteropsis flexuosa (Kunth) G. S.,Araceae
+10,Philodendron cf. rudgeanum Schott,Araceae
+10,Bactris acanthocarpa var. acanthocarpa,Arecaceae
+10,Euterpe precatoria Mart.,Arecaceae
+10,Geonoma deversa (Poit.) Kunth,Arecaceae
+10,Geonoma macrostachys var. poiteauana,Arecaceae
+10,Socratea exhorriza (Mart.) H. Wendl.,Arecaceae
+10,Asplenium serratum L.,Aspleniaceae
+10,Jacaranda copaia subsp. spectabilis,Bignoniaceae
+10,Macfadyena unguis-cati (L.) A. H.,Bignoniaceae
+10,Aechmea mertensii (G. Mey.) Schult. f.,Bromeliaceae
+10,Aechmea tillandsioides (Mart. ex Schult.,Bromeliaceae
+10,Guzmania lingulata (L.) Mez,Bromeliaceae
+10,Tillandsia monadelpha (E. Morren),Bromeliaceae
+10,Vriesea heliconioides (Kunth) Hook. ex,Bromeliaceae
+11,Protium opacum subsp. opacum,Burseraceae
+11,Hirtella schultessi Prance,Chrysobalanaceae
+11,Tovomita brevistaminea Engl.,Clusiaceae
+11,Ipomoea phyllomega (Vell.) House,Convolvulaceae
+11,Cordia nodosa Lam.,Cordiaceae
+11,Cordia sericicalyx A. DC.,Cordiaceae
+11,Costus arabicus L.,Costaceae
+11,Costus scaber Ruiz & Pav.,Costaceae
+11,Polybotrya cf. caudata Kunze,Dryopteridaceae
+11,Sloanea grandiflora Sm.,Elaeocarpaceae
+11,Sloanea guianensis (Aubl.) Benth,Elaeocarpaceae
+11,Mabea piriri Aubl.,Euphorbiaceae
+11,Pausandra martini Baill.,Euphorbiaceae
+11,Alexa imperatricis (R. H. Schomb.),Fabaceae
+11,Bauhinia guianensis Aubl.,Fabaceae
+11,Dioclea sp.,Fabaceae
+11,Inga edulis Mart.,Fabaceae
+11,Inga leiocalycina Benth.,Fabaceae
+11,Inga sertulifera DC.,Fabaceae
+11,Inga sp.,Fabaceae
+11,Pentaclethra macroloba (Willd.),Fabaceae
+11,Voyria aphylla (Jacq.) Pers.,Gentianaceae
+11,Codonanthe crassifolia (Focke) C.V.,Gesneriaceae
+11,Eschweilera micrantha (O. Berg),Lecythidaceae
+11,Eschweilera subglandulosa (Steud. ex,Lecythidaceae
+11,Gustavia poeppigiana O. Berg,Lecythidaceae
+11,Strychnos sp.,Loganiaceae
+11,Bellucia grossularioides (L.) Triana,Melastomataceae
+11,Miconia nervosa (Sm.) Triana,Melastomataceae
+11,Guarea sp.,Meliaceae
+12,Mollinedia cf. ovata Ruiz & Pav.,Monimiaceae
+12,Heisteria sp.,Olacaceae
+12,Bollea hemixantha Rchb. f.,Orchidaceae
+12,Dichaea sp.,Orchidaceae
+12,Encyclia sp.1,Orchidaceae
+12,Encyclia sp.2,Orchidaceae
+12,Epidendrum sp.,Orchidaceae
+12,Erycina glossomystax (Rchb. f.) N. H.,Orchidaceae
+12,Maxillaria camaridii Rchb. f.,Orchidaceae
+12,Maxillaria sp.,Orchidaceae
+12,Oncidium sp.,Orchidaceae
+12,Stelis sp.,Orchidaceae
+12,Peperomia serpens (Sw.) Loudon,Piperaceae
+12,Pharus latifolius L.,Poaceae
+12,Campyloneurum repens (Aubl.) C. Presl.,Polypodiaceae
+12,Dicranoglossum desvauxii (Klotzsch),Polypodiaceae
+12,Microgramma reptans (Cav.) A.R. Sm.,Polypodiaceae
+12,Microgramma tecta (Kaulf.) Alston,Polypodiaceae
+12,Clavija imatacae Stahl,Primulaceae
+12,Stylogyne longifolia (Mart. ex Miq) Mez,Primulaceae
+12,Adiantum dolosum Kunze,Pteridaceae
+12,Adiantum latifolium Lam.,Pteridaceae
+12,Adiantum tetraphyllum Humb. & Bonpl.,Pteridaceae
+12,Antrophyum cajenense (Desv.) Spreng.,Pteridaceae
+12,Chimarrhis microcarpa Standl.,Rubiaceae
+12,Duroia micrantha (Ladbr.) Zarucchi & J.,Rubiaceae
+12,Gonzalagunia dicocca Cham. & Schltdl.,Rubiaceae
+12,Palicourea nitidella (Muell. Arg.) Standl.,Rubiaceae
+12,Psychotria aubletiana Steyerm.,Rubiaceae
+12,Psychotria racemosa Rich.,Rubiaceae
+12,Uncaria guianensis (Aubl.) J. F. Gmel.,Rubiaceae
+12,Phoradendron crassifolium (Pohl ex DC.),Santalaceae
+12,Pouteria sp.,Sapotaceae
+13,Selaginella sp.,Selaginellaceae
+13,Thelypteris opulenta (Kaulf.) Fosberg,Thelypteridaceae
+13,Thelypteris sp.,Thelypteridaceae
+13,Pourouma guianensis subsp.,Urticaceae
+13,Rinorea publiflora (Benth.) Sprague &,Violaceae
+13,Rinorea riana Kuntze,Violaceae
+13,Renealmia alpinia (Rottb.) Maas,Zingiberaceae
+14,Mendoncia hoffmannseggiana Nees,Acanthaceae
+14,Cyathula prostrata (L.) Blume,Amaranthaceae
+14,Tapirira guianensis Aubl.,Anacardiaceae
+14,Emilia fosbergii Nicolson,Asteraceae
+14,Rolandra fruticosa (L.) Kuntze,Asteraceae
+14,Wulffia baccata (L.) Kuntze,Asteraceae
+14,Jacaranda copaia subsp. spectabilis (Mart. ex,Bignoniaceae
+14,Bignonia corymbosa (Vent.) L. G. Lohmann,Bignoniaceae
+14,Aechmea bromeliifolia (Rudge) Baker in Benth.,Bromeliaceae
+14,Trema micrantha (L.) Blume,Cannabaceae
+14,Costus scaber Ruiz & Pav.,Costaceae
+14,Cyperus luzulae (L.) Rottb. ex Retz.,Cyperaceae
+14,Cyperus odoratus L.,Cyperaceae
+14,Cyperus tenuis Sw.,Cyperaceae
+14,Fuirena umbellata Rottb.,Cyperaceae
+14,Centrosema triquetrum (Hoffmanns. ex Benth.),Fabaceae
+14,Clitoria arborescens W. T. Aiton,Fabaceae
+14,Desmodium adscendens (Sw.) DC.,Fabaceae
+14,Desmodium axillare var. stoloniferum (Rich. ex,Fabaceae
+14,Inga vera Willd.,Fabaceae
+14,Mucuna urens (L.) Medik.,Fabaceae
+14,Senna bacillaris (L. f.) H. S. Irwin & Barneby,Fabaceae
+14,Senna chrysocarpa (Desv.) H. S. Irwin &,Fabaceae
+14,Senna multijuga (Rich.) I & B.,Fabaceae
+14,Nectandra cuspidata Nees,Lauraceae
+14,Guarea guidonia (L.) Sleumer,Meliaceae
+14,Ludwigia affinis (DC.) Hara,Onagraceae
+14,Ludwigia latifolia (Benth.) Hara,Onagraceae
+15,Passiflora coccinea Aubl.,Passifloraceae
+15,Passiflora garckei Mast.,Passifloraceae
+15,Phytolacca rivinoides Kunth & Bouché,Phytolaccaceae
+15,Paspalum conjugatum P. J. Bergius,Poaceae
+15,Microgramma lycopodioides (L.) Copel.,Polypodiaceae
+15,Pityrogramma calomelanos (L.) Link,Pteridaceae
+15,Diodia ocymifolia (Willd. ex Roem. &,Rubiaceae
+15,Borreria latifolia (Aubl.) K. Schum.,Rubiaceae
+15,Siparuna guianensis Aubl.,Siparunaceae
+15,Solanum asperum Rich.,Solanaceae

@@ -12,20 +12,44 @@ Perijá» → PN Perijá para los páramos de toda la cordillera; río Aragua de
 Aragua de Anzoátegui). Una obra sin polígono se analiza por estado y altitud, que es lo
 honesto cuando no se conoce su área de estudio.
 Las obras con activo = NO en catalogo_obras.csv se omiten.
+
+Tipo «paisaje» de MAPEO_MANUAL (decisión del autor, 2026-12-06): para una obra que abarca una
+región natural de varios estados (p. ej. los Llanos), el área de estudio es la unidad de paisaje
+del mapa del Libro Rojo de los Ecosistemas (Huber & Oliveira-Miranda 2010; paisajes.geojson)
+recortada a (1) los estados que declara la obra en catalogo_obras.csv y (2) la cota máxima de la
+obra (alt_max de data-curacion/altitud_obras.csv), leída en el modelo de elevación SRTM
+(DEM_PAISAJE, remuestreado a DEM_FACTOR × 1″). Así no quedan «llanos» a 1.500 m en el piedemonte.
+Los vacíos del DEM (ríos y lagunas) dentro de la unidad se conservan: son cuerpos de agua de la
+llanura, no relieve. Sin cota máxima curada, la obra no se recorta y el script se detiene.
+
+Obras sin ninguna capa que delimite su área (decisión del autor, 2026-12-06): si la propia obra
+imprime las coordenadas de su área de estudio, data-curacion/ubicacion_obras.csv las guarda con
+su página y aquí se convierten en un punto, varios puntos o el rectángulo de los extremos
+impresos. Cada ubicación debe caer en un estado de la obra: si no, el script se detiene (una
+coordenada mal impresa no se corrige sola).
 """
 
 import csv
 import json
+import sys
 import re
 import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
 DATA_DIR = ROOT / "docs" / "data"
 CATALOGO_CSV = ROOT / "data-fuentes" / "regionales" / "catalogo_obras.csv"
 ZONAS_GJ = DATA_DIR / "zonas_regionales.geojson"
 ANP_GJ = DATA_DIR / "parques_nacionales.geojson"
 CUENCAS_GJ = DATA_DIR / "cuencas_hidrograficas.geojson"
+PAISAJES_GJ = ROOT / "docs" / "explorador" / "data" / "paisajes.geojson"
+ESTADOS_GJ = ROOT / "docs" / "explorador" / "data" / "estados.geojson"
+TOLERANCIA_FRONTERA_KM = 0.5   # km; ubicaciones impresas junto a un límite de estado (ubicacion_obras.csv)
+UBICACION_CSV = ROOT / "data-curacion" / "ubicacion_obras.csv"
+DEM_PAISAJE = ROOT / "data-fuentes" / "gis" / "dem" / "ModelodeElevacion_SRTM_interp_WGS84" / "ModelodeElevacion_SRTM_interp_WGS84.tif"
+DEM_FACTOR = 8          # lectura a 8″ (~250 m): suficiente para una región de miles de km²
+SIMPLIFICAR = 0.002     # grados (~200 m)
 
 # Diccionario opcional para forzar enlaces manuales: "id_obra": ("anp"|"cuenca", "Nombre exacto")
 MAPEO_MANUAL = {
@@ -37,11 +61,24 @@ MAPEO_MANUAL = {
     # impresa 110). La cuenca «Caura» de la capa oficial mide 52.807 km² y llega a 65°54' O:
     # misma cuenca con otra delimitación. No el PN Caura (2017), que no es el área de la obra.
     "caura_ven_rodriguez_2008": ("cuenca", "Caura"),
-    # Sin polígono, revisado (2026-12-05): paramos_dicot_briceno_2002 (páramos de varios estados,
-    # no el PN Perijá), mucubaji_vivas_2011 (un valle morrénico, no todo el PN Sierra Nevada),
-    # ciudad_bolivar_diaz_2007, hato_pinero_delascio_2001, passiflora_hato_pinero_delascio_2006 y
-    # ruderales_san_antonio_tachira_nozawa_2008 (ninguna capa delimita su área): se analizan por
-    # estado y altitud.
+    # Meier (2004) estudia el «Parque Nacional El Ávila» (pp. 5 y 27), hoy PN Waraira Repano
+    # en la capa oficial (mismo parque, nombre oficial desde 2011).
+    "avila_meier_2004": ("anp", "Waraira Repano"),
+    # Montes et al. 2013: dos toposecuencias dentro del PN Aguaro-Guariquito; la obra no imprime coordenadas
+    # y su título es el parque: área = parque dentro del rango de altitud de la obra (50-300 m, p. 221)
+    "aguaro_guariquito_montes_2013": ("anp", "Aguaro-Guariquito"),
+    # Los Llanos (decisión del autor, 2026-12-06): unidad de paisaje «Llanos», en los estados de la
+    # obra y por debajo de su cota máxima (Duno de Stefano et al. 2007: 300 m, Schargel p. 21;
+    # Aymard 2017: 500 m, p. 6). Ver el docstring (tipo «paisaje»).
+    "flora_llanos_duno_2007": ("paisaje", "Llanos"),
+    "adiciones_llanos_aymard_2017": ("paisaje", "Llanos"),
+    # Sin polígono de una capa, revisado (2026-12-05): paramos_dicot_briceno_2002 y
+    # paramos_monocot_briceno_2006 (páramos de varios estados, no el PN Perijá), mucubaji_vivas_2011
+    # (un valle morrénico, no todo el PN Sierra Nevada), ciudad_bolivar_diaz_2007,
+    # hato_pinero_delascio_2001, passiflora_hato_pinero_delascio_2006 y
+    # ruderales_san_antonio_tachira_nozawa_2008. Desde el 2026-12-06, las que imprimen coordenadas
+    # tienen punto o rectángulo en data-curacion/ubicacion_obras.csv; las demás (sin coordenadas
+    # impresas, o revisiones de un género sin área de estudio) se analizan por estado y altitud.
 }
 
 
@@ -92,13 +129,72 @@ def build_reference_index():
     return refs
 
 
+def geometria_paisaje(unidad: str, estados: list[str], alt_max: int):
+    """Unidad de paisaje ∩ estados de la obra ∩ DEM ≤ alt_max. Devuelve (geometría GeoJSON, km²)."""
+    import numpy as np
+    import rasterio
+    from rasterio.enums import Resampling
+    from rasterio.features import shapes
+    from rasterio.windows import from_bounds
+    from shapely.geometry import mapping, shape
+    from shapely.ops import unary_union
+    from pyproj import Geod
+
+    up = [shape(f["geometry"]) for f in load_geojson(PAISAJES_GJ)["features"] if (f.get("properties") or {}).get("unidad") == unidad]
+    if not up:
+        raise SystemExit(f"paisajes.geojson no tiene la unidad «{unidad}»")
+    est = [shape(f["geometry"]) for f in load_geojson(ESTADOS_GJ)["features"] if f["properties"]["id"] in estados]
+    if len(est) != len(estados):
+        raise SystemExit(f"estados.geojson no tiene todas las siglas {estados}")
+    base = unary_union(up).buffer(0).intersection(unary_union(est).buffer(0))
+    with rasterio.open(DEM_PAISAJE) as src:
+        win = from_bounds(*base.bounds, transform=src.transform).round_offsets().round_lengths()
+        h, w = int(win.height // DEM_FACTOR), int(win.width // DEM_FACTOR)
+        z = src.read(1, window=win, out_shape=(h, w), resampling=Resampling.nearest)
+        tr = src.window_transform(win) * rasterio.Affine.scale(win.width / w, win.height / h)
+        bajo = ((z <= alt_max) | (z == src.nodata)).astype("uint8")
+    cota = unary_union([shape(g) for g, v in shapes(bajo, mask=bajo.astype(bool), transform=tr) if v == 1])
+    g = base.intersection(cota.buffer(0)).simplify(SIMPLIFICAR, preserve_topology=True).buffer(0)
+    km2 = abs(Geod(ellps="WGS84").geometry_area_perimeter(g)[0]) / 1e6
+    base_km2 = abs(Geod(ellps="WGS84").geometry_area_perimeter(base)[0]) / 1e6
+    return mapping(g), round(km2), round(base_km2)
+
+
+def ubicaciones_impresas() -> dict[str, dict]:
+    """{id_obra: fila} de ubicacion_obras.csv, con la geometría GeoJSON en «geometry»."""
+    if not UBICACION_CSV.exists():
+        return {}
+    with UBICACION_CSV.open("r", encoding="utf-8-sig", newline="") as f:
+        filas = list(csv.DictReader(l for l in f if not l.startswith("#")))
+    out = {}
+    for r in filas:
+        pares = [[float(v) for v in c.split()] for c in r["coordenadas"].split(";") if c.strip()]
+        g = r["geometria"].strip()
+        if g == "punto" and len(pares) == 1:
+            geom = {"type": "Point", "coordinates": [pares[0][1], pares[0][0]]}
+        elif g == "puntos" and len(pares) > 1:
+            geom = {"type": "MultiPoint", "coordinates": [[lon, lat] for lat, lon in pares]}
+        elif g == "rectangulo" and len(pares) == 2:
+            (la0, la1), (lo0, lo1) = pares
+            if not (la0 < la1 and lo0 < lo1):
+                raise SystemExit(f"ubicacion_obras.csv: {r['id_obra']}: rectángulo con extremos invertidos")
+            geom = {"type": "Polygon", "coordinates": [[[lo0, la0], [lo1, la0], [lo1, la1], [lo0, la1], [lo0, la0]]]}
+        else:
+            raise SystemExit(f"ubicacion_obras.csv: {r['id_obra']}: geometría «{g}» con {len(pares)} coordenadas")
+        out[r["id_obra"].strip()] = dict(r, geometry=geom)
+    return out
+
+
 def main():
     if not CATALOGO_CSV.exists():
         raise FileNotFoundError(f"No se encontró {CATALOGO_CSV}")
 
     refs = build_reference_index()
     zonas = load_geojson(ZONAS_GJ)
-    features = zonas.get("features", [])
+    # Las ubicaciones impresas (ubicacion_obras.csv) se rehacen en cada ejecución: así un cambio en el CSV
+    # se aplica y una ejecución repetida no las duplica
+    features = [ft for ft in zonas.get("features", [])
+                if not str((ft.get("properties") or {}).get("precision", "")).startswith("coordenadas_impresas_")]
 
     # Detectar qué obras ya tienen polígono real (no solo Point)
     has_polygon = set()
@@ -129,7 +225,19 @@ def main():
             continue
 
         chosen = None
-        if oid in MAPEO_MANUAL:
+        if oid in MAPEO_MANUAL and MAPEO_MANUAL[oid][0] == "paisaje":
+            import altitud_obras
+            unidad = MAPEO_MANUAL[oid][1]
+            estados = (o.get("estados") or "").split()
+            alt = altitud_obras.cargar().get(oid) or {}
+            if alt.get("alt_max") is None:
+                raise SystemExit(f"{oid}: tipo «paisaje» sin alt_max en altitud_obras.csv (la cota máxima es obligatoria)")
+            geom, km2, base_km2 = geometria_paisaje(unidad, estados, alt["alt_max"])
+            chosen = {"label": f"Unidad de paisaje «{unidad}» (Huber & Oliveira-Miranda 2010) en {' '.join(estados)}; "
+                               f"por debajo de {alt['alt_max']} m (SRTM): {km2:,} km² de {base_km2:,} km²".replace("²,", "²").replace(",", "."),
+                      "geometry": geom}
+            print(f"  [PAISAJE] {oid}: {chosen['label']}")
+        elif oid in MAPEO_MANUAL:
             m_tipo, m_nom = MAPEO_MANUAL[oid]
             m_norm = norm(m_nom)
             chosen = next((r for r in refs if r["tipo"] == m_tipo and m_norm in r["norm"]), None)
@@ -167,6 +275,44 @@ def main():
             replaced_pts += 1
 
         print(f"  [OK] {oid:40s} -> {chosen['label']}")
+
+    # Obras con coordenadas impresas (ubicacion_obras.csv)
+    from shapely.geometry import mapping, shape
+    from shapely.ops import unary_union
+    estados_geo = {f["properties"]["id"]: shape(f["geometry"]).buffer(0) for f in load_geojson(ESTADOS_GJ)["features"]}
+    por_id = {(o.get("id_obra") or "").strip(): o for o in obras}
+    for oid, u in ubicaciones_impresas().items():
+        o = por_id.get(oid)
+        if not o:
+            raise SystemExit(f"ubicacion_obras.csv: «{oid}» no está en catalogo_obras.csv")
+        if oid in has_polygon or oid in point_idx_by_id:
+            continue
+        g = shape(u["geometry"])
+        estados = (o.get("estados") or "").split()
+        if not any(estados_geo[s].intersects(g) for s in estados if s in estados_geo):
+            # tolerancia de frontera: un punto impreso «aproximadamente» junto a un límite que sigue un río
+            # (la capa de estados es de escala nacional); más allá, se detiene para revisar la obra
+            cerca = [s for s in estados if s in estados_geo
+                     and estados_geo[s].buffer(TOLERANCIA_FRONTERA_KM / 111.0).intersects(g)]
+            if not cerca:
+                raise SystemExit(f"ubicacion_obras.csv: {oid}: la ubicación impresa no cae en {estados} (revisar la obra)")
+            print(f"  [FRONTERA] {oid}: la ubicación impresa queda a menos de {TOLERANCIA_FRONTERA_KM} km de {cerca}")
+        geometria = u["geometry"]
+        if g.geom_type == "Polygon":
+            # un rectángulo de coordenadas solo cuenta dentro de los estados de la obra (como las unidades de paisaje)
+            dentro = unary_union([estados_geo[s] for s in estados if s in estados_geo]).intersection(g)
+            if not dentro.is_empty and dentro.area < g.area * 0.999:
+                print(f"  [RECORTE] {oid}: el rectángulo impreso se limita a {estados} "
+                      f"({dentro.area / g.area:.1%} de su superficie)")
+                geometria = mapping(dentro.buffer(0))
+        features.append({"type": "Feature", "properties": {
+            "id_obra": oid, "nombre": o.get("area_geografica") or o.get("titulo", ""), "estados": o.get("estados", ""),
+            "precision": "coordenadas_impresas_" + u["geometria"].strip(),
+            "fuente_poligono": f"Coordenadas publicadas ({u['pagina']}): {u['texto_impreso']}"},
+            "geometry": geometria})
+        has_polygon.add(oid)
+        added += 1
+        print(f"  [UBICACIÓN] {oid:40s} -> {u['geometria']} ({u['pagina']})")
 
     if propuestas:
         print("\nCoincidencias por nombre NO aplicadas (verificar con la obra antes de usarlas):")

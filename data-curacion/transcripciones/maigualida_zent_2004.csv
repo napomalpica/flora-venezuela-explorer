@@ -1,0 +1,103 @@
+# Zent & Zent (2004), Tabla 2 (pp. 2465-2467; PDF pp. 13-15): las 25 especies de mayor IVI de cada una de las cuatro parcelas de 1 ha de la sierra de Maigualida. La obra no publica la lista completa (533 especies).
+# Filas tal como se imprimen (capa de texto del PDF, ligaduras ﬂ/ﬀ normalizadas, 2026-12-06). parcela: IG = caño Iguana, KA = Kayamá, MA = caño Majagua, MO = caño Mosquito (pp. 2456-2458). estados = estado de la coordenada de la parcela (pp. 2456-2458) en estados.geojson.
+pagina_pdf,taxon_impreso,parcela,estados
+13,Brosimum alicastrum Sw. subsp. bolivarense (Pittier) Berg,IG,AM
+13,Micropholis egensis (A.DC.) Pierre,IG,AM
+13,Trichilia pleeana (Juss.) C.DC.,IG,AM
+13,Coccoloba fallax Lindau,IG,AM
+13,Sloanea laxiflora Spruce ex Benth.,IG,AM
+13,Pseudolmedia laevis (R. and P.) Macbr.,IG,AM
+13,Urera caracasana Griseb.,IG,AM
+13,Micropholis melinoniana Pierre,IG,AM
+13,Pouteria venosa (Mart.) Baehni,IG,AM
+13,Bathysa bathysoides (Steyerm.) P.G. Delprete,IG,AM
+13,Eschweilera subglandulosa (Steud. ex Berg) Miers,IG,AM
+13,Socratea exorrhiza (Mart.) Wendl.,IG,AM
+13,Guazuma ulmifolia Lam.,IG,AM
+13,Inga burgonii (Aubl.) DC.,IG,AM
+13,Sloanea robusta Uittien,IG,AM
+13,Erisma sp. 1,IG,AM
+13,Inga edulis Mart.,IG,AM
+13,Ecclinusa guianensis Eyma,IG,AM
+13,Protium crenatum Sandw.,IG,AM
+13,Sterculia sp. 1,IG,AM
+13,Protium opacum Swart.,IG,AM
+13,P. aff. spruceanum (Benth.) Engl.,IG,AM
+13,Brownea coccinea Jacq.,IG,AM
+13,Apeiba intermedia Uittien,IG,AM
+13,Licania aff. densiflora Kleinh.,IG,AM
+13,Caraipa densifolia Mart.,KA,BO
+13,Coccoloba fallax Lindau,KA,BO
+13,Protium heptaphyllum (Aubl.) Marchand,KA,BO
+13,Lecythis corrugata Poiteau,KA,BO
+13,Eschweilera subglandulosa (Steud. ex Berg) Miers,KA,BO
+13,Tetragastris altissima (Aubl.) Swart.,KA,BO
+13,Attalea maripa (Aubl.) Mart.,KA,BO
+13,Protium sagotianum March.,KA,BO
+13,P. tenuifolium (Engl.) Engler,KA,BO
+13,Euterpe precatoria Mart.,KA,BO
+13,Piptocoma schomburgkii (Sch. Bip.) J.F. Pruski,KA,BO
+13,Ecclinusa guianensis Eyma,KA,BO
+13,Trichilia pleeana (Juss.) C.DC.,KA,BO
+13,Eschweilera aff. parvifolia Mart. ex A.P.D.C.,KA,BO
+13,Ocotea schomburgkiana Benth. and Hook. f.,KA,BO
+13,Sterculia sp. 1,KA,BO
+13,"Scheﬄera morototoni (Aubl.) Maguire, Steyerm. and Frodin",KA,BO
+13,Raputia aromatica Aubl.,KA,BO
+13,Parinari excelsa Sabine,KA,BO
+13,Brownea coccinea Jacq.,KA,BO
+13,Cedrela odorata L.,KA,BO
+13,Tapirira guianensis Aubl.,KA,BO
+14,Chrysophyllum argenteum subsp. auratum Jacq. (Miq.) Penn.,KA,BO
+14,Himatanthus articulatus (Vahl) Woodson,KA,BO
+14,Licania densiflora Kleinh.,KA,BO
+14,Oenocarpus bacaba Mart.,MA,AM
+14,Pseudolmedia laevis (R. and P.) Macbr.,MA,AM
+14,Qualea paraensis Ducke,MA,AM
+14,Pourouma melinonii Benoist subsp. melinonii,MA,AM
+14,Helicostylis tomentosa (Poepp. and Endl.) Rusby,MA,AM
+14,Attalea maripa (Aubl.) Mart.,MA,AM
+14,Erisma uncinatum Warm.,MA,AM
+14,Socratea exorrhiza (Mart.) Wendl.,MA,AM
+14,Attalea sp. 1,MA,AM
+14,Brosimum lactescens (Moore) Berg,MA,AM
+14,Aspidosperma marcgravianum Woodson,MA,AM
+14,Trichilia inaequilatera T.D. Pennington,MA,AM
+14,Protium heptaphyllum (Aubl.) Marchand,MA,AM
+14,Licania apetala (E. Mey.) Fritsch,MA,AM
+14,Ceiba sp. 1,MA,AM
+14,Vochysia vismiifolia Spruce ex Warm.,MA,AM
+14,Ceiba pentandra (L.) Gaertn.,MA,AM
+14,Euterpe precatoria Mart. var. precatoria Mart.,MA,AM
+14,Micropholis egensis (A.DC.) Pierre,MA,AM
+14,Spondias mombin L.,MA,AM
+14,Caryocar microcarpum Ducke,MA,AM
+14,Protium tenuifolium (Engl.) Engler,MA,AM
+14,Trattinnickia lawrancei Standl. var. boliviana Sw.,MA,AM
+14,Brosimum guianense (Aubl.) Huber ex Ducke,MA,AM
+14,Aspidosperma aff. excelsum Benth.,MA,AM
+14,Bathysa bathysoides (Steyerm.) P.G. Delprete,MO,AM
+14,Micrandra aff. siphonioides Bentham,MO,AM
+14,Micropholis egensis (A.DC.) Pierre,MO,AM
+14,Erisma uncinatum Warm.,MO,AM
+14,Sloanea laxiflora Spruce ex Bentham,MO,AM
+14,Pseudolmedia laevis (R. and P.) Macbr.,MO,AM
+14,Pourouma minor Benoist,MO,AM
+14,Parkia pendula (Willd.) Benth. ex Walp.,MO,AM
+14,Erisma sp. 1,MO,AM
+14,Sloanea laurifolia (Benth.) Benth.,MO,AM
+14,Brosimum utile (H.B.K.) Pittier,MO,AM
+14,Protium sagotianum March.,MO,AM
+14,Socratea exorrhiza (Mart.) Wendl.,MO,AM
+14,Trichilia pleeana (Juss.) C.DC.,MO,AM
+14,Pseudolmedia laevigata (R. and P.) Trecul,MO,AM
+14,Piptadenia psilostachya (DC.) Benth.,MO,AM
+14,Attalea maripa (Aubl.) Mart.,MO,AM
+14,Sloanea sp. 2,MO,AM
+14,Virola elongata (Benth.) Warb.,MO,AM
+14,Pterocarpus rohrii Vahl,MO,AM
+15,Dacryodes peruviana (Loes.) Lam,MO,AM
+15,Trichilia inaequilatera T.D. Pennington,MO,AM
+15,Inga burgonii (Aubl.) DC.,MO,AM
+15,Caraipa densifolia Mart.,MO,AM
+15,Pourouma sp. 2,MO,AM

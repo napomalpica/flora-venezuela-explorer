@@ -1,0 +1,258 @@
+# Cuello, Cleef & Aymard 2010, Appendix 1 (PDF pp. 15-17, impresas 191-193): capa de texto del PDF, una fila por entrada.
+# «*» al final = introducida (Appendix 1). grupo = «Distr. Group» y vegetacion = «VEG.» de la obra (Pzo, Paz, SP, SARF, UMRF, LMRF, B-P).
+pagina_pdf,taxon_impreso,familia,grupo,vegetacion
+15,Asplenium serra Langsd. & Fisch.,ASPLENIACEAE,2,SARF
+15,Blechnum aff. atropurpureum A.R. Sm.,BLECHNACEAE,10.2,SP
+15,B. auratum (Fee) R.M. Tryon & Stolze,BLECHNACEAE,6,SARF/Pzo
+15,B. binervatum (Poir) C.V. Morton subsp. fragile (Desv). R.M. Tryon & Stolze,BLECHNACEAE,2,SARF
+15,B. schomburgkii (Klotzsch) C. Chr.,BLECHNACEAE,5,Pzo/SARF
+15,Cyathea fulva (Mart. & Gal.) Fee,CYATHEACEAE,6,SARF
+15,Histiopteris incisa (Thunb.) J. Sm.,DENNSTAEDTIACEAE,1,Pzo
+15,Paesia acclivis (Kunze) Kuhn,DENNSTAEDTIACEAE,7,Pzo/SARF
+15,Culcita coniifolia (Hook.) Maxon,DICKSONIACEAE,2,SARF
+15,Diplazium hians Kunze ex Klotzsch,DRYOPTERIDACEAE,2,SP/SARF
+15,Elaphoglossum andicola (Fee) T. Moore,DRYOPTERIDACEAE,7,SARF
+15,E. appressum Mickel,DRYOPTERIDACEAE,7,Pzo
+15,E. cf. lingua (C. Presl) Brack.,DRYOPTERIDACEAE,4,Pzo
+15,E. cuspidatum (Willd) Moore,DRYOPTERIDACEAE,6,SARF
+15,E. latevagans Mickel,DRYOPTERIDACEAE,7,UMRF/SARF
+15,E. minutum (Pohl ex Fee) T. Moore,DRYOPTERIDACEAE,4,Pzo
+15,E. muscosum (Sw.) T. Moore,DRYOPTERIDACEAE,4,Pzo
+15,E. nigrocostatum Mickel,DRYOPTERIDACEAE,7,SARF
+15,E. paleaceum (Hook. & Grev.) Sledge,DRYOPTERIDACEAE,4,Pzo
+15,E. papillosum (Baker) H. Christ.,DRYOPTERIDACEAE,6,SARF
+15,E. rhynchophyllum H. Christ.,DRYOPTERIDACEAE,10.2,SARF/Pzo
+15,Equisetum bogotense Kunth,EQUISETACEAE,2,Pzo
+15,Sticherus revolutus (Kunth) Ching,GLEICHENIACEAE,4,Pzo
+15,"Ceradenia intonsa L.E. Bishop, ined",GRAMMITIDACEAE,8,SP/Pzo
+15,Cochlidium pumilum L.E. Bishop,GRAMMITIDACEAE,7,SARF
+15,Grammitis leptopoda (C.H. Wright) Copel.,GRAMMITIDACEAE,5,Pzo
+15,G. xanthotrichia (Kl.) A.R. Sm.,GRAMMITIDACEAE,10.2,SARF
+15,Lellingeria major (Copel.) A.R. Sm. & R.C. Moran,GRAMMITIDACEAE,7,SARF/Pzo
+15,L. myosuroides A.R. Sm. & R.C. Moran,GRAMMITIDACEAE,1,SARF/Pzo
+15,Melpomene flabelliformis (Lag. ex Sw.) A.R. Sm & R.C. Moran,GRAMMITIDACEAE,1,Pzo
+15,M. moniliformis (Lag. ex Sw.) A.R. Sm & R.C. Moran,GRAMMITIDACEAE,4,Pzo
+15,M. xiphopteroides (Liebm.) A.R. Sm.,GRAMMITIDACEAE,4,Pzo
+15,M. sp.,GRAMMITIDACEAE,0,Pzo
+15,Terpsichore cultrata (Bory ex Willd.) A.R. Sm.,GRAMMITIDACEAE,2,SARF
+15,T. longisetosa (Hook.) A.R. Sm.,GRAMMITIDACEAE,6,SARF
+15,T. semihirsuta (Kl.) A.R. Sm.,GRAMMITIDACEAE,6,SARF/SP
+15,Hymenophyllum aff. apiculatum Mett. ex Kuhn,HYMENOPHYLLACEAE,5,SARF
+15,H. fucoides (Sw.) Sw.,HYMENOPHYLLACEAE,2,SARF
+15,H. karstenianum J.W. Sturm,HYMENOPHYLLACEAE,7,SARF
+15,H. myriocarpum Hook.,HYMENOPHYLLACEAE,6,SARF/Pzo
+15,H. sp.,HYMENOPHYLLACEAE,0,Pzo
+15,H. tegularis (Desv.) Proctor & Lourteig,HYMENOPHYLLACEAE,6,SARF
+15,H. trichomanoides Bosch.,HYMENOPHYLLACEAE,2,Pzo
+15,Isoëtes karstenii A. Braun,ISOETACEAE,9,Paz
+15,Huperzia amentacea (B. Øllg.) Holub,LYCOPODIACEAE,6,Pzo
+15,H. cf. capellae (Herter) Holub.,LYCOPODIACEAE,7,Pzo
+15,H. eversa (Poir.) B. Øllg.,LYCOPODIACEAE,6,Pzo
+15,H. molongensis (Herter) Holub.,LYCOPODIACEAE,7,SARF/Pzo
+15,H. ocanana (Herter) Holub,LYCOPODIACEAE,9,Pzo
+15,H. riobambensis (Herter) B. Øllg.,LYCOPODIACEAE,9,Pzo
+15,H. rufescens Hook. Trevis,LYCOPODIACEAE,7,Pzo
+15,H. sp.,LYCOPODIACEAE,0,SARF
+15,Lycopodiella cernua (L.) Pic. Serm.,LYCOPODIACEAE,1,SP
+15,L. pendulina (Hook.) B. Øllg.,LYCOPODIACEAE,6,SP
+15,L. riofrioi (Sodiro) B. Øllg.,LYCOPODIACEAE,6,B-P
+15,Lycopodium clavatum subsp. contiguum Kl.,LYCOPODIACEAE,6,Paz/Pzo
+15,L. jussiaei Desv. ex Poir.,LYCOPODIACEAE,4,B-P
+15,L. thyoides H. & B. ex Willd.,LYCOPODIACEAE,2,Pzo
+15,Ophioglossum crotalophorioides Walter,OPHIOGLOSSACEAE,1,Paz/Pzo
+15,Plagiogyria pectinata (Liebm.) Lellinger,PLAGIOGYRIACEAE,4,SARF/Pzo
+15,Campyloneurum amphostenon (Kunze ex Klotzsch) Fée,POLYPODIACEAE,4,Pzo
+15,Polypodium funckii Mett.,POLYPODIACEAE,7,Pzo
+15,P. sp.,POLYPODIACEAE,0,Pzo
+15,Eriosorus flexuosus (Kunth) Copel. var. flexuosus,PTERIDACEAE,4,SARF/Pzo
+15,Jamesonia imbricata (Sw.) Hook. & Grev.,PTERIDACEAE,7,Pzo
+15,Thelypteris cheilanthoides (Kunze) Proctor,THELYPTERIDACEAE,4,Pzo
+15,T. frigida (H. Christ) A.R. Sm.,THELYPTERIDACEAE,6,Pzo/SP
+15,T. prolatipedis Lellinger,THELYPTERIDACEAE,6,SARF
+15,Daucus montanus H. & B. ex Spreng.,APIACEAE,1,Pzo
+15,Hydrocotyle venezuelensis Rose ex Mathias,APIACEAE,10.1,Pzo/SARF
+15,Ilex guaramacalensis Cuello & Aymard,AQUIFOLIACEAE,10.4,Pzo/SARF
+15,Oreopanax discolor (Kunth) Decne. & Planch.,ARALIACEAE,9,SARF
+15,O. sp.1,ARALIACEAE,0,SARF
+15,O. sp.2,ARALIACEAE,0,SARF
+15,Achyrocline moritzianum Klatt,ASTERACEAE,8,Pzo
+15,A. vargasiana DC.,ASTERACEAE,3,SP
+15,Ageratina theifolia (Benth.) R.M. King & H. Rob.,ASTERACEAE,9,Pzo/SARF
+15,Baccharis prunifolia Kunth,ASTERACEAE,7,SP/SARF
+15,Cotula mexicana L.,ASTERACEAE,2,Paz
+15,Diplostephium obtusum S.F. Blake,ASTERACEAE,10.3,Paz/Pzo/SARF
+16,D. venezuelense Cuatrec.,ASTERACEAE,10.3,Pzo
+16,Gamochaeta americana (Mill.) Wedd.,ASTERACEAE,1,Pzo
+16,Hieracium avilae Kunth,ASTERACEAE,8,Paz/Pzo
+16,H. erianthum Kunth,ASTERACEAE,7,Pzo
+16,Libanothamnus griffinii (Ruiz-Terán & Lóp. Fig.) Cuatrec.,ASTERACEAE,10.4,Pzo/SARF
+16,Mikania nigropunctulata Hieron.,ASTERACEAE,5,LMRF/SARF
+16,M. stuebelii Hieron.,ASTERACEAE,7,SARF
+16,Munnozia senecionidis Benth.,ASTERACEAE,6,Pzo
+16,Paragynoxys cuatrecasasii Ruiz-Terán & López-Fig.,ASTERACEAE,10.3,SARF
+16,Pentacalia cachacoensis (Cuatrec.) Cuatrec.,ASTERACEAE,9,Pzo/SARF
+16,P. greenmaniana (Hieron.) Cuatrec.,ASTERACEAE,10.3,Pzo/SARF
+16,P. theaefolia (Benth.) Cuatrec.,ASTERACEAE,7,SARF
+16,P. vicelliptica (Cuatrec.) Cuatrec.,ASTERACEAE,10.3,SARF
+16,Ruilopezia jabonensis (Cuatrec.) Cuatrec.,ASTERACEAE,10.3,Paz/Pzo
+16,R. lopez-palacii (Ruiz-Terán & López-Figueiras) Cuatrec.,ASTERACEAE,10.4,Paz/Pzo
+16,R. paltonioides (Standl.) Cuatrec.,ASTERACEAE,10.3,Pzo/SARF
+16,R. viridis (Aristeguieta) Cuatrec.,ASTERACEAE,10.4,Pzo
+16,Sonchus oleraceus L.*,ASTERACEAE,,
+16,Corynaea crassa Hook.f,BALANOPHORACEAE,6,SARF
+16,Begonia formosissima Sandwith,BEGONIACEAE,10.3,SARF-Pzo
+16,B. lipolepis L.B. Sm. var. luteynorum (L.B. Sm. & Wassh.) Dorr,BEGONIACEAE,10.3,SP/SARF
+16,Cynoglossum amabile Stapf & J.R. Drumm.,BORAGINACEAE,1,Pzo
+16,Centropogon aff. elmanus E. Wimm.,CAMPANULACEAE,10.3,SARF
+16,C. lanceolatus E. Wimm.,CAMPANULACEAE,10.3,SP/Pzo
+16,Siphocampylus odontosepalus Vatke,CAMPANULACEAE,7,Pzo/SP
+16,Arenaria venezuelana Briq.,CARYOPHYLLACEAE,9,Paz/Pzo
+16,Stellaria cuspidata Willd. ex Schltdl.,CARYOPHYLLACEAE,2,SARF
+16,Hedyosmum translucidum Cuatrec.,CHLORANTHACEAE,7,SARF
+16,Clethra fagifolia Kunth var. fagifolia,CLETHRACEAE,6,SARF/UMRF
+16,Hypericum cardonae Cuatrec.,CLUSIACEAE,6,Paz/Pzo
+16,H. juniperinum Kunth,CLUSIACEAE,9,Paz/Pzo
+16,H. juniperinum × cardonae,CLUSIACEAE,10.4,PAz
+16,H. paramitanum N. Robson,CLUSIACEAE,10.3,Pzo/SARF
+16,Weinmannia auriculata D. Don,CUNONIACEAE,7,SARF
+16,W. fagaroides Kunth,CUNONIACEAE,2,SARF
+16,W. karsteniana Szyszyll.,CUNONIACEAE,9,SARF
+16,W. lechleriana Engl.,CUNONIACEAE,7,SARF
+16,Bejaria aestuans L.,ERICACEAE,6,Pzo
+16,Cavendishia bracteata (Ruiz & Pavon ex St.-Hil.) Hoerold,ERICACEAE,6,Pzo/SARF
+16,Disterigma acuminatum (Kunth) Nied.,ERICACEAE,3,Pzo
+16,D. alaternoides (Kunth) Nied.,ERICACEAE,6,Pzo/SARF
+16,Gaultheria anastomosans (L.f.) Kunth,ERICACEAE,6,Pzo/SARF
+16,G. buxifolia Willd.,ERICACEAE,7,Pzo
+16,G. erecta Vent.,ERICACEAE,2,Pzo/SARF
+16,G. glomerata (Cav.) Sleum.,ERICACEAE,7,Pzo
+16,G. hapalotricha A.C. Sm.,ERICACEAE,7,Pzo
+16,Pernettya prostrata (Cav.) DC.,ERICACEAE,2,Pzo/Paz
+16,Psammisia hookeriana Klotzsch.,ERICACEAE,9,SARF
+16,Sphyrospermum buxifolium Poepp. & Endl.,ERICACEAE,5,Pzo
+16,Themistoclesia dependens (Benth.) A.C. Smith,ERICACEAE,8,Pzo/SARF
+16,Thibaudia floribunda Kunth.,ERICACEAE,7,SARF
+16,Vaccinium corymbodendron Dunal,ERICACEAE,7,Pzo/SARF
+16,Gentianella nevadensis (Gilg.) Weaver & Rüdenberg,GENTIANIACEAE,8,Paz/Pzo
+16,Halenia sp.,GENTIANIACEAE,0,Pzo
+16,Macrocarpaea bracteata Ewan,GENTIANIACEAE,10.3,UMRF/SARF
+16,Geranium stoloniferum Standl.,GERANIACEAE,10.3,Paz/Pzo
+16,Glossoloma chrysanthus (Pl. & Tr.) J. Clark,GESNERIACEAE,10.3,SARF
+16,Utricularia alpina Jacq.,LENTIBULARIACEAE,2,Pzo
+16,Dendrophtora sp. A.,LORANTHACEAE,0,Pzo/SARF
+16,Gaiadendron punctatum (R. & P.) G. Don,LORANTHACEAE,5,UMRF/SARF
+16,Phoradendron sp.,LORANTHACEAE,0,Pzo/SARF
+16,Chaetolepis lindeniana (Naudin) Triana,MELASTOMATACEAE,9,Pzo/SARF
+16,Miconia arbutifolia Naud.,MELASTOMATACEAE,10.1,SARF/SP
+16,M. elvirae Wurdack,MELASTOMATACEAE,10.4,SARF
+16,M. jahnii Pittier,MELASTOMATACEAE,8,SARF
+16,M. tinifolia Naud.,MELASTOMATACEAE,8,Pzo/SARF
+16,Monochaetum discolor H. Karst.,MELASTOMATACEAE,10.3,Pzo/SARF
+16,Cybianthus laurifolius (Mez) Agost.,MYRSINACEAE,9,SARF
+16,C. marginatus (Benth.) Pipoly,MYRSINACEAE,7,Pzo/SARF
+16,C. stapfii (Mez) Agostini,MYRSINACEAE,9,SARF
+16,Geissanthus andinus Mez,MYRSINACEAE,8,SARF
+16,Myrsine dependens (R. & P.) Spreng.,MYRSINACEAE,6,Pzo/SARF
+16,Myrcianthes myrsinoides (Kunth) Grifo,MYRTACEAE,7,SARF
+16,Ugni myricoides (Kunth.) O. Berg.,MYRTACEAE,4,Pzo
+16,Epilobium denticulatum Ruiz & Pavon,ONAGRACEAE,6,Pzo
+16,Fuchsia membranacea Hemsl.,ONAGRACEAE,10.3,SARF
+16,Oxalis sp.,OXALIDACEAE,0,Pzo
+16,Phytolacca rugosa A. Braun & C.D. Bouche,PHYTOLACCACEAE,6,Paz
+16,Peperomia acuminata Ruiz & Pavon,PIPERACEAE,4,SARF
+16,P. sp. 1,PIPERACEAE,0,SARF
+16,P. sp. 2,PIPERACEAE,0,SARF
+16,Plantago australis L.,PLANTAGINACEAE,2,Pzo
+16,Monnina meridensis Planch. & Lind. ex Wedd,POLYGALACEAE,10.3,Pzo
+16,M. sp.1,POLYGALACEAE,0,SARF
+16,M. sp.2,POLYGALACEAE,0,SARF
+16,Muehlenbeckia tamnifolia (Kunth) Meisn.,POLYGONACEAE,2,Pzo
+16,Rumex acetosella L.*,POLYGONACEAE,,
+16,Hesperomeles obtusifolia (Pers.) Lindl.,ROSACEAE,6,Paz/Pzo/SARF
+16,H. sp.,ROSACEAE,0,Pzo/SARF
+16,Lachemilla verticillata (Fielding & Gardner) Rothm.,ROSACEAE,6,Paz
+16,Rubus acanthophyllos Focke,ROSACEAE,7,Pzo
+16,Arcytophyllum nitidum (Kunth) Schltdl.,RUBIACEAE,9,Pzo
+17,Galium hypocarpium (L.) Endl. ex Griseb.,RUBIACEAE,6,Pzo
+17,Manettia lindenii Sprague,RUBIACEAE,10.3,Pzo
+17,M. moritziana (K. Schum.) Werham.,RUBIACEAE,10.1,Pzo/SP
+17,Nertera granadensis (Mutis ex L.f.) Druce,RUBIACEAE,1,Paz/Pzo
+17,Palicourea jahnii Standl.,RUBIACEAE,10.3,Pzo/SARF
+17,Psychotria dunstervilleorum Steyerm.,RUBIACEAE,10.3,SARF
+17,Calceolaria tripartita R. & P.,SCROPHULARIACEAE,2,Pzo
+17,Castilleja fissifolia L.f.,SCROPHULARIACEAE,2,Pzo
+17,Sibthorpia repens (L.) Kuntze,SCROPHULARIACEAE,6,SARF/Pzo
+17,Cestrum buxifolium Kunth,SOLANACEAE,9,SARF/SP
+17,Deprea paneroi Benitez et Martinez,SOLANACEAE,10.4,Pzo/SARF
+17,Solanum macrotonum Bitter,SOLANACEAE,5,Pzo
+17,Symplocos tamana Steyerm.,SYMPLOCACEAE,10.3,SARF
+17,"Freziera serrata A.L. Weitzman, ined.",THEACEAE,10.3,UMRF/SARF
+17,Tropaeolum deckerianum Moritz & H. Karst.,TROPAEOLACEAE,8,Pzo
+17,Pilea sp.,URTICACEAE,0,SARF
+17,Valeriana quirorana Xena,VALERIANACEAE,10.3,Pzo
+17,Viola stipularis Sw.,VIOLACEAE,4,Pzo
+17,Drimys granadensis L.f.,WINTERACEAE,6,SARF
+17,Bomarea amilcariana Stergios & Dorr,ALSTROEMERIACEAE,10.4,Pzo
+17,B. edulis (Tussac) Herb.,ALSTROEMERIACEAE,2,SARF
+17,Greigia sp.,BROMELIACEAE,0,Pzo
+17,Guzmania squarrosa (Mez & Sodiro) L.B. Sm. & Pittdn.,BROMELIACEAE,7,Pzo/SARF
+17,Puya aristeguietae L.B. Sm.,BROMELIACEAE,8,Pzo
+17,Puya sp. nov.,BROMELIACEAE,10.4,Pzo
+17,Tillandsia complanata Benth,BROMELIACEAE,4,SP
+17,Carex bonplandii Kunth,CYPERACEAE,1,Paz/Pzo
+17,C. jamesonii Boott,CYPERACEAE,6,Pzo
+17,Eleocharis acicularis (L.) Roem. & Schult.,CYPERACEAE,1,PAz
+17,Oreobolus venezuelensis Steyerm.,CYPERACEAE,6,Paz/Pzo
+17,Rhynchospora gollmeri Boeck.,CYPERACEAE,10.2,Paz/Pzo
+17,R. guaramacalensis M. Strong,CYPERACEAE,10.4,Pzo
+17,R. cf. lechleri Steud.,CYPERACEAE,5,Pzo
+17,R. macrochaeta Steud. ex Boeck.,CYPERACEAE,6,Pzo
+17,R. ruiziana Boeck,CYPERACEAE,6,Pzo
+17,R. sp.,CYPERACEAE,0,Pzo
+17,Paepalanthus pilosus (Kunth) Kunth,ERIOCAULACEAE,6,Paz/Pzo
+17,Hypoxis decumbens L.,HYPOXIDACEAE,1,SP
+17,Orthrosanthus acorifolius (Kunth) Ravenna,IRIDACEAE,9,Paz/Pzo
+17,Sisyrinchium tinctorium Kunth,IRIDACEAE,6,Pzo
+17,S. sp.,IRIDACEAE,0,Paz
+17,Juncus bufonius L.,JUNCACEAE,1,Pzo
+17,J. stipulatus Nees & Meyen,JUNCACEAE,3,Pzo
+17,Luzula gigantea Desv.,JUNCACEAE,6,Pzo
+17,Excremis coarctata (Ruiz & Pav.) Baker,LILIACEAE,7,Pzo
+17,Brachionidium tuberculatum Lindl.,ORCHIDACEAE,7,SARF
+17,Cranichis antioquensis Schltr.,ORCHIDACEAE,6,SARF
+17,Elleanthus aurantiacus (Lindl.) Rchb.f,ORCHIDACEAE,2,Pzo
+17,E. flavescens (Lindl.) Rchb.f.,ORCHIDACEAE,7,Pzo
+17,E. maculatus (Lindl.) Rchb. f.,ORCHIDACEAE,6,Pzo
+17,Epidendrum frutex Rchb.f.,ORCHIDACEAE,7,Pzo
+17,E. guaramacalensis Hagsater,ORCHIDACEAE,10.4,Pzo
+17,"Gomphichis costaricensis (Schltr.) Ames, F.T. Hubb. & Schweinf.",ORCHIDACEAE,6,SP/SARF
+17,Odontoglossum megalophium Lindl.,ORCHIDACEAE,7,SARF
+17,O. ramosissimun Rchb.f.,ORCHIDACEAE,7,Pzo
+17,O. schillerianum Rchb.f.,ORCHIDACEAE,9,SARF
+17,Pachyphyllum crystallinum Lindl.,ORCHIDACEAE,6,SARF
+17,Pleurothallis glossopogon Rchb. f.,ORCHIDACEAE,8,SARF
+17,Pterichis multiflora (Lindl.) Schltr.,ORCHIDACEAE,8,Pzo
+17,Agrostis basalis Luces,POACEAE,10.1,PAz
+17,A. perennans (Walter) Tucker,POACEAE,1,PAz
+17,A. sp. B,POACEAE,0,PAz
+17,"Aulonemia ximenae L.G. Clark, Judz. & C.D. Tyrrell",POACEAE,9,SP
+17,Calamagrostis bogotensis (Pilg.) Pilg.,POACEAE,6,Paz/Pzo
+17,C. planifolia (Kunth) Trin. ex Steud.,POACEAE,7,Pzo
+17,C. sp. A,POACEAE,0,Paz/Pzo
+17,Chusquea aff. fendleri Munro,POACEAE,9,Pzo
+17,C. angustifolia (Soderstr. & C.E. Calderón) L.G. Clark,POACEAE,9,Pzo/Paz/SARF
+17,C. mollis (Swallen) L.G. Clark,POACEAE,9,Pzo/SP
+17,C. spectabilis L.G. Clark,POACEAE,8,Pzo/SP
+17,C. spencei Ernst.,POACEAE,9,Pzo/SARF
+17,C. steyermarkii L.G. Clark,POACEAE,10.2,Pzo
+17,C. tessellata Munro,POACEAE,7,Pzo
+17,Cortaderia hapalotricha (Pilg.) Conert.,POACEAE,6,Paz/Pzo
+17,Danthonia secundiflora J. Presl. subsp. secundiflora,POACEAE,2,Pzo
+17,Festuca guaramacalana Stancik,POACEAE,10.4,Pzo
+17,Festuca sp.,POACEAE,0,Pzo
+17,Ortachne erectifolia (Swallen) Clayton,POACEAE,6,PAz
+17,Poa annua L.*,POACEAE,,
+17,,POACEAE,1,Pzo
+17,Polypogon elongatus Kunth*,POACEAE,,
+17,Isidrogalvia robustior (Steyerm.) Cruden.,TOFIELDIACEAE,10.3,Pzo
+17,Xyris subulata Ruiz & Pav. var. acutifolia Heimerl.,XYRIDACEAE,6,Paz/Pzo

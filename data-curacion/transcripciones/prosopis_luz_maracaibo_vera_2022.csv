@@ -1,0 +1,28 @@
+# Vera 2022, Tabla 1 (PDF p. 9): capa de texto del PDF, una fila por especie.
+# «Merremia quinquefolia (L.) Hallier f.» se añade a mano: el texto la parte en cuatro líneas.
+pagina_pdf,taxon_impreso,familia
+9,Amaranthus dubius,Amaranthaceae
+9,Annona muricata L.,Annonaceae
+9,Cordia dentada Poir. in Lam.,Boraginaceae
+9,Heliotropium indicum L.,Boraginaceae
+9,Ipomoea carnea Jacq.,Convolvulaceae
+9,Cucumis anguria L.,Cucurbitaceae
+9,Momordica charantia L.,Cucurbitaceae
+9,Croton lobatus L.,Euphorbiaceae
+9,Euphorbia hirta L.,Euphorbiaceae
+9,Phyllanthus niuri,Euphorbiaceae
+9,Sida rhombifolia L.,Malvaceae
+9,Sida salviifolia C. Presl.,Malvaceae
+9,Azadirachta indica A. Juss.,Meliaceae
+9,Mimosa pudica L.,Mimosaceae
+9,Samanea saman (Jacq.) Merr.,Mimosaceae
+9,Mollugo verticillata L.,Molluginaceae
+9,Boherhavia diffusa L.,Nyctaginaceae
+9,Passiflora foetida L.,Passifloraceae
+9,Cenchrus ciliaris L.,Poaceae
+9,Megathyrsus maximus (Jacq.) B.,Poaceae
+9,Portulaca pilosa L.,Portulacaceae
+9,Melochia tomentosa L.,Sterculiaceae
+9,Corchorus aestuans L.,Tiliaceae
+9,Tribulus cistoides L.,Zygophyllaceae
+9,Merremia quinquefolia (L.) Hallier f.,Convolvulaceae
