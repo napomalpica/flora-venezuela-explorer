@@ -17,8 +17,8 @@ const REPO = "https://github.com/napomalpica/flora-venezuela-explorer";
 // sección, y dice exactamente de qué trata. El número de cada sección sale de su posición.
 const SECCIONES = [
   ["Lo esencial", [
-    ["construccion", "Cómo se elaboran los datos del explorador"],
-    ["nombres", "Cómo se decide el nombre científico de cada especie"],
+    ["construccion", "Cómo se integran las fuentes de datos"],
+    ["nombres", "Normalización de los nombres científicos según POWO/WCVP"],
     ["respaldo", "Qué especies incluye el explorador y con qué respaldo"],
     ["evidencia", "Tipos de registro que sitúan una especie en un lugar"],
     ["areas", "Cómo se obtiene la lista de especies de un área"]]],
@@ -116,7 +116,7 @@ export async function render(root) {
 
     <section class="claves"><h2>Cinco principios del método</h2>
       <ol class="claves-list">
-        <li><b>Un nombre aceptado por especie.</b> Una misma especie puede figurar con nombres distintos en obras de distintas épocas. Aquí se cuenta una sola vez, con el nombre que acepta hoy la lista mundial de los Jardines Botánicos de Kew (WCVP).</li>
+        <li><b>Nombres normalizados según POWO/WCVP.</b> Una misma especie puede figurar con nombres distintos en obras de distintas épocas. Cada nombre se remite al nombre aceptado en POWO/WCVP (Jardines Botánicos de Kew), y la especie se cuenta una sola vez. El explorador no propone ni modifica nombres.</li>
         <li><b>Cada dato conserva su fuente.</b> Los registros del Nuevo Catálogo, de los herbarios y de cada obra regional se guardan y se muestran por separado; nunca se fusionan. En el mapa y en las fichas se puede elegir qué fuentes ver.</li>
         <li><b>Presencia y presencia potencial son cosas distintas.</b> Hay presencia cuando un registro (una coordenada de herbario o la cita de una obra para el estado) sitúa la especie en el lugar. Una especie «potencial» no tiene ningún registro en el lugar: solo es compatible con él por su estado y su altitud, y nunca se cuenta como presente.</li>
         <li><b>Cada especie tiene un nivel de respaldo.</b> El nivel, del 1 (la reconoce POWO en Venezuela) al 4 (solo la documentan ejemplares de herbario y POWO no la conoce como nativa en la región neotropical), indica qué tipo de fuente sostiene su presencia en el país (sección ${num("respaldo")}).</li>
@@ -128,14 +128,14 @@ export async function render(root) {
     <nav class="toc toc-grupos">${SECCIONES.map(([g, s]) => `<div><span>${g}</span>${s.map(([id, l]) => `<a href="#" data-to="${id}">${num(id)}. ${l}</a>`).join("")}</div>`).join("")}</nav>
 
     <section id="construccion">${h2("construccion")}
-      ${enPocas("los datos se elaboran en cuatro pasos: (1) se reúnen los registros de cada fuente; (2) cada nombre científico se sustituye por el nombre aceptado en la WCVP; (3) cada registro se guarda junto con la fuente de la que procede; (4) con esos registros se generan el mapa, las fichas de especie, los informes de área y las descargas.")}
+      ${enPocas("el explorador no produce datos propios: reúne los registros de bases de datos y obras publicadas y los integra en cuatro pasos: (1) se recopilan los registros de cada fuente; (2) cada nombre científico se remite a su nombre aceptado en POWO/WCVP; (3) cada registro se conserva junto con la fuente de la que procede; (4) con esos registros se presentan el mapa, las fichas de especie, los informes de área y las descargas.")}
       <p>Una misma especie aparece con nombres distintos en obras de épocas diferentes, y sus registros proceden de fuentes de distinta naturaleza: un catálogo nacional, un ejemplar de herbario, el inventario de una localidad. Por eso cada registro queda unido a su fuente. «El Nuevo Catálogo cita esta especie en Mérida» y «este ejemplar se recolectó en estas coordenadas» son dos datos distintos, y así se muestran.</p>
       ${diagramaFlujo()}
     </section>
 
     <section id="nombres">${h2("nombres")}
-      ${enPocas(`cada especie lleva el nombre que acepta hoy la <strong>${esc(refName("wcvp"))}</strong>, la lista mundial de los Jardines Botánicos de Kew, que también publica ${esc(refName("powo"))}.`)}
-      <p>Si el Catálogo o una obra regional usan un nombre que hoy es un sinónimo, la planta se cuenta bajo su nombre aceptado y el nombre antiguo sigue siendo buscable. Con ese criterio, el explorador reúne <strong>${fmt(DB.species.length)}</strong> especies aceptadas y <strong>${fmt(DB.synonyms.length)}</strong> <a href="#/sinonimos">sinónimos</a>.</p>
+      ${enPocas(`el explorador no propone ni modifica nombres: los nombres de todas las fuentes se normalizan según la <strong>${esc(refName("wcvp"))}</strong>, la lista mundial de los Jardines Botánicos de Kew que publica ${esc(refName("powo"))}. Cada especie aparece con el nombre que POWO/WCVP acepta hoy.`)}
+      <p>Si el Catálogo o una obra regional usan un nombre que POWO/WCVP trata hoy como sinónimo, la especie se cuenta bajo el nombre aceptado y el nombre de la fuente sigue siendo buscable. Tras esta normalización, el explorador reúne <strong>${fmt(DB.species.length)}</strong> especies aceptadas y <strong>${fmt(DB.synonyms.length)}</strong> <a href="#/sinonimos">sinónimos</a>.</p>
       ${detalle(`<ul class="plain-list">
         <li><b>La WCVP es el criterio de referencia.</b> Si la WCVP (y POWO, que la publica) trata dos nombres como especies distintas, aquí también se consideran distintas, aunque una obra los trate como una sola.</li>
         <li><b>No se fuerza ningún nombre.</b> Un nombre que la WCVP deja «sin ubicar» no se une a ningún otro. Un nombre que no aparece en la WCVP solo se considera igual a otro casi idéntico de la misma familia (como mucho dos letras de diferencia), y la ficha lo avisa. Los nombres mal aplicados (<i>auct., non</i>) no se usan para cruzar.</li>
@@ -356,12 +356,12 @@ function comoLeerCita() {
 function diagramaFlujo() {
   const cajas = [
     ["Fuentes", ["Catálogo nacional", "Herbarios (GBIF,", "PteridoPortal)", "Obras regionales", "Listas rojas"]],
-    ["Nombres unificados", ["Cada nombre se", "lleva a su nombre", "aceptado según", "WCVP / POWO"]],
+    ["Nombres normalizados", ["Cada nombre se", "remite a su nombre", "aceptado en", "POWO / WCVP"]],
     ["Cada dato con su fuente", ["Cada registro se", "guarda junto con", "la fuente de la", "que procede"]],
     ["Resultados", ["Mapa", "Fichas de especie", "Informes de área", "Descargas CSV"]],
   ];
   const w = 170, gap = 34, x0 = 10;
-  return `<figure class="diagrama"><svg viewBox="0 0 ${x0 * 2 + cajas.length * w + (cajas.length - 1) * gap} 170" role="img" aria-label="Flujo de datos: fuentes, nombres unificados, evidencias separadas y resultados">
+  return `<figure class="diagrama"><svg viewBox="0 0 ${x0 * 2 + cajas.length * w + (cajas.length - 1) * gap} 170" role="img" aria-label="Integración de las fuentes: fuentes, nombres normalizados según POWO/WCVP, registros con su fuente y resultados">
     <defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6f9a24"/></marker></defs>
     ${cajas.map(([t, ls], i) => {
       const x = x0 + i * (w + gap);
@@ -370,7 +370,7 @@ function diagramaFlujo() {
         ${ls.map((l, j) => `<text x="${x + w / 2}" y="${66 + j * 20}" text-anchor="middle" class="d-s">${l}</text>`).join("")}
         ${i < cajas.length - 1 ? `<line x1="${x + w + 3}" y1="85" x2="${x + w + gap - 4}" y2="85" stroke="#6f9a24" stroke-width="2" marker-end="url(#fl)"/>` : ""}`;
     }).join("")}
-  </svg><figcaption>El camino de cada dato. En el paso 3, cada registro queda unido a su fuente (por ejemplo, el Catálogo o un herbario), de modo que en el mapa y en las fichas siempre se sabe de dónde viene.</figcaption></figure>`;
+  </svg><figcaption>Recorrido de cada registro desde su fuente hasta el explorador. En el paso 3, cada registro queda unido a su fuente (por ejemplo, el Catálogo o un herbario), de modo que en el mapa y en las fichas siempre se sabe de dónde viene.</figcaption></figure>`;
 }
 
 function diagramaEvidencia() {
