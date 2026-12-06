@@ -77,6 +77,8 @@ EXTRACTOR_PROPIO = {
     "delta_monagas_larez_2011": "extraer_listas_regionales.py",
     "cucurital_rodriguez_2018": "extraer_listas_regionales.py",
     "flora_llanos_duno_2007": "extraer_listas_regionales.py",
+    "adiciones_llanos_aymard_2017": "extraer_adiciones_llanos_aymard.py",
+    "avila_meier_2004": "extraer_suplemento_avila_meier.py",
     "bosque_deciduo_lopez_ramirez_2004": "extraer_listas_regionales.py",
     "cuenca_alta_rio_aragua_calzadilla_2008": "extraer_listas_regionales.py",
     "turbera_sphagnum_merida_acero_2016": "extraer_listas_regionales.py",
