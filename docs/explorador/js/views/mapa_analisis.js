@@ -365,7 +365,7 @@ export function createAnalyzer(ctx) {
       <li><b>GPS dentro de la zona.</b> Ocurrencias de GBIF y PteridoPortal cuyas coordenadas caen dentro.</li>
       <li><b>Bibliografía regional.</b> Obras cuya área de estudio se cruza con la zona; obras sin polígono que cubren un estado de la zona con altitud compatible; y revisiones taxonómicas nacionales, desactivadas por defecto.</li>
       <li><b>Estado completo.</b> Si la zona cubre ≥ ${FULL_COVER_PCT} % de un estado y no hay recorte, se incorporan sus registros estatales: los del ${refName("catalogo")} y los de especímenes de herbario con estado declarado (GBIF, PteridoPortal).</li>
-      <li><b>Potencial.</b> Si la zona cubre solo parte de un estado, se proyectan las especies que el Catálogo registra en ese estado con un rango de altitud compatible. Solo quedan como potenciales las que no tienen ninguna otra evidencia en la zona. <i>No equivale a presencia verificada.</i></li>
+      <li><b>Potencial.</b> Si la zona cubre solo parte de un estado, se proyectan las especies que el Catálogo registra en ese estado con un rango de altitud compatible. Lo mismo con la bibliografía regional sin localidad en la zona. Solo quedan como potenciales las que no tienen ninguna otra evidencia en la zona. <i>Su presencia no está confirmada: pueden estar o no.</i></li>
     </ol>
     <p class="small muted">Altitud: bandas de ${ALT_BAND_M} m del modelo digital de elevación (${refCite("provitaEstados")}). Formaciones vegetales: ${refName("ecosistemas")}; las superficies por formación son exactas (cruce de capas), no un muestreo.</p>`;
   }
@@ -518,36 +518,86 @@ export function createAnalyzer(ctx) {
       return card(c.color, l.length, esc(c.label), [extra[c.id], parts.join(" · ")].filter(Boolean).join(" · "));
     }).join("");
     const dirL = inCls(recs, ["area"]), weakL = inCls(recs, ["dudoso", "potencial"]);
-    const split = (f) => `${fmt(f(dirL))} documentadas en el área · ${fmt(f(weakL))} solo potenciales o dudosas`;
+    const split = (f) => `${fmt(f(dirL))} con presencia confirmada en el área · ${fmt(f(weakL))} potenciales o dudosas (sin confirmar)`;
     const cards = `<div class="kpi-cards">${summary}
       ${card("#c8553d", nEnd(recs), "Especies endémicas de Venezuela", split(nEnd))}
       ${card("#d81e05", nThr(recs), `Especies amenazadas (${refName("libroRojo")}, o Lista Roja de la UICN)`, split(nThr))}
     </div>
     <p class="small muted">Todas las cifras son números de especies de plantas vasculares (helechos, gimnospermas y plantas con flor). Una misma especie puede aparecer en varias tarjetas; dentro de cada tarjeta se cuenta una sola vez.</p>`;
 
+    // Lectura: un solo relato. Primero el resumen (presencia confirmada + potencial, con endémicas y
+    // amenazadas de cada grupo); después el detalle de cada grupo y de la zona. Cifras sobre todas
+    // las especies con evidencia (tras los filtros taxonómicos), igual que las barras de evidencia.
     const parts = [];
-    const altLit = soloBordes && rep.crop.bordes.every((b) => b.modo === "bibliografia");
-    parts.push(`<p><strong>Dónde está el área.</strong> Ocupa ${sup(rep.areaM2)} en ${statesTxt || "una zona sin estado asignado"}${rep.ups[0] ? `, sobre todo en la unidad de paisaje ${esc(rep.ups[0].name)}` : ""}${altLit ? "." : `, ${altTxt} de altitud (${esc(CITAS.dem)}).`}${soloBordes ? rep.crop.bordes.map((b) => ` ${esc(bordeExplica(b, rep.crop.bordes.length === 1 ? rep : null))}`).join("") : rep.crop ? ` Se analiza solo una parte de la zona elegida: ${esc(cropText(rep))} (${sup(rep.crop.fullAreaM2)} sin recortar).` : ""}</p>`);
-    parts.push(`<p><strong>Plantas registradas dentro del área.</strong> ${gps.length ? `${fmt(gps.length)} especies tienen al menos un espécimen de herbario u observación con coordenadas que caen dentro del área (${esc(CITAS.gps)}). Es la evidencia más directa de presencia.` : "No hay especímenes con coordenadas dentro del área en GBIF ni en PteridoPortal."}</p>`);
     const lre = withKeys(["lre"]);
-    if (lre.length) parts.push(`<p><strong>Plantas que nombra el Libro Rojo de los Ecosistemas.</strong> Al describir ${S.area.zona?.items.length > 1 ? "estas formaciones" : "esta formación"}, el ${esc(refName("libroRojoEco"))} nombra <strong>${fmt(lre.length)}</strong> especies (${esc(refIn("ecosistemas"))}; ${esc(refIn("ecoFichas"))}).</p>`);
-    if (wLocal.length) parts.push(`<p><strong>Plantas citadas en estudios de esta zona.</strong> ${fmt(bibLocal.length)} especies aparecen en ${wLocal.length === 1 ? "el inventario" : "los inventarios"} ${wLocal.map(cite).join("; ")}, cuya zona de estudio se cruza con el área.</p>`);
-    if (wTerr.length) parts.push(`<p><strong>Bibliografía regional sin localidad en el área.</strong> ${wTerr.map(cite).join("; ")} no ${wTerr.length === 1 ? "tiene" : "tienen"} un área de estudio delimitada en nuestros datos: dicen en qué estado está cada especie, no dónde. Es el mismo tipo de dato que el Catálogo y se trata igual: ${bibTerr.length ? `<strong>${fmt(bibTerr.length)}</strong> especies citadas en un estado que el área cubre por completo cuentan como presencia` : "ningún estado citado está cubierto por completo"}; ${bibPot.length ? `<strong>${fmt(bibPot.length)}</strong> citadas en estados cubiertos solo en parte, sin otra evidencia, son <strong>potenciales</strong> (estado + altitud de la especie)` : "no quedan especies potenciales por esta vía"}.</p>`);
+    const pl = (n, uno, varios) => `${fmt(n)} ${n === 1 ? uno : varios}`;
+    const grupo = (l) => `${pl(nEnd(l), "endémica", "endémicas")} de Venezuela y ${pl(nThr(l), "amenazada", "amenazadas")} (Libro Rojo o UICN)`;
+    // Cita dentro de un paréntesis: «Briceño & Morillo 2002», sin paréntesis anidados
+    const citeIn = (w) => esc(w.meta.cita_corta.replace(/ \(([^()]*(?:\[[^\]]*\])?)\)$/, " $1"));
+    const enumera = (arr) => (arr.length < 2 ? arr.join("") : `${arr.slice(0, -1).join(", ")} y ${arr[arr.length - 1]}`);
+    // Estados de la zona: uno solo se nombra si no es la propia zona («Trujillo (8.339 km²)»); varios, con su parte
+    const estadosPct = rep.states.length > 1 ? `; ${rep.states.map((x) => `${stName(x.s)} ${x.pct >= 0.5 ? `${fmt(Math.round(x.pct))} %` : "menos del 1 %"}`).join(", ")}`
+      : rep.states.length === 1 && stName(rep.states[0].s) !== esc(S.area.name) ? `, en ${stName(rep.states[0].s)}` : "";
+    const potL = inCls(recs, ["potencial"]), dudL = inCls(recs, ["dudoso"]);
+    const nConf = dirL.length, nPotT = potL.length, nDud = dudL.length;
+    const potBibAll = withKeys(["regp", "revp"]);
+    const potAmbas = recs.filter(([, r]) => r.keys.has("pot") && (r.keys.has("regp") || r.keys.has("revp"))).length;
+    const wPot = wTerr.filter((w) => w.potIds.length);
+    const especies = (n) => `${fmt(n)} ${n === 1 ? "especie" : "especies"}`;
+    const solo = rep.soloBiblio;
+    const nSoloArea = solo ? [...solo.area].filter((id) => S.filteredIds.has(id)).length : 0;
+    const nSoloPot = solo ? [...solo.pot].filter((id) => S.filteredIds.has(id)).length : 0;
+    const fuentesPot = [nPot ? `el ${esc(CITAS.catalogoCorta)}` : "", potBibAll.length ? `la bibliografía regional sin localidad en el área (${wPot.map(citeIn).join("; ") || "revisiones taxonómicas"})` : ""].filter(Boolean);
+
+    // 1. Resumen
+    const lis = [];
+    lis.push(`<li><strong>${especies(nConf)} con presencia confirmada</strong>: algún registro las sitúa dentro del área (${[gps.length ? "ejemplares de herbario u observaciones con coordenadas" : "", wLocal.length ? "inventarios de esta zona" : "", lre.length ? "el Libro Rojo de los Ecosistemas" : "", full.length ? `registros de ${full.length === 1 ? "un estado" : "estados"} que el área cubre por completo` : ""].filter(Boolean).join(", ") || "ninguna fuente las registra aquí"}). Entre ellas, ${grupo(dirL)}.</li>`);
+    if (nPotT) lis.push(`<li><strong>${especies(nPotT)} potenciales</strong>, cuya presencia no está confirmada: ${fuentesPot.join(" y ")} ${fuentesPot.length > 1 ? "las citan" : "las cita"} en ${pj.states.length === 1 ? "un estado" : "estados"} que el área cubre solo en parte, con una altitud compatible, pero ningún registro las sitúa dentro del área. Pueden estar aquí o no. Entre ellas, ${grupo(potL)}.</li>`);
+    if (nDud) lis.push(`<li><strong>${especies(nDud)}</strong> solo con un registro dudoso («?») o sin fuente desagregada; no se cuentan como presencia confirmada. Entre ellas, ${grupo(dudL)}.</li>`);
+    parts.push(`<p><strong>En resumen.</strong> En ${esc(S.area.name)} (${sup(rep.areaM2)}${estadosPct}) hay <strong>${especies(recs.length)}</strong> de plantas vasculares${ctx.filterSentence()} con alguna fuente:</p><ul class="narr-list">${lis.join("")}</ul>`);
+
+    // 2. Presencia confirmada, fuente por fuente
+    const conf = [];
+    conf.push(gps.length
+      ? `${especies(gps.length)} tienen al menos un ejemplar de herbario u observación con coordenadas dentro del área (${esc(CITAS.gps)}), en ${fmt(rep.gpsLocalities)} localidades: es la evidencia más directa.`
+      : "No hay ejemplares con coordenadas dentro del área en GBIF ni en PteridoPortal.");
+    if (lre.length) conf.push(`Al describir ${S.area.zona?.items.length > 1 ? "estas formaciones" : "esta formación"}, el ${esc(refName("libroRojoEco"))} nombra ${especies(lre.length)} (${esc(refIn("ecosistemas"))}; ${esc(refIn("ecoFichas"))}).`);
+    if (wLocal.length) conf.push(`${especies(bibLocal.length)} aparecen en ${wLocal.length === 1 ? "el inventario" : "los inventarios"} ${enumera(wLocal.map(cite))}, cuya zona de estudio se cruza con el área.`);
     if (full.length) {
       const nCat = nKey("cat"), nHerb = withKeys(["hg", "hp"]).length, nQ = nKey("catQ"), nRes = nKey("res");
-      parts.push(`<p><strong>Estados completos.</strong> Como el área cubre todo ${full.join(", ")}, se incorporan sus registros estatales, cada uno por separado: ${fmt(nCat)} especies según el ${esc(CITAS.catalogoCorta)} y ${fmt(nHerb)} con especímenes de herbario en ese estado (GBIF, PteridoPortal)${nQ ? `; además, ${fmt(nQ)} con registro dudoso («?») en el Catálogo, que no se cuenta como presencia` : ""}${nRes ? `; y ${fmt(nRes)} con el estado en la distribución consolidada sin fuente desagregada (auditoría)` : ""}.</p>`);
+      conf.push(`Como el área cubre todo ${full.join(", ")}, se incorporan sus registros estatales, cada uno por separado: ${fmt(nCat)} especies según el ${esc(CITAS.catalogoCorta)} y ${fmt(nHerb)} con ejemplares de herbario en ese estado (GBIF, PteridoPortal)${bibTerr.length ? `; ${fmt(bibTerr.length)} citadas para ese estado en la bibliografía regional sin localidad (${wTerr.map(citeIn).join("; ")})` : ""}${nQ ? `; además, ${fmt(nQ)} con registro dudoso («?») en el Catálogo, que no se cuenta como presencia confirmada` : ""}${nRes ? `; y ${fmt(nRes)} con el estado en la distribución consolidada sin fuente desagregada (auditoría)` : ""}.`);
     }
-    if (pj.states.length) {
-      const byS = pj.states.map((s) => `${stName(s)}: ${fmt([...pj.byState[s]].filter((id) => S.filteredIds.has(id)).length)}`).join("; ");
-      parts.push(`<p><strong>Proyección según el Nuevo Catálogo de la Flora Vascular de Venezuela.</strong> El área cubre solo una parte de ${pj.states.map(stName).join(", ")}${rep.crop ? " (o la zona tiene un recorte de altitud o de formación)" : ""}, así que no podemos afirmar que todas las plantas de ese estado estén aquí. Según el ${esc(CITAS.catalogoCorta)}, <strong>${fmt(projF.length)} especies</strong> están registradas en ese estado con un rango de altitud que incluye la del área (${byS}). De ellas, <strong>${fmt(projBy("area"))}</strong> ya están documentadas dentro del área; las otras <strong>${fmt(nPot)} son potenciales</strong>: podrían estar aquí por estado y altitud, pero ninguna fuente las registra en el área.${pj.includeNoAlt ? " Se incluyen especies sin altitud en el Catálogo." : " No se cuentan las especies sin altitud en el Catálogo."}</p>`);
+    if (nSoloArea) conf.push(`${especies(nSoloArea)} de la bibliografía regional están citadas en un estado del área donde el Nuevo Catálogo no las registra: es el aporte propio de esas obras.`);
+    parts.push(`<p><strong>Presencia confirmada (${especies(nConf)}).</strong> ${conf.join(" ")}</p>`);
+
+    // 3. Presencia potencial, fuente por fuente
+    if (nPotT) {
+      const pot = [];
+      pot.push(`El área cubre solo una parte de ${pj.states.length ? pj.states.map(stName).join(", ") : "los estados de la bibliografía"}${rep.crop ? " (o la zona tiene un recorte de altitud o de formación)" : ""}, así que no se puede afirmar que todas las plantas citadas para ${pj.states.length > 1 ? "esos estados" : "ese estado"} estén aquí.`);
+      if (pj.states.length) {
+        const byS = pj.states.map((st) => `${stName(st)}: ${fmt([...pj.byState[st]].filter((id) => S.filteredIds.has(id)).length)}`).join("; ");
+        pot.push(`Según el ${esc(CITAS.catalogoCorta)}, ${especies(projF.length)} están registradas en ${pj.states.length > 1 ? "esos estados" : "ese estado"} con un rango de altitud que incluye la del área (${byS}); de ellas, ${fmt(projBy("area"))} ya tienen presencia confirmada dentro del área y las otras <strong>${fmt(nPot)}</strong> quedan como potenciales.${pj.includeNoAlt ? " Se incluyen especies sin altitud en el Catálogo." : " No se cuentan las especies sin altitud en el Catálogo."}`);
+      }
+      if (wPot.length || bibPot.length) pot.push(`${wTerr.length === 1 ? "La obra" : "Las obras"} ${enumera(wTerr.map(cite))} no ${wTerr.length === 1 ? "localiza" : "localizan"} sus especies dentro de esta zona: ${wTerr.length === 1 ? "dice" : "dicen"} en qué estado está cada especie, no dónde. Es el mismo tipo de dato que el Catálogo y se trata igual: <strong>${fmt(bibPot.length)}</strong> especies citadas en estados que el área cubre solo en parte, con altitud compatible y sin otra evidencia, quedan como potenciales${potAmbas ? ` (${fmt(potAmbas)} de ellas también lo son según el Catálogo)` : ""}.`);
+      if (nSoloPot) pot.push(`${especies(nSoloPot)} potenciales de la bibliografía regional están citadas en un estado del área donde el Nuevo Catálogo no las registra: es el aporte propio de esas obras.`);
+      parts.push(`<p><strong>Presencia potencial, no confirmada (${especies(nPotT)}).</strong> ${pot.join(" ")}</p>`);
     }
-    parts.push(`<p class="disclaimer"><strong>Cómo leerlo.</strong> «Registrada con GPS», «citada en estudios de esta zona» y los registros de un estado cubierto por completo indican presencia documentada en el área. La bibliografía regional sin localidad en el área es presencia solo en los estados cubiertos por completo; en el resto, como el Catálogo, es potencial. «Potenciales» no son presencia: sirven como lista de referencia para verificar en campo.</p>`);
+
+    // 4. Recorte de la zona (altitud, formación o bordes del mapa de formaciones)
+    if (rep.crop) {
+      const altLit = soloBordes && rep.crop.bordes.every((b) => b.modo === "bibliografia");
+      parts.push(`<p><strong>Zona analizada.</strong> ${soloBordes
+        ? `${altLit ? "" : `El terreno está ${altTxt} de altitud (${esc(CITAS.dem)}).`}${rep.crop.bordes.map((b) => ` ${esc(bordeExplica(b, rep.crop.bordes.length === 1 ? rep : null))}`).join("")}`
+        : `Se analiza solo una parte de la zona elegida: ${esc(cropText(rep))} (${sup(rep.crop.fullAreaM2)} sin recortar), ${altTxt} de altitud (${esc(CITAS.dem)}).`}</p>`);
+    }
+
+    parts.push(`<p class="disclaimer"><strong>Cómo leerlo.</strong> <b>Presencia confirmada</b>: un registro sitúa la especie dentro del área (una coordenada, un inventario de esta zona o la cita para un estado que el área cubre entero). <b>Potencial</b>: una obra la cita en un estado que el área cubre solo en parte y su altitud es compatible; puede estar aquí o no, y sirve como lista de referencia para verificar en campo. Una especie con presencia confirmada nunca se cuenta como potencial.</p>`);
     // Referencias citadas en esta lectura (fuentes principales + obras activas)
     const refKeys = ["catalogo", "gbif", "pterido", "provitaEstados", "libroRojo", "iucn"];
     const refList = [...refKeys.map((k) => refFull(k, DB.meta)), ...works.map((w) => w.meta.cita_completa)]
       .sort((a, b) => a.localeCompare(b, "es"));
     parts.push(`<h4 class="ref-h">Referencias</h4><ul class="ref-list">${refList.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>`);
-    return widget("Indicadores del área", cards) + widget("Lectura e interpretación", `<div class="narrative">${parts.join("")}</div>`);
+    return widget("Lectura e interpretación", `<div class="narrative">${parts.join("")}</div>`) + widget("Indicadores del área", cards);
   }
 
   // Zona dada desde fuera (p. ej. el menú Relieve: estados o todo el país + rango de altitud)

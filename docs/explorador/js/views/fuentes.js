@@ -154,7 +154,7 @@ export async function render(root) {
     <section id="evidencia">${h2("evidencia")}
       ${enPocas("los registros difieren en precisión. Una coordenada da el punto de recolección; la cita de una obra o la etiqueta de un ejemplar dan solo el estado; la presencia potencial no se apoya en ningún registro del lugar. El explorador muestra cada tipo por separado, ordenados del más preciso al menos preciso.")}
       ${diagramaEvidencia()}
-      <p>En el mapa, al elegir un área, cada tipo de evidencia es una casilla. Vienen marcadas las <b>fuentes base</b> (el Nuevo Catálogo y los registros de GBIF y PteridoPortal, con o sin coordenadas) y la bibliografía que documenta presencia. La WCVP no aparece porque solo indica la distribución por país. Las especies <b>potenciales</b> y los registros dudosos se pueden añadir, pero nunca se cuentan como presencia.</p>
+      <p>En el mapa, al elegir un área, cada tipo de evidencia es una casilla. Vienen marcadas las <b>fuentes base</b> (el Nuevo Catálogo y los registros de GBIF y PteridoPortal, con o sin coordenadas) y la bibliografía que documenta presencia, y también las especies <b>potenciales</b> del Nuevo Catálogo y de la bibliografía regional sin localidad en el área: cada una en su casilla y siempre contadas aparte, porque su presencia en la zona no está confirmada (pueden estar o no). La WCVP no aparece porque solo indica la distribución por país. Los registros dudosos se pueden añadir, pero nunca se cuentan como presencia confirmada.</p>
       ${detalle(`<p>${fmt(EVIDENCE.length)} tipos de evidencia, ${fmt(presencia)} de ellos de presencia. La columna «Especies» cuenta las especies con al menos un registro de ese tipo en todo el país.</p>
         <div class="table-wrap"><table class="data-table"><thead><tr><th>Evidencia</th><th>Qué significa</th><th>Especies</th></tr></thead><tbody>
           ${EVIDENCE.map((e) => `<tr><td>${evBadge(e)}</td><td class="small">${esc(e.desc)}</td><td>${evCount[e.key] != null ? fmt(evCount[e.key]) : "<span class=\"muted\">según el área</span>"}</td></tr>`).join("")}
@@ -379,7 +379,7 @@ function diagramaEvidencia() {
     ["#c8553d", "Obra regional de la zona", "Un inventario publicado cuya área de estudio cae dentro de la zona", "presencia"],
     ["#d9a21b", "Ejemplar de herbario por estado", "Recolectado en un estado que la zona cubre entero, según su etiqueta o coordenada", "presencia"],
     ["#2f6fb5", "Catálogo u obra por estado", "La obra cita la especie en un estado que la zona cubre entero", "presencia"],
-    ["#b9b9ae", "Potencial (estado + altitud)", "Citada en un estado que la zona cubre solo en parte, con altitud compatible", "no es presencia"],
+    ["#b9b9ae", "Potencial (estado + altitud)", "Citada en un estado que la zona cubre solo en parte, con altitud compatible", "presencia no confirmada"],
   ];
   const h = 46;
   return `<figure class="diagrama"><svg viewBox="0 0 760 ${filas.length * h + 40}" role="img" aria-label="Tipos de registro, del más preciso al menos preciso sobre la ubicación">

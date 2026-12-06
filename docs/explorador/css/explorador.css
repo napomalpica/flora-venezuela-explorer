@@ -498,6 +498,8 @@ body[data-route="mapa"] { overflow: hidden; }
 .kpi-card small { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
 .narrative p { margin: 0 0 8px; font-size: 13.5px; color: var(--ink-2); }
 .narrative .disclaimer { font-size: 12.5px; background: #f4f4ef; padding: 8px 10px; border-radius: 3px; }
+.narrative .narr-list { margin: 0 0 10px; padding-left: 18px; font-size: 13.5px; color: var(--ink-2); }
+.narrative .narr-list li { margin-bottom: 4px; }
 .scope-sel { font: inherit; font-size: 12px; height: 28px; border: 1px solid var(--line); border-radius: 3px; }
 .stacked .bar-track { display: flex; }
 .stacked .bar-fill { border-radius: 0; }

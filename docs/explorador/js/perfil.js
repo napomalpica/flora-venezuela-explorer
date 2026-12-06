@@ -30,8 +30,10 @@ function mediana(bandas) {
  * @param especies especies del área con las fuentes marcadas (objetos de DB)
  * @param formacion el área es una formación vegetal: sin los párrafos de vegetación y riesgo,
  *                  que ya da su ficha en la cabecera
+ * @param flora     false = sin el párrafo de flora: en las zonas analizadas lo da, completo
+ *                  (presencia confirmada y potencial), el resumen de «Lectura e interpretación»
  */
-export function perfilHTML(perfil, { nombre, ecoInfo, especies = null, formacion = false }) {
+export function perfilHTML(perfil, { nombre, ecoInfo, especies = null, formacion = false, flora = true }) {
   if (!perfil || !perfil.areaM2) return "";
   const P = [];
   const paisaje = `(${refIn("ecosistemas")}, pp. 54–85)`;
@@ -92,7 +94,7 @@ export function perfilHTML(perfil, { nombre, ecoInfo, especies = null, formacion
   }
 
   // 4. Flora con las fuentes marcadas
-  if (especies && especies.length) {
+  if (flora && especies && especies.length) {
     const n = especies.length;
     const end = especies.filter((s) => s.bio === 0).length;
     const thr = especies.filter((s) => s.lrThreat || s.iuThreat).length;
