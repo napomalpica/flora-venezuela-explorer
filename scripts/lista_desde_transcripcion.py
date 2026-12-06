@@ -22,6 +22,9 @@ Reglas:
   - con OBRAS[...]["abreviado"], «E. spicata» es especie del último género escrito completo con esa
     inicial (y se comprueba que lo haya); OBRAS[...]["marcas_final"]: marcas al final del nombre
     («Azorella julianii Mathias & Constance*»), que se anotan;
+  - OBRAS[...]["no_cuentan"]: {nombre: motivo} de filas que la obra imprime pero que no se escriben
+    porque otra obra dice que el nombre está mal aplicado en Venezuela (decisión del autor); el motivo,
+    con su cita, queda aquí y en la nota de la ficha (protologos_ubicacion.csv);
   - control: el número de especies distintas debe coincidir con el que declara la obra o la
     diferencia debe estar explicada en OBRAS[...]["diferencia"].
 
@@ -123,6 +126,12 @@ OBRAS = {
         "cita": "Cuello et al. 2010, Appendix 1",
         "abreviado": True,
         "marcas_final": {"*": "introducida según la obra (Appendix 1)"},
+        "no_cuentan": {
+            "Elaphoglossum muscosum": "Vasco (2011, Blumea 56(2): 186 y 189) restringe E. muscosum a México, "
+                "Centroamérica septentrional, las Antillas Mayores y el sur de Brasil, y dice que en el norte de "
+                "Sudamérica el nombre se aplica a E. lehmannianum; lo más probable es que la cita de Guaramacal "
+                "sea esa misma aplicación (decisión del autor, 2026-12-06)",
+        },
         "especies": 229, "fuente_total": "Methods (p. 179): «255 vascular plant taxa» en el Appendix 1; "
                                           "229 determinadas a especie o infraespecie (p. 180)",
         "diferencia": "255 filas = 255 taxones de la p. 179: 230 con epíteto (4 marcadas «*», introducidas; la obra excluye 3 malezas de sus análisis y cuenta 229). Se escriben las que "
@@ -239,8 +248,11 @@ def main():
             notas.append(f"determinada como «{q}» en la obra")
         if mt["rango"]:
             nombre += f" {mt['rango']} {mt['infra']}"
-        especies.add((mt["gen"], mt["ep"]))
         ultimo_genero = mt["gen"]
+        if nombre in cfg.get("no_cuentan", {}):
+            print(f"  [NO CUENTA] {nombre} (PDF p. {r['pagina_pdf']}): {cfg['no_cuentan'][nombre]}")
+            continue
+        especies.add((mt["gen"], mt["ep"]))
         # altitud opcional (columnas alt_min / alt_max de la transcripción): la que la obra da al
         # material examinado en el área (Delascio-Chitty 2006), nunca la de la especie en el país
         filas.append({"nombre_original": nombre, "estados": (r.get("estados") or "").strip(), "alt_min": (r.get("alt_min") or "").strip(),
