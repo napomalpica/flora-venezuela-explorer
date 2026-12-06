@@ -1,125 +1,213 @@
-# Flora Vascular de Venezuela · Explorador botánico y geoespacial
+# Flora Vascular de Venezuela · Botanical and geospatial explorer
 
-> Una plataforma web para consultar **qué plantas vasculares hay en Venezuela, dónde se han registrado y con qué evidencia**. Reúne en un solo mapa catálogos nacionales, colecciones de herbario, coordenadas GPS, listas de conservación y bibliografía regional, sin mezclar ni ocultar ninguna fuente.
+A static web application and data pipeline for answering three questions about the vascular plants of Venezuela: **which species occur in the country, where they have been recorded, and on what evidence**. It brings together the national catalogue, international checklists, herbarium specimens, conservation lists and regional floristic literature, and keeps every source separate and traceable.
 
-**Estado:** en desarrollo activo · **Versión de prueba:** https://flora-venezuela-explorer.pages.dev (con contraseña, se puede solicitar por mail caso quieran revisar)
+**Status:** under active development · **Test version:** https://flora-venezuela-explorer.pages.dev (password-protected; access can be requested from the author)
 
-![Mapa del explorador: riqueza de especies por estado y resumen de la evidencia de presencia por fuente](.github/capturas/mapa.webp)
+*Resumen en español: [más abajo](#resumen-en-español).*
+
+![Explorer map: species richness by state and a summary of presence evidence by source](.github/capturas/mapa.webp)
 
 ---
 
-## En pocas palabras
+## Overview
 
-Mi país Venezuela es uno de los países con mayor diversidad de plantas del mundo, pero la información sobre su flora está dispersa: un catálogo nacional impreso, bases de datos internacionales, miles de ejemplares de herbario digitalizados y decenas de artículos regionales. Cada fuente dice algo distinto y con un grado de certeza distinto.
+Information on the Venezuelan flora is scattered across a printed national catalogue, global databases, digitised herbarium collections and dozens of regional papers. Each source says something different, with a different degree of certainty.
 
-Este proyecto:
+This project:
 
-1. **Reúne** esas fuentes para unas **19.500 especies aceptadas** de plantas vasculares (la cifra exacta de cada regeneración está en `docs/data/flora.json → meta.total`).
-2. **Unifica los nombres científicos** contra el estándar mundial (WCVP / POWO, Royal Botanic Gardens, Kew). Así, una misma especie que aparece con nombres diferentes en distintas fuentes se reconoce como una sola.
-3. **Cruza todo en el espacio**: estados, áreas protegidas, cuencas, formaciones vegetales y altitud.
-4. **Lo muestra en una web** que cualquier persona puede usar, desde un botánico hasta un estudiante, y que siempre deja ver **de dónde sale cada dato**.
+1. **Compiles** those sources into a single list of accepted vascular plant species (19,416 species and 4,525 synonyms in the current build; `docs/data/flora.json → meta.total`, `meta.total_synonyms`).
+2. **Reconciles scientific names** against the World Checklist of Vascular Plants (WCVP / POWO, Royal Botanic Gardens, Kew), so that a species recorded under different names in different sources is treated as one taxon.
+3. **Intersects records spatially** with states, protected areas, river basins, vegetation formations, landscape units and elevation.
+4. **Publishes the result** as a map-based website for botanists, students and the general public, where the origin of every figure is shown.
 
-## Qué se puede hacer en la web
+## Context and scope
 
-| Sección | Para qué sirve |
+- **Taxonomic scope:** vascular plants (ferns and lycophytes, gymnosperms, angiosperms) recorded for Venezuela. Accepted names follow WCVP/POWO; *sp.*, *cf.* and *aff.* determinations are excluded from the species list.
+- **Geographic scope:** the Venezuelan territory as defined in WCVP (TDWG areas VEN + VNA, the Venezuelan Antilles; single definition in [`scripts/territorio.py`](scripts/territorio.py)).
+- **What it is:** an evidence-tracking compilation. It records *who says* a species occurs where, and lets users filter by source.
+- **What it is not:** a new taxonomic treatment, a field survey, or a species distribution model. "Potential" distributions shown on the site are state-and-elevation projections from published sources, and are never counted as presence.
+- **Where sources disagree,** documented rules decide (for example, POWO/WCVP prevails on accepted names and endemism; the printed catalogue prevails over the author's transcription of it). Each decision is recorded with its source and page in `data-curacion/`.
+
+## Data sources and methodology
+
+### Main sources
+
+| Source | Role in the project |
 |---|---|
-| **Mapa** | Explorar capas (riqueza por estado, ocurrencias GPS, formaciones vegetales, unidades de paisaje, relieve, áreas protegidas, cuencas, áreas de estudio de obras regionales) y **analizar un área**: un estado, una formación, una unidad de paisaje, una franja de altitud, o una zona dibujada o subida en KML, KMZ, GeoJSON, GPX o Shapefile. El informe da la lista de especies con su evidencia y una descripción del paisaje, la vegetación y la flora del área. |
-| **Especies** | Buscar y filtrar el catálogo por nombre, sinónimo, género o familia. |
-| **Ficha de taxón** | Ver la nomenclatura, el estado de conservación, la distribución por estado desglosada por fuente, la distribución mundial según WCVP, una descripción morfológica publicada (cuando GBIF la tiene, con su obra y licencia) y las obras que citan la especie. |
-| **Familias** | Recorrer la flora por familia botánica. |
-| **Fuentes y método** | Consultar las citas completas y la explicación de cada tipo de evidencia. |
+| Hokche, Berry & Huber (eds.) 2008, *Nuevo catálogo de la flora vascular de Venezuela* | National checklist: distribution by state, elevation, endemism. Transcribed manually by the author (2015–2020) and checked row by row against the printed PDF. |
+| WCVP / POWO (Govaerts et al. 2021; Govaerts 2026) | Taxonomic backbone, native/introduced status, world distribution, authorship. |
+| GBIF occurrence download ([10.15468/dl.ap459n](https://doi.org/10.15468/dl.ap459n)) | Herbarium specimens of Venezuela (312,130 rows; 236,991 matched to accepted species). |
+| PteridoPortal (Rothfels et al. 2025) | Fern and lycophyte specimens (46,925 rows; 20,536 matched). |
+| Huérfano, Fedón & Mostacero (eds.) 2020, *Libro rojo de la flora venezolana*, 2nd ed. | National threat categories and endemism marks (primary conservation source; 6,120 entries verified against the book). |
+| Llamozas et al. 2003, *Libro rojo de la flora venezolana* | Previous threat categories (2003 → 2020 history). |
+| IUCN Red List (version 2026-1) | Global threat categories. |
+| Provita & BGCI 2022 | Red list of endemic trees of Venezuela (CC BY 4.0). |
+| Rodríguez, Rojas-Suárez & Giraldo Hernández (eds.) 2010, *Libro rojo de los ecosistemas terrestres de Venezuela* | Vegetation formations: description, elevation range, national risk category, species named per formation. |
+| Regional floristic literature | 81 regional works (inventories, checklists, local floras) with their study areas; 132 protologues and taxonomic revisions documenting 457 species by state. |
+| Provita Geoportal | State boundaries, SRTM 1″ elevation model (USGS EROS, 2000), protected areas, river basins. |
+
+Full references, in the citation style of *Acta Botanica Venezuelica* and *Ernstia*, are listed in the [References](#references) section, in [`scripts/citas.py`](scripts/citas.py), in `data-curacion/citas_obras.csv` and `data-curacion/citas_protologos.csv`, and on the website's *Fuentes y método* page.
+
+### Core principle: evidence is never merged
+
+"This plant occurs here" can mean very different things. Each kind of evidence is stored, counted and displayed **separately**, with its own label and colour:
+
+| Evidence | Meaning |
+|---|---|
+| National catalogue | The state appears in the distribution published by Hokche et al. (2008). |
+| GPS · GBIF / GPS · PteridoPortal | Georeferenced records fall inside the area (point-in-polygon). Filler coordinates (country or state centroids assigned to specimens without a precise locality) are excluded ([`scripts/coordenadas_relleno.py`](scripts/coordenadas_relleno.py)). |
+| Herbarium GBIF / Herbarium Pterido | State of the specimen, from its coordinate (GBIF, after an uncertainty filter) or from its label (PteridoPortal). |
+| Regional literature | The species is listed in a floristic work whose study area overlaps the zone. |
+| Protologues and revisions | State of the type locality or of the material examined, read in the original publication, with page. |
+| Ecosystem Red Book | The species is named in the description of the vegetation formation. |
+| Unbroken-down ("Sin desglose") | The record exists in the consolidated distribution but no disaggregated source explains it. **Shown so it can be audited, not hidden.** |
+| Potential (Catalogue / regional literature) | **Not evidence of presence.** A projection by state and elevation, kept separate by source. |
+
+Doubtful records (marked "?") and unbroken-down records do not count as presence in any default total. All evidence categories are declared in one place, [`docs/explorador/js/config.js`](docs/explorador/js/config.js); labels, filters, legends and CSV exports are derived from it.
+
+### Presence support levels
+
+Every species carries a support level for its presence in Venezuela ([`scripts/auditar_respaldo_especies.py`](scripts/auditar_respaldo_especies.py) → `docs/explorador/data/respaldo.json`). Current build:
+
+| Level | Meaning | Species |
+|---|---|---|
+| 1 | Recognised for Venezuela by POWO/WCVP | 16,962 |
+| 2 | Documented in Venezuela by a Venezuelan publication and/or by herbarium material (≥ 2 specimens, ≥ 1 valid coordinate, native in a neighbouring country), but not by POWO | 1,366 |
+| 3 | Herbarium record not corroborated by any other source | 1,088 |
+| 4 | Outside its known range (not native to the Neotropics according to WCVP); kept as a control | 0 |
+
+All levels are included in totals; levels 3 and 4 carry a warning on the species page.
+
+### Curation rules (summary)
+
+- Only names accepted in WCVP are used as species; misapplied names are never used for automatic matching; names left "unplaced" by POWO are not forced onto another name.
+- A name absent from WCVP is matched to a similar one only within the same family and at most two letters apart, always with a note on the species page.
+- No value is filled in by assumption: if a datum is missing, it stays empty and the corresponding block is hidden.
+- Manual corrections live in `data-curacion/` with their source and page; third-party raw data are never edited.
+- The full rules are documented at the top of [`scripts/build_web_data.py`](scripts/build_web_data.py); author decisions on method are recorded in [`CLAUDE.md`](CLAUDE.md) (in Spanish).
+
+### Verification
+
+- `node scripts/verificar_analisis_areas.mjs` recomputes the area-analysis counts directly from the data (checks R1–R12) and checks that every derived file carries the same species-id stamp (`flora_hash`).
+- `python scripts/verificar_curacion.py` checks the structure of the curation tables, elevation ranges of works, protologue records and citation style.
+- Both run on every push via GitHub Actions ([`.github/workflows/verificar.yml`](.github/workflows/verificar.yml)). The full pipeline is not run in CI because raw third-party data are not in the repository.
+
+## Key features and outputs
+
+### Website
+
+| Section | What it does |
+|---|---|
+| **Map** | Layers for species richness by state, GPS occurrences (182,239 points, 14,788 species), vegetation formations, landscape units, relief, protected areas, river basins and study areas of regional works. **Area analysis** for a state, formation, landscape unit, protected area, basin, elevation band, or a user-drawn or uploaded zone (KML, KMZ, GeoJSON, GPX, Shapefile), with optional elevation and formation filters. The report lists species with their evidence and generates a data-only description of landscape, vegetation and flora. |
+| **Species** | Search and filter by name, synonym, genus, family, evidence source and support level; CSV export. |
+| **Taxon page** | Nomenclature (WCVP author and catalogue author shown separately), conservation status (national and IUCN), distribution by state broken down by source, world distribution from WCVP, published morphological description when available from GBIF (with work and licence), and the works that cite the species. Permanent link `#/taxon/powo:<id>` and a ready-made citation. |
+| **Families** | Browse the flora by family. |
+| **Sources and method** | Full citations and a plain-language explanation of every evidence type. |
 
 <table>
 <tr>
-<td width="50%"><img src=".github/capturas/analisis_merida.webp" alt="Informe del estado Mérida: registros GPS sobre el mapa y descripción del paisaje, la vegetación y la flora con sus fuentes"></td>
-<td width="50%"><img src=".github/capturas/ficha_espeletia.webp" alt="Ficha de Espeletia trujillensis: nombre aceptado en WCVP, endemismo con sus fuentes, categorías del Libro Rojo y de la UICN y mapa de distribución"></td>
+<td width="50%"><img src=".github/capturas/analisis_merida.webp" alt="Report for Mérida state: GPS records on the map and a description of landscape, vegetation and flora with sources"></td>
+<td width="50%"><img src=".github/capturas/ficha_espeletia.webp" alt="Taxon page for Espeletia trujillensis: accepted name in WCVP, endemism with sources, national Red Book and IUCN categories, distribution map"></td>
 </tr>
 <tr>
-<td><b>Análisis de un área</b> (estado Mérida): registros GPS y una descripción del paisaje, la vegetación y la flora redactada solo con datos, cada frase con su fuente.</td>
-<td><b>Ficha de especie</b> (<i>Espeletia trujillensis</i>, frailejón): nombre aceptado, endemismo y conservación, cada dato con la obra que lo respalda.</td>
+<td><b>Area analysis</b> (Mérida state): GPS records and a description of landscape, vegetation and flora written only from data, each statement with its source.</td>
+<td><b>Taxon page</b> (<i>Espeletia trujillensis</i>): accepted name, endemism and conservation status, each backed by a cited work.</td>
 </tr>
 </table>
 
-## La idea central: la evidencia nunca se mezcla
+### Data products
 
-"Esta planta está en este lugar" puede significar cosas muy distintas. No es lo mismo que un catálogo lo afirme, que exista un ejemplar con coordenadas GPS o que solo sea *posible* por la altitud del terreno. Por eso cada tipo de evidencia se guarda, se cuenta y se muestra **por separado**, con su propio color y su propia explicación:
+- `docs/data/flora.json`: species list with synonyms, status, distribution and sources.
+- `docs/explorador/data/`: evidence by state (`evidencia.json`), precomputed analysis cells (`celdas.json`), protologues, support levels, conservation, regional works and GIS layers.
+- `data-curacion/`: corrections, name equivalences, audits and transcriptions, each with source and page (CC BY 4.0).
 
-| Evidencia | Qué significa |
-|---|---|
-| Nuevo Catálogo | El estado figura en la distribución publicada por Hokche et al. (2008). |
-| GPS · GBIF / GPS · PteridoPortal | Hay registros con coordenadas que caen dentro del área (cruce punto-en-polígono). No cuentan las coordenadas de relleno: el centro del país o de un estado asignado a ejemplares sin localidad precisa. |
-| Herbario GBIF / Herbario Pterido | GBIF: el estado donde cae la coordenada del ejemplar, tras filtrar su incertidumbre. PteridoPortal: el estado escrito en la etiqueta. |
-| Bibliografía regional / local / territorial | La especie está citada en un inventario florístico cuya área de estudio coincide con la zona. |
-| Libro Rojo de los Ecosistemas | La especie aparece nombrada al describir la formación vegetal analizada (Huber & Oliveira-Miranda 2010; Oliveira-Miranda et al. 2010). |
-| Revisión taxonómica | Citada en una revisión nacional para un estado del área (desactivada por defecto). |
-| Sin desglose | El dato existe en la distribución consolidada, pero ninguna fuente desagregada lo explica. **Se muestra para auditarlo, no para ocultarlo.** |
-| Potencial (Catálogo) / Potencial (bibliografía regional) | **No es evidencia de presencia.** Es una proyección por estado y altitud, cada una por separado según su fuente. |
-
-Todas estas categorías se declaran en un único archivo de configuración ([`docs/explorador/js/config.js`](docs/explorador/js/config.js)). Para añadir una fuente nueva basta con declararla ahí: las etiquetas, los filtros, las leyendas y la exportación CSV se generan solos.
-
-## Cómo funciona (arquitectura)
+## Architecture and tech stack
 
 ```mermaid
 flowchart LR
-    A["Fuentes originales<br/>Catálogo 2008 · WCVP/POWO · GBIF<br/>PteridoPortal · UICN · Libro Rojo<br/>capas GIS · bibliografía"] --> B["Pipeline en Python<br/>scripts/"]
-    C["Curación manual<br/>data-curacion/"] --> B
-    B --> D["Datos listos para la web<br/>JSON y GeoJSON en docs/"]
-    D --> E["Web estática<br/>HTML · CSS · JavaScript<br/>MapLibre GL · Turf"]
+    A["Raw sources<br/>Catalogue 2008 · WCVP/POWO · GBIF<br/>PteridoPortal · IUCN · Red Books<br/>GIS layers · literature"] --> B["Python pipeline<br/>scripts/"]
+    C["Manual curation<br/>data-curacion/"] --> B
+    B --> D["Web-ready data<br/>JSON and GeoJSON in docs/"]
+    D --> E["Static website<br/>HTML · CSS · JavaScript<br/>MapLibre GL · Turf"]
 ```
 
-- **Pipeline de datos (Python).** Lee las fuentes originales, reconcilia la taxonomía con WCVP, filtra la calidad de las coordenadas, hace los cruces espaciales (Shapely) y escribe archivos JSON/GeoJSON optimizados. Lo orquesta [`actualizar_portal.py`](actualizar_portal.py).
-- **Web (JavaScript sin compilación).** Módulos ES nativos que se cargan bajo demanda. No necesita servidor de aplicaciones ni base de datos: se publica como sitio estático (Cloudflare Pages).
-- **Comprobación de los conteos.** `node scripts/verificar_analisis_areas.mjs` (Node ≥ 22) recalcula los conteos del analizador de áreas directamente sobre los datos y comprueba que todos los archivos derivados llevan el mismo sello de ids (`flora_hash`).
-- **Reglas de curación explícitas.** Por ejemplo: solo nombres aceptados en WCVP, exclusión de *sp.*, *cf.* y *aff.*, veto de POWO sobre el endemismo y ningún dato rellenado por suposición (si falta, queda vacío). Están documentadas al inicio de [`scripts/build_web_data.py`](scripts/build_web_data.py).
+- **Data pipeline:** Python 3.13 · pandas · NumPy · SciPy · Shapely 2 · GeoPandas · PyMuPDF · openpyxl · rasterio · pyproj · Pillow (pinned in [`requirements.txt`](requirements.txt)). Orchestrated by [`actualizar_portal.py`](actualizar_portal.py).
+- **GIS preparation:** QGIS for the elevation model and vector layers.
+- **Website:** native ES modules, no build step, no framework, no backend or database. Bundled libraries in `docs/explorador/vendor/`: MapLibre GL JS, Turf.js, JSZip, shpjs.
+- **Hosting:** Cloudflare Pages (static site); `functions/` adds a single password for the test version.
+- **Checks:** Node.js ≥ 22 for the analysis verification script; GitHub Actions.
 
-## Guías: cómo se hace cada cosa
+## Setup and usage
 
-Los procedimientos están escritos paso a paso, en lenguaje llano, en la carpeta [`guias/`](guias/README.md):
+### View the website locally
 
-| Guía | Para… |
-|---|---|
-| [1 · Ver la web en tu ordenador](guias/01_ver_la_web_en_tu_ordenador.md) | Abrir el explorador sin internet o probar un cambio. |
-| [2 · Actualizar los datos](guias/02_actualizar_los_datos.md) | Regenerar los datos tras una descarga nueva, una obra nueva o una corrección, y comprobar los conteos. |
-| [3 · Corregir un dato](guias/03_corregir_un_dato.md) | Corregir un estado, una altitud, un nombre o una familia, con su fuente. |
-| [4 · Publicar y compartir la web](guias/04_publicar_y_compartir.md) | Publicar los cambios, cambiar la contraseña, dar acceso. |
-| [5 · Guardar los cambios con Git y GitHub](guias/05_guardar_cambios_con_git.md) | Ramas, commits, pull requests. |
-| [6 · Verificación automática en GitHub](guias/06_verificacion_automatica.md) | Qué comprueba GitHub en cada cambio y qué hacer si falla. |
-
-Lo más rápido, para ver la web en local:
+Requires Python 3 only (the processed data are in the repository).
 
 ```bash
 python actualizar_portal.py servidor
-# abrir http://localhost:8000/explorador/
+# or: cd docs && python -m http.server 8000
+# then open http://localhost:8000/explorador/
 ```
 
-## Estructura del repositorio
+### Regenerate the data
 
-```
-├── README.md                Este archivo
-├── guias/                   Procedimientos paso a paso
-├── actualizar_portal.py     Atajo: ejecuta los scripts en el orden correcto
-├── scripts/                 Pipeline de datos en Python (mapa en scripts/README.md)
-│   └── _archivo/            Scripts retirados (historial, no se ejecutan)
-├── data-curacion/           Correcciones, decisiones y auditorías del autor (mapa en data-curacion/README.md)
-├── data-fuentes/regionales/ Listas de especies transcritas de la bibliografía regional
-├── docs/                    Sitio web publicado
-│   ├── index.html           Portada: redirige al explorador
-│   ├── data/                Datos generados (flora.json, ecosistemas, obras regionales)
-│   └── explorador/          Explorador (mapa, análisis de áreas, fichas)
-├── functions/               Contraseña de la versión de prueba (Cloudflare Pages)
-├── CLAUDE.md                Decisiones de método del autor e instrucciones para el asistente de programación
-└── requirements.txt         Librerías de Python necesarias
+Raw third-party files (WCVP, GBIF, PteridoPortal, IUCN downloads, GIS layers and PDFs) are **not** in the repository, because of their size and their own terms of use. Where to obtain and place them is described in [guide 2](guias/02_actualizar_los_datos.md).
+
+```bash
+pip install -r requirements.txt
+python actualizar_portal.py base         # GBIF, PteridoPortal, catalogue, GPS records and species pages
+python actualizar_portal.py gis          # vegetation formation layer
+python actualizar_portal.py regionales   # regional literature
+python scripts/build_explorador_data.py  # explorer data only
 ```
 
-Los archivos originales de terceros (descargas de WCVP, GBIF, UICN, PteridoPortal, capas GIS y PDF) **no se incluyen** en el repositorio: pesan cientos de MB y cada fuente tiene sus propias condiciones de uso. La web sí publica los datos ya procesados que necesita (ver *Licencia*). Dónde colocarlos para regenerar los datos: [guía 2](guias/02_actualizar_los_datos.md).
+### Verify
 
-### Sobre el Excel base
+```bash
+node scripts/verificar_analisis_areas.mjs   # Node >= 22
+python scripts/verificar_curacion.py
+```
 
-`data-fuentes/Base de datos, Plantas vasculares VE.xlsx` es la transcripción manual del *Nuevo Catálogo de la Flora Vascular de Venezuela* (Hokche et al. 2008), hecha por el autor del proyecto entre 2015 y 2020. Puede contener errores de transcripción: los hallados al cotejarla con el PDF del Catálogo se corrigen en `data-curacion/correcciones_catalogo.csv`, con la página de cada corrección. El cotejo completo, fila a fila (estados, altitud y endemismo contra el Catálogo; categorías del Libro Rojo y «Endemica LR» contra la lista publicada en Huérfano et al. 2020), está en `data-curacion/revision_excel_vs_catalogo.csv`.
+### Step-by-step guides (in Spanish)
 
-## Fuentes de datos
+| Guide | Purpose |
+|---|---|
+| [1 · View the website on your computer](guias/01_ver_la_web_en_tu_ordenador.md) | Run the explorer offline or test a change. |
+| [2 · Update the data](guias/02_actualizar_los_datos.md) | Regenerate after a new download, a new work or a correction; check the counts. |
+| [3 · Correct a record](guias/03_corregir_un_dato.md) | Fix a state, elevation, name or family, with its source. |
+| [4 · Publish and share](guias/04_publicar_y_compartir.md) | Deploy, change the password, grant access. |
+| [5 · Git and GitHub](guias/05_guardar_cambios_con_git.md) | Branches, commits, pull requests. |
+| [6 · Automatic checks](guias/06_verificacion_automatica.md) | What CI checks and what to do if it fails. |
 
-Las citas siguen el estilo de las revistas botánicas venezolanas (*Acta Botanica Venezuelica*, *Ernstia*); su única definición está en [`scripts/citas.py`](scripts/citas.py) y las referencias de la web, en `docs/explorador/js/config.js` (`REFS`).
+### Repository layout
+
+```
+├── actualizar_portal.py     Orchestrator: runs the scripts in the right order
+├── scripts/                 Python data pipeline (map in scripts/README.md)
+├── data-curacion/           Author's corrections, decisions and audits (map in data-curacion/README.md)
+├── data-fuentes/regionales/ Species lists transcribed from regional literature
+├── docs/                    Published website
+│   ├── data/                Generated data (flora.json, ecosystems, regional works)
+│   └── explorador/          Explorer (map, area analysis, taxon pages)
+├── functions/               Password for the test deployment (Cloudflare Pages)
+├── guias/                   Step-by-step guides
+├── CLAUDE.md                Method decisions and instructions for the coding assistant
+└── requirements.txt         Python dependencies
+```
+
+### Note on the base spreadsheet
+
+`data-fuentes/Base de datos, Plantas vasculares VE.xlsx` (not in the repository) is the author's manual transcription of the *Nuevo Catálogo* (Hokche et al. 2008). Discrepancies found against the printed catalogue are corrected in `data-curacion/correcciones_catalogo.csv`, with the page of each correction; the full row-by-row comparison is in `data-curacion/revision_excel_vs_catalogo.csv`.
+
+## Limitations
+
+- Figures in this README describe the build of December 2026 and change whenever the data are regenerated; `meta` blocks in the JSON files hold the current values.
+- Herbarium and GPS records reflect where specimens were collected, not a systematic survey: absence of records in an area is not evidence of absence.
+- Regional works differ in scope and quality; works without a per-species breakdown only count for species confirmed in the same state by another source.
+- Level-3 species (uncorroborated herbarium records) need expert review before being used as confirmed presences.
+
+## References
 
 - Hokche, O., P. E. Berry & O. Huber (eds.). 2008. Nuevo catálogo de la flora vascular de Venezuela. Fundación Instituto Botánico de Venezuela Dr. Tobías Lasser, Caracas. 859 pp.
 - Huérfano, A., I. Fedón & J. Mostacero (eds.). 2020. Libro rojo de la flora venezolana. Segunda edición. Instituto Experimental Jardín Botánico, Universidad Central de Venezuela, Caracas. Publicación electrónica. ISBN 978-980-18-1409-2.
@@ -127,37 +215,24 @@ Las citas siguen el estilo de las revistas botánicas venezolanas (*Acta Botanic
 - Govaerts, R., E. Nic Lughadha, N. Black, R. Turner & A. Paton. 2021. The World Checklist of Vascular Plants, a continuously updated resource for exploring global plant diversity. Sci. Data 8: 215. https://doi.org/10.1038/s41597-021-00997-6
 - Govaerts, R. (ed.). 2026. WCVP: World Checklist of Vascular Plants. Royal Botanic Gardens, Kew. https://doi.org/10.34885/egs6-cp24
 - POWO. 2026. Plants of the World Online. Facilitated by the Royal Botanic Gardens, Kew. https://powo.science.kew.org/
-- IUCN. 2026. The IUCN Red List of Threatened Species. Version 2026-1. https://www.iucnredlist.org.
-- GBIF.org. 2026. GBIF Occurrence Download, 22 de noviembre de 2026 (especímenes de herbario de Venezuela). https://doi.org/10.15468/dl.ap459n
-- PteridoPortal. 2026. Pteridological Collections Consortium: occurrence dataset for Venezuela. Symbiota. https://pteridoportal.org/portal (consultado: 23 de noviembre de 2026).
+- IUCN. 2026. The IUCN Red List of Threatened Species. Version 2026-1. https://www.iucnredlist.org
+- GBIF.org. 2026. GBIF Occurrence Download, 22 November 2026 (herbarium specimens of Venezuela). https://doi.org/10.15468/dl.ap459n
+- PteridoPortal. 2026. Pteridological Collections Consortium: occurrence dataset for Venezuela. Symbiota. https://pteridoportal.org/portal (accessed 23 November 2026).
 - Rothfels, C. J., J. Lee, M. A. Sundue et al. 2025. The PteridoPortal: a publicly accessible collection of over three million records of extant and extinct pteridophytes. Appl. Plant Sci. 13(2): e70003. https://doi.org/10.1002/aps3.70003
-- Provita & Botanic Gardens Conservation International (BGCI). 2022. Lista roja de los árboles endémicos de Venezuela (versión 1.17). Checklist dataset. Provita. https://doi.org/10.15468/vfkuxf (consultado en GBIF.org; licencia CC BY 4.0).
+- Provita & Botanic Gardens Conservation International (BGCI). 2022. Lista roja de los árboles endémicos de Venezuela (version 1.17). Checklist dataset. Provita. https://doi.org/10.15468/vfkuxf
 - Rodríguez, J. P., F. Rojas-Suárez & D. Giraldo Hernández (eds.). 2010. Libro rojo de los ecosistemas terrestres de Venezuela. Provita, Shell Venezuela y Lenovo (Venezuela), Caracas. 324 pp. ISBN 978-980-6774-05-6.
 - Huber, O. & M. A. Oliveira-Miranda. 2010. Ambientes terrestres. Pp. 29-89. En: J. P. Rodríguez, F. Rojas-Suárez & D. Giraldo Hernández (eds.), Libro rojo de los ecosistemas terrestres de Venezuela. Provita, Shell Venezuela y Lenovo (Venezuela), Caracas.
 - Oliveira-Miranda, M. A., O. Huber, J. P. Rodríguez, F. Rojas-Suárez, R. De Oliveira-Miranda, M. Hernández-Montilla & S. Zambrano-Martínez. 2010. Riesgo de eliminación de los ecosistemas terrestres de Venezuela. Pp. 109-235. En: J. P. Rodríguez, F. Rojas-Suárez & D. Giraldo Hernández (eds.), Libro rojo de los ecosistemas terrestres de Venezuela. Provita, Shell Venezuela y Lenovo (Venezuela), Caracas.
 - Huber, O. 1988. Vegetación y flora de Pantepui, Región Guayana. Acta Bot. Brasil. 1(2, supl.): 41-52. https://doi.org/10.1590/S0102-33061987000300005
-- Brummitt, R. K. 2001. World geographical scheme for recording plant distributions. 2.ª ed. Hunt Institute for Botanical Documentation, Pittsburgh.
-- Provita. Geoportal de Provita: límites estatales, modelo digital de elevación (SRTM de 1″, USGS EROS, 2000), áreas naturales protegidas y cuencas hidrográficas.
-- Bibliografía florística regional: las citas completas de cada obra están en `data-curacion/citas_obras.csv`; las de protólogos y revisiones taxonómicas, en `data-curacion/citas_protologos.csv`, con dónde se comprobó cada dato. Ambas se muestran en la sección *Fuentes y método* de la web.
+- Brummitt, R. K. 2001. World geographical scheme for recording plant distributions. 2nd ed. Hunt Institute for Botanical Documentation, Pittsburgh.
+- Provita. Geoportal de Provita: state boundaries, digital elevation model (SRTM 1″, USGS EROS, 2000), protected natural areas and river basins.
+- Regional floristic literature, protologues and taxonomic revisions: `data-curacion/citas_obras.csv` and `data-curacion/citas_protologos.csv`, also shown on the website's *Fuentes y método* page.
 
-## Tecnologías
+## How to cite
 
-- **SIG:** QGIS, para preparar el modelo de elevación (SRTM) y las capas vectoriales (estados, unidades de paisaje, formaciones vegetales, áreas protegidas y cuencas); rasterio y pyproj para el relieve en Python.
-- **Datos:** Python · pandas · NumPy · SciPy · Shapely · GeoPandas · PyMuPDF · Pillow
-- **Web:** JavaScript (módulos ES) · HTML · CSS · MapLibre GL JS · Turf.js · JSZip · shpjs
-- **Publicación:** Cloudflare Pages (sitio estático)
+> Malpica, N. H. 2026. Flora vascular de Venezuela: explorador botánico y geoespacial. Software and database. https://github.com/napomalpica/flora-venezuela-explorer (accessed: date).
 
-## Autor
-
-**Napoleón H. Malpica** · [napomalpica@gmail.com](mailto:napomalpica@gmail.com)
-
-Comentarios, correcciones y nuevas fuentes son bienvenidos.
-
-## Cómo citar
-
-> Malpica, N. H. 2026. Flora vascular de Venezuela: explorador botánico y geoespacial. Software y base de datos. https://github.com/napomalpica/flora-venezuela-explorer (consultado: fecha).
-
-Pon la fecha de consulta, porque los datos se actualizan. Cada ficha de especie de la web trae su propia cita, con su dirección permanente (`#/taxon/powo:…`) y la fecha. En BibTeX:
+Include the access date, because the data are updated. Each taxon page on the website provides its own citation with a permanent link. GitHub's *Cite this repository* button (from [`CITATION.cff`](CITATION.cff)) gives APA and BibTeX:
 
 ```bibtex
 @software{malpica_flora_venezuela_2026,
@@ -168,12 +243,33 @@ Pon la fecha de consulta, porque los datos se actualizan. Cada ficha de especie 
 }
 ```
 
-GitHub ofrece también una cita en APA y en BibTeX en el botón *Cite this repository* (sale de [`CITATION.cff`](CITATION.cff)).
+When you use a specific datum (a distribution, a threat category, a record), also cite the work or database it comes from; the website shows it on each taxon page.
 
-Si usas un dato concreto (una distribución, una categoría de amenaza, un registro), cita además la obra o la base de datos de la que procede: la web la indica en cada ficha y en *Fuentes y método*.
+## Licence
 
-## Licencia
+- **Code** (`scripts/`, `actualizar_portal.py`, the website in `docs/`): [MIT](LICENSE).
+- **Author's curation** (`data-curacion/`): [CC BY 4.0](data-curacion/LICENSE).
+- **Third-party data:** the website data files (`docs/data/`, `docs/explorador/data/`) include data derived from WCVP/POWO, GBIF, PteridoPortal, the IUCN Red List, Provita Geoportal layers and published works. Each source keeps its own licence and terms of use and must be cited as indicated on the *Fuentes y método* page.
+- **Bundled libraries** in `docs/explorador/vendor/` keep their own licences.
 
-- **Código** (`scripts/`, `actualizar_portal.py` y la web en `docs/`): licencia [MIT](LICENSE).
-- **Curación del autor** (`data-curacion/`: correcciones, equivalencias, decisiones y auditorías): [CC BY 4.0](data-curacion/LICENSE). Se puede reutilizar citando al autor y este repositorio.
-- **Datos de terceros:** los archivos de datos de la web (`docs/data/`, `docs/explorador/data/`) incluyen datos derivados de WCVP/POWO, GBIF, PteridoPortal, la Lista Roja de la UICN, las capas del Geoportal de Provita y obras publicadas (Nuevo Catálogo, Libro Rojo de la Flora Venezolana, Libro Rojo de los Ecosistemas Terrestres y bibliografía regional). Cada fuente conserva su licencia y sus condiciones de uso, y debe citarse según se indica en la sección *Fuentes y método* de la web.
+## Author
+
+**Napoleón H. Malpica** · [napomalpica@gmail.com](mailto:napomalpica@gmail.com)
+
+Comments, corrections and new sources are welcome.
+
+---
+
+## Resumen en español
+
+**Flora Vascular de Venezuela** es una web estática y un flujo de datos para consultar **qué plantas vasculares hay en Venezuela, dónde se han registrado y con qué evidencia**. Reúne el *Nuevo Catálogo de la Flora Vascular de Venezuela* (Hokche et al. 2008), la WCVP/POWO (Kew), ejemplares de herbario de GBIF y PteridoPortal, el *Libro Rojo de la Flora Venezolana* (2003 y 2020), la Lista Roja de la UICN, el *Libro Rojo de los Ecosistemas Terrestres* (2010) y 81 obras florísticas regionales, además de protólogos y revisiones taxonómicas.
+
+- **Alcance:** 19.416 especies aceptadas y 4.525 sinónimos en la versión actual (`flora.json → meta`), con nombres reconciliados contra WCVP/POWO. Territorio = áreas TDWG VEN + VNA.
+- **Regla central:** cada fuente de evidencia se guarda, se cuenta y se muestra por separado. Un registro GPS no es una cita del Catálogo, ni un ejemplar sin coordenada, ni una cita bibliográfica. Lo «potencial» nunca cuenta como presencia, y lo «sin desglose» se muestra para poder auditarlo.
+- **Respaldo de la presencia:** cada especie tiene un nivel (1: reconocida por POWO, 16.962; 2: documentada en Venezuela fuera de POWO, 1.366; 3: registro de herbario sin corroborar, 1.088; 4: fuera de su área conocida, 0).
+- **Funciones:** mapa con capas (riqueza, GPS, formaciones vegetales, paisaje, relieve, áreas protegidas, cuencas); análisis de cualquier zona (estado, formación, franja de altitud o polígono propio en KML/KMZ/GeoJSON/GPX/Shapefile); fichas de especie con cada dato citado; exportación CSV.
+- **Tecnología:** pipeline en Python (pandas, Shapely, GeoPandas, PyMuPDF, rasterio); web en JavaScript sin compilación con MapLibre GL y Turf; publicada en Cloudflare Pages.
+- **Uso local:** `python actualizar_portal.py servidor` y abrir http://localhost:8000/explorador/. Las guías paso a paso están en [`guias/`](guias/README.md), en español.
+- **Licencias:** código MIT; curación del autor CC BY 4.0; los datos de terceros conservan sus propias licencias.
+
+Comentarios, correcciones y nuevas fuentes son bienvenidos.
