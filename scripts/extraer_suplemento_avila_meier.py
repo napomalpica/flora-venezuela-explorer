@@ -18,7 +18,8 @@ Cada entrada empieza con el nombre de la especie en negrita (p. 233). La tipogra
 Los nombres de género solos («Adiantum L. (Pteridaceae)») no son entradas, ni los rótulos en negrita
 de tablas y párrafos («Forma de vida», «Nervio medio de las hojas»): la primera palabra tiene que ser
 un género de la WCVP (o estar a ≤ 2 letras de uno, grafía de la obra) y la segunda un epíteto.
-Se escribe solo el nombre: en el PDF el autor va pegado al epíteto («Adiantum raddianumPresl»).
+Se escribe el nombre y el autor separados (en el PDF el autor va pegado al epíteto: «Adiantum
+raddianumPresl»), sin la cita de la publicación.
 Las entradas «vel aff.» (determinación dudosa: Micropolypodium truncicola, Dendrophthora basiandra,
 Ficus richteri) no se escriben.
 
@@ -143,7 +144,10 @@ def main():
         notas = [f"{CITA}, p. {pag}"]
         if pre in SIGNOS:
             notas.append(SIGNOS[pre] + " según la obra")
-        filas.append({"nombre_original": clave, "estados": "", "alt_min": "", "alt_max": "",
+        # autor (separado del epíteto, al que va pegado en el PDF), hasta la cita de la publicación:
+        # sirve para resolver homónimos de la WCVP (regla 8, compilar_regionales.py)
+        autor = re.split(r",| in ", texto[m.end():], maxsplit=1)[0].strip()
+        filas.append({"nombre_original": f"{clave} {autor}".strip(), "estados": "", "alt_min": "", "alt_max": "",
                       "notas": " · ".join(notas)})
     with open(a.salida, "w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=COLS_OUT)

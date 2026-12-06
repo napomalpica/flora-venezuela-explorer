@@ -172,6 +172,9 @@ export const NATIONAL_SOURCES = {
   "WCVP / POWO (Kew)": { label: refName("wcvp"), short: `WCVP ${refParen("wcvp")}`, ref: "wcvp" },
   "GBIF (Herbario)": { label: `GBIF · especímenes de herbario ${refParen("gbif")}`, short: "GBIF · herbario", ref: "gbif" },
   "PteridoPortal (Herbario)": { label: `PteridoPortal · especímenes de herbario ${refParen("pterido")}`, short: "PteridoPortal · herbario", ref: "pterido" },
+  // Especies que solo documenta una obra regional o una revisión, aprobadas por el autor
+  // (data-curacion/especies_nuevas_bibliografia.csv); la obra y la página van en la nota de la ficha.
+  "Bibliografía regional y revisiones": { label: "Bibliografía regional y revisiones taxonómicas (especies añadidas por una obra)", short: "Bibliografía" },
 };
 
 // Compatibilidad con módulos que aún usan CITAS
@@ -416,6 +419,7 @@ export const NATIONAL_SOURCE_COLORS = {
   "WCVP / POWO (Kew)": "#4b4b4b",
   "GBIF (Herbario)": "#d9a21b",
   "PteridoPortal (Herbario)": "#a8661c",
+  "Bibliografía regional y revisiones": "#c8553d",
 };
 export const FALLBACK_PALETTE = ["#5b8db8", "#b5651d", "#7a9e3b", "#9b59b6", "#c0392b", "#16a085", "#7f8c8d"];
 

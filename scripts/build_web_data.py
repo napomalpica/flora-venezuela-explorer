@@ -1354,6 +1354,50 @@ def leer_fuentes_adicionales():
     return registros_curados, registros_gbif
 
 
+FUENTE_BIBLIOGRAFIA = "Bibliografía regional y revisiones"
+ESPECIES_NUEVAS_BIBLIO_CSV = os.path.join(CARPETA_CURACION, "especies_nuevas_bibliografia.csv")
+
+
+def leer_especies_nuevas_bibliografia():
+    """Especies que una obra regional o una revisión documenta en Venezuela y que ninguna fuente base
+    trae, aprobadas por el autor (data-curacion/especies_nuevas_bibliografia.csv, decision = añadir;
+    2026-12-06). Entran como fuente curada propia («Bibliografía regional y revisiones»), separada
+    del Catálogo, con el estatus de la columna `estatus` (Nativa / Introducida / Cultivada: el que da
+    la obra, y nunca Nativa si la WCVP no la da nativa en América). Los estados son los que la obra
+    da por especie; vacío si la obra no los desglosa. El cruce es por el nombre aceptado de la WCVP."""
+    if not os.path.exists(ESPECIES_NUEVAS_BIBLIO_CSV):
+        return []
+    with open(ESPECIES_NUEVAS_BIBLIO_CSV, encoding="utf-8") as fh:
+        filas = list(csv.DictReader(l for l in fh if not l.startswith("#")))
+    recs = []
+    for r in filas:
+        if (r.get("decision") or "").strip().lower() != "añadir":
+            continue
+        binom = extraer_binomio_limpio(r["nombre_wcvp"])
+        fam = (r.get("familia") or "").strip().upper()
+        estatus = (r.get("estatus") or "").strip()
+        nota = (f"Añadida por la bibliografía: {r['obra']}, p. {r['pagina']}, la cita en Venezuela como "
+                f"«{r['nombre_en_obra'].strip()}»")
+        if (r.get("nota") or "").strip():
+            nota += f" ({r['nota'].strip()})"
+        nota += f". Estatus según la obra: {estatus}"
+        if estatus != "Nativa" and (r.get("nota_revision") or "").strip():
+            nota += f" ({r['obra']}, {r['nota_revision'].strip()})"
+        recs.append({
+            "fuentes": [FUENTE_BIBLIOGRAFIA], "tiene_lr": False, "solo_lr": False, "es_gbif": False,
+            "cruce_aproximado": False, "n_registros": 1,
+            "estatus_origen": estatus if estatus in ("Cultivada", "Introducida") else "",
+            "nombre_original": binom, "nombre_crudo": r["nombre_wcvp"], "familia_original": fam,
+            "habito": classify_functional_habit("", fam), "end_cat": 0, "end_lr": 0, "lr_code": "NE",
+            "lr_extra": [], "alt_min": None, "alt_max": None,
+            "estados": clean_states_list(r.get("estados") or ""), "nota": nota + ".",
+            "clado_id": inferir_clado_id(fam, 0),
+        })
+    print(f"  Especies nuevas de la bibliografía aprobadas por el autor: {len(recs)} "
+          f"({os.path.basename(ESPECIES_NUEVAS_BIBLIO_CSV)})")
+    return recs
+
+
 def conjugar_rango_altitud(pares_alt):
     validos = [(a, b) for (a, b) in pares_alt if a is not None or b is not None]
     if not validos:
@@ -1670,6 +1714,7 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
 
     registros_excel, registros_solo_lr = leer_fuente_excel_principal(ruta_excel)
     registros_adicionales_curados, registros_gbif = leer_fuentes_adicionales()
+    registros_adicionales_curados += leer_especies_nuevas_bibliografia()
     registros_crudos = registros_excel + registros_solo_lr + registros_adicionales_curados + registros_gbif
 
     nombres_excel_exactos = {
@@ -2162,7 +2207,9 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
     fuentes_todas = set()
     for x in lista_validas:
         fuentes_todas.update(x["fuentes"])
-    fuentes_extras = sorted(fuentes_todas - set(fuentes_orden_base))
+    # La bibliografía (fuente añadida el 2026-12-06) va al final: los índices srcN de las fuentes
+    # anteriores (p. ej. PteridoPortal = src3) no cambian.
+    fuentes_extras = sorted(fuentes_todas - set(fuentes_orden_base), key=lambda f: (f == FUENTE_BIBLIOGRAFIA, f))
     fuentes_lista = [f for f in fuentes_orden_base if f in fuentes_todas] + fuentes_extras
     fuente_to_idx = {f: i for i, f in enumerate(fuentes_lista)}
 

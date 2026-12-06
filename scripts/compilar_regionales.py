@@ -42,6 +42,28 @@ def parse_int_or_none(v):
         return None
 
 
+HOMONIMOS = []   # (obra, nombre impreso, especie elegida por el autor, especie sin el autor)
+_INFRA = {"var", "subsp", "ssp", "f", "forma", "subvar"}
+
+
+def autor_impreso(raw: str, binom: str) -> str:
+    """Autor que la obra imprime tras el nombre de la especie («Najas microcarpa K. Schum.!» →
+    «K. Schum.»), sin la cita de la publicación (corta en la primera coma o « in »). Vacío si la fila
+    no trae autor o si nombra un infraespecífico (su autor no es el de la especie)."""
+    pal = raw.replace("×", " ").split()
+    gen, ep = binom.split()[:2] if " " in binom else (binom, "")
+    i = next((k for k in range(len(pal) - 1) if pal[k].strip("(),.;:!*").lower() == gen.lower()
+              and pal[k + 1].strip("(),.;:!*").lower() == ep.lower()), None)
+    if i is None:
+        return ""
+    resto = pal[i + 2:]
+    if any(w.rstrip(".").lower() in _INFRA for w in resto):
+        return ""      # con variedad o subespecie, el autor impreso es el del infraespecífico, no el de la especie
+    a = " ".join(resto)
+    a = re.split(r",| in | —|\s[!*]|;", " " + a, maxsplit=1)[0].strip().rstrip("!*").strip()
+    return a if a[:1].isupper() or a.startswith("(") else ""
+
+
 def main():
     if not FLORA_JSON.exists():
         raise FileNotFoundError(f"No se encontró {FLORA_JSON}")
@@ -149,6 +171,7 @@ def main():
         agrupadas = {}
         unmatched = []
         n_grafias = 0
+        n_homonimos = 0
 
         for r in rows:
             raw_name = (r.get("nombre_original") or "").strip()
@@ -188,7 +211,20 @@ def main():
                 nota = f"{nota}. {nota_graf}" if nota else nota_graf
                 n_grafias += 1
             else:
-                res = backbone.resolver(binom, "", overrides=overrides, allow_fuzzy=True)
+                # Regla 8 (homónimos): el autor que imprime la obra decide el registro de la WCVP
+                # cuando el nombre lleva a varias especies aceptadas (p. ej. «Najas microcarpa K. Schum.»,
+                # ilegítimo → N. affinis, frente al sinónimo de N. major).
+                autor = autor_impreso(raw_name, binom)
+                res = backbone.resolver(binom, "", overrides=overrides, allow_fuzzy=True, autor=autor)
+                d = res.get("desempate")
+                if res["matched"] and d:
+                    nota_hom = (f"Homónimo: la obra imprime «{binom} {autor}», que en la WCVP es "
+                                f"{'el nombre aceptado' if d['estatus_wcvp_elegido'] == 'Accepted' else 'un nombre'} "
+                                f"de {d['autor_wcvp_elegido']} ({d['estatus_wcvp_elegido']}); sin el autor se habría "
+                                f"unido a «{d['especie_sin_desempate']}»")
+                    nota = f"{nota}. {nota_hom}" if nota else nota_hom
+                    n_homonimos += 1
+                    HOMONIMOS.append((id_obra, raw_name, res["acc"]["name"], d["especie_sin_desempate"]))
             if not res["matched"] or not res["acc"]:
                 unmatched.append({
                     "nombre_original": raw_name,
@@ -309,6 +345,7 @@ def main():
             f"  [OK] {id_obra:36s}: {len(species_list):4d} spp. POWO "
             f"(+{n_nuevas:2d} nuevas | {n_aportan_est:3d} aportan estado | {len(unmatched):2d} sin match"
             + (f" | {n_grafias} grafías unidas" if n_grafias else "")
+            + (f" | {n_homonimos} homónimos por autor" if n_homonimos else "")
             + ((f" | {n_alt_copiada} altitudes por fila descartadas: "
                 + ("extractor genérico sin revisar" if sin_altitud_filas else "= rango de la obra")) if n_alt_copiada else "") + ")"
         )
@@ -321,6 +358,17 @@ def main():
             ensure_ascii=False,
             indent=2,
         )
+    ruta_hom = ROOT / "data-curacion" / "homonimos_obras_regionales.csv"
+    with open(ruta_hom, "w", encoding="utf-8", newline="") as fh:
+        fh.write("# Homónimos de la WCVP en las obras regionales resueltos con el autor que imprime la obra "
+                 "(regla 8 de build_web_data.py). Generado por scripts/compilar_regionales.py.\n")
+        w = csv.writer(fh)
+        w.writerow(["id_obra", "nombre_impreso", "especie_con_autor", "especie_sin_autor"])
+        w.writerows(sorted(HOMONIMOS))
+    if HOMONIMOS:
+        print(f"\nHomónimos resueltos con el autor que imprime la obra (regla 8): {len(HOMONIMOS)}")
+        for o, n, con, sin in HOMONIMOS:
+            print(f"    {o}: «{n}» -> {con} (sin el autor: {sin or 'sin unir'})")
     print(f"\nÍndice regional generado: {OUT_INDEX} ({len(index_items)} obras compiladas)")
 
 

@@ -1,0 +1,20 @@
+# Homónimos de la WCVP en las obras regionales resueltos con el autor que imprime la obra (regla 8 de build_web_data.py). Generado por scripts/compilar_regionales.py.
+id_obra,nombre_impreso,especie_con_autor,especie_sin_autor
+adiciones_llanos_aymard_2017,Dalbergia foliosa (Benth.) A. M. Carvalho,Dalbergia atropurpurea,Dalbergia foliosa
+adiciones_llanos_aymard_2017,Najas microcarpa K. Schum.,Najas affinis,Najas major
+adiciones_llanos_aymard_2017,Nephradenia linearis Benth ex E. Fourn.,Nephradenia pendula,Blepharodon linearis
+avila_meier_2004,Phoradendron dichotomum Krug & Urb.,Phoradendron piperoides,Viscum articulatum
+guiana_shield_venezuela_funk_2007,Bourreria cumanensis (Loefl.) O.E. Schulz,Bourreria exsucca,Heliotropium verdcourtii
+guiana_shield_venezuela_funk_2007,Dalbergia foliosa (Benth.) A.M. Carvalho,Dalbergia atropurpurea,Dalbergia foliosa
+guiana_shield_venezuela_funk_2007,Eleocharis mitrata (Griseb.) C.B. Clarke,Eleocharis tiarata,Eleocharis kamtschatica
+guiana_shield_venezuela_funk_2007,Eugenia macrocalyx (Rusby) McVaugh,Eugenia wentii,Eugenia speciosa
+guiana_shield_venezuela_funk_2007,"Ilex sulcata Edwin [?later homonym of Ilex sulcata Wall., nomen nudum]",Ilex edwinii,Ilex umbellulata
+guiana_shield_venezuela_funk_2007,"Najas microcarpa K. Schum. [expected in GU, SU; Mt Roraima]",Najas affinis,Najas major
+guiana_shield_venezuela_funk_2007,Nephradenia linearis Benth. ex E. Fourn.,Nephradenia pendula,Blepharodon linearis
+guiana_shield_venezuela_funk_2007,Ouratea angulata Tiegh.,Ouratea castaneifolia,Philomeda angulata
+guiana_shield_venezuela_funk_2007,Pilea involucrata (Sims) Urb.,Pilea pubescens,Pilea involucrata
+guiana_shield_venezuela_funk_2007,Rhamnus longipes Steyerm.,Frangula paruensis,Frangula longipes
+guiana_shield_venezuela_funk_2007,Rhynchospora capillifolia W.W. Thomas,Rhynchospora hollowellii,Rhynchospora capillifolia
+guiana_shield_venezuela_funk_2007,Rhynchospora pallida (Nees) Steud.,Rhynchospora patuligluma,Rhynchospora pallida
+guiana_shield_venezuela_funk_2007,Struthanthus vulgaris Eichler,Struthanthus martianus,Struthanthus marginatus
+guiana_shield_venezuela_funk_2007,Zygia ramiflora (Benth.) Barneby & J.W. Grimes,Zygia dinizii,Archidendron ramiflorum
