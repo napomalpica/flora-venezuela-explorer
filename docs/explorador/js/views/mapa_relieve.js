@@ -203,6 +203,7 @@ export function createRelief(ctx) {
       if (R.error) { toast(`Relieve no disponible: ${R.error}`, 8000); return; }
       // Sin teselas del DEM no hay nada que dibujar (las cifras y el análisis siguen disponibles)
       if (!R.info) { R.on = false; if (!fromUrl) toast("El mapa de relieve aún no está disponible: faltan sus teselas.", 6000); return; }
+      await S.mapReady;   // MapLibre no admite capas nuevas hasta que el estilo termina de cargar
       ensureLayers();
       // Solo al activarlo el usuario: al restaurar desde la URL se respeta lo que diga «capas».
       if (!fromUrl && S.active.has("estados")) {

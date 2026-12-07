@@ -104,6 +104,7 @@ export async function render(root, { query }) {
   AN = createAnalyzer({ S, selectArea, renderPanel, renderMenu, filterSentence });
   REL = createRelief({ S, writeQuery, renderLegend, renderMenu, disableLayer, analizarZona: (z) => AN.runZona(z) });
   REL.readQuery(query);
+  if (S.menu === "analizar" || S.menu === "relieve") renderMenu();   // menú abierto mientras cargaba el mapa
   try {
     const [estados, ev, eco, obras, formAlt] = await datos;
     if (tok !== S.token) return;
@@ -150,8 +151,10 @@ export async function update({ query }) {
 export function destroy() {
   S.token++;
   if (REL) REL.destroy();
+  AN = null; REL = null;   // se crean de nuevo con el mapa de la próxima visita
   if (S.offDocClick) S.offDocClick();
   if (S.map) { S.map.remove(); S.map = null; }
+  S.mapReady = null;   // las acciones aplazadas hasta el estilo (mapa_analisis.js) no se repiten sobre un mapa cerrado
   S.geo = { estados: S.geo.estados };
   S.gpsFC = null;
 }
@@ -288,6 +291,8 @@ async function enableLayer(id, persist = true) {
   const L = layerDef(id);
   if (!L) return;
   S.active.add(id);
+  if (!S.map) return;   // el mapa aún no existe: init activa después todas las capas de S.active
+  await whenMapReady();   // MapLibre no admite capas nuevas hasta que el estilo termina de cargar
   const m = S.map;
   if (id === "gps") {
     await ensureGpsLayer();
@@ -1150,11 +1155,13 @@ function renderMenu() {
   if (S.menu === "filtros") { menu.innerHTML = filtersMenu(); bindFilters(menu); return; }
   if (S.menu === "relieve") {
     menu.innerHTML = `<div class="panel-loading"><div class="spinner"></div></div>`;
+    if (!REL) return;   // el mapa aún carga: se vuelve a pintar al crear el módulo (init)
     REL.menuHTML().then((html) => { if (S.menu !== "relieve") return; menu.innerHTML = html; REL.bindMenu(menu); });
     return;
   }
   if (S.menu === "analizar") {
     menu.innerHTML = `<div class="panel-loading"><div class="spinner"></div></div>`;
+    if (!AN) return;   // el mapa aún carga: se vuelve a pintar al crear el módulo (init)
     AN.menuHTML().then((html) => { if (S.menu !== "analizar") return; menu.innerHTML = html; AN.bindMenu(menu); });
     return;
   }

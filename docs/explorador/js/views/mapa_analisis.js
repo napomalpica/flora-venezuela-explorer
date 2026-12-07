@@ -15,9 +15,15 @@ export function createAnalyzer(ctx) {
   const draw = { active: false, pts: [] };
 
   // ---------------------------------------------------------------- capas
+  // MapLibre no admite capas nuevas hasta que el estilo termina de cargar (S.mapReady). Si el lector
+  // abre «Analizar», sube un polígono o empieza a dibujar antes, la acción se aplaza hasta entonces.
+  let estiloListo = false;
+  S.mapReady?.then(() => { estiloListo = true; });
+  /** Crea las capas del analizador; false si el mapa aún no está listo (aplazar la acción). */
   function ensureLayers() {
     const m = S.map;
-    if (!m || m.getSource("ana-sel")) return;
+    if (!m || !estiloListo) return false;
+    if (m.getSource("ana-sel")) return true;
     const empty = { type: "FeatureCollection", features: [] };
     m.addSource("ana-sel", { type: "geojson", data: empty });
     m.addSource("ana-hits", { type: "geojson", data: empty });
@@ -31,6 +37,7 @@ export function createAnalyzer(ctx) {
     m.addLayer({ id: "ana-draw-fill", type: "fill", source: "ana-draw", filter: ["==", ["geometry-type"], "Polygon"], paint: { "fill-color": "#97bd3d", "fill-opacity": 0.2 } });
     m.addLayer({ id: "ana-draw-line", type: "line", source: "ana-draw", filter: ["!=", ["geometry-type"], "Point"], paint: { "line-color": "#3e5f12", "line-width": 2 } });
     m.addLayer({ id: "ana-draw-pt", type: "circle", source: "ana-draw", filter: ["==", ["geometry-type"], "Point"], paint: { "circle-radius": 5, "circle-color": "#fff", "circle-stroke-color": "#3e5f12", "circle-stroke-width": 2 } });
+    return true;
   }
 
   function raise() {
@@ -38,7 +45,7 @@ export function createAnalyzer(ctx) {
   }
 
   function showSelection(area) {
-    ensureLayers();
+    if (!ensureLayers()) { S.mapReady?.then(() => showSelection(S.area)); return; }
     const isCustom = area && area.type === "custom";
     S.map.getSource("ana-sel").setData({ type: "FeatureCollection", features: isCustom ? [area.geom] : [] });
     S.map.getSource("ana-hits").setData({ type: "FeatureCollection", features: isCustom ? area.report.hitFeatures : [] });
@@ -49,7 +56,7 @@ export function createAnalyzer(ctx) {
   // marcado en el mapa hasta que se analiza o se quita, para que se vea qué se va a analizar.
   function showDraft() {
     if (!S.map) return;
-    ensureLayers();
+    if (!ensureLayers()) { S.mapReady?.then(showDraft); return; }
     const feats = [];
     for (const it of S.zona?.items || []) {
       if (it.geom) feats.push(it.geom);
@@ -80,7 +87,7 @@ export function createAnalyzer(ctx) {
   }
 
   function startDraw() {
-    ensureLayers();
+    if (!ensureLayers()) { toast("El mapa aún está cargando: podrás dibujar en cuanto termine."); S.mapReady?.then(startDraw); return; }
     draw.active = true; draw.pts = [];
     S.drawing = true;
     S.map.doubleClickZoom.disable();
