@@ -48,6 +48,8 @@ export async function render(root, { args }) {
   const CN = catNom?.species[String(sp.id)] || [];
   const F = fichas?.species[String(sp.id)] || {};
   const M = DB.meta;
+  // GRIIS Venezuela (flora.json → meta.griis.especies[powoId] = [nombre en GRIIS, 1 si invasora]): fuente aparte
+  const G = M.griis?.especies?.[sp.powoId] || null;
 
   // Matriz estado × evidencia (dirigida por los datos de esta especie)
   const matrix = new Map();
@@ -96,6 +98,7 @@ export async function render(root, { args }) {
       <div class="status-line">
         <span class="pill pill-acc">Nombre aceptado · ${refName("wcvp")}</span>
         <span class="pill bio-pill bio-${sp.bio}">${esc(M.bio_statuses[sp.bio])}</span>
+        ${G ? `<span class="pill ${G[1] ? "pill-doubt" : "pill-warn"}" title="${esc(`Según ${refIn("griis")}`)}">${G[1] ? "Exótica invasora" : "Exótica"} · GRIIS</span>` : ""}
         ${AV ? `<span class="pill ${AV.aviso.cls}" title="${esc(AV.explica)}">${esc(AV.label)}</span>` : ""}
         ${sp.lr !== "NE" ? `<span class="pill-c">Libro Rojo ${consBadge(sp.lr, `${refName("libroRojo")}`)}</span>` : ""}
         ${sp.iu !== "NE" ? `<span class="pill-c">UICN ${consBadge(sp.iu, "UICN")}</span>` : ""}
@@ -119,7 +122,7 @@ export async function render(root, { args }) {
           ${W?.hy ? `<dt>Origen híbrido</dt><dd>${esc(W.hy === "g" ? "Híbrido entre dos géneros (notogénero)" : "Híbrido entre dos especies (notoespecie)")}${W.hf || W.hfg ? `: ${formulaHibrido(W.hf || W.hfg)}` : ""} <span class="muted">(según WCVP${!W.hf && W.hfg ? ", fórmula del género" : ""})</span><br><span class="muted">El signo «×» del nombre lo indica.</span></dd>` : ""}
           <dt>Forma de vida</dt><dd>${esc(sp.habit)} <span class="muted">(base del proyecto)</span>${W?.lf ? `<br><span class="muted">Según WCVP: ${esc(W.lf)}</span>` : ""}</dd>
           ${W?.cl ? `<dt>Clima donde vive</dt><dd>${esc(W.cl)} <span class="muted">(según WCVP)</span></dd>` : ""}
-          <dt>Estatus en Venezuela</dt><dd>${esc(M.bio_statuses[sp.bio])}${endSources.length ? `<br><span class="muted">Endemismo documentado en: ${endSources.map(esc).join(", ")}</span>` : ""}${notaFuera(sp, P)}</dd>
+          <dt>Estatus en Venezuela</dt><dd>${esc(M.bio_statuses[sp.bio])}${endSources.length ? `<br><span class="muted">Endemismo documentado en: ${endSources.map(esc).join(", ")}</span>` : ""}${notaFuera(sp, P)}${griisNota(G, sp, W)}</dd>
           <dt>Altitud</dt><dd>${altText(sp.altMin, sp.altMax)} <span class="muted">(rango consolidado de todas las fuentes; detalle en «Altitud por fuente»)</span></dd>
           ${sp.note ? `<dt>Nota de curación</dt><dd>${esc(sp.note)}</dd>` : ""}
         </dl>
@@ -510,6 +513,15 @@ function altitudeBySource(F, E, obras, P = []) {
   for (const r of P) if (r.alt) rows.push([`Protólogo o literatura taxonómica: ${r.cita}${r.p ? `, p. ${r.p}` : ""}`, r.alt[0], r.alt[1]]);
   if (!rows.length) return "";
   return `<h3>Altitud por fuente</h3><table class="alt-table"><tbody>${rows.map(([l, a, b]) => `<tr><th>${esc(l)}</th><td>${altText(a, b)}</td></tr>`).join("")}</tbody></table>`;
+}
+
+// GRIIS Venezuela: la ficha dice cómo la registra (exótica, invasora) y con qué nombre; si POWO/WCVP la da
+// nativa de Venezuela, lo dice también: el estatus sigue a POWO (build_web_data.py, regla 5).
+function griisNota(G, sp, W) {
+  if (!G) return "";
+  const nombre = G[0] && G[0] !== sp.name ? ` (como <i>${esc(G[0])}</i>)` : "";
+  const nativaPowo = Object.values(W?.ven || {}).includes("n");
+  return `<br><span class="small">${esc(refIn("griis"))} la registra como especie exótica${G[1] ? " <b>invasora</b>" : ""} en Venezuela${nombre}.${nativaPowo ? ` Según ${esc(refName("wcvp"))} es nativa de Venezuela: el estatus sigue a POWO.` : ""}</span>`;
 }
 
 // Estatus en Venezuela según la WCVP (wcvp.json → ven: {VEN|VNA: "n"|"i"}): «introducida en Venezuela»,

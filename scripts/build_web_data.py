@@ -27,6 +27,13 @@ Reglas científicas y de curación:
        1 = Nativa de Venezuela (No Endémica)
        2 = Introducida / Naturalizada
        3 = Cultivada (desactivada por defecto en la web y activable en 1 clic).
+     POWO manda. Si la WCVP no registra la especie en Venezuela (ni nativa ni introducida), «nativa»
+     no es más que el valor por defecto, y se corrige (decisión del autor, 2026-12-08), con nota en la
+     ficha: (a) si POWO la da nativa solo fuera de la región neotropical, no puede ser nativa del
+     país → Introducida / Naturalizada; (b) si GRIIS Venezuela (Pagad 2022; scripts/griis_venezuela.py)
+     la registra como exótica → Introducida / Naturalizada. GRIIS nunca cambia el estatus de una
+     especie que la WCVP registra en Venezuela; su marca de exótica o invasora se muestra aparte
+     (flora.json → meta.griis).
   6. Regla restrictiva de endemismo (veto de POWO) y filtro biogeográfico Neotropical
      para especies silvestres que solo aportan las colecciones de herbario (GBIF y
      PteridoPortal): si no están ya respaldadas por el Catálogo, otra fuente curada o la
@@ -479,6 +486,7 @@ from territorio import AREAS_VENEZUELA  # noqa: E402
 from autores import COINCIDE, ORDEN, comparar  # noqa: E402  (regla 8: homónimos)
 import coordenadas_relleno  # noqa: E402  (centro del país o de un estado: no es un punto GPS)
 import calidad_gbif  # noqa: E402  (regla única de calidad de GBIF: conflicto de estado, cultivo, incertidumbre, altitud)
+import griis_venezuela  # noqa: E402  (GRIIS Venezuela: exóticas e invasoras, fuente aparte; regla 5)
 
 
 class WCVPBackbone:
@@ -498,6 +506,9 @@ class WCVPBackbone:
         self.names_by_genus = defaultdict(set)
         self.genera_by_family = defaultdict(set)
         self.ven_acc_species_ids = set()
+        # pid -> nativa (cualquier marca) en la región neotropical: continente TDWG 8 (Sudamérica,
+        # Centroamérica y Caribe) + región 79 (México), la misma definición de scripts/territorio.py
+        self.nativa_neotropico_ids = set()
 
     def cargar(self, nombres_objetivo_set, generos_objetivo_set, familias_objetivo_set):
         print(f"Cargando WCVP/POWO desde: {self.ruta_zip}")
@@ -535,6 +546,8 @@ class WCVPBackbone:
                             self.sa_carib_native_ids.add(pid)
                     if intro == "0":
                         areas_nativas[pid].add(area)
+                        if (r.get("continent_code_l1") or "").strip() == "8" or (r.get("region_code_l2") or "").strip() == "79":
+                            self.nativa_neotropico_ids.add(pid)
                         if doubt != "0":
                             nativas_dudosas[pid].add(area)
                         self.has_wcvp_dist_ids.add(pid)
@@ -1762,11 +1775,29 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
 
     nombres_obj = {r["nombre_original"].lower() for r in registros_crudos if r["nombre_original"]}
     nombres_obj.update(v.lower() for v in overrides.values())
+    # GRIIS Venezuela (regla 5): sus nombres se resuelven con la WCVP como los de cualquier fuente
+    griis_regs = griis_venezuela.leer()
+    griis_cita = griis_venezuela.leer_cita()
+    nombres_obj.update(b.lower() for g in griis_regs for b in (g["binomio"], g["binomio_aceptado_griis"]) if b)
     generos_obj = {n.split()[0] for n in nombres_obj if " " in n}
     familias_obj = {r["familia_original"] for r in registros_crudos if r["familia_original"]}
 
     backbone = WCVPBackbone(ruta_wcvp)
     backbone.cargar(nombres_obj, generos_obj, familias_obj)
+
+    # GRIIS → especie aceptada de la WCVP: primero el nombre de GRIIS (POWO manda); si la WCVP no lo
+    # resuelve, el que GRIIS acepta. Sin parecidos (allow_fuzzy=False); el autor decide los homónimos.
+    griis_por_acc = defaultdict(list)
+    griis_sin_cruce = []
+    for g in griis_regs:
+        res = backbone.resolver(g["binomio"], "", overrides=overrides, allow_fuzzy=False, autor=g["autor"])
+        if not (res["matched"] and res["acc"]) and g["binomio_aceptado_griis"]:
+            res = backbone.resolver(g["binomio_aceptado_griis"], "", overrides=overrides, allow_fuzzy=False,
+                                    autor=g["autor_aceptado_griis"])
+        if res["matched"] and res["acc"]:
+            griis_por_acc[res["acc_id"]].append(g)
+        else:
+            griis_sin_cruce.append(g["nombre"])
 
     validas_por_acc_id = {}
     sinonimos_crudos = []
@@ -2267,6 +2298,9 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
     vetos_powo_count = 0
     contradice_endemismo = set()     # ids con veto de POWO, para lista_roja_2020 (regla 7)
     notas_cultivada_vna = 0          # cultivadas del Catálogo naturalizadas en VNA según WCVP (nota en ficha)
+    estatus_fuera_neotropico = []    # sin estatus WCVP en Venezuela y nativas solo fuera del Neotrópico → introducida
+    estatus_por_griis = []           # sin estatus WCVP en Venezuela y exóticas según GRIIS → introducida
+    griis_especies = {}              # powo_id -> [binomio con que la nombra GRIIS, 1 si invasora]
     nativa_ven = {}                  # id -> 1 nativa / 2 introducida en Venezuela (WCVP)
 
     for idx_num, x in enumerate(lista_validas):
@@ -2306,7 +2340,22 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
         elif x["marcado_cultivada"]:
             bio_status = 3  # Cultivada
         else:
-            bio_status = 1  # Nativa de Venezuela (No Endémica)
+            bio_status = 1  # Nativa de Venezuela (No Endémica), salvo las dos reglas siguientes
+        motivo_estatus = ""
+        if bio_status == 1 and acc_id not in backbone.ven_native_ids:
+            # La WCVP no registra la especie en Venezuela: «nativa» sería solo el valor por defecto.
+            # (a) POWO la da nativa solo fuera de la región neotropical → no puede ser nativa del país.
+            # (b) GRIIS Venezuela la registra como exótica. En ambos casos: Introducida / Naturalizada.
+            if acc_id in backbone.has_wcvp_dist_ids and acc_id not in backbone.nativa_neotropico_ids:
+                bio_status, motivo_estatus = 2, "fuera_neotropico"
+                estatus_fuera_neotropico.append(x["name"])
+            elif griis_por_acc.get(acc_id):
+                bio_status, motivo_estatus = 2, "griis"
+                estatus_por_griis.append(x["name"])
+        if griis_por_acc.get(acc_id):
+            gs = griis_por_acc[acc_id]
+            griis_especies[x["powo_id"]] = [" / ".join(sorted({g["binomio"] for g in gs})),
+                                            int(any(g["invasora"] for g in gs))]
 
         bio_counts[BIO_STATUS_LIST[bio_status]] += 1
 
@@ -2340,6 +2389,21 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
                               "registra como introducida (naturalizada) en las Antillas Venezolanas. Siguiendo a POWO, "
                               "figura como Introducida / Naturalizada.")
             notas_cultivada_vna += 1
+        if motivo_estatus:
+            fuente_txt = "el Nuevo Catálogo (Hokche et al. 2008)" if "Nuevo Catálogo (2008)" in x["fuentes"] else "sus fuentes"
+            gs = griis_por_acc.get(acc_id, [])
+            griis_txt = (f" GRIIS Venezuela (Pagad {griis_cita['anio']}) la registra como especie exótica"
+                         f"{' e invasora' if any(g['invasora'] for g in gs) else ''}." if gs else "")
+            if motivo_estatus == "fuera_neotropico":
+                notas_list.append(
+                    "Estatus: POWO/WCVP la da como nativa solo fuera de la región neotropical y no la registra en "
+                    f"Venezuela; según POWO no puede ser nativa del país.{griis_txt} Figura como Introducida / "
+                    f"Naturalizada; su presencia en Venezuela se apoya en {fuente_txt}. También puede ser que "
+                    "en Venezuela el nombre se haya aplicado a otra especie: hay que revisar los ejemplares.")
+            else:
+                notas_list.append(
+                    f"Estatus: POWO/WCVP no registra esta especie en Venezuela.{griis_txt} Siguiendo a GRIIS, figura "
+                    "como Introducida / Naturalizada.")
         # Especies con veto: la nota la escribe scripts/notas_endemismo.py (obra, página y áreas WCVP)
         nota = " | ".join(notas_list)
         src_idxs = sorted(fuente_to_idx[f] for f in x["fuentes"] if f in fuente_to_idx)
@@ -2484,6 +2548,14 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
             # Correcciones revisadas aplicadas al Excel base (detalle en
             # data-curacion/correcciones_catalogo_aplicadas.csv)
             "correcciones_catalogo": dict(Counter(r["resultado"] for r in INFORME_CORRECCIONES_CATALOGO)),
+            # GRIIS Venezuela (config.js → REFS.griis; huecos {griis_anio}, {griis_version}, {griis_url},
+            # {griis_fecha}): especies cruzadas por powo_id → [nombre en GRIIS, 1 si invasora]
+            "griis": {**griis_cita, "vasculares": len(griis_regs),
+                      "invasoras": sum(g["invasora"] for g in griis_regs),
+                      "cruzadas_flora": len(griis_especies),
+                      "estatus_por_griis": sorted(estatus_por_griis),
+                      "estatus_fuera_neotropico": sorted(estatus_fuera_neotropico),
+                      "especies": griis_especies},
         },
         "species": species_payload,
         "synonyms": synonyms_payload,
@@ -2602,6 +2674,10 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
         print(f"  - {label:36s}: {bio_counts[label]:,}")
     print(f"  - Endemismos nacionales vetados por POWO (presentes fuera de VEN): {vetos_powo_count:,}")
     print(f"  - Cultivadas del Catálogo naturalizadas en las Antillas Venezolanas (WCVP), con nota: {notas_cultivada_vna:,}")
+    print(f"  - Sin estatus WCVP en VEN y nativas solo fuera del Neotrópico -> Introducida, con nota: {len(estatus_fuera_neotropico):,}")
+    print(f"  - Sin estatus WCVP en VEN y exóticas según GRIIS -> Introducida, con nota: {len(estatus_por_griis):,} {estatus_por_griis}")
+    print(f"  - GRIIS Venezuela: {len(griis_regs)} vasculares, {len(griis_especies)} en flora.json, "
+          f"{sum(v[1] for v in griis_especies.values())} invasoras en flora.json; sin cruce WCVP: {len(griis_sin_cruce)}")
 
     if registros_gbif:
         print("\nControl biogeográfico de las colecciones de herbario (GBIF y PteridoPortal):")

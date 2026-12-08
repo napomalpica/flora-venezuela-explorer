@@ -100,6 +100,13 @@ export const REFS = {
     corta: "Flora e Funga do Brasil ({br_anio})",
     completa: "Flora e Funga do Brasil. {br_anio}. Flora e Funga do Brasil: Lista Oficial (versión del {br_version}). Instituto de Pesquisas Jardim Botânico do Rio de Janeiro. Checklist dataset. https://doi.org/{br_doi} (datos descargados: {br_fecha}).",
   },
+  // GRIIS Venezuela: especies exóticas e invasoras, fuente aparte (scripts/griis_venezuela.py).
+  // Año, versión, dirección y fecha de descarga salen del eml.xml (flora.json → meta.griis).
+  griis: {
+    nombre: "Global Register of Introduced and Invasive Species – Venezuela (GRIIS)",
+    corta: "Pagad ({griis_anio})",
+    completa: "Pagad, S. {griis_anio}. Global Register of Introduced and Invasive Species – Venezuela. Versión {griis_version}. Invasive Species Specialist Group (ISSG). Checklist dataset. {griis_url} (datos descargados: {griis_fecha}; licencia CC BY 4.0).",
+  },
   ecosistemas: {
     nombre: "Ambientes terrestres (Libro Rojo de los Ecosistemas Terrestres de Venezuela)",
     corta: "Huber & Oliveira-Miranda (2010)",
@@ -162,6 +169,12 @@ function rellenarCita(texto = "", meta = META_CITAS) {
     .replace("{iucn_fecha}", iucnDownloadDate(meta))
     // listas de los países vecinos ({co_anio}, {br_doi}…: flora.json → meta.listas_vecinas.CO / .BR)
     .replace(/ https:\/\/doi\.org\/\{(co|br)_doi\}/g, (_, p) => (lv[p.toUpperCase()]?.doi ? ` https://doi.org/${lv[p.toUpperCase()].doi}` : ""))
+    // GRIIS Venezuela ({griis_anio}, {griis_version}, {griis_url}, {griis_fecha}: flora.json → meta.griis)
+    .replace(/\{griis_(anio|version|url|fecha)\}/g, (_, campo) => {
+      const v = meta.griis?.[campo];
+      if (!v) return campo === "anio" ? "s. f." : SIN_DATO;
+      return campo === "fecha" ? fechaLarga(v) : v;
+    })
     .replace(/\{(co|br)_(anio|version|fecha)\}/g, (_, p, campo) => {
       const v = lv[p.toUpperCase()]?.[campo];
       if (!v) return campo === "anio" ? "s. f." : SIN_DATO;
@@ -631,11 +644,11 @@ export const RESPALDO_NIVELES = {
   },
   2: {
     label: "Documentada en Venezuela, fuera de POWO",
-    explica: "POWO no la registra en Venezuela, pero la documenta el Nuevo Catálogo u otra obra venezolana (obras regionales, protólogos, Libro Rojo) o varios ejemplares de herbario: al menos 2, uno con coordenadas válidas, de una especie nativa en un país vecino.",
+    explica: "POWO no la registra en Venezuela, pero la documenta el Nuevo Catálogo u otra obra venezolana (obras regionales, protólogos, Libro Rojo) o varios ejemplares de herbario: al menos 2, uno con coordenadas válidas, de una especie nativa en un país vecino según POWO o según la lista nacional de Colombia o del norte de Brasil.",
   },
   3: {
     label: "Registro de herbario sin corroborar",
-    explica: "Solo la documentan ejemplares de herbario (GBIF o PteridoPortal) que ninguna otra fuente corrobora: un único ejemplar, ninguno con coordenadas válidas o una especie que POWO no da en ningún país vecino. El registro existe; hay que corroborar su identificación.",
+    explica: "Solo la documentan ejemplares de herbario (GBIF o PteridoPortal) que ninguna otra fuente corrobora: un único ejemplar, ninguno con coordenadas válidas, una especie que no es nativa en ningún país vecino (ni según POWO ni según las listas nacionales de Colombia y Brasil) o un nombre que una revisión da como mal aplicado en Venezuela. El registro existe; hay que corroborar su identificación.",
     aviso: {
       short: "Sin corroborar",
       cls: "pill-warn",

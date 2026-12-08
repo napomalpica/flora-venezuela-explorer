@@ -179,6 +179,10 @@ def c4_citas() -> None:
         "{co_fecha}": "8 de diciembre de 2026",
         "{br_anio}": "2026", "{br_version}": "1 de diciembre de 2026", "{br_doi}": "10.15468/1mtkaw",
         "{br_fecha}": "8 de diciembre de 2026",
+        # GRIIS Venezuela (meta.griis; scripts/griis_venezuela.py)
+        "{griis_anio}": "2022", "{griis_version}": "1.2",
+        "{griis_url}": "https://cloud.gbif.org/griis/resource?r=griis-venezuela&v=1.2",
+        "{griis_fecha}": "8 de diciembre de 2026",
     }
     def rellenar(cita: str) -> str:
         for hueco, valor in ejemplo_huecos.items():

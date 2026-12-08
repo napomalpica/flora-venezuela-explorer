@@ -46,6 +46,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import flora_hash as fh_mod  # noqa: E402
+import listas_paises_vecinos  # noqa: E402  (nativa en un país vecino según su lista nacional)
 from territorio import AREAS_VENEZUELA, FLAG_DUDOSA, PAISES_VECINOS, areas_neotropicales, nombre_area  # noqa: E402
 
 try:
@@ -64,6 +65,9 @@ GBIF_HERB_CSV = ROOT / "data-fuentes" / "adicionales" / "gbif_herbario.csv"
 PTERIDO_CSV = ROOT / "data-fuentes" / "adicionales" / "pteridoportal_venezuela.csv"
 GBIF_ZIP = ROOT / "data-fuentes" / "gbif_venezuela.zip"
 
+PROTOLOGOS_CSV = ROOT / "data-curacion" / "protologos_ubicacion.csv"
+# Filas de una revisión que dudan de la presencia del taxón en Venezuela (sin estado): el herbario no basta
+EVIDENCIA_DUDA_PRESENCIA = {"revisión: nombre mal aplicado en Venezuela", "revisión: excluida de la flora de Venezuela"}
 OUT_CSV = ROOT / "data-curacion" / "auditoria_respaldo_especies.csv"
 OUT_WEB_JSON = ROOT / "docs" / "explorador" / "data" / "respaldo.json"
 
@@ -89,7 +93,8 @@ NIVELES_RESPALDO = [
         "descripcion": (
             "POWO no la registra en Venezuela, pero la documenta una obra venezolana (Catálogo 2008, "
             "obras regionales, protólogos, Libros Rojos) o el herbario (silvestre con "
-            f">= {MIN_EJEMPLARES_HERBARIO} ejemplares, >= {MIN_GPS_HERBARIO} punto GPS válido y nativa en un país vecino)."
+            f">= {MIN_EJEMPLARES_HERBARIO} ejemplares, >= {MIN_GPS_HERBARIO} punto GPS válido y nativa en un país vecino según la WCVP o la lista nacional de Colombia o del norte de Brasil, "
+            "sin que una revisión dé el nombre como mal aplicado en Venezuela o excluya la especie)."
         ),
         "regla": lambda c: bool(c["documentacion"]),
     },
@@ -98,7 +103,8 @@ NIVELES_RESPALDO = [
         "nombre": "Registro de herbario sin corroborar",
         "descripcion": (
             "La documentan solo ejemplares de herbario que ninguna otra fuente corrobora y que no alcanzan el umbral "
-            "del nivel 2 (1 ejemplar, sin GPS válido, no nativa en un país vecino, o cultivada solo según GBIF)."
+            "del nivel 2 (1 ejemplar, sin GPS válido, no nativa en un país vecino, nombre mal aplicado según una revisión, "
+            "o cultivada solo según GBIF)."
         ),
         "regla": lambda c: not (c["bio_idx"] != 3 and c["fuera_region"]),
     },
@@ -281,13 +287,17 @@ def construir_motivo(ctx: dict, nivel_num: int, detalle_biblio: list[str]) -> st
     if nivel_num == 2:
         partes = list(detalle_biblio)
         if ctx["herbario_suficiente"]:
-            partes.append(f"herbario: {ctx['n_ejemplares_total']} ej., {ctx['puntos_gps_validos']} GPS, nativa en país vecino")
+            vecino = ("nativa en país vecino" if ctx["nativa_pais_vecino_wcvp"]
+                      else f"nativa en país vecino según su lista nacional: {ctx['nativa_pais_vecino_lista']}")
+            partes.append(f"herbario: {ctx['n_ejemplares_total']} ej., {ctx['puntos_gps_validos']} GPS, {vecino}")
         return "; ".join(partes)
     if nivel_num == 4:
         return f"no nativa en la región neotropical según la WCVP; {ctx['n_ejemplares_total']} ej., {ctx['puntos_gps_validos']} GPS"
     if ctx["bio_idx"] == 3:
         return "cultivada solo por GBIF (sin cita en obras venezolanas)"
     razones = []
+    if ctx.get("mal_aplicado"):
+        razones.append("una revisión dice que el nombre está mal aplicado en Venezuela o excluye la especie de su flora")
     if ctx["n_ejemplares_total"] < MIN_EJEMPLARES_HERBARIO:
         razones.append(f"solo {ctx['n_ejemplares_total']} ejemplar")
     if ctx["puntos_gps_validos"] < MIN_GPS_HERBARIO:
@@ -382,6 +392,18 @@ def main() -> None:
                     excluidas_especies.add(r["powo_id"])
                     excluidas_por_fuente[(r.get("fuente") or "").split(" (")[0]].add(r["powo_id"])
 
+    # Nativa en un país vecino según su lista nacional (Colombia; Brasil Norte), además de la WCVP
+    # (decisión del autor, 2026-12-08: más respaldo para el nivel 2, sin tocar el estatus: POWO manda)
+    vecinos_lista, citas_vecinas = listas_paises_vecinos.nativas_en_vecinos(flora, {s[0] for s in flora["species"]})
+    # Nombre mal aplicado en Venezuela o especie excluida de su flora según una revisión
+    # (protologos_ubicacion.csv): el ejemplar de herbario es justamente lo que está en duda, así que el
+    # herbario no basta para el nivel 2
+    mal_aplicado = set()
+    with PROTOLOGOS_CSV.open(encoding="utf-8-sig", newline="") as fh:
+        for r in csv.DictReader(fh):
+            if r["evidencia"] in EVIDENCIA_DUDA_PRESENCIA and not r["estados"].strip():
+                mal_aplicado.add(r["powo_id"])
+
     registros = []
     ven_dudosas_wcvp = []
     truncadas_excel = Counter()
@@ -425,7 +447,12 @@ def main() -> None:
         ven_dict = w.get("ven") or {}
         powo_nativa_ven = bool(areas_conf & AREAS_VENEZUELA)
         powo_introducida_ven = (not powo_nativa_ven) and ("i" in ven_dict.values())
-        nativa_vecino = bool(areas_conf & PAISES_VECINOS)
+        nativa_vecino_wcvp = bool(areas_conf & PAISES_VECINOS)
+        vec = vecinos_lista.get(sp_id, {})
+        nativa_vecino_lista = "; ".join(
+            f"{ {'CO': 'Colombia', 'BR': 'Brasil'}[c] } ({listas_paises_vecinos.corta(c, citas_vecinas[c])}"
+            f"{': ' + ', '.join(a) if a else ''})" for c, a in sorted(vec.items()))
+        nativa_vecino = nativa_vecino_wcvp or bool(vec)
         estado_wcvp_ven = "n" if powo_nativa_ven else ("i" if powo_introducida_ven else "")
         en_neotropico = bool(areas_conf & region_neotropical) if areas_conf else None
         fuera_region = (en_neotropico is False)
@@ -437,6 +464,7 @@ def main() -> None:
         en_biblio_ve = bool(det_biblio)
         herbario_suficiente = (
             bio_idx != 3
+            and pid not in mal_aplicado
             and n_gbif + n_pt >= MIN_EJEMPLARES_HERBARIO
             and gps_validos >= MIN_GPS_HERBARIO
             and nativa_vecino
@@ -454,6 +482,9 @@ def main() -> None:
             "n_ejemplares_total": n_gbif + n_pt,
             "puntos_gps_validos": gps_validos,
             "nativa_pais_vecino": nativa_vecino,
+            "nativa_pais_vecino_wcvp": nativa_vecino_wcvp,
+            "nativa_pais_vecino_lista": nativa_vecino_lista,
+            "mal_aplicado": pid in mal_aplicado,
             "n_areas_wcvp": len(areas_conf),
             "fuera_region": fuera_region,
         }
@@ -499,6 +530,8 @@ def main() -> None:
             "n_areas_wcvp": len(areas_conf),
             "nativa_pais_vecino": nativa_vecino,
             "nativa_en_pais_vecino": "sí" if nativa_vecino else "no",
+            "nativa_pais_vecino_lista_nacional": nativa_vecino_lista,
+            "nombre_mal_aplicado_en_venezuela": "sí" if pid in mal_aplicado else "",
             "en_neotropico_wcvp": "" if en_neotropico is None else ("sí" if en_neotropico else "no"),
             "estado_wcvp_en_venezuela": estado_wcvp_ven,
             "nivel_num": niv["num"],
@@ -514,7 +547,8 @@ def main() -> None:
         "puntos_gps_validos", "puntos_gps_gbif", "puntos_gps_pterido",
         *[f"est_{k}" for k in claves_estado],
         "tiene_evidencia_estado", "documentacion", "biblio_venezolana_detalle",
-        "areas_nativas_wcvp", "nativa_en_pais_vecino", "en_neotropico_wcvp", "estado_wcvp_en_venezuela",
+        "areas_nativas_wcvp", "nativa_en_pais_vecino", "nativa_pais_vecino_lista_nacional",
+        "nombre_mal_aplicado_en_venezuela", "en_neotropico_wcvp", "estado_wcvp_en_venezuela",
         "nivel_num", "nivel_respaldo", "motivo_respaldo",
         "gbif_occurrence_keys", "decision", "nota_revision",
     ]
@@ -542,6 +576,8 @@ def main() -> None:
                 "biblio_venezolana_detalle": r["biblio_venezolana_detalle"],
                 "areas_nativas_wcvp": r["areas_nativas_wcvp"],
                 "nativa_en_pais_vecino": r["nativa_en_pais_vecino"],
+                "nativa_pais_vecino_lista_nacional": r["nativa_pais_vecino_lista_nacional"],
+                "nombre_mal_aplicado_en_venezuela": r["nombre_mal_aplicado_en_venezuela"],
                 "en_neotropico_wcvp": r["en_neotropico_wcvp"],
                 "estado_wcvp_en_venezuela": r["estado_wcvp_en_venezuela"],
                 "nivel_num": r["nivel_num"],

@@ -48,6 +48,7 @@ PIPELINES = {
         "indexar_pdfs_regionales.py",
         "build_explorador_data.py",
         "auditar_respaldo_especies.py",   # respaldo.json: lee evidencia.json y wcvp.json
+        "auditar_griis_venezuela.py",     # solo lectura: meta.griis de flora.json y wcvp.json
     ],
 }
 

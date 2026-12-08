@@ -245,18 +245,24 @@ async function exportCSV() {
     const C = (s) => cons?.species[String(s.id)] || {};
     const gpsSt = (o) => Object.keys(o || {}).sort().join(" ");
     downloadCSV("flora_venezuela_especies.csv",
-      ["id", "nombre_aceptado", "autor_wcvp", "familia", "genero", "grupo", "forma_de_vida", "estatus_biogeografico", "libro_rojo_2020", "uicn", "alt_min_m", "alt_max_m", "estados_consolidados", "fuentes", "powo_id", "n_sinonimos", "respaldo_presencia",
+      ["id", "nombre_aceptado", "autor_wcvp", "familia", "genero", "grupo", "forma_de_vida", "estatus_biogeografico", "libro_rojo_2020", "uicn", "alt_min_m", "alt_max_m", "estados_consolidados", "fuentes", "powo_id", "n_sinonimos", "respaldo_presencia", "griis_venezuela",
         ...STATE_LIST_KEYS.map((k) => `estados_${k}`), "estados_gps_gbif", "estados_gps_pterido",
         "lr2020_ficha_categoria", "lr2020_ficha_criterios", "lr2020_ficha_pagina",
         "lr2003_situacion", "lr2003_categoria", "lr2020_categoria_tabla_cambios", "lr2003_nombre", "lr_cambio_motivo", "lr_cambio_pagina",
         "arboles_endemicos_2022_categoria", "arboles_endemicos_2022_gbif_key"],
       res.map((s) => {
         const e = E(s), c = C(s), f = c.lrf || {}, h = c.lr03 || {}, a = c.arb || {};
-        return [s.id, s.name, s.author, s.family, s.genus, s.clade, s.habit, M.bio_statuses[s.bio], csvCons(s.lr), csvCons(s.iu), s.altMin ?? "", s.altMax ?? "", s.states.join(" "), s.src.map((i) => M.fuentes[i]).join(" | "), s.powoId, s.synCount, RESPALDO_NIVELES[s.resp]?.label || "",
+        return [s.id, s.name, s.author, s.family, s.genus, s.clade, s.habit, M.bio_statuses[s.bio], csvCons(s.lr), csvCons(s.iu), s.altMin ?? "", s.altMax ?? "", s.states.join(" "), s.src.map((i) => M.fuentes[i]).join(" | "), s.powoId, s.synCount, RESPALDO_NIVELES[s.resp]?.label || "", griisCsv(M, s),
           ...STATE_LIST_KEYS.map((k) => (e[k] || []).join(" ")), gpsSt(e.gg), gpsSt(e.gp),
           f.c || "", f.cr || "", f.p || "",
           h.t || "", h.c03 || "", h.c20 || "", h.n03 || "", h.arg || "", h.p || "",
           a.c || "", a.k || ""];
       }));
   }
+}
+
+// GRIIS Venezuela (flora.json → meta.griis.especies[powoId] = [binomio en GRIIS, 1 si invasora]): fuente aparte
+function griisCsv(M, s) {
+  const g = M.griis?.especies?.[s.powoId];
+  return g ? (g[1] ? "exótica invasora" : "exótica") : "";
 }

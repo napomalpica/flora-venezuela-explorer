@@ -43,6 +43,16 @@ def parse_int_or_none(v):
 
 
 HOMONIMOS = []   # (obra, nombre impreso, especie elegida por el autor, especie sin el autor)
+# Autores que la obra imprime por error (decisión del autor, con fuentes): data-curacion/autores_impresos_erratas.csv
+ERRATAS_AUTOR_CSV = ROOT / "data-curacion" / "autores_impresos_erratas.csv"
+
+
+def cargar_erratas_autor() -> dict:
+    if not ERRATAS_AUTOR_CSV.exists():
+        return {}
+    with open(ERRATAS_AUTOR_CSV, encoding="utf-8-sig", newline="") as f:
+        return {(r["id_obra"].strip(), r["nombre_impreso"].strip()): r for r in csv.DictReader(f)
+                if r.get("autor_correcto", "").strip()}
 _INFRA = {"var", "subsp", "ssp", "f", "forma", "subvar"}
 
 
@@ -138,6 +148,8 @@ def main():
         raise FileNotFoundError("No se encontró wcvp.zip / wcvp (3).zip")
 
     GRAFIAS = grafias_obras_regionales.cargar_usables()
+    ERRATAS_AUTOR = cargar_erratas_autor()
+    erratas_usadas = set()
     nombres_obj.update(g["nombre_powo"].lower() for g in GRAFIAS.values())
     generos_obj.update(g["nombre_powo"].split()[0].lower() for g in GRAFIAS.values())
     backbone = bwd.WCVPBackbone(ruta_wcvp)
@@ -215,6 +227,13 @@ def main():
                 # cuando el nombre lleva a varias especies aceptadas (p. ej. «Najas microcarpa K. Schum.»,
                 # ilegítimo → N. affinis, frente al sinónimo de N. major).
                 autor = autor_impreso(raw_name, binom)
+                errata = ERRATAS_AUTOR.get((id_obra, raw_name.strip()))
+                if errata:
+                    erratas_usadas.add((id_obra, raw_name.strip()))
+                    nota_err = (f"Autor impreso corregido: la obra imprime «{raw_name.strip()}»; se usa el autor "
+                                f"«{errata['autor_correcto']}». {errata['motivo']} ({errata['fuentes']})")
+                    nota = f"{nota}. {nota_err}" if nota else nota_err
+                    autor = errata["autor_correcto"].strip()
                 res = backbone.resolver(binom, "", overrides=overrides, allow_fuzzy=True, autor=autor)
                 d = res.get("desempate")
                 if res["matched"] and d:
@@ -358,6 +377,9 @@ def main():
             ensure_ascii=False,
             indent=2,
         )
+    sin_usar = set(ERRATAS_AUTOR) - erratas_usadas
+    if sin_usar:
+        raise SystemExit(f"autores_impresos_erratas.csv: filas que no corresponden a ningún nombre de las obras: {sorted(sin_usar)}")
     ruta_hom = ROOT / "data-curacion" / "homonimos_obras_regionales.csv"
     with open(ruta_hom, "w", encoding="utf-8", newline="") as fh:
         fh.write("# Homónimos de la WCVP en las obras regionales resueltos con el autor que imprime la obra "
