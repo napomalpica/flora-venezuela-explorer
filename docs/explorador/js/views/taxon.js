@@ -111,7 +111,7 @@ export async function render(root, { args }) {
         <h2>Información general</h2>
         ${AV && R ? respaldoNotice(R, AV, W) : ""}
         <dl class="facts">
-          ${RN ? `<dt>Respaldo de la presencia</dt><dd>${esc(RN.label)} <a class="small" href="#/especies?resp=${sp.resp}">(ver todas)</a><br><span class="small muted">${esc(RN.explica)}${R?.d ? ` Documentada por: ${esc(R.d)}.` : ""}</span></dd>` : ""}
+          ${RN ? `<dt>Respaldo de la presencia</dt><dd>${esc(RN.label)} <a class="small" href="#/especies?resp=${sp.resp}">(ver todas)</a><br><span class="small muted">${esc(RN.explicaEspecie && estatusWcvp(W) ? RN.explicaEspecie.replace("{estatus}", estatusWcvp(W)) : RN.explica)}${R?.d ? ` Documentada por: ${esc(R.d)}.` : ""}</span></dd>` : ""}
           <dt>Familia</dt><dd><a href="#/familia/${encodeURIComponent(sp.family)}">${esc(sp.family)}</a></dd>
           <dt>Género</dt><dd><a href="#/especies?genus=${encodeURIComponent(sp.genus)}"><i>${esc(sp.genus)}</i></a> (${fmt(DB.genera.get(sp.genus).length)} especies en Venezuela)</dd>
           <dt>Grupo</dt><dd>${esc(sp.clade)}</dd>
@@ -512,6 +512,12 @@ function altitudeBySource(F, E, obras, P = []) {
   return `<h3>Altitud por fuente</h3><table class="alt-table"><tbody>${rows.map(([l, a, b]) => `<tr><th>${esc(l)}</th><td>${altText(a, b)}</td></tr>`).join("")}</tbody></table>`;
 }
 
+// Estatus en Venezuela según la WCVP (wcvp.json → ven: {VEN|VNA: "n"|"i"}): «introducida en Venezuela»,
+// «nativa en Venezuela y en las Antillas venezolanas»… Cadena vacía si la WCVP no lista VEN ni VNA.
+function estatusWcvp(W) {
+  return Object.entries(W?.ven || {}).map(([c, s]) => `${s === "n" ? "nativa" : "introducida"} en ${c === "VEN" ? "Venezuela" : "las Antillas venezolanas"}`).join(" y ");
+}
+
 function globalDist(W, areas, sp) {
   const group = (list) => {
     const byRegion = new Map();
@@ -523,8 +529,7 @@ function globalDist(W, areas, sp) {
     }
     return [...byRegion].sort((a, b) => a[0].localeCompare(b[0], "es")).map(([r, l]) => `<li><strong>${esc(r)}:</strong> ${l.sort((a, b) => a.localeCompare(b, "es")).join(", ")}</li>`).join("");
   };
-  const ven = W.ven || {};
-  const venTxt = Object.entries(ven).map(([c, s]) => `${s === "n" ? "nativa" : "introducida"} en ${c === "VEN" ? "Venezuela" : "las Antillas venezolanas"}`).join(" y ");
+  const venTxt = estatusWcvp(W);
   return `
     ${W.geo ? `<details class="small"><summary>Resumen de la distribución en WCVP (texto original, en inglés)</summary>${esc(W.geo)}</details>` : ""}
     ${venTxt ? `<p>Según WCVP, es ${esc(venTxt)}.</p>` : `<p class="note">WCVP no lista Venezuela (VEN) ni las Antillas venezolanas (VNA) en la distribución de este taxón.${sp.bio === 1 ? " Figura en el explorador por las fuentes venezolanas indicadas en la ficha; como ninguna la registra como introducida ni cultivada, su estatus es «nativa» por defecto (no lo confirma la WCVP)." : ""}</p>`}

@@ -597,6 +597,8 @@ export const RESPALDO_NIVELES = {
   1: {
     label: "Reconocida por POWO",
     explica: "POWO (Plants of the World Online, Kew), la referencia taxonómica del portal, la registra en Venezuela como nativa o introducida.",
+    // En la ficha, con el estatus de la especie según la WCVP (wcvp.json → ven), p. ej. «introducida en Venezuela»
+    explicaEspecie: "POWO (Plants of the World Online, Kew), la referencia taxonómica del portal, la registra como {estatus}.",
   },
   2: {
     label: "Documentada en Venezuela, fuera de POWO",
