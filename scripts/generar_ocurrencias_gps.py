@@ -20,6 +20,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from flora_hash import sellar  # noqa: E402  (sello de coherencia de ids)
 import coordenadas_relleno  # noqa: E402  (centro del país o de un estado: no es un punto GPS)
+import calidad_gbif  # noqa: E402  (regla única de calidad de GBIF: conflicto de estado, cultivo, incertidumbre, altitud)
 
 csv.field_size_limit(min(sys.maxsize, 2147483647))
 
@@ -180,7 +181,8 @@ def match_species_id(row, exact_map, bino_map):
     return None
 
 
-def parse_dwc_stream(text_stream, delimiter: str, src_code: str, exact_map, bino_map, grid_counts, relleno=None, excluidas=None):
+def parse_dwc_stream(text_stream, delimiter: str, src_code: str, exact_map, bino_map, grid_counts, relleno=None, excluidas=None,
+                     calidad=None):
     total_rows = 0
     matched_rows = 0
     reader = csv.DictReader(text_stream, delimiter=delimiter)
@@ -209,6 +211,11 @@ def parse_dwc_stream(text_stream, delimiter: str, src_code: str, exact_map, bino
                 excluidas[m] += 1
                 continue
 
+        # Regla única de calidad de GBIF (scripts/calidad_gbif.py): conflicto de estado sin resolver,
+        # cultivado, incertidumbre alta o altitud de etiqueta incompatible con el DEM -> no es punto GPS
+        if calidad is not None and calidad.motivo_no_gps(row):
+            continue
+
         sp_id = match_species_id(row, exact_map, bino_map)
         if sp_id is None:
             continue
@@ -221,7 +228,8 @@ def parse_dwc_stream(text_stream, delimiter: str, src_code: str, exact_map, bino
     return total_rows, matched_rows
 
 
-def process_source(file_path: Path, inner_name, src_code: str, exact_map, bino_map, grid_counts, relleno=None, excluidas=None):
+def process_source(file_path: Path, inner_name, src_code: str, exact_map, bino_map, grid_counts, relleno=None, excluidas=None,
+                   calidad=None):
     if inner_name:
         with zipfile.ZipFile(file_path, "r") as zf:
             with zf.open(inner_name, "r") as raw_head:
@@ -231,7 +239,7 @@ def process_source(file_path: Path, inner_name, src_code: str, exact_map, bino_m
             print(f"      -> Delimitador detectado: {delim_lbl}")
             with zf.open(inner_name, "r") as raw_f:
                 stream = io.TextIOWrapper(raw_f, encoding="utf-8", errors="replace", newline="")
-                return parse_dwc_stream(stream, delim, src_code, exact_map, bino_map, grid_counts, relleno, excluidas)
+                return parse_dwc_stream(stream, delim, src_code, exact_map, bino_map, grid_counts, relleno, excluidas, calidad)
     else:
         with file_path.open("r", encoding="utf-8", errors="replace", newline="") as f_head:
             header_line = f_head.readline()
@@ -239,7 +247,7 @@ def process_source(file_path: Path, inner_name, src_code: str, exact_map, bino_m
         delim_lbl = "TAB" if delim == "\t" else repr(delim)
         print(f"      -> Delimitador detectado: {delim_lbl}")
         with file_path.open("r", encoding="utf-8", errors="replace", newline="") as stream:
-            return parse_dwc_stream(stream, delim, src_code, exact_map, bino_map, grid_counts, relleno, excluidas)
+            return parse_dwc_stream(stream, delim, src_code, exact_map, bino_map, grid_counts, relleno, excluidas, calidad)
 
 
 def main():
@@ -258,10 +266,15 @@ def main():
     stats = {"gbif_rows": 0, "gbif_matched": 0, "pterido_rows": 0, "pterido_matched": 0}
 
     excluidas = defaultdict(int)
+    excluidas_calidad = defaultdict(int)
     for fp, inner in gbif_sources:
         print(f"   Procesando GBIF: {fp.name} ({inner or 'archivo directo'})...")
         relleno = coordenadas_relleno.detectar_coordenadas(fp, inner) if inner else {}
-        tot, mat = process_source(fp, inner, "G", exact_map, bino_map, grid_counts, relleno, excluidas)
+        calidad = calidad_gbif.cargar(fp, inner) if inner else None
+        tot, mat = process_source(fp, inner, "G", exact_map, bino_map, grid_counts, relleno, excluidas, calidad)
+        if calidad is not None:
+            for k, v in calidad.cuenta.items():
+                excluidas_calidad[k] += v
         stats["gbif_rows"] += tot
         stats["gbif_matched"] += mat
         print(f"      Filas leídas: {tot:,} | Colectas GPS emparejadas: {mat:,}")
@@ -286,6 +299,7 @@ def main():
             "pterido_species": pter_spp,
             "precision_dec": 3,
             "gbif_coordenadas_relleno_excluidas": dict(excluidas),
+            "gbif_calidad_excluidas": dict(sorted(excluidas_calidad.items())),
             **stats
         },
         "points": points
@@ -301,6 +315,7 @@ def main():
     print(f"   Localidades GPS deduplicadas: {len(points):,} ({unique_species:,} especies válidas)")
     print(f"   Desglose: GBIF = {gbif_spp:,} spp. | PteridoPortal = {pter_spp:,} spp.")
     print(f"   Registros GBIF con coordenada de relleno (no son punto GPS): {dict(excluidas)}")
+    print(f"   Registros GBIF que no son punto GPS por la regla de calidad (calidad_gbif.py): {dict(excluidas_calidad)}")
     print(f"   Peso del archivo: {size_mb:.2f} MB")
 
 

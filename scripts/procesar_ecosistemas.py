@@ -33,6 +33,7 @@ from shapely.strtree import STRtree
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from flora_hash import sellar  # noqa: E402
 import coordenadas_relleno  # noqa: E402  (centro del país o de un estado: no es un punto GPS)
+import calidad_gbif  # noqa: E402  (regla única de calidad de GBIF: conflicto de estado, cultivo, incertidumbre, altitud)
 
 csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
 
@@ -222,12 +223,12 @@ def collect_occurrence_points(by_norm):
     occ_by_sp = {}
     stats = {"gbif_rows": 0, "gbif_pts": 0, "pterido_rows": 0, "pterido_pts": 0}
 
-    def add_point(sci_name, lon_s, lat_s, unc_s, src_key, fila=None, relleno=None):
+    def add_point(sci_name, lon_s, lat_s, unc_s, src_key, fila=None, relleno=None, calidad=None):
         if not sci_name or not lon_s or not lat_s:
             return
         if unc_s:
             try:
-                if float(str(unc_s).replace(",", ".")) > 15000.0:
+                if float(str(unc_s).replace(",", ".")) > calidad_gbif.MAX_INCERTIDUMBRE_M:
                     return
             except ValueError:
                 pass
@@ -246,6 +247,12 @@ def collect_occurrence_points(by_norm):
         if relleno is not None and coordenadas_relleno.motivo(fila, lat, lon, relleno):
             stats["gbif_relleno"] = stats.get("gbif_relleno", 0) + 1
             return
+        # Regla única de calidad de GBIF (calidad_gbif.py): no es punto GPS
+        if calidad is not None:
+            m = calidad.motivo_no_gps(fila)
+            if m:
+                stats["gbif_calidad_" + m] = stats.get("gbif_calidad_" + m, 0) + 1
+                return
         if -74.0 <= lon <= -59.5 and 0.4 <= lat <= 12.6:
             pts = occ_by_sp.setdefault(sp_id, set())
             pt_key = (round(lon, 4), round(lat, 4))
@@ -260,6 +267,7 @@ def collect_occurrence_points(by_norm):
             if member:
                 print(f"  Leyendo GBIF: {GBIF_ZIP.name} -> {member}")
                 relleno_gbif = coordenadas_relleno.detectar_coordenadas(GBIF_ZIP, member)
+                calidad = calidad_gbif.cargar(GBIF_ZIP, member)
                 with zf.open(member) as fh:
                     sample = fh.read(4096).decode("utf-8", errors="replace")
                     first_line = sample.splitlines()[0] if sample else ""
@@ -280,6 +288,7 @@ def collect_occurrence_points(by_norm):
                             "gbif_pts",
                             row,
                             relleno_gbif,
+                            calidad,
                         )
 
     # 2. PteridoPortal

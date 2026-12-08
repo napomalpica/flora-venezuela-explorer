@@ -25,6 +25,8 @@ definición de cada regla (altitud_obras.cargar, build_explorador_data.load_prot
       protologos_ubicacion.csv debe estar en citas_protologos.csv (scripts/citas_protologos.py).
       El estilo se comprueba aquí; que los datos sean ciertos se comprobó contra la obra y queda
       escrito en la columna de verificación de cada tabla.
+  C5  conflictos_estado_gbif.csv: decisiones del autor válidas según el lector de calidad_gbif.py
+      (coordenada, estado_declarado, excluir o vacía) y estados declarados con sigla de estados.geojson.
 
 Uso: python scripts/verificar_curacion.py      (sale con código 1 si alguna comprobación falla)
 """
@@ -211,11 +213,30 @@ def c4_citas() -> None:
                             "(añadirlas a la tabla y ejecutar scripts/citas_protologos.py)" if sin_tabla else ""))
 
 
+def c5_conflictos_gbif() -> None:
+    print("\n== C5 conflictos_estado_gbif.csv (decisiones leídas por scripts/calidad_gbif.py)")
+    import calidad_gbif
+    if not Path(calidad_gbif.RUTA_AUDITORIA).exists():
+        check(True, "conflictos_estado_gbif.csv no existe todavía (lo escribe procesar_gbif.py)")
+        return
+    try:
+        dec = calidad_gbif._leer_decisiones()
+    except ValueError as e:
+        check(False, str(e))
+        return
+    siglas = {f["properties"]["id"] for f in json.loads((EXP / "estados.geojson").read_text(encoding="utf-8"))["features"]}
+    malas = sorted({k.split("|")[3] for k in dec} - siglas)
+    check(not malas, f"conflictos_estado_gbif.csv: {len(dec)} grupos, "
+                     f"{sum(1 for d in dec.values() if d['decision'])} decididos"
+                     + (f"; siglas no válidas: {malas}" if malas else ""))
+
+
 def main() -> int:
     c1_estructura()
     c2_altitud_obras()
     c3_protologos()
     c4_citas()
+    c5_conflictos_gbif()
     print()
     if fallos:
         print(f"{len(fallos)} comprobaciones fallidas.")

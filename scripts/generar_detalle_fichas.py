@@ -31,6 +31,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from flora_hash import sellar  # noqa: E402  (sello de coherencia de ids)
+import calidad_gbif  # noqa: E402  (regla única de calidad de GBIF: cultivo, altitud, conflicto de estado)
 
 try:
     from shapely.geometry import Point, shape
@@ -375,19 +376,30 @@ def match_species_from_row(row, exact_map, bino_map):
     return None
 
 
-def scan_dwc_stream(text_stream, delimiter: str, exact_map, bino_map, target_dict):
+def scan_dwc_stream(text_stream, delimiter: str, exact_map, bino_map, target_dict, calidad=None):
     reader = csv.DictReader(text_stream, delimiter=delimiter)
     for row in reader:
         sp_id = match_species_from_row(row, exact_map, bino_map)
         if sp_id is None:
             continue
+        # Regla única de calidad de GBIF (calidad_gbif.py): un registro cultivado o con la altitud
+        # incompatible con el DEM no da altitud; el estado declarado no cuenta si es cultivado,
+        # si la altitud es incompatible o si su coordenada está en conflicto sin decisión del autor.
+        alt_ok, est_ok = True, True
+        if calidad is not None:
+            motivos = calidad.motivos(row)
+            alt_ok = calidad.altitud_etiqueta_valida(row)
+            est_ok = not ({"cultivado", "altitud_discordante"} & set(motivos)) and (
+                "conflicto_estado" not in motivos or calidad.decision(row) == "estado_declarado")
 
         entry = target_dict[sp_id]
         st_raw = row.get("stateProvince") or row.get("state") or ""
         sig = resolve_state(st_raw)
-        if sig:
+        if sig and est_ok:
             entry["states"].add(sig)
 
+        if not alt_ok:
+            continue
         e_min = parse_elev_number(row.get("minimumElevationInMeters") or row.get("elevation"))
         e_max = parse_elev_number(row.get("maximumElevationInMeters") or row.get("elevation"))
         if e_min is not None:
@@ -396,7 +408,7 @@ def scan_dwc_stream(text_stream, delimiter: str, exact_map, bino_map, target_dic
             entry["alt_max"] = e_max if entry["alt_max"] is None else max(entry["alt_max"], e_max)
 
 
-def scan_dwc_source(file_path: Path, inner_name, exact_map, bino_map, target_dict):
+def scan_dwc_source(file_path: Path, inner_name, exact_map, bino_map, target_dict, calidad=None):
     if inner_name:
         with zipfile.ZipFile(file_path, "r") as zf:
             with zf.open(inner_name, "r") as raw_head:
@@ -404,13 +416,13 @@ def scan_dwc_source(file_path: Path, inner_name, exact_map, bino_map, target_dic
             delim = detect_delimiter(header_line, "\t" if inner_name.lower().endswith(".txt") else ",")
             with zf.open(inner_name, "r") as raw_f:
                 stream = io.TextIOWrapper(raw_f, encoding="utf-8", errors="replace", newline="")
-                scan_dwc_stream(stream, delim, exact_map, bino_map, target_dict)
+                scan_dwc_stream(stream, delim, exact_map, bino_map, target_dict, calidad)
     else:
         with file_path.open("r", encoding="utf-8", errors="replace", newline="") as f_head:
             header_line = f_head.readline()
         delim = detect_delimiter(header_line, "\t" if file_path.suffix.lower() == ".txt" else ",")
         with file_path.open("r", encoding="utf-8", errors="replace", newline="") as stream:
-            scan_dwc_stream(stream, delim, exact_map, bino_map, target_dict)
+            scan_dwc_stream(stream, delim, exact_map, bino_map, target_dict, calidad)
 
 
 def load_first_geojson(candidates):
@@ -619,7 +631,8 @@ def main():
         t_dwc = time.time()
         log(f"3) Extrayendo altitudes y estados declarados -> GBIF: {[p.name for p, _ in gbif_sources]} | Pterido: {[p.name for p, _ in pterido_sources]}")
         for fp, inner in gbif_sources:
-            scan_dwc_source(fp, inner, exact_map, bino_map, gbif_meta)
+            calidad = calidad_gbif.cargar(fp, inner) if inner else None
+            scan_dwc_source(fp, inner, exact_map, bino_map, gbif_meta, calidad)
         for fp, inner in pterido_sources:
             scan_dwc_source(fp, inner, exact_map, bino_map, pter_meta)
         log(f"      -> Metadatos Darwin Core listos en {time.time() - t_dwc:.1f}s")

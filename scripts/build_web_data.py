@@ -82,7 +82,6 @@ FILTRO_NEOTROPICAL_GBIF_EXCLUSIVAS = True
 MIN_REGISTROS_GBIF_EXCLUSIVA = 1
 VETO_POWO_ENDEMISMO = True  # Regla restrictiva: si POWO indica que NO es endémica, no se cuenta como endémica
 ENRIQUECER_ESTADOS_POR_GPS = True
-MAX_INCERTIDUMBRE_GPS_M = 15000.0
 
 REGIONES_NEOTROPICALES_ADMITIDAS = {
     "NORTHERN SOUTH AMERICA",
@@ -479,6 +478,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from territorio import AREAS_VENEZUELA  # noqa: E402
 from autores import COINCIDE, ORDEN, comparar  # noqa: E402  (regla 8: homónimos)
 import coordenadas_relleno  # noqa: E402  (centro del país o de un estado: no es un punto GPS)
+import calidad_gbif  # noqa: E402  (regla única de calidad de GBIF: conflicto de estado, cultivo, incertidumbre, altitud)
 
 
 class WCVPBackbone:
@@ -1570,14 +1570,14 @@ def enriquecer_estados_por_gps(validas_por_acc_id, backbone, overrides):
     fuentes_gps_por_acc_id = defaultdict(set)
 
     def registrar_punto(raw_sci, raw_sp, raw_qual, lon_s, lat_s, unc_s, occ_status, fuente_tag, stat_key,
-                        fila=None, relleno=None):
+                        fila=None, relleno=None, calidad=None):
         if occ_status and str(occ_status).strip().upper() == "ABSENT":
             return
         if not lon_s or not lat_s:
             return
         if unc_s:
             try:
-                if float(str(unc_s).replace(",", ".")) > MAX_INCERTIDUMBRE_GPS_M:
+                if float(str(unc_s).replace(",", ".")) > calidad_gbif.MAX_INCERTIDUMBRE_M:  # única definición: calidad_gbif.py
                     return
             except ValueError:
                 pass
@@ -1592,6 +1592,13 @@ def enriquecer_estados_por_gps(validas_por_acc_id, backbone, overrides):
         if relleno is not None and coordenadas_relleno.motivo(fila, lat, lon, relleno):
             resumen["gbif_coordenadas_relleno"] = resumen.get("gbif_coordenadas_relleno", 0) + 1
             return
+        # Regla única de calidad de GBIF (calidad_gbif.py): conflicto de estado sin resolver, cultivado,
+        # incertidumbre alta o altitud incompatible con el DEM -> no da estado por coordenada
+        if calidad is not None:
+            m = calidad.motivo_no_gps(fila)
+            if m:
+                resumen["gbif_calidad_" + m] = resumen.get("gbif_calidad_" + m, 0) + 1
+                return
 
         acc_id = resolver_acc_id_valido(raw_sci, raw_sp, raw_qual)
         if not acc_id:
@@ -1610,6 +1617,7 @@ def enriquecer_estados_por_gps(validas_por_acc_id, backbone, overrides):
             if member:
                 print(f"  Leyendo coordenadas GBIF: {os.path.basename(GBIF_ZIP_PATH)} -> {member}")
                 relleno_gbif = coordenadas_relleno.detectar_coordenadas(GBIF_ZIP_PATH, member)
+                calidad = calidad_gbif.cargar(GBIF_ZIP_PATH, member)
                 with zf.open(member) as fh:
                     sample = fh.read(4096).decode("utf-8", errors="replace")
                     first_line = sample.splitlines()[0] if sample else ""
@@ -1633,6 +1641,7 @@ def enriquecer_estados_por_gps(validas_por_acc_id, backbone, overrides):
                             "gbif_pts",
                             row,
                             relleno_gbif,
+                            calidad,
                         )
 
     # 2. PteridoPortal (SymbOutput_*.zip)

@@ -34,6 +34,7 @@ import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import coordenadas_relleno   # centro del país o de un estado: no es un lugar de colecta
+import calidad_gbif          # regla única de calidad de GBIF: conflicto de estado, cultivo, incertidumbre, altitud
 
 try:
     csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
@@ -57,9 +58,8 @@ CANDIDATOS_GEOJSON = [
 
 # Parámetros de control de calidad espacial
 MAX_UNCERTAINTY_ALT_M = 5000.0
-MAX_UNCERTAINTY_STATE_M = 20000.0
-MAX_ELEV_DEM_DIFF_M = 800.0
 CELL_DEG = 0.25
+# Incertidumbre máxima para el estado, discordancia de altitud con el DEM y cultivo: calidad_gbif.py
 
 RANKS_VALIDOS = {"SPECIES", "SUBSPECIES", "VARIETY", "FORM"}
 BASIS_LABELS = {
@@ -69,11 +69,6 @@ BASIS_LABELS = {
     "MATERIAL_SAMPLE": "GBIF (Herbario)",
     "OBSERVATION": "GBIF (Observaciones)",
 }
-
-CULT_LOC_RE = re.compile(
-    r"\b(?:jard[ií]n\s+bot[aá]nico|botanical\s+garden|cultivad[ao]s?|cultivated|vivero|invernadero|greenhouse|arboretum|huerto)\b",
-    re.IGNORECASE,
-)
 
 
 def localizar_zip_gbif():
@@ -243,6 +238,7 @@ def procesar_gbif():
     relleno = coordenadas_relleno.detectar_coordenadas(ruta_zip)
     print(f"  Coordenadas repetidas sin localidad (regla 3): {len(relleno)}")
     relleno_por_motivo = Counter()
+    calidad = calidad_gbif.cargar(ruta_zip)
 
     print(f"Leyendo ocurrencias GBIF desde: {ruta_zip}")
     stats = Counter()
@@ -274,14 +270,8 @@ def procesar_gbif():
                     continue
                 fuente = BASIS_LABELS.get(basis, "GBIF (Herbario)")
 
-                # Detectar especímenes cultivados en GBIF (en vez de descartar LIVING_SPECIMEN)
-                est_means = (row.get("establishmentMeans") or "").strip().upper()
-                loc_txt = (row.get("locality") or "").strip()
-                es_cult_row = (
-                    basis == "LIVING_SPECIMEN"
-                    or est_means in ("MANAGED", "CULTIVATED")
-                    or bool(loc_txt and CULT_LOC_RE.search(loc_txt))
-                )
+                # Especímenes cultivados (en vez de descartar LIVING_SPECIMEN): regla de calidad_gbif.py
+                es_cult_row = calidad_gbif.es_cultivado(row)
 
                 rank = (row.get("taxonRank") or "").strip().upper()
                 if rank and rank not in RANKS_VALIDOS:
@@ -333,14 +323,31 @@ def procesar_gbif():
                     ubic = indice.ubicar(lon, lat)
                     cache_coords[coord_key] = ubic
 
+                # Conflicto de estado (calidad_gbif.py): la coordenada cae lejos del estado que declara el
+                # registro. Sin decisión del autor no cuenta en ningún estado, pero sigue siendo un ejemplar
+                # en Venezuela (como las coordenadas de relleno); con «estado_declarado», cuenta como ejemplar
+                # de ese estado, sin altitud (la coordenada es errónea); con «excluir» (no es una localidad
+                # venezolana, p. ej. Humaitá, Amazonas de Brasil, con la latitud sin signo) no cuenta.
+                motivos_calidad = calidad.motivos(row)
+                conflicto = "conflicto_estado" in motivos_calidad and "altitud_discordante" not in motivos_calidad
+                if conflicto:
+                    dec = calidad.decision(row) or "pendiente"
+                    stats["conflicto_estado_" + dec] += 1
+                    if dec == "excluir":
+                        continue
+                    sig_decl = calidad.estado_herbario(row, None)
+                    if sig_decl:
+                        ubic = (sig_decl, None, None)
+                    elif ubic is not None:
+                        ubic = ("", None, None)
+
                 if ubic is None:
                     stats["fuera_de_poligonos_ve"] += 1
                     continue
 
                 sigla, dem_min, dem_max = ubic
-                dem_mid = 0.5 * (dem_min + dem_max)
 
-                estado_ok = (unc is None) or (unc <= MAX_UNCERTAINTY_STATE_M)
+                estado_ok = bool(sigla) and ((unc is None) or (unc <= calidad_gbif.MAX_INCERTIDUMBRE_M))
                 prec_ok = contar_decimales(lat_raw) >= 2 and contar_decimales(lon_raw) >= 2
                 alt_unc_ok = (unc is None) or (unc <= MAX_UNCERTAINTY_ALT_M)
 
@@ -356,14 +363,16 @@ def procesar_gbif():
                     estado_ok = coordenadas_relleno.estado_declarado(row) == sigla
                     if not estado_ok:
                         stats["relleno_sin_estado"] += 1
+                elif "altitud_discordante" in motivos_calidad:
+                    # altitud de la etiqueta a más de calidad_gbif.MAX_DIF_ALTITUD_DEM_M del DEM de la coordenada
+                    stats["descartadas_discordancia_dem"] += 1
+                    continue
+                elif conflicto:
+                    pass  # sin altitud: la coordenada no es fiable (estado solo si se decidió «estado_declarado»)
                 elif elev_label is not None:
-                    if abs(elev_label - dem_mid) <= MAX_ELEV_DEM_DIFF_M:
-                        alt_min_usar = elev_label
-                        alt_max_usar = elev_label
-                        stats["altitud_etiqueta_validada"] += 1
-                    else:
-                        stats["descartadas_discordancia_dem"] += 1
-                        continue
+                    alt_min_usar = elev_label
+                    alt_max_usar = elev_label
+                    stats["altitud_etiqueta_validada"] += 1
                 elif alt_unc_ok and prec_ok:
                     alt_min_usar = dem_min
                     alt_max_usar = dem_max
@@ -371,9 +380,13 @@ def procesar_gbif():
                 else:
                     stats["sin_altitud_por_baja_precision"] += 1
 
-                if not estado_ok and alt_min_usar is None and not motivo_relleno:
+                # Sin estado ni altitud: un conflicto de estado sigue contando como ejemplar en Venezuela
+                # (calidad_gbif.py), como el relleno; la incertidumbre alta sin altitud no cuenta.
+                if not estado_ok and alt_min_usar is None and not motivo_relleno and not conflicto:
                     stats["descartadas_alta_incertidumbre"] += 1
                     continue
+                if not estado_ok and conflicto:
+                    stats["ejemplar_sin_estado_por_conflicto"] += 1
 
                 key = (fuente, sp_name)
                 if key not in agregado:
@@ -450,6 +463,7 @@ def procesar_gbif():
 
     coordenadas_relleno.escribir_auditoria(os.path.join(DIR_CURACION, "coordenadas_relleno.csv"),
                                            relleno, relleno_por_motivo)
+    calidad_gbif.escribir_auditoria(calidad)
 
     aud_df = pd.DataFrame([{"metrica": k, "valor": v} for k, v in stats.items()])
     ruta_aud = os.path.join(DIR_CURACION, "auditoria_gbif.csv")
