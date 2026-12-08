@@ -1,0 +1,761 @@
+﻿powo_id,nombre_aceptado,pais,nombre_en_lista,autor_en_lista,autor_wcvp,cruce,autor_clase,usado,estatus_en_lista,endemica_del_pais,areas
+3188-2,Acioa schultesii,Brasil,Acioa schultesii,Maguire,Maguire,nombre_aceptado,igual,si,Nativa,no,Amazonas
+3188-2,Acioa schultesii,Colombia,Acioa schultesii,Maguire,Maguire,nombre_aceptado,igual,si,Nativa,no,Guainía
+5733-2,Aegiphila hoehnei,Brasil,Aegiphila hoehnei,Moldenke,Moldenke,nombre_aceptado,igual,si,Nativa,no,Amazonas
+5733-2,Aegiphila hoehnei,Colombia,Aegiphila hoehnei,Moldenke,Moldenke,nombre_aceptado,igual,si,Nativa,no,Antioquia; Chocó; Valle
+664018-1,Aiphanes lindeniana,Colombia,Aiphanes lindeniana,(H.Wendl.) H.Wendl.,(H.Wendl.) H.Wendl.,nombre_aceptado,igual,si,Nativa,no,Norte de Santander; Santander
+473440-1,Aldina latifolia,Brasil,Aldina latifolia,Spruce ex Beth.,Spruce ex Benth.,nombre_aceptado,misma_persona,si,Nativa,no,Amazonas; Rondônia
+473440-1,Aldina latifolia,Colombia,Aldina latifolia,Benth.,Spruce ex Benth.,nombre_aceptado,autor_parcial,si,Nativa,no,Guainía; Vaupés
+76490-1,Allamanda thevetifolia,Colombia,Allamanda thevetiifolia,Müll.Arg.,,sinonimo_wcvp,sin_autor,si,Nativa,no,Vichada
+9208-2,Alloplectus aquatilis,Colombia,Alloplectus aquatilis,C.V.Morton,C.V.Morton,nombre_aceptado,igual,si,Nativa,no,Cundinamarca
+743074-1,Amaioua guianensis,Brasil,Amaioua guianensis,Aubl.,Aubl.,nombre_aceptado,igual,si,Nativa,no,Acre; Alagoas; Amapá; Amazonas; Bahia; Espírito Santo; Goiás; Maranhão; Mato Grosso; Mato Grosso do Sul; Minas Gerais; Paraná; Pará; Pernambuco; Rio de Janeiro; Rondônia; Roraima; Santa Catarina; São Paulo
+743074-1,Amaioua guianensis,Colombia,Amaioua guianensis,Aubl.,Aubl.,nombre_aceptado,igual,si,Nativa,no,Amazonas; Antioquia; Caquetá; Guaviare; Providencia y Santa Catalina; San Andrés; Santander; Vaupés; Vichada
+12017-2,Amasonia obovata,Brasil,Amasonia obovata,Gleason,Gleason,nombre_aceptado,igual,si,Nativa,no,Amazonas; Mato Grosso; Pará; Piauí; Tocantins
+77102706-1,Anathallis humilis,Brasil,Anathallis humilis,(C.Schweinf.) Luer,(C.Schweinf.) Luer,nombre_aceptado,igual,si,Nativa,no,Roraima
+1023429-2,Anathallis obovata,Brasil,Anathallis obovata,(Lindl.) Pridgeon & M.W.Chase,(Lindl.) Pridgeon & M.W.Chase,nombre_aceptado,igual,si,Nativa,no,Bahia; Espírito Santo; Minas Gerais; Paraná; Rio Grande do Sul; Rio de Janeiro; Santa Catarina; São Paulo
+1023429-2,Anathallis obovata,Colombia,Anathallis obovata,(Lindl.) Pridgeon & M.W.Chase,(Lindl.) Pridgeon & M.W.Chase,nombre_aceptado,igual,si,Nativa,no,Santander
+72157-1,Annona atabapensis,Brasil,Annona atabapensis,Kunth,Kunth,nombre_aceptado,igual,si,Nativa,no,Amazonas
+272289-2,Anthurium ginesii,Colombia,Anthurium ginesii,Croat,Croat,nombre_aceptado,igual,si,Nativa,no,Cesar; Norte de Santander; Santander
+84904-1,Anthurium humboldtianum,Colombia,Anthurium humboldtianum,Kunth,Kunth,nombre_aceptado,igual,si,Nativa,no,Caldas; Cesar; Cundinamarca; La Guajira; Santander
+15427-2,Anthurium longissimum,Colombia,Anthurium longissimum,Pittier,Pittier,nombre_aceptado,igual,si,Nativa,no,Norte de Santander
+16391-2,Apinagia multibranchiata,Colombia,Apinagia multibranchiata,(Matthiesen) P.Royen,(Matthiesen) P.Royen,nombre_aceptado,igual,si,Nativa,no,Caquetá
+60453364-2,Appunia peduncularis,Brasil,Appunia peduncularis,(Kunth) Delprete,(Kunth) Delprete,nombre_aceptado,igual,si,Nativa,no,Amazonas; Bahia; Roraima
+60453364-2,Appunia peduncularis,Colombia,Appunia peduncularis,(Kunth) Delprete,(Kunth) Delprete,nombre_aceptado,igual,si,Nativa,no,Amazonas; Guainía
+313668-2,Aragoa castroviejoi,Colombia,Aragoa castroviejoi,Fern.Alonso,Fern.Alonso,nombre_aceptado,igual,si,Nativa,no,Norte de Santander
+21973-2,Aspidosperma fendleri,Colombia,Aspidosperma fendleri,Woodson,Woodson,nombre_aceptado,igual,si,Nativa,no,Guainía; Vaupés
+22010-2,Aspidosperma neblinae,Brasil,Aspidosperma neblinae,Monach.,Monach.,nombre_aceptado,igual,si,Nativa,no,Amazonas
+77425-1,Aspidosperma pachypterum,Brasil,Aspidosperma pachypterum,Müll.Arg.,Müll.Arg.,nombre_aceptado,igual,si,Nativa,no,Amazonas; Roraima
+77425-1,Aspidosperma pachypterum,Colombia,Aspidosperma pachypterum,Müll.Arg.,Müll.Arg.,nombre_aceptado,igual,si,Nativa,no,Guainía
+22069-2,Aspidosperma spruceanum,Brasil,Aspidosperma spruceanum,Benth. ex Müll.Arg.,Benth. ex Müll.Arg.,nombre_aceptado,igual,si,Nativa,si,Amazonas
+22069-2,Aspidosperma spruceanum,Brasil,Aspidosperma verruculosum,Müll.Arg.,Müll.Arg.,sinonimo_wcvp,igual,si,Nativa,no,Amazonas
+22069-2,Aspidosperma spruceanum,Colombia,Aspidosperma spruceanum,Müll.Arg.,Benth. ex Müll.Arg.,nombre_aceptado,autor_parcial,si,Nativa,no,Guaviare; Vichada
+22069-2,Aspidosperma spruceanum,Colombia,Aspidosperma verruculosum,Müll.Arg.,Müll.Arg.,sinonimo_wcvp,igual,si,Nativa,no,Guainía
+26001-2,Ateleia venezuelensis,Brasil,Ateleia venezuelensis,Mohlenbr.,Mohlenbr.,nombre_aceptado,igual,si,Nativa,no,Ceará
+1172851-2,Attalea butyracea,Brasil,Attalea butyracea,(Mutis ex L.f.) Wess.Boer,(Mutis ex L.f.) Wess.Boer,nombre_aceptado,igual,si,Nativa,no,Acre; Amazonas
+1172851-2,Attalea butyracea,Colombia,Attalea butyracea,(L.f.) Wess.Boer,(Mutis ex L.f.) Wess.Boer,nombre_aceptado,difiere_basionimo,si,Nativa,no,Amazonas; Antioquia; Arauca; Atlántico; Bolívar; Boyacá; Caldas; Caquetá; Casanare; Cesar; Cundinamarca; Córdoba; Guainía; Guaviare; Huila; La Guajira; Magdalena; Meta; Norte de Santander; Putumayo; Quindío; Risaralda; Santander; Sucre; Tolima; Valle; Vaupés; Vichada
+566533-1,Axinaea grandifolia,Colombia,Axinaea grandifolia,(Naudin) Triana,Triana,nombre_aceptado,difiere_basionimo,si,Nativa,no,Santander; Tolima
+392085-1,Axonopus comatus,Brasil,Axonopus comatus,(Mez) Swallen,(Mez) Swallen,nombre_aceptado,igual,si,Nativa,no,
+27744-2,Azorella julianii,Colombia,Azorella julianii,Mathias & Constance,Mathias & Constance,nombre_aceptado,igual,si,Nativa,no,Boyacá
+183519-1,Baccharis oblongifolia,Brasil,Baccharis oblongifolia,(Ruiz & Pav.) Pers.,Pers.,nombre_aceptado,difiere_basionimo,si,Nativa,no,Amazonas; Bahia; Espírito Santo; Minas Gerais; Paraná; Rio Grande do Sul; Rio de Janeiro; Roraima; Santa Catarina; São Paulo
+183519-1,Baccharis oblongifolia,Colombia,Baccharis brachylaenoides,DC.,DC.,sinonimo_wcvp,igual,si,Nativa,no,Antioquia; Boyacá; Caquetá; Cauca; Cesar; Chocó; Cundinamarca; Huila; La Guajira; Magdalena; Meta; Nariño; Norte de Santander; Putumayo; Santander; Valle
+104692-1,Begonia foliosa,Colombia,Begonia foliosa,Kunth,Kunth,nombre_aceptado,igual,si,Nativa,no,Antioquia; Boyacá; Caldas; Cauca; Cesar; Chocó; Cundinamarca; Magdalena; Norte de Santander; Quindío; Risaralda; Santander; Tolima; Valle
+104692-1,Begonia foliosa,Colombia,Begonia microphylla,(Klotzsch) A.DC.,(Klotzsch) A.DC.,sinonimo_wcvp,igual,si,Nativa,no,Antioquia; Santander
+30765-2,Begonia montana,Colombia,Begonia montana,(A.DC.) Warb.,(A.DC.) Warb.,nombre_aceptado,igual,si,Nativa,no,Cauca; Cundinamarca; Huila; Putumayo
+105375-1,Begonia pastoensis,Colombia,Begonia pastoensis,A.DC.,A.DC.,nombre_aceptado,igual,si,Nativa,no,Nariño
+30924-2,Begonia steyermarkii,Brasil,Begonia steyermarkii,L.B. Sm. & B.G. Schub.,L.B.Sm. & B.G.Schub.,nombre_aceptado,igual,si,Nativa,no,Pará
+30346-2,Bejaria imthurnii,Brasil,Bejaria imthurnii,N.E.Br.,N.E.Br.,nombre_aceptado,igual,si,Nativa,no,Roraima
+30350-2,Bejaria neblinensis,Brasil,Bejaria neblinensis,"Maguire, Steyerm. & Luteyn","Maguire, Steyerm. & Luteyn",nombre_aceptado,igual,si,Nativa,no,Roraima
+31681-2,Bernardia amazonica,Colombia,Bernardia amazonica,Croizat,Croizat,nombre_aceptado,igual,si,Nativa,no,Vichada
+378229-1,Besleria mucronata,Brasil,Besleria mucronata,Hanst.,Hanst.,nombre_aceptado,igual,si,Nativa,no,Roraima
+304196-2,Besleria parviflora,Brasil,Besleria parviflora,L.E.Skog & Steyerm.,L.E.Skog & Steyerm.,nombre_aceptado,igual,si,Nativa,no,Roraima
+32712-2,Bifrenaria steyermarkii,Brasil,Bifrenaria steyermarkii,(Foldats) Garay & Dunst.,(Foldats) Garay & Dunst.,nombre_aceptado,igual,si,Nativa,no,Roraima
+32718-2,Bifrenaria venezuelana,Brasil,Bifrenaria venezuelana,C.Schweinf.,C.Schweinf.,nombre_aceptado,igual,si,Nativa,no,Amazonas
+33463-2,Blakiella bartsiifolia,Colombia,Blakiella bartsiifolia,(S.F.Blake) Cuatrec.,(S.F.Blake) Cuatrec.,nombre_aceptado,igual,si,Nativa,no,Santander
+35833-2,Brachionidium meridense,Colombia,Brachionidium meridense,Garay,Garay,nombre_aceptado,igual,si,Nativa,no,Santander
+35836-2,Brachionidium phalangiferum,Colombia,Brachionidium phalangiferum,Garay,Garay,nombre_aceptado,igual,si,Nativa,no,Norte de Santander
+60447684-2,Bronwenia acapulcensis,Colombia,Bronwenia acapulcensis,(Rose) W.R.Anderson & C.Davis,(Rose) W.R.Anderson & C.Davis,nombre_aceptado,igual,si,Nativa,no,Antioquia; Atlántico; Bolívar; Cesar; Magdalena; Sucre
+813633-1,Brunellia comocladiifolia,Colombia,Brunellia comocladifolia,Bonpl.,,sinonimo_wcvp,sin_autor,si,Nativa,no,Antioquia; Boyacá; Cauca; Cesar; Cundinamarca; Huila; Magdalena; Nariño; Risaralda; Santander; Tolima; Valle
+37667-2,Buchnera spruceana,Colombia,Buchnera spruceana,Philcox,Philcox,nombre_aceptado,igual,si,Nativa,no,Meta
+37953-2,Bulbophyllum manarae,Brasil,Bulbophyllum manarae,Foldats,Foldats,nombre_aceptado,igual,si,Nativa,no,Bahia; Roraima
+620221-1,Bulbophyllum steyermarkii,Colombia,Bulbophyllum steyermarkii,Foldats,Foldats,nombre_aceptado,igual,si,Nativa,no,Cundinamarca
+38393-2,Burmannia sanariapoana,Colombia,Burmannia sanariapoana,Steyerm.,Steyerm.,nombre_aceptado,igual,si,Nativa,no,Guaviare; Vichada
+315968-2,Burmeistera venezuelensis,Colombia,Burmeistera venezuelensis,Lammers,Lammers,nombre_aceptado,igual,si,Nativa,no,Norte de Santander
+86451-1,Caladium smaragdinum,Colombia,Caladium smaragdinum,K.Koch & C.D.Bouché,K.Koch & C.D.Bouché,nombre_aceptado,igual,si,Nativa,no,Boyacá; Santander
+41508-2,Calceolaria nevadensis,Colombia,Calceolaria nevadensis,(Pennell) Standl.,(Pennell) Standl.,nombre_aceptado,igual,si,Nativa,no,Cesar; La Guajira; Magdalena
+41921-2,Calea lucidivenia,Brasil,Calea lucidivenia,Gleason & S.F.Blake,Gleason & S.F.Blake,nombre_aceptado,igual,si,Nativa,no,Amazonas; Roraima
+41921-2,Calea lucidivenia,Colombia,Calea lucidivenia,Gleason & S.F.Blake,Gleason & S.F.Blake,nombre_aceptado,igual,si,Nativa,no,Vichada
+1161746-2,Calliandra laxa,Brasil,Calliandra laxa,(Willd.) Benth.,(Willd.) Benth.,nombre_aceptado,igual,si,Nativa,no,Amazonas; Mato Grosso; Pará; Rondônia; Roraima
+1161746-2,Calliandra laxa,Colombia,Calliandra laxa,(Willd.) Benth.,(Willd.) Benth.,nombre_aceptado,igual,si,Nativa,no,Chocó; Vaupés
+44115-2,Campsiandra macrocarpa,Brasil,Campsiandra macrocarpa,R.S. Cowan,R.S.Cowan,nombre_aceptado,igual,si,Nativa,no,Acre; Mato Grosso; Pará; Rondônia; Roraima
+307067-2,Campsiandra steyermarkiana,Colombia,Campsiandra steyermarkiana,Stergios,Stergios,nombre_aceptado,igual,si,Nativa | Cultivada,no,Amazonas; Vichada
+44260-2,Campylocentrum tyrridion,Colombia,Campylocentrum tyrridion,Foldats,Garay & Dunst. ex Foldats,nombre_aceptado,autor_parcial,si,Nativa,no,
+274013-2,Campyloneurum wurdackii,Colombia,Campyloneurum wurdackii,B.León,León,nombre_aceptado,misma_persona,si,Nativa,no,Amazonas; Caquetá
+44323-2,Canavalia bicarinata,Colombia,Canavalia bicarinata,Standl.,Standl.,nombre_aceptado,igual,si,Nativa,no,Atlántico; Magdalena
+45033-2,Caraipa llanorum,Brasil,Caraipa llanorum,Cuatrec.,Cuatrec.,nombre_aceptado,igual,si,Nativa,no,Amazonas; Pará; Rondônia; Roraima
+45033-2,Caraipa llanorum,Colombia,Caraipa llanorum,Cuatrec.,Cuatrec.,nombre_aceptado,igual,si,Nativa,no,Arauca; Boyacá; Caquetá; Casanare; Guainía; Meta; Vichada
+77132656-1,Carapichea vasivensis,Colombia,Psychotria vasivensis,(Müll.Arg.) Standl.,,sinonimo_wcvp,sin_autor,si,Nativa,no,Guainía
+48030-2,Casearia lopeziana,Colombia,Casearia lopeziana,Sleumer,Sleumer,nombre_aceptado,igual,si,Nativa,no,Norte de Santander
+779621-1,Casearia mollis,Colombia,Casearia mollis,Kunth,Kunth,nombre_aceptado,igual,si,Nativa,no,Bolívar; Caquetá; Huila
+49834-2,Catasetum bergoldianum,Colombia,Catasetum bergoldianum,Foldats,Foldats,nombre_aceptado,igual,si,Nativa,no,Vichada
+307334-2,Catasetum bicallosum,Brasil,Catasetum bicallosum,Cogn.,Cogn.,nombre_aceptado,igual,si,Nativa,no,Amazonas; Roraima
+274236-2,Catostemma sancarlosianum,Colombia,Catostemma sancarlosianum,Steyerm.,Steyerm.,nombre_aceptado,igual,si,Nativa,no,Guainía
+50561-2,Cayaponia botryocarpa,Brasil,Cayaponia botryocarpa,C.Jeffrey,C.Jeffrey,nombre_aceptado,igual,si,Nativa,no,Amazonas
+52102-2,Cephalocarpus confertus,Brasil,Cephalocarpus confertus,Gilly,Gilly,nombre_aceptado,igual,si,Nativa,no,Amazonas; Roraima
+52102-2,Cephalocarpus confertus,Colombia,Cephalocarpus confertus,Gilly,Gilly,nombre_aceptado,igual,si,Nativa,no,Guainía
+77215819-1,Cephalocarpus montanus,Brasil,Cephalocarpus montanus,(Ridley) S.M.Costa,(Ridl.) S.M.Costa,nombre_aceptado,misma_persona,si,Nativa,si,
+77215819-1,Cephalocarpus montanus,Colombia,Everardia montana,Ridl.,Ridl.,sinonimo_wcvp,igual,si,Nativa,no,Caquetá; Vaupés
+77234119-1,Cephalopanax jahnii,Colombia,Schefflera jahnii,(Harms) Steyerm.,(Harms) Steyerm.,sinonimo_wcvp,igual,si,Nativa,no,Antioquia; Santander
+52982-2,Cereus fricii,Colombia,Cereus fricii,Backeb.,Backeb.,nombre_aceptado,igual,si,Nativa,no,Magdalena
+53742-2,Cestrum schulzianum,Brasil,Cestrum schulzianum,Francey,Francey,nombre_aceptado,igual,si,Nativa,no,Amazonas
+53742-2,Cestrum schulzianum,Colombia,Cestrum schulzianum,Francey,Francey,nombre_aceptado,igual,si,Nativa,no,Guainía; Vaupés
+567319-1,Chaetolepis anisandra,Colombia,Chaetolepis anisandra,Naudin,Naudin,nombre_aceptado,igual,si,Nativa,no,Cesar; Cundinamarca; Magdalena
+567327-1,Chaetolepis lindeniana,Colombia,Chaetolepis lindeniana,(Naudin) Triana,Triana,nombre_aceptado,difiere_basionimo,si,Nativa,no,Norte de Santander; Santander
+746470-1,Chiococca nitida,Brasil,Chiococca nitida,Benth.,Benth.,nombre_aceptado,igual,si,Nativa,no,Alagoas; Amazonas; Bahia; Ceará; Espírito Santo; Paraíba; Pará; Pernambuco; Rio Grande do Norte; Rondônia; Roraima; Sergipe
+56985-2,Chloroleucon mangense,Brasil,Chloroleucon mangense,(Jacq.) Britton & Rose,(Jacq.) Britton & Rose,nombre_aceptado,igual,si,Nativa,no,Acre; Alagoas; Bahia; Ceará; Mato Grosso; Mato Grosso do Sul; Paraíba; Pernambuco; Rondônia
+56985-2,Chloroleucon mangense,Colombia,Chloroleucon mangense,(Jacq.) Britton & Rose,(Jacq.) Britton & Rose,nombre_aceptado,igual,si,Nativa,no,Atlántico; Bolívar; Cundinamarca; Córdoba; Huila; La Guajira; Magdalena; Tolima
+77183894-1,Cipuropsis capituligera,Colombia,Mezobromelia capituligera,(Griseb.) J.R.Grant,(Griseb.) J.R.Grant,sinonimo_wcvp,igual,si,Nativa,no,Antioquia; Boyacá; Caquetá; Cauca; Cesar; Chocó; Cundinamarca; Huila; Magdalena; Nariño; Norte de Santander; Putumayo; Quindío; Risaralda; Santander; Valle
+61248-2,Clitoria coriacea,Brasil,Clitoria coriacea,Schery,Schery,nombre_aceptado,igual,si,Nativa,no,Amazonas
+61248-2,Clitoria coriacea,Colombia,Clitoria coriacea,Schery,Schery,nombre_aceptado,igual,si,Nativa,no,Amazonas; Guainía; Vichada
+61538-2,Clusia pachyphylla,Brasil,Clusia pachyphylla,Gleason,Gleason,nombre_aceptado,igual,si,Nativa,no,Amazonas
+746945-1,Coccocypselum condalia,Brasil,Coccocypselum condalia,Pers.,Pers.,nombre_aceptado,igual,si,Nativa,no,Alagoas; Bahia; Espírito Santo; Goiás; Mato Grosso; Mato Grosso do Sul; Minas Gerais; Paraná; Pernambuco; Rio Grande do Sul; Rio de Janeiro; Roraima; Santa Catarina; Sergipe; São Paulo; Tocantins
+746945-1,Coccocypselum condalia,Colombia,Coccocypselum condalia,Pers.,Pers.,nombre_aceptado,igual,si,Nativa,no,Caquetá
+274855-2,Connarus cordatus,Colombia,Connarus cordatus,L.A.Vidal et al.,"L.A.Vidal, Carbonó & Forero",nombre_aceptado,autor_parcial,si,Nativa,no,Guainía; Santander
+64226-2,Connellia quelchii,Brasil,Connellia quelchii,N.E.Br.,N.E.Br.,nombre_aceptado,igual,si,Nativa,no,Roraima
+275136-2,Coryanthes cataniapoensis,Brasil,Coryanthes cataniapoensis,G.A.Romero & Carnevali,G.A.Romero & Carnevali,nombre_aceptado,igual,si,Nativa,no,Pará
+275137-2,Coryanthes gernotii,Colombia,Coryanthes gernotii,G.Gerlach & G.A.Romero,G.Gerlach & G.A.Romero,nombre_aceptado,igual,si,Nativa,no,Magdalena
+67201-2,Coulteria mollis,Colombia,Caesalpinia mollis,(Kunth) Spreng.,(Kunth) Spreng.,sinonimo_wcvp,igual,si,Nativa,no,Atlántico; La Guajira; Magdalena
+67399-2,Coussarea bernardii,Colombia,Coussarea bernardii,Steyerm.,Steyerm.,nombre_aceptado,igual,si,Nativa,no,Norte de Santander
+747673-1,Coussarea grandis,Brasil,Coussarea grandis,Müll.Arg.,Müll.Arg.,nombre_aceptado,igual,si,Nativa,no,Amazonas; Rondônia
+747673-1,Coussarea grandis,Colombia,Coussarea grandis,Müll.Arg.,Müll.Arg.,nombre_aceptado,igual,si,Nativa,no,Caquetá; Guainía
+67448-2,Coussarea moritziana,Colombia,Coussarea moritziana,(Benth.) Standl.,(Benth.) Standl.,nombre_aceptado,igual,si,Nativa,no,Antioquia
+67463-2,Coussarea revoluta,Brasil,Coussarea revoluta,Steyerm.,Steyerm.,nombre_aceptado,igual,si,Nativa,no,Acre; Amazonas; Rondônia
+77204691-1,Crepinella chimantensis,Brasil,Crepinella chimantensis,"(Steyerm. & Maguire) Lowry, G.M. Plunkett & D.A. Neill","(Steyerm. & Maguire) Lowry, G.M.Plunkett & D.A.Neill",nombre_aceptado,igual,si,Nativa,si,Roraima
+70004-2,Croton caracasanus,Colombia,Croton caracasanus,Pittier,Pittier,nombre_aceptado,igual,si,Nativa,no,Antioquia; Cundinamarca
+342381-1,Croton cuneatus,Brasil,Croton cuneatus,Klotzsch,Klotzsch,nombre_aceptado,igual,si,Nativa,si,Acre; Amapá; Amazonas; Maranhão; Pará; Rondônia
+342381-1,Croton cuneatus,Colombia,Croton cuneatus,Klotzsch,Klotzsch,nombre_aceptado,igual,si,Nativa,no,Amazonas; Meta; Vaupés
+70114-2,Croton deserticola,Colombia,Croton deserticola,Steyerm.,Steyerm.,nombre_aceptado,igual,si,Nativa,no,La Guajira
+325164-2,Croton hircinus,Brasil,Croton hircinus,Vent.,Vent.,nombre_aceptado,igual,si,Nativa,no,Pernambuco
+325164-2,Croton hircinus,Colombia,Croton hircinus,Vent.,Vent.,nombre_aceptado,igual,si,Nativa,no,Atlántico; La Guajira
+70351-2,Croton icabarui,Colombia,Croton icabarui,Jabl.,Jabl.,nombre_aceptado,igual,si,Nativa,no,Caquetá; Vaupés
+70401-2,Croton krukoffianus,Brasil,Croton krukoffianus,Croizat,Croizat,nombre_aceptado,igual,si,Nativa,si,Amazonas; Mato Grosso; Rondônia
+343135-1,Croton orinocensis,Brasil,Croton orinocensis,Müll. Arg.,Müll.Arg.,nombre_aceptado,igual,si,Nativa,no,Pará
+343135-1,Croton orinocensis,Colombia,Croton orinocensis,Müll.Arg.,Müll.Arg.,nombre_aceptado,igual,si,Nativa,no,
+343552-1,Croton suavis,Colombia,Croton guildingii,Griseb.,Griseb.,sinonimo_wcvp,igual,si,Nativa,no,Atlántico
+70996-2,Croton timotensis,Colombia,Croton timotensis,Pittier,Pittier,nombre_aceptado,igual,si,Nativa,no,Boyacá
+71071-2,Croton yavitensis,Brasil,Croton yavitensis,Croizat,Croizat,nombre_aceptado,igual,si,Nativa,no,Acre; Amazonas; Goiás; Mato Grosso; Mato Grosso do Sul; Rondônia; Tocantins
+71071-2,Croton yavitensis,Colombia,Croton yavitensis,Croizat,Croizat,nombre_aceptado,igual,si,Nativa,no,Guainía
+77345700-1,Ctenodon minimus,Colombia,Aeschynomene brasiliana,(Poir.) DC.,(Poir.) DC.,sinonimo_wcvp,igual,si,Nativa,no,Antioquia; Caquetá; Cauca; Cundinamarca; Huila; La Guajira; Magdalena; Meta; Tolima; Valle; Vichada
+552881-1,Cuphea antisyphilitica,Brasil,Cuphea antisyphilitica,Kunth,Kunth,nombre_aceptado,igual,si,Nativa,no,Amapá; Amazonas; Bahia; Ceará; Distrito Federal; Espírito Santo; Goiás; Maranhão; Mato Grosso; Mato Grosso do Sul; Minas Gerais; Pará; Piauí; Rio de Janeiro; Rondônia; Roraima; Sergipe; São Paulo; Tocantins
+552881-1,Cuphea antisyphilitica,Colombia,Cuphea antisyphilitica,Kunth,Kunth,nombre_aceptado,igual,si,Nativa,no,Casanare; Meta; Tolima
+77102512-1,Cyathea ctenitoides,Brasil,Cyathea ctenitoides,(Lellinger) Christenh.,(Lellinger) Christenh.,nombre_aceptado,igual,si,Nativa,no,Roraima
+73176-2,Cyathea decomposita,Colombia,Cyathea decomposita,(H.Karst.) Domin,(H.Karst.) Domin,nombre_aceptado,igual,si,Nativa,no,
+73382-2,Cyathea senilis,Colombia,Cyathea senilis,(Klotzsch) Domin,(Klotzsch) Domin,nombre_aceptado,igual,si,Nativa,no,Antioquia; Norte de Santander
+319480-2,Cybianthus liesneri,Brasil,Cybianthus liesneri,Pipoly & Ricketson,Pipoly & Ricketson,nombre_aceptado,igual,si,Nativa,no,Roraima
+305003-2,Cybianthus maguirei,Brasil,Cybianthus maguirei,G.Agostini ex Pipoly,G.Agostini ex Pipoly,nombre_aceptado,igual,si,Nativa,no,Amazonas
+624897-1,Cycnoches maculatum,Colombia,Cycnoches maculatum,Lindl.,Lindl.,nombre_aceptado,igual,si,Nativa,no,
+77069-2,Decagonocarpus cornutus,Brasil,Decagonocarpus cornutus,R.S.Cowan,R.S.Cowan,nombre_aceptado,igual,si,Nativa,no,Amazonas
+77069-2,Decagonocarpus cornutus,Colombia,Decagonocarpus cornutus,R.S.Cowan,R.S.Cowan,nombre_aceptado,igual,si,Nativa,no,Caquetá
+314024-2,Diclidanthera wurdackiana,Colombia,Diclidanthera wurdackiana,Aymard & P.E.Berry,Aymard & P.E.Berry,nombre_aceptado,igual,si,Nativa,no,Vichada
+79883-2,Dicranopteris schomburgkiana,Colombia,Dicranopteris schomburgkiana,(J.W.Sturm) C.V.Morton,(J.W.Sturm) C.V.Morton,nombre_aceptado,igual,si,Nativa,no,Antioquia
+80012-2,Dicymbe uaiparuensis,Brasil,Dicymbe uaiparuensis,R.S.Cowan,R.S.Cowan,nombre_aceptado,igual,si,Nativa,no,Amapá; Amazonas
+90355-1,Didymopanax morototoni,Brasil,Didymopanax morototoni,(Aubl.) Decne. & Planch.,(Aubl.) Decne. & Planch.,nombre_aceptado,igual,si,Nativa,no,Acre; Alagoas; Amapá; Amazonas; Bahia; Ceará; Distrito Federal; Espírito Santo; Goiás; Maranhão; Mato Grosso; Mato Grosso do Sul; Minas Gerais; Paraná; Paraíba; Pará; Pernambuco; Rio de Janeiro; Rondônia; Roraima; Santa Catarina; Sergipe; São Paulo; Tocantins
+90355-1,Didymopanax morototoni,Colombia,Schefflera morototoni,(Aubl.) Maguire et al.,"(Aubl.) Maguire, Steyerm. & Frodin",sinonimo_wcvp,autor_parcial,si,Nativa,no,Amazonas; Antioquia; Bolívar; Caquetá; Cauca; Cesar; Chocó; Cundinamarca; Córdoba; Guainía; Guaviare; Huila; La Guajira; Meta; Santander; Valle; Vichada
+77210737-1,Didymopanax plurispicatus,Brasil,Didymopanax plurispicatus,"(Maguire, Steyerm. & Frodin) Fiaschi & G.M. Plunkett","(Maguire, Steyerm. & Frodin) Fiaschi & G.M.Plunkett",nombre_aceptado,igual,si,Nativa,no,Amazonas
+492606-1,Dioclea apurensis,Brasil,Dioclea apurensis,Kunth,Kunth,nombre_aceptado,igual,si,Nativa,no,Amapá; Amazonas; Pará; Roraima
+317680-1,Dioscorea aspera,Brasil,Dioscorea aspera,Humb. & Bonpl. ex Willd.,Humb. & Bonpl. ex Willd.,nombre_aceptado,igual,si,Nativa,no,Minas Gerais; Santa Catarina
+317680-1,Dioscorea aspera,Colombia,Dioscorea aspera,Willd.,Humb. & Bonpl. ex Willd.,nombre_aceptado,autor_parcial,si,Nativa,no,Guainía; Vichada
+80696-2,Dioscorea atrescens,Colombia,Dioscorea atrescens,R.Knuth,R.Knuth,nombre_aceptado,igual,si,Nativa,no,Casanare; Guaviare; Meta; Vichada
+323923-2,Dioscorea scabra,Brasil,Dioscorea scabra,Humb. & Bonpl. ex Willd.,Humb. & Bonpl. ex Willd.,nombre_aceptado,igual,si,Nativa,si,Bahia; Espírito Santo; Goiás; Mato Grosso; Minas Gerais; Paraná; Rio Grande do Sul; Santa Catarina; São Paulo
+323923-2,Dioscorea scabra,Colombia,Dioscorea scabra,Willd.,Humb. & Bonpl. ex Willd.,nombre_aceptado,autor_parcial,si,Nativa,no,
+319463-2,Diospyros fenal,Colombia,Diospyros fenal,B.Walln.,B.Walln.,nombre_aceptado,igual,si,Nativa,no,Cesar
+320691-2,Diospyros gallo,Colombia,Diospyros gallo,B.Walln.,B.Walln.,nombre_aceptado,igual,si,Nativa,no,Guainía; Vichada
+17088950-1,Diplazium striatum,Colombia,Diplazium striatum,(L.) C.Presl,(L.) C.Presl,nombre_aceptado,igual,si,Nativa,no,Amazonas; Antioquia; Boyacá; Caldas; Cauca; Chocó; Cundinamarca; Huila; Magdalena; Meta; Nariño; Putumayo; Santander; Valle
+994862-1,Ditassa buntingii,Brasil,Ditassa buntingii,(Morillo) Liede,(Morillo) Liede,nombre_aceptado,igual,si,Nativa,no,Amazonas
+994862-1,Ditassa buntingii,Colombia,Ditassa buntingii,(Morillo) Liede,(Morillo) Liede,nombre_aceptado,igual,si,Nativa,no,Vaupés
+994863-1,Ditassa franciscoi,Brasil,Ditassa franciscoi,(Morillo) Liede,(Morillo) Liede,nombre_aceptado,igual,si,Nativa,no,Amazonas
+994863-1,Ditassa franciscoi,Colombia,Ditassa franciscoi,(Morillo) Liede,(Morillo) Liede,nombre_aceptado,igual,si,Nativa,no,Vaupés
+276006-2,Ditassa roraimensis,Brasil,Ditassa roraimensis,Schltr.,Schltr.,nombre_aceptado,igual,si,Nativa,no,Roraima
+994865-1,Ditassa sobradoi,Brasil,Ditassa sobradoi,(Morillo) Liede,(Morillo) Liede,nombre_aceptado,igual,si,Nativa,no,Amazonas; Pará; Rondônia; Roraima
+994865-1,Ditassa sobradoi,Colombia,Ditassa sobradoi,(Morillo) Liede,(Morillo) Liede,nombre_aceptado,igual,si,Nativa,no,Vaupés
+60445582-2,Doliocarpus leiophyllus,Colombia,Doliocarpus leiophyllus,Kubitzki,Kubitzki,nombre_aceptado,igual,si,Nativa,no,Guainía
+306278-2,Doliocarpus liesneri,Brasil,Doliocarpus liesneri,Aymard,Aymard,nombre_aceptado,igual,si,Nativa,no,Amazonas
+306278-2,Doliocarpus liesneri,Colombia,Doliocarpus liesneri,Aymard,Aymard,nombre_aceptado,igual,si,Nativa,no,Guainía
+60445581-2,Doliocarpus paucinervis,Colombia,Doliocarpus paucinervis,Kubitzki,Kubitzki,nombre_aceptado,igual,si,Nativa,no,Guainía
+305878-2,Drosera hirticalyx,Brasil,Drosera hirticalyx,R.Duno & Culham,Duno de Stefano & Culham,nombre_aceptado,misma_persona,si,Nativa,no,Amazonas; Roraima
+85530-2,Duckeella alticola,Brasil,Duckeella alticola,C.Schweinf.,C.Schweinf.,nombre_aceptado,igual,si,Nativa,no,Amazonas
+86126-2,Duroia bolivarensis,Colombia,Duroia bolivarensis,Steyerm.,Steyerm.,nombre_aceptado,igual,si,Nativa,no,Amazonas; Caquetá; Vaupés
+88962-2,Elaeagia maguirei,Brasil,Elaeagia maguirei,Standl.,Standl.,nombre_aceptado,igual,si,Nativa,no,Amazonas; Piauí; Rondônia; Roraima
+276319-2,Elaeoluma crispa,Colombia,Elaeoluma crispa,T.D.Penn.,T.D.Penn.,nombre_aceptado,igual,si,Nativa,no,Guainía
+17102070-1,Elaphoglossum acrocarpum,Brasil,Elaphoglossum acrocarpum,(Mart.) T.Moore,(Mart.) T.Moore,nombre_aceptado,igual,si,Nativa,no,Bahia; Espírito Santo; Minas Gerais; Rio de Janeiro; São Paulo
+17102070-1,Elaphoglossum acrocarpum,Colombia,Elaphoglossum acrocarpum,(Mart.) T.Moore,(Mart.) T.Moore,nombre_aceptado,igual,si,Nativa,no,Chocó
+89039-2,Elaphoglossum aschersonii,Colombia,Elaphoglossum aschersonii,Hieron.,Hieron.,nombre_aceptado,igual,si,Nativa,no,Antioquia; Boyacá; Caldas; Cauca; Cundinamarca; Magdalena; Quindío; Risaralda
+276338-2,Elaphoglossum crispatum,Colombia,Elaphoglossum crispatum,Mickel,Mickel,nombre_aceptado,igual,si,Nativa,no,Magdalena
+89132-2,Elaphoglossum engelii,Colombia,Elaphoglossum engelii,(H.Karst.) Christ,(H.Karst.) Christ,nombre_aceptado,igual,si,Nativa,no,Antioquia; Arauca; Boyacá; Caldas; Cauca; Cundinamarca; Magdalena; Meta; Nariño; Norte de Santander; Risaralda; Santander; Tolima; Valle
+276345-2,Elaphoglossum eriopus,Colombia,Elaphoglossum eriopus,Mickel,Mickel,nombre_aceptado,igual,si,Nativa,no,Meta
+276355-2,Elaphoglossum hieracioides,Brasil,Elaphoglossum hieracioides,Mickel,Mickel,nombre_aceptado,igual,si,Nativa,no,Goiás; Mato Grosso; Minas Gerais; São Paulo
+276355-2,Elaphoglossum hieracioides,Colombia,Elaphoglossum hieracioides,Mickel,Mickel,nombre_aceptado,igual,si,Nativa,no,Cundinamarca; Magdalena
+276367-2,Elaphoglossum longicaudatum,Colombia,Elaphoglossum longicaudatum,Mickel,Mickel,nombre_aceptado,igual,si,Nativa,no,Amazonas; Caquetá; Vaupés
+17104460-1,Elaphoglossum moritzianum,Colombia,Elaphoglossum moritzianum,(Klotzsch) T.Moore,(Klotzsch) T.Moore,nombre_aceptado,igual,si,Nativa,no,Chocó; Magdalena; Putumayo
+276389-2,Elaphoglossum ortegae,Colombia,Elaphoglossum ortegae,Mickel,Mickel,nombre_aceptado,igual,si,Nativa,no,Magdalena
+276400-2,Elaphoglossum polyblepharum,Brasil,Elaphoglossum polyblepharum,Mickel,Mickel,nombre_aceptado,igual,si,Nativa,no,Amazonas
+276402-2,Elaphoglossum praetermissum,Brasil,Elaphoglossum praetermissum,Mickel,Mickel,nombre_aceptado,igual,si,Nativa,no,Pará; Rondônia
+276402-2,Elaphoglossum praetermissum,Colombia,Elaphoglossum praetermissum,Mickel,Mickel,nombre_aceptado,igual,si,Nativa,no,Huila; Meta
+276412-2,Elaphoglossum stenoglossum,Colombia,Elaphoglossum stenoglossum,Mickel,Mickel,nombre_aceptado,igual,si,Nativa,no,Antioquia; Cauca; Chocó
+276418-2,Elaphoglossum tantalinum,Brasil,Elaphoglossum tantalinum,Mickel,Mickel,nombre_aceptado,igual,si,Nativa,no,Acre
+89363-2,Elaphoglossum unduaviense,Colombia,Elaphoglossum unduaviense,Rosenst.,Rosenst.,nombre_aceptado,igual,si,Nativa,no,Arauca; Cundinamarca; Santander
+276421-2,Elaphoglossum urophyllum,Colombia,Elaphoglossum urophyllum,Mickel,Mickel,nombre_aceptado,igual,si,Nativa,no,Antioquia
+89380-2,Elaphoglossum wurdackii,Brasil,Elaphoglossum wurdackii,Vareschi,Vareschi,nombre_aceptado,igual,si,Nativa,no,Amazonas
+89380-2,Elaphoglossum wurdackii,Colombia,Elaphoglossum wurdackii,Vareschi,Vareschi,nombre_aceptado,igual,si,Nativa,no,Santander
+307027-2,Eleocharis liesneri,Brasil,Eleocharis liesneri,S.González & Reznicek,S.González & Reznicek,nombre_aceptado,igual,si,Nativa,no,Distrito Federal; Mato Grosso do Sul; Minas Gerais; São Paulo
+306952-1,Eleocharis minima,Brasil,Eleocharis minima,Kunth,Kunth,nombre_aceptado,igual,si,Nativa,no,Amapá; Amazonas; Bahia; Ceará; Distrito Federal; Espírito Santo; Goiás; Maranhão; Mato Grosso; Mato Grosso do Sul; Minas Gerais; Paraná; Paraíba; Pará; Pernambuco; Piauí; Rio Grande do Norte; Rio Grande do Sul; Rio de Janeiro; Rondônia; Roraima; Santa Catarina; Sergipe; São Paulo; Tocantins
+306952-1,Eleocharis minima,Colombia,Eleocharis minima,Kunth,Kunth,nombre_aceptado,igual,si,Nativa,no,Antioquia; Boyacá; Caquetá; Casanare; Cundinamarca; Guainía; Meta; Nariño; Santander
+306983-1,Eleocharis nigrescens,Brasil,Eleocharis nigrescens,(Nees) Kunth,(Nees) Kunth,nombre_aceptado,igual,si,Nativa,no,Alagoas; Amazonas; Bahia; Mato Grosso; Mato Grosso do Sul; Minas Gerais; Paraíba; Pará; Pernambuco; Piauí; Roraima; Sergipe; Tocantins
+89845-2,Eleocharis squamigera,Brasil,Eleocharis squamigera,Svenson,Svenson,nombre_aceptado,igual,si,Nativa,no,Minas Gerais; Paraná; Rio Grande do Sul; Rio de Janeiro; Santa Catarina; São Paulo
+630701-1,Elleanthus arpophyllostachys,Colombia,Elleanthus arpophyllostachys,(Rchb.f.) Rchb.f.,(Rchb.f.) Rchb.f.,nombre_aceptado,igual,si,Nativa,no,
+90144-2,Elvasia brevipedicellata,Brasil,Elvasia brevipedicellata,Ule,Ule,nombre_aceptado,igual,si,Nativa,no,Roraima
+90501-2,Emmeorhiza umbellata,Brasil,Emmeorhiza umbellata,(Spreng.) K.Schum.,(Spreng.) K.Schum.,nombre_aceptado,igual,si,Nativa,no,Acre; Alagoas; Amazonas; Bahia; Ceará; Distrito Federal; Espírito Santo; Goiás; Maranhão; Mato Grosso; Mato Grosso do Sul; Minas Gerais; Paraná; Paraíba; Pará; Pernambuco; Piauí; Rio Grande do Norte; Rio Grande do Sul; Rio de Janeiro; Santa Catarina; Sergipe; São Paulo; Tocantins
+90501-2,Emmeorhiza umbellata,Colombia,Emmeorhiza umbellata,(Spreng.) K.Schum.,(Spreng.) K.Schum.,nombre_aceptado,igual,si,Nativa,no,Antioquia; Boyacá; Cundinamarca; Huila; Magdalena; Meta; Norte de Santander; Santander; Valle
+306647-2,Encyclia auyantepuiensis,Brasil,Encyclia auyantepuiensis,Carnevali & I.Ramírez,Carnevali & I.Ramírez,nombre_aceptado,igual,si,Nativa,no,Roraima
+90946-2,Endlicheria directonervia,Brasil,Endlicheria directonervia,C.K.Allen,C.K.Allen,nombre_aceptado,igual,si,Nativa,si,Acre; Amazonas
+90946-2,Endlicheria directonervia,Colombia,Endlicheria directonervia,C.K.Allen,C.K.Allen,nombre_aceptado,igual,si,Nativa,no,Amazonas; Caquetá; Meta
+90993-2,Endlicheria vinotincta,Brasil,Endlicheria vinotincta,C.K.Allen,C.K.Allen,nombre_aceptado,igual,si,Nativa,no,Amazonas
+90993-2,Endlicheria vinotincta,Colombia,Endlicheria vinotincta,C.K.Allen,C.K.Allen,nombre_aceptado,igual,si,Nativa,no,Guainía
+693983-1,Enneatypus ramiflorus,Colombia,Ruprechtia ramiflora,(Jacq.) C.A.Mey.,(Jacq.) C.A.Mey.,sinonimo_wcvp,igual,si,Nativa,no,Atlántico; Bolívar; La Guajira; Magdalena; Santander
+631523-1,Epidendrum cardioglossum,Colombia,Epidendrum cardioglossum,Rchb.f.,Rchb.f.,nombre_aceptado,igual,si,Nativa,no,Norte de Santander
+318054-2,Epidendrum carnevalii,Colombia,Epidendrum carnevalii,Hágsater & L.Sánchez,Hágsater & L.Sánchez,nombre_aceptado,igual,si,Nativa,no,Norte de Santander
+91385-2,Epidendrum cereiflorum,Colombia,Epidendrum cereiflorum,Garay & Dunst.,Garay & Dunst.,nombre_aceptado,igual,si,Nativa,no,Antioquia
+329366-2,Epidendrum cesar-fernandezii,Colombia,Epidendrum cesar-fernandezii,Carnevali & I.Ramírez,Carnevali & I.Ramírez,nombre_aceptado,igual,si,Nativa,no,Boyacá; Norte de Santander
+91439-2,Epidendrum cornicallosum,Colombia,Epidendrum cornicallosum,Foldats,Foldats,nombre_aceptado,igual,si,Nativa,no,Norte de Santander
+632048-1,Epidendrum jajense,Colombia,Epidendrum jajense,Rchb.f.,Rchb.f.,nombre_aceptado,igual,si,Nativa,no,Antioquia
+632085-1,Epidendrum lacustre,Colombia,Epidendrum lacustre,Lindl.,Lindl.,nombre_aceptado,igual,si,Nativa,no,Cundinamarca; Magdalena; Putumayo; Santander; Valle
+91756-2,Epidendrum lilijae,Colombia,Epidendrum lilijae,Foldats,Foldats,nombre_aceptado,igual,si,Nativa,no,Antioquia; Cundinamarca; Valle
+305348-2,Epidendrum nuriense,Brasil,Epidendrum nuriense,Carnevali & Hagsater,Carnevali & Hágsater,nombre_aceptado,igual,si,Nativa,no,Pará
+327464-2,Epidendrum praetervisum,Colombia,Epidendrum praetervisum,Rchb.f.,Rchb.f.,nombre_aceptado,igual,si,Nativa,no,Cundinamarca; Meta
+632627-1,Epidendrum recurvatum,Colombia,Epidendrum recurvatum,Lindl.,Lindl.,nombre_aceptado,igual,si,Nativa,no,Antioquia
+92159-2,Epidendrum secundum,Brasil,Epidendrum secundum,Jacq.,Jacq.,nombre_aceptado,igual,si,Nativa,no,Alagoas; Amapá; Amazonas; Bahia; Ceará; Distrito Federal; Espírito Santo; Goiás; Mato Grosso do Sul; Minas Gerais; Paraná; Paraíba; Pará; Pernambuco; Rio Grande do Sul; Rio de Janeiro; Roraima; Santa Catarina; Sergipe; São Paulo; Tocantins
+92168-2,Epidendrum sertorum,Colombia,Epidendrum sertorum,Garay & Dunst.,Garay & Dunst.,nombre_aceptado,igual,si,Nativa,no,Meta
+92238-2,Epidendrum tamaense,Colombia,Epidendrum tamaense,Foldats,Foldats,nombre_aceptado,igual,si,Nativa,no,Boyacá
+92287-2,Epidendrum trulliforme,Colombia,Epidendrum trulliforme,Garay & Dunst.,Garay & Dunst.,nombre_aceptado,igual,si,Nativa,no,Cauca; Meta
+92303-2,Epidendrum vareschii,Colombia,Epidendrum vareschii,Foldats,Foldats,nombre_aceptado,igual,si,Nativa,no,Norte de Santander
+94354-2,Eriocaulon dimorphopetalum,Colombia,Eriocaulon dimorphopetalum,Moldenke,Moldenke,nombre_aceptado,igual,si,Nativa,no,Cundinamarca
+446905-1,Eriope macrostachya,Brasil,Eriope macrostachya,Mart. ex Benth.,Mart. ex Benth.,nombre_aceptado,igual,si,Nativa,si,Bahia; Ceará; Espírito Santo; Minas Gerais; Paraná; Rio de Janeiro; São Paulo
+446905-1,Eriope macrostachya,Colombia,Eriope macrostachya,Benth.,Mart. ex Benth.,nombre_aceptado,autor_parcial,si,Nativa,no,Norte de Santander
+276849-2,Erythroxylum guanchezii,Colombia,Erythroxylum guanchezii,Plowman,Plowman,nombre_aceptado,igual,si,Nativa,no,Guainía
+97643-2,Espeletia cardonae,Colombia,Ruilopezia cardonae,(Cuatrec.) Cuatrec.,(Cuatrec.) Cuatrec.,sinonimo_wcvp,igual,si,Nativa,no,Norte de Santander
+205150-1,Espeletia neriifolia,Colombia,Libanothamnus neriifolius,(Sch.Bip.) Ernst,(Bonpl. ex Humb.) Ernst,sinonimo_wcvp,difiere_basionimo,si,Nativa,no,La Guajira; Magdalena; Norte de Santander
+97736-2,Espeletia occulta,Colombia,Libanothamnus occultus,(S.F.Blake) Cuatrec.,(S.F.Blake) Cuatrec.,sinonimo_wcvp,igual,si,Nativa,no,Cesar; La Guajira; Magdalena; Norte de Santander
+594353-1,Eugenia emarginata,Colombia,Eugenia emarginata,(Kunth) DC.,(Kunth) DC.,nombre_aceptado,igual,si,Nativa,no,Vichada
+595662-1,Eugenia pubescens,Brasil,Eugenia pubescens,(Kunth) DC.,(Kunth) DC.,nombre_aceptado,igual,si,Nativa,no,Pará
+276686-2,Euphronia acuminatissima,Colombia,Euphronia acuminatissima,Steyerm.,Steyerm.,nombre_aceptado,igual,si,Nativa,no,Guainía; Vichada
+703584-1,Euplassa glaziovii,Brasil,Euplassa glaziovii,(Mez) Steyerm.,(Mez) Steyerm.,nombre_aceptado,igual,si,Nativa,no,Roraima
+103442-2,Faramea neblinae,Brasil,Faramea neblinae,Steyerm.,Steyerm.,nombre_aceptado,igual,si,Nativa,no,Amazonas
+749277-1,Faramea torquata,Brasil,Faramea torquata,Müll. Arg.,Müll.Arg.,nombre_aceptado,igual,si,Nativa,no,Acre; Amazonas; Mato Grosso; Rondônia
+749277-1,Faramea torquata,Colombia,Faramea torquata,Müll.Arg.,Müll.Arg.,nombre_aceptado,igual,si,Nativa,no,Amazonas; Caquetá; Chocó; Guainía; Valle
+277137-2,Ferdinandusa boomii,Brasil,Ferdinandusa boomii,Steyerm.,Steyerm.,nombre_aceptado,igual,si,Nativa,no,Amazonas
+77110910-1,Fernandezia tortuosa,Colombia,Fernandezia tortuosa,(Foldats) M.W.Chase,(Foldats) M.W.Chase,nombre_aceptado,igual,si,Nativa,no,Norte de Santander
+403646-1,Festuca tolucensis,Colombia,Festuca tolucensis,Kunth,Kunth,nombre_aceptado,igual,si,Nativa,no,Magdalena
+77319004-1,Fischeria badilloi,Brasil,Fischeria badilloi,(Morillo) Morillo,(Morillo) Morillo,nombre_aceptado,igual,si,Nativa,no,Amazonas; Bahia; Mato Grosso; Pará
+105605-2,Frangula goudotiana,Colombia,Rhamnus goudotiana,Triana & Planch.,Triana & Planch.,sinonimo_wcvp,igual,si,Nativa,no,Antioquia; Boyacá; Cundinamarca; La Guajira; Magdalena; Nariño; Norte de Santander; Santander
+277253-2,Freziera carinata,Brasil,Freziera carinata,A.L. Weitzman,A.L.Weitzman,nombre_aceptado,igual,si,Nativa,no,Roraima
+277280-2,Galactophora colellana,Brasil,Galactophora colellana,Morillo,Morillo,nombre_aceptado,igual,si,Nativa,no,Amazonas
+277280-2,Galactophora colellana,Colombia,Galactophora colellana,Morillo,Morillo,nombre_aceptado,igual,si,Nativa,no,Amazonas
+106754-2,Galactophora pulchella,Brasil,Galactophora pulchella,Woodson,Woodson,nombre_aceptado,igual,si,Nativa,si,Amazonas
+106837-2,Galeottia jorisiana,Brasil,Galeottia jorisiana,(Rolfe) Schltr.,(Rolfe) Schltr.,nombre_aceptado,igual,si,Nativa,no,Amazonas
+277336-2,Gaultheria marginata,Brasil,Pernettya marginata,N.E. Brown,N.E.Br.,sinonimo_wcvp,misma_persona,si,Nativa,no,Amazonas
+309109-2,Gaultheria setulosa,Brasil,Gaultheria setulosa,N.E.Br.,N.E.Br.,nombre_aceptado,igual,si,Nativa,no,Roraima
+667287-1,Geonoma undata,Brasil,Geonoma undata,Klotzsch,Klotzsch,nombre_aceptado,igual,si,Nativa,no,Amazonas; Roraima
+667287-1,Geonoma undata,Colombia,Geonoma undata,Klotzsch,Klotzsch,nombre_aceptado,igual,si,Nativa,no,Antioquia; Boyacá; Caldas; Caquetá; Cauca; Cesar; Chocó; Cundinamarca; Huila; La Guajira; Magdalena; Meta; Nariño; Norte de Santander; Putumayo; Quindío; Risaralda; Santander; Tolima; Valle
+109017-2,Geophila orbicularis,Brasil,Geophila orbicularis,(Müll.Arg.) Steyerm.,(Müll.Arg.) Steyerm.,nombre_aceptado,igual,si,Nativa,no,Amazonas
+372978-1,Geranium diffusum,Colombia,Geranium columbianum,R.Knuth,R.Knuth,sinonimo_wcvp,igual,si,Nativa,no,Boyacá
+372978-1,Geranium diffusum,Colombia,Geranium diffusum,Kunth,Kunth,nombre_aceptado,igual,si,Nativa,no,Antioquia; Boyacá; Caldas; Cauca; Meta; Nariño; Putumayo; Quindío; Santander; Tolima; Valle
+111823-2,Gomphichis gracilis,Colombia,Gomphichis gracilis,Schltr.,Schltr.,nombre_aceptado,igual,si,Nativa,no,Huila
+112961-2,Graffenrieda polymera,Brasil,Graffenrieda polymera,Gleason,Gleason,nombre_aceptado,igual,si,Nativa,si,Amazonas
+112961-2,Graffenrieda polymera,Colombia,Graffenrieda polymera,Gleason,Gleason,nombre_aceptado,igual,si,Nativa,no,Amazonas
+1201554-2,Graffenrieda rotundifolia,Brasil,Graffenrieda rotundifolia,(Bonpl.) DC.,(Bonpl.) DC.,nombre_aceptado,igual,si,Nativa,no,Amazonas
+1201554-2,Graffenrieda rotundifolia,Colombia,Graffenrieda rotundifolia,(Bonpl.) DC.,(Bonpl.) DC.,nombre_aceptado,igual,si,Nativa,no,Guainía; Vichada
+568788-1,Graffenrieda sessilifolia,Brasil,Graffenrieda sessilifolia,Triana,Triana,nombre_aceptado,igual,si,Nativa,no,Roraima
+112977-2,Graffenrieda tamana,Colombia,Graffenrieda tamana,Wurdack,Wurdack,nombre_aceptado,igual,si,Nativa,no,Norte de Santander
+113108-2,Grammitis fendleri,Colombia,Ceradenia fendleri,(Copel.) L.E.Bishop,(Copel.) L.E.Bishop,sinonimo_wcvp,igual,si,Nativa,no,Antioquia; Boyacá; Cauca; Cundinamarca; Meta; Nariño; Santander
+277745-2,Grammitis peritimundi,Brasil,Grammitis peritimundi,L.E.Bishop & A.R. Sm.,L.E.Bishop & A.R.Sm.,nombre_aceptado,igual,si,Nativa,no,Amazonas
+122898-1,Greigia alborosea,Colombia,Greigia alborosea,(Griseb.) Mez,(Griseb.) Mez,nombre_aceptado,igual,si,Nativa,no,Cundinamarca
+113404-2,Greigia aristeguietae,Colombia,Greigia aristeguietae,L.B.Sm.,L.B.Sm.,nombre_aceptado,igual,si,Nativa,no,Boyacá; Cesar; Norte de Santander
+122913-1,Greigia ocellata,Colombia,Greigia ocellata,L.B.Sm. & Steyerm.,L.B.Sm. & Steyerm.,nombre_aceptado,igual,si,Nativa,no,Norte de Santander
+1098437-2,Guadua latifolia,Brasil,Guadua latifolia,(Bonpl.) Kunth,(Bonpl.) Kunth,nombre_aceptado,igual,si,Nativa,no,Amazonas
+277790-2,Guapira sancarlosiana,Brasil,Guapira sancarlosiana,Steyerm.,Steyerm.,nombre_aceptado,igual,si,Nativa,no,Amazonas
+277790-2,Guapira sancarlosiana,Colombia,Guapira sancarlosiana,Steyerm.,Steyerm.,nombre_aceptado,igual,si,Nativa,no,Guainía
+277792-2,Guatteria atabapensis,Colombia,Guatteria atabapensis,D.M.Johnson & N.A.Murray,Aristeg. ex D.M.Johnson & N.A.Murray,nombre_aceptado,autor_parcial,si,Nativa,no,Amazonas
+114231-2,Guatteria dura,Brasil,Guatteria dura,R.E.Fr.,R.E.Fr.,nombre_aceptado,igual,si,Nativa,no,Amazonas; Mato Grosso
+114231-2,Guatteria dura,Colombia,Guatteria dura,R.E.Fr.,R.E.Fr.,nombre_aceptado,igual,si,Nativa,no,Amazonas; Vaupés
+277797-2,Guatteria liesneri,Brasil,Guatteria liesneri,D.M.Johnson & N.A.Murray,D.M.Johnson & N.A.Murray,nombre_aceptado,igual,si,Nativa,no,Amazonas
+277797-2,Guatteria liesneri,Colombia,Guatteria liesneri,D.M.Johnson & N.A.Murray,D.M.Johnson & N.A.Murray,nombre_aceptado,igual,si,Nativa,no,Caquetá
+114361-2,Guatteria procera,Brasil,Guatteria procera,R.E.Fr.,R.E.Fr.,nombre_aceptado,igual,si,Nativa,no,Amazonas; Pará; Rondônia
+114954-2,Gustavia macarenensis,Colombia,Gustavia macarenensis,Philipson,Philipson,nombre_aceptado,igual,si,Nativa,no,Amazonas; Meta
+115066-2,Guzmania acorifolia,Colombia,Guzmania acorifolia,(Griseb.) Mez,(Griseb.) Mez,nombre_aceptado,igual,si,Nativa,no,Antioquia; Quindío; Santander; Valle
+636807-1,Habenaria amalfitana,Colombia,Habenaria amalfitana,F.Lehm. & Kraenzl.,F.Lehm. & Kraenzl.,nombre_aceptado,igual,si,Nativa,no,Antioquia
+116391-2,Habenaria gollmeri,Colombia,Habenaria gollmeri,Schltr.,Schltr.,nombre_aceptado,igual,si,Nativa,no,Cauca
+638286-1,Habenaria trifida,Brasil,Habenaria trifida,Kunth,Kunth,nombre_aceptado,igual,si,Nativa,no,Acre; Alagoas; Amapá; Amazonas; Bahia; Ceará; Distrito Federal; Espírito Santo; Goiás; Maranhão; Mato Grosso; Minas Gerais; Paraíba; Pará; Pernambuco; Piauí; Rio de Janeiro; Roraima; Sergipe; São Paulo; Tocantins
+638286-1,Habenaria trifida,Colombia,Habenaria trifida,Kunth,Kunth,nombre_aceptado,igual,si,Nativa,no,Antioquia; Cauca; Cesar; Cundinamarca; Magdalena
+116867-2,Haematostemon coriaceus,Colombia,Haematostemon coriaceus,(Baill.) Pax & K.Hoffm.,(Baill.) Pax & K.Hoffm.,nombre_aceptado,igual,si,Nativa,no,Guainía
+118049-2,Hasseltia guatemalensis,Colombia,Hasseltia guatemalensis,Warb.,Warb.,nombre_aceptado,igual,si,Nativa,no,Huila; Quindío
+118809-2,Helonoma bifida,Brasil,Helonoma bifida,(Ridl.) Garay,(Ridl.) Garay,nombre_aceptado,igual,si,Nativa,no,Amazonas; Roraima
+77112296-1,Henriettea duckeana,Brasil,Henriettea duckeana,"(Hoehne) Penneys, Michelangeli, Judd et Almeda","(Hoehne) Penneys, Michelang., Judd & Almeda",nombre_aceptado,autor_parcial,si,Nativa,no,Amazonas; Maranhão; Pará; Roraima
+278117-2,Henriettea mucronata,Colombia,Henriettea mucronata,(Gleason) S.S.Renner,(Gleason) S.S.Renner,nombre_aceptado,igual,si,Nativa,no,Vichada
+77112312-1,Henriettea steyermarkii,Brasil,Henriettea steyermarkii,"(Wurdack) Penneys, Michelang., Judd & Almeda","(Wurdack) Penneys, Michelang., Judd & Almeda",nombre_aceptado,igual,si,Nativa,no,Mato Grosso; Pará; Rondônia; Roraima
+77112315-1,Henriettea tovarensis,Colombia,Henriettea tovarensis,(Cogn.) Penneys et al.,"(Cogn.) Penneys, Michelang., Judd & Almeda",nombre_aceptado,autor_parcial,si,Nativa,no,Antioquia; Cundinamarca; Magdalena
+121108-2,Heteropsis flexuosa,Brasil,Heteropsis flexuosa,(Kunth) G.S.Bunting,(Kunth) G.S.Bunting,nombre_aceptado,igual,si,Nativa,no,Acre; Amapá; Amazonas; Bahia; Maranhão; Pará; Pernambuco; Rondônia; Roraima
+121108-2,Heteropsis flexuosa,Colombia,Heteropsis flexuosa,(Kunth) G.S.Bunting,(Kunth) G.S.Bunting,nombre_aceptado,igual,si,Nativa,no,Amazonas; Caquetá; Guaviare; Vaupés; Vichada
+498316-1,Heterostemon mimosoides,Brasil,Heterostemon mimosoides,Desf.,Desf.,nombre_aceptado,igual,si,Nativa,si,Amazonas; Pará; Rondônia
+498316-1,Heterostemon mimosoides,Colombia,Heterostemon mimosoides,Desf.,Desf.,nombre_aceptado,igual,si,Nativa,no,Amazonas; Caquetá; Guainía; Vaupés; Vichada
+123303-2,Hoffmannia pauciflora,Colombia,Hoffmannia pauciflora,Standl.,Standl.,nombre_aceptado,igual,si,Nativa,no,Antioquia; Boyacá; Magdalena; Meta; Norte de Santander; Putumayo; Valle
+123336-2,Hoffmannia triosteoides,Colombia,Hoffmannia triosteoides,Standl.,Standl.,nombre_aceptado,igual,si,Nativa,no,Norte de Santander; Santander
+431431-1,Humiria balsamifera,Brasil,Humiria balsamifera,(Aubl.) A.St.-Hil.,Aubl.,nombre_aceptado,autor_parcial,si,Nativa,no,Alagoas; Amapá; Amazonas; Bahia; Espírito Santo; Goiás; Maranhão; Mato Grosso; Minas Gerais; Pará; Pernambuco; Piauí; Rio de Janeiro; Rondônia; Roraima; Sergipe; São Paulo; Tocantins
+431431-1,Humiria balsamifera,Colombia,Humiria balsamifera,Aubl.,Aubl.,nombre_aceptado,igual,si,Nativa,no,Amazonas; Caquetá; Guainía; Guaviare; Meta; Nariño; Putumayo; Valle; Vaupés
+989342-1,Hydrochorea marginata,Brasil,Hydrochorea marginata,(Benth.) Barneby & J.W.Grimes,(Spruce ex Benth.) Barneby & J.W.Grimes,nombre_aceptado,difiere_basionimo,si,Nativa,no,Amazonas; Pará; Roraima
+989342-1,Hydrochorea marginata,Colombia,Hydrochorea marginata,(Benth.) Barneby & J.W.Grimes,(Spruce ex Benth.) Barneby & J.W.Grimes,nombre_aceptado,difiere_basionimo,si,Nativa,no,Amazonas; Meta; Vaupés
+304114-2,Hydrocleys parviflora,Brasil,Hydrocleys parviflora,Seub.,Seub.,nombre_aceptado,igual,si,Nativa,no,Alagoas; Mato Grosso; Mato Grosso do Sul; Minas Gerais; Paraíba; Pernambuco; Rio de Janeiro; Sergipe
+304114-2,Hydrocleys parviflora,Colombia,Hydrocleys parviflora,Seub.,Seub.,nombre_aceptado,igual,si,Nativa,no,Córdoba
+65327-1,Hymenocallis tubiflora,Brasil,Hymenocallis tubiflora,Salisb.,Salisb.,nombre_aceptado,igual,si,Nativa,no,Amazonas; Maranhão; Pará
+278604-2,Hypericum marahuacanum,Colombia,Hypericum marahuacanum,N.Robson,N.Robson,nombre_aceptado,igual,si,Nativa,no,Boyacá; Santander
+17126590-1,Hypolepis nuda,Colombia,Hypolepis nuda,Mett.,Mett.,nombre_aceptado,igual,si,Nativa,no,Santander
+278695-2,Hyptis guanchezii,Colombia,Hyptis guanchezii,Harley,Harley,nombre_aceptado,igual,si,Nativa,no,Amazonas
+83235-1,Ilex diospyroides,Brasil,Ilex diospyroides,Reissek,Reissek,nombre_aceptado,igual,si,Nativa,no,Amazonas
+83235-1,Ilex diospyroides,Colombia,Ilex diospyroides,Reissek,Reissek,nombre_aceptado,igual,si,Nativa,no,Guainía; Vichada
+83545-1,Ilex myricoides,Colombia,Ilex myricoides,Kunth,Kunth,nombre_aceptado,igual,si,Nativa,no,Boyacá; Cauca; Magdalena; Nariño; Putumayo; Quindío; Santander; Valle
+128052-2,Ilex savannarum,Colombia,Ilex savannarum,Wurdack,Wurdack,nombre_aceptado,igual,si,Nativa,no,Guainía
+128207-2,Imeria memorabilis,Brasil,Imeria memorabilis,(Maguire & Wurdack) R.M.King & H.Rob.,(Maguire & Wurdack) R.M.King & H.Rob.,nombre_aceptado,igual,si,Nativa,no,Amazonas
+278814-2,Inga neblinensis,Colombia,Inga neblinensis,L.Cardenas & De Martino,L.Cárdenas & De Martino,nombre_aceptado,igual,si,Nativa,no,Caquetá; Guainía; Vaupés
+753632-1,Isertia haenkeana,Colombia,Isertia haenkeana,DC.,DC.,nombre_aceptado,igual,si,Nativa,no,Amazonas; Antioquia; Bolívar; Boyacá; Caldas; Chocó; Guaviare; Meta; Putumayo; Santander; Tolima
+130848-2,Ixora funckii,Brasil,Ixora funckii,Wernham,Wernham,nombre_aceptado,igual,si,Nativa,no,
+130903-2,Jacaranda caucana,Colombia,Jacaranda caucana,Pittier,Pittier,nombre_aceptado,igual,si,Nativa,no,Antioquia; Bolívar; Caldas; Caquetá; Cesar; Chocó; Cundinamarca; Córdoba; Huila; Magdalena; Meta; Nariño; Risaralda; Santander; Tolima; Valle
+1007286-1,Jaltomata nitida,Colombia,Jaltomata nitida,(Bitter) Mione,(Bitter) Mione,nombre_aceptado,igual,si,Nativa,no,Santander
+132842-2,Justicia chrysocoma,Colombia,Justicia chrysocoma,Leonard,Leonard,nombre_aceptado,igual,si,Endémica,si,Cesar; Santander
+77322822-1,Karma arbuscula,Colombia,Trichosalpinx arbuscula,(Lindl.) Luer,(Lindl.) Luer,sinonimo_wcvp,igual,si,Nativa,no,Antioquia; Cauca; Cundinamarca
+133708-2,Koellensteinia carraoensis,Brasil,Koellensteinia carraoensis,Garay & Dunst.,Garay & Dunst.,nombre_aceptado,igual,si,Nativa,no,Amapá
+639514-1,Koellensteinia tricolor,Brasil,Koellensteinia tricolor,(Lindl.) Rchb.f.,(Lindl.) Rchb.f.,nombre_aceptado,igual,si,Nativa,no,Roraima
+134502-2,Lacmellea pygmaea,Colombia,Lacmellea pygmaea,Monach.,Monach.,nombre_aceptado,igual,si,Nativa,no,Guainía
+315908-2,Ladenbergia moritziana,Colombia,Ladenbergia moritziana,Klotzsch,Klotzsch,nombre_aceptado,igual,si,Nativa,no,Bolívar; Magdalena
+134615-2,Ladenbergia pittieri,Colombia,Ladenbergia pittieri,Standl.,Standl.,nombre_aceptado,igual,si,Nativa,no,Norte de Santander
+315907-2,Ladenbergia undata,Colombia,Ladenbergia undata,Klotzsch,Klotzsch,nombre_aceptado,igual,si,Nativa,no,Norte de Santander; Santander
+134840-2,Lagenocarpus eriopodus,Brasil,Lagenocarpus eriopodus,T. Koyama & Maguire,T.Koyama & Maguire,nombre_aceptado,igual,si,Nativa,no,Amazonas; Roraima
+134840-2,Lagenocarpus eriopodus,Colombia,Lagenocarpus eriopodus,T.Koyama & Maguire,T.Koyama & Maguire,nombre_aceptado,igual,si,Nativa,no,Guainía
+136153-2,Lathyrus meridensis,Colombia,Lathyrus meridensis,Pittier,Pittier,nombre_aceptado,igual,si,Nativa,no,Boyacá; Cundinamarca; Nariño
+304548-2,Ledothamnus guyanensis,Brasil,Ledothamnus guyanensis,Meisn.,Meisn.,nombre_aceptado,igual,si,Nativa,no,Amazonas; Roraima
+136998-2,Ledothamnus sessiliflorus,Brasil,Ledothamnus sessiliflorus,N.E. Brown,N.E.Br.,nombre_aceptado,misma_persona,si,Nativa,no,Roraima
+137130-2,Leiothrix flavescens,Brasil,Leiothrix flavescens,(Bong.) Ruhland,(Bong.) Ruhland,nombre_aceptado,igual,si,Nativa,si,Bahia; Espírito Santo; Goiás; Minas Gerais; Paraná; Pernambuco; Rio Grande do Sul; Rio de Janeiro; Roraima; Santa Catarina; Sergipe; São Paulo; Tocantins
+137130-2,Leiothrix flavescens,Colombia,Leiothrix flavescens,(Bong.) Ruhland,(Bong.) Ruhland,nombre_aceptado,igual,si,Nativa,no,Guainía
+639933-1,Lepanthes aquila-borussiae,Colombia,Lepanthes aquila-borussiae,Rchb.f.,Rchb.f.,nombre_aceptado,igual,si,Nativa,no,Norte de Santander; Santander
+137500-2,Lepanthes dunstervilleorum,Colombia,Lepanthes dunstervilleorum,Foldats,Foldats,nombre_aceptado,igual,si,Nativa,no,Antioquia; Boyacá; Cundinamarca; Norte de Santander; Quindío; Santander; Tolima
+137523-2,Lepanthes exilis,Brasil,Lepanthes exilis,C.Schweinf.,C.Schweinf.,nombre_aceptado,igual,si,Nativa,no,Roraima
+640108-1,Lepanthes norae,Colombia,Lepanthes norae,Foldats,Foldats,nombre_aceptado,igual,si,Nativa,no,Norte de Santander
+137701-2,Lepanthes prolifera,Colombia,Lepanthes prolifera,Foldats,Foldats,nombre_aceptado,igual,si,Nativa,no,Arauca
+137763-2,Lepanthes steyermarkii,Colombia,Lepanthes steyermarkii,Foldats,Foldats,nombre_aceptado,igual,si,Nativa,no,Norte de Santander
+137773-2,Lepanthes tamaensis,Colombia,Lepanthes tamaensis,Foldats,Foldats,nombre_aceptado,igual,si,Nativa,no,Antioquia; Norte de Santander
+137824-2,Lepanthopsis astrophora,Colombia,Lepanthopsis astrophora,(Kraenzl.) Garay,(Rchb.f. ex Kraenzl.) Garay,nombre_aceptado,difiere_basionimo,si,Nativa,no,Antioquia
+139765-2,Licania foldatsii,Colombia,Licania foldatsii,Prance,Prance,nombre_aceptado,igual,si,Nativa,no,Guainía
+726088-1,Licania micrantha,Brasil,Licania micrantha,Miq.,Miq.,nombre_aceptado,igual,si,Nativa,no,Acre; Amapá; Amazonas; Bahia; Espírito Santo; Mato Grosso; Pará; Rio de Janeiro; Rondônia; Roraima
+726088-1,Licania micrantha,Colombia,Licania micrantha,Miq.,Miq.,nombre_aceptado,igual,si,Nativa,no,Amazonas; Caquetá; Chocó; Córdoba; Guaviare; Valle; Vaupés; Vichada
+279642-2,Licaria trinervis,Colombia,Licaria trinervis,van der Werff,van der Werff,nombre_aceptado,igual,si,Nativa,no,Caquetá
+863659-1,Lippia hirsuta,Colombia,Lippia hirsuta,L.f.,L.f.,nombre_aceptado,igual,si,Nativa,no,Antioquia; Boyacá; Cundinamarca; Huila; Quindío
+142885-2,Lockhartia longifolia,Colombia,Lockhartia longifolia,(Lindl.) Schltr.,(Lindl.) Schltr.,nombre_aceptado,igual,si,Nativa | Cultivada,no,Antioquia; Cauca; Chocó; Magdalena; Valle
+30271538-2,Lockhartia parthenocomos,Colombia,Lockhartia parthenocomos,(Rchb.f.) Rchb.f.,(Rchb.f.) Rchb.f.,nombre_aceptado,igual,si,Nativa,no,
+77196561-1,Lophogyne ceratophylla,Brasil,Lophogyne ceratophylla,(Engl.) C.T.Philbrick & C.P.Bove,(Engl.) C.T.Philbrick & C.P.Bove,nombre_aceptado,igual,si,Nativa,no,Amazonas; Pará; Piauí
+143641-2,Lophostoma amoenum,Colombia,Lophostoma amoenum,Nevling,Nevling,nombre_aceptado,igual,si,Nativa,no,Guainía
+144957-2,Lupinus carrikeri,Colombia,Lupinus carrikeri,C.P.Sm.,C.P.Sm.,nombre_aceptado,igual,si,Nativa,no,Boyacá; La Guajira; Magdalena
+145720-2,Lupinus peruvianus,Colombia,Lupinus peruvianus,Ulbr.,Ulbr.,nombre_aceptado,igual,si,Nativa,no,Cundinamarca; Huila
+77158989-1,Lutheria bi-beatricis,Colombia,Vriesea bibeatricis,Morillo,,sinonimo_wcvp,sin_autor,si,Nativa,no,Vichada
+77158988-1,Lutheria splendens,Brasil,Lutheria splendens,(Brongn.) Barfuss & W.Till,(Brongn. ex Neumann) Barfuss & W.Till,nombre_aceptado,difiere_basionimo,si,Nativa,no,Pará
+148808-2,Macrocarpaea neblinae,Brasil,Macrocarpaea neblinae,Maguire & Steyerm.,Maguire & Steyerm.,nombre_aceptado,igual,si,Nativa,no,Amazonas
+148855-2,Macrocentrum steyermarkii,Colombia,Macrocentrum steyermarkii,Wurdack,Wurdack,nombre_aceptado,igual,si,Nativa,no,Amazonas
+505656-1,Macrolobium canaliculatum,Brasil,Macrolobium canaliculatum,Spruce ex Benth.,Spruce ex Benth.,nombre_aceptado,igual,si,Nativa,no,Amazonas; Roraima
+505656-1,Macrolobium canaliculatum,Colombia,Macrolobium canaliculatum,Benth.,Spruce ex Benth.,nombre_aceptado,autor_parcial,si,Nativa,no,Guainía
+148930-2,Macrolobium evenulosum,Colombia,Macrolobium evenulosum,Cowan,R.S.Cowan,nombre_aceptado,misma_persona,si,Nativa,no,Guainía
+148931-2,Macrolobium exfoliatum,Colombia,Macrolobium exfoliatum,Cowan,R.S.Cowan,nombre_aceptado,misma_persona,si,Nativa,no,Amazonas; Guainía
+505698-1,Macrolobium gracile,Brasil,Macrolobium gracile,Spruce ex Benth.,Spruce ex Benth.,nombre_aceptado,igual,si,Nativa,no,Acre; Amazonas; Mato Grosso; Rondônia
+505698-1,Macrolobium gracile,Colombia,Macrolobium gracile,Benth.,Spruce ex Benth.,nombre_aceptado,autor_parcial,si,Nativa,no,Antioquia; Boyacá; Guainía; Meta; Norte de Santander; Vaupés
+148957-2,Macrolobium longipes,Brasil,Macrolobium longipes,R.S.Cown,R.S.Cowan,nombre_aceptado,misma_persona,si,Nativa,no,Amazonas
+148957-2,Macrolobium longipes,Colombia,Macrolobium longipes,Cowan,R.S.Cowan,nombre_aceptado,misma_persona,si,Nativa,no,Guainía
+148980-2,Macrolobium savannarum,Colombia,Macrolobium savannarum,Cowan,R.S.Cowan,nombre_aceptado,misma_persona,si,Nativa,no,Guainía
+148997-2,Macrolobium unifoliolatum,Colombia,Macrolobium unifoliolatum,Cowan,R.S.Cowan,nombre_aceptado,misma_persona,si,Nativa,no,Amazonas; Guainía; Vaupés
+77212343-1,Macropsychanthus scaber,Brasil,Macropsychanthus scaber,(Rich.) L.P.Queiroz & Snak,(Rich.) L.P.Queiroz & Snak,nombre_aceptado,igual,si,Nativa,no,Acre; Amapá; Amazonas; Maranhão; Pará; Roraima
+77352831-1,Macrosamanea ocumarensis,Colombia,Zygia ocumarensis,(Pittier) Barneby & J.W.Grimes,(Pittier) Barneby & J.W.Grimes,sinonimo_wcvp,igual,si,Nativa,no,Santander
+149277-2,Magnolia chimantensis,Colombia,Magnolia chimantensis,Steyerm. & Maguire,Steyerm. & Maguire,nombre_aceptado,igual,si,Nativa,no,Santander
+149799-2,Malaxis histionantha,Brasil,Malaxis histionantha,(Link) Garay & Dunst.,(Link) Garay & Dunst.,nombre_aceptado,igual,si,Nativa,no,Amazonas; Espírito Santo; Minas Gerais; Paraná; Pará; Rio Grande do Sul; Rio de Janeiro; Santa Catarina; São Paulo
+149799-2,Malaxis histionantha,Colombia,Malaxis histionantha,(Link et al.) Garay & Dunst.,(Link) Garay & Dunst.,nombre_aceptado,misma_persona,si,Nativa,no,
+134797-1,Mammillaria mammillaris,Colombia,Mammillaria mammillaris,(L.) H.Karst.,(L.) H.Karst.,nombre_aceptado,igual,si,Nativa,no,Santander
+151920-2,Mandevilla anceps,Brasil,Mandevilla anceps,Woodson,Woodson,nombre_aceptado,igual,si,Nativa,no,Amazonas
+151946-2,Mandevilla caurensis,Colombia,Mandevilla caurensis,Markgr.,Markgr.,nombre_aceptado,igual,si,Nativa,no,Caquetá; Guainía; Vichada
+755627-1,Manettia barbata,Colombia,Manettia barbata,Oerst.,Oerst.,nombre_aceptado,igual,si,Nativa,no,Antioquia
+152214-2,Manettia meridensis,Colombia,Manettia meridensis,K.Schum.,K.Schum.,nombre_aceptado,igual,si,Nativa,no,Antioquia; Santander
+77303789-1,Marlimorimia pittieri,Colombia,Pseudopiptadenia pittieri,(Harms) G.P.Lewis,(Harms) G.P.Lewis,sinonimo_wcvp,igual,si,Nativa,no,Atlántico; Bolívar; Magdalena
+153725-2,Martiodendron elatum,Brasil,Martiodendron elatum,(Ducke) Gleason,(Ducke) Gleason,nombre_aceptado,igual,si,Nativa,no,Acre; Amazonas; Mato Grosso; Pará; Rondônia
+642726-1,Masdevallia caudata,Colombia,Masdevallia caudata,Lindl.,Lindl.,nombre_aceptado,igual,si,Nativa,no,Cundinamarca; Norte de Santander; Quindío; Santander
+642939-1,Masdevallia macroglossa,Colombia,Masdevallia macroglossa,Rchb.f.,Rchb.f.,nombre_aceptado,igual,si,Nativa,no,Norte de Santander; Santander
+154179-2,Masdevallia navicularis,Colombia,Masdevallia navicularis,Garay & Dunst.,Garay & Dunst.,nombre_aceptado,igual,si,Nativa,no,Norte de Santander
+318158-2,Masdevallia norae,Brasil,Masdevallia norae,Luer,Luer,nombre_aceptado,igual,si,Nativa,no,
+318158-2,Masdevallia norae,Colombia,Masdevallia norae,Luer,Luer,nombre_aceptado,igual,si,Nativa,no,Amazonas
+154462-2,Matayba ptariana,Brasil,Matayba ptariana,Steyerm.,Steyerm.,nombre_aceptado,igual,si,Nativa,no,Amazonas; Pará
+280564-2,Matelea neblinae,Colombia,Matelea neblinae,Morillo,Morillo,nombre_aceptado,igual,si,Nativa,no,Amazonas
+154668-2,Matisia amplifolia,Colombia,Matisia amplifolia,Pittier,Pittier,nombre_aceptado,igual,si,Nativa,no,Cesar; Norte de Santander
+154950-2,Maxillaria auyantepuiensis,Brasil,Maxillaria auyantepuiensis,Foldats,Foldats,nombre_aceptado,igual,si,Nativa,no,Amazonas; Roraima
+320479-2,Maxillaria fimbriatiloba,Colombia,Maxillaria fimbriatiloba,Carnevali & G.A.Romero,Carnevali & G.A.Romero,nombre_aceptado,igual,si,Nativa,no,Norte de Santander
+155110-2,Maxillaria jenischiana,Colombia,Maxillaria jenischiana,(Rchb.f.) C.Schweinf.,(Rchb.f.) C.Schweinf.,nombre_aceptado,igual,si,Nativa,no,Antioquia
+643600-1,Maxillaria macrura,Colombia,Maxillaria macrura,Rchb.f.,Rchb.f.,nombre_aceptado,igual,si,Nativa,no,Antioquia; Valle
+155324-2,Maxillaria tristis,Colombia,Maxillaria tristis,Schltr.,Schltr.,nombre_aceptado,igual,si,Endémica,si,Nariño
+643901-1,Maxillaria virguncula,Colombia,Maxillaria guadalupensis,Cogn.,Cogn.,sinonimo_wcvp,igual,si,Nativa | Cultivada,no,
+643901-1,Maxillaria virguncula,Colombia,Maxillaria virguncula,Rchb.f.,Rchb.f.,nombre_aceptado,igual,si,Nativa,no,Cauca; Cundinamarca; Putumayo
+306959-2,Meliosma aristeguietae,Colombia,Meliosma aristeguietae,Steyerm. & A.H.Gentry,Steyerm. & A.H.Gentry,nombre_aceptado,igual,si,Nativa,no,La Guajira
+156687-2,Meliosma herbertii,Colombia,Meliosma herbertii,Rolfe,Rolfe,nombre_aceptado,igual,si,Nativa,no,Amazonas
+303557-2,Meliosma tachirensis,Colombia,Meliosma tachirensis,Steyerm. & A.H.Gentry,Steyerm. & A.H.Gentry,nombre_aceptado,igual,si,Nativa,no,Magdalena
+303761-2,Melocactus andinus,Colombia,Melocactus andinus,N.P.Taylor,R.Gruber ex N.P.Taylor,nombre_aceptado,autor_parcial,si,Nativa,no,Boyacá
+156920-2,Melocactus schatzlii,Colombia,Melocactus schatzlii,H.Till & R.Gruber,H.Till & R.Gruber,nombre_aceptado,igual,si,Nativa,no,Boyacá; Santander
+77124738-1,Meriania brachycera,Colombia,Meriania brachycera,(Naudin) Humberto Mend. & Fern.Alonso,(Naudin) Humberto Mend. & Fern.Alonso,nombre_aceptado,igual,si,Nativa,no,Antioquia; Boyacá; Cundinamarca; Huila; Meta; Norte de Santander; Santander
+157614-2,Meriania ornata,Colombia,Meriania ornata,Wurdack,Wurdack,nombre_aceptado,igual,si,Nativa,no,Vichada
+30132318-2,Mesechites trifidus,Brasil,Mesechites trifidus,(Jacq.) Müll.Arg.,(Jacq.) Müll.Arg.,nombre_aceptado,igual,si,Nativa,no,Acre; Amapá; Amazonas; Goiás; Maranhão; Mato Grosso; Mato Grosso do Sul; Pará; Rondônia; Roraima; Tocantins
+30132318-2,Mesechites trifidus,Colombia,Mesechites trifidus,(Jacq.) Müll.Arg.,(Jacq.) Müll.Arg.,nombre_aceptado,igual,si,Nativa,no,Amazonas; Antioquia; Arauca; Atlántico; Bolívar; Boyacá; Caquetá; Chocó; Cundinamarca; Guaviare; Huila; La Guajira; Magdalena; Meta; Putumayo; Quindío; Risaralda; Santander; Tolima; Valle; Vaupés; Vichada
+158676-2,Miconia acutifolia,Brasil,Miconia acutifolia,Ule,Ule,nombre_aceptado,igual,si,Nativa,no,Roraima
+77207691-1,Miconia alternilamina,Brasil,Clidemia alternifolia,Wurdack,Wurdack,sinonimo_wcvp,igual,si,Nativa,no,Amazonas
+77207691-1,Miconia alternilamina,Colombia,Clidemia alternifolia,Wurdack,Wurdack,sinonimo_wcvp,igual,si,Nativa,no,Guainía; Guaviare; Vichada
+289994-2,Miconia araguensis,Colombia,Miconia araguensis,Wurdack,Wurdack,nombre_aceptado,igual,si,Nativa,no,Boyacá; Nariño; Santander
+158802-2,Miconia borjensis,Colombia,Miconia borjensis,Wurdack,Wurdack,nombre_aceptado,igual,si,Nativa,no,Meta; Vichada
+77196165-1,Miconia dependens,Brasil,Clidemia capitellata,(Bonpl.) D.Don,(Bonpl.) D.Don,sinonimo_wcvp,igual,si,Nativa,no,Acre; Alagoas; Amapá; Amazonas; Bahia; Ceará; Distrito Federal; Espírito Santo; Goiás; Maranhão; Mato Grosso; Mato Grosso do Sul; Minas Gerais; Paraíba; Pará; Pernambuco; Piauí; Rio de Janeiro; Rondônia; Roraima; Sergipe; São Paulo; Tocantins
+77196165-1,Miconia dependens,Colombia,Clidemia capitellata,(Bonpl.) D.Don,(Bonpl.) D.Don,sinonimo_wcvp,igual,si,Nativa,no,Amazonas; Antioquia; Arauca; Bolívar; Boyacá; Caldas; Caquetá; Casanare; Cauca; Chocó; Cundinamarca; Guainía; Guaviare; Huila; Magdalena; Meta; Nariño; Norte de Santander; Putumayo; Quindío; Santander; Tolima; Valle; Vaupés; Vichada
+159026-2,Miconia dunstervillei,Colombia,Miconia dunstervillei,Wurdack,Wurdack,nombre_aceptado,igual,si,Nativa,no,Norte de Santander
+280860-2,Miconia elvirae,Colombia,Miconia elvirae,Wurdack,Wurdack,nombre_aceptado,igual,si,Nativa,no,Norte de Santander
+159224-2,Miconia kavanayensis,Brasil,Miconia kavanayensis,Wurdack,Wurdack,nombre_aceptado,igual,si,Nativa,no,Amapá; Amazonas; Mato Grosso; Rondônia
+77207471-1,Miconia lancifolia,Brasil,Tococa lancifolia,Spruce ex Triana,Spruce ex Triana,sinonimo_wcvp,igual,si,Nativa,no,Amazonas
+77207471-1,Miconia lancifolia,Colombia,Tococa lancifolia,Triana,Spruce ex Triana,sinonimo_wcvp,autor_parcial,si,Nativa,no,Caquetá; Guainía
+159355-2,Miconia mesmeana,Colombia,Miconia mesmeana,Gleason,Gleason,nombre_aceptado,igual,si,Nativa,no,Arauca; Boyacá; Norte de Santander; Santander
+159804-2,Miconia tamana,Colombia,Miconia tamana,Wurdack,Wurdack,nombre_aceptado,igual,si,Nativa,no,Norte de Santander; Santander
+77207564-1,Miconia tepuiensis,Brasil,Tococa tepuiensis,Wurdack,Wurdack,sinonimo_wcvp,igual,si,Nativa,no,Amazonas
+573294-1,Miconia tinifolia,Colombia,Miconia tinifolia,Naudin,Naudin,nombre_aceptado,igual,si,Nativa,no,Antioquia; Boyacá; Caquetá; Cauca; Magdalena; Quindío; Risaralda; Santander; Valle
+159866-2,Miconia tovarensis,Colombia,Miconia tovarensis,Cogn.,Cogn.,nombre_aceptado,igual,si,Nativa,no,Cesar; Huila; Magdalena; Norte de Santander
+573340-1,Miconia ulmarioides,Colombia,Miconia ulmarioides,Naudin,Naudin,nombre_aceptado,igual,si,Nativa,no,Boyacá; Cundinamarca
+77234994-1,Microchilus confusus,Colombia,Aspidogyne confusa,(C.Schweinf.) Garay,(C.Schweinf.) Garay,sinonimo_wcvp,igual,si,Nativa,no,Meta
+77235045-1,Microchilus robustus,Colombia,Aspidogyne robusta,(C.Schweinf.) Garay,(C.Schweinf.) Garay,sinonimo_wcvp,igual,si,Nativa,no,Amazonas; Meta; Valle
+161190-2,Mikania rondonensis,Brasil,Mikania rondonensis,V.M. Badillo,V.M.Badillo,nombre_aceptado,igual,si,Nativa,no,Pará
+161451-2,Miltoniopsis roezlii,Colombia,Miltoniopsis roezlii,(Rchb.f.) God.-Leb.,(W.Bull) God.-Leb.,nombre_aceptado,difiere_basionimo,si,Nativa,no,Antioquia; Chocó; Valle
+313246-2,Mimosa huberi,Colombia,Mimosa huberi,Barneby,Barneby,nombre_aceptado,igual,si,Nativa,no,Vichada
+162829-2,Mitracarpus frigidus,Brasil,Mitracarpus frigidus,(Willd. ex Roem. & Schult.) K.Schum.,(Willd.) K.Schum.,nombre_aceptado,difiere_basionimo,si,Nativa,no,Alagoas; Amazonas; Bahia; Espírito Santo; Mato Grosso do Sul; Minas Gerais; Paraíba; Pernambuco; Piauí; Rio de Janeiro; Roraima; Santa Catarina; Sergipe
+162829-2,Mitracarpus frigidus,Colombia,Mitracarpus frigidus,(Roem. & Schult.) K.Schum.,(Willd.) K.Schum.,nombre_aceptado,difiere_basionimo,si,Nativa,no,Boyacá; Nariño
+573681-1,Monochaetum glanduliferum,Colombia,Monochaetum glanduliferum,Triana,Triana,nombre_aceptado,igual,si,Nativa,no,Antioquia; Boyacá; Caldas; Cundinamarca; Huila; Nariño; Norte de Santander; Putumayo; Santander; Tolima; Valle
+573686-1,Monochaetum humboldtianum,Colombia,Monochaetum humboldtianum,Walp.,(Kunth & C.D.Bouché) Walp.,nombre_aceptado,difiere_basionimo,si,Nativa,no,
+163758-2,Monochaetum tachirense,Colombia,Monochaetum tachirense,Wurdack,Wurdack,nombre_aceptado,igual,si,Nativa,no,Cundinamarca; Norte de Santander
+644940-1,Mormodes atropurpurea,Brasil,Mormodes atropurpurea,Lindl.,Lindl.,nombre_aceptado,igual,si,Nativa,no,Amazonas
+164402-2,Mormodes vernixioidea,Brasil,Mormodes vernixioidea,Pabst,Pabst,nombre_aceptado,igual,si,Nativa,si,Amazonas
+164609-2,Mouriri uncitheca,Colombia,Mouriri uncitheca,Morley & Wurdack,Morley & Wurdack,nombre_aceptado,igual,si,Nativa,no,Guainía
+77118389-1,Muellera fendleri,Colombia,Muellera fendleri,(Benth.) M.J.Silva & A.M.G.Azevedo,(Benth.) M.J.Silva & A.M.G.Azevedo,nombre_aceptado,igual,si,Nativa,no,Magdalena
+599191-1,Myrcia subsessilis,Brasil,Myrcia subsessilis,O.Berg,O.Berg,nombre_aceptado,igual,si,Nativa,no,Amapá; Amazonas; Pará
+599191-1,Myrcia subsessilis,Colombia,Myrcia subsessilis,O.Berg,O.Berg,nombre_aceptado,igual,si,Nativa,no,Amazonas; Antioquia; Boyacá; Caquetá; Casanare; Guaviare; Meta; Vaupés; Vichada
+166447-2,Myrocarpus venezuelensis,Brasil,Myrocarpus venezuelensis,Rudd,Rudd,nombre_aceptado,igual,si,Nativa,no,Mato Grosso; Mato Grosso do Sul; Pará
+1028287-2,Myrsine coriacea,Brasil,Myrsine coriacea,(Sw.) R.Br. ex Roem. & Schult.,(Sw.) R.Br. ex Roem. & Schult.,nombre_aceptado,igual,si,Nativa,no,Bahia; Distrito Federal; Espírito Santo; Goiás; Mato Grosso; Mato Grosso do Sul; Minas Gerais; Paraná; Pernambuco; Rio Grande do Sul; Rio de Janeiro; Santa Catarina; São Paulo
+1028287-2,Myrsine coriacea,Colombia,Myrsine coriacea,(Sw.) Roem. & Schult.,(Sw.) R.Br. ex Roem. & Schult.,nombre_aceptado,autor_parcial,si,Nativa,no,Antioquia; Boyacá; Caldas; Cauca; Cesar; Chocó; Cundinamarca; Huila; Magdalena; Meta; Nariño; Norte de Santander; Putumayo; Quindío; Risaralda; Santander; Tolima; Valle
+77096952-1,Nasa perijensis,Colombia,Nasa perijensis,(Weigend) Weigend,(Weigend) Weigend,nombre_aceptado,igual,si,Nativa,no,Cesar
+167690-2,Navia nubicola,Colombia,Navia nubicola,L.B.Sm.,L.B.Sm.,nombre_aceptado,igual,si,Nativa,no,Guainía
+281222-2,Neblinantha neblinae,Brasil,Neblinantha neblinae,Maguire,Maguire,nombre_aceptado,igual,si,Nativa,no,Amazonas
+281223-2,Neblinantha parvifolia,Brasil,Neblinantha parvifolia,Maguire,Maguire,nombre_aceptado,igual,si,Nativa,no,Amazonas
+281251-2,Neea brevipedunculata,Colombia,Neea brevipedunculata,Steyerm.,Steyerm.,nombre_aceptado,igual,si,Nativa,no,Antioquia; Guainía
+281255-2,Neea grandis,Brasil,Neea grandis,Maguire & Steyerm.,Maguire & Steyerm.,nombre_aceptado,igual,si,Nativa,no,Amazonas
+169109-2,Neotatea longifolia,Colombia,Neotatea longifolia,(Gleason) Maguire,(Gleason) Maguire,nombre_aceptado,igual,si,Nativa,no,Vaupés
+1041581-2,Notopleura fernandezii,Colombia,Notopleura fernandezii,(Steyerm.) C.M.Taylor,(Steyerm.) C.M.Taylor,nombre_aceptado,igual,si,Nativa,no,Caquetá
+60471026-2,Notopleura parasitica,Colombia,Notopleura guadalupensis,(DC.) C.M.Taylor,(DC.) C.M.Taylor,sinonimo_wcvp,igual,si,Nativa,no,Chocó; Putumayo; Valle
+1092323-2,Notopleura patria,Colombia,Notopleura patria,(Standl. & Steyerm.) C.M.Taylor,(Standl. & Steyerm.) C.M.Taylor,nombre_aceptado,igual,si,Nativa,no,Caquetá
+170916-2,Notylia bungerothii,Brasil,Notylia bungerothii,Rchb.f.,Rchb.f.,nombre_aceptado,igual,si,Nativa,no,Mato Grosso
+170916-2,Notylia bungerothii,Colombia,Notylia bungerothii,Rchb.f.,Rchb.f.,nombre_aceptado,igual,si,Nativa,no,
+171466-2,Ochthocosmus floribundus,Colombia,Ochthocosmus floribundus,Gleason,Gleason,nombre_aceptado,igual,si,Nativa,no,Vaupés
+171469-2,Ochthocosmus multiflorus,Brasil,Ochthocosmus multiflorus,Ducke,Ducke,nombre_aceptado,igual,si,Nativa,no,Amazonas
+171469-2,Ochthocosmus multiflorus,Colombia,Ochthocosmus multiflorus,Ducke,Ducke,nombre_aceptado,igual,si,Nativa,no,Guainía
+544836-1,Ochthocosmus roraimae,Brasil,Ochthocosmus roraimae,Benth.,Benth.,nombre_aceptado,igual,si,Nativa,no,Roraima
+171782-2,Ocotea neblinae,Colombia,Ocotea neblinae,C.K.Allen,C.K.Allen,nombre_aceptado,igual,si,Nativa,no,Amazonas; Caquetá; Vaupés
+171789-2,Ocotea nilssonii,Colombia,Ocotea nilssonii,C.K.Allen,C.K.Allen,nombre_aceptado,igual,si,Nativa,no,Amazonas; Caquetá
+281502-2,Ocotea tomentosa,Colombia,Ocotea tomentosa,van der Werff,van der Werff,nombre_aceptado,igual,si,Nativa,no,Guainía
+172027-2,Octomeria flaviflora,Brasil,Octomeria flaviflora,C.Schweinf.,C.Schweinf.,nombre_aceptado,igual,si,Nativa,no,
+172058-2,Octomeria nana,Brasil,Octomeria nana,C.Schweinf.,C.Schweinf.,nombre_aceptado,igual,si,Nativa,no,Roraima
+172087-2,Octomeria steyermarkii,Brasil,Octomeria steyermarkii,Garay & Dunst.,Garay & Dunst.,nombre_aceptado,igual,si,Nativa,no,Roraima
+172133-2,Odontadenia glauca,Colombia,Odontadenia glauca,Woodson,Woodson,nombre_aceptado,igual,si,Nativa,no,Amazonas; Guainía
+646812-1,Oncidium abortivum,Colombia,Oncidium abortivum,Rchb.f.,Rchb.f.,nombre_aceptado,igual,si,Nativa,no,Antioquia; Cundinamarca; Valle
+646871-1,Oncidium baueri,Brasil,Oncidium baueri,Lindl.,Lindl.,nombre_aceptado,igual,si,Nativa,no,Acre; Amapá; Amazonas; Espírito Santo; Mato Grosso; Minas Gerais; Pará; Rio de Janeiro; Rondônia; São Paulo
+646871-1,Oncidium baueri,Colombia,Oncidium baueri,Lindl.,Lindl.,nombre_aceptado,igual,si,Nativa,no,Cundinamarca; Nariño
+646893-1,Oncidium boothianum,Brasil,Oncidium boothianum,Rchb.f.,Rchb.f.,nombre_aceptado,igual,si,Nativa,no,Amazonas
+646893-1,Oncidium boothianum,Colombia,Oncidium boothianum,Rchb.f.,Rchb.f.,nombre_aceptado,igual,si,Nativa,no,Nariño; Valle
+77102186-1,Oncidium cinnamomeum,Colombia,Oncidium cinnamomeum,(R.Warner & B.S.Williams) M.W.Chase & N.H.Williams,(R.Warner & B.S.Williams) M.W.Chase & N.H.Williams,nombre_aceptado,igual,si,Nativa,no,
+647253-1,Oncidium lentiginosum,Colombia,Oncidium lentiginosum,Rchb.f.,Rchb.f.,nombre_aceptado,igual,si,Nativa,no,
+647305-1,Oncidium maizifolium,Colombia,Oncidium maizifolium,Lindl.,Lindl.,nombre_aceptado,igual,si,Nativa,no,Norte de Santander
+77163297-1,Operculina maypurensis,Colombia,Merremia maypurensis,Hallier f.,Hallier f.,sinonimo_wcvp,igual,si,Nativa,no,Vichada
+136428-1,Opuntia caracassana,Colombia,Opuntia caracassana,Salm-Dyck,Salm-Dyck,nombre_aceptado,igual,si,Nativa,no,Atlántico; Bolívar; La Guajira; Magdalena; Norte de Santander; Santander
+176333-2,Orleanesia maculata,Brasil,Orleanesia maculata,Garay,Garay,nombre_aceptado,igual,si,Nativa,no,Amazonas
+176333-2,Orleanesia maculata,Colombia,Orleanesia maculata,Garay,Garay,nombre_aceptado,igual,si,Nativa,no,Meta; Vichada
+845589-1,Ottoa oenanthoides,Colombia,Ottoa oenanthoides,Kunth,Kunth,nombre_aceptado,igual,si,Nativa,no,Nariño
+606868-1,Ouratea aquatica,Brasil,Ouratea aquatica,(Kunth) Engl.,(Kunth) Engl.,nombre_aceptado,igual,si,Nativa,no,Acre; Amazonas; Pará
+606868-1,Ouratea aquatica,Colombia,Ouratea aquatica,(Kunth) Engl.,(Kunth) Engl.,nombre_aceptado,igual,si,Nativa,no,Guainía
+177495-2,Ouratea attenuata,Brasil,Ouratea attenuata,Tiegh.,Tiegh.,nombre_aceptado,igual,si,Nativa,no,Amazonas
+281827-2,Ouratea brevipedicellata,Colombia,Ouratea brevipedicellata,Maguire & Steyerm.,Maguire & Steyerm.,nombre_aceptado,igual,si,Nativa,no,Guainía
+281832-2,Ouratea clarkii,Colombia,Ouratea clarkii,Sastre,Sastre,nombre_aceptado,igual,si,Nativa,no,Guainía
+281866-2,Ouratea steyermarkii,Colombia,Ouratea steyermarkii,Sastre,Sastre,nombre_aceptado,igual,si,Nativa,no,Vichada
+178720-2,Oxycarpha suaedifolia,Colombia,Oxycarpha suaedifolia,S.F.Blake,S.F.Blake,nombre_aceptado,igual,si,Nativa,no,La Guajira
+976477-1,Pachira fuscolepidota,Colombia,Pachira fuscolepidota,(Steyerm.) W.S.Alverson,(Steyerm.) W.S.Alverson,nombre_aceptado,igual,si,Nativa,no,Amazonas; Vaupés
+976478-1,Pachira gracilis,Brasil,Pachira gracilis,(A.Robyns) W.S.Alverson,(A.Robyns) W.S.Alverson,nombre_aceptado,igual,si,Nativa,no,Amazonas; Roraima
+976478-1,Pachira gracilis,Colombia,Pachira gracilis,(A.Robyns) W.S.Alverson,(A.Robyns) W.S.Alverson,nombre_aceptado,igual,si,Nativa,no,Guainía; Vichada
+976480-1,Pachira liesneri,Colombia,Pachira liesneri,(Steyerm.) W.S.Alverson,(Steyerm.) W.S.Alverson,nombre_aceptado,igual,si,Nativa,no,Vichada
+976483-1,Pachira orinocensis,Colombia,Pachira orinocensis,(A.Robyns) W.S.Alverson,(A.Robyns) W.S.Alverson,nombre_aceptado,igual,si,Nativa,no,Amazonas
+976485-1,Pachira pseudofaroensis,Colombia,Pachira pseudofaroensis,(A.Robyns) W.S.Alverson,(A.Robyns) W.S.Alverson,nombre_aceptado,igual,si,Nativa,no,Guainía
+179782-2,Pachira trinitensis,Brasil,Pachira trinitensis,Urb.,Urb.,nombre_aceptado,igual,si,Nativa,no,Amazonas
+179782-2,Pachira trinitensis,Colombia,Pachira trinitensis,Urb.,Urb.,nombre_aceptado,igual,si,Nativa,no,Bolívar; Cesar; La Guajira; Magdalena; Santander
+179849-2,Pachyloma pusillum,Colombia,Pachyloma pusillum,Wurdack,Wurdack,nombre_aceptado,igual,si,Nativa,no,Guainía
+179851-2,Pachyloma setosum,Colombia,Pachyloma setosum,Wurdack,Wurdack,nombre_aceptado,igual,si,Nativa,no,Guainía
+336171-1,Paepalanthus dichotomus,Colombia,Paepalanthus dichotomus,Körn.,Klotzsch ex Körn.,nombre_aceptado,autor_parcial,si,Nativa,no,Vaupés
+336389-1,Paepalanthus muscosus,Colombia,Paepalanthus muscosus,Körn.,Körn.,nombre_aceptado,igual,si,Nativa,no,Cauca; Norte de Santander; Santander; Valle
+546861-1,Pagamea capitata,Brasil,Pagamea capitata,Benth.,Benth.,nombre_aceptado,igual,si,Nativa,no,Amazonas; Pará; Roraima
+180765-2,Pagamea montana,Brasil,Pagamea montana,Gleason & Standl.,Gleason & Standl.,nombre_aceptado,igual,si,Nativa,no,Amazonas
+180770-2,Pagamea plicatiformis,Brasil,Pagamea plicatiformis,Steyerm.,Steyerm.,nombre_aceptado,igual,si,Nativa,no,Amazonas
+758997-1,Palicourea apicata,Colombia,Palicourea apicata,Kunth,Kunth,nombre_aceptado,igual,si,Nativa,no,Antioquia; Boyacá; Caldas; Cauca; Chocó; Cundinamarca; Huila; Nariño; Norte de Santander; Quindío; Risaralda; Santander
+77161948-1,Palicourea blepharophora,Colombia,Psychotria blepharophora,(Standl.) Steyerm.,(Standl.) Steyerm.,sinonimo_wcvp,igual,si,Nativa,no,Norte de Santander
+180926-2,Palicourea buntingii,Colombia,Palicourea buntingii,Steyerm.,Steyerm.,nombre_aceptado,igual,si,Nativa,no,Chocó
+77161054-1,Palicourea colorata,Brasil,Palicourea colorata,(Willd. ex Roem. & Schult.) Delprete & J.H.Kirkbr.,(Hoffmanns. ex Willd.) Delprete & J.H.Kirkbr.,nombre_aceptado,difiere_basionimo,si,Nativa,no,Alagoas; Amapá; Amazonas; Bahia; Ceará; Distrito Federal; Espírito Santo; Goiás; Maranhão; Mato Grosso; Minas Gerais; Paraíba; Pará; Pernambuco; Rio de Janeiro; Rondônia; Sergipe; São Paulo; Tocantins
+77161054-1,Palicourea colorata,Colombia,Psychotria colorata,(Schult.) Müll.Arg.,(Hoffmanns. ex Willd.) Müll.Arg.,sinonimo_wcvp,difiere_basionimo,si,Nativa,no,Antioquia; Bolívar; Caldas; Caquetá; Santander; Tolima; Vaupés
+77161054-1,Palicourea colorata,Colombia,Psychotria rosea,(Benth.) Müll.Arg.,(Benth.) Müll.Arg.,sinonimo_wcvp,igual,si,Nativa,no,Amazonas; Antioquia; Boyacá; Córdoba; Guainía; Meta; Santander; Tolima
+77148083-1,Palicourea cuspidata,Colombia,Psychotria cuspidata,Schult.,Bredem. ex Schult.,sinonimo_wcvp,autor_parcial,si,Nativa,no,Antioquia; Cauca; Córdoba; Magdalena; Santander; Valle
+77161063-1,Palicourea everardii,Brasil,Palicourea everardii,(Wernham) Delprete & J.H.Kirkbr.,(Wernham) Delprete & J.H.Kirkbr.,nombre_aceptado,igual,si,Nativa,no,Amazonas
+77161898-1,Palicourea leiantha,Brasil,Palicourea leiantha,(Steyerm.) Borhidi,(Steyerm.) Borhidi,nombre_aceptado,igual,si,Nativa,no,Amazonas
+77161082-1,Palicourea oblita,Brasil,Palicourea oblita,(Wernham) Delprete & J.H.Kirkbr.,(Wernham) Delprete & J.H.Kirkbr.,nombre_aceptado,igual,si,Nativa,no,Roraima
+181157-2,Palicourea perquadrangularis,Brasil,Palicourea perquadrangularis,Wernham,Wernham,nombre_aceptado,igual,si,Nativa,no,Amazonas; Roraima
+181157-2,Palicourea perquadrangularis,Colombia,Palicourea perquadrangularis,Wernham,Wernham,nombre_aceptado,igual,si,Nativa,no,Antioquia; Boyacá; Caquetá; Chocó; Cundinamarca; Huila; Meta; Nariño; Quindío; Risaralda; Santander; Tolima
+759272-1,Palicourea petiolaris,Colombia,Palicourea petiolaris,Kunth,Kunth,nombre_aceptado,igual,si,Nativa,no,Magdalena
+181162-2,Palicourea pittieri,Colombia,Palicourea pittieri,Standl.,Standl.,nombre_aceptado,igual,si,Nativa,no,La Guajira
+77161961-1,Palicourea sipapoensis,Colombia,Psychotria sipapoensis,Steyerm.,Steyerm.,sinonimo_wcvp,igual,si,Nativa,no,Amazonas; Guainía; Vaupés
+77161941-1,Palicourea spadicea,Colombia,Psychotria spadicea,(Pittier) Standl. & Steyerm.,(Pittier) Standl. & Steyerm.,sinonimo_wcvp,igual,si,Nativa,no,Caquetá; Guainía; Vaupés
+941143-1,Palicourea steyermarkii,Colombia,Palicourea garciae,Standl.,Steyerm.,sinonimo_wcvp,autor_distinto,no,Nativa,no,Antioquia; Caquetá; Cauca; Chocó; Huila; Magdalena; Nariño; Norte de Santander; Putumayo; Risaralda; Valle
+181321-2,Palmorchis puber,Brasil,Palmorchis puber,(Cogn.) Garay,(Cogn.) Garay,nombre_aceptado,igual,si,Nativa,no,Amazonas
+181321-2,Palmorchis puber,Colombia,Palmorchis puber,(Cogn.) Garay,(Cogn.) Garay,nombre_aceptado,igual,si,Nativa,no,Amazonas; Antioquia
+183197-2,Pariana violascens,Brasil,Pariana violascens,Swallen,Swallen,nombre_aceptado,igual,si,Nativa,no,Amazonas
+319890-2,Parkia barnebyana,Brasil,Parkia barnebyana,H.C.Hopkins,H.C.Hopkins,nombre_aceptado,igual,si,Nativa,no,Amazonas
+184571-2,Paspalum plicatulum,Brasil,Paspalum plicatulum,Michx.,Michx.,nombre_aceptado,igual,si,Nativa,no,Bahia; Distrito Federal; Espírito Santo; Goiás; Maranhão; Mato Grosso; Mato Grosso do Sul; Minas Gerais; Paraná; Pará; Pernambuco; Rio Grande do Sul; Rio de Janeiro; Roraima; Santa Catarina; Sergipe; São Paulo; Tocantins
+184571-2,Paspalum plicatulum,Brasil,Paspalum lenticulare,Kunth,Kunth,sinonimo_wcvp,igual,si,Nativa,no,Acre; Alagoas; Amapá; Distrito Federal; Goiás; Maranhão; Mato Grosso; Mato Grosso do Sul; Minas Gerais; Pará; Pernambuco; Rio Grande do Sul; Rio de Janeiro; Rondônia; Roraima; São Paulo; Tocantins
+184571-2,Paspalum plicatulum,Colombia,Paspalum plicatulum,Michx.,Michx.,nombre_aceptado,igual,si,Nativa,no,Amazonas; Antioquia; Boyacá; Casanare; Cauca; Cesar; Chocó; Cundinamarca; Guaviare; Magdalena; Meta; Santander; Tolima; Valle; Vichada
+185043-2,Passiflora lyra,Colombia,Passiflora lyra,Killip,Planch. & Linden ex Killip,nombre_aceptado,autor_parcial,si,Nativa,no,Antioquia
+282281-2,Peltaea krapovickasiorum,Colombia,Peltaea krapovickasiorum,Fryxell,Fryxell,nombre_aceptado,igual,si,Nativa,no,Arauca; Casanare; Guaviare; Meta
+188149-2,Pentamerista neotropica,Brasil,Pentamerista neotropica,Maguire,Maguire,nombre_aceptado,igual,si,Nativa,no,Amazonas
+188149-2,Pentamerista neotropica,Colombia,Pentamerista neotropica,Maguire,Maguire,nombre_aceptado,igual,si,Nativa,no,Guainía
+678245-1,Peperomia choroniana,Brasil,Peperomia choroniana,C.DC.,C.DC.,nombre_aceptado,igual,si,Nativa,no,Espírito Santo
+678245-1,Peperomia choroniana,Colombia,Peperomia choroniana,C.DC.,C.DC.,nombre_aceptado,igual,si,Nativa,no,Antioquia; Cauca; Meta; Norte de Santander; Risaralda
+678638-1,Peperomia fragrans,Colombia,Peperomia fragrans,C.DC.,C.DC.,nombre_aceptado,igual,si,Endémica,si,
+678932-1,Peperomia lanceolatopeltata,Brasil,Peperomia lanceolato-peltata,C.DC.,,sinonimo_wcvp,sin_autor,si,Nativa,no,Ceará; Distrito Federal; Goiás
+678932-1,Peperomia lanceolatopeltata,Colombia,Peperomia lanceolatopeltata,C.DC.,C.DC.,nombre_aceptado,igual,si,Nativa,no,
+679095-1,Peperomia maypurensis,Colombia,Peperomia maypurensis,Kunth,Kunth,nombre_aceptado,igual,si,Nativa,no,Vichada
+290052-2,Peperomia ouabianae,Colombia,Peperomia ouabianae,C.DC.,C.DC.,nombre_aceptado,igual,si,Nativa,no,Magdalena
+679582-1,Peperomia purpurinervis,Brasil,Peperomia purpurinervis,C.DC.,C.DC.,nombre_aceptado,igual,si,Nativa,no,Roraima
+189830-2,Peperomia ternata,Colombia,Peperomia ternata,C.DC.,C.DC.,nombre_aceptado,igual,si,Nativa,no,
+760355-1,Perama dichotoma,Brasil,Perama dichotoma,Poepp. & Endl.,Poepp.,nombre_aceptado,autor_parcial,si,Nativa,si,Acre; Amazonas; Maranhão; Mato Grosso; Pará; Rondônia; Roraima
+760355-1,Perama dichotoma,Colombia,Perama dichotoma,Poepp.,Poepp.,nombre_aceptado,igual,si,Nativa,no,Amazonas; Caquetá; Guainía; Guaviare; Vaupés
+282532-2,Persea areolatocostae,Brasil,Persea areolatocostae,(C.K.Allen) van der Werff,(C.K.Allen) van der Werff,nombre_aceptado,igual,si,Nativa,no,Amazonas
+282532-2,Persea areolatocostae,Colombia,Persea areolatocostae,(C.K.Allen) van der Werff,(C.K.Allen) van der Werff,nombre_aceptado,igual,si,Nativa,no,Antioquia; Valle
+190643-2,Persea fastigiata,Brasil,Persea fastigiata,L.E.Kopp,L.E.Kopp,nombre_aceptado,igual,si,Nativa,no,Amazonas
+190643-2,Persea fastigiata,Colombia,Persea fastigiata,L.E.Kopp,L.E.Kopp,nombre_aceptado,igual,si,Nativa,no,Vaupés
+193026-2,Philodendron dunstervilleorum,Brasil,Philodendron dunstervilleorum,G.S.Bunting,G.S.Bunting,nombre_aceptado,igual,si,Nativa,no,Amazonas; Roraima
+193028-2,Philodendron dyscarpium,Brasil,Philodendron dyscarpium,R.E.Schult.,R.E.Schult.,nombre_aceptado,igual,si,Nativa,no,Roraima
+193028-2,Philodendron dyscarpium,Colombia,Philodendron dyscarpium,R.E.Schult.,R.E.Schult.,nombre_aceptado,igual,si,Nativa,no,Amazonas; Vaupés
+87924-1,Philodendron panduriforme,Brasil,Philodendron panduriforme,(Kunth) Kunth,(Kunth) Kunth,nombre_aceptado,igual,si,Nativa,no,Acre; Amapá; Amazonas
+87924-1,Philodendron panduriforme,Colombia,Philodendron panduriforme,(Kunth) Kunth,(Kunth) Kunth,nombre_aceptado,igual,si,Nativa,no,Amazonas; Caquetá; Putumayo; Vaupés
+193139-2,Philodendron phlebodes,Brasil,Philodendron phlebodes,G.S.Bunting,G.S.Bunting,nombre_aceptado,igual,si,Nativa,no,Amazonas
+193139-2,Philodendron phlebodes,Colombia,Philodendron phlebodes,G.S.Bunting,G.S.Bunting,nombre_aceptado,igual,si,Nativa,no,Vaupés
+193163-2,Philodendron remifolium,Colombia,Philodendron remifolium,R.E.Schult.,R.E.Schult.,nombre_aceptado,igual,si,Nativa,no,Vaupés
+87975-1,Philodendron rhodoaxis,Colombia,Philodendron rhodoaxis,G.S.Bunting,G.S.Bunting,nombre_aceptado,igual,si,Nativa,no,Chocó; Nariño; Valle
+193168-2,Philodendron roraimae,Brasil,Philodendron roraimae,K.Krause,K.Krause,nombre_aceptado,igual,si,Nativa,no,Roraima
+282674-2,Philodendron victoriae,Colombia,Philodendron victoriae,G.S.Bunting,G.S.Bunting,nombre_aceptado,igual,si,Nativa,no,Guaviare
+304862-2,Phoradendron diminutivum,Brasil,Phoradendron diminutivum,E.A. Kellogg,E.A.Kellogg,nombre_aceptado,igual,si,Nativa,no,Amazonas
+194123-2,Phoradendron longipetiolatum,Colombia,Phoradendron longipetiolatum,Urb.,Urb.,nombre_aceptado,igual,si,Nativa,no,Vaupés
+194138-2,Phoradendron mairaryense,Colombia,Phoradendron mairaryense,Ule,Ule,nombre_aceptado,igual,si,Nativa,no,Guainía; Vichada
+194156-2,Phoradendron mucronatum,Brasil,Phoradendron mucronatum,(DC.) Krug & Urb.,(DC.) Krug & Urb.,nombre_aceptado,igual,si,Nativa,no,Amazonas; Bahia; Ceará; Distrito Federal; Espírito Santo; Goiás; Maranhão; Mato Grosso; Mato Grosso do Sul; Minas Gerais; Paraná; Paraíba; Pará; Pernambuco; Rio de Janeiro; São Paulo; Tocantins
+194156-2,Phoradendron mucronatum,Colombia,Phoradendron mucronatum,(DC.) Krug & Urb.,(DC.) Krug & Urb.,nombre_aceptado,igual,si,Nativa,no,Antioquia; Atlántico; Bolívar; Cesar; Cundinamarca; La Guajira; Magdalena; Norte de Santander; Tolima
+304206-2,Phoradendron triflorum,Colombia,Phoradendron triflorum,E.A.Kellogg,E.A.Kellogg,nombre_aceptado,igual,si,Nativa,no,Valle
+1075239-2,Phoradendron trinervium,Colombia,Phoradendron trinervium,(Lam.) Griseb.,(Lam.) Griseb.,nombre_aceptado,igual,si,Nativa,no,Guainía; La Guajira; Magdalena
+195029-2,Phyllanthus subapicalis,Brasil,Phyllanthus subapicalis,Jabl.,Jabl.,nombre_aceptado,igual,si,Nativa,no,Amazonas; Roraima
+680856-1,Piper cernuum,Brasil,Piper cernuum,Vell.,Vell.,nombre_aceptado,igual,si,Nativa,si,Acre; Alagoas; Amapá; Amazonas; Bahia; Ceará; Distrito Federal; Espírito Santo; Goiás; Mato Grosso; Mato Grosso do Sul; Minas Gerais; Paraná; Pará; Pernambuco; Rio Grande do Sul; Rio de Janeiro; Rondônia; Santa Catarina; São Paulo; Tocantins
+680856-1,Piper cernuum,Colombia,Piper cernuum,Vell.,Vell.,nombre_aceptado,igual,si,Nativa,no,Antioquia; Boyacá; Caquetá; Meta; Vaupés
+197596-2,Piper circumspectantis,Brasil,Piper liesneri,Steyerm.,Steyerm.,sinonimo_wcvp,igual,si,Nativa,no,Amazonas
+681185-1,Piper diffamatum,Colombia,Piper diffamatum,Trel. & Yunck.,Trel. & Yunck.,nombre_aceptado,igual,si,Endémica,si,Antioquia; Caquetá
+681517-1,Piper glabrescens,Brasil,Piper glabrescens,(Miq.) C. DC.,(Miq.) C.DC.,nombre_aceptado,igual,si,Nativa,si,Amazonas; Roraima
+681517-1,Piper glabrescens,Colombia,Piper glabrescens,(Miq.) C.DC.,(Miq.) C.DC.,nombre_aceptado,igual,si,Nativa,no,Caquetá; Chocó; Valle
+283014-2,Piper papilliferum,Colombia,Piper papilliferum,Steyerm.,Steyerm.,nombre_aceptado,igual,si,Nativa,no,Vaupés
+682747-1,Piper phytolaccifolium,Colombia,Piper phytolaccifolium,Opiz,Opiz,nombre_aceptado,igual,si,Nativa,no,Amazonas; Antioquia; Caquetá; Casanare; Chocó; Meta; Norte de Santander; Vichada
+682784-1,Piper piscatorum,Brasil,Piper piscatorum,Trel. & Yunck.,Trel. & Yunck.,nombre_aceptado,igual,si,Nativa,no,Acre; Amazonas; Maranhão; Mato Grosso; Pará; Rondônia
+682784-1,Piper piscatorum,Colombia,Piper piscatorum,Trel. & Yunck.,Trel. & Yunck.,nombre_aceptado,igual,si,Nativa,no,Guainía; Vichada
+198838-2,Piper politii,Brasil,Piper politii,Yunck.,Yunck.,nombre_aceptado,igual,si,Nativa,no,Amazonas
+198838-2,Piper politii,Colombia,Piper politii,Yunck.,Yunck.,nombre_aceptado,igual,si,Nativa,no,Caquetá
+199557-2,Piper vitaceum,Brasil,Piper vitaceum,Yunck.,Yunck.,nombre_aceptado,igual,si,Nativa,si,Amazonas; Pará
+199557-2,Piper vitaceum,Colombia,Piper vitaceum,Yunck.,Yunck.,nombre_aceptado,igual,si,Nativa,no,Amazonas; Caquetá
+329224-2,Pitcairnia meridensis,Colombia,Pitcairnia meridensis,(Mez) Mez,(Klotzsch ex Mez) Mez,nombre_aceptado,difiere_basionimo,si,Nativa,no,Antioquia
+124075-1,Pitcairnia microcalyx,Colombia,Pitcairnia microcalyx,Baker,Baker,nombre_aceptado,igual,si,Nativa,no,Santander
+283168-2,Pitcairnia patentiflora,Brasil,Pitcairnia patentiflora,L.B.Sm.,L.B.Sm.,nombre_aceptado,igual,si,Nativa,si,Amazonas; Pará
+200577-2,Pitcairnia tuberculata,Colombia,Pitcairnia tuberculata,L.B.Sm.,L.B.Sm.,nombre_aceptado,igual,si,Nativa,no,Santander
+201713-2,Platycarpum decipiens,Brasil,Platycarpum decipiens,Woodson & Steyerm.,Woodson & Steyerm.,nombre_aceptado,igual,si,Nativa,no,Amazonas
+201713-2,Platycarpum decipiens,Colombia,Platycarpum decipiens,Woodson & Steyerm.,Woodson & Steyerm.,nombre_aceptado,igual,si,Nativa,no,Caquetá; Guainía
+201719-2,Platycarpum negrense,Brasil,Platycarpum negrense,Ducke,Ducke,nombre_aceptado,igual,si,Nativa,si,Amazonas
+760491-1,Platycarpum orinocense,Colombia,Platycarpum orinocense,Humb. & Bonpl.,Bonpl.,nombre_aceptado,autor_parcial,si,Nativa,no,Caquetá; Guainía; Vichada
+201723-2,Platycarpum schultesii,Colombia,Platycarpum schultesii,Steyerm.,Steyerm.,nombre_aceptado,igual,si,Nativa,no,Guainía; Vaupés; Vichada
+201767-2,Platymiscium pinnatum,Brasil,Platymiscium pinnatum,(Jacq.) Dugand,(Jacq.) Dugand,nombre_aceptado,igual,si,Nativa,no,Acre; Amazonas; Pará
+201767-2,Platymiscium pinnatum,Colombia,Platymiscium pinnatum,(Jacq.) Dugand,(Jacq.) Dugand,nombre_aceptado,igual,si,Nativa,no,Antioquia; Atlántico; Bolívar; Caldas; Cesar; La Guajira; Magdalena; Meta; Norte de Santander; Putumayo; Santander; Valle
+77141143-1,Pleopeltis aturensis,Brasil,Pleopeltis aturensis,(Maury) A.R.Sm.,(Maury) A.R.Sm.,nombre_aceptado,igual,si,Nativa,no,Amazonas
+77206340-1,Pleroma cryptadenum,Brasil,Pleroma cryptadenum,(Gleason) P.J.F.Guim. & Michelang.,(Gleason) P.J.F.Guim. & Michelang.,nombre_aceptado,igual,si,Nativa,no,Amazonas
+202753-2,Pleurothallis dunstervillei,Colombia,Pleurothallis dunstervillei,Foldats,Foldats,nombre_aceptado,igual,si,Nativa,no,Nariño
+202875-2,Pleurothallis gracilipedunculata,Colombia,Pleurothallis gracilipedunculata,Foldats,Foldats,nombre_aceptado,igual,si,Nativa,no,Norte de Santander
+203071-2,Pleurothallis lilijae,Colombia,Pleurothallis lilijae,Foldats,Foldats,nombre_aceptado,igual,si,Nativa,no,Putumayo
+203520-2,Pleurothallis sanluisii,Colombia,Pleurothallis sanluisii,Foldats,Foldats,nombre_aceptado,igual,si,Nativa,no,
+418137-1,Poa subspicata,Colombia,Poa subspicata,(J.Presl) Kunth,(J.Presl) Kunth,nombre_aceptado,igual,si,Nativa,no,Boyacá; Caldas; Cundinamarca; Meta; Santander
+204605-2,Podocarpus roraimae,Brasil,Podocarpus roraimae,Pilg.,Pilg.,nombre_aceptado,igual,si,Nativa,no,Amazonas; Roraima
+607313-1,Poecilandra retusa,Brasil,Poecilandra retusa,Tul.,Tul.,nombre_aceptado,igual,si,Nativa,si,Amazonas; Roraima
+607313-1,Poecilandra retusa,Colombia,Poecilandra retusa,Tul.,Tul.,nombre_aceptado,igual,si,Nativa,no,Guainía; Vaupés
+204802-2,Pogonopus speciosus,Colombia,Pogonopus speciosus,(Jacq.) K.Schum.,(Jacq.) K.Schum.,nombre_aceptado,igual,si,Endémica,si,Cesar; Magdalena
+17207890-1,Polystichum orbiculatum,Colombia,Polystichum orbiculatum,(Desv.) J.Rémy & Fée,(Desv.) Gay,nombre_aceptado,autor_parcial,si,Nativa,no,Antioquia; Arauca; Boyacá; Caldas; Cauca; Cesar; Cundinamarca; Magdalena; Meta; Nariño; Norte de Santander; Risaralda; Santander; Tolima; Valle
+208072-2,Polystichum stuebelii,Colombia,Polystichum stuebelii,Hieron.,Hieron.,nombre_aceptado,igual,si,Nativa,no,Boyacá; Huila; Nariño; Risaralda; Valle
+283633-2,Portulaca pygmaea,Colombia,Portulaca pygmaea,Steyerm.,Steyerm.,nombre_aceptado,igual,si,Nativa,no,Vichada
+208735-2,Posoqueria williamsii,Colombia,Posoqueria williamsii,Steyerm.,Steyerm.,nombre_aceptado,igual,si,Nativa,no,Guainía
+941283-1,Pouteria arcuata,Colombia,Pouteria arcuata,T.D.Penn.,T.D.Penn.,nombre_aceptado,igual,si,Nativa,no,Amazonas; Caquetá; Guainía; Vaupés
+941282-1,Pouteria pimichinensis,Colombia,Pouteria pimichinensis,T.D.Penn.,T.D.Penn.,nombre_aceptado,igual,si,Nativa,no,Guainía
+1074522-2,Prescottia stachyodes,Brasil,Prescottia stachyodes,(Sw.) Lindl.,(Sw.) Lindl.,nombre_aceptado,igual,si,Nativa,no,Alagoas; Amazonas; Bahia; Ceará; Distrito Federal; Espírito Santo; Goiás; Minas Gerais; Paraná; Paraíba; Pará; Pernambuco; Rio Grande do Sul; Rio de Janeiro; Santa Catarina; São Paulo
+1074522-2,Prescottia stachyodes,Colombia,Prescottia stachyodes,(Sw.) Lindl.,(Sw.) Lindl.,nombre_aceptado,igual,si,Nativa,no,Antioquia; Caquetá; Cauca; Cundinamarca; Guainía; Huila; Magdalena; Meta; Nariño; Norte de Santander; Santander; Valle
+211200-2,Pseudobaccharis densa,Brasil,Baccharis densa,(N.E.Br.) V.M.Badillo,(N.E.Br.) V.M.Badillo,sinonimo_wcvp,igual,si,Nativa,no,Roraima
+211986-2,Psiguria racemosa,Colombia,Psiguria racemosa,C.Jeffrey,C.Jeffrey,nombre_aceptado,igual,si,Nativa,no,Boyacá; Cundinamarca
+60473461-2,Psychotria guianensis,Brasil,Psychotria guianensis,(Aubl.) Clos,(Aubl.) Clos,nombre_aceptado,igual,si,Nativa,no,Acre; Amapá; Amazonas; Mato Grosso; Pará
+60473461-2,Psychotria guianensis,Colombia,Psychotria ernestii,K.Krause,K.Krause,sinonimo_wcvp,igual,si,Nativa,no,Amazonas; Putumayo
+214224-2,Pterozonium scopulinum,Brasil,Pterozonium scopulinum,Lellinger,Lellinger,nombre_aceptado,igual,si,Nativa,no,Amazonas
+124438-1,Puya floccosa,Brasil,Puya floccosa,(Linden) É.Morren ex Mez,(Linden) É.Morren ex Mez,nombre_aceptado,igual,si,Nativa,no,Roraima
+124438-1,Puya floccosa,Colombia,Puya floccosa,(Linden) Mez,(Linden) É.Morren ex Mez,nombre_aceptado,autor_parcial,si,Nativa,no,Boyacá; Caquetá; Cauca; Cundinamarca; Guaviare; Huila; Meta; Norte de Santander; Santander; Tolima
+214709-2,Puya venezuelana,Colombia,Puya venezuelana,L.B.Sm.,L.B.Sm.,nombre_aceptado,igual,si,Nativa,no,Arauca; Cesar; Norte de Santander
+970617-1,Racinaea steyermarkii,Colombia,Racinaea steyermarkii,(L.B.Sm.) M.A.Spencer & L.B.Sm.,(L.B.Sm.) M.A.Spencer & L.B.Sm.,nombre_aceptado,igual,si,Nativa,no,Antioquia
+217946-2,Rauvolfia steyermarkii,Colombia,Rauvolfia steyermarkii,Woodson,Woodson,nombre_aceptado,igual,si,Nativa,no,Antioquia; Quindío; Risaralda
+764559-1,Remijia densiflora,Brasil,Remijia densiflora,Benth.,Benth.,nombre_aceptado,igual,si,Nativa,si,Amazonas
+218562-2,Remijia maguirei,Brasil,Remijia maguirei,Steyerm.,Steyerm.,nombre_aceptado,igual,si,Nativa,no,Amazonas
+218568-2,Remijia roraimae,Brasil,Remijia roraimae,(Benth.) K.Schum.,(Benth.) K.Schum.,nombre_aceptado,igual,si,Nativa,no,Amazonas
+218568-2,Remijia roraimae,Colombia,Remijia roraimae,(Benth.) K.Schum.,(Benth.) K.Schum.,nombre_aceptado,igual,si,Nativa,no,Amazonas; Meta; Vaupés
+218686-2,Resia ichthyoides,Colombia,Resia ichthyoides,Leeuwenb.,Leeuwenb.,nombre_aceptado,igual,si,Nativa,no,Antioquia; Cundinamarca; Putumayo; Santander
+218693-2,Restrepia aristulifera,Colombia,Restrepia aristulifera,Garay & Dunst.,Garay & Dunst.,nombre_aceptado,igual,si,Nativa,no,Norte de Santander
+764627-1,Retiniphyllum pauciflorum,Colombia,Retiniphyllum pauciflorum,K.Krause,Kunth ex K.Krause,nombre_aceptado,autor_parcial,si,Nativa,no,Guainía
+219944-2,Rhynchanthera apurensis,Colombia,Rhynchanthera apurensis,Wurdack,Wurdack,nombre_aceptado,igual,si,Nativa,no,Arauca; Vichada
+220338-2,Rhynchospora elegantula,Brasil,Rhynchospora elegantula,Maury,Maury,nombre_aceptado,igual,si,Nativa,no,Amazonas; Pernambuco
+220338-2,Rhynchospora elegantula,Colombia,Rhynchospora elegantula,Maury,Maury,nombre_aceptado,igual,si,Nativa,no,Guainía; Guaviare; Vichada
+77346055-1,Rhynchospora hollowellii,Brasil,Rhynchospora capillifolia,W.W. Thomas,W.W.Thomas,sinonimo_wcvp,igual,si,Nativa,no,
+994056-1,Rhynchospora imeriensis,Colombia,Rhynchospora imeriensis,(Kük.) W.W.Thomas,(Kük.) W.W.Thomas,nombre_aceptado,igual,si,Nativa,no,Chocó
+220622-2,Rhynchospora roraimae,Brasil,Rhynchospora roraimae,Kük.,Kük.,nombre_aceptado,igual,si,Nativa,no,Amazonas; Roraima
+284406-2,Rondonanthus duidae,Brasil,Rondonanthus duidae,(Gleason) Hensold & Giul.,(Gleason) Hensold & Giul.,nombre_aceptado,igual,si,Nativa,no,Amazonas
+77096427-1,Roraimaea coccinea,Brasil,Roraimaea coccinea,(Steyerm. ex Struwe et al.) Struwe et al.,"(Steyerm. ex Struwe, S.Nilsson & V.A.Albert) Struwe, S.Nilsson & V.A.Albert",nombre_aceptado,autor_parcial,si,Nativa,no,Amazonas
+222508-2,Rosenbergiodendron formosum,Colombia,Rosenbergiodendron formosum,(Jacq.) Fagerl.,(Jacq.) Fagerl.,nombre_aceptado,igual,si,Nativa,no,Antioquia; Atlántico; Bolívar; Chocó; Cundinamarca; La Guajira; Magdalena; Sucre
+223889-2,Rudgea graciliflora,Brasil,Rudgea graciliflora,Standl.,Standl.,nombre_aceptado,igual,si,Nativa,no,Acre; Amazonas; Pará; Rondônia
+223896-2,Rudgea hostmanniana,Brasil,Rudgea hostmanniana,Benth.,Benth.,nombre_aceptado,igual,si,Nativa,no,Amapá; Amazonas; Pará; Roraima
+223896-2,Rudgea hostmanniana,Colombia,Rudgea hostmanniana,Benth.,Benth.,nombre_aceptado,igual,si,Nativa,no,Amazonas; Cesar; Meta; Vichada
+77149707-1,Rudgea sanmartensis,Colombia,Psychotria sanmartensis,Rusby,Rusby,sinonimo_wcvp,igual,si,Endémica,si,Caquetá; Cundinamarca; Huila; Magdalena; Quindío; Risaralda; Santander
+60478447-2,Ruehssia sprucei,Brasil,Ruehssia sprucei,(W.Rothe) F.Esp.Santo & Rapini,(W.Rothe) F.Esp.Santo & Rapini,nombre_aceptado,igual,si,Nativa,no,Amazonas
+54303-1,Ruellia menthoides,Brasil,Ruellia menthoides,(Nees) Hiern,(Nees) Hiern,nombre_aceptado,igual,si,Nativa,no,Acre; Amazonas; Maranhão; Mato Grosso; Minas Gerais; Pará; Pernambuco; Rondônia; São Paulo
+224370-2,Ruizterania obtusata,Brasil,Ruizterania obtusata,(Briq.) Marc.-Berti,(Briq.) Marc.-Berti,nombre_aceptado,igual,si,Nativa,no,Amazonas
+224370-2,Ruizterania obtusata,Colombia,Ruizterania obtusata,(Briq.) Marc.-Berti,(Briq.) Marc.-Berti,nombre_aceptado,igual,si,Nativa,no,Guainía
+112045-1,Ryania dentata,Colombia,Ryania dentata,(Kunth) Miq.,Miq.,nombre_aceptado,difiere_basionimo,si,Nativa,no,Boyacá; Meta; Vichada
+30071648-2,Sabicea glabrescens,Brasil,Sabicea glabrescens,Benth.,Benth.,nombre_aceptado,igual,si,Nativa,no,Acre; Mato Grosso; Mato Grosso do Sul; Pará; Rondônia
+30213206-2,Sabicea velutina,Brasil,Sabicea velutina,Benth.,Benth.,nombre_aceptado,igual,si,Nativa,no,Amazonas; Roraima
+303493-2,Sarcoglottis stergiosii,Colombia,Sarcoglottis stergiosii,Carnevali & I.Ramírez,Carnevali & I.Ramírez,nombre_aceptado,igual,si,Nativa,no,Amazonas; Guainía; Vaupés
+228219-2,Sauvagesia erioclada,Colombia,Sauvagesia erioclada,Maguire & K.D.Phelps,Maguire & K.D.Phelps,nombre_aceptado,igual,si,Nativa,no,Caquetá
+228226-2,Sauvagesia imthurniana,Brasil,Sauvagesia imthurniana,(Oliv.) Dwyer,(Oliv.) Dwyer,nombre_aceptado,igual,si,Nativa,no,Roraima
+867459-1,Sauvagesia linearifolia,Brasil,Sauvagesia linearifolia,A.St.-Hil.,A.St.-Hil.,nombre_aceptado,igual,si,Nativa,no,Bahia; Distrito Federal; Goiás; Mato Grosso; Minas Gerais; São Paulo; Tocantins
+867459-1,Sauvagesia linearifolia,Colombia,Sauvagesia linearifolia,A.St.-Hil.,A.St.-Hil.,nombre_aceptado,igual,si,Nativa,no,Vichada
+228702-2,Saxofridericia petiolata,Colombia,Saxofridericia petiolata,Maguire,Maguire,nombre_aceptado,igual,si,Nativa,no,Guainía
+284720-2,Schoenobiblus amazonica,Colombia,Schoenobiblus amazonicus,Steyerm.,,sinonimo_wcvp,sin_autor,si,Nativa,no,Amazonas; Caquetá; Putumayo
+284727-2,Schoepfia clarkii,Brasil,Schoepfia clarkii,Steyerm.,Steyerm.,nombre_aceptado,igual,si,Nativa,no,Amazonas
+229942-2,Schradera andina,Colombia,Schradera andina,Steyerm.,Steyerm.,nombre_aceptado,igual,si,Nativa,no,Antioquia; Chocó; Putumayo; Valle
+77210451-1,Sciodaphyllum asymmetricum,Brasil,Sciodaphyllum asymmetricum,"(Frodin) Lowry, G.M. Plunkett & M.M. Mora","(Frodin) Lowry, G.M.Plunkett & M.M.Mora",nombre_aceptado,igual,si,Nativa,si,
+77210479-1,Sciodaphyllum concolor,Brasil,Sciodaphyllum concolor,"(Frodin) Lowry, G.M. Plunkett & M.M. Mora","(Frodin) Lowry, G.M.Plunkett & M.M.Mora",nombre_aceptado,igual,si,Nativa,si,
+92517-1,Sciodaphyllum karstenianum,Colombia,Schefflera karsteniana,(Marchal) Harms,(Marchal) Harms,sinonimo_wcvp,igual,si,Nativa,no,Cundinamarca; Risaralda; Santander
+313587-2,Scleria amazonica,Brasil,Scleria amazonica,"Camelb., M.T. Srong & Goetgh.","Camelb., M.T.Strong & Goetgh.",nombre_aceptado,misma_persona,si,Nativa,no,Amazonas; Pará; Roraima
+230625-2,Scleria camaratensis,Colombia,Scleria camaratensis,Core,Core,nombre_aceptado,igual,si,Nativa,no,Putumayo
+329991-2,Scleria latifolia,Brasil,Scleria latifolia,Sw.,Sw.,nombre_aceptado,igual,si,Nativa,no,Acre; Alagoas; Amazonas; Bahia; Ceará; Distrito Federal; Espírito Santo; Goiás; Maranhão; Mato Grosso; Mato Grosso do Sul; Minas Gerais; Paraná; Paraíba; Pará; Pernambuco; Piauí; Rio Grande do Norte; Rio Grande do Sul; Rio de Janeiro; Roraima; Santa Catarina; Sergipe; São Paulo; Tocantins
+329991-2,Scleria latifolia,Colombia,Scleria latifolia,Sw.,Sw.,nombre_aceptado,igual,si,Nativa,no,Antioquia; Magdalena; Meta; Norte de Santander; Putumayo; Vichada
+30226649-2,Selaginella flabellata,Colombia,Selaginella flabellata,(L.) Spring,(L.) Spring,nombre_aceptado,igual,si,Nativa,no,Amazonas; Antioquia; Caquetá; Chocó; Valle
+284854-2,Selaginella sobolifera,Colombia,Selaginella sobolifera,A.R.Sm.,A.R.Sm.,nombre_aceptado,igual,si,Nativa,no,Boyacá; Casanare; Cundinamarca; Meta
+232339-2,Selaginella vernicosa,Brasil,Selaginella vernicosa,Baker,Baker,nombre_aceptado,igual,si,Nativa,no,Roraima
+814098-1,Simaba guianensis,Brasil,Simaba guianensis,Aubl.,Aubl.,nombre_aceptado,igual,si,Nativa,no,Amapá; Amazonas; Bahia; Maranhão; Pará; Piauí; Roraima; Tocantins
+814098-1,Simaba guianensis,Colombia,Simaba guianensis,Aubl.,Aubl.,nombre_aceptado,igual,si,Nativa,no,Amazonas; Caquetá; Putumayo; Vaupés
+237308-2,Siphanthera cowanii,Colombia,Siphanthera cowanii,Wurdack,Wurdack,nombre_aceptado,igual,si,Nativa,no,Guainía; Meta; Vichada
+237396-2,Sloanea crassifolia,Brasil,Sloanea crassifolia,Earle Sm.,Earle Sm.,nombre_aceptado,igual,si,Nativa,no,Roraima
+285149-2,Sloanea davidsei,Brasil,Sloanea davidsei,Steyerm.,Steyerm.,nombre_aceptado,igual,si,Nativa,no,Amazonas; Roraima
+285149-2,Sloanea davidsei,Colombia,Sloanea davidsei,Steyerm.,Steyerm.,nombre_aceptado,igual,si,Nativa,no,Guainía
+835141-1,Sloanea floribunda,Brasil,Sloanea floribunda,Spruce ex Benth.,Spruce ex Benth.,nombre_aceptado,igual,si,Nativa,no,Amazonas; Maranhão; Mato Grosso; Pará
+835141-1,Sloanea floribunda,Colombia,Sloanea floribunda,Benth.,Spruce ex Benth.,nombre_aceptado,autor_parcial,si,Nativa,no,Amazonas; Guainía; Meta; Vaupés
+835145-1,Sloanea guianensis,Brasil,Sloanea guianensis,(Aubl.) Benth.,(Aubl.) Benth.,nombre_aceptado,igual,si,Nativa,no,Acre; Alagoas; Amapá; Amazonas; Bahia; Distrito Federal; Espírito Santo; Goiás; Maranhão; Mato Grosso; Mato Grosso do Sul; Minas Gerais; Paraná; Paraíba; Pará; Pernambuco; Rio Grande do Sul; Rio de Janeiro; Rondônia; Roraima; Santa Catarina; Sergipe; São Paulo; Tocantins
+835145-1,Sloanea guianensis,Colombia,Sloanea guianensis,(Aubl.) Benth.,(Aubl.) Benth.,nombre_aceptado,igual,si,Nativa,no,Amazonas; Antioquia; Chocó; Córdoba; Meta; Valle; Vichada
+835145-1,Sloanea guianensis,Colombia,Sloanea stipitata,Benth.,Spruce ex Benth.,sinonimo_wcvp,autor_parcial,si,Nativa,no,Antioquia; Meta
+835157-1,Sloanea macrophylla,Brasil,Sloanea macrophylla,Benth. ex Turcz.,Benth. ex Turcz.,nombre_aceptado,igual,si,Nativa,no,Acre; Amazonas; Pará
+835157-1,Sloanea macrophylla,Colombia,Sloanea macrophylla,Turcz.,Benth. ex Turcz.,nombre_aceptado,autor_parcial,si,Nativa,no,Cundinamarca; Valle
+285153-2,Sloanea parvifructa,Colombia,Sloanea parvifructa,Steyerm.,Steyerm.,nombre_aceptado,igual,si,Nativa,no,Antioquia
+285157-2,Sloanea subpsilocarpa,Colombia,Sloanea subpsilocarpa,Steyerm.,Steyerm.,nombre_aceptado,igual,si,Nativa,no,Vaupés
+835194-1,Sloanea synandra,Brasil,Sloanea synandra,Spruce ex Benth.,Spruce ex Benth.,nombre_aceptado,igual,si,Nativa,no,Acre; Amapá; Amazonas; Roraima
+835194-1,Sloanea synandra,Colombia,Sloanea synandra,Benth.,Spruce ex Benth.,nombre_aceptado,autor_parcial,si,Nativa,no,Amazonas
+285158-2,Sloanea wurdackii,Brasil,Sloanea wurdackii,Steyerm.,Steyerm.,nombre_aceptado,igual,si,Nativa,no,Amazonas
+285158-2,Sloanea wurdackii,Colombia,Sloanea wurdackii,Steyerm.,Steyerm.,nombre_aceptado,igual,si,Nativa,no,Vaupés
+541647-1,Smilax mollis,Colombia,Smilax mollis,Willd.,Humb. & Bonpl. ex Willd.,nombre_aceptado,autor_parcial,si,Nativa,no,Antioquia; Bolívar; Caldas; Chocó; Cundinamarca; Norte de Santander; Risaralda; Valle
+541857-1,Smilax solanifolia,Colombia,Smilax pittieriana,Steyerm.,Steyerm.,sinonimo_wcvp,igual,si,Nativa,no,Amazonas; Caquetá; Guainía; Vaupés
+819030-1,Solanum distichophyllum,Brasil,Solanum distichophyllum,Sendtn.,Sendtn.,nombre_aceptado,igual,si,Nativa,no,Acre; Amapá; Amazonas; Mato Grosso; Pará; Rondônia; Roraima
+88983-1,Spathiphyllum lanceifolium,Colombia,Spathiphyllum lanceifolium,(Jacq.) Schott,(Jacq.) Schott,nombre_aceptado,igual,si,Nativa,no,Antioquia; Caldas; Cundinamarca; Santander; Tolima
+993653-1,Spermacoce intricata,Colombia,Spermacoce intricata,(Steyerm.) Govaerts,(Steyerm.) Govaerts,nombre_aceptado,igual,si,Endémica,si,Vichada
+993656-1,Spermacoce jangouxii,Colombia,Spermacoce jangouxii,(Steyerm.) Govaerts,(Steyerm.) Govaerts,nombre_aceptado,igual,si,Nativa,no,Vichada
+858679-1,Sphyrospermum buxifolium,Brasil,Sphyrospermum cordifolium,Benth.,Benth.,sinonimo_wcvp,igual,si,Nativa,no,Amazonas; Roraima
+858679-1,Sphyrospermum buxifolium,Brasil,Sphyrospermum klotzschianum,(Mansf.) A.C.Sm.,(Mansf.) A.C.Sm.,sinonimo_wcvp,igual,si,Nativa,no,Roraima
+858679-1,Sphyrospermum buxifolium,Brasil,Sphyrospermum buxifolium,Poepp. & Endl.,Poepp. & Endl.,nombre_aceptado,igual,si,Nativa,no,Amazonas; Roraima
+858679-1,Sphyrospermum buxifolium,Colombia,Sphyrospermum buxifolium,Poepp. & Endl.,Poepp. & Endl.,nombre_aceptado,igual,si,Nativa,no,Antioquia; Boyacá; Caldas; Caquetá; Cauca; Chocó; Cundinamarca; Huila; Magdalena; Nariño; Norte de Santander; Putumayo; Quindío; Risaralda; Santander; Tolima; Valle
+858679-1,Sphyrospermum buxifolium,Colombia,Sphyrospermum cordifolium,Benth.,Benth.,sinonimo_wcvp,igual,si,Nativa,no,Antioquia; Boyacá; Caldas; Caquetá; Cauca; Chocó; Cundinamarca; Huila; Magdalena; Meta; Norte de Santander; Putumayo; Quindío; Risaralda; Santander; Valle
+243661-2,Stegolepis neblinensis,Brasil,Stegolepis neblinensis,Maguire,Maguire,nombre_aceptado,igual,si,Nativa,no,Amazonas
+322931-2,Stelis aprica,Brasil,Stelis aprica,Lindl.,Lindl.,nombre_aceptado,igual,si,Nativa,no,Amazonas; Bahia; Espírito Santo; Minas Gerais; Paraná; Rio Grande do Sul; Rio de Janeiro; Santa Catarina; São Paulo
+322931-2,Stelis aprica,Colombia,Stelis aprica,Lindl.,Lindl.,nombre_aceptado,igual,si,Nativa,no,Antioquia; Quindío; Valle
+243763-2,Stelis atra,Colombia,Stelis atra,Lindl.,Lindl.,nombre_aceptado,igual,si,Nativa,no,Quindío
+243890-2,Stelis grossilabris,Colombia,Stelis grossilabris,Rchb.f.,Rchb.f.,nombre_aceptado,igual,si,Nativa,no,Antioquia
+243925-2,Stelis latisepala,Colombia,Stelis latisepala,C.Schweinf.,C.Schweinf.,nombre_aceptado,igual,si,Nativa,no,
+658954-1,Stelis maxima,Brasil,Stelis maxima,Lindl.,Lindl.,nombre_aceptado,igual,si,Nativa,no,
+658954-1,Stelis maxima,Colombia,Stelis maxima,Lindl.,Lindl.,nombre_aceptado,igual,si,Nativa,no,Nariño
+243964-2,Stelis muscosa,Colombia,Stelis muscosa,Lindl.,Lindl.,nombre_aceptado,igual,si,Nativa,no,Antioquia
+77188117-1,Stelis pittieri,Colombia,Stelis pittieri,Knuth,(Schltr.) Rojas-Alv. & Karremans,nombre_aceptado,autor_distinto,no,Nativa,no,Antioquia; Cauca; Cundinamarca; Magdalena
+77098493-1,Stenostephanus macrochilus,Colombia,Stenostephanus macrochilus,(Lindau) J.R.I.Wood,(Lindau) J.R.I.Wood,nombre_aceptado,igual,si,Nativa,no,Cesar; Magdalena
+245192-2,Sterigmapetalum guianense,Colombia,Sterigmapetalum guianense,Steyerm.,Steyerm.,nombre_aceptado,igual,si,Nativa,no,Amazonas; Caquetá; Guainía
+1183703-2,Steyerbromelia neblinae,Brasil,Steyerbromelia plowmanii,"(L.B.Sm., Steyerm. & H.Rob.) H.Rob. & D.Taylor","(L.B.Sm., Steyerm. & H.Rob.) H.Rob. & D.C.Taylor",sinonimo_wcvp,misma_persona,si,Nativa,no,Amazonas
+245834-2,Stigmatopteris nephrodioides,Colombia,Stigmatopteris nephrodioides,C.Chr.,C.Chr.,nombre_aceptado,igual,si,Nativa,no,Antioquia
+247472-2,Stylogyne nigricans,Brasil,Stylogyne nigricans,(A.DC.) Mez,(A.DC.) Mez,nombre_aceptado,igual,si,Nativa,no,Amazonas
+247472-2,Stylogyne nigricans,Colombia,Stylogyne nigricans,(A.DC.) Mez,(A.DC.) Mez,nombre_aceptado,igual,si,Nativa,no,Amazonas; Vaupés
+246607-2,Swartzia caudata,Brasil,Swartzia caudata,R.S.Cowan,R.S.Cowan,nombre_aceptado,igual,si,Nativa,no,Amazonas
+246607-2,Swartzia caudata,Colombia,Swartzia caudata,Cowan,R.S.Cowan,nombre_aceptado,misma_persona,si,Nativa,no,Meta
+246619-2,Swartzia cupavenensis,Colombia,Swartzia cupavenensis,Cowan,R.S.Cowan,nombre_aceptado,misma_persona,si,Nativa,no,Guainía
+519892-1,Swartzia floribunda,Colombia,Swartzia floribunda,Benth.,Spruce ex Benth.,nombre_aceptado,autor_parcial,si,Nativa,no,Guainía; Vaupés
+246729-2,Swartzia panacoco,Brasil,Swartzia panacoco,(Aubl.) R.S.Cowan,(Aubl.) R.S.Cowan,nombre_aceptado,igual,si,Nativa,no,Amapá; Amazonas; Pará
+246750-2,Swartzia pittieri,Colombia,Swartzia pittieri,Schery,Schery,nombre_aceptado,igual,si,Nativa,no,Meta; Vichada
+247013-2,Symbolanthus vasculosus,Colombia,Symbolanthus vasculosus,(Griseb.) Gilg,(Griseb.) Gilg,nombre_aceptado,igual,si,Nativa,no,Boyacá; Caquetá; Cauca; Cundinamarca; Huila; Meta; Norte de Santander; Valle
+247974-2,Symplocos neblinae,Brasil,Symplocos neblinae,Maguire & Steyerm.,Maguire & Steyerm.,nombre_aceptado,igual,si,Nativa,no,Amazonas
+248385-2,Syngonanthus tenuis,Brasil,Syngonanthus tenuis,(Kunth) Ruhland,(Kunth) Ruhland,nombre_aceptado,igual,si,Nativa,no,Amapá; Amazonas; Mato Grosso; Pará; Roraima; Tocantins
+248385-2,Syngonanthus tenuis,Colombia,Syngonanthus tenuis,(Kunth) Ruhland,(Kunth) Ruhland,nombre_aceptado,igual,si,Nativa,no,Vaupés; Vichada
+520138-1,Tachigali paniculata,Brasil,Tachigali paniculata,Aubl.,Aubl.,nombre_aceptado,igual,si,Nativa,no,Acre; Amapá; Amazonas; Maranhão; Mato Grosso; Minas Gerais; Pará; Rondônia; Roraima
+520138-1,Tachigali paniculata,Colombia,Tachigali paniculata,Aubl.,Aubl.,nombre_aceptado,igual,si,Nativa,no,Amazonas
+520138-1,Tachigali paniculata,Colombia,Tachigali rusbyi,Harms,Harms,sinonimo_wcvp,igual,si,Nativa,no,Amazonas; Vaupés
+314025-2,Talisia chartacea,Brasil,Talisia chartacea,Acev.-Rodr.,Acev.-Rodr.,nombre_aceptado,igual,si,Nativa,no,Amazonas
+249382-2,Tapeinostemon longiflorus,Brasil,Tapeinostemon longiflorum,Maguire & Steyerm.,,sinonimo_wcvp,sin_autor,si,Nativa,no,Amazonas
+77145930-1,Tassadia guanchezii,Brasil,Tassadia guanchezii,Liede & Meve,(Morillo) Liede & Meve,nombre_aceptado,difiere_basionimo,si,Nativa,si,Amazonas; Roraima
+77145930-1,Tassadia guanchezii,Colombia,Metastelma guanchezii,(Morillo) Liede & Meve,(Morillo) Liede & Meve,sinonimo_wcvp,igual,si,Nativa,no,Guainía
+946456-1,Tassadia kamaensis,Colombia,Tassadia kamaensis,(Morillo) Morillo,(Morillo) Morillo,nombre_aceptado,igual,si,Nativa,no,Caquetá; Chocó; Valle
+77143085-1,Tassadia stricta,Colombia,Metastelma strictum,Gleason & Moldenke,Gleason & Moldenke,sinonimo_wcvp,igual,si,Nativa,no,Vaupés
+249668-2,Tateanthus duidae,Brasil,Tateanthus duidae,Gleason,Gleason,nombre_aceptado,igual,si,Nativa,no,Amazonas
+250590-2,Terminalia yapacana,Colombia,Terminalia yapacana,Maguire,Maguire,nombre_aceptado,igual,si,Nativa,no,Guainía
+250651-2,Ternstroemia pungens,Brasil,Ternstroemia pungens,Gleason,Gleason,nombre_aceptado,igual,si,Nativa,no,Roraima
+250651-2,Ternstroemia pungens,Colombia,Ternstroemia pungens,Gleason,Gleason,nombre_aceptado,igual,si,Nativa,no,Caquetá; Guainía
+829675-1,Ternstroemia verticillata,Colombia,Ternstroemia verticillata,Wawra,Klotzsch ex Wawra,nombre_aceptado,autor_parcial,si,Nativa,no,Amazonas; Caquetá
+251407-2,Thelypteris leprieurii,Brasil,Steiropteris leprieurii,(Hook.) Pic.Serm.,(Hook.) Pic.Serm.,sinonimo_wcvp,igual,si,Nativa,no,Acre; Amapá; Amazonas; Bahia; Distrito Federal; Espírito Santo; Goiás; Mato Grosso; Mato Grosso do Sul; Minas Gerais; Paraná; Pará; Pernambuco; Roraima; São Paulo
+251407-2,Thelypteris leprieurii,Colombia,Thelypteris leprieurii,(Hook.) R.M.Tryon,(Hook.) R.M.Tryon,nombre_aceptado,igual,si,Nativa,no,Antioquia; Cauca; Chocó; Cundinamarca; Huila; Meta; Putumayo; Valle
+252226-2,Thelypteris pachyrhachis,Brasil,Amauropelta pachyrhachis,(Kunze ex Mett.) Salino & T.E.Almeida,(Kunze ex Mett.) O.Alvarez,sinonimo_wcvp,autor_parcial,si,Nativa,no,Distrito Federal; Espírito Santo; Goiás; Minas Gerais; Paraná; Rio Grande do Sul; Rio de Janeiro; Santa Catarina; São Paulo
+252226-2,Thelypteris pachyrhachis,Colombia,Thelypteris pachyrhachis,Fée,(Kunze ex Mett.) Ching,nombre_aceptado,autor_distinto,no,Nativa,no,Boyacá; Cundinamarca; Magdalena; Meta; Nariño; Santander; Tolima; Valle
+288368-2,Thelypteris prolatipedis,Colombia,Thelypteris prolatipedis,Lellinger,Lellinger,nombre_aceptado,igual,si,Nativa,no,Antioquia
+253093-2,Tibouchina fraterna,Brasil,Tibouchina fraterna,N.E.Br.,N.E.Br.,nombre_aceptado,igual,si,Nativa,no,Roraima
+124997-1,Tillandsia compacta,Colombia,Tillandsia compacta,Griseb.,Griseb.,nombre_aceptado,igual,si,Nativa,no,Antioquia; Boyacá; Caldas; Cauca; Cundinamarca; Huila; Nariño; Norte de Santander; Putumayo; Quindío; Risaralda; Santander; Tolima; Valle
+254385-2,Tillandsia turneri,Brasil,Tillandsia turneri,Baker,Baker,nombre_aceptado,igual,si,Nativa,no,Acre; Amazonas
+254385-2,Tillandsia turneri,Colombia,Tillandsia turneri,Baker,Baker,nombre_aceptado,igual,si,Nativa,no,Boyacá; Cundinamarca; Norte de Santander; Santander
+254983-2,Tocoyena orinocensis,Colombia,Tocoyena orinocensis,Standl. & Steyerm.,Standl. & Steyerm.,nombre_aceptado,igual,si,Nativa,no,Guainía
+77088580-1,Tournefortiopsis crispiflora,Colombia,Guettarda crispiflora,Vahl,Vahl,sinonimo_wcvp,igual,si,Nativa,no,Antioquia; Caldas; Caquetá; Cauca; Cesar; Chocó; Cundinamarca; Magdalena; Meta; Nariño; Putumayo; Quindío; Risaralda; Santander; Tolima; Valle
+429355-1,Tovomita gracilipes,Brasil,Tovomita gracilipes,Planch. & Triana,Planch. & Triana,nombre_aceptado,igual,si,Nativa,no,Amapá; Amazonas; Pará
+429368-1,Tovomita laurina,Brasil,Tovomita laurina,Planch. & Triana,Planch. & Triana,nombre_aceptado,igual,si,Nativa,no,Amazonas; Mato Grosso; Rondônia
+429368-1,Tovomita laurina,Colombia,Tovomita laurina,Planch. & Triana,Planch. & Triana,nombre_aceptado,igual,si,Nativa,no,Amazonas; Caquetá; Vaupés
+257599-2,Trichosalpinx orbicularis,Brasil,Trichosalpinx orbicularis,(Lindl.) Luer,(Lindl.) Luer,nombre_aceptado,igual,si,Nativa,no,Amapá; Amazonas; Pará
+257599-2,Trichosalpinx orbicularis,Colombia,Trichosalpinx orbicularis,(Lindl.) Luer,(Lindl.) Luer,nombre_aceptado,igual,si,Nativa,no,Antioquia; Caquetá; Chocó; Putumayo; Risaralda; Valle; Vaupés
+30350551-2,Triplaris caracasana,Colombia,Triplaris caracasana,Cham.,Cham.,nombre_aceptado,igual,si,Nativa,no,Magdalena
+286486-2,Turnera huberi,Brasil,Turnera huberi,Arbo,Arbo,nombre_aceptado,igual,si,Nativa,no,Amazonas
+286486-2,Turnera huberi,Colombia,Turnera huberi,Arbo,Arbo,nombre_aceptado,igual,si,Nativa,no,Vichada
+286488-2,Turnera paruana,Colombia,Turnera paruana,Arbo,Arbo,nombre_aceptado,igual,si,Nativa,no,Santander
+259232-2,Tyleria spectabilis,Brasil,Tyleria spectabilis,Maguire,Maguire & Wurdack,nombre_aceptado,autor_parcial,si,Nativa,no,Amazonas
+259233-2,Tyleria tremuloidea,Brasil,Tyleria tremuloidea,Maguire & Wurdack,Maguire & Wurdack,nombre_aceptado,igual,si,Nativa,no,Amazonas
+859096-1,Vaccinium puberulum,Brasil,Vaccinium puberulum,Klotzsch ex Meisn.,Klotzsch ex Meisn.,nombre_aceptado,igual,si,Nativa,no,Amazonas; Roraima
+262640-2,Varronia curassavica,Brasil,Varronia curassavica,Jacq.,Jacq.,nombre_aceptado,igual,si,Nativa,no,Alagoas; Amapá; Amazonas; Bahia; Ceará; Espírito Santo; Goiás; Maranhão; Mato Grosso; Mato Grosso do Sul; Minas Gerais; Paraná; Paraíba; Pará; Pernambuco; Piauí; Rio Grande do Sul; Rio de Janeiro; Roraima; Santa Catarina; Sergipe; São Paulo; Tocantins
+262640-2,Varronia curassavica,Colombia,Varronia curassavica,Jacq.,Jacq.,nombre_aceptado,igual,si,Nativa,no,Antioquia; Arauca; Atlántico; Bolívar; Boyacá; Cesar; Chocó; Cundinamarca; Córdoba; La Guajira; Magdalena; Nariño; Norte de Santander; Providencia y Santa Catalina; San Andrés; Santander; Tolima; Valle
+675778-1,Vasconcellea microcarpa,Brasil,Vasconcellea microcarpa,(Jacq.) A.DC.,(Jacq.) A.DC.,nombre_aceptado,igual,si,Nativa,no,Acre; Amazonas; Pará; Sergipe
+675778-1,Vasconcellea microcarpa,Colombia,Vasconcellea microcarpa,(Jacq.) A.DC.,(Jacq.) A.DC.,nombre_aceptado,igual,si,Nativa,no,Amazonas; Antioquia; Caldas; Casanare; Chocó; Cundinamarca; Meta; Nariño
+286969-2,Vismia tenuinervia,Brasil,Vismia tenuinervia,(M.E.Berg) N.Robson,(M.E.Berg) N.Robson,nombre_aceptado,igual,si,Nativa,no,Amazonas; Maranhão; Pará; Tocantins
+286969-2,Vismia tenuinervia,Colombia,Vismia tenuinervia,(M.E.Berg) N.Robson,(M.E.Berg) N.Robson,nombre_aceptado,igual,si,Nativa,no,Amazonas; Caquetá; Guaviare; Meta
+871206-1,Vochysia surinamensis,Brasil,Vochysia surinamensis,Stafleu,Stafleu,nombre_aceptado,igual,si,Nativa,no,Amapá; Pará
+266425-2,Votomita orinocensis,Colombia,Votomita orinocensis,Morley,Morley,nombre_aceptado,igual,si,Nativa,no,Caquetá
+269660-2,Xylobium foveatum,Brasil,Xylobium foveatum,(Lindl.) Nichols,(Lindl.) G.Nicholson,nombre_aceptado,misma_persona,si,Nativa,no,Amazonas; Mato Grosso; Mato Grosso do Sul; Minas Gerais; Pará; Rondônia; Tocantins
+269660-2,Xylobium foveatum,Colombia,Xylobium foveatum,(Lindl.) G.Nicholson,(Lindl.) G.Nicholson,nombre_aceptado,igual,si,Nativa,no,Magdalena; Nariño
+305505-2,Xylopia plowmanii,Colombia,Xylopia plowmanii,P.E.Berry & D.M.Johnson,P.E.Berry & D.M.Johnson,nombre_aceptado,igual,si,Nativa,no,Amazonas
+270012-2,Xyris concinna,Brasil,Xyris concinna,N.E.Br.,N.E.Br.,nombre_aceptado,igual,si,Nativa,no,Roraima
+270020-2,Xyris contracta,Brasil,Xyris contracta,Maguire & L.B.Sm.,Maguire & L.B.Sm.,nombre_aceptado,igual,si,Nativa,no,Amazonas
+270028-2,Xyris decussata,Brasil,Xyris decussata,Gleason,Gleason,nombre_aceptado,igual,si,Nativa,no,Roraima
+270054-2,Xyris frequens,Colombia,Xyris frequens,Maguire & L.B.Sm.,Maguire & L.B.Sm.,nombre_aceptado,igual,si,Nativa,no,Guainía
+270239-2,Xyris wurdackii,Colombia,Xyris wurdackii,Maguire & L.B.Sm.,Maguire & L.B.Sm.,nombre_aceptado,igual,si,Nativa,no,Amazonas; Caquetá; Guainía
+271241-2,Zollernia grandifolia,Brasil,Zollernia grandifolia,Schery,Schery,nombre_aceptado,igual,si,Nativa,no,Roraima

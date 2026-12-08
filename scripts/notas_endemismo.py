@@ -16,6 +16,9 @@ WCVP. Todo sale de las fuentes principales:
     scripts/lista_roja_2020.py con su cruce de nombres y lo deja en payload["_endemica_libro"].
   - Áreas nativas de WCVP: docs/explorador/data/wcvp.json (nombres de área de la WCVP), con sus
     ids traducidos por powo_id si se generó con el flora.json anterior (ver _wcvp).
+  - Listas nacionales de Colombia y Brasil (scripts/listas_paises_vecinos.py): si registran la
+    especie como nativa, la nota lo añade con su cita y sus departamentos o estados. Solo cita de
+    apoyo: no cambia nada (POWO manda).
 
 Una variedad o subespecie endémica no hace endémica a la especie: la nota lo dice tal
 cual («da como endémica su variedad X»), sin atribuir el endemismo a la especie.
@@ -30,6 +33,7 @@ import os
 import re
 from collections import defaultdict
 
+import listas_paises_vecinos
 from territorio import AREAS_VENEZUELA, FLAG_DUDOSA, nombre_area
 
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -151,7 +155,11 @@ def aplicar(payload, contradice_endemismo, path_cat=CAT_CSV):
     lr_infra = payload.pop("_endemica_libro_infra", {})
     cat, cat_infra = endemicas_catalogo(payload, path_cat)
     areas, taxa = _wcvp(payload)
-    n = 0
+    # Listas nacionales de Colombia y Brasil: solo cita de apoyo (scripts/listas_paises_vecinos.py)
+    con_obra = set(contradice_endemismo) & (set(cat) | set(cat_infra) | set(lr) | set(lr_infra))
+    vecinas, citas_vecinas, audit = listas_paises_vecinos.cruzar(payload, con_obra)
+    listas_paises_vecinos.escribir_auditoria(audit)
+    n = n_vecinas = 0
     for a in payload["species"]:
         a[I_NOTA] = NOTAS_VIEJAS.sub("", a[I_NOTA] or "").strip(" |")
         sid = a[I_ID]
@@ -198,9 +206,14 @@ def aplicar(payload, contradice_endemismo, path_cat=CAT_CSV):
                        "variedad o subespecie": "variedades y subespecies"}[palabra] if plural else palabra
             partes.append(f"{obra} ({ref}, p. {pags}) da como endémica{'s' if plural else ''} de Venezuela "
                           f"{'sus' if plural else 'su'} {palabra} {_lista(rangos)}")
+        vec = listas_paises_vecinos.frase(vecinas.get(sid, {}), citas_vecinas)
+        n_vecinas += bool(vec)
         nota = (f"Endemismo: {'; '.join(partes)}. Pero POWO/WCVP {donde} (áreas TDWG de la WCVP). "
-                "Siguiendo a POWO, aquí no se cuenta como endémica.")
+                + (f"{vec} " if vec else "") + "Siguiendo a POWO, aquí no se cuenta como endémica.")
         a[I_NOTA] = " | ".join(filter(None, [a[I_NOTA], nota]))
         n += 1
-    payload.setdefault("meta", {})["notas_endemismo_vetado"] = n
+    meta = payload.setdefault("meta", {})
+    meta["notas_endemismo_vetado"] = n
+    # cita de cada lista (año, versión, DOI, fecha de descarga) para config.js → REFS.paisCO / paisBR
+    meta["listas_vecinas"] = {**citas_vecinas, "notas_con_cita": n_vecinas}
     return n

@@ -87,6 +87,19 @@ export const REFS = {
     corta: "Provita & BGCI (2022)",
     completa: "Provita & Botanic Gardens Conservation International (BGCI). 2022. Lista roja de los árboles endémicos de Venezuela (versión 1.17). Checklist dataset. Provita. https://doi.org/10.15468/vfkuxf (consultado en GBIF.org; licencia CC BY 4.0).",
   },
+  // Listas nacionales de los países vecinos: solo cita de apoyo en la nota de endemismo
+  // (scripts/listas_paises_vecinos.py). Año, versión, DOI y fecha de descarga salen del eml.xml
+  // de cada lista (flora.json → meta.listas_vecinas) y se rellenan con rellenarCita().
+  paisCO: {
+    nombre: "Catálogo de Plantas y Líquenes de Colombia",
+    corta: "Bernal et al. ({co_anio})",
+    completa: "Bernal, R., S. R. Gradstein & M. Celis (eds.). {co_anio}. Catálogo de plantas y líquenes de Colombia. Versión {co_version}. Universidad Nacional de Colombia. Checklist dataset. https://doi.org/{co_doi} (copia en ChecklistBank; datos descargados: {co_fecha}).",
+  },
+  paisBR: {
+    nombre: "Flora e Funga do Brasil: Lista Oficial",
+    corta: "Flora e Funga do Brasil ({br_anio})",
+    completa: "Flora e Funga do Brasil. {br_anio}. Flora e Funga do Brasil: Lista Oficial (versión del {br_version}). Instituto de Pesquisas Jardim Botânico do Rio de Janeiro. Checklist dataset. https://doi.org/{br_doi} (datos descargados: {br_fecha}).",
+  },
   ecosistemas: {
     nombre: "Ambientes terrestres (Libro Rojo de los Ecosistemas Terrestres de Venezuela)",
     corta: "Huber & Oliveira-Miranda (2010)",
@@ -141,11 +154,27 @@ export function usarMetaEnCitas(meta = {}) { META_CITAS = meta || {}; }
 const SIN_DATO = "no registrada";
 function rellenarCita(texto = "", meta = META_CITAS) {
   const iu = meta.iucn_lista || {};
+  const lv = meta.listas_vecinas || {};
   return texto
     .replace("{iucn_anio}", iu.anio || "s. f.")
     .replace("{iucn_lista_version}", iu.version || SIN_DATO)
     .replace(/ https:\/\/doi\.org\/\{iucn_doi\}/, iu.doi ? ` https://doi.org/${iu.doi}` : "")
-    .replace("{iucn_fecha}", iucnDownloadDate(meta));
+    .replace("{iucn_fecha}", iucnDownloadDate(meta))
+    // listas de los países vecinos ({co_anio}, {br_doi}…: flora.json → meta.listas_vecinas.CO / .BR)
+    .replace(/ https:\/\/doi\.org\/\{(co|br)_doi\}/g, (_, p) => (lv[p.toUpperCase()]?.doi ? ` https://doi.org/${lv[p.toUpperCase()].doi}` : ""))
+    .replace(/\{(co|br)_(anio|version|fecha)\}/g, (_, p, campo) => {
+      const v = lv[p.toUpperCase()]?.[campo];
+      if (!v) return campo === "anio" ? "s. f." : SIN_DATO;
+      return campo === "anio" ? v : fechaLarga(v);
+    });
+}
+
+// «2026-12-08» → «8 de diciembre de 2026»; cualquier otro texto se deja tal cual («1.1»).
+function fechaLarga(v) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || "");
+  if (!m) return v;
+  const mes = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"][Number(m[2]) - 1];
+  return `${Number(m[3])} de ${mes} de ${m[1]}`;
 }
 
 // Cita completa (listas de referencias).

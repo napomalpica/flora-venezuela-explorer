@@ -47,6 +47,7 @@ const GRUPOS_REF = [
   ["Nombres de las plantas", ["wcvp", "wcvpDatos", "powo", "tdwg"]],
   ["Distribución en Venezuela", ["catalogo", "gbif", "pterido", "pteridoArticulo"]],
   ["Conservación", ["libroRojo", "libroRojo2003", "iucn", "arbolesEndemicos"]],
+  ["Endemismo: listas nacionales de los países vecinos", ["paisCO", "paisBR"]],
   ["Ecosistemas y paisaje", ["libroRojoEco", "ecosistemas", "ecoFichas", "huber1988"]],
   ["Cartografía", ["provitaEstados", "srtm", "provitaANP", "provitaCuencas"]],
 ];
@@ -180,6 +181,7 @@ export async function render(root) {
       ${detalle(`<ul class="plain-list">
         <li>Si el Libro Rojo evaluó una especie bajo varios nombres (sinónimos o variedades) con categorías distintas, se usa la de mayor amenaza y la ficha lo explica.</li>
         <li>El asterisco de endemismo de una variedad no hace endémica a la especie: la nota de la ficha lo dice tal cual.</li>
+        <li>En esas notas se citan además las listas nacionales de Colombia (${esc(refIn("paisCO"))}) y de Brasil (${esc(refIn("paisBR"))}) cuando registran la especie como nativa, con sus departamentos o estados (hoy en ${fmt(M.listas_vecinas?.notas_con_cita ?? 0)} de ${fmt(M.notas_endemismo_vetado ?? 0)} notas). Son solo una cita de apoyo: no cambian el endemismo ni el estatus (manda POWO) y no son evidencia de presencia en Venezuela. Un nombre de esas listas se une a la especie solo si es su nombre aceptado o un sinónimo de la WCVP que lleva a ella sola, y nunca si los autores no tienen ningún apellido en común (posible homónimo).</li>
         <li>Categorías de amenaza (las de la UICN, que usa también el Libro Rojo): ${["CR", "EN", "VU"].map((c) => `${c} = ${esc(CONS[c].label.toLowerCase())}`).join(", ")} son las amenazadas; ${["NT", "LC", "DD"].map((c) => `${c} = ${esc(CONS[c].label.toLowerCase())}`).join(", ")}.</li>
       </ul>`)}
     </section>

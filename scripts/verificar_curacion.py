@@ -174,6 +174,11 @@ def c4_citas() -> None:
         "{iucn_lista_version}": "2026-1",
         "{iucn_doi}": "10.15468/0qnb58",
         "{iucn_fecha}": "28 de julio de 2026",
+        # listas de los países vecinos (meta.listas_vecinas; scripts/listas_paises_vecinos.py)
+        "{co_anio}": "2020", "{co_version}": "1.1", "{co_doi}": "10.15472/7avdhn",
+        "{co_fecha}": "8 de diciembre de 2026",
+        "{br_anio}": "2026", "{br_version}": "1 de diciembre de 2026", "{br_doi}": "10.15468/1mtkaw",
+        "{br_fecha}": "8 de diciembre de 2026",
     }
     def rellenar(cita: str) -> str:
         for hueco, valor in ejemplo_huecos.items():
