@@ -341,6 +341,14 @@ def procesar_gbif():
                     elif ubic is not None:
                         ubic = ("", None, None)
 
+                # Altitud fuera del nicho de la especie (calidad_gbif.py): la coordenada no es fiable; no da
+                # altitud y cuenta en su estado solo si la etiqueta declara ese mismo estado.
+                fuera_nicho = "altitud_fuera_de_nicho" in motivos_calidad
+                if fuera_nicho and ubic is not None:
+                    stats["altitud_fuera_de_nicho"] += 1
+                    ubic = (calidad.estado_herbario(row, ubic[0]) or "", None, None)
+                sin_coordenada = conflicto or fuera_nicho
+
                 if ubic is None:
                     stats["fuera_de_poligonos_ve"] += 1
                     continue
@@ -367,8 +375,8 @@ def procesar_gbif():
                     # altitud de la etiqueta a más de calidad_gbif.MAX_DIF_ALTITUD_DEM_M del DEM de la coordenada
                     stats["descartadas_discordancia_dem"] += 1
                     continue
-                elif conflicto:
-                    pass  # sin altitud: la coordenada no es fiable (estado solo si se decidió «estado_declarado»)
+                elif sin_coordenada:
+                    pass  # sin altitud: la coordenada no es fiable (conflicto de estado o fuera del nicho)
                 elif elev_label is not None:
                     alt_min_usar = elev_label
                     alt_max_usar = elev_label
@@ -382,11 +390,11 @@ def procesar_gbif():
 
                 # Sin estado ni altitud: un conflicto de estado sigue contando como ejemplar en Venezuela
                 # (calidad_gbif.py), como el relleno; la incertidumbre alta sin altitud no cuenta.
-                if not estado_ok and alt_min_usar is None and not motivo_relleno and not conflicto:
+                if not estado_ok and alt_min_usar is None and not motivo_relleno and not sin_coordenada:
                     stats["descartadas_alta_incertidumbre"] += 1
                     continue
-                if not estado_ok and conflicto:
-                    stats["ejemplar_sin_estado_por_conflicto"] += 1
+                if not estado_ok and sin_coordenada:
+                    stats["ejemplar_sin_estado_por_" + ("conflicto" if conflicto else "nicho")] += 1
 
                 key = (fuente, sp_name)
                 if key not in agregado:

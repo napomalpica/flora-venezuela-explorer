@@ -26,7 +26,9 @@ definición de cada regla (altitud_obras.cargar, build_explorador_data.load_prot
       El estilo se comprueba aquí; que los datos sean ciertos se comprobó contra la obra y queda
       escrito en la columna de verificación de cada tabla.
   C5  conflictos_estado_gbif.csv: decisiones del autor válidas según el lector de calidad_gbif.py
-      (coordenada, estado_declarado, excluir o vacía) y estados declarados con sigla de estados.geojson.
+      (coordenada, estado_declarado, excluir o vacía) y estados declarados con sigla de estados.geojson;
+      altitud_fuera_de_nicho_gbif.csv (mantener o vacía) y localidades_fuera_de_venezuela.csv (patrones
+      válidos, con lugar, país y fuente).
 
 Uso: python scripts/verificar_curacion.py      (sale con código 1 si alguna comprobación falla)
 """
@@ -227,8 +229,26 @@ def c5_conflictos_gbif() -> None:
     siglas = {f["properties"]["id"] for f in json.loads((EXP / "estados.geojson").read_text(encoding="utf-8"))["features"]}
     malas = sorted({k.split("|")[3] for k in dec} - siglas)
     check(not malas, f"conflictos_estado_gbif.csv: {len(dec)} grupos, "
-                     f"{sum(1 for d in dec.values() if d['decision'])} decididos"
+                     f"{sum(1 for d in dec.values() if d['decision'])} decididos por el autor"
                      + (f"; siglas no válidas: {malas}" if malas else ""))
+    try:
+        dn = calidad_gbif._leer_decisiones_nicho()
+        check(True, f"altitud_fuera_de_nicho_gbif.csv: {len(dn)} puntos, "
+                    f"{sum(1 for d in dn.values() if d['decision'])} mantenidos por el autor")
+    except (ValueError, KeyError) as e:
+        check(False, f"altitud_fuera_de_nicho_gbif.csv: {e}")
+    import re
+    filas = calidad_gbif._leer_csv_curacion(calidad_gbif.RUTA_EXTRANJERAS)
+    malas = []
+    for r in filas:
+        try:
+            re.compile(r["patron"])
+        except re.error as e:
+            malas.append(f"{r['patron']}: {e}")
+        if not (r.get("lugar") and r.get("pais") and r.get("fuente")):
+            malas.append(f"{r['patron']}: falta lugar, país o fuente")
+    check(bool(filas) and not malas, f"localidades_fuera_de_venezuela.csv: {len(filas)} topónimos"
+                                     + (f"; {malas}" if malas else ""))
 
 
 def main() -> int:

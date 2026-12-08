@@ -27,6 +27,7 @@ csv.field_size_limit(min(sys.maxsize, 2147483647))
 ROOT = Path(__file__).resolve().parent.parent
 FLORA_JSON = ROOT / "docs" / "data" / "flora.json"
 OUT_JSON = ROOT / "docs" / "data" / "ocurrencias_gps.json"
+OUT_CORRECCIONES = ROOT / "docs" / "explorador" / "data" / "correcciones_gbif.json"
 
 VE_LAT_MIN, VE_LAT_MAX = 0.5, 12.8
 VE_LON_MIN, VE_LON_MAX = -73.5, -59.5
@@ -182,7 +183,7 @@ def match_species_id(row, exact_map, bino_map):
 
 
 def parse_dwc_stream(text_stream, delimiter: str, src_code: str, exact_map, bino_map, grid_counts, relleno=None, excluidas=None,
-                     calidad=None):
+                     calidad=None, correcciones=None):
     total_rows = 0
     matched_rows = 0
     reader = csv.DictReader(text_stream, delimiter=delimiter)
@@ -201,6 +202,17 @@ def parse_dwc_stream(text_stream, delimiter: str, src_code: str, exact_map, bino
 
         if lat == 0.0 and lon == 0.0:
             continue
+
+        # Correcciones de la regla de calidad (conflicto de estado, altitud fuera del nicho) que la ficha
+        # de la especie explica: se anotan antes de cualquier otro filtro, para que ninguna quede sin nota.
+        if calidad is not None and correcciones is not None:
+            corr = calidad.correcciones(row)
+            if corr:
+                sp_corr = match_species_id(row, exact_map, bino_map)
+                if sp_corr is not None:
+                    for c in corr:
+                        correcciones[sp_corr][c] += 1
+
         if not (VE_LAT_MIN <= lat <= VE_LAT_MAX and VE_LON_MIN <= lon <= VE_LON_MAX):
             continue
 
@@ -229,7 +241,7 @@ def parse_dwc_stream(text_stream, delimiter: str, src_code: str, exact_map, bino
 
 
 def process_source(file_path: Path, inner_name, src_code: str, exact_map, bino_map, grid_counts, relleno=None, excluidas=None,
-                   calidad=None):
+                   calidad=None, correcciones=None):
     if inner_name:
         with zipfile.ZipFile(file_path, "r") as zf:
             with zf.open(inner_name, "r") as raw_head:
@@ -239,7 +251,8 @@ def process_source(file_path: Path, inner_name, src_code: str, exact_map, bino_m
             print(f"      -> Delimitador detectado: {delim_lbl}")
             with zf.open(inner_name, "r") as raw_f:
                 stream = io.TextIOWrapper(raw_f, encoding="utf-8", errors="replace", newline="")
-                return parse_dwc_stream(stream, delim, src_code, exact_map, bino_map, grid_counts, relleno, excluidas, calidad)
+                return parse_dwc_stream(stream, delim, src_code, exact_map, bino_map, grid_counts, relleno, excluidas, calidad,
+                                        correcciones)
     else:
         with file_path.open("r", encoding="utf-8", errors="replace", newline="") as f_head:
             header_line = f_head.readline()
@@ -247,7 +260,38 @@ def process_source(file_path: Path, inner_name, src_code: str, exact_map, bino_m
         delim_lbl = "TAB" if delim == "\t" else repr(delim)
         print(f"      -> Delimitador detectado: {delim_lbl}")
         with file_path.open("r", encoding="utf-8", errors="replace", newline="") as stream:
-            return parse_dwc_stream(stream, delim, src_code, exact_map, bino_map, grid_counts, relleno, excluidas, calidad)
+            return parse_dwc_stream(stream, delim, src_code, exact_map, bino_map, grid_counts, relleno, excluidas, calidad,
+                                        correcciones)
+
+
+def entradas_correcciones(cuenta, calidad):
+    """Correcciones de una especie para la ficha: una entrada por grupo en conflicto o punto fuera del nicho.
+
+    Tipos: estado_declarado | coordenada | excluir | pendiente (conflicto de estado, con la decisión
+    aplicada y si es automática o del autor) y nicho (altitud fuera del nicho de la especie)."""
+    out = []
+    for (tipo, k), n in sorted(cuenta.items(), key=lambda kv: (-kv[1], kv[0])):
+        if tipo == "conflicto":
+            g = calidad.grupos.get(k)
+            if g is None:
+                continue
+            lat, lon, inst, decl = k.split("|")
+            e = {"t": calidad.decision_grupo(k) or "pendiente", "n": n, "decl": decl, "coord": g["estado_coordenada"],
+                 "inst": inst, "lat": float(lat), "lon": float(lon), "pistas": g["pistas"],
+                 "origen": calidad.origen_decision(k)}
+            if g.get("lugar_extranjero"):
+                e["lugar"] = g["lugar_extranjero"]
+        else:
+            x = calidad.nicho.get(k)
+            if x is None:
+                continue
+            _, lat, lon = k.rsplit("|", 2)
+            e = {"t": "nicho", "n": n, "lat": float(lat), "lon": float(lon), "alt": x["altitud"],
+                 "min": x["otros_min"], "max": x["otros_max"], "puntos": x["puntos"]}
+            if x.get("catalogo"):
+                e["cat"] = x["catalogo"]
+        out.append(e)
+    return out
 
 
 def main():
@@ -267,14 +311,19 @@ def main():
 
     excluidas = defaultdict(int)
     excluidas_calidad = defaultdict(int)
+    correcciones_spp = defaultdict(list)
     for fp, inner in gbif_sources:
         print(f"   Procesando GBIF: {fp.name} ({inner or 'archivo directo'})...")
         relleno = coordenadas_relleno.detectar_coordenadas(fp, inner) if inner else {}
         calidad = calidad_gbif.cargar(fp, inner) if inner else None
-        tot, mat = process_source(fp, inner, "G", exact_map, bino_map, grid_counts, relleno, excluidas, calidad)
+        correcciones = defaultdict(lambda: defaultdict(int))
+        tot, mat = process_source(fp, inner, "G", exact_map, bino_map, grid_counts, relleno, excluidas, calidad,
+                                  correcciones)
         if calidad is not None:
             for k, v in calidad.cuenta.items():
                 excluidas_calidad[k] += v
+            for sp_id, cuenta in correcciones.items():
+                correcciones_spp[sp_id].extend(entradas_correcciones(cuenta, calidad))
         stats["gbif_rows"] += tot
         stats["gbif_matched"] += mat
         print(f"      Filas leídas: {tot:,} | Colectas GPS emparejadas: {mat:,}")
@@ -309,6 +358,31 @@ def main():
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     with OUT_JSON.open("w", encoding="utf-8") as out:
         json.dump(payload, out, separators=(",", ":"), ensure_ascii=False)
+
+    # Correcciones de la regla de calidad de GBIF por especie (nota de la ficha; calidad_gbif.py)
+    por_tipo = defaultdict(lambda: [0, 0])
+    for lista in correcciones_spp.values():
+        for e in lista:
+            por_tipo[e["t"]][0] += 1
+            por_tipo[e["t"]][1] += e["n"]
+    corr_payload = {
+        "meta": {
+            "descripcion": "Correcciones automáticas de registros de GBIF por especie (scripts/calidad_gbif.py): "
+                           "conflicto entre el estado declarado y la coordenada, y altitud fuera del nicho de la especie.",
+            "especies": len(correcciones_spp),
+            "por_tipo": {t: {"entradas": v[0], "registros": v[1]} for t, v in sorted(por_tipo.items())},
+            "parametros": {"distancia_conflicto_km": calidad_gbif.DISTANCIA_CONFLICTO_KM,
+                           "nicho_salto_m": calidad_gbif.NICHO_SALTO_M,
+                           "nicho_min_puntos": calidad_gbif.NICHO_MIN_PUNTOS,
+                           "nicho_margen_catalogo_m": calidad_gbif.NICHO_MARGEN_CATALOGO_M},
+        },
+        "species": {str(k): v for k, v in sorted(correcciones_spp.items())},
+    }
+    sellar(corr_payload)
+    with OUT_CORRECCIONES.open("w", encoding="utf-8") as out:
+        json.dump(corr_payload, out, separators=(",", ":"), ensure_ascii=False)
+    print(f"   Correcciones de GBIF por especie -> {OUT_CORRECCIONES.name}: {len(correcciones_spp):,} especies; "
+          + "; ".join(f"{t} = {v[1]:,} registros" for t, v in sorted(por_tipo.items())))
 
     size_mb = OUT_JSON.stat().st_size / (1024 * 1024)
     print(f"\nListo -> {OUT_JSON}")

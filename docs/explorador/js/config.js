@@ -241,6 +241,8 @@ export const PATHS = {
   protologos: "data/protologos.json",
   // Nivel de respaldo florístico para especies sin POWO ni bibliografía venezolana (auditar_respaldo_especies.py)
   respaldo: "data/respaldo.json",
+  // Correcciones automáticas de registros de GBIF por especie (scripts/calidad_gbif.py → generar_ocurrencias_gps.py)
+  correccionesGbif: "data/correcciones_gbif.json",
   // Opcional: generado por scripts/descargar_descripciones_gbif.py
   descripciones: "data/descripciones/indice.json",
 };
@@ -277,7 +279,7 @@ export const EVIDENCE = [
   {
     base: true, key: "gg", short: "GPS · GBIF", label: `Ocurrencia georreferenciada · GBIF ${refParen("gbif")}`,
     color: "#6c9a1f", method: "Coordenada dentro del polígono",
-    desc: "Al menos un registro de GBIF con coordenadas que caen dentro del área (cruce punto-en-polígono). Se indica el nº de registros. No cuentan las coordenadas de relleno: el centro del país o de un estado asignado a ejemplares cuya localidad solo dice «Venezuela» o el nombre de un estado (sobre todo del Field Museum), porque no son lugares de colecta. Tampoco cuentan, con la misma regla que «Herbario · GBIF» (calidad_gbif.py): los ejemplares cultivados (jardín botánico, vivero, arboreto…), los de incertidumbre mayor de 20 km, aquellos cuya altitud de etiqueta difiere más de 800 m del relieve en su coordenada y aquellos cuya coordenada cae a 10 km o más del estado que declara la etiqueta (p. ej. ejemplares de Los Roques con la latitud mal escrita, que caían en Amazonas), salvo que el autor haya revisado el caso y decidido que la coordenada es buena.",
+    desc: "Al menos un registro de GBIF con coordenadas que caen dentro del área (cruce punto-en-polígono). Se indica el nº de registros. No cuentan las coordenadas de relleno: el centro del país o de un estado asignado a ejemplares cuya localidad solo dice «Venezuela» o el nombre de un estado (sobre todo del Field Museum), porque no son lugares de colecta. Tampoco cuentan, con la misma regla que «Herbario · GBIF» (calidad_gbif.py): los ejemplares cultivados (jardín botánico, vivero, arboreto…), los de incertidumbre mayor de 20 km, aquellos cuya altitud de etiqueta difiere más de 800 m del relieve en su coordenada aquellos cuya coordenada cae a 10 km o más del estado que declara la etiqueta (p. ej. ejemplares de Los Roques con la latitud mal escrita, que caían en Amazonas), salvo que las pistas (Catálogo, demás ejemplares de la especie, altitud, localidad) indiquen que la coordenada es buena, y los puntos cuya altitud queda a más de 1.000 m de todos los demás puntos de la especie y fuera del rango del Catálogo (p. ej. un frailejón a 100 m). Cada corrección se explica en la ficha de la especie.",
     scopes: ["estado", "anp", "cuencas", "ecosistemas", "zonas", "custom"], counted: true, presence: "area",
   },
   {
@@ -289,7 +291,7 @@ export const EVIDENCE = [
   {
     base: true, key: "hg", short: "Herbario · GBIF", label: `Espécimen de herbario · GBIF ${refParen("gbif")} · estado por coordenada filtrada`,
     color: "#d9a21b", method: "Coordenada del espécimen cruzada con los límites estatales, tras control de calidad",
-    desc: "Registro de GBIF no clasificado como observación (espécimen preservado, vivo, muestra o sin tipo declarado) cuya coordenada cae dentro del estado según la capa de límites estatales del proyecto. Regla de calidad común a todos los usos de GBIF (calidad_gbif.py): solo cuentan para el estado las coordenadas con incertidumbre ≤ 20 km o sin incertidumbre declarada; se descartan los registros cuya altitud de etiqueta difiere más de 800 m del relieve; los cultivados solo sirven para marcar como cultivada una especie que no tiene otros registros, y si la coordenada cae a 10 km o más del estado que declara la etiqueta, el registro no cuenta en ningún estado hasta que el autor revise el caso (data-curacion/conflictos_estado_gbif.csv): si la coordenada es buena cuenta con normalidad; si es errónea, cuenta solo para el estado declarado. Fuera de esos casos no se usa el estado escrito en la etiqueta (stateProvince), salvo en las coordenadas de relleno (centro del país o de un estado): esas solo cuentan para el estado si el propio registro lo nombra y la coordenada cae dentro de él. «GPS · GBIF» incluye además las observaciones; por eso ambas evidencias se muestran por separado.",
+    desc: "Registro de GBIF no clasificado como observación (espécimen preservado, vivo, muestra o sin tipo declarado) cuya coordenada cae dentro del estado según la capa de límites estatales del proyecto. Regla de calidad común a todos los usos de GBIF (calidad_gbif.py): solo cuentan para el estado las coordenadas con incertidumbre ≤ 20 km o sin incertidumbre declarada; se descartan los registros cuya altitud de etiqueta difiere más de 800 m del relieve; los cultivados solo sirven para marcar como cultivada una especie que no tiene otros registros, y si la coordenada cae a 10 km o más del estado que declara la etiqueta, se decide de forma automática con pistas independientes (el Nuevo Catálogo, los demás ejemplares de la especie, la altitud de la etiqueta, otros ejemplares de la misma localidad, errores típicos de tecleo, coordenadas por defecto de una institución; data-curacion/conflictos_estado_gbif.csv): si la coordenada es buena cuenta con normalidad; si es errónea, cuenta solo para el estado declarado; si las pistas no bastan, no cuenta en ningún estado; si la localidad está en otro país, no cuenta. Un punto con la altitud muy fuera del rango del resto de la especie solo cuenta para su estado si la etiqueta lo declara. Cada corrección se explica en la ficha de la especie. Fuera de esos casos no se usa el estado escrito en la etiqueta (stateProvince), salvo en las coordenadas de relleno (centro del país o de un estado): esas solo cuentan para el estado si el propio registro lo nombra y la coordenada cae dentro de él. «GPS · GBIF» incluye además las observaciones; por eso ambas evidencias se muestran por separado.",
     scopes: ["estado", "custom"], stateList: true, presence: "area",
   },
   {
@@ -623,3 +625,37 @@ export const RESPALDO_NIVELES = {
 };
 export const RESPALDO_ORDER = Object.keys(RESPALDO_NIVELES);
 export const respaldoNivel = (n) => RESPALDO_NIVELES[n] || null;
+
+// ---------------------------------------------------------------------------
+// Correcciones de registros de GBIF (scripts/calidad_gbif.py → data/correcciones_gbif.json). Única
+// declaración de los textos: tipos de corrección (`t` de cada entrada) y pistas (`pistas`). La ficha
+// de la especie las muestra como nota en «Distribución en Venezuela» (views/taxon.js → correccionesBlock).
+// ---------------------------------------------------------------------------
+export const CORRECCIONES_GBIF = {
+  tipos: {
+    estado_declarado: { label: "Se cuenta en el estado de la etiqueta", efecto: "La coordenada se da por errónea: el ejemplar cuenta en el estado que declara su etiqueta, sin punto en el mapa ni altitud." },
+    coordenada: { label: "Se usa la coordenada", efecto: "El estado de la etiqueta se da por erróneo: el ejemplar cuenta en el estado de su coordenada." },
+    pendiente: { label: "Sin decidir", efecto: "No hay pistas suficientes para saber qué dato está mal: el ejemplar no cuenta en ningún estado ni como punto en el mapa; sigue contando como ejemplar de la especie en Venezuela." },
+    excluir: { label: "Fuera de Venezuela", efecto: "La localidad está fuera de Venezuela: el ejemplar no se cuenta." },
+    nicho: { label: "Altitud fuera del rango de la especie", efecto: "El punto no se usa en el mapa ni para la altitud; cuenta en su estado solo si la etiqueta declara ese mismo estado." },
+  },
+  pistas: {
+    extranjero: "la localidad nombra un lugar de otro país",
+    fuera_de_tierra: "la coordenada cae en el mar o fuera del país",
+    tipografia: "un error típico de tecleo en la coordenada la devuelve al estado de la etiqueta",
+    coordenada_comodin: "la institución usa esa misma coordenada para ejemplares de 3 o más estados",
+    coordenada_de_relleno: "es una coordenada de relleno (centro del país o de un estado)",
+    localidad_nombra_declarado: "la localidad nombra el estado de la etiqueta",
+    localidad_nombra_coordenada: "la localidad nombra el estado de la coordenada",
+    localidad_contradice_declarado: "la localidad nombra otro estado",
+    altitud_apoya_declarado: "la altitud de la etiqueta encaja con el estado de la etiqueta y no con la coordenada",
+    altitud_apoya_coordenada: "la altitud de la etiqueta encaja con la coordenada",
+    gemela_en_declarado: "otros ejemplares de la misma localidad están en el estado de la etiqueta",
+    gemela_en_coordenada: "otros ejemplares de la misma localidad están en el estado de la coordenada",
+    catalogo_apoya_declarado: "el Nuevo Catálogo registra la especie en el estado de la etiqueta, no en el de la coordenada",
+    catalogo_apoya_coordenada: "el Nuevo Catálogo registra la especie en el estado de la coordenada, no en el de la etiqueta",
+    ejemplares_apoyan_declarado: "los demás ejemplares de GBIF de la especie están en el estado de la etiqueta y ninguno en el de la coordenada",
+    ejemplares_apoyan_coordenada: "los demás ejemplares de GBIF de la especie están en el estado de la coordenada y ninguno en el de la etiqueta",
+    duplicado_decidido: "duplicados de la misma colecta en otros herbarios, con la misma coordenada y el mismo estado, se decidieron así",
+  },
+};

@@ -382,9 +382,10 @@ def scan_dwc_stream(text_stream, delimiter: str, exact_map, bino_map, target_dic
         sp_id = match_species_from_row(row, exact_map, bino_map)
         if sp_id is None:
             continue
-        # Regla única de calidad de GBIF (calidad_gbif.py): un registro cultivado o con la altitud
-        # incompatible con el DEM no da altitud; el estado declarado no cuenta si es cultivado,
-        # si la altitud es incompatible o si su coordenada está en conflicto sin decisión del autor.
+        # Regla única de calidad de GBIF (calidad_gbif.py): un registro cultivado, con la altitud
+        # incompatible con el DEM, fuera del nicho altitudinal de la especie o en conflicto de estado
+        # no da altitud; el estado declarado no cuenta si es cultivado, si la altitud es incompatible
+        # o si su coordenada está en conflicto sin decidir a favor del estado declarado.
         alt_ok, est_ok = True, True
         if calidad is not None:
             motivos = calidad.motivos(row)

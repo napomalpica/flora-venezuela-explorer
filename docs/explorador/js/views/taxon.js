@@ -1,8 +1,8 @@
 // Ficha de especie (inspirada en POWO): nomenclatura, distribución por fuente,
 // distribución global WCVP, conservación, ecología, bibliografía y sinónimos.
-import { DB, loadJSON, taxonHref, speciesFromArg, getEvidence, getWcvp, getCatalogoNombres, getFichas, getObras, getEcoFlora, getGpsPointsOf, getPdfCitas, getConservacion, getProtologos, getRespaldo } from "../store.js";
+import { DB, loadJSON, taxonHref, speciesFromArg, getEvidence, getWcvp, getCatalogoNombres, getFichas, getObras, getEcoFlora, getGpsPointsOf, getPdfCitas, getConservacion, getProtologos, getRespaldo, getCorreccionesGbif } from "../store.js";
 import { evidenceDef, orderedKeys } from "../evidence.js";
-import { STATES, CONS, BASEMAPS, EVIDENCE, REFS, refFull, STATE_LIST_KEYS, EVIDENCE_BY_KEY, refName, refIn, refCite, synStatus, RESPALDO_NIVELES, citaFicha } from "../config.js";
+import { STATES, CONS, BASEMAPS, EVIDENCE, REFS, refFull, STATE_LIST_KEYS, EVIDENCE_BY_KEY, refName, refIn, refCite, synStatus, RESPALDO_NIVELES, citaFicha, CORRECCIONES_GBIF } from "../config.js";
 import { $, $$, esc, fmt, sciName, sciAuth, consBadge, evBadge, toast, ICONS, loadVendor, mapTouchOptions } from "../ui.js";
 
 let miniMap = null;
@@ -28,9 +28,10 @@ export async function render(root, { args }) {
     <div class="page taxon-body taxon-skel" aria-busy="true"><div class="taxon-main"><div class="t-sec panel-loading"><div class="spinner"></div><p>Cargando la ficha…</p></div></div><aside class="taxon-side"><div class="side-card skel-map"></div></aside></div>`;
   loadVendor("maplibre").catch(() => null);   // el minimapa se descarga a la vez que los datos
 
-  const [ev, wcvp, fichas, obras, eco, pdfc, desc, consDB, catNom, protoDB, respaldoDB] = await Promise.all([
+  const [ev, wcvp, fichas, obras, eco, pdfc, desc, consDB, catNom, protoDB, respaldoDB, corrDB] = await Promise.all([
     getEvidence(), getWcvp().catch(() => null), getFichas().catch(() => null), getObras(), getEcoFlora().catch(() => null),
     getPdfCitas(), getDescriptions(sp.id), getConservacion(), getCatalogoNombres(), getProtologos(), getRespaldo(),
+    getCorreccionesGbif(),
   ]);
   if (tok !== renderTok) return;
   const C = consDB?.species[String(sp.id)] || {};
@@ -148,6 +149,7 @@ export async function render(root, { args }) {
             return `<td class="yes">✓</td>`;
           }).join("")}</tr>`).join("")}</tbody></table></div>` : ""}
         ${evKeys.includes("res") ? `<p class="note">«${esc(evidenceDef("res").short)}»: ${esc(evidenceDef("res").desc)}</p>` : ""}
+        ${correccionesBlock(corrDB?.species[String(sp.id)] || [], corrDB?.meta)}
         ${protologoBlock(P)}
         ${altitudeBySource(F, E, obras, P)}
       </section>
@@ -453,6 +455,28 @@ function notaFuera(sp, P) {
   if (!R.length) return "";
   const paises = [...new Set(R.map((r) => r.fuera))].join(", ");
   return `<br><span class="note">${sp.bio === 0 ? "Endémica de Venezuela según POWO/WCVP, que manda en este proyecto; pero, según" : "Según"} la bibliografía, también existe fuera del país (${esc(paises)}): ${R.map((r) => `${esc(r.cita.replace(/\.\s*$/, ""))}${r.p ? `, p. ${esc(r.p)}` : ""}`).join("; ")}. Detalle en «Publicación original».</span>`;
+}
+
+// Nota de las correcciones automáticas de registros de GBIF (correcciones_gbif.json; textos en
+// config.js → CORRECCIONES_GBIF). Cada entrada es un grupo de ejemplares (misma coordenada, institución
+// y estado declarado) o un punto con la altitud fuera del rango de la especie.
+function correccionesBlock(L, meta) {
+  if (!L.length) return "";
+  const T = CORRECCIONES_GBIF.tipos;
+  const est = (s) => (s ? esc(STATES[s] || s) : "el mar o fuera del país");
+  const ej = (n) => `${fmt(n)} ejemplar${n === 1 ? "" : "es"}`;
+  const coord = (e) => `${e.lat.toLocaleString("es")}, ${e.lon.toLocaleString("es")}`;
+  const item = (e) => {
+    const tipo = T[e.t] || { label: e.t, efecto: "" };
+    if (e.t === "nicho") {
+      return `<li><strong>${esc(tipo.label)}.</strong> ${ej(e.n)} en ${coord(e)}, a unos ${fmt(e.alt)} m según el modelo de elevación: más de ${fmt(meta?.parametros?.nicho_salto_m ?? 1000)} m fuera de los demás puntos de la especie (${fmt(e.min)}–${fmt(e.max)} m, ${fmt(e.puntos)} puntos)${e.cat ? ` y del rango del ${esc(refName("catalogo"))} (${fmt(e.cat[0])}–${fmt(e.cat[1])} m)` : ""}. ${esc(tipo.efecto)}</li>`;
+    }
+    const pistas = (e.pistas || []).map((p) => CORRECCIONES_GBIF.pistas[p] || p);
+    return `<li><strong>${esc(tipo.label)}${e.origen === "autor" ? " (decisión del autor)" : ""}.</strong> ${ej(e.n)}${e.inst ? ` de ${esc(e.inst)}` : ""}: la etiqueta dice ${est(e.decl)} y la coordenada (${coord(e)}) cae en ${est(e.coord)}${e.lugar ? `; la localidad es ${esc(e.lugar)}` : ""}. ${esc(tipo.efecto)}${pistas.length ? ` <span class="muted">Pistas: ${esc(pistas.join("; "))}.</span>` : ""}</li>`;
+  };
+  const n = L.reduce((s, e) => s + e.n, 0);
+  return `<div class="note correcciones-gbif"><p><strong>Datos de GBIF corregidos.</strong> ${ej(n)} de esta especie tenían la coordenada en desacuerdo con el estado de su etiqueta o con la altitud del resto de la especie, y se corrigieron automáticamente con reglas fijas (<a href="#/fuentes">Fuentes y método</a>).</p>
+    <details><summary>Ver las correcciones (${fmt(L.length)})</summary><ul class="small">${L.map(item).join("")}</ul></details></div>`;
 }
 
 function protologoBlock(P) {

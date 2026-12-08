@@ -248,6 +248,15 @@ export async function getRespaldo() {
   }
   return R;
 }
+// Correcciones automáticas de registros de GBIF (calidad_gbif.py → correcciones_gbif.json), por id de especie
+export async function getCorreccionesGbif() {
+  const C = await loadJSON("correccionesGbif").catch(() => null);
+  if (C?.meta?.flora_hash && DB.meta?.flora_hash && C.meta.flora_hash !== DB.meta.flora_hash) {
+    console.warn("correcciones_gbif.json no corresponde a flora.json (flora_hash distinto): no se usa.");
+    return null;
+  }
+  return C;
+}
 export async function getWcvp() { return loadJSON("wcvp"); }
 export async function getCatalogoNombres() { return loadJSON("catalogoNombres").catch(() => null); }
 export async function getFichas() { return loadJSON("fichas"); }

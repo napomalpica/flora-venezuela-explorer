@@ -1,0 +1,11 @@
+# Topónimos que sitúan un registro de GBIF fuera de Venezuela aunque el registro diga lo contrario (scripts/calidad_gbif.py).
+# Un grupo en conflicto de estado cuya localidad contiene uno de estos patrones (expresión regular sobre la localidad en minúsculas, sin tildes y con la puntuación como espacios) se excluye: no cuenta en nada.
+# Solo topónimos inequívocos; nunca palabras sueltas en portugués («rodovia», «estrada»): colectores brasileños las usan también para localidades venezolanas (p. ej. «Puerto La Cruz, Km 63 da rodovia», HUEFS). La fuente es la propia etiqueta del registro, que nombra el lugar brasileño.
+patron,lugar,pais,fuente,nota
+\bhumaita\b,Humaitá (estado de Amazonas),Brasil,"Etiqueta: «Município de Humaitá, estrada Humaitá-Jacarecanga» (MO, FTG); «Humaitá» (MPEG)",Latitud sin signo (7.5 N en lugar de S): la coordenada cae en Bolívar y el estado declarado es «Amazonas» (el brasileño).
+\bmanicore\b,Manicoré (estado de Amazonas),Brasil,"Etiqueta: «Mun. de Manicoré, Br 230 Rod. Transamazonica» (MO)",Mismo caso.
+\bnov[ao] aripuana\b,Novo Aripuanã (estado de Amazonas),Brasil,"Etiqueta: «Estado do amazonas, Mun. de Nova Aripuanã, BR 230» (MO)",Mismo caso.
+\bporto velho\b,Porto Velho (Rondônia),Brasil,"Etiqueta: «Estrada Humaitá-Porto Velho km 60» (MO)",Mismo caso.
+\btransamazonica\b,Rodovia Transamazônica (BR-230),Brasil,"Etiqueta: «Br 230 Rod. Transamazonica» (MO)",Carretera federal brasileña.
+\bbr ?(230|364)\b,Carreteras federales BR-230 y BR-364,Brasil,"Etiquetas: «BR 230» (MO), «Rodovia BR 364, km 120» (FTG)",Carreteras federales brasileñas (sur del estado de Amazonas y Rondônia).
+\bzamora chinchipe\b|\bnangaritza\b,Zamora Chinchipe (cantón Nangaritza),Ecuador,"Etiqueta: «Zamora - Chinchipe: Nangaritza Canton Pachicutza. Camino al Hito» (UNICAMP)",Coordenada en el mar al norte de Miranda y estado declarado «Miranda»: ejemplar de Ecuador.
