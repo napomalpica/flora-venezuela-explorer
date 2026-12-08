@@ -74,11 +74,13 @@ export const REFS = {
     corta: "Llamozas et al. (2003)",
     completa: "Llamozas, S., R. Duno de Stefano, W. Meier, R. Riina, F. Stauffer, G. Aymard, O. Huber & R. Ortiz. 2003. Libro rojo de la flora venezolana. Provita, Fundación Polar y Fundación Instituto Botánico de Venezuela Dr. Tobías Lasser, Caracas. ISBN 980-6355-03-2.",
   },
+  // Año, versión, DOI y fecha de descarga salen de la cita del eml.xml de la copia de la
+  // UICN en GBIF (flora.json → meta.iucn_lista, build_web_data.py → leer_cita_iucn):
+  // al cargar una versión nueva, la cita cambia sola. Se rellenan con rellenarCita().
   iucn: {
     nombre: "Lista Roja de Especies Amenazadas de la UICN",
-    corta: "UICN (2026)",
-    // «Version 2026-1» indicada por el autor del proyecto; la fecha de descarga sale de flora.json
-    completa: "IUCN. 2026. The IUCN Red List of Threatened Species. Version 2026-1. https://www.iucnredlist.org (datos descargados: {iucn_fecha}).",
+    corta: "UICN ({iucn_anio})",
+    completa: "IUCN. {iucn_anio}. The IUCN Red List of Threatened Species. Version {iucn_lista_version}. https://www.iucnredlist.org. https://doi.org/{iucn_doi} (copia en GBIF.org; datos descargados: {iucn_fecha}).",
   },
   arbolesEndemicos: {
     nombre: "Lista roja de los árboles endémicos de Venezuela",
@@ -132,15 +134,29 @@ export const REFS = {
   },
 };
 
-// Cita completa con los valores que solo se conocen al cargar los datos.
-export function refFull(key, meta = {}) {
+// Valores de las citas que solo se conocen al cargar los datos (flora.json → meta).
+// store.js → initCore llama a usarMetaEnCitas(meta) en cuanto lee flora.json.
+let META_CITAS = {};
+export function usarMetaEnCitas(meta = {}) { META_CITAS = meta || {}; }
+const SIN_DATO = "no registrada";
+function rellenarCita(texto = "", meta = META_CITAS) {
+  const iu = meta.iucn_lista || {};
+  return texto
+    .replace("{iucn_anio}", iu.anio || "s. f.")
+    .replace("{iucn_lista_version}", iu.version || SIN_DATO)
+    .replace(/ https:\/\/doi\.org\/\{iucn_doi\}/, iu.doi ? ` https://doi.org/${iu.doi}` : "")
+    .replace("{iucn_fecha}", iucnDownloadDate(meta));
+}
+
+// Cita completa (listas de referencias).
+export function refFull(key, meta = META_CITAS) {
   const r = REFS[key];
-  return r ? r.completa.replace("{iucn_fecha}", iucnDownloadDate(meta)) : "";
+  return r ? rellenarCita(r.completa, meta) : "";
 }
 
 // flora.json → meta.iucn_version guarda la FECHA DE DESCARGA de los datos de la
-// UICN (AAAA-MM-DD). Se muestra como fecha de descarga.
-export function iucnDownloadDate(meta = {}) {
+// UICN (AAAA-MM-DD), no la versión de la Lista Roja (esa va en meta.iucn_lista.version).
+export function iucnDownloadDate(meta = META_CITAS) {
   const v = meta.iucn_version;
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || "");
   if (!m) return v || "fecha no registrada";
@@ -156,7 +172,7 @@ export function iucnDownloadDate(meta = {}) {
 //   refIn("catalogo")    → «Hokche et al. 2008»                 (para «(…, p. 82)»)
 // citaEnTexto convierte cualquier cita narrativa («Lárez et al. (2011)») a la forma entre paréntesis.
 export const citaEnTexto = (cita) => (cita || "").replace(/\s*\((.*)\)$/, " $1");
-export const refCite = (key) => REFS[key]?.corta || "";
+export const refCite = (key) => rellenarCita(REFS[key]?.corta || "");
 export const refIn = (key) => citaEnTexto(refCite(key));
 export const refParen = (key) => `(${refIn(key)})`;
 export const refName = (key) => {

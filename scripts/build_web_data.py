@@ -844,9 +844,38 @@ class WCVPBackbone:
 # ==========================================================================
 # 2. CARGA DE IUCN RED LIST
 # ==========================================================================
+def leer_cita_iucn(eml_txt):
+    """Versión, año, DOI y fecha de descarga de la Lista Roja, leídos de la cita que
+    el propio conjunto declara en eml.xml (copia de la UICN en GBIF), p. ej.:
+    «IUCN (2026). The IUCN Red List of Threatened Species. Version 2026-1.
+    https://www.iucnredlist.org. Downloaded on 2026-07-28. https://doi.org/10.15468/0qnb58».
+    La web cita la Lista Roja con estos valores (config.js → REFS.iucn), nunca con
+    una versión escrita a mano. Si la cita no trae versión o año, se detiene: no se
+    publica una cita que no corresponda a los datos cargados."""
+    m = re.search(r"<citation[^>]*>(.*?)</citation>", eml_txt, re.S)
+    cita = re.sub(r"\s+", " ", m.group(1)).strip() if m else ""
+    anio = re.search(r"IUCN \((\d{4})\)", cita)
+    version = re.search(r"Version (\d{4}-\d+)", cita)
+    descarga = re.search(r"Downloaded on (\d{4}-\d{2}-\d{2})", cita)
+    doi = re.search(r"https?://doi\.org/(10\.\S+?)\.?(?:\s|$)", cita)
+    if not (anio and version):
+        raise ValueError(
+            "eml.xml de la Lista Roja de la UICN sin año o versión en su cita "
+            f"(<citation>: {cita!r}). Revisa la descarga antes de publicar."
+        )
+    return {
+        "anio": anio.group(1),
+        "version": version.group(1),
+        "descarga": descarga.group(1) if descarga else "",
+        "doi": doi.group(1) if doi else "",
+        "cita_fuente": cita,
+    }
+
+
 def cargar_lookup_iucn(ruta_zip):
+    """Devuelve (lookup, fecha de descarga, cita de la versión cargada)."""
     if not ruta_zip or not os.path.exists(ruta_zip):
-        return {}, "No disponible"
+        return {}, "No disponible", {}
 
     taxon_cols = [
         "taxonID", "scientificName", "kingdom", "phylum", "class", "order",
@@ -860,13 +889,13 @@ def cargar_lookup_iucn(ruta_zip):
     ]
     vern_cols = ["taxonID", "language", "vernacularName", "isPreferredName"]
 
-    fecha_pub = "2026"
     with zipfile.ZipFile(ruta_zip, "r") as zf:
-        if "eml.xml" in zf.namelist():
-            eml_txt = zf.read("eml.xml").decode("utf-8", errors="ignore")
-            m = re.search(r"<pubDate>\s*([0-9\-]+)\s*</pubDate>", eml_txt)
-            if m:
-                fecha_pub = m.group(1).strip()
+        if "eml.xml" not in zf.namelist():
+            raise ValueError(f"{ruta_zip} no trae eml.xml: no se puede saber qué versión de la Lista Roja es.")
+        eml_txt = zf.read("eml.xml").decode("utf-8", errors="ignore")
+        cita_iucn = leer_cita_iucn(eml_txt)
+        m = re.search(r"<pubDate>\s*([0-9\-]+)\s*</pubDate>", eml_txt)
+        fecha_pub = cita_iucn["descarga"] or (m.group(1).strip() if m else "")
 
         df_tax = pd.read_csv(zf.open("taxon.txt"), sep="\t", header=None, names=taxon_cols, low_memory=False)
         df_dist = pd.read_csv(zf.open("distribution.txt"), sep="\t", header=None, names=dist_cols, low_memory=False)
@@ -935,7 +964,7 @@ def cargar_lookup_iucn(ruta_zip):
             "u": short_path,
             "v": "" if pd.isna(row.vern_es) else str(row.vern_es).strip(),
         }
-    return lookup, fecha_pub
+    return lookup, fecha_pub, cita_iucn
 
 
 def cargar_overrides_manuales():
@@ -1709,7 +1738,7 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
         raise FileNotFoundError("No se encontró 'wcvp.zip' o 'wcvp (3).zip'. Colócalo en data-wcvp/wcvp.zip.")
 
     ruta_iucn = next((p for p in CANDIDATOS_IUCN if os.path.exists(p)), None)
-    lookup_iucn, fecha_iucn = cargar_lookup_iucn(ruta_iucn)
+    lookup_iucn, fecha_iucn, cita_iucn = cargar_lookup_iucn(ruta_iucn)
     overrides = cargar_overrides_manuales()
 
     registros_excel, registros_solo_lr = leer_fuente_excel_principal(ruta_excel)
@@ -2435,7 +2464,9 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
             "powo_veto_endemismo": VETO_POWO_ENDEMISMO,
             "gps_state_enrichment": resumen_gps["activo"],
             "iucn_cargada": bool(lookup_iucn),
-            "iucn_version": fecha_iucn,
+            "iucn_version": fecha_iucn,   # fecha de descarga (AAAA-MM-DD), no la versión
+            # Versión de la Lista Roja cargada, de la cita de su eml.xml (config.js → REFS.iucn)
+            "iucn_lista": cita_iucn,
             "familias": familias_unicas,
             "habitos": habitos_unicos,
             "clados": CLADOS_LISTA,
@@ -2576,7 +2607,7 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
     print(f"TOTAL ESPECIES VASCULARES VÁLIDAS ÚNICAS (POWO Accepted): {len(species_payload):,}")
     print(f"TOTAL SINÓNIMOS VINCULADOS (excluidos de conteos): {len(synonyms_payload):,}")
     print(f"Familias válidas: {len(familias_unicas):,} | Catálogos florísticos: {fuentes_lista}")
-    print(f"IUCN cargada: {bool(lookup_iucn)} (versión: {fecha_iucn})")
+    print(f"IUCN cargada: {bool(lookup_iucn)} (versión {cita_iucn.get('version', '—')}, descargada el {fecha_iucn})")
     print(f"Archivo web generado: {SALIDA_JSON} ({size_mb:.2f} MB)")
 
 

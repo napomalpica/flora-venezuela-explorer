@@ -4,7 +4,7 @@
 // scripts/build_web_data.py (species_payload) y se decodifica aquí en un único
 // lugar para mantener la coherencia Python ↔ JS.
 // =============================================================================
-import { PATHS, THREAT_LR, THREAT_IUCN, STATES, NATIONAL_SOURCES, STATE_LIST_KEYS, EVIDENCE } from "./config.js";
+import { PATHS, THREAT_LR, THREAT_IUCN, STATES, NATIONAL_SOURCES, STATE_LIST_KEYS, EVIDENCE, usarMetaEnCitas } from "./config.js";
 
 const cache = new Map();
 
@@ -41,6 +41,7 @@ export async function initCore(onMsg = () => {}) {
   M.fuentesRaw = (M.fuentes || []).slice();
   M.fuentes = M.fuentesRaw.map((l) => NATIONAL_SOURCES[l]?.label || l);
   DB.meta = M;
+  usarMetaEnCitas(M);   // versión de la Lista Roja de la UICN y demás valores de las citas
   DB.species = json.species.map((a) => {
     const lr = a[7] || "NE";
     const iu = a[9] || "NE";

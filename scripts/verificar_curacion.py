@@ -161,8 +161,26 @@ def c4_citas() -> None:
             check(False, f"{origen}: {p} · «{cita[:90]}»")
         return len(problemas)
 
+    # Huecos que config.js → rellenarCita llena con flora.json → meta al cargar la web
+    # (la integración continua no tiene datos): se revisa el estilo con un valor de la
+    # forma que tendrá. Un hueco no declarado aquí es un fallo.
+    import re
+    ejemplo_huecos = {
+        "{iucn_anio}": "2026",
+        "{iucn_lista_version}": "2026-1",
+        "{iucn_doi}": "10.15468/0qnb58",
+        "{iucn_fecha}": "28 de julio de 2026",
+    }
+    def rellenar(cita: str) -> str:
+        for hueco, valor in ejemplo_huecos.items():
+            cita = cita.replace(hueco, valor)
+        return cita
+
     refs = _refs_config()
-    n = sum(revisar(f"config.js REFS.{k}", c) for k, c in refs.items())
+    sueltos = {k: h for k, c in refs.items() if (h := re.findall(r"\{\w+\}", rellenar(c)))}
+    check(not sueltos, "config.js: todos los huecos de REFS están declarados"
+                       + (f"; sin declarar: {sueltos}" if sueltos else ""))
+    n = sum(revisar(f"config.js REFS.{k}", rellenar(c)) for k, c in refs.items())
     check(n == 0 and len(refs) > 10, f"config.js: {len(refs)} referencias de REFS en estilo botánico")
 
     with (CUR / "citas_obras.csv").open("r", encoding="utf-8-sig", newline="") as f:
