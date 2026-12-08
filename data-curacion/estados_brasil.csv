@@ -1,31 +1,30 @@
 # Unidades federativas de Brasil: sigla ISO 3166-2:BR (locationID «BR-XX» de Flora e Funga do Brasil) y nombre oficial (IBGE).
-# Nombre en la nota de endemismo y región TDWG para el respaldo de la presencia (scripts/listas_paises_vecinos.py → nativas_en_vecinos); una sigla que no esté aquí detiene el script.
-# tdwg: región TDWG de nivel 3 (Brummitt 2001): BZN Norte, BZE Nordeste, BZC Centro-Oeste, BZL Sudeste, BZS Sur. Solo BZN es país vecino (scripts/territorio.py → PAISES_VECINOS).
-sigla,nombre,tdwg
-AC,Acre,BZN
-AL,Alagoas,BZE
-AP,Amapá,BZN
-AM,Amazonas,BZN
-BA,Bahia,BZE
-CE,Ceará,BZE
-DF,Distrito Federal,BZC
-ES,Espírito Santo,BZL
-GO,Goiás,BZC
-MA,Maranhão,BZE
-MT,Mato Grosso,BZC
-MS,Mato Grosso do Sul,BZC
-MG,Minas Gerais,BZL
-PA,Pará,BZN
-PB,Paraíba,BZE
-PR,Paraná,BZS
-PE,Pernambuco,BZE
-PI,Piauí,BZE
-RJ,Rio de Janeiro,BZL
-RN,Rio Grande do Norte,BZE
-RS,Rio Grande do Sul,BZS
-RO,Rondônia,BZN
-RR,Roraima,BZN
-SC,Santa Catarina,BZS
-SP,São Paulo,BZL
-SE,Sergipe,BZE
-TO,Tocantins,BZN
+# Solo para mostrar el nombre en la nota de endemismo (scripts/listas_paises_vecinos.py); una sigla que no esté aquí detiene el script.
+sigla,nombre
+AC,Acre
+AL,Alagoas
+AP,Amapá
+AM,Amazonas
+BA,Bahia
+CE,Ceará
+DF,Distrito Federal
+ES,Espírito Santo
+GO,Goiás
+MA,Maranhão
+MT,Mato Grosso
+MS,Mato Grosso do Sul
+MG,Minas Gerais
+PA,Pará
+PB,Paraíba
+PR,Paraná
+PE,Pernambuco
+PI,Piauí
+RJ,Rio de Janeiro
+RN,Rio Grande do Norte
+RS,Rio Grande do Sul
+RO,Rondônia
+RR,Roraima
+SC,Santa Catarina
+SP,São Paulo
+SE,Sergipe
+TO,Tocantins

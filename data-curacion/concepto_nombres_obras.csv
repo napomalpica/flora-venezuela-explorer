@@ -1,0 +1,9 @@
+# Nombres que una obra venezolana o del Escudo Guayanés usa en un sentido más amplio que POWO/WCVP: la obra incluye en ellos un taxón que POWO acepta aparte y da nativo de Venezuela.
+# No mueve ningún registro (regla taxonómica: un nombre que está en POWO nunca se fuerza a otro); build_web_data.py añade la frase a la nota de estatus de la especie de flora.json (columna nombre_flora), con la obra y la página.
+# nombre_obra = el nombre que la obra incluye en el de nombre_flora (como sinónimo o como subespecie); nombre_powo = su nombre aceptado en la WCVP; relacion: sinonimo / subespecie.
+# Revisado el 2026-12-08 en el PDF de cada obra (página impresa).
+nombre_flora,nombre_obra,relacion,nombre_powo,cita_corta,pagina
+Nymphoides indica,Nymphoides humboldtiana,sinonimo,Nymphoides humboldtiana,Funk et al. 2007,422
+Ceratophyllum muricatum,Ceratophyllum muricatum subsp. australe,subespecie,Ceratophyllum australe,Funk et al. 2007,240
+Bidens bipinnata,Bidens cynapiifolia,sinonimo,Bidens cynapiifolia,Duno de Stefano et al. 2007,370
+Rhynchospora brownii,Rhynchospora brownii subsp. americana,subespecie,Rhynchospora rugosa,Funk et al. 2007,93

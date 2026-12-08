@@ -1398,6 +1398,73 @@ def leer_fuentes_adicionales():
 
 FUENTE_BIBLIOGRAFIA = "Bibliografía regional y revisiones"
 ESPECIES_NUEVAS_BIBLIO_CSV = os.path.join(CARPETA_CURACION, "especies_nuevas_bibliografia.csv")
+CONCEPTO_NOMBRES_CSV = os.path.join(CARPETA_CURACION, "concepto_nombres_obras.csv")
+ESTATUS_CATALOGO_CSV = os.path.join(CARPETA_CURACION, "catalogo_2008_estatus.csv")
+FUENTE_CATALOGO = "Nuevo Catálogo (2008)"
+
+
+def leer_estatus_catalogo():
+    """{binomio: {"clase", "frases", "paginas", "dudoso"}} del estatus que IMPRIME el Nuevo Catálogo
+    (data-curacion/catalogo_2008_estatus.csv, leído del PDF con scripts/leer_catalogo_pdf.py --estatus).
+
+    Por binomio, con las entradas completas (no los encabezados de especies con variedades): nativa si
+    alguna entrada es nativa o no imprime estatus (en el Catálogo, sin frase = nativa; p. ej. «Nativa y
+    cultivada», «También cultivada»); si no, introducida si alguna lo es; si no, cultivada. Las de clase
+    «desconocido» no deciden. Es el estatus del libro impreso: manda sobre la transcripción de cultivadas
+    (nuevo_catalogo_2008_cultivadas.csv, que daba como «Cultivada» entradas «Nativa y cultivada» o
+    «Introducida y cultivada») y sobre la marca «cultivado» de GBIF. POWO/WCVP sigue mandando sobre él."""
+    out = {}
+    if not os.path.exists(ESTATUS_CATALOGO_CSV):
+        return out
+    por_bin = {}
+    with open(ESTATUS_CATALOGO_CSV, encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(l for l in f if not l.startswith("#")):
+            if r["completa"] != "1" or r["clase"] == "desconocido":
+                continue
+            por_bin.setdefault(r["binomio"], []).append(r)
+    for b, filas in por_bin.items():
+        clases = {("nativa" if r["clase"] == "sin_estatus" else r["clase"]) for r in filas}
+        clase = next(c for c in ("nativa", "introducida", "cultivada") if c in clases)
+        elegidas = [r for r in filas if (("nativa" if r["clase"] == "sin_estatus" else r["clase"]) == clase)]
+        out[b] = {
+            "clase": clase,
+            "frases": [r["frase_estatus"] for r in elegidas if r["frase_estatus"]],
+            "paginas": sorted({int(r["pagina"]) for r in elegidas if r["pagina"]}),
+            "dudoso": all(r["dudoso"] == "1" for r in elegidas),
+        }
+    return out
+
+
+ESTATUS_CATALOGO = {}   # se llena en construir_json_web
+
+
+def leer_concepto_nombres():
+    """{nombre_flora: [filas]} de data-curacion/concepto_nombres_obras.csv: obras que usan un nombre en un
+    sentido más amplio que POWO (incluyen en él un taxón que POWO acepta aparte). Solo nota, nunca cruce."""
+    out = {}
+    if not os.path.exists(CONCEPTO_NOMBRES_CSV):
+        return out
+    with open(CONCEPTO_NOMBRES_CSV, encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(l for l in f if not l.startswith("#")):
+            if r["relacion"] not in ("sinonimo", "subespecie") or not r["pagina"].strip():
+                raise SystemExit(f"concepto_nombres_obras.csv: relación o página inválida en {r}")
+            out.setdefault(r["nombre_flora"].strip(), []).append(r)
+    return out
+
+
+def frase_concepto(filas, nativas_ven):
+    """«Duno de Stefano et al. (2007, p. 370) incluyen a Bidens cynapiifolia como sinónimo; en POWO es otra
+    especie, nativa de Venezuela, ...»"""
+    partes = []
+    for r in filas:
+        rel = "como sinónimo" if r["relacion"] == "sinonimo" else "como subespecie"
+        otra = (f"«{r['nombre_obra']}», que en POWO es «{r['nombre_powo']}»"
+                if r["nombre_obra"] != r["nombre_powo"] else f"«{r['nombre_obra']}»")
+        nativa = " (nativa de Venezuela)" if r["nombre_powo"] in nativas_ven else ""
+        autores, anio = r["cita_corta"].rsplit(" ", 1)
+        partes.append(f"{autores} ({anio}, p. {r['pagina']}) incluyen en este nombre, {rel}, a {otra}{nativa}")
+    return ("Concepto del nombre: " + "; ".join(partes) + ". POWO las trata como especies distintas: los "
+            "registros venezolanos de este nombre pueden corresponder a esa otra especie.")
 
 
 def leer_especies_nuevas_bibliografia():
@@ -1762,6 +1829,10 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
     ruta_iucn = next((p for p in CANDIDATOS_IUCN if os.path.exists(p)), None)
     lookup_iucn, fecha_iucn, cita_iucn = cargar_lookup_iucn(ruta_iucn)
     overrides = cargar_overrides_manuales()
+    ESTATUS_CATALOGO.clear()
+    ESTATUS_CATALOGO.update(leer_estatus_catalogo())
+    if not ESTATUS_CATALOGO:
+        raise SystemExit(f"Falta {ESTATUS_CATALOGO_CSV}: ejecute scripts/leer_catalogo_pdf.py --estatus.")
 
     registros_excel, registros_solo_lr = leer_fuente_excel_principal(ruta_excel)
     registros_adicionales_curados, registros_gbif = leer_fuentes_adicionales()
@@ -1823,6 +1894,7 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
             "end_powo": 1 if acc_id in backbone.ven_endemic_ids else 0,
             "marcado_cultivada": False,
             "marcado_introducida": False,
+            "estatus_catalogo": [],      # estatus impreso en el Catálogo de cada nombre que la une
             "lr_codes": set(),
             "lr_orig_entries": [],
             "pares_alt": [],
@@ -1856,10 +1928,17 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
             entry["end_lr_raw"] = 1
 
         est_o = (rec.get("estatus_origen") or "").lower()
-        if "cultivad" in est_o:
-            entry["marcado_cultivada"] = True
-        if "introducid" in est_o or "naturalizad" in est_o:
-            entry["marcado_introducida"] = True
+        est_cat = (ESTATUS_CATALOGO.get(rec["nombre_original"])
+                   if FUENTE_CATALOGO in rec["fuentes"] else None)
+        if est_cat:
+            # El Catálogo impreso da el estatus de este nombre: manda sobre el de la transcripción
+            if (rec["nombre_original"], est_cat) not in entry["estatus_catalogo"]:
+                entry["estatus_catalogo"].append((rec["nombre_original"], est_cat))
+        else:
+            if "cultivad" in est_o:
+                entry["marcado_cultivada"] = True
+            if "introducid" in est_o or "naturalizad" in est_o:
+                entry["marcado_introducida"] = True
 
         if rec["lr_code"] != "NE":
             entry["lr_codes"].add(rec["lr_code"])
@@ -2300,8 +2379,13 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
     notas_cultivada_vna = 0          # cultivadas del Catálogo naturalizadas en VNA según WCVP (nota en ficha)
     estatus_fuera_neotropico = []    # sin estatus WCVP en Venezuela y nativas solo fuera del Neotrópico → introducida
     estatus_por_griis = []           # sin estatus WCVP en Venezuela y exóticas según GRIIS → introducida
+    cultivada_catalogo = {}          # powo_id -> [frase del Catálogo, páginas]: nativa/introducida y cultivada
+    estatus_por_catalogo = Counter()  # sin estatus WCVP en Venezuela: estatus decidido por el Catálogo impreso
     griis_especies = {}              # powo_id -> [binomio con que la nombra GRIIS, 1 si invasora]
     nativa_ven = {}                  # id -> 1 nativa / 2 introducida en Venezuela (WCVP)
+    concepto_nombres = leer_concepto_nombres()   # obras con un concepto más amplio que POWO (solo nota)
+    concepto_usados = set()
+    nombres_nativos_ven = {v["name"] for v in lista_validas if v.get("acc_id") in backbone.ven_native_ids}
 
     for idx_num, x in enumerate(lista_validas):
         acc_id = x["acc_id"]
@@ -2331,11 +2415,23 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
             end_lr_f = x["end_lr_raw"]
             end_powo_f = x["end_powo"]
 
+        # Estatus impreso en el Catálogo (todas las entradas que se unen a la especie): nativa si alguna
+        # lo es, si no introducida, si no cultivada (leer_estatus_catalogo).
+        clases_cat = {e["clase"] for _, e in x["estatus_catalogo"]}
+        clase_cat = next((c for c in ("nativa", "introducida", "cultivada") if c in clases_cat), "")
         if end_cat_f == 1 or end_lr_f == 1 or end_powo_f == 1:
             bio_status = 0  # Endémica de Venezuela
         elif acc_id in backbone.ven_native_ids:
             bio_status = 1  # Nativa de Venezuela (No Endémica)
-        elif acc_id in backbone.ven_introduced_ids or x["marcado_introducida"]:
+        elif acc_id in backbone.ven_introduced_ids:
+            bio_status = 2  # Introducida / Naturalizada (WCVP)
+        elif clase_cat:
+            # La WCVP no la registra en Venezuela: manda el estatus impreso en el Catálogo, por encima de
+            # la transcripción de cultivadas y de la marca «cultivado» de GBIF (p. ej. Agave vivipara,
+            # «Nativa y cultivada», p. 673). Las reglas (a) y (b) de abajo siguen aplicándose.
+            bio_status = {"nativa": 1, "introducida": 2, "cultivada": 3}[clase_cat]
+            estatus_por_catalogo[clase_cat] += 1
+        elif x["marcado_introducida"]:
             bio_status = 2  # Introducida / Naturalizada
         elif x["marcado_cultivada"]:
             bio_status = 3  # Cultivada
@@ -2356,6 +2452,19 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
             gs = griis_por_acc[acc_id]
             griis_especies[x["powo_id"]] = [" / ".join(sorted({g["binomio"] for g in gs})),
                                             int(any(g["invasora"] for g in gs))]
+
+        # «Nativa y cultivada», «Introducida y cultivada»… tal como lo imprime el Catálogo (decisión del
+        # autor, 2026-12-08): el estatus sigue siendo nativa / introducida (conteos y filtros), y la ficha
+        # dice además «y cultivada», con la frase y la página. Solo si la clase del Catálogo coincide con
+        # el estatus publicado y la frase afirma el cultivo (no «posiblemente cultivada», ni «cultivada?»).
+        if clase_cat and bio_status in (0, 1, 2) and clase_cat == ("introducida" if bio_status == 2 else "nativa"):
+            frases = [(n, e) for n, e in x["estatus_catalogo"] if e["clase"] == clase_cat]
+            con_cultivo = [(n, f, e["paginas"]) for n, e in frases for f in e["frases"]
+                           if re.search(r"(?<!posiblemente )(?<!probablemente )cultivad[ao](?!\?)", f, re.I)]
+            if con_cultivo:
+                cultivada_catalogo[x["powo_id"]] = [
+                    " / ".join(dict.fromkeys(f for _, f, _ in con_cultivo)),
+                    sorted({p for _, _, ps in con_cultivo for p in ps})]
 
         bio_counts[BIO_STATUS_LIST[bio_status]] += 1
 
@@ -2383,7 +2492,9 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
         # Cultivada según el Catálogo, pero WCVP la registra introducida (naturalizada) SOLO en las
         # Antillas Venezolanas: POWO manda (Introducida / Naturalizada) y la ficha lo explica
         # (decisión del autor, 2026-12-01).
-        if (bio_status == 2 and x["marcado_cultivada"] and not x["marcado_introducida"]
+        cultivada_cat = (clase_cat == "cultivada" if clase_cat
+                         else x["marcado_cultivada"] and not x["marcado_introducida"])
+        if (bio_status == 2 and cultivada_cat and acc_id in backbone.ven_introduced_ids
                 and backbone.introducida_en.get(acc_id) == {"VNA"}):
             notas_list.append("Estatus: el Nuevo Catálogo (Hokche et al. 2008) la da como cultivada; POWO/WCVP la "
                               "registra como introducida (naturalizada) en las Antillas Venezolanas. Siguiendo a POWO, "
@@ -2404,6 +2515,9 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
                 notas_list.append(
                     f"Estatus: POWO/WCVP no registra esta especie en Venezuela.{griis_txt} Siguiendo a GRIIS, figura "
                     "como Introducida / Naturalizada.")
+        if x["name"] in concepto_nombres:
+            notas_list.append(frase_concepto(concepto_nombres[x["name"]], nombres_nativos_ven))
+            concepto_usados.add(x["name"])
         # Especies con veto: la nota la escribe scripts/notas_endemismo.py (obra, página y áreas WCVP)
         nota = " | ".join(notas_list)
         src_idxs = sorted(fuente_to_idx[f] for f in x["fuentes"] if f in fuente_to_idx)
@@ -2527,6 +2641,11 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
             "fuentes": " | ".join(fuentes_lista[i] for i in src_idxs),
         })
 
+    sin_uso = set(concepto_nombres) - concepto_usados
+    if sin_uso:
+        raise SystemExit(f"concepto_nombres_obras.csv: nombres que no están en flora.json: {sorted(sin_uso)}")
+    print(f"  - Notas de concepto del nombre (concepto_nombres_obras.csv): {len(concepto_usados)}")
+
     payload = {
         "meta": {
             "total": len(species_payload),
@@ -2550,6 +2669,9 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
             "correcciones_catalogo": dict(Counter(r["resultado"] for r in INFORME_CORRECCIONES_CATALOGO)),
             # GRIIS Venezuela (config.js → REFS.griis; huecos {griis_anio}, {griis_version}, {griis_url},
             # {griis_fecha}): especies cruzadas por powo_id → [nombre en GRIIS, 1 si invasora]
+            # Nativas o introducidas que el Catálogo da además como cultivadas («Nativa y cultivada»,
+            # «Introducida y cultivada»…): powo_id -> [frase impresa, páginas] (config.js → ESTATUS_CULTIVADA)
+            "cultivada_catalogo": cultivada_catalogo,
             "griis": {**griis_cita, "vasculares": len(griis_regs),
                       "invasoras": sum(g["invasora"] for g in griis_regs),
                       "cruzadas_flora": len(griis_especies),
@@ -2674,6 +2796,10 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
         print(f"  - {label:36s}: {bio_counts[label]:,}")
     print(f"  - Endemismos nacionales vetados por POWO (presentes fuera de VEN): {vetos_powo_count:,}")
     print(f"  - Cultivadas del Catálogo naturalizadas en las Antillas Venezolanas (WCVP), con nota: {notas_cultivada_vna:,}")
+    print(f"  - Nativas / introducidas que el Catálogo da además como cultivadas (ficha «… y cultivada»): "
+          f"{len(cultivada_catalogo):,}")
+    print(f"  - Sin estatus WCVP en VEN, estatus del Catálogo impreso (catalogo_2008_estatus.csv): "
+          f"{dict(estatus_por_catalogo)} (antes de las reglas (a) y (b))")
     print(f"  - Sin estatus WCVP en VEN y nativas solo fuera del Neotrópico -> Introducida, con nota: {len(estatus_fuera_neotropico):,}")
     print(f"  - Sin estatus WCVP en VEN y exóticas según GRIIS -> Introducida, con nota: {len(estatus_por_griis):,} {estatus_por_griis}")
     print(f"  - GRIIS Venezuela: {len(griis_regs)} vasculares, {len(griis_especies)} en flora.json, "

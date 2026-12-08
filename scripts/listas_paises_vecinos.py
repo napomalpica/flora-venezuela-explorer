@@ -230,30 +230,6 @@ def _cap(b):
     return b[:1].upper() + b[1:]
 
 
-def nativas_en_vecinos(payload, ids):
-    """Especies de `ids` que la lista nacional de un país vecino registra como nativas en la parte vecina
-    de Venezuela: Colombia entera (TDWG CLM) y, de Brasil, solo los estados de la región TDWG Brasil
-    Norte (BZN), igual que territorio.PAISES_VECINOS para la WCVP. Mismo cruce que la nota de endemismo
-    (nombre aceptado o sinónimo WCVP único; se descarta un autor distinto).
-    Devuelve ({id: {code: [áreas vecinas]}}, {code: cita}); [] = nativa sin departamento indicado."""
-    from territorio import PAISES_VECINOS
-    with open(ESTADOS_BR, encoding="utf-8", newline="") as f:
-        tdwg_br = {r["nombre"]: r["tdwg"] for r in csv.DictReader(l for l in f if not l.startswith("#"))}
-    res, citas, _ = cruzar(payload, set(ids))
-    out = {}
-    for sid, regs in res.items():
-        v = {}
-        if "CO" in regs and "CLM" in PAISES_VECINOS:
-            v["CO"] = regs["CO"]["areas"]
-        if "BR" in regs:
-            norte = [a for a in regs["BR"]["areas"] if tdwg_br.get(a) in PAISES_VECINOS]
-            if norte:
-                v["BR"] = norte
-        if v:
-            out[sid] = v
-    return out, citas
-
-
 def frase(regs, citas):
     """«Las listas nacionales de los países vecinos también la registran como nativa: Colombia
     (Bernal et al. 2020: Antioquia y Cauca) y Brasil (Flora e Funga do Brasil 2026: Amazonas).»

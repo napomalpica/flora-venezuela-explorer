@@ -22,7 +22,7 @@ con su texto literal (p. ej. «= Aloe vera», «cultivada», «registro dudoso (
 No interpreta nada más: si el Catálogo no imprime estados o altitud, quedan vacíos.
 
 Uso:
-  python scripts/leer_catalogo_pdf.py <catalogo.pdf> <salida.json> [--endemicas data-curacion/catalogo_2008_endemicas.csv] [--generos data-curacion/catalogo_2008_generos.csv] [--autores data-curacion/catalogo_2008_autores.csv]
+  python scripts/leer_catalogo_pdf.py <catalogo.pdf> <salida.json> [--endemicas data-curacion/catalogo_2008_endemicas.csv] [--generos data-curacion/catalogo_2008_generos.csv] [--autores data-curacion/catalogo_2008_autores.csv] [--estatus data-curacion/catalogo_2008_estatus.csv]
 Requiere pymupdf (pip install pymupdf).
 """
 from __future__ import annotations
@@ -208,6 +208,62 @@ def _autoria(nombre, texto):
     return autor, pub
 
 
+PALABRA_ESTATUS = re.compile(r"\b(?:[Nn]ativa|[Ii]ntroducida|[Nn]aturalizada|[Cc]ultivada|[Ee]scapada|"
+                             r"[Ss]ubespont[aá]nea|[Aa]dventicia|[Aa]silvestrada|[Oo]riginaria|[Oo]rigen)\b")
+
+
+def _estatus(texto):
+    """Frase de estatus que imprime la entrada, literal: «Nativa y cultivada», «Introducida y
+    naturalizada», «Cultivada», «También cultivada»… Es la frase (de la coma o el punto anterior
+    al punto siguiente) que contiene la primera palabra de estatus. Vacía si la entrada no
+    imprime ninguna: en el Catálogo, una entrada sin frase de estatus es nativa."""
+    t = re.sub(r"\s+", " ", re.sub(r"(\w)-\s+(\w)", r"\1\2", texto))
+    m = PALABRA_ESTATUS.search(t)
+    if not m:
+        return ""
+    ini = max(t.rfind(". ", 0, m.start()), t.rfind(", ", 0, m.start()))
+    ini = 0 if ini < 0 else ini + 2
+    fin = t.find(". ", m.end())
+    frase = t[ini:] if fin < 0 else t[ini:fin]
+    # sin la altitud ni las siglas que siguen cuando la frase no termina en punto («Introducida? TA»;
+    # «cultivada en DF NE» las conserva), ni el sinónimo o la referencia que siguen en las listas de
+    # cultivadas del final de algunas familias («cultivada Castanea vulgaris Lam», «cultivada (Pittier et al»)
+    en = re.match(r".*?\ben(?:\s[A-Z]{2}\b)+", frase)
+    if en:
+        return en.group(0)
+    frase = re.split(r"\s(?=\d)|\s(?=[A-Z]{2}\b)|\s(?=[A-Z][a-z]+ [a-z]+ [A-Z(])|"
+                     r"\s(?=[A-Z][a-z]+, [A-Z]\b)|\s(?=\([A-Z][a-z]+ et al)", frase)[0]
+    return frase.strip().rstrip(".,")
+
+
+def clase_estatus(frase):
+    """Clase del estatus impreso: (clase, dudoso). clase ∈ nativa / introducida / cultivada /
+    sin_estatus / desconocido. Una entrada sin frase es nativa (sin_estatus); una frase sin
+    estatus reconocible («Origen en Venezuela desconocido») es «desconocido» y no decide. Lo que va entre paréntesis
+    («Cultivada (nativa de África)») y «nativa de X» son el origen, no el estatus en Venezuela.
+    «También cultivada» / «A veces cultivada» = nativa que además se cultiva. Las partes
+    inciertas («posiblemente naturalizada», «Naturalizada?», «inciertamente nativa») no deciden
+    si hay una parte firme; si solo hay parte incierta, deciden con dudoso = True."""
+    s = re.sub(r"\([^)]*\)", "", frase or "").lower().strip()
+
+    def _clase(x):
+        if re.search(r"\bnativa\b(?!\s+de\b)", x) or re.match(r"(también|a veces)\s+cultivada", x):
+            return "nativa"
+        if re.search(r"introducid|naturalizad|escapad|subespont|adventici|asilvestrad", x):
+            return "introducida"
+        if "cultivad" in x:
+            return "cultivada"
+        return "sin_estatus"
+
+    firme = re.sub(r"\b(?:posiblemente|probablemente|inciertamente)\s+\w+|\w+\?", "", s)
+    c = _clase(firme)
+    if c == "sin_estatus" and s:
+        c2 = _clase(s)
+        # frase sin estatus reconocible («Origen en Venezuela desconocido»): el Catálogo no decide
+        return (c2, True) if c2 != "sin_estatus" else ("desconocido", True)
+    return c, False
+
+
 def _entrada(cab, texto, familia, pagina):
     """Una entrada a partir de su texto. Si tras las siglas empieza otra entrada (nombre que el
     PDF no marcó con la tipografía de aceptado), devuelve también ese resto."""
@@ -258,6 +314,8 @@ def _entrada(cab, texto, familia, pagina):
         # errata del libro: mínimo impreso mayor que el máximo, o más de 5.000 m (techo de Venezuela)
         "alt_rara": bool(alts) and (alts[0][1] > 5000 or (len(nums) >= 2 and nums[0] > nums[1])),
         "endemica": bool(re.search(r"\bEnd[ée]mica\b", propio)),
+        "estatus": _estatus(propio if siguiente else texto),
+        "habito": bool(HABITO.search(propio if siguiente else texto)),
         "secuencias_siglas": nruns,
         "texto": propio if siguiente else texto,
     }
@@ -336,6 +394,33 @@ def escribir_endemicas(E, path):
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["nombre", "familia", "pagina"])
         w.writerows(filas)
+    return len(filas)
+
+
+def escribir_estatus(E, path):
+    """Estatus en Venezuela de cada entrada aceptada del Catálogo, con la frase tal como la
+    imprime el libro y su página. Lo lee scripts/build_web_data.py: para las especies que la WCVP
+    no registra en Venezuela, el estatus del Catálogo impreso manda sobre la transcripción de
+    cultivadas (data-fuentes/adicionales/nuevo_catalogo_2008_cultivadas.csv) y sobre la marca
+    «cultivado» de GBIF. completa = 0: encabezado de una especie con variedades o subespecies
+    (sin hábito, estados ni estatus propios), que no cuenta."""
+    import csv
+    filas = set()
+    for e in E:
+        clase, dudoso = clase_estatus(e["estatus"])
+        completa = int(bool(e["habito"] or e["estados"] or e["dudosos"] or e["estatus"]))
+        filas.add((e["nombre"], " ".join(e["nombre"].split()[:2]), e["familia"], e["pagina"],
+                   e["estatus"], clase, int(dudoso), completa))
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        f.write("# Estatus en Venezuela de cada entrada aceptada del Nuevo Catálogo (Hokche et al. 2008), leído del PDF "
+                "con scripts/leer_catalogo_pdf.py. frase_estatus = texto literal («Nativa y cultivada», «Introducida y "
+                "naturalizada»…); vacía = el libro no imprime estatus (nativa). clase: nativa / introducida / cultivada / "
+                "sin_estatus (= nativa) / desconocido (frase sin estatus, no decide). dudoso = 1 si solo hay estatus incierto («Naturalizada?», «Posiblemente cultivada»). "
+                "completa = 0: encabezado de especie con variedades. pagina = página impresa. El PDF disponible cubre "
+                "dicotiledóneas y monocotiledóneas (pp. 185–830).\n")
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["nombre", "binomio", "familia", "pagina", "frase_estatus", "clase", "dudoso", "completa"])
+        w.writerows(sorted(filas, key=lambda r: (r[0], r[3] or 0)))
     return len(filas)
 
 
@@ -426,6 +511,9 @@ if __name__ == "__main__":
     if "--endemicas" in sys.argv:
         n = escribir_endemicas(E, sys.argv[sys.argv.index("--endemicas") + 1])
         print(f"endémicas según el Catálogo: {n}")
+    if "--estatus" in sys.argv:
+        n = escribir_estatus(E, sys.argv[sys.argv.index("--estatus") + 1])
+        print(f"entradas con estatus leído del Catálogo: {n}")
     if "--autores" in sys.argv:
         n, con = escribir_autores(E, sys.argv[sys.argv.index("--autores") + 1])
         print(f"nombres con autor según el Catálogo: {con} de {n}")

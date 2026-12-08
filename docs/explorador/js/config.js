@@ -644,11 +644,11 @@ export const RESPALDO_NIVELES = {
   },
   2: {
     label: "Documentada en Venezuela, fuera de POWO",
-    explica: "POWO no la registra en Venezuela, pero la documenta el Nuevo Catálogo u otra obra venezolana (obras regionales, protólogos, Libro Rojo) o varios ejemplares de herbario: al menos 2, uno con coordenadas válidas, de una especie nativa en un país vecino según POWO o según la lista nacional de Colombia o del norte de Brasil.",
+    explica: "POWO no la registra en Venezuela, pero la documenta el Nuevo Catálogo u otra obra venezolana (obras regionales, protólogos, Libro Rojo) o varios ejemplares de herbario: al menos 2, uno con coordenadas válidas, de una especie nativa en un país vecino según POWO, salvo que una revisión dé el nombre como mal aplicado en Venezuela.",
   },
   3: {
     label: "Registro de herbario sin corroborar",
-    explica: "Solo la documentan ejemplares de herbario (GBIF o PteridoPortal) que ninguna otra fuente corrobora: un único ejemplar, ninguno con coordenadas válidas, una especie que no es nativa en ningún país vecino (ni según POWO ni según las listas nacionales de Colombia y Brasil) o un nombre que una revisión da como mal aplicado en Venezuela. El registro existe; hay que corroborar su identificación.",
+    explica: "Solo la documentan ejemplares de herbario (GBIF o PteridoPortal) que ninguna otra fuente corrobora: un único ejemplar, ninguno con coordenadas válidas, una especie que POWO no da nativa en ningún país vecino o un nombre que una revisión da como mal aplicado en Venezuela. El registro existe; hay que corroborar su identificación.",
     aviso: {
       short: "Sin corroborar",
       cls: "pill-warn",
@@ -669,6 +669,17 @@ export const RESPALDO_NIVELES = {
 };
 export const RESPALDO_ORDER = Object.keys(RESPALDO_NIVELES);
 export const respaldoNivel = (n) => RESPALDO_NIVELES[n] || null;
+
+// ---------------------------------------------------------------------------
+// Estatus «… y cultivada» tal como lo imprime el Nuevo Catálogo (flora.json → meta.cultivada_catalogo,
+// scripts/build_web_data.py; decisión del autor, 2026-12-08). El estatus de conteos y filtros (bio) no
+// cambia: la especie sigue contando como endémica, nativa o introducida; la ficha añade «y cultivada».
+// ---------------------------------------------------------------------------
+export const ESTATUS_CULTIVADA = {
+  0: "Endémica y cultivada",
+  1: "Nativa y cultivada",
+  2: "Introducida y cultivada",
+};
 
 // ---------------------------------------------------------------------------
 // Correcciones de registros de GBIF (scripts/calidad_gbif.py → data/correcciones_gbif.json). Única
