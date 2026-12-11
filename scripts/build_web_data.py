@@ -1143,6 +1143,9 @@ def _cols_correccion(rec):
             "correccion_catalogo": rec.get("correccion_catalogo", "")}
 
 
+            # Estados de ejemplares cultivados de GBIF (procesar_gbif.py): evidencia «Cultivada (herbario)»,
+            # aparte; nunca entran en los estados de la especie ni en su altitud.
+            "estados_cultivados": " ".join(rec.get("estados_cultivados") or []),
 def leer_fuente_excel_principal(ruta_excel):
     """
     Separa el Excel en:
@@ -1335,6 +1338,7 @@ def leer_fuentes_adicionales():
 
         for _, row in df_ex.iterrows():
             binom = extraer_binomio_limpio(row[col_nom])
+        col_cult = cols_map.get("estados_cultivados")
             if not binom:
                 continue
             fam = str(row[col_fam]).strip().upper() if (col_fam and pd.notna(row[col_fam])) else ""
@@ -1387,6 +1391,8 @@ def leer_fuentes_adicionales():
                 "nota": "",
                 "clado_id": inferir_clado_id(fam, 0),
             }
+                "estados_cultivados": (clean_states_list(row[col_cult])
+                                       if col_cult and pd.notna(row[col_cult]) else []),
             if es_herbario:
                 registros_gbif.append(rec)
             else:

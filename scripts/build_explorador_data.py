@@ -456,13 +456,17 @@ def load_protologos(flora, valid_states):
     Una sigla de estado desconocida detiene el paso (nada se reinterpreta). Una sigla con «?»
     (p. ej. «AM?») es un estado dudoso: va a la evidencia proQ, que no cuenta como presencia.
     La columna fuera_de_venezuela anota el país donde la obra sitúa el tipo o el material cuando
-    está fuera del país (la ficha lo explica junto al endemismo: POWO/WCVP manda)."""
+    está fuera del país (la ficha lo explica junto al endemismo: POWO/WCVP manda).
+    La columna cultivada = «si» marca el material que la obra cita de plantas cultivadas (huertos,
+    jardines): sus estados van a la evidencia proC («Cultivada · revisión»), aparte de la presencia
+    silvestre (decisión del autor, 2026-12-08)."""
     estados = defaultdict(set)  # una fila sin estado (la obra no lo da) solo va al detalle
     dudosos = defaultdict(set)
+    cultivados = defaultdict(set)
     det = defaultdict(list)
     if not F_PROTOLOGOS.exists():
         log(f"   [omitido] no existe {F_PROTOLOGOS.relative_to(ROOT)}")
-        return estados, dudosos
+        return estados, dudosos, cultivados
     por_powo = {s[19]: s for s in flora["species"] if s[19]}
     descartadas = []
     for r in _leer_csv(F_PROTOLOGOS):
@@ -479,12 +483,19 @@ def load_protologos(flora, valid_states):
         a0, a1 = r["alt_min"].strip(), r["alt_max"].strip()
         if (a0 or a1) and not (a0 and a1 and int(a0) <= int(a1)):
             sys.exit(f"protologos_ubicacion.csv: altitud incompleta o invertida en {r['nombre_aceptado']}")
-        if sts:
+        cult = (r.get("cultivada") or "").strip().lower()
+        if cult not in ("", "si"):
+            sys.exit(f"protologos_ubicacion.csv: cultivada debe ser «si» o vacía ({r['nombre_aceptado']}: {cult!r})")
+        if cult and (stq or not sts):
+            sys.exit(f"protologos_ubicacion.csv: una fila cultivada necesita estados firmes ({r['nombre_aceptado']})")
+        if cult:
+            cultivados[s[0]] |= set(sts)
+        elif sts:
             estados[s[0]] |= set(sts)
         if stq:
             dudosos[s[0]] |= set(stq)
         det[s[0]].append({k: v for k, v in {
-            "est": sts, "estQ": stq, "fuera": (r.get("fuera_de_venezuela") or "").strip(), "loc": r["localidad"], "alt": [int(a0), int(a1)] if a0 else None,
+            "est": sts, "estQ": stq, "cult": 1 if cult else 0, "fuera": (r.get("fuera_de_venezuela") or "").strip(), "loc": r["localidad"], "alt": [int(a0), int(a1)] if a0 else None,
             "ev": r["evidencia"], "ej": r["ejemplares"], "cita": r["cita"], "p": r["pagina"],
             "url": r["url"], "leido": r["leido_en"], "nota": r["nota"],
         }.items() if v})
@@ -501,8 +512,9 @@ def load_protologos(flora, valid_states):
                         "con_estado": sum(1 for l in det.values() if any(d.get("est") for d in l)),
                         "citas_incompletas": incompletas},
                "species": {str(k): v for k, v in sorted(det.items())}}, OUT / "protologos.json")
-    log(f"   protólogos: {len(det)} especies, {len(obras)} obras")
-    return estados, dudosos
+    log(f"   protólogos: {len(det)} especies, {len(obras)} obras; material cultivado: "
+        f"{sum(len(v) for v in cultivados.values())} pares especie-estado")
+    return estados, dudosos, cultivados
 
 
 def build_conservation(cons):
@@ -528,8 +540,8 @@ def build_evidence(states_full, flora, fichas, points):
     pid_to_id = {s[19]: s[0] for s in species}
     valid_states = set(states_full)
 
-    ev = defaultdict(lambda: {"cat": set(), "catQ": set(), "hg": set(), "hp": set(),
-                              "lrf": set(), "arb": set(), "pro": set(), "proQ": set(),
+    ev = defaultdict(lambda: {"cat": set(), "catQ": set(), "hg": set(), "hgc": set(), "hp": set(),
+                              "lrf": set(), "arb": set(), "pro": set(), "proQ": set(), "proC": set(),
                               "gg": {}, "gp": {}, "reg": [], "res": set()})
 
     # 2a. Registros originales (auditoria_taxonomia.csv)
@@ -548,6 +560,8 @@ def build_evidence(states_full, flora, fichas, points):
                 stats["cat"] += 1
             elif fuentes.startswith("GBIF"):
                 ev[sp]["hg"] |= sts
+                # Ejemplares cultivados (procesar_gbif.py → estados_cultivados): «Cultivada (herbario)», aparte
+                ev[sp]["hgc"] |= {s for s in (row.get("estados_cultivados") or "").split() if s in valid_states}
                 stats["gbif_herb"] += 1
             elif fuentes.startswith("PteridoPortal"):
                 ev[sp]["hp"] |= sts
@@ -564,11 +578,13 @@ def build_evidence(states_full, flora, fichas, points):
     build_conservation(cons)
 
     # 2a-ter. Protólogos y literatura taxonómica (localidad del tipo, con página)
-    pro_firmes, pro_dudosos = load_protologos(flora, valid_states)
+    pro_firmes, pro_dudosos, pro_cult = load_protologos(flora, valid_states)
     for sp, sts in pro_firmes.items():
         ev[sp]["pro"] |= sts
     for sp, sts in pro_dudosos.items():
         ev[sp]["proQ"] |= sts
+    for sp, sts in pro_cult.items():
+        ev[sp]["proC"] |= sts
 
     # 2b. GPS -> estado (punto en polígono)
     idx = PolyIndex(list(states_full.values()), list(states_full.keys()))
@@ -593,6 +609,7 @@ def build_evidence(states_full, flora, fichas, points):
     for s in species:
         e = ev[s[0]]
         explained = e["cat"] | e["hg"] | e["hp"] | e["lrf"] | e["arb"] | e["pro"] | set(e["gg"]) | set(e["gp"])
+        # (las evidencias cultivadas, hgc y proC, no entran en el campo 15: no pueden explicar un residuo)
         for _, sts in e["reg"]:
             explained |= set(sts)
         rest = {x for x in s[15] if x not in explained}
@@ -608,7 +625,7 @@ def build_evidence(states_full, flora, fichas, points):
         o = {}
         e["catQ"] -= e["cat"]  # si otra fila del Catálogo lo da como firme, prevalece la firme
         e["proQ"] -= e["pro"]  # idem con los protólogos
-        for k in ("cat", "catQ", "hg", "hp", "lrf", "arb", "pro", "proQ", "res"):
+        for k in ("cat", "catQ", "hg", "hgc", "hp", "lrf", "arb", "pro", "proQ", "proC", "res"):
             if e[k]:
                 o[k] = sorted(e[k])
         for k in ("gg", "gp"):
@@ -635,6 +652,8 @@ def build_evidence(states_full, flora, fichas, points):
             "cat": "data-curacion/auditoria_taxonomia.csv (Nuevo Catálogo 2008, con correcciones_catalogo.csv)",
             "catQ": "data-curacion/auditoria_taxonomia.csv, columna estados_dudosos (Catálogo marca «?»)",
             "hg": "data-curacion/auditoria_taxonomia.csv (GBIF Herbario, estado por coordenada)",
+            "hgc": ("data-curacion/auditoria_taxonomia.csv, columna estados_cultivados (ejemplares cultivados de GBIF: "
+                    "jardín, vivero, ejemplar vivo…; calidad_gbif.es_cultivado). No es presencia silvestre ni da altitud"),
             "hp": "data-curacion/auditoria_taxonomia.csv (PteridoPortal, estado declarado)",
             "gg": "docs/data/ocurrencias_gps.json (src G) × estados.geojson",
             "gp": "docs/data/ocurrencias_gps.json (src P) × estados.geojson",
@@ -643,6 +662,7 @@ def build_evidence(states_full, flora, fichas, points):
             "arb": "data-fuentes/listas_rojas/arboles_endemicos_provita_bgci_2022.csv (Provita & BGCI 2022, GBIF)",
             "pro": "data-curacion/protologos_ubicacion.csv (protólogo o literatura taxonómica, con página; detalle en protologos.json)",
             "proQ": "data-curacion/protologos_ubicacion.csv, estados con «?» (dudosos; no son presencia)",
+            "proC": "data-curacion/protologos_ubicacion.csv, filas con cultivada = si (material de plantas cultivadas; no es presencia silvestre)",
             "res": "docs/data/flora.json campo 15 menos todas las anteriores",
             "catAlt": "Excel base (Hoja1, Altitud min/max) con la limpieza de build_web_data.py",
             "altRef": ("Altitud de RESPALDO solo para especies con estados del Catálogo y sin altitud del "

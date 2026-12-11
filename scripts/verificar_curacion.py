@@ -123,7 +123,7 @@ def c3_protologos() -> None:
         escritos[p.name] = json.loads(json.dumps(obj, ensure_ascii=False))
     bed.dump_json = capturar
     try:
-        firmes, dudosos = bed.load_protologos(flora, validos)
+        firmes, dudosos, cultivados = bed.load_protologos(flora, validos)
     except SystemExit as e:
         check(False, str(e))
         return
@@ -137,7 +137,7 @@ def c3_protologos() -> None:
           f"{nuevo['meta']['obras']} obras); si falla: build_explorador_data.py --pasos evidencia")
 
     ev = json.loads((EXP / "evidencia.json").read_text(encoding="utf-8"))["species"]
-    for clave, esperado in (("pro", firmes), ("proQ", dudosos)):
+    for clave, esperado in (("pro", firmes), ("proQ", dudosos), ("proC", cultivados)):
         exp = {str(k): set(v) for k, v in esperado.items() if v}
         got = {k: set(v[clave]) for k, v in ev.items() if v.get(clave)}
         difieren = sorted(set(exp) ^ set(got) | {k for k in set(exp) & set(got) if exp[k] != got[k]})

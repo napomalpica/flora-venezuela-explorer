@@ -74,7 +74,9 @@ MIN_EJEMPLARES_HERBARIO = 2   # mismo umbral que MIN_EJEMPLARES_GBIF (altitud de
 MIN_GPS_HERBARIO = 1
 
 CLAVES_ALTITUD = frozenset({"catAlt", "altRef"})
-CLAVES_NO_PRESENCIA_ESTADO = frozenset({"catQ", "proQ", "res"})
+# catQ/proQ: dudosos («?»); res: auditoría; hgc/proC: plantas cultivadas (ejemplar de GBIF o material de una
+# revisión), que documentan el cultivo en ese estado, no la presencia silvestre (decisión del autor, 2026-12-08)
+CLAVES_NO_PRESENCIA_ESTADO = frozenset({"catQ", "proQ", "res", "hgc", "proC"})
 FLAG_EXTINTO = 1
 MAX_GBIF_IDS_POR_FILA = 200
 
@@ -281,6 +283,8 @@ def detalle_biblio_venezolana(srcs: list[int], e: dict, lr_code: str, en_lre: bo
 
 def construir_motivo(ctx: dict, nivel_num: int, detalle_biblio: list[str]) -> str:
     """Genera una explicación corta y legible del respaldo de la especie."""
+    elif e.get("proC"):
+        hits.append("revisión (material cultivado)")
     if nivel_num == 1:
         return "POWO nativa en Venezuela" if ctx["powo_nativa_ven"] else "POWO introducida en Venezuela"
     if nivel_num == 2:

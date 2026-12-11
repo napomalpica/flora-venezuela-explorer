@@ -285,6 +285,8 @@ export const PATHS = {
   respaldo: "data/respaldo.json",
   // Correcciones automáticas de registros de GBIF por especie (scripts/calidad_gbif.py → generar_ocurrencias_gps.py)
   correccionesGbif: "data/correcciones_gbif.json",
+  // Ejemplares cultivados de GBIF con coordenada (generar_ocurrencias_gps.py): evidencia «Cultivada (herbario)»
+  cultivadas: "data/ocurrencias_cultivadas.json",
   // Opcional: generado por scripts/descargar_descripciones_gbif.py
   descripciones: "data/descripciones/indice.json",
 };
@@ -321,7 +323,7 @@ export const EVIDENCE = [
   {
     base: true, key: "gg", short: "GPS · GBIF", label: `Ocurrencia georreferenciada · GBIF ${refParen("gbif")}`,
     color: "#6c9a1f", method: "Coordenada dentro del polígono",
-    desc: "Al menos un registro de GBIF con coordenadas que caen dentro del área (cruce punto-en-polígono). Se indica el nº de registros. No cuentan las coordenadas de relleno: el centro del país o de un estado asignado a ejemplares cuya localidad solo dice «Venezuela» o el nombre de un estado (sobre todo del Field Museum), porque no son lugares de colecta. Tampoco cuentan, con la misma regla que «Herbario · GBIF» (calidad_gbif.py): los ejemplares cultivados (jardín botánico, vivero, arboreto…), los de incertidumbre mayor de 20 km, aquellos cuya altitud de etiqueta difiere más de 800 m del relieve en su coordenada aquellos cuya coordenada cae a 10 km o más del estado que declara la etiqueta (p. ej. ejemplares de Los Roques con la latitud mal escrita, que caían en Amazonas), salvo que las pistas (Catálogo, demás ejemplares de la especie, altitud, localidad) indiquen que la coordenada es buena, y los puntos cuya altitud queda a más de 1.000 m de todos los demás puntos de la especie y fuera del rango del Catálogo (p. ej. un frailejón a 100 m). Cada corrección se explica en la ficha de la especie.",
+    desc: "Al menos un registro de GBIF con coordenadas que caen dentro del área (cruce punto-en-polígono). Se indica el nº de registros. No cuentan las coordenadas de relleno: el centro del país o de un estado asignado a ejemplares cuya localidad solo dice «Venezuela» o el nombre de un estado (sobre todo del Field Museum), porque no son lugares de colecta. Tampoco cuentan, con la misma regla que «Herbario · GBIF» (calidad_gbif.py): los ejemplares cultivados (jardín botánico, vivero, arboreto…; se ven aparte, en la capa «Ejemplares cultivados»), los de incertidumbre mayor de 20 km, aquellos cuya altitud de etiqueta difiere más de 800 m del relieve en su coordenada aquellos cuya coordenada cae a 10 km o más del estado que declara la etiqueta (p. ej. ejemplares de Los Roques con la latitud mal escrita, que caían en Amazonas), salvo que las pistas (Catálogo, demás ejemplares de la especie, altitud, localidad) indiquen que la coordenada es buena, y los puntos cuya altitud queda a más de 1.000 m de todos los demás puntos de la especie y fuera del rango del Catálogo (p. ej. un frailejón a 100 m). Cada corrección se explica en la ficha de la especie.",
     scopes: ["estado", "anp", "cuencas", "ecosistemas", "zonas", "custom"], counted: true, presence: "area",
   },
   {
@@ -333,7 +335,7 @@ export const EVIDENCE = [
   {
     base: true, key: "hg", short: "Herbario · GBIF", label: `Espécimen de herbario · GBIF ${refParen("gbif")} · estado por coordenada filtrada`,
     color: "#d9a21b", method: "Coordenada del espécimen cruzada con los límites estatales, tras control de calidad",
-    desc: "Registro de GBIF no clasificado como observación (espécimen preservado, vivo, muestra o sin tipo declarado) cuya coordenada cae dentro del estado según la capa de límites estatales del proyecto. Regla de calidad común a todos los usos de GBIF (calidad_gbif.py): solo cuentan para el estado las coordenadas con incertidumbre ≤ 20 km o sin incertidumbre declarada; se descartan los registros cuya altitud de etiqueta difiere más de 800 m del relieve; los cultivados solo sirven para marcar como cultivada una especie que no tiene otros registros, y si la coordenada cae a 10 km o más del estado que declara la etiqueta, se decide de forma automática con pistas independientes (el Nuevo Catálogo, los demás ejemplares de la especie, la altitud de la etiqueta, otros ejemplares de la misma localidad, errores típicos de tecleo, coordenadas por defecto de una institución; data-curacion/conflictos_estado_gbif.csv): si la coordenada es buena cuenta con normalidad; si es errónea, cuenta solo para el estado declarado; si las pistas no bastan, no cuenta en ningún estado; si la localidad está en otro país, no cuenta. Un punto con la altitud muy fuera del rango del resto de la especie solo cuenta para su estado si la etiqueta lo declara. Cada corrección se explica en la ficha de la especie. Fuera de esos casos no se usa el estado escrito en la etiqueta (stateProvince), salvo en las coordenadas de relleno (centro del país o de un estado): esas solo cuentan para el estado si el propio registro lo nombra y la coordenada cae dentro de él. «GPS · GBIF» incluye además las observaciones; por eso ambas evidencias se muestran por separado.",
+    desc: "Registro de GBIF no clasificado como observación (espécimen preservado, vivo, muestra o sin tipo declarado) cuya coordenada cae dentro del estado según la capa de límites estatales del proyecto. Regla de calidad común a todos los usos de GBIF (calidad_gbif.py): solo cuentan para el estado las coordenadas con incertidumbre ≤ 20 km o sin incertidumbre declarada; se descartan los registros cuya altitud de etiqueta difiere más de 800 m del relieve; los cultivados (jardín, vivero, ejemplar vivo) nunca cuentan aquí: van a la evidencia aparte «Cultivada · herbario GBIF» (y marcan como cultivada una especie que no tiene otros registros), y si la coordenada cae a 10 km o más del estado que declara la etiqueta, se decide de forma automática con pistas independientes (el Nuevo Catálogo, los demás ejemplares de la especie, la altitud de la etiqueta, otros ejemplares de la misma localidad, errores típicos de tecleo, coordenadas por defecto de una institución; data-curacion/conflictos_estado_gbif.csv): si la coordenada es buena cuenta con normalidad; si es errónea, cuenta solo para el estado declarado; si las pistas no bastan, no cuenta en ningún estado; si la localidad está en otro país, no cuenta. Un punto con la altitud muy fuera del rango del resto de la especie solo cuenta para su estado si la etiqueta lo declara. Cada corrección se explica en la ficha de la especie. Fuera de esos casos no se usa el estado escrito en la etiqueta (stateProvince), salvo en las coordenadas de relleno (centro del país o de un estado): esas solo cuentan para el estado si el propio registro lo nombra y la coordenada cae dentro de él. «GPS · GBIF» incluye además las observaciones; por eso ambas evidencias se muestran por separado.",
     scopes: ["estado", "custom"], stateList: true, presence: "area",
   },
   {
@@ -377,6 +379,22 @@ export const EVIDENCE = [
     color: "#c9b3dc", method: "Localidad de la obra que puede estar en este estado o en otro",
     desc: "La localidad que da la publicación (por ejemplo, un río o un camino que cruza un límite) puede estar en este estado o en uno vecino; el autor del proyecto la marca con «?» (data-curacion/protologos_ubicacion.csv). NO se cuenta como presencia confirmada; se muestra para que el dato sea visible y auditable.",
     scopes: ["estado", "custom"], stateList: true, doubtful: true,
+  },
+  // Plantas cultivadas (decisión del autor, 2026-12-08: el catálogo también interesa por sus plantas
+  // cultivadas). Documentan el cultivo en el estado, no la presencia silvestre: se guardan y se muestran
+  // aparte, no entran en la coropleta por defecto ni en la presencia confirmada, nunca dan altitud y no
+  // impiden la etiqueta «potencial». Se pueden activar en la leyenda y en el filtro por fuente.
+  {
+    key: "hgc", short: "Cultivada · herbario GBIF", label: `Cultivada (herbario) · ejemplar de una planta cultivada · GBIF ${refParen("gbif")}`,
+    color: "#b08d57", method: "Coordenada del ejemplar cultivado cruzada con los límites estatales",
+    desc: "Ejemplar de GBIF de una planta cultivada (jardín botánico, vivero, invernadero, arboreto, huerto o ejemplar vivo de una colección; calidad_gbif.py) cuya coordenada cae en el estado, con las demás reglas de calidad de «Herbario · GBIF». Documenta que la especie se cultiva allí, no que crezca de forma silvestre: no cuenta como presencia, no da puntos GPS de presencia (sus coordenadas se ven aparte, en la capa «Ejemplares cultivados») ni altitud.",
+    scopes: ["estado", "custom"], stateList: true, cultivated: true,
+  },
+  {
+    key: "proC", short: "Cultivada · revisión", label: "Cultivada · material de plantas cultivadas citado en una revisión taxonómica",
+    color: "#9d86b8", method: "Material examinado de plantas cultivadas, leído en la obra con su página",
+    desc: "Una revisión taxonómica cita ejemplares de plantas cultivadas en el estado (huerto, jardín). Documenta que la especie se cultiva allí, no que crezca de forma silvestre: no cuenta como presencia (data-curacion/protologos_ubicacion.csv, columna cultivada).",
+    scopes: ["estado", "custom"], stateList: true, cultivated: true,
   },
   {
     key: "res", short: "Sin desglose", label: "Estado consolidado sin fuente desagregada",
@@ -436,8 +454,12 @@ export const PRESENCE_KEYS = EVIDENCE.filter((e) => e.presence).map((e) => e.key
 // de auditoría): se usan para acotar las obras regionales que no dicen en qué estado está cada
 // especie (p. ej. Flora de los Llanos: la obra cubre 7 estados, pero no los desglosa por especie).
 // Evidencias de la coropleta por estado marcadas por defecto: las de presencia. Los registros dudosos
-// («?») y «Sin desglose» se pueden añadir en la leyenda, pero no inflan el mapa por defecto.
-export const CHOR_DEFAULT_KEYS = EVIDENCE.filter((e) => e.scopes.includes("estado") && !e.doubtful && !e.audit).map((e) => e.key);
+// («?»), «Sin desglose» y las plantas cultivadas se pueden añadir en la leyenda, pero no inflan el mapa
+// por defecto.
+export const CHOR_DEFAULT_KEYS = EVIDENCE.filter((e) => e.scopes.includes("estado") && !e.doubtful && !e.audit && !e.cultivated).map((e) => e.key);
+// ¿La evidencia cuenta como presencia en un estado? No: registros dudosos («?»), auditoría («Sin desglose»)
+// ni plantas cultivadas. Única definición para la ficha, el minimapa y los recuentos de estados.
+export const cuentaComoPresencia = (k) => { const d = EVIDENCE_BY_KEY[k]; return Boolean(d) && !d.doubtful && !d.audit && !d.cultivated; };
 export const STATE_CONFIRM_KEYS = EVIDENCE.filter((e) => e.presence === "area" && !e.doubtful && !e.audit && (e.stateList || e.counted)).map((e) => e.key);
 // Fuentes base, activadas por defecto en el filtro por fuente de cada área (decisión del autor,
 // 2026-12-02): las cuatro fuentes nacionales de la base (Nuevo Catálogo, WCVP, GBIF y
@@ -535,6 +557,13 @@ export const LAYERS = [
     source: "gps",
     citation: "GBIF.org (2026), descarga 0007594-261118162104854; PteridoPortal (2026). Coordenadas redondeadas a 3 decimales (ocurrencias_gps.json).",
     info: "Cada punto es una coordenada única (≈110 m) de un taxón; el tamaño refleja el nº de registros. Respeta los filtros taxonómicos.",
+  },
+  {
+    id: "cultivadas", group: "biodiversidad", type: "points", defaultOn: false,
+    label: "Ejemplares cultivados (GBIF)",
+    source: "cultivadas",
+    citation: "GBIF.org (2026), descarga 0007594-261118162104854. Ejemplares de plantas cultivadas (jardín botánico, vivero, arboreto, ejemplar vivo; scripts/calidad_gbif.py). Coordenadas redondeadas a 3 decimales (ocurrencias_cultivadas.json).",
+    info: "Dónde se ha recolectado cada especie como planta cultivada. No es presencia silvestre: estos puntos no cuentan en los análisis de área ni dan altitud. Respeta los filtros taxonómicos.",
   },
   {
     id: "ecosistemas", group: "ecosistemas", areaType: "ecosistemas", selectable: true, defaultOn: false,

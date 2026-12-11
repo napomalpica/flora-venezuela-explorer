@@ -406,8 +406,6 @@ def procesar_gbif():
                         "alts_min_wild": [],
                         "alts_max_wild": [],
                         "estados_cult": set(),
-                        "alts_min_cult": [],
-                        "alts_max_cult": [],
                         "n_wild": 0,
                         "n_cult": 0,
                     }
@@ -419,9 +417,6 @@ def procesar_gbif():
                     ent["n_cult"] += 1
                     if estado_ok:
                         ent["estados_cult"].add(sigla)
-                    if alt_min_usar is not None and alt_max_usar is not None:
-                        ent["alts_min_cult"].append(alt_min_usar)
-                        ent["alts_max_cult"].append(alt_max_usar)
                     stats["registros_cultivados_gbif"] += 1
                 else:
                     ent["n_wild"] += 1
@@ -438,20 +433,15 @@ def procesar_gbif():
 
     filas_salida = []
     for (fuente, sp_name), ent in sorted(agregado.items()):
-        # Si hay registros silvestres, usamos las cotas/estados silvestres para no contaminar con parques/jardines.
-        # Si TODOS los registros de GBIF son cultivados, exportamos la especie etiquetada como "Cultivada".
-        if ent["n_wild"] > 0:
-            ests = sorted(ent["estados_wild"])
-            amn = min(ent["alts_min_wild"]) if ent["alts_min_wild"] else ""
-            amx = max(ent["alts_max_wild"]) if ent["alts_max_wild"] else ""
-            estatus_origen = ""
-            n_alt = len(ent["alts_min_wild"])
-        else:
-            ests = sorted(ent["estados_cult"])
-            amn = min(ent["alts_min_cult"]) if ent["alts_min_cult"] else ""
-            amx = max(ent["alts_max_cult"]) if ent["alts_max_cult"] else ""
-            estatus_origen = "Cultivada"
-            n_alt = len(ent["alts_min_cult"])
+        # Estados y altitud: solo de los ejemplares silvestres. Los cultivados (parques, jardines, viveros)
+        # nunca dan presencia silvestre ni altitud: sus estados van aparte, en «estados_cultivados»
+        # (evidencia «Cultivada (herbario)», decisión del autor, 2026-12-08). Si TODOS los registros de
+        # GBIF son cultivados, la especie se exporta etiquetada como "Cultivada".
+        ests = sorted(ent["estados_wild"])
+        amn = min(ent["alts_min_wild"]) if ent["alts_min_wild"] else ""
+        amx = max(ent["alts_max_wild"]) if ent["alts_max_wild"] else ""
+        n_alt = len(ent["alts_min_wild"])
+        estatus_origen = "" if ent["n_wild"] > 0 else "Cultivada"
 
         filas_salida.append({
             "nombre": ent["nombre"],
@@ -462,6 +452,10 @@ def procesar_gbif():
             "fuente": ent["fuente"],
             "estatus_origen": estatus_origen,
             "registros_gbif": ent["n_wild"] + ent["n_cult"],
+            # Estados de los ejemplares cultivados (jardines, viveros, LIVING_SPECIMEN; calidad_gbif.py),
+            # siempre por separado: evidencia «Cultivada (herbario)» (hgc), nunca presencia silvestre.
+            "estados_cultivados": " ".join(sorted(ent["estados_cult"])),
+            "registros_cultivados": ent["n_cult"],
             "registros_con_alt": n_alt,
         })
 

@@ -257,6 +257,25 @@ export async function getCorreccionesGbif() {
   }
   return C;
 }
+// Ejemplares cultivados de GBIF con coordenada (generar_ocurrencias_gps.py → ocurrencias_cultivadas.json):
+// evidencia «Cultivada (herbario)», nunca presencia. Puntos [id, lat, lon, n]; índice por especie, una vez.
+export async function getCultivadas() {
+  const C = await loadJSON("cultivadas").catch(() => null);
+  if (C?.meta?.flora_hash && DB.meta?.flora_hash && C.meta.flora_hash !== DB.meta.flora_hash) {
+    console.warn("ocurrencias_cultivadas.json no corresponde a flora.json (flora_hash distinto): no se usa.");
+    return null;
+  }
+  return C;
+}
+export async function getCultivadasOf(spId) {
+  const C = await getCultivadas();
+  if (!C) return [];
+  if (!C._bySp) {
+    C._bySp = new Map();
+    for (const p of C.points) { const l = C._bySp.get(p[0]); if (l) l.push(p); else C._bySp.set(p[0], [p]); }
+  }
+  return C._bySp.get(spId) || [];
+}
 export async function getWcvp() { return loadJSON("wcvp"); }
 export async function getCatalogoNombres() { return loadJSON("catalogoNombres").catch(() => null); }
 export async function getFichas() { return loadJSON("fichas"); }

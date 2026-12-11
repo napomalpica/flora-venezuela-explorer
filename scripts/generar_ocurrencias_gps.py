@@ -28,6 +28,10 @@ ROOT = Path(__file__).resolve().parent.parent
 FLORA_JSON = ROOT / "docs" / "data" / "flora.json"
 OUT_JSON = ROOT / "docs" / "data" / "ocurrencias_gps.json"
 OUT_CORRECCIONES = ROOT / "docs" / "explorador" / "data" / "correcciones_gbif.json"
+# Ejemplares cultivados de GBIF con coordenada (jardín botánico, vivero, arboreto…; calidad_gbif.es_cultivado):
+# no son punto GPS ni dan altitud, pero se publican aparte como «Cultivada (herbario)» (decisión del autor,
+# 2026-12-08). Solo los que no tienen otro motivo de la regla de calidad.
+OUT_CULTIVADAS = ROOT / "docs" / "explorador" / "data" / "ocurrencias_cultivadas.json"
 
 VE_LAT_MIN, VE_LAT_MAX = 0.5, 12.8
 VE_LON_MIN, VE_LON_MAX = -73.5, -59.5
@@ -183,7 +187,7 @@ def match_species_id(row, exact_map, bino_map):
 
 
 def parse_dwc_stream(text_stream, delimiter: str, src_code: str, exact_map, bino_map, grid_counts, relleno=None, excluidas=None,
-                     calidad=None, correcciones=None):
+                     calidad=None, correcciones=None, cultivadas=None):
     total_rows = 0
     matched_rows = 0
     reader = csv.DictReader(text_stream, delimiter=delimiter)
@@ -226,6 +230,11 @@ def parse_dwc_stream(text_stream, delimiter: str, src_code: str, exact_map, bino
         # Regla única de calidad de GBIF (scripts/calidad_gbif.py): conflicto de estado sin resolver,
         # cultivado, incertidumbre alta o altitud de etiqueta incompatible con el DEM -> no es punto GPS
         if calidad is not None and calidad.motivo_no_gps(row):
+            # Cultivado y sin ningún otro motivo: punto «Cultivada (herbario)», en su propio archivo
+            if cultivadas is not None and calidad.motivos(row) == ["cultivado"]:
+                sp_c = match_species_id(row, exact_map, bino_map)
+                if sp_c is not None:
+                    cultivadas[(sp_c, round(lat, 3), round(lon, 3))] += 1
             continue
 
         sp_id = match_species_id(row, exact_map, bino_map)
@@ -241,7 +250,7 @@ def parse_dwc_stream(text_stream, delimiter: str, src_code: str, exact_map, bino
 
 
 def process_source(file_path: Path, inner_name, src_code: str, exact_map, bino_map, grid_counts, relleno=None, excluidas=None,
-                   calidad=None, correcciones=None):
+                   calidad=None, correcciones=None, cultivadas=None):
     if inner_name:
         with zipfile.ZipFile(file_path, "r") as zf:
             with zf.open(inner_name, "r") as raw_head:
@@ -252,7 +261,7 @@ def process_source(file_path: Path, inner_name, src_code: str, exact_map, bino_m
             with zf.open(inner_name, "r") as raw_f:
                 stream = io.TextIOWrapper(raw_f, encoding="utf-8", errors="replace", newline="")
                 return parse_dwc_stream(stream, delim, src_code, exact_map, bino_map, grid_counts, relleno, excluidas, calidad,
-                                        correcciones)
+                                        correcciones, cultivadas)
     else:
         with file_path.open("r", encoding="utf-8", errors="replace", newline="") as f_head:
             header_line = f_head.readline()
@@ -261,7 +270,7 @@ def process_source(file_path: Path, inner_name, src_code: str, exact_map, bino_m
         print(f"      -> Delimitador detectado: {delim_lbl}")
         with file_path.open("r", encoding="utf-8", errors="replace", newline="") as stream:
             return parse_dwc_stream(stream, delim, src_code, exact_map, bino_map, grid_counts, relleno, excluidas, calidad,
-                                        correcciones)
+                                        correcciones, cultivadas)
 
 
 def entradas_correcciones(cuenta, calidad):
@@ -312,13 +321,14 @@ def main():
     excluidas = defaultdict(int)
     excluidas_calidad = defaultdict(int)
     correcciones_spp = defaultdict(list)
+    cultivadas = defaultdict(int)
     for fp, inner in gbif_sources:
         print(f"   Procesando GBIF: {fp.name} ({inner or 'archivo directo'})...")
         relleno = coordenadas_relleno.detectar_coordenadas(fp, inner) if inner else {}
         calidad = calidad_gbif.cargar(fp, inner) if inner else None
         correcciones = defaultdict(lambda: defaultdict(int))
         tot, mat = process_source(fp, inner, "G", exact_map, bino_map, grid_counts, relleno, excluidas, calidad,
-                                  correcciones)
+                                  correcciones, cultivadas)
         if calidad is not None:
             for k, v in calidad.cuenta.items():
                 excluidas_calidad[k] += v
@@ -383,6 +393,27 @@ def main():
         json.dump(corr_payload, out, separators=(",", ":"), ensure_ascii=False)
     print(f"   Correcciones de GBIF por especie -> {OUT_CORRECCIONES.name}: {len(correcciones_spp):,} especies; "
           + "; ".join(f"{t} = {v[1]:,} registros" for t, v in sorted(por_tipo.items())))
+
+    # Ejemplares cultivados con coordenada (no son punto GPS): [id, lat, lon, nº de registros]
+    pts_c = [[sp_id, lat, lon, n] for (sp_id, lat, lon), n in sorted(cultivadas.items())]
+    cult_payload = {
+        "meta": {
+            "descripcion": "Ejemplares cultivados de GBIF con coordenada (jardín botánico, vivero, arboreto, "
+                           "ejemplar vivo…; scripts/calidad_gbif.py → es_cultivado) que no tienen ningún otro "
+                           "motivo de la regla de calidad. No son puntos GPS de presencia silvestre ni dan altitud: "
+                           "evidencia «Cultivada (herbario)».",
+            "puntos": len(pts_c),
+            "registros": sum(cultivadas.values()),
+            "especies": len({p[0] for p in pts_c}),
+            "precision_dec": 3,
+        },
+        "points": pts_c,
+    }
+    sellar(cult_payload)
+    with OUT_CULTIVADAS.open("w", encoding="utf-8") as out:
+        json.dump(cult_payload, out, separators=(",", ":"), ensure_ascii=False)
+    print(f"   Ejemplares cultivados con coordenada -> {OUT_CULTIVADAS.name}: {len(pts_c):,} puntos, "
+          f"{sum(cultivadas.values()):,} registros, {cult_payload['meta']['especies']:,} especies")
 
     size_mb = OUT_JSON.stat().st_size / (1024 * 1024)
     print(f"\nListo -> {OUT_JSON}")

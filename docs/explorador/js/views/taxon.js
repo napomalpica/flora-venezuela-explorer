@@ -1,8 +1,8 @@
 // Ficha de especie (inspirada en POWO): nomenclatura, distribución por fuente,
 // distribución global WCVP, conservación, ecología, bibliografía y sinónimos.
-import { DB, loadJSON, taxonHref, speciesFromArg, getEvidence, getWcvp, getCatalogoNombres, getFichas, getObras, getEcoFlora, getGpsPointsOf, getPdfCitas, getConservacion, getProtologos, getRespaldo, getCorreccionesGbif } from "../store.js";
+import { DB, loadJSON, taxonHref, speciesFromArg, getEvidence, getWcvp, getCatalogoNombres, getFichas, getObras, getEcoFlora, getGpsPointsOf, getCultivadasOf, getPdfCitas, getConservacion, getProtologos, getRespaldo, getCorreccionesGbif } from "../store.js";
 import { evidenceDef, orderedKeys } from "../evidence.js";
-import { STATES, CONS, BASEMAPS, EVIDENCE, REFS, refFull, STATE_LIST_KEYS, EVIDENCE_BY_KEY, refName, refIn, refCite, synStatus, RESPALDO_NIVELES, citaFicha, CORRECCIONES_GBIF, ESTATUS_CULTIVADA } from "../config.js";
+import { STATES, CONS, BASEMAPS, EVIDENCE, REFS, refFull, STATE_LIST_KEYS, EVIDENCE_BY_KEY, cuentaComoPresencia, refName, refIn, refCite, synStatus, RESPALDO_NIVELES, citaFicha, CORRECCIONES_GBIF, ESTATUS_CULTIVADA } from "../config.js";
 import { $, $$, esc, fmt, sciName, sciAuth, consBadge, evBadge, toast, ICONS, loadVendor, mapTouchOptions } from "../ui.js";
 
 let miniMap = null;
@@ -62,11 +62,15 @@ export async function render(root, { args }) {
   for (const [obra, sts] of E.reg || []) for (const st of sts) { const cur = matrix.get(st)?.reg || []; put(st, "reg", [...cur, obra]); }
   const evKeys = orderedKeys(new Set([...matrix.values()].flatMap((o) => Object.keys(o))));
   const states = [...matrix.keys()].sort((a, b) => (STATES[a] || a).localeCompare(STATES[b] || b));
-  // Estados con presencia: los que tienen alguna evidencia que no sea dudosa («?») ni «Sin desglose»,
-  // igual que el minimapa de la ficha (auditoría H03)
-  const statesPres = states.filter((st) => Object.keys(matrix.get(st)).some((k) => !EVIDENCE_BY_KEY[k]?.doubtful && !EVIDENCE_BY_KEY[k]?.audit));
-  const nSoloDud = states.length - statesPres.length;
-  const txtSoloDud = nSoloDud ? `${fmt(nSoloDud)} entidad${nSoloDud === 1 ? "" : "es"} con cita dudosa o sin desglose, que no se cuenta${nSoloDud === 1 ? "" : "n"} como presencia` : "";
+  // Estados con presencia: los que tienen alguna evidencia que no sea dudosa («?»), «Sin desglose» ni de
+  // planta cultivada (config.js → cuentaComoPresencia), igual que el minimapa de la ficha (auditoría H03)
+  const statesPres = states.filter((st) => Object.keys(matrix.get(st)).some(cuentaComoPresencia));
+  const statesCult = states.filter((st) => !statesPres.includes(st) && Object.keys(matrix.get(st)).some((k) => EVIDENCE_BY_KEY[k]?.cultivated));
+  const nSoloDud = states.length - statesPres.length - statesCult.length;
+  const txtSoloDud = [
+    nSoloDud ? `${fmt(nSoloDud)} entidad${nSoloDud === 1 ? "" : "es"} con cita dudosa o sin desglose, que no se cuenta${nSoloDud === 1 ? "" : "n"} como presencia` : "",
+    statesCult.length ? `${fmt(statesCult.length)} entidad${statesCult.length === 1 ? "" : "es"} con registros de planta cultivada (${statesCult.map((st) => esc(STATES[st] || st)).join(", ")}), que no se cuenta${statesCult.length === 1 ? "" : "n"} como presencia silvestre` : "",
+  ].filter(Boolean).join("; ");
 
   const endSources = [sp.endCat && `${refName("catalogo")}`, sp.endLr && `${refName("libroRojo")}`, sp.endPowo && `${refName("wcvp")}`].filter(Boolean);
   const powoUrl = sp.powoId ? `https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:${encodeURIComponent(sp.powoId)}` : null;
@@ -235,6 +239,7 @@ export async function render(root, { args }) {
           <div class="ramp sm">${EV_RAMP.slice(1).map((c, i) => `<span style="background:${c}" title="${i + 1}"></span>`).join("")}</div>
           <div class="ramp-l"><span>1</span><span>${EV_RAMP.length - 1}+</span></div>
           ${evKeys.some((k) => evidenceDef(k).doubtful) ? `<span class="muted small">Contorno azul discontinuo: registro dudoso («?») del Nuevo Catálogo de la Flora Vascular de Venezuela o de un protólogo; no se cuenta como evidencia.</span>` : ""}
+          ${evKeys.some((k) => evidenceDef(k).cultivated) ? `<span class="muted small">Contorno ocre punteado: planta cultivada (ejemplar de herbario o material de una revisión); documenta el cultivo, no la presencia silvestre.</span>` : ""}
           <span id="gps-legend" class="muted small"></span>
         </div>
       </div>
@@ -490,7 +495,7 @@ function protologoBlock(P) {
   const d = evidenceDef("pro");
   return `<h3>${esc(d.label)}</h3>
     <ol class="biblio">${P.map((r) => `<li>
-      <p><strong>${[...(r.est || []).map((s) => esc(STATES[s] || s)), ...(r.estQ || []).map((s) => `${esc(STATES[s] || s)} (dudoso, «?»)`)].join(", ") || (r.fuera ? `Fuera de Venezuela: ${esc(r.fuera)}` : "Sin estado en la obra")}</strong>${r.loc ? ` · ${esc(r.loc)}` : ""}${r.alt ? ` · ${altText(r.alt[0], r.alt[1])}` : ""}</p>
+      <p><strong>${[...(r.est || []).map((s) => esc(STATES[s] || s) + (r.cult ? " (planta cultivada)" : "")), ...(r.estQ || []).map((s) => `${esc(STATES[s] || s)} (dudoso, «?»)`)].join(", ") || (r.fuera ? `Fuera de Venezuela: ${esc(r.fuera)}` : "Sin estado en la obra")}</strong>${r.loc ? ` · ${esc(r.loc)}` : ""}${r.alt ? ` · ${altText(r.alt[0], r.alt[1])}` : ""}</p>
       <p class="small">${esc(r.ev || "")}${r.ej ? `: ${esc(r.ej)}` : ""}</p>
       <p class="cite">${esc(r.cita)}${r.p ? ` Página: ${esc(r.p)}.` : ""}${r.url ? ` <a href="${esc(r.url)}" target="_blank" rel="noopener">Enlace ↗</a>` : ""}</p>
       ${r.leido ? `<p class="muted small">Leído en: ${esc(r.leido)}</p>` : ""}
@@ -583,10 +588,11 @@ async function drawMap(sp, matrix) {
   const fc = { type: "FeatureCollection", features: estados.features.map((f) => {
     // Solo cuentan las evidencias de presencia: no las de auditoría ni las dudosas
     const ks = matrix.has(f.properties.id) ? Object.keys(matrix.get(f.properties.id)) : [];
-    const n = ks.filter((k) => !EVIDENCE_BY_KEY[k]?.audit && !EVIDENCE_BY_KEY[k]?.doubtful).length;
+    const n = ks.filter(cuentaComoPresencia).length;
     const hasRes = ks.includes("res");
     const hasDud = ks.some((k) => EVIDENCE_BY_KEY[k]?.doubtful);
-    return { ...f, properties: { ...f.properties, n, res: hasRes ? 1 : 0, dud: hasDud ? 1 : 0 } };
+    const hasCul = ks.some((k) => EVIDENCE_BY_KEY[k]?.cultivated);
+    return { ...f, properties: { ...f.properties, n, res: hasRes ? 1 : 0, dud: hasDud ? 1 : 0, cul: hasCul ? 1 : 0 } };
   }) };
   const b = BASEMAPS.claro;
   miniMap = new maplibregl.Map({
@@ -616,9 +622,16 @@ async function drawMap(sp, matrix) {
       for (const [, lat, lon, src, n] of await getGpsPointsOf(sp.id)) feats.push({ type: "Feature", properties: { src, n }, geometry: { type: "Point", coordinates: [lon, lat] } });
       if (!miniMap) return;
       miniMap.addSource("pts", { type: "geojson", data: { type: "FeatureCollection", features: feats } });
-      miniMap.addLayer({ id: "pts", type: "circle", source: "pts", paint: { "circle-radius": 3.5, "circle-color": ["match", ["get", "src"], "P", "#138a72", "#e8590c"], "circle-stroke-color": "#fff", "circle-stroke-width": 1 } });
+      miniMap.addLayer({ id: "pts", type: "circle", source: "pts", paint: { "circle-radius": 3.5, "circle-color": ["match", ["get", "src"], "P", "#138a72", "C", colCult, "#e8590c"], "circle-stroke-color": "#fff", "circle-stroke-width": 1 } });
       const lg = document.getElementById("gps-legend");
-      if (lg) lg.innerHTML = feats.length ? `<span class="dot" style="background:#e8590c"></span> GBIF · <span class="dot" style="background:#138a72"></span> PteridoPortal — ${fmt(feats.length)} coordenadas únicas` : "Sin coordenadas georreferenciadas.";
+      const nGps = feats.length - cult.length;
+      if (lg) lg.innerHTML = (nGps ? `<span class="dot" style="background:#e8590c"></span> GBIF · <span class="dot" style="background:#138a72"></span> PteridoPortal — ${fmt(nGps)} coordenadas únicas` : "Sin coordenadas georreferenciadas.")
+        + (cult.length ? `<br><span class="dot" style="background:${colCult}"></span> ${fmt(cult.length)} coordenada${cult.length === 1 ? "" : "s"} de ejemplares cultivados (no cuentan como presencia)` : "");
+    miniMap.addLayer({ id: "st-cul", type: "line", source: "st", filter: ["==", ["get", "cul"], 1], paint: { "line-color": EVIDENCE_BY_KEY.hgc?.color || "#b08d57", "line-width": 2, "line-dasharray": [1, 2] } });
     } catch (err) { console.warn(err); }
   });
 }
+      // Ejemplares cultivados de GBIF («Cultivada (herbario)»): se ven, con su color, pero no son presencia
+      const cult = await getCultivadasOf(sp.id);
+      for (const [, lat, lon, n] of cult) feats.push({ type: "Feature", properties: { src: "C", n }, geometry: { type: "Point", coordinates: [lon, lat] } });
+      const colCult = EVIDENCE_BY_KEY.hgc?.color || "#b08d57";

@@ -2,8 +2,8 @@
 // Vista Mapa (inspirada en Global Forest Watch):
 //   carril de grupos | menú de capas/filtros | mapa | leyenda | panel de análisis
 // =============================================================================
-import { LAYERS, LAYER_GROUPS, BASEMAPS, DEFAULT_BASEMAP, STATES, CONS, CONS_ORDER, BIO_COLORS, EVIDENCE, PAGE_SIZE, WORK_KEYS, DEFAULT_EV_KEYS, CHOR_DEFAULT_KEYS, REGIONES_PAISAJE, RESPALDO_NIVELES, iucnDownloadDate, consLabel, consInk, csvCons, refName, refCite, refParen, refIn, citaEnTexto, REFS } from "../config.js";
-import { DB, loadJSON, getEvidence, getGpsPoints, getEcoFlora, getObras, getRespaldo, applyFilters, facetPools, FILTER_DEFAULTS, filtersActive, norm, multi, toggleValue, matchOne, taxonHref } from "../store.js";
+import { LAYERS, LAYER_GROUPS, BASEMAPS, DEFAULT_BASEMAP, STATES, CONS, CONS_ORDER, BIO_COLORS, EVIDENCE, EVIDENCE_BY_KEY, PAGE_SIZE, WORK_KEYS, DEFAULT_EV_KEYS, CHOR_DEFAULT_KEYS, REGIONES_PAISAJE, RESPALDO_NIVELES, iucnDownloadDate, consLabel, consInk, csvCons, refName, refCite, refParen, refIn, citaEnTexto, REFS } from "../config.js";
+import { DB, loadJSON, getEvidence, getGpsPoints, getCultivadas, getEcoFlora, getObras, getRespaldo, applyFilters, facetPools, FILTER_DEFAULTS, filtersActive, norm, multi, toggleValue, matchOne, taxonHref } from "../store.js";
 import { resolveArea, countEvidence, evidenceDef, matchEvidence, orderedKeys, presenceClass } from "../evidence.js";
 import { setQuery } from "../nav.js";
 import { $, $$, esc, fmt, pct, h, sciName, sciAuth, consBadge, evBadge, barList, stackBar, widget, pager, downloadCSV, slug, toast, ICONS, loadVendor, mqPhone, mapTouchOptions, respaldoAyuda } from "../ui.js";
@@ -135,7 +135,7 @@ export async function update({ query }) {
   for (const L of LAYERS) if (!S.active.has(L.id)) setLayerVisibility(L.id, false);
   await REL.restore();
   updateChoropleth();
-  if (S.active.has("gps") && S.map.getSource("src-gps")) S.map.getSource("src-gps").setData(buildGpsFC());
+  refreshPointLayers();
   renderLegend();
   renderMenu();
   const zq = S.zonaQ, cur = prevArea.type === "custom" ? AN.zoneQuery(prevArea) : {};
@@ -294,12 +294,12 @@ async function enableLayer(id, persist = true) {
   if (!S.map) return;   // el mapa aún no existe: init activa después todas las capas de S.active
   await whenMapReady();   // MapLibre no admite capas nuevas hasta que el estilo termina de cargar
   const m = S.map;
-  if (id === "gps") {
-    await ensureGpsLayer();
+  if (POINT_LAYERS[id]) {
+    await ensurePointsLayer(id);
   } else if (!m.getSource(`src-${id}`)) {
     const gj = id === "estados" ? S.geo.estados : await loadLayerGeo(L);
     m.addSource(`src-${id}`, { type: "geojson", data: gj, promoteId: id === "estados" ? "id" : "_i" });
-    const before = m.getLayer("gps-pts") ? "gps-pts" : undefined;
+    const before = ["cultivadas-pts", "gps-pts"].find((l) => m.getLayer(l));
     const op = S.opacity[id] ?? 1;
     if (id === "estados") {
       m.addLayer({ id: "estados-fill", type: "fill", source: "src-estados", paint: { "fill-color": ["coalesce", ["feature-state", "color"], "#f3f3ee"], "fill-opacity": 0.78 * op } }, before);
@@ -358,7 +358,7 @@ function applyEcoStyle() {
 }
 
 function sublayers(id) {
-  const ids = { estados: ["estados-fill", "estados-line", "estados-hl"], ecosistemas: ["ecosistemas-fill", "ecosistemas-line", "ecosistemas-hl"], paisajes: ["paisajes-fill", "paisajes-line", "paisajes-hl"], anp: ["anp-fill", "anp-line", "anp-hl"], cuencas: ["cuencas-fill", "cuencas-line", "cuencas-hl"], zonas: ["zonas-fill", "zonas-line", "zonas-pt", "zonas-hl"], gps: ["gps-pts"] }[id] || [];
+  const ids = { estados: ["estados-fill", "estados-line", "estados-hl"], ecosistemas: ["ecosistemas-fill", "ecosistemas-line", "ecosistemas-hl"], paisajes: ["paisajes-fill", "paisajes-line", "paisajes-hl"], anp: ["anp-fill", "anp-line", "anp-hl"], cuencas: ["cuencas-fill", "cuencas-line", "cuencas-hl"], zonas: ["zonas-fill", "zonas-line", "zonas-pt", "zonas-hl"], gps: ["gps-pts"], cultivadas: ["cultivadas-pts"] }[id] || [];
   return ids.filter((l) => S.map && S.map.getLayer(l));
 }
 
@@ -376,7 +376,7 @@ function orderLayers() {
   // Orden de dibujo: estados < ecosistemas < cuencas < anp < zonas < gps < resaltes
   const order = ["estados", "paisajes", "ecosistemas", "cuencas", "anp", "zonas"];
   for (const id of order) for (const l of sublayers(id)) if (!l.endsWith("-hl")) S.map.moveLayer(l);
-  for (const l of sublayers("gps")) S.map.moveLayer(l);
+  for (const id of Object.keys(POINT_LAYERS)) for (const l of sublayers(id)) S.map.moveLayer(l);
   for (const id of order) if (S.map.getLayer(`${id}-hl`)) S.map.moveLayer(`${id}-hl`);
   if (REL) REL.raise();
   if (S.map.getLayer("labels")) S.map.moveLayer("labels");
@@ -388,41 +388,59 @@ function setOpacity(id, v) {
   const base = { "estados-fill": 0.78, "ecosistemas-fill": 0.55, "paisajes-fill": 0.55, "anp-fill": 0.28, "cuencas-fill": 0.12, "zonas-fill": 0.18 };
   for (const l of sublayers(id)) {
     if (base[l] != null) S.map.setPaintProperty(l, "fill-opacity", base[l] * v);
-    if (l === "gps-pts") S.map.setPaintProperty(l, "circle-opacity", 0.75 * v);
+    if (l.endsWith("-pts")) S.map.setPaintProperty(l, "circle-opacity", 0.75 * v);
   }
 }
 
-async function ensureGpsLayer() {
-  const g = await getGpsPoints();
-  S.gpsRaw = g.points;
-  const fc = buildGpsFC();
-  if (!S.map.getSource("src-gps")) {
-    S.map.addSource("src-gps", { type: "geojson", data: fc });
+// Capas de puntos: ocurrencias georreferenciadas (presencia, GBIF y PteridoPortal) y ejemplares cultivados de
+// GBIF (evidencia «Cultivada (herbario)», que no es presencia). Cada una carga sus puntos como
+// [id, lat, lon, fuente, n] y tiene su color.
+const POINT_LAYERS = {
+  gps: { load: async () => (await getGpsPoints()).points, color: ["match", ["get", "src"], "P", "#138a72", "#6c9a1f"] },
+  cultivadas: {
+    load: async () => ((await getCultivadas())?.points || []).map(([sp, lat, lon, n]) => [sp, lat, lon, "C", n]),
+    color: EVIDENCE_BY_KEY.hgc?.color || "#b08d57",
+  },
+};
+S.ptsRaw = {};
+S.ptsCount = {};
+
+async function ensurePointsLayer(id) {
+  if (!S.ptsRaw[id]) S.ptsRaw[id] = await POINT_LAYERS[id].load();
+  const fc = buildPointsFC(id);
+  if (!S.map.getSource(`src-${id}`)) {
+    S.map.addSource(`src-${id}`, { type: "geojson", data: fc });
     S.map.addLayer({
-      id: "gps-pts", type: "circle", source: "src-gps",
+      id: `${id}-pts`, type: "circle", source: `src-${id}`,
       paint: {
-        "circle-color": ["match", ["get", "src"], "P", "#138a72", "#6c9a1f"],
+        "circle-color": POINT_LAYERS[id].color,
         "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, ["min", 4, ["+", 1.2, ["*", 0.25, ["get", "n"]]]], 9, ["min", 9, ["+", 3, ["*", 0.4, ["get", "n"]]]]],
-        "circle-opacity": 0.75 * (S.opacity.gps ?? 1),
+        "circle-opacity": 0.75 * (S.opacity[id] ?? 1),
         "circle-stroke-color": "#fff", "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 5, 0, 8, 0.6],
       },
     });
   } else {
-    S.map.getSource("src-gps").setData(fc);
-    setLayerVisibility("gps", true);
+    S.map.getSource(`src-${id}`).setData(fc);
+    setLayerVisibility(id, true);
   }
 }
 
-function buildGpsFC() {
+function buildPointsFC(id) {
   const ids = S.filteredIds;
   const all = !filtersActive(S.filters);
   const feats = [];
-  for (const [sp, lat, lon, src, n] of S.gpsRaw || []) {
+  for (const [sp, lat, lon, src, n] of S.ptsRaw[id] || []) {
     if (!all && !ids.has(sp)) continue;
     feats.push({ type: "Feature", properties: { sp, src, n }, geometry: { type: "Point", coordinates: [lon, lat] } });
   }
-  S.gpsCount = feats.length;
+  S.ptsCount[id] = feats.length;
   return { type: "FeatureCollection", features: feats };
+}
+
+function refreshPointLayers() {
+  for (const id of Object.keys(POINT_LAYERS)) {
+    if (S.active.has(id) && S.map.getSource(`src-${id}`)) S.map.getSource(`src-${id}`).setData(buildPointsFC(id));
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -899,7 +917,7 @@ function evidenceWidget(ev, baseN, selN, base) {
   if (S.area.type === "custom") notes.push(`Las evidencias estatales (Catálogo, herbario con estado declarado) solo se asignan si el área cubre ≥ 98 % del estado y no hay recorte altitudinal. «Potencial» quiere decir presencia no confirmada (la especie puede estar o no) y nunca se asigna a una especie con otra evidencia en el área.`);
   const body = `
     ${S.area.type === "custom"
-      ? `<p class="sentence">Las barras reparten por fuente las <strong>${fmt(baseN)}</strong> especies de ${esc(S.area.name)}${filterSentence()}: <strong>${nC("area")}</strong> con presencia confirmada en el área${nPotCat || nPotBib ? `, <strong>${nC("potencial")}</strong> potenciales, cuya presencia no está confirmada (${[nPotCat ? `${fmt(nPotCat)} según el Nuevo Catálogo de la Flora Vascular de Venezuela` : "", nPotBib ? `${fmt(nPotBib)} según bibliografía regional sin localidad en el área` : ""].filter(Boolean).join(" y ")}${nPotCat && nPotBib ? "; una especie puede estar en ambas" : ""})` : ""}${byClass.dudoso ? ` y <strong>${nC("dudoso")}</strong> solo con un registro dudoso` : ""}.${nBib ? ` En total, <strong>${fmt(nBib)}</strong> de estas especies aparecen en la bibliografía regional, incluidas las que ya tienen otra evidencia (ver «Bibliografía regional aplicable» en el informe).` : ""}</p>`
+      ? `<p class="sentence">Las barras reparten por fuente las <strong>${fmt(baseN)}</strong> especies de ${esc(S.area.name)}${filterSentence()}: <strong>${nC("area")}</strong> con presencia confirmada en el área${nPotCat || nPotBib ? `, <strong>${nC("potencial")}</strong> potenciales, cuya presencia no está confirmada (${[nPotCat ? `${fmt(nPotCat)} según el Nuevo Catálogo de la Flora Vascular de Venezuela` : "", nPotBib ? `${fmt(nPotBib)} según bibliografía regional sin localidad en el área` : ""].filter(Boolean).join(" y ")}${nPotCat && nPotBib ? "; una especie puede estar en ambas" : ""})` : ""}${byClass.dudoso ? ` y <strong>${nC("dudoso")}</strong> solo con un registro dudoso` : ""}${byClass.cultivada ? ` y <strong>${nC("cultivada")}</strong> solo como planta cultivada` : ""}.${nBib ? ` En total, <strong>${fmt(nBib)}</strong> de estas especies aparecen en la bibliografía regional, incluidas las que ya tienen otra evidencia (ver «Bibliografía regional aplicable» en el informe).` : ""}</p>`
       : `<p class="sentence">En <strong>${esc(S.area.name)}</strong> hay <strong>${fmt(baseN)}</strong> plantas (especies)${filterSentence()} registradas por al menos una fuente; <strong>${fmt(ev.multi)}</strong> (${pct(ev.multi, baseN)}) aparecen en más de una fuente.</p>`}
     <p class="muted small">Cada barra cuenta las plantas que registra esa fuente en el área; debajo, cuántas aparecen <b>solo</b> en esa fuente. <b>Marca o desmarca una barra</b> para incluir o quitar esa fuente de la lista de plantas y de los gráficos. ${S.area.type === "pais" ? "Vienen marcadas las cuatro fuentes nacionales de la base." : `Vienen marcadas las fuentes base —el Nuevo Catálogo ${esc(refParen("catalogo"))}, GBIF y PteridoPortal— y la bibliografía que documenta presencia en el área (Libro Rojo de los Ecosistemas, obras regionales y protólogos). WCVP, la cuarta fuente base, solo da la distribución por país y no tiene datos dentro de Venezuela. ${S.area.type === "custom" ? " También vienen marcadas las especies <b>potenciales</b> del Nuevo Catálogo y de la bibliografía regional sin localidad en el área, cada una en su barra: su presencia no está confirmada y se cuentan siempre aparte." : ""} Vienen desmarcados los registros dudosos o de auditoría${S.area.type === "custom" ? " y las revisiones taxonómicas (opcionales)" : ""}.`}${!ev.present.includes("cat") && ev.present.includes("pot") ? ` Aquí el Nuevo Catálogo solo aporta especies <b>potenciales</b>: registra estados, no esta zona.` : ""}</p>
     ${filterPanel(base)}
@@ -1291,7 +1309,7 @@ function onFiltersChanged(keepMenu = false) {
   recomputeFiltered();
   S.page = 1;
   updateChoropleth();
-  if (S.active.has("gps") && S.map.getSource("src-gps")) S.map.getSource("src-gps").setData(buildGpsFC());
+  refreshPointLayers();
   writeQuery();
   renderPanel();
   renderLegend();
@@ -1321,7 +1339,9 @@ function renderLegend() {
           ${EVIDENCE.filter((e) => e.scopes.includes("estado")).map((e) => `<label><input type="checkbox" data-chor="${e.key}" ${chorKeysEffective().has(e.key) ? "checked" : ""}/> <span class="sw" style="background:${e.color}"></span>${esc(e.label)}</label>`).join("")}
         </details>`;
     } else if (id === "gps") {
-      body = `<ul class="lg-items"><li><span class="dot" style="background:#6c9a1f"></span>GBIF</li><li><span class="dot" style="background:#138a72"></span>PteridoPortal</li></ul><p class="lg-note">${fmt(S.gpsCount || 0)} coordenadas únicas visibles</p>`;
+      body = `<ul class="lg-items"><li><span class="dot" style="background:#6c9a1f"></span>GBIF</li><li><span class="dot" style="background:#138a72"></span>PteridoPortal</li></ul><p class="lg-note">${fmt(S.ptsCount.gps || 0)} coordenadas únicas visibles</p>`;
+    } else if (id === "cultivadas") {
+      body = `<ul class="lg-items"><li><span class="dot" style="background:${POINT_LAYERS.cultivadas.color}"></span>Ejemplar cultivado (GBIF)</li></ul><p class="lg-note">${fmt(S.ptsCount.cultivadas || 0)} coordenadas únicas visibles. Planta cultivada: no cuenta como presencia silvestre.</p>`;
     } else if (id === "ecosistemas") {
       const vis = S.ecoNames.filter((n) => !S.ecoOff.has(n));
       body = S.ecoColor === "formacion"
