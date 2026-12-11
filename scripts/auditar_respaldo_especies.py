@@ -22,6 +22,12 @@ parámetros del pipeline:
   4. Fuera de su área conocida (la WCVP no la da nativa en la región neotropical).
 Las fuentes siguen por separado en sus columnas: el nivel es un resumen.
 
+Además asigna el estatus «Por confirmar» (decisión del autor, 2026-12-08): especie «Nativa» solo por
+defecto (sin estatus WCVP en Venezuela), con respaldo de nivel 3 y que POWO da nativa solo fuera de
+`territorio.ZONA_CERCANA`. Es lo único que escribe en `flora.json` (campo 23 y `meta.por_confirmar`)
+y en `mega_flora_venezuela_valida.csv`; ids y sello `flora_hash` no cambian. Lista de revisión de las
+nativas de área lejana, con la decisión del autor: `data-curacion/revision_nativas_area_lejana.csv`.
+
 Genera:
   - `data-curacion/auditoria_respaldo_especies.csv` (conserva `decision` y
     `nota_revision` del autor al regenerarse, por `powo_id`)
@@ -46,7 +52,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import flora_hash as fh_mod  # noqa: E402
-from territorio import AREAS_VENEZUELA, FLAG_DUDOSA, PAISES_VECINOS, areas_neotropicales, nombre_area  # noqa: E402
+from territorio import AREAS_VENEZUELA, FLAG_DUDOSA, PAISES_VECINOS, ZONA_CERCANA, areas_neotropicales, nombre_area  # noqa: E402
 
 try:
     csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
@@ -69,6 +75,13 @@ PROTOLOGOS_CSV = ROOT / "data-curacion" / "protologos_ubicacion.csv"
 EVIDENCIA_DUDA_PRESENCIA = {"revisión: nombre mal aplicado en Venezuela", "revisión: excluida de la flora de Venezuela"}
 OUT_CSV = ROOT / "data-curacion" / "auditoria_respaldo_especies.csv"
 OUT_WEB_JSON = ROOT / "docs" / "explorador" / "data" / "respaldo.json"
+MEGA_CSV = ROOT / "data-curacion" / "mega_flora_venezuela_valida.csv"
+# Nativas (sin estatus WCVP en Venezuela) que POWO da nativas solo fuera de territorio.ZONA_CERCANA,
+# con su decisión (decisión del autor, 2026-12-08). La columna `decision` del autor manda:
+# «nativa» la deja Nativa; «por_confirmar» la marca Por confirmar aunque tenga otro nivel.
+REVISION_LEJANAS_CSV = ROOT / "data-curacion" / "revision_nativas_area_lejana.csv"
+BIO_NATIVA = 1
+BIO_POR_CONFIRMAR = 4      # flora.json → meta.bio_statuses[4] = «Por confirmar» (build_web_data.py)
 
 MIN_EJEMPLARES_HERBARIO = 2   # mismo umbral que MIN_EJEMPLARES_GBIF (altitud de respaldo)
 MIN_GPS_HERBARIO = 1
@@ -270,6 +283,8 @@ def detalle_biblio_venezolana(srcs: list[int], e: dict, lr_code: str, en_lre: bo
         hits.append(f"reg({len(e['reg'])})")
     if e.get("pro"):
         hits.append("protólogo/revisión")
+    elif e.get("proC"):
+        hits.append("revisión (material cultivado)")
     if lr_code and lr_code != "NE":
         hits.append(f"LR2020({lr_code})")
     elif e.get("lrf"):
@@ -283,8 +298,6 @@ def detalle_biblio_venezolana(srcs: list[int], e: dict, lr_code: str, en_lre: bo
 
 def construir_motivo(ctx: dict, nivel_num: int, detalle_biblio: list[str]) -> str:
     """Genera una explicación corta y legible del respaldo de la especie."""
-    elif e.get("proC"):
-        hits.append("revisión (material cultivado)")
     if nivel_num == 1:
         return "POWO nativa en Venezuela" if ctx["powo_nativa_ven"] else "POWO introducida en Venezuela"
     if nivel_num == 2:
@@ -349,6 +362,50 @@ def leer_decisiones_previas() -> dict[str, dict]:
     return previas
 
 
+def aplicar_por_confirmar(flora: dict, cambios_bio: dict, lejanas: list) -> None:
+    """Escribe el estatus «Por confirmar» en flora.json (campo 23 y meta.por_confirmar) y en
+    mega_flora_venezuela_valida.csv, y la lista de revisión de las nativas de área lejana. No cambia
+    ids ni powo_id: el sello flora_hash no se altera."""
+    meta = flora["meta"]
+    if len(meta["bio_statuses"]) <= BIO_POR_CONFIRMAR:
+        sys.exit("[ERROR] flora.json no tiene el estatus «Por confirmar»: ejecute build_web_data.py.")
+    for s in flora["species"]:
+        if s[0] in cambios_bio:
+            s[23] = cambios_bio[s[0]]
+    n_pc = sum(1 for s in flora["species"] if s[23] == BIO_POR_CONFIRMAR)
+    meta["por_confirmar"] = {
+        "especies": n_pc,
+        "zona_cercana": sorted(ZONA_CERCANA),
+        "zona_cercana_nombres": sorted(nombre_area(c, c) for c in ZONA_CERCANA),
+        "fuente": "scripts/auditar_respaldo_especies.py",
+    }
+    FLORA_JSON.write_text(json.dumps(flora, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+    etiquetas = {s[0]: meta["bio_statuses"][s[23]] for s in flora["species"]}
+    if MEGA_CSV.exists():
+        with MEGA_CSV.open(encoding="utf-8-sig", newline="") as fh:
+            rd = csv.DictReader(fh)
+            campos, filas = rd.fieldnames, list(rd)
+        for r in filas:
+            r["estatus_biogeografico"] = etiquetas.get(int(r["id"]), r["estatus_biogeografico"])
+        with MEGA_CSV.open("w", encoding="utf-8-sig", newline="") as fh:
+            wtr = csv.DictWriter(fh, fieldnames=campos)
+            wtr.writeheader()
+            wtr.writerows(filas)
+
+    campos_rev = ["nombre", "powo_id", "familia", "areas_nativas_wcvp", "nivel_respaldo", "documentacion",
+                  "biblio_venezolana_detalle", "n_ejemplares", "puntos_gps_validos", "estatus_asignado",
+                  "decision", "nota_revision"]
+    with REVISION_LEJANAS_CSV.open("w", encoding="utf-8-sig", newline="") as fh:
+        wtr = csv.DictWriter(fh, fieldnames=campos_rev, extrasaction="ignore")
+        wtr.writeheader()
+        wtr.writerows(sorted(lejanas, key=lambda r: (r["nivel_respaldo"], r["nombre"])))
+    por_niv = Counter((r["nivel_respaldo"], r["estatus_asignado"]) for r in lejanas)
+    print(f"Estatus «Por confirmar»: {n_pc:,} especies en flora.json ({len(cambios_bio):,} cambios en esta ejecución). "
+          f"Nativas de área lejana (fuera de ZONA_CERCANA): {len(lejanas):,} -> {dict(por_niv)} "
+          f"[{REVISION_LEJANAS_CSV.relative_to(ROOT)}]")
+
+
 def main() -> None:
     for req in (GBIF_HERB_CSV, PTERIDO_CSV, AUDITORIA_TAX_CSV):
         if not req.exists():
@@ -403,6 +460,17 @@ def main() -> None:
                 mal_aplicado.add(r["powo_id"])
 
     registros = []
+    lejanas = []
+    cambios_bio = {}
+    decisiones_lejanas = {}
+    if REVISION_LEJANAS_CSV.exists():
+        with REVISION_LEJANAS_CSV.open(encoding="utf-8-sig", newline="") as fh:
+            for r in csv.DictReader(fh):
+                d = (r.get("decision") or "").strip()
+                if d not in ("", "nativa", "por_confirmar"):
+                    sys.exit(f"[ERROR] {REVISION_LEJANAS_CSV.name}: decisión inválida «{d}» en {r['nombre']}")
+                if d or (r.get("nota_revision") or "").strip():
+                    decisiones_lejanas[r["powo_id"]] = {"decision": d, "nota_revision": r.get("nota_revision", "")}
     ven_dudosas_wcvp = []
     truncadas_excel = Counter()
     sin_conteo_gbif = []
@@ -483,6 +551,29 @@ def main() -> None:
         }
         niv = clasificar_nivel(ctx)
         motivo = construir_motivo(ctx, niv["num"], det_biblio)
+
+        # Estatus «Por confirmar» (decisión del autor, 2026-12-08): «Nativa» solo por defecto (sin estatus
+        # WCVP en Venezuela), POWO la da nativa solo fuera de la zona cercana y su respaldo es de nivel 3
+        # (ejemplares de herbario sin corroborar). Se parte del estatus de build_web_data (1), nunca de otro.
+        nativa_cercana = bool(areas_conf & ZONA_CERCANA)
+        lejana = (bio_idx in (BIO_NATIVA, BIO_POR_CONFIRMAR) and not powo_nativa_ven and not powo_introducida_ven
+                  and bool(areas_conf) and not nativa_cercana)
+        dec_lejana = decisiones_lejanas.get(pid, {}).get("decision", "")
+        if lejana:
+            pc = dec_lejana == "por_confirmar" or (niv["num"] == 3 and dec_lejana != "nativa")
+            bio_nuevo = BIO_POR_CONFIRMAR if pc else BIO_NATIVA
+            lejanas.append({"nombre": nombre, "powo_id": pid, "familia": fam,
+                            "nivel_respaldo": niv["num"], "documentacion": documentacion,
+                            "biblio_venezolana_detalle": "; ".join(det_biblio),
+                            "areas_nativas_wcvp": areas_txt, "n_ejemplares": n_gbif + n_pt,
+                            "puntos_gps_validos": gps_validos,
+                            "estatus_asignado": bio_statuses[bio_nuevo],
+                            **decisiones_lejanas.get(pid, {"decision": "", "nota_revision": ""})})
+        else:
+            bio_nuevo = BIO_NATIVA if bio_idx == BIO_POR_CONFIRMAR else bio_idx
+        if bio_nuevo != bio_idx:
+            cambios_bio[sp_id] = bio_nuevo
+            estatus = bio_statuses[bio_nuevo]
 
         gids_txt, trunc = formatear_gbif_ids(gbif_ids_por_powo.get(pid, []))
         if trunc:
@@ -600,6 +691,8 @@ def main() -> None:
         "species": web_avisos,
     }, h=hash_ok)
     OUT_WEB_JSON.write_text(json.dumps(payload_web, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+    aplicar_por_confirmar(flora, cambios_bio, lejanas)
 
     # Informe reproducible
     print("=" * 78)

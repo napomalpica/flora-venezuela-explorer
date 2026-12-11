@@ -154,6 +154,7 @@ button { font-family: inherit; }
 .bio-pill.bio-0 { background: #fbe9e4; color: #9a3a26; }
 .bio-pill.bio-1 { background: #eef5dc; color: #3e5f12; }
 .bio-pill.bio-2, .bio-pill.bio-3 { background: #fdf3dc; color: #7a5a0c; }
+.bio-pill.bio-4 { background: #efeaf6; color: #54407a; }
 
 /* ---------- Mapa (GFW) ---------- */
 body[data-route="mapa"] { overflow: hidden; }

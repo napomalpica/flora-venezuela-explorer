@@ -639,7 +639,9 @@ export const consInk = (code) => CONS[code]?.ink || "#222";
 export const THREAT_LR = ["EX", "ER", "CR", "EN", "VU"];
 export const THREAT_IUCN = ["EX", "EW", "CR", "EN", "VU"];
 
-export const BIO_COLORS = ["#c8553d", "#6c9a1f", "#d9a21b", "#8a8a8a"];
+// Un color por estatus de flora.json → meta.bio_statuses (el 4, «Por confirmar», lo asigna
+// scripts/auditar_respaldo_especies.py)
+export const BIO_COLORS = ["#c8553d", "#6c9a1f", "#d9a21b", "#8a8a8a", "#8e7bb5"];
 
 // Estados: nombres y región (de ESTADOS_META del portal original).
 export const STATES = {

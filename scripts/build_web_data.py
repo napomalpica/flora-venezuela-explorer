@@ -104,6 +104,9 @@ BIO_STATUS_LIST = [
     "Nativa de Venezuela (No Endémica)",
     "Introducida / Naturalizada",
     "Cultivada",
+    # Solo lo asigna auditar_respaldo_especies.py (paso final de todos los flujos): sin estatus WCVP
+    # en Venezuela, respaldo de nivel 3 y nativa según POWO solo fuera de territorio.ZONA_CERCANA
+    "Por confirmar",
 ]
 
 DATA_FUENTES_DIR = os.path.join(BASE_DIR, "data-fuentes")
@@ -1140,12 +1143,12 @@ def _validar_fila_excel(rec, row, corr, fila):
 def _cols_correccion(rec):
     """Columnas de trazabilidad de la corrección para auditoria_taxonomia.csv."""
     return {"estados_dudosos": " ".join(rec.get("estados_dudosos") or []),
-            "correccion_catalogo": rec.get("correccion_catalogo", "")}
-
-
             # Estados de ejemplares cultivados de GBIF (procesar_gbif.py): evidencia «Cultivada (herbario)»,
             # aparte; nunca entran en los estados de la especie ni en su altitud.
             "estados_cultivados": " ".join(rec.get("estados_cultivados") or []),
+            "correccion_catalogo": rec.get("correccion_catalogo", "")}
+
+
 def leer_fuente_excel_principal(ruta_excel):
     """
     Separa el Excel en:
@@ -1335,10 +1338,10 @@ def leer_fuentes_adicionales():
         col_fnt = cols_map.get("fuente")
         col_nreg = cols_map.get("registros_gbif") or cols_map.get("n_registros")
         col_orig = cols_map.get("estatus_origen") or cols_map.get("origen")
+        col_cult = cols_map.get("estados_cultivados")
 
         for _, row in df_ex.iterrows():
             binom = extraer_binomio_limpio(row[col_nom])
-        col_cult = cols_map.get("estados_cultivados")
             if not binom:
                 continue
             fam = str(row[col_fam]).strip().upper() if (col_fam and pd.notna(row[col_fam])) else ""
@@ -1388,11 +1391,11 @@ def leer_fuentes_adicionales():
                 "alt_min": None if pd.isna(amn) else int(amn),
                 "alt_max": None if pd.isna(amx) else int(amx),
                 "estados": clean_states_list(row[col_est]) if col_est else [],
+                "estados_cultivados": (clean_states_list(row[col_cult])
+                                       if col_cult and pd.notna(row[col_cult]) else []),
                 "nota": "",
                 "clado_id": inferir_clado_id(fam, 0),
             }
-                "estados_cultivados": (clean_states_list(row[col_cult])
-                                       if col_cult and pd.notna(row[col_cult]) else []),
             if es_herbario:
                 registros_gbif.append(rec)
             else:

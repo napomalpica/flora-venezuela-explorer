@@ -23,6 +23,14 @@ FLAG_DUDOSA = 2          # wcvp.json: 1 = extinto en el área, 2 = localidad dud
 # Falcón (ARU = Aruba; NLA = Bonaire y Curaçao).
 PAISES_VECINOS = frozenset({"CLM", "BZN", "GUY", "TRT", "SUR", "FRG", "ARU", "NLA"})
 
+# Zona cercana a Venezuela para el estatus (decisión del autor, 2026-12-08): los países vecinos más
+# las Antillas Menores (LEE = Islas de Sotavento, WIN = Islas de Barlovento), Panamá (PAN) y Ecuador
+# (ECU, por la continuidad de los Andes a través de Colombia). Una especie sin estatus WCVP en
+# Venezuela que POWO da nativa en esta zona puede estar en el país; si solo la documentan ejemplares
+# de herbario sin corroborar (respaldo nivel 3) y POWO la da nativa solo FUERA de esta zona, su
+# estatus es «Por confirmar» (auditar_respaldo_especies.py), no «Nativa».
+ZONA_CERCANA = PAISES_VECINOS | frozenset({"LEE", "WIN", "PAN", "ECU"})
+
 # Región neotropical = continente TDWG 8 (Southern America: Sudamérica, Centroamérica y Caribe)
 # más la región 79 (México), que el esquema pone en el continente 7. Se deriva de la jerarquía
 # de wcvp.json["areas"] ([código, nombre, región, continente], nombres de data-curacion/tdwg_es.csv).

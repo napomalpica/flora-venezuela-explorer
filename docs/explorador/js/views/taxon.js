@@ -129,7 +129,7 @@ export async function render(root, { args }) {
           ${W?.hy ? `<dt>Origen híbrido</dt><dd>${esc(W.hy === "g" ? "Híbrido entre dos géneros (notogénero)" : "Híbrido entre dos especies (notoespecie)")}${W.hf || W.hfg ? `: ${formulaHibrido(W.hf || W.hfg)}` : ""} <span class="muted">(según WCVP${!W.hf && W.hfg ? ", fórmula del género" : ""})</span><br><span class="muted">El signo «×» del nombre lo indica.</span></dd>` : ""}
           <dt>Forma de vida</dt><dd>${esc(sp.habit)} <span class="muted">(base del proyecto)</span>${W?.lf ? `<br><span class="muted">Según WCVP: ${esc(W.lf)}</span>` : ""}</dd>
           ${W?.cl ? `<dt>Clima donde vive</dt><dd>${esc(W.cl)} <span class="muted">(según WCVP)</span></dd>` : ""}
-          <dt>Estatus en Venezuela</dt><dd>${esc(bioLabel)}${CC ? `<br><span class="small">${esc(refIn("catalogo"))}${CC[1].length ? `, p. ${esc(CC[1].join(", "))}` : ""}: «${esc(CC[0])}».</span>` : ""}${endSources.length ? `<br><span class="muted">Endemismo documentado en: ${endSources.map(esc).join(", ")}</span>` : ""}${notaFuera(sp, P)}${griisNota(G, sp, W)}</dd>
+          <dt>Estatus en Venezuela</dt><dd>${esc(bioLabel)}${CC ? `<br><span class="small">${esc(refIn("catalogo"))}${CC[1].length ? `, p. ${esc(CC[1].join(", "))}` : ""}: «${esc(CC[0])}».</span>` : ""}${endSources.length ? `<br><span class="muted">Endemismo documentado en: ${endSources.map(esc).join(", ")}</span>` : ""}${notaFuera(sp, P)}${griisNota(G, sp, W)}${notaZonaCercana(sp, W, wcvp?.areas, M)}</dd>
           <dt>Altitud</dt><dd>${altText(sp.altMin, sp.altMax)} <span class="muted">(rango consolidado de todas las fuentes; detalle en «Altitud por fuente»)</span></dd>
           ${sp.note ? `<dt>Nota de curación</dt><dd>${esc(sp.note)}</dd>` : ""}
         </dl>
@@ -532,6 +532,23 @@ function griisNota(G, sp, W) {
   return `<br><span class="small">${esc(refIn("griis"))} la registra como especie exótica${G[1] ? " <b>invasora</b>" : ""} en Venezuela${nombre}.${nativaPowo ? ` Según ${esc(refName("wcvp"))} es nativa de Venezuela: el estatus sigue a POWO.` : ""}</span>`;
 }
 
+// Especie sin estatus WCVP en Venezuela (decisión del autor, 2026-12-08; scripts/territorio.py →
+// ZONA_CERCANA, copiada en flora.json → meta.por_confirmar.zona_cercana): si es «Nativa», dice en qué
+// zonas cercanas la da nativa POWO; si es «Por confirmar» (bio 4, auditar_respaldo_especies.py), por qué.
+function notaZonaCercana(sp, W, areas, M) {
+  const Z = M.por_confirmar?.zona_cercana;
+  if (!W || !areas || !Z || Object.keys(W.ven || {}).length || !(sp.bio === 1 || sp.bio === 4)) return "";
+  const zona = new Set(Z);
+  const cerca = (W.nat || []).map((it) => areas[Array.isArray(it) ? it[0] : it]).filter((a) => zona.has(a[0])).map((a) => a[1]);
+  if (sp.bio === 1 && cerca.length) {
+    return `<br><span class="small">${esc(refName("wcvp"))} no la registra en Venezuela, pero sí como nativa en ${esc(cerca.sort((a, b) => a.localeCompare(b, "es")).join(", "))}: puede estar también en el país.</span>`;
+  }
+  if (sp.bio === 4) {
+    return `<br><span class="note">${esc(refName("wcvp"))} no la registra en Venezuela y la da como nativa solo lejos del país (fuera de ${esc(M.por_confirmar.zona_cercana_nombres.join(", "))}). Solo la documentan ejemplares de herbario que ninguna otra fuente corrobora: puede tratarse de una identificación errónea. Su estatus en Venezuela queda por confirmar.</span>`;
+  }
+  return "";
+}
+
 // Estatus en Venezuela según la WCVP (wcvp.json → ven: {VEN|VNA: "n"|"i"}): «introducida en Venezuela»,
 // «nativa en Venezuela y en las Antillas venezolanas»… Cadena vacía si la WCVP no lista VEN ni VNA.
 function estatusWcvp(W) {
@@ -608,6 +625,7 @@ async function drawMap(sp, matrix) {
       "fill-color": ["step", ["get", "n"], EV_RAMP[0], 1, EV_RAMP[1], 2, EV_RAMP[2], 3, EV_RAMP[3], 4, EV_RAMP[4], 5, EV_RAMP[5]],
       "fill-opacity": ["case", [">", ["get", "n"], 0], 0.85, 0.35] } });
     miniMap.addLayer({ id: "st-res", type: "line", source: "st", filter: ["==", ["get", "res"], 1], paint: { "line-color": "#8a8a8a", "line-width": 2, "line-dasharray": [1, 1] } });
+    miniMap.addLayer({ id: "st-cul", type: "line", source: "st", filter: ["==", ["get", "cul"], 1], paint: { "line-color": EVIDENCE_BY_KEY.hgc?.color || "#b08d57", "line-width": 2, "line-dasharray": [1, 2] } });
     miniMap.addLayer({ id: "st-dud", type: "line", source: "st", filter: ["==", ["get", "dud"], 1], paint: { "line-color": EVIDENCE_BY_KEY.catQ?.color || "#9cbde3", "line-width": 2, "line-dasharray": [2, 1] } });
     miniMap.addLayer({ id: "st-line", type: "line", source: "st", paint: { "line-color": "#fff", "line-width": 0.8 } });
     const pop = new maplibregl.Popup({ closeButton: false, closeOnClick: false, className: "hover-pop" });
@@ -620,18 +638,17 @@ async function drawMap(sp, matrix) {
     try {
       const feats = [];
       for (const [, lat, lon, src, n] of await getGpsPointsOf(sp.id)) feats.push({ type: "Feature", properties: { src, n }, geometry: { type: "Point", coordinates: [lon, lat] } });
+      // Ejemplares cultivados de GBIF («Cultivada (herbario)»): se ven, con su color, pero no son presencia
+      const cult = await getCultivadasOf(sp.id);
+      for (const [, lat, lon, n] of cult) feats.push({ type: "Feature", properties: { src: "C", n }, geometry: { type: "Point", coordinates: [lon, lat] } });
       if (!miniMap) return;
+      const colCult = EVIDENCE_BY_KEY.hgc?.color || "#b08d57";
       miniMap.addSource("pts", { type: "geojson", data: { type: "FeatureCollection", features: feats } });
       miniMap.addLayer({ id: "pts", type: "circle", source: "pts", paint: { "circle-radius": 3.5, "circle-color": ["match", ["get", "src"], "P", "#138a72", "C", colCult, "#e8590c"], "circle-stroke-color": "#fff", "circle-stroke-width": 1 } });
       const lg = document.getElementById("gps-legend");
       const nGps = feats.length - cult.length;
       if (lg) lg.innerHTML = (nGps ? `<span class="dot" style="background:#e8590c"></span> GBIF · <span class="dot" style="background:#138a72"></span> PteridoPortal — ${fmt(nGps)} coordenadas únicas` : "Sin coordenadas georreferenciadas.")
         + (cult.length ? `<br><span class="dot" style="background:${colCult}"></span> ${fmt(cult.length)} coordenada${cult.length === 1 ? "" : "s"} de ejemplares cultivados (no cuentan como presencia)` : "");
-    miniMap.addLayer({ id: "st-cul", type: "line", source: "st", filter: ["==", ["get", "cul"], 1], paint: { "line-color": EVIDENCE_BY_KEY.hgc?.color || "#b08d57", "line-width": 2, "line-dasharray": [1, 2] } });
     } catch (err) { console.warn(err); }
   });
 }
-      // Ejemplares cultivados de GBIF («Cultivada (herbario)»): se ven, con su color, pero no son presencia
-      const cult = await getCultivadasOf(sp.id);
-      for (const [, lat, lon, n] of cult) feats.push({ type: "Feature", properties: { src: "C", n }, geometry: { type: "Point", coordinates: [lon, lat] } });
-      const colCult = EVIDENCE_BY_KEY.hgc?.color || "#b08d57";
