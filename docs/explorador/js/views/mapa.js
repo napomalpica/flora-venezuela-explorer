@@ -767,8 +767,8 @@ function areaHeader() {
     if (src) lines.push(esc(src));
     if (a.note) lines.push(`<span class="note-inline">${esc(a.note)}</span>`);
     lines.push(a.zona && !a.zona.items.some((x) => x.tipo === "poligono")
-      ? `<span class="small muted">Esta zona y sus recortes quedan guardados en el enlace de la página: puedes copiarlo para volver a este análisis o compartirlo.</span>`
-      : `<span class="small muted">La zona incluye un polígono dibujado o subido, que no se guarda en el enlace de la página; puedes descargarlo como GeoJSON.</span>`);
+      ? `<span class="small muted">El enlace de la página guarda este análisis: cópialo para volver a él o compartirlo.</span>`
+      : `<span class="small muted">El polígono dibujado o subido no se guarda en el enlace; descárgalo como GeoJSON.</span>`);
   } else if (a.type === "pais") {
     lines.push("Escala nacional: la evidencia corresponde a las fuentes que registran cada taxón para Venezuela.");
   }

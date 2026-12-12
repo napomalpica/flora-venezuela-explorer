@@ -670,35 +670,35 @@ export const RESPALDO_NIVELES = {
   1: {
     color: "#6f9a24",   // diagrama de «Fuentes y método»
     label: "Reconocida por POWO",
-    explica: "POWO (Plants of the World Online, Kew), la referencia taxonómica del portal, la registra en Venezuela como nativa o introducida.",
+    explica: "POWO (Plants of the World Online, Kew), la referencia taxonómica del portal, la registra en Venezuela.",
     // En la ficha, con el estatus de la especie según la WCVP (wcvp.json → ven), p. ej. «introducida en Venezuela»
-    explicaEspecie: "POWO (Plants of the World Online, Kew), la referencia taxonómica del portal, la registra como {estatus}.",
+    explicaEspecie: "POWO (Plants of the World Online, Kew) la registra como {estatus}.",
   },
   2: {
     color: "#97bd3d",   // diagrama de «Fuentes y método»
     label: "Documentada en Venezuela, fuera de POWO",
-    explica: "POWO no la registra en Venezuela, pero la documenta el Nuevo Catálogo u otra obra venezolana (obras regionales, protólogos, Libro Rojo) o varios ejemplares de herbario: al menos 2, uno con coordenadas válidas, de una especie nativa en un país vecino según POWO, salvo que el Nuevo Catálogo o una revisión cuestionen el nombre en Venezuela (nivel 5).",
+    explica: "POWO no la registra en Venezuela, pero la documenta una obra venezolana (Nuevo Catálogo, obras regionales, protólogos, Libro Rojo) o el herbario: al menos 2 ejemplares, uno con coordenadas válidas, de una especie que POWO da nativa en un país vecino.",
   },
   3: {
     color: "#d9a21b",   // diagrama de «Fuentes y método»
     label: "Registro de herbario sin corroborar",
-    explica: "Solo la documentan ejemplares de herbario (GBIF o PteridoPortal) que ninguna otra fuente corrobora: un único ejemplar, ninguno con coordenadas válidas, una especie que POWO no da nativa en ningún país vecino o un registro que el Nuevo Catálogo da como dudoso. El registro existe; hay que corroborar su identificación.",
+    explica: "Solo la documentan ejemplares de herbario (GBIF o PteridoPortal) que no alcanzan el nivel 2: un único ejemplar, sin coordenadas válidas, de una especie que POWO no da nativa en ningún país vecino o con un registro que el Nuevo Catálogo da como dudoso.",
     aviso: {
       short: "Sin corroborar",
       cls: "pill-warn",
       alertCls: "respaldo-warn",
-      nota: "El ejemplar es un registro de la especie en Venezuela, pero ninguna otra fuente lo corrobora: hay que corroborar su identificación antes de darla por presente.",
+      nota: "Ninguna otra fuente corrobora el ejemplar: conviene revisar su identificación antes de darla por presente.",
     },
   },
   4: {
     color: "#c8553d",   // diagrama de «Fuentes y método»
     label: "Fuera de su área conocida",
-    explica: "Solo la documentan ejemplares de herbario y POWO no la da como nativa en la región neotropical (Sudamérica, Centroamérica, Caribe y México): puede ser una identificación errónea, un error de etiqueta o una planta introducida que POWO no recoge.",
+    explica: "Solo la documentan ejemplares de herbario y POWO no la da nativa en el Neotrópico (Sudamérica, Centroamérica, Caribe y México).",
     aviso: {
       short: "Fuera de su área",
       cls: "pill-doubt",
       alertCls: "respaldo-doubt",
-      nota: "Puede ser una identificación errónea, un error de etiqueta o una planta introducida que POWO no recoge: hay que revisar el ejemplar.",
+      nota: "Puede ser una identificación errónea, un error de etiqueta o una introducción que POWO no recoge.",
     },
   },
   // Decisión del autor (2026-12-12): se siguen las revisiones taxonómicas. scripts/nombres_cuestionados.py
@@ -706,12 +706,12 @@ export const RESPALDO_NIVELES = {
   5: {
     color: "#8e3b2a",   // diagrama de «Fuentes y método»
     label: "Cuestionada por la bibliografía",
-    explica: "POWO no la registra en Venezuela y la bibliografía cuestiona el nombre en el país: el Nuevo Catálogo lo excluye de la flora, o una revisión taxonómica dice que está mal aplicado en Venezuela o excluye la especie. Ninguna obra posterior a esa afirmación la documenta en Venezuela: los ejemplares de herbario y las obras anteriores que la citan quedan en entredicho.",
+    explica: "POWO no la registra en Venezuela y el Nuevo Catálogo excluye el nombre, o una revisión dice que está mal aplicado en el país o excluye la especie. Ninguna obra posterior la documenta en Venezuela.",
     aviso: {
       short: "Cuestionada",
       cls: "pill-doubt",
       alertCls: "respaldo-doubt",
-      nota: "Los registros que hay en el portal pueden corresponder a otra especie: hay que revisar los ejemplares con la obra que cuestiona el nombre.",
+      nota: "Los registros del portal pueden ser de otra especie: conviene revisar los ejemplares con la obra que cuestiona el nombre.",
     },
   },
 };
@@ -727,14 +727,14 @@ export const NOMBRES_CUESTIONADOS = {
 // Registro que el Nuevo Catálogo da como dudoso (clase «dudosa»): no anula ninguna obra; solo impide que el
 // herbario baste para el nivel 2 (decisión del autor, 2026-12-12). Cabecera de la nota de la ficha.
 export const REGISTRO_DUDOSO = {
-  titulo: "El Nuevo Catálogo da como dudoso el registro de Venezuela.",
-  nota: "Un registro dudoso no es una exclusión: el Catálogo no pudo confirmarlo. Si una obra venezolana documenta la especie, esa obra cuenta; si solo hay ejemplares de herbario, la especie queda «sin corroborar».",
+  titulo: "El Nuevo Catálogo da como dudoso el registro de Venezuela:",
+  nota: "Dudoso no es excluido: si una obra venezolana la documenta, la obra cuenta; con solo ejemplares de herbario, queda sin corroborar.",
 };
 export const CUESTIONADA_POWO = {
   short: "Cuestionada en la bibliografía",
   cls: "pill-warn",
-  titulo: "POWO registra esta especie en Venezuela, pero la bibliografía lo cuestiona.",
-  nota: "Aquí cuenta como presente, porque la referencia taxonómica del portal es POWO (Plants of the World Online). Si la obra tiene razón, los registros venezolanos pueden corresponder a otra especie: conviene revisar los ejemplares.",
+  titulo: "POWO la registra en Venezuela, pero la bibliografía lo cuestiona:",
+  nota: "Cuenta como presente porque el portal sigue a POWO. Si la obra tiene razón, los registros venezolanos pueden ser de otra especie.",
 };
 export const RESPALDO_ORDER = Object.keys(RESPALDO_NIVELES);
 export const respaldoNivel = (n) => RESPALDO_NIVELES[n] || null;

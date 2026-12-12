@@ -27,7 +27,7 @@ export async function render(root) {
     <div class="hero-inner">
       <p class="eyebrow">Explorador botánico y geoespacial</p>
       <h1>Plantas vasculares de Venezuela</h1>
-      <p class="lead">Explora ${fmt(S.length)} especies de la flora vascular venezolana. Reúne el <i>${REFS.catalogo.nombre}</i>${nObras ? `, ${fmt(nObras)} estudios florísticos regionales` : ""}, registros de herbario (GBIF y PteridoPortal) y datos de conservación (<i>${REFS.libroRojo.nombre}</i> y Lista Roja de la UICN), con los nombres científicos actualizados según el catálogo mundial de los Reales Jardines Botánicos de Kew (WCVP y POWO). <a class="lead-link" href="#/fuentes">Fuentes y método</a></p>
+      <p class="lead">${fmt(S.length)} especies, con los nombres de la lista mundial de Kew (WCVP y POWO). Reúne el <i>${REFS.catalogo.nombre}</i>${nObras ? `, ${fmt(nObras)} estudios florísticos regionales` : ""}, ejemplares de herbario (GBIF y PteridoPortal), el <i>${REFS.libroRojo.nombre}</i> y la Lista Roja de la UICN. <a class="lead-link" href="#/fuentes">Fuentes y método</a></p>
       <div class="hero-search" role="search">
         <input id="hero-q" type="search" placeholder="Escribe un nombre científico, sinónimo, nombre común, género o familia" autocomplete="off" aria-label="Buscar en la flora" />
         <button id="hero-go" type="button">Buscar</button>
@@ -66,19 +66,19 @@ export async function render(root) {
     <a class="entry" href="#/mapa">
       <span class="entry-kicker">Mapa interactivo</span>
       <h3>Analiza cualquier área</h3>
-      <p>Estados, áreas protegidas, cuencas, formaciones vegetales y áreas de estudio regionales. Cada especie muestra todas sus evidencias de presencia, sin fusionarlas.</p>
+      <p>Estados, áreas protegidas, cuencas, formaciones vegetales o áreas de estudio. Cada fuente se cuenta por separado.</p>
       <span class="entry-cta">Abrir el mapa →</span>
     </a>
     <a class="entry" href="#/especies">
       <span class="entry-kicker">Catálogo</span>
       <h3>Busca y filtra especies</h3>
-      <p>Filtros por familia, forma de vida, grupo, estatus biogeográfico y conservación, con conteos exactos y exportación a CSV.</p>
+      <p>Por familia, forma de vida, grupo, estatus y amenaza. Exportable a CSV.</p>
       <span class="entry-cta">Ver especies →</span>
     </a>
     <a class="entry" href="#/fuentes">
       <span class="entry-kicker">Transparencia</span>
       <h3>Fuentes y método</h3>
-      <p>Qué significa cada tipo de evidencia, de dónde proviene cada dato y qué limitaciones conocidas tiene el conjunto.</p>
+      <p>Qué significa cada evidencia, de dónde sale cada dato y qué límites tiene.</p>
       <span class="entry-cta">Leer la metodología →</span>
     </a>
   </section>`;

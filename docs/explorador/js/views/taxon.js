@@ -129,10 +129,10 @@ export async function render(root, { args }) {
           <dt>Grupo</dt><dd>${esc(sp.clade)}</dd>
           ${nombreCatalogoBlock(CN, sp, W)}
           ${W?.hy ? `<dt>Origen híbrido</dt><dd>${esc(W.hy === "g" ? "Híbrido entre dos géneros (notogénero)" : "Híbrido entre dos especies (notoespecie)")}${W.hf || W.hfg ? `: ${formulaHibrido(W.hf || W.hfg)}` : ""} <span class="muted">(según WCVP${!W.hf && W.hfg ? ", fórmula del género" : ""})</span><br><span class="muted">El signo «×» del nombre lo indica.</span></dd>` : ""}
-          <dt>Forma de vida</dt><dd>${esc(sp.habit)} <span class="muted">(base del proyecto)</span>${W?.lf ? `<br><span class="muted">Según WCVP: ${esc(W.lf)}</span>` : ""}</dd>
+          <dt>Forma de vida</dt><dd>${esc(sp.habit)} <span class="muted">(base del proyecto)</span>${W?.lf && W.lf.toLowerCase() !== (sp.habit || "").toLowerCase() ? `<br><span class="muted">Según WCVP: ${esc(W.lf)}</span>` : ""}</dd>
           ${W?.cl ? `<dt>Clima donde vive</dt><dd>${esc(W.cl)} <span class="muted">(según WCVP)</span></dd>` : ""}
           <dt>Estatus en Venezuela</dt><dd>${esc(bioLabel)}${CC ? `<br><span class="small">${esc(refIn("catalogo"))}${CC[1].length ? `, p. ${esc(CC[1].join(", "))}` : ""}: «${esc(CC[0])}».</span>` : ""}${endSources.length ? `<br><span class="muted">Endemismo documentado en: ${endSources.map(esc).join(", ")}</span>` : ""}${notaFuera(sp, P)}${griisNota(G, sp, W)}${notaZonaCercana(sp, W, wcvp?.areas, M, R)}</dd>
-          <dt>Altitud</dt><dd>${altText(sp.altMin, sp.altMax)} <span class="muted">(rango consolidado de todas las fuentes; detalle en «Altitud por fuente»)</span></dd>
+          <dt>Altitud</dt><dd>${altText(sp.altMin, sp.altMax)}${sp.altMin != null || sp.altMax != null ? ` <span class="muted">(todas las fuentes; ver «Altitud por fuente»)</span>` : ""}</dd>
           ${sp.note ? `<dt>Nota de curación</dt><dd>${esc(sp.note)}</dd>` : ""}
         </dl>
       </section>
@@ -150,7 +150,7 @@ export async function render(root, { args }) {
       <section id="sec-venezuela" class="t-sec">
         <h2>Distribución en Venezuela</h2>
         ${!states.length ? `<div class="no-loc"><strong>Sin ubicación precisa en Venezuela.</strong> El taxón está registrado para el país en ${sp.src.map((i) => esc(M.fuentes[i])).join(", ")}, pero ninguna fuente cargada (${esc(refName("catalogo"))}, GBIF, PteridoPortal, bibliografía regional ni protólogos leídos) aporta un estado o una coordenada. <a href="#/especies?ubic=no">Ver todas las especies en esta situación</a>.</div>` : ""}
-        <p class="sentence">${states.length ? `${statesPres.length ? `Presente en <strong>${fmt(statesPres.length)}</strong> de 24 entidades federales${txtSoloDud ? ` (más ${txtSoloDud})` : ""}` : `Sin presencia confirmada en ninguna entidad federal: solo ${txtSoloDud}`}, según ${fmt(evKeys.length)} tipo${evKeys.length === 1 ? "" : "s"} de evidencia. Cada columna es un tipo de evidencia distinto y se muestra por separado (p. ej., la coordenada y el estado declarado de un mismo espécimen de GBIF aparecen en columnas distintas).` : "No hay evidencia estatal desagregada para esta especie."}</p>
+        <p class="sentence">${states.length ? `${statesPres.length ? `Presente en <strong>${fmt(statesPres.length)}</strong> de 24 entidades federales${txtSoloDud ? ` (más ${txtSoloDud})` : ""}` : `Sin presencia confirmada en ninguna entidad federal: solo ${txtSoloDud}`}, según ${fmt(evKeys.length)} tipo${evKeys.length === 1 ? "" : "s"} de evidencia${evKeys.length === 1 ? "" : ", uno por columna. La coordenada y el estado declarado de un mismo ejemplar van en columnas distintas"}.` : "Sin evidencia por estado."}</p>
         ${states.length ? `<div class="table-wrap"><table class="ev-matrix">
           <thead><tr><th>Estado</th>${evKeys.map((k) => { const d = evidenceDef(k); return `<th title="${esc(d.desc)}"><span class="sw" style="background:${d.color}"></span>${esc(d.short)}</th>`; }).join("")}</tr></thead>
           <tbody>${states.map((st) => `<tr><th><a href="#/mapa?area=estado:${st}&q=${encodeURIComponent(sp.name)}">${esc(STATES[st] || st)}</a></th>${evKeys.map((k) => {
@@ -216,7 +216,7 @@ export async function render(root, { args }) {
         ${sp.synonyms.length ? `<p class="small muted">Autor de cada nombre según la ${esc(refName("wcvp"))}. Sin autor: el nombre de la fuente no está tal cual en la WCVP (p. ej. una variante de grafía).</p>` : ""}
         ${sp.synonyms.length ? `<div class="table-wrap"><table class="syn-table"><thead><tr><th>Nombre</th><th>Estatus</th><th>Familia original</th><th>Registrado en</th></tr></thead><tbody>
           ${sp.synonyms.map((s) => `<tr><td>${sciAuth(s.name, s.author)}</td><td>${esc(synStatus(s.status))}</td><td>${esc(s.origFamily)}</td><td>${s.src.map((i) => esc(M.fuentes[i])).join(", ")}</td></tr>`).join("")}</tbody></table></div>`
-          : `<p class="muted">Ningún sinónimo de las fuentes nacionales se vincula a este nombre.</p>`}
+          : `<p class="muted">Sin sinónimos en las fuentes nacionales.</p>`}
       </section>
 
       <section id="sec-fuentes" class="t-sec">
@@ -229,7 +229,7 @@ export async function render(root, { args }) {
           <li><a href="${tropicosUrl}" target="_blank" rel="noopener">Tropicos ↗</a></li>
           ${iucnUrl ? `<li><a href="${iucnUrl}" target="_blank" rel="noopener">UICN ↗</a></li>` : ""}
         </ul>
-        <p class="cite">Cita sugerida de esta ficha: ${esc(citaFicha(`${sp.name}${sp.author ? ` ${sp.author}` : ""}`, location.href.split("#")[0] + taxonHref(sp)))} Al usar un dato concreto, cita también su fuente original, que se indica junto a él.</p>
+        <p class="cite">Cita sugerida de esta ficha: ${esc(citaFicha(`${sp.name}${sp.author ? ` ${sp.author}` : ""}`, location.href.split("#")[0] + taxonHref(sp)))} Si usas un dato concreto, cita también su fuente.</p>
       </section>
     </div>
 
@@ -278,17 +278,17 @@ function respaldoNotice(R, RN, W) {
 function cuestionadaBlock(R, RN, obras, sp) {
   const obraTxt = (o) => (o === "catalogo" ? refIn("catalogo") : o);
   const ref = ([t, v]) => (t === "ref" ? refIn(v) : t === "obra" ? obraCite(obras, v) : v);
-  const items = R.q.map(([clase, obra, , pag, texto, nombre]) => `<li>${obra === "catalogo" ? `${esc(obraTxt(obra))}${pag ? `, p. ${esc(pag)}` : ""}` : `<span class="cite">${esc(obra)}</span>${pag ? ` (p. ${esc(pag)})` : ""}`}: ${esc(NOMBRES_CUESTIONADOS[clase] || clase)}${nombre && nombre !== sp.name ? ` (con el nombre ${sciName(nombre)}, que POWO une a esta especie)` : ""}.${texto ? ` <span class="small muted">«${esc(texto)}»</span>` : ""}</li>`).join("");
-  const cls = RN?.aviso ? RN.aviso.alertCls : "respaldo-warn";
   const soloDuda = R.q.every(([clase]) => clase === "dudosa");
+  const items = R.q.map(([clase, obra, , pag, texto, nombre]) => `<li>${obra === "catalogo" ? `${esc(obraTxt(obra))}${pag ? `, p. ${esc(pag)}` : ""}` : `<span class="cite">${esc(obra)}</span>${pag ? ` (p. ${esc(pag)})` : ""}`}: ${soloDuda ? "" : esc(NOMBRES_CUESTIONADOS[clase] || clase)}${nombre && nombre !== sp.name ? `${soloDuda ? "" : " "}(como ${sciName(nombre)}, que POWO une a esta especie)` : ""}${soloDuda && !(nombre && nombre !== sp.name) ? "" : "."}${texto ? ` <span class="small muted">«${esc(texto)}»</span>` : ""}</li>`).join("");
+  const cls = RN?.aviso ? RN.aviso.alertCls : "respaldo-warn";
   const cab = R.n === 5
-    ? `<strong>${esc(RN.label)}: hay que corroborarla.</strong> POWO/WCVP no registra esta especie en Venezuela y la bibliografía cuestiona el nombre en el país; ninguna obra posterior la documenta aquí.`
+    ? `<strong>${esc(RN.label)}:</strong>`
     : R.n === 1
       ? `<strong>${esc(CUESTIONADA_POWO.titulo)}</strong>`
       : soloDuda
         ? `<strong>${esc(REGISTRO_DUDOSO.titulo)}</strong>`
         : `<strong>La bibliografía cuestionó este nombre en Venezuela.</strong>`;
-  const post = R.qp?.length ? `<p>Una obra posterior la documenta en Venezuela: ${R.qp.map((x) => esc(ref(x))).join("; ")}.${R.n === 1 ? "" : ` Por eso cuenta su respaldo (${esc(RN?.label || "")}).`}</p>` : "";
+  const post = R.qp?.length ? `<p>La documenta en Venezuela una obra posterior: ${R.qp.map((x) => esc(ref(x))).join("; ")}.</p>` : "";
   const pie = R.n === 5 && RN?.aviso ? RN.aviso.nota : R.n === 1 ? CUESTIONADA_POWO.nota : soloDuda ? REGISTRO_DUDOSO.nota : "";
   return `<div class="respaldo-box ${cls}">${cab}<ul>${items}</ul>${post}${pie ? `<p>${esc(pie)}</p>` : ""}</div>`;
 }
@@ -395,7 +395,7 @@ function descriptionBlock(sp, desc, powoUrl, obras, pdfRefs, pdfc) {
     }
     parts.push(`<p class="small muted">Estas descripciones vienen de monografías y revisiones publicadas, a menudo hechas con plantas de otros países: el hábitat y las medidas pueden no coincidir del todo con las poblaciones venezolanas.</p>`);
   } else {
-    parts.push(`<p class="muted">No hay una descripción morfológica con licencia abierta en GBIF para esta especie.</p>`);
+    parts.push(`<p class="muted">GBIF no tiene una descripción con licencia abierta de esta especie.</p>`);
   }
   // Obras que tratan la especie, con la página del PDF donde aparece
   // Solo obras de tipo monografía, sinopsis, novedad taxonómica o flora: son las que suelen incluir descripciones.
@@ -441,7 +441,7 @@ async function loadGallery(sp) {
     box.innerHTML = `<div class="gal-grid">${items.map((it) => `<figure>
         <a href="${esc(it.link)}" target="_blank" rel="noopener"><img src="${esc(thumb(it.url))}" alt="${esc(sp.name)} — ${esc(it.kind)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"/></a>
         <figcaption>${esc(it.kind)}${it.ve ? " · Venezuela" : it.country ? ` · ${esc(it.country)}` : ""}<br>© ${esc(it.creator || it.publisher || "autor no indicado")} · ${esc(it.lic)}</figcaption></figure>`).join("")}</div>
-      <p class="cite" id="gal-cite">Imágenes de ocurrencias publicadas en GBIF.org (consulta en vivo), con licencia Creative Commons. Pulsa una imagen para ver el registro original. La identificación corresponde al publicador del registro.</p>`;
+      <p class="cite" id="gal-cite">Imágenes de GBIF.org con licencia Creative Commons; la identificación es la del publicador. Pulsa una imagen para ver el registro.</p>`;
     // Si ninguna imagen llega a cargar (servidor de origen caído), se informa.
     setTimeout(() => { if (document.body.contains(box) && !box.querySelector("figure")) box.innerHTML = `<p class="muted">Las imágenes de GBIF no pudieron cargarse desde sus servidores de origen.</p>`; }, 9000);
   } catch (err) {
@@ -571,7 +571,7 @@ function notaZonaCercana(sp, W, areas, M, R) {
   const zona = new Set(Z);
   const cerca = (W.nat || []).map((it) => areas[Array.isArray(it) ? it[0] : it]).filter((a) => zona.has(a[0])).map((a) => a[1]);
   if (sp.bio === 1 && cerca.length) {
-    return `<br><span class="small">${esc(refName("wcvp"))} no la registra en Venezuela, pero sí como nativa en ${esc(cerca.sort((a, b) => a.localeCompare(b, "es")).join(", "))}: puede estar también en el país.</span>`;
+    return `<br><span class="small">La WCVP no la registra en Venezuela; sí como nativa en ${esc(cerca.sort((a, b) => a.localeCompare(b, "es")).join(", "))}.</span>`;
   }
   if (sp.bio === 4) {
     return `<br><span class="note">${esc(refName("wcvp"))} no la registra en Venezuela y la da como nativa solo lejos del país (fuera de ${esc(M.por_confirmar.zona_cercana_nombres.join(", "))}). Solo la documentan ejemplares de herbario que ninguna otra fuente corrobora: puede tratarse de una identificación errónea. Su estatus en Venezuela queda por confirmar.</span>`;
@@ -599,7 +599,7 @@ function globalDist(W, areas, sp) {
   const venTxt = estatusWcvp(W);
   return `
     ${W.geo ? `<details class="small"><summary>Resumen de la distribución en WCVP (texto original, en inglés)</summary>${esc(W.geo)}</details>` : ""}
-    ${venTxt ? `<p>Según WCVP, es ${esc(venTxt)}.</p>` : `<p class="note">WCVP no lista Venezuela (VEN) ni las Antillas venezolanas (VNA) en la distribución de este taxón.${sp.bio === 1 ? " Figura en el explorador por las fuentes venezolanas indicadas en la ficha; como ninguna la registra como introducida ni cultivada, su estatus es «nativa» por defecto (no lo confirma la WCVP)." : ""}</p>`}
+    ${venTxt ? `<p>Según WCVP, es ${esc(venTxt)}.</p>` : `<p class="note">La WCVP no la registra en Venezuela (VEN) ni en las Antillas venezolanas (VNA).${sp.bio === 1 ? " Está aquí por las fuentes venezolanas de la ficha; como ninguna la da introducida ni cultivada, figura como nativa por defecto." : ""}</p>`}
     ${W.nat?.length ? `<h3>Nativa en ${fmt(W.nat.length)} ${W.nat.length === 1 ? "región" : "regiones"} del mundo</h3><ul class="dist-list">${group(W.nat)}</ul>` : ""}
     ${W.int?.length ? `<h3>Introducida en ${fmt(W.int.length)} ${W.int.length === 1 ? "región" : "regiones"} del mundo</h3><ul class="dist-list intro">${group(W.int)}</ul>` : ""}
     <p class="cite">${esc(REFS.wcvp.completa)} Regiones del esquema geográfico TDWG, nivel 3 (${esc(refIn("tdwg"))}), con sus nombres en español.</p>`;
