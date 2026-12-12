@@ -32,6 +32,10 @@
 //       tienen algún punto dentro del polígono (recálculo con Turf).
 //   R5  Obras de varios estados sin desglose por especie: solo especies confirmadas en un
 //       estado del área por otra fuente y con altitud compatible.
+//   R13 Qué cuenta como presencia (auditoría 2026-12-12): «Sin desglose» (res), los dudosos y las
+//       cultivadas nunca son presencia (config.cuentaComoPresencia, clase de evidence.presenceClass);
+//       «Con ubicación» (store DB.locatedIds) = especies con alguna presencia firme en un estado;
+//       dos polígonos iguales combinados miden lo mismo que uno solo (sin doble conteo).
 //   R3  Fuentes separadas: cada clave bibliográfica sale solo de sus obras;
 //       los contadores de cada filtro (cualquiera / exclusivamente) coinciden
 //       con las especies que devuelve el filtro; la partición por clase de
@@ -338,6 +342,30 @@ await runCase("Zona de estudio de Aranguren (2015), chama_seco_aranguren_2015", 
 await runCase("Mérida, solo páramo, 3.000–4.600 m (recorte por formación y altitud)", [{ tipo: "estado", id: "ME" }], { alt: [3000, null], formaciones: [PARAMO] });
 { const r = await runCase("Formación vegetal completa (antes ~21 s)", [{ tipo: "formacion", id: "0" }]);
   check(r.ms < 3000, `se analiza en menos de 3 s (${r.ms.toFixed(0)} ms)`); }
+
+// --- R13: qué cuenta como presencia y solapes de zonas combinadas -----------------
+{
+  console.log("\n== R13 qué cuenta como presencia; zonas combinadas que se solapan");
+  const noPres = cfg.EVIDENCE.filter((e) => e.doubtful || e.audit || e.cultivated || e.inferred).map((e) => e.key);
+  check(noPres.length > 0 && noPres.every((k) => !cfg.cuentaComoPresencia(k)), `ninguna clave dudosa, de auditoría, cultivada o inferida cuenta como presencia (${noPres.join(", ")})`);
+  check(!cfg.cuentaComoPresencia("res") && !cfg.CHOR_DEFAULT_KEYS.includes("res"), "«Sin desglose» (res) no es presencia ni entra en la coropleta por defecto");
+  const clase = (keys) => evm.presenceClass({ keys: new Set(keys) });
+  check(clase(["res"]) !== "area" && clase(["hgc"]) === "cultivada" && clase(["proC"]) === "cultivada" && clase(["catQ"]) === "dudoso",
+    `clase de presencia: res → ${clase(["res"])}, hgc → ${clase(["hgc"])}, proC → ${clase(["proC"])}, catQ → ${clase(["catQ"])}`);
+  // «Con ubicación»: recálculo independiente sobre evidencia.json
+  const exp = new Set();
+  for (const [sid, e] of Object.entries(RAW)) {
+    if (Object.entries(e).some(([k, v]) => cfg.cuentaComoPresencia(k) && (Array.isArray(v) ? v.length : v && typeof v === "object" && Object.keys(v).length))) exp.add(Number(sid));
+  }
+  const got = store.DB.locatedIds;
+  check(eqSet(exp, got), `«Con ubicación»: ${got.size} = especies con alguna presencia firme en evidencia.json (${exp.size})`);
+  const soloCult = Object.entries(RAW).filter(([, e]) => (e.hgc || e.proC) && !Object.keys(e).some((k) => cfg.cuentaComoPresencia(k))).map(([s]) => Number(s));
+  check(soloCult.every((id) => !got.has(id)), `las ${soloCult.length} especies solo cultivadas no figuran «con ubicación»`);
+  // Dos polígonos iguales: la superficie de la unión, no la suma
+  const a = await ana.analyzeSelection({ items: [box(-71.3, 8.5, -71.0, 8.7)], recorte: {} });
+  const b = await ana.analyzeSelection({ items: [box(-71.3, 8.5, -71.0, 8.7), { ...box(-71.3, 8.5, -71.0, 8.7), id: "caja2" }], recorte: {} });
+  check(Math.abs(a.areaM2 - b.areaM2) < 1e6, `dos polígonos iguales combinados: ${(b.areaM2 / 1e6).toFixed(1)} km² = uno solo (${(a.areaM2 / 1e6).toFixed(1)} km²)`);
+}
 
 console.log(`\n${fails ? `${fails} comprobación(es) FALLIDA(S)` : "Todas las comprobaciones correctas"}.`);
 process.exit(fails ? 1 : 0);

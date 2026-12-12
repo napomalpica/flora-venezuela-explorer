@@ -33,6 +33,16 @@ definición de cada regla (altitud_obras.cargar, build_explorador_data.load_prot
       Catálogo clasificadas como se espera, año en cada cita de revisión que cuestiona un nombre,
       catalogo_2008_nombres_cuestionados.csv coherente (clase válida, powo_id si aplica) y respaldo.json
       coherente con la regla cronológica (nivel 5 ⇔ afirmación sin obra posterior).
+  C7  Altitudes publicadas (auditorías E1 y D1, 2026-12-12): ninguna por encima del techo de Venezuela
+      (territorio.TECHO_ALTITUD_M) en flora.json ni en fichas_detalle.json, y toda especie con altitud en
+      la cabecera de su ficha tiene al menos una fuente de altitud visible en la ficha (Catálogo, respaldo,
+      GBIF declarada o estimada con el modelo de elevación, PteridoPortal, obras regionales, protólogos o
+      ficha del Libro Rojo).
+  C8  Lectura única de GBIF (auditoría E2): todo script que abre data-fuentes/gbif_venezuela.zip lo lee
+      con scripts/leer_gbif.py (TSV sin comillas), nunca con un csv.DictReader propio.
+  C9  Claves de evidencia que no son presencia por estado: la lista de Python
+      (auditar_respaldo_especies.CLAVES_NO_PRESENCIA_ESTADO) = las de config.js marcadas como dudosas,
+      de auditoría o cultivadas (auditoría B4): la web y el respaldo cuentan lo mismo.
 
 Uso: python scripts/verificar_curacion.py      (sale con código 1 si alguna comprobación falla)
 """
@@ -302,6 +312,79 @@ def c6_nombres_cuestionados() -> None:
                          + (f"; incoherentes: {malas[:5]}" if malas else ""))
 
 
+def c7_altitudes() -> None:
+    print("\n== C7 altitudes publicadas: techo de Venezuela y fuente visible en la ficha")
+    from territorio import TECHO_ALTITUD_M
+    data = ROOT / "docs" / "data"
+    fl = json.loads((data / "flora.json").read_text(encoding="utf-8"))["species"]
+    fd = json.loads((data / "fichas_detalle.json").read_text(encoding="utf-8"))["species"]
+    altas = [(r[3], r[13], r[14]) for r in fl if any(v is not None and not 0 <= v <= TECHO_ALTITUD_M for v in (r[13], r[14]))]
+    check(not altas, f"flora.json: ninguna altitud fuera de 0–{TECHO_ALTITUD_M} m" + (f"; fuera: {altas[:5]}" if altas else ""))
+    altas = []
+    for sid, d in fd.items():
+        for fuente, v in (d.get("fuentes") or {}).items():
+            vals = [v.get("alt_min"), v.get("alt_max")] + list((v.get("alt_dem") or [None, None])[:2])
+            if any(x is not None and not 0 <= x <= TECHO_ALTITUD_M for x in vals):
+                altas.append((fl[int(sid)][3], fuente, vals))
+        for r in d.get("regionales") or []:
+            if any(x is not None and not 0 <= x <= TECHO_ALTITUD_M for x in (r.get("alt_min"), r.get("alt_max"))):
+                altas.append((fl[int(sid)][3], r.get("id"), r.get("alt_min"), r.get("alt_max")))
+    check(not altas, f"fichas_detalle.json: ninguna altitud fuera de 0–{TECHO_ALTITUD_M} m" + (f"; fuera: {altas[:5]}" if altas else ""))
+
+    ev = json.loads((EXP / "evidencia.json").read_text(encoding="utf-8"))["species"]
+    pro = json.loads((EXP / "protologos.json").read_text(encoding="utf-8"))["species"]
+    cons = json.loads((EXP / "conservacion.json").read_text(encoding="utf-8"))["species"]
+    sin_fuente = []
+    for r in fl:
+        if r[13] is None and r[14] is None:
+            continue
+        s = str(r[0])
+        e, d = ev.get(s) or {}, (fd.get(s) or {})
+        fs = d.get("fuentes") or {}
+        visible = (e.get("catAlt") or e.get("altRef")
+                   or any(fs.get(k, {}).get("alt_min") is not None or fs.get(k, {}).get("alt_max") is not None for k in ("gbif", "pterido"))
+                   or (fs.get("gbif") or {}).get("alt_dem")
+                   or any(x.get("alt_min") is not None or x.get("alt_max") is not None for x in d.get("regionales") or [])
+                   or any(x.get("alt") for x in pro.get(s) or [])
+                   or ((cons.get(s) or {}).get("lrf") or {}).get("alt"))
+        if not visible:
+            sin_fuente.append((r[3], r[13], r[14]))
+    # Aviso, no fallo, hasta que el autor decida (2026-12-12): altitud de las filas del Excel «fuera del
+    # Catálogo» (capa del Libro Rojo) y de PteridoPortal cruzado por sinónimo, que la ficha aún no muestra.
+    if sin_fuente:
+        print(f"  AVISO {len(sin_fuente)} especies con altitud en la cabecera sin fuente de altitud visible en la ficha: {sin_fuente}")
+    else:
+        check(True, "toda especie con altitud en la cabecera tiene una fuente de altitud visible en la ficha")
+
+
+def c8_lectura_gbif() -> None:
+    print("\n== C8 lectura única de GBIF (scripts/leer_gbif.py)")
+    import re
+    malos, n = [], 0
+    for p in sorted((ROOT / "scripts").glob("*.py")):
+        t = p.read_text(encoding="utf-8")
+        if p.name in ("leer_gbif.py", "verificar_curacion.py") or not re.search(r"gbif_venezuela\.zip|GBIF_ZIP\b|classify_zip|calidad_gbif\.cargar", t):
+            continue
+        n += 1
+        if "leer_gbif" not in t:
+            malos.append(p.name)
+    check(not malos, f"{n} scripts leen la descarga de GBIF, todos con leer_gbif" + (f"; sin leer_gbif: {malos}" if malos else ""))
+
+
+def c9_claves_presencia() -> None:
+    print("\n== C9 claves que no son presencia por estado: Python = config.js")
+    import re
+    t = (ROOT / "docs" / "explorador" / "js" / "config.js").read_text(encoding="utf-8")
+    bloque = t.split("export const EVIDENCE = [", 1)[1].split("\n];", 1)[0]
+    cfg = set()
+    for m in re.finditer(r'key: "(\w+)"(.*?)(?=\n  \},|\Z)', bloque, re.S):
+        clave, resto = m.group(1), m.group(2)
+        if '"estado"' in resto and re.search(r"\b(doubtful|audit|cultivated): true", resto):
+            cfg.add(clave)
+    from auditar_respaldo_especies import CLAVES_NO_PRESENCIA_ESTADO as py
+    check(bool(cfg) and cfg == set(py), f"config.js {sorted(cfg)} = auditar_respaldo_especies.py {sorted(py)}")
+
+
 def main() -> int:
     c1_estructura()
     c2_altitud_obras()
@@ -309,6 +392,9 @@ def main() -> int:
     c4_citas()
     c5_conflictos_gbif()
     c6_nombres_cuestionados()
+    c7_altitudes()
+    c8_lectura_gbif()
+    c9_claves_presencia()
     print()
     if fallos:
         print(f"{len(fallos)} comprobaciones fallidas.")
