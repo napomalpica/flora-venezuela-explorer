@@ -29,6 +29,10 @@ definición de cada regla (altitud_obras.cargar, build_explorador_data.load_prot
       (coordenada, estado_declarado, excluir o vacía) y estados declarados con sigla de estados.geojson;
       altitud_fuera_de_nicho_gbif.csv (mantener o vacía) y localidades_fuera_de_venezuela.csv (patrones
       válidos, con lugar, país y fuente).
+  C6  Nombres cuestionados por la bibliografía (scripts/nombres_cuestionados.py): frases de control del
+      Catálogo clasificadas como se espera, año en cada cita de revisión que cuestiona un nombre,
+      catalogo_2008_nombres_cuestionados.csv coherente (clase válida, powo_id si aplica) y respaldo.json
+      coherente con la regla cronológica (nivel 5 ⇔ afirmación sin obra posterior).
 
 Uso: python scripts/verificar_curacion.py      (sale con código 1 si alguna comprobación falla)
 """
@@ -260,12 +264,51 @@ def c5_conflictos_gbif() -> None:
                                      + (f"; {malas}" if malas else ""))
 
 
+def c6_nombres_cuestionados() -> None:
+    print("\n== C6 nombres cuestionados por la bibliografía (scripts/nombres_cuestionados.py)")
+    import nombres_cuestionados as nq
+    control = {
+        "Asplenium barbaense Hieron., especie mesoamericana": "excluida",
+        "Tetrapterys ovalifolia Griseb., registro dudoso (Pittier et al. 1945–1947), no presente en Venezuela": "excluida",
+        "Gomphrena celosoides Mart., registro dudoso (VEN)": "dudosa",
+        "Dryopteris subfusca Kuntze, posible error de identificación (Pittier et al. 1945–1947)": "dudosa",
+        "Luziola spruceana auct. non Benth. ex Döll = Luziola subintegra": "excluida",
+        "Ilex psammophila Reissek, probablemente error de identificación (Edwin 1965), no presente en Venezuela": "excluida",
+        "Averrhoa bilimbi L., introducida y cultivada": "otra",
+        "Asplenium aethiopicum (Burm.f.) Bech., aquí tratados como Asplenium praemorsum": "otra",
+        "Abarema acreana (J.F.Macbr.) L.Rico = Hydrochorea acreana": "otra",
+    }
+    malas = [f"«{t}» → {nq.clase_texto(t)} (esperado {c})" for t, c in control.items() if nq.clase_texto(t) != c]
+    check(not malas, f"clase_texto: {len(control)} frases de control" + (f"; {malas}" if malas else ""))
+    try:
+        af = nq.afirmaciones()
+        check(True, f"afirmaciones: {sum(len(v) for v in af.values())} en {len(af)} especies, todas con año")
+    except SystemExit as e:
+        check(False, str(e))
+    if nq.SALIDA_CSV.exists():
+        with nq.SALIDA_CSV.open(encoding="utf-8-sig", newline="") as fh:
+            filas = list(csv.DictReader(line for line in fh if not line.startswith("#")))
+        malas = [r["nombre_catalogo"] for r in filas
+                 if r["clase"] not in nq.CLASES or r["aplica"] not in ("si", "no") or (r["aplica"] == "si" and not r["powo_id"])]
+        check(not malas, f"{nq.SALIDA_CSV.name}: {len(filas)} nombres, {sum(r['aplica'] == 'si' for r in filas)} aplicados"
+                         + (f"; filas inválidas: {malas[:5]}" if malas else ""))
+    rj = EXP / "respaldo.json"
+    if rj.exists():
+        sp = json.loads(rj.read_text(encoding="utf-8"))["species"]
+        malas = [k for k, v in sp.items() if (v["n"] == 5) != (bool(v.get("q")) and not v.get("qp"))
+                 and not (v["n"] == 1 and v.get("q"))]
+        n5 = sum(1 for v in sp.values() if v["n"] == 5)
+        check(not malas, f"respaldo.json: {n5} especies de nivel 5, todas con afirmación y sin obra posterior"
+                         + (f"; incoherentes: {malas[:5]}" if malas else ""))
+
+
 def main() -> int:
     c1_estructura()
     c2_altitud_obras()
     c3_protologos()
     c4_citas()
     c5_conflictos_gbif()
+    c6_nombres_cuestionados()
     print()
     if fallos:
         print(f"{len(fallos)} comprobaciones fallidas.")

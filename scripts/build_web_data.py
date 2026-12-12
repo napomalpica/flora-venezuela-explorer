@@ -493,6 +493,7 @@ from autores import COINCIDE, ORDEN, comparar  # noqa: E402  (regla 8: homónimo
 import coordenadas_relleno  # noqa: E402  (centro del país o de un estado: no es un punto GPS)
 import calidad_gbif  # noqa: E402  (regla única de calidad de GBIF: conflicto de estado, cultivo, incertidumbre, altitud)
 import griis_venezuela  # noqa: E402  (GRIIS Venezuela: exóticas e invasoras, fuente aparte; regla 5)
+import nombres_cuestionados  # noqa: E402  (nombres que el Catálogo excluye o da como dudosos)
 
 
 class WCVPBackbone:
@@ -2014,6 +2015,8 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
     # variedades y subespecies del escaneo del Catálogo: se indexan para ver a qué especie las lleva la WCVP
     infra_escaneo = nombres_infra_escaneo()
     nombres_obj.update(n.lower() for n in infra_escaneo)
+    # nombres que el Catálogo excluye o da como dudosos: se cruzan con la WCVP (nombres_cuestionados.py)
+    nombres_obj.update(n.lower() for n in nombres_cuestionados.nombres_a_resolver())
     nombres_obj.update(v.lower() for v in overrides.values())
     # GRIIS Venezuela (regla 5): sus nombres se resuelven con la WCVP como los de cualquier fuente
     griis_regs = griis_venezuela.leer()
@@ -2032,6 +2035,9 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
         registros_excel[:] = [r for r in registros_excel if not r.get("escaneo_catalogo")] + nuevos_escaneo
         registros_crudos = registros_excel + registros_solo_lr + registros_adicionales_curados + registros_gbif
         nombres_excel_exactos.update(r["nombre_original"].lower() for r in nuevos_escaneo)
+
+    # nombres del Catálogo que niegan o ponen en duda la presencia → especie de la WCVP (lo usa el respaldo)
+    nombres_cuestionados.calcular(backbone, overrides)
 
     # GRIIS → especie aceptada de la WCVP: primero el nombre de GRIIS (POWO manda); si la WCVP no lo
     # resuelve, el que GRIIS acepta. Sin parecidos (allow_fuzzy=False); el autor decide los homónimos.

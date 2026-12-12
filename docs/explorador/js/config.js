@@ -668,18 +668,21 @@ export const synStatus = (st) => SYN_STATUS_ES[st] || st;
 // de todos los niveles cuentan en los totales; el nivel resume las fuentes, que siguen por separado.
 export const RESPALDO_NIVELES = {
   1: {
+    color: "#6f9a24",   // diagrama de «Fuentes y método»
     label: "Reconocida por POWO",
     explica: "POWO (Plants of the World Online, Kew), la referencia taxonómica del portal, la registra en Venezuela como nativa o introducida.",
     // En la ficha, con el estatus de la especie según la WCVP (wcvp.json → ven), p. ej. «introducida en Venezuela»
     explicaEspecie: "POWO (Plants of the World Online, Kew), la referencia taxonómica del portal, la registra como {estatus}.",
   },
   2: {
+    color: "#97bd3d",   // diagrama de «Fuentes y método»
     label: "Documentada en Venezuela, fuera de POWO",
-    explica: "POWO no la registra en Venezuela, pero la documenta el Nuevo Catálogo u otra obra venezolana (obras regionales, protólogos, Libro Rojo) o varios ejemplares de herbario: al menos 2, uno con coordenadas válidas, de una especie nativa en un país vecino según POWO, salvo que una revisión dé el nombre como mal aplicado en Venezuela.",
+    explica: "POWO no la registra en Venezuela, pero la documenta el Nuevo Catálogo u otra obra venezolana (obras regionales, protólogos, Libro Rojo) o varios ejemplares de herbario: al menos 2, uno con coordenadas válidas, de una especie nativa en un país vecino según POWO, salvo que el Nuevo Catálogo o una revisión cuestionen el nombre en Venezuela (nivel 5).",
   },
   3: {
+    color: "#d9a21b",   // diagrama de «Fuentes y método»
     label: "Registro de herbario sin corroborar",
-    explica: "Solo la documentan ejemplares de herbario (GBIF o PteridoPortal) que ninguna otra fuente corrobora: un único ejemplar, ninguno con coordenadas válidas, una especie que POWO no da nativa en ningún país vecino o un nombre que una revisión da como mal aplicado en Venezuela. El registro existe; hay que corroborar su identificación.",
+    explica: "Solo la documentan ejemplares de herbario (GBIF o PteridoPortal) que ninguna otra fuente corrobora: un único ejemplar, ninguno con coordenadas válidas, o una especie que POWO no da nativa en ningún país vecino. El registro existe; hay que corroborar su identificación.",
     aviso: {
       short: "Sin corroborar",
       cls: "pill-warn",
@@ -688,6 +691,7 @@ export const RESPALDO_NIVELES = {
     },
   },
   4: {
+    color: "#c8553d",   // diagrama de «Fuentes y método»
     label: "Fuera de su área conocida",
     explica: "Solo la documentan ejemplares de herbario y POWO no la da como nativa en la región neotropical (Sudamérica, Centroamérica, Caribe y México): puede ser una identificación errónea, un error de etiqueta o una planta introducida que POWO no recoge.",
     aviso: {
@@ -697,6 +701,26 @@ export const RESPALDO_NIVELES = {
       nota: "Puede ser una identificación errónea, un error de etiqueta o una planta introducida que POWO no recoge: hay que revisar el ejemplar.",
     },
   },
+  // Decisión del autor (2026-12-12): se siguen las revisiones taxonómicas. scripts/nombres_cuestionados.py
+  // (afirmaciones) y scripts/auditar_respaldo_especies.py (regla cronológica).
+  5: {
+    color: "#8e3b2a",   // diagrama de «Fuentes y método»
+    label: "Cuestionada por la bibliografía",
+    explica: "POWO no la registra en Venezuela y la bibliografía cuestiona el nombre en el país: el Nuevo Catálogo lo excluye de la flora o lo da como registro dudoso, o una revisión taxonómica dice que está mal aplicado en Venezuela o excluye la especie. Ninguna obra posterior a esa afirmación la documenta en Venezuela: los ejemplares de herbario y las obras anteriores que la citan quedan en entredicho.",
+    aviso: {
+      short: "Cuestionada",
+      cls: "pill-doubt",
+      alertCls: "respaldo-doubt",
+      nota: "Los registros que hay en el portal pueden corresponder a otra especie: hay que revisar los ejemplares con la obra que cuestiona el nombre.",
+    },
+  },
+};
+// Afirmaciones de la bibliografía que cuestionan la presencia de un nombre en Venezuela
+// (respaldo.json → species[id].q = [clase, obra, año, página, texto, nombre]; scripts/nombres_cuestionados.py)
+export const NOMBRES_CUESTIONADOS = {
+  excluida: "excluye el nombre de la flora de Venezuela",
+  mal_aplicado: "dice que el nombre está mal aplicado en Venezuela",
+  dudosa: "da el registro de Venezuela como dudoso",
 };
 export const RESPALDO_ORDER = Object.keys(RESPALDO_NIVELES);
 export const respaldoNivel = (n) => RESPALDO_NIVELES[n] || null;

@@ -2,7 +2,7 @@
 // distribución global WCVP, conservación, ecología, bibliografía y sinónimos.
 import { DB, loadJSON, taxonHref, speciesFromArg, getEvidence, getWcvp, getCatalogoNombres, getFichas, getObras, getEcoFlora, getGpsPointsOf, getCultivadasOf, getPdfCitas, getConservacion, getProtologos, getRespaldo, getCorreccionesGbif } from "../store.js";
 import { evidenceDef, orderedKeys } from "../evidence.js";
-import { STATES, CONS, BASEMAPS, EVIDENCE, REFS, refFull, STATE_LIST_KEYS, EVIDENCE_BY_KEY, cuentaComoPresencia, refName, refIn, refCite, synStatus, RESPALDO_NIVELES, citaFicha, CORRECCIONES_GBIF, ESTATUS_CULTIVADA } from "../config.js";
+import { STATES, CONS, BASEMAPS, EVIDENCE, REFS, refFull, STATE_LIST_KEYS, EVIDENCE_BY_KEY, cuentaComoPresencia, refName, refIn, refCite, synStatus, RESPALDO_NIVELES, NOMBRES_CUESTIONADOS, citaFicha, CORRECCIONES_GBIF, ESTATUS_CULTIVADA } from "../config.js";
 import { $, $$, esc, fmt, sciName, sciAuth, consBadge, evBadge, toast, ICONS, loadVendor, mapTouchOptions } from "../ui.js";
 
 let miniMap = null;
@@ -119,7 +119,8 @@ export async function render(root, { args }) {
     <div class="taxon-main">
       <section id="sec-general" class="t-sec">
         <h2>Información general</h2>
-        ${AV && R ? respaldoNotice(R, AV, W) : ""}
+        ${AV && R && !R.q ? respaldoNotice(R, AV, W) : ""}
+        ${R?.q ? cuestionadaBlock(R, RN, obras, sp) : ""}
         <dl class="facts">
           ${RN ? `<dt>Respaldo de la presencia</dt><dd>${esc(RN.label)} <a class="small" href="#/especies?resp=${sp.resp}">(ver todas)</a><br><span class="small muted">${esc(RN.explicaEspecie && estatusWcvp(W) ? RN.explicaEspecie.replace("{estatus}", estatusWcvp(W)) : RN.explica)}${R?.d ? ` Documentada por: ${esc(R.d)}.` : ""}</span></dd>` : ""}
           <dt>Familia</dt><dd><a href="#/familia/${encodeURIComponent(sp.family)}">${esc(sp.family)}</a></dd>
@@ -269,6 +270,20 @@ function respaldoNotice(R, RN, W) {
   const gpsTxt = R.gps ? `${fmt(R.gps)} punto${R.gps === 1 ? "" : "s"} GPS válido${R.gps === 1 ? "" : "s"}` : "sin coordenadas GPS válidas";
   const geoTxt = W?.geo ? ` Según la WCVP, su distribución conocida es: ${esc(W.geo)}.` : "";
   return `<div class="respaldo-box ${RN.aviso.alertCls}"><strong>${esc(RN.label)}: hay que corroborarla.</strong> POWO/WCVP no registra esta especie en Venezuela y ninguna obra venezolana del portal la cita; la documentan únicamente ${fnt || "registros de herbario"} (${gpsTxt}; ${esc(R.m)}).${geoTxt} ${esc(RN.aviso.nota)}</div>`;
+}
+
+// Nombre cuestionado por la bibliografía (respaldo.json → q, qp; config.js → NOMBRES_CUESTIONADOS): cada
+// afirmación con su obra y página; si una obra posterior documenta la especie en Venezuela, se dice cuál.
+function cuestionadaBlock(R, RN, obras, sp) {
+  const obraTxt = (o) => (o === "catalogo" ? refIn("catalogo") : o);
+  const ref = ([t, v]) => (t === "ref" ? refIn(v) : t === "obra" ? obraCite(obras, v) : v);
+  const items = R.q.map(([clase, obra, , pag, texto, nombre]) => `<li>${obra === "catalogo" ? `${esc(obraTxt(obra))}${pag ? `, p. ${esc(pag)}` : ""}` : `<span class="cite">${esc(obra)}</span>${pag ? ` (p. ${esc(pag)})` : ""}`}: ${esc(NOMBRES_CUESTIONADOS[clase] || clase)}${nombre && nombre !== sp.name ? ` (con el nombre ${sciName(nombre)}, que POWO une a esta especie)` : ""}.${texto ? ` <span class="small muted">«${esc(texto)}»</span>` : ""}</li>`).join("");
+  const cls = RN?.aviso ? RN.aviso.alertCls : "respaldo-warn";
+  const cab = R.n === 5
+    ? `<strong>${esc(RN.label)}: hay que corroborarla.</strong> POWO/WCVP no registra esta especie en Venezuela y la bibliografía cuestiona el nombre en el país; ninguna obra posterior la documenta aquí.`
+    : `<strong>La bibliografía cuestionó este nombre en Venezuela.</strong>`;
+  const post = R.qp?.length ? `<p>Una obra posterior la documenta en Venezuela: ${R.qp.map((x) => esc(ref(x))).join("; ")}. Por eso cuenta su respaldo (${esc(RN?.label || "")}).</p>` : "";
+  return `<div class="respaldo-box ${cls}">${cab}<ul>${items}</ul>${post}${R.n === 5 && RN?.aviso ? `<p>${esc(RN.aviso.nota)}</p>` : ""}</div>`;
 }
 
 // --- Conservación: ficha del Libro Rojo 2020, historia desde 2003 y árboles endémicos 2022.

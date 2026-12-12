@@ -22,7 +22,7 @@ con su texto literal (p. ej. «= Aloe vera», «cultivada», «registro dudoso (
 No interpreta nada más: si el Catálogo no imprime estados o altitud, quedan vacíos.
 
 Uso:
-  python scripts/leer_catalogo_pdf.py <catalogo.pdf> <salida.json> [--endemicas data-curacion/catalogo_2008_endemicas.csv] [--generos data-curacion/catalogo_2008_generos.csv] [--autores data-curacion/catalogo_2008_autores.csv] [--estatus data-curacion/catalogo_2008_estatus.csv]
+  python scripts/leer_catalogo_pdf.py <catalogo.pdf> <salida.json> [--endemicas data-curacion/catalogo_2008_endemicas.csv] [--generos data-curacion/catalogo_2008_generos.csv] [--autores data-curacion/catalogo_2008_autores.csv] [--estatus data-curacion/catalogo_2008_estatus.csv] [--excluidos data-curacion/catalogo_2008_pdf_excluidos.csv]
 Requiere pymupdf (pip install pymupdf).
 """
 from __future__ import annotations
@@ -383,6 +383,34 @@ def leer(pdf_path):
     return entradas, excluidos
 
 
+def escribir_excluidos(X, path):
+    """Nombres de «Sinónimos y nombres excluidos» que no son simples sinónimos («= aceptado»): registro
+    dudoso, no presente, error de identificación, auct. non, cultivada…, con su texto literal y página
+    (mismo formato que catalogo_2008_escaneo_excluidos.csv). Lo lee scripts/nombres_cuestionados.py."""
+    import csv
+    filas = []
+    for x in X:
+        if int(x["pagina"]) < 185:   # pp. 113–184: del escaneo (leer_catalogo_escaneo.py), ya en su propio archivo
+            continue
+        t = re.sub(r"\s+", " ", x["texto"]).strip()
+        simple = re.fullmatch(r"[^,=]*?=\s*[^,]+", t) and not re.search(r"\bauct\.|\bsensu\b|\bnon\b", t)
+        if simple:
+            continue
+        nombre = x["nombre"]
+        infra = re.search(r"\s(var|subsp)\.\s+([a-zëñ\-]+)", t.split(",")[0].split("=")[0])
+        if infra:
+            nombre += f" {infra.group(1)}. {infra.group(2)}"
+        filas.append([nombre, "angiospermas", x["familia"], x["pagina"], t])
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        f.write("# Nombres de «Sinónimos y nombres excluidos» del Nuevo Catálogo (Hokche et al. 2008), pp. 185–830 "
+                "(dicotiledóneas y monocotiledóneas, leídos del PDF con scripts/leer_catalogo_pdf.py --excluidos) que no "
+                "son simples sinónimos, con su texto literal. Nunca aportan estados.\n")
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["nombre", "grupo", "familia", "pagina", "texto"])
+        w.writerows(filas)
+    return len(filas)
+
+
 def escribir_endemicas(E, path):
     """Nombres que el Catálogo da como «Endémica», con familia y página: es lo que usa el
     pipeline para citar el Catálogo en la nota de endemismo (scripts/notas_endemismo.py)."""
@@ -523,6 +551,9 @@ if __name__ == "__main__":
     if "--autores" in sys.argv:
         n, con = escribir_autores(E, sys.argv[sys.argv.index("--autores") + 1])
         print(f"nombres con autor según el Catálogo: {con} de {n}")
+    if "--excluidos" in sys.argv:
+        n = escribir_excluidos(X, sys.argv[sys.argv.index("--excluidos") + 1])
+        print(f"nombres excluidos que no son simples sinónimos: {n}")
     with open(sys.argv[2], "w", encoding="utf-8") as f:
         json.dump({"aceptados": E, "excluidos": X}, f, ensure_ascii=False, indent=0)
     print(f"entradas aceptadas: {len(E)} | sin estados: {sum(not e['estados'] and not e['dudosos'] for e in E)}"

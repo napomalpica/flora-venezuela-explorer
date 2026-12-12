@@ -20,11 +20,16 @@ parámetros del pipeline:
      en ejemplares: por eso van en el mismo nivel.
   3. Registro de herbario sin corroborar.
   4. Fuera de su área conocida (la WCVP no la da nativa en la región neotropical).
+  5. Cuestionada por la bibliografía (decisión del autor, 2026-12-12): el Nuevo Catálogo excluye el
+     nombre o lo da como registro dudoso, o una revisión dice que está mal aplicado en Venezuela o
+     excluye la especie (`scripts/nombres_cuestionados.py`), y ninguna obra POSTERIOR a esa afirmación
+     documenta la especie en Venezuela. La afirmación anula como respaldo al herbario y a las obras
+     anteriores o del mismo año; se evalúa justo después del nivel 1 (POWO manda).
 Las fuentes siguen por separado en sus columnas: el nivel es un resumen.
 
 Además asigna el estatus «Por confirmar» (decisión del autor, 2026-12-08): especie «Nativa» solo por
 defecto (sin estatus WCVP en Venezuela), con respaldo de nivel 3 y que POWO da nativa solo fuera de
-`territorio.ZONA_CERCANA`. Es lo único que escribe en `flora.json` (campo 23 y `meta.por_confirmar`)
+`territorio.ZONA_CERCANA`, o con respaldo de nivel 5 (presencia cuestionada por la bibliografía). Es lo único que escribe en `flora.json` (campo 23 y `meta.por_confirmar`)
 y en `mega_flora_venezuela_valida.csv`; ids y sello `flora_hash` no cambian. Lista de revisión de las
 nativas de área lejana, con la decisión del autor: `data-curacion/revision_nativas_area_lejana.csv`.
 
@@ -52,6 +57,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import flora_hash as fh_mod  # noqa: E402
+import nombres_cuestionados as nq  # noqa: E402
 from territorio import AREAS_VENEZUELA, FLAG_DUDOSA, PAISES_VECINOS, ZONA_CERCANA, areas_neotropicales, nombre_area  # noqa: E402
 
 try:
@@ -71,8 +77,9 @@ PTERIDO_CSV = ROOT / "data-fuentes" / "adicionales" / "pteridoportal_venezuela.c
 GBIF_ZIP = ROOT / "data-fuentes" / "gbif_venezuela.zip"
 
 PROTOLOGOS_CSV = ROOT / "data-curacion" / "protologos_ubicacion.csv"
-# Filas de una revisión que dudan de la presencia del taxón en Venezuela (sin estado): el herbario no basta
-EVIDENCIA_DUDA_PRESENCIA = {"revisión: nombre mal aplicado en Venezuela", "revisión: excluida de la flora de Venezuela"}
+OBRAS_JSON = ROOT / "docs" / "explorador" / "data" / "obras.json"
+# Año de las fuentes venezolanas que no llevan cita propia (para la regla cronológica del nivel 5)
+ANIO_FUENTE = {"Catálogo 2008": 2008, "LR2020": 2020, "LR2020(ficha)": 2020, "ÁrbolesEndémicos": 2022, "LRE2010": 2010}
 OUT_CSV = ROOT / "data-curacion" / "auditoria_respaldo_especies.csv"
 OUT_WEB_JSON = ROOT / "docs" / "explorador" / "data" / "respaldo.json"
 MEGA_CSV = ROOT / "data-curacion" / "mega_flora_venezuela_valida.csv"
@@ -102,13 +109,22 @@ NIVELES_RESPALDO = [
         "regla": lambda c: c["powo_nativa_ven"] or c["powo_introducida_ven"],
     },
     {
+        "num": 5,
+        "nombre": "Cuestionada por la bibliografía",
+        "descripcion": (
+            "El Nuevo Catálogo excluye el nombre o lo da como registro dudoso, o una revisión dice que está mal "
+            "aplicado en Venezuela o excluye la especie, y ninguna obra posterior la documenta en Venezuela."
+        ),
+        "regla": lambda c: c["cuestionada"],
+    },
+    {
         "num": 2,
         "nombre": "Documentada en Venezuela, fuera de POWO",
         "descripcion": (
             "POWO no la registra en Venezuela, pero la documenta una obra venezolana (Catálogo 2008, "
             "obras regionales, protólogos, Libros Rojos) o el herbario (silvestre con "
             f">= {MIN_EJEMPLARES_HERBARIO} ejemplares, >= {MIN_GPS_HERBARIO} punto GPS válido y nativa en un país vecino según la WCVP, "
-            "sin que una revisión dé el nombre como mal aplicado en Venezuela o excluya la especie)."
+            "sin que la bibliografía cuestione el nombre en Venezuela: nivel 5)."
         ),
         "regla": lambda c: bool(c["documentacion"]),
     },
@@ -117,8 +133,7 @@ NIVELES_RESPALDO = [
         "nombre": "Registro de herbario sin corroborar",
         "descripcion": (
             "La documentan solo ejemplares de herbario que ninguna otra fuente corrobora y que no alcanzan el umbral "
-            "del nivel 2 (1 ejemplar, sin GPS válido, no nativa en un país vecino, nombre mal aplicado según una revisión, "
-            "o cultivada solo según GBIF)."
+            "del nivel 2 (1 ejemplar, sin GPS válido, no nativa en un país vecino o cultivada solo según GBIF)."
         ),
         "regla": lambda c: not (c["bio_idx"] != 3 and c["fuera_region"]),
     },
@@ -130,7 +145,7 @@ NIVELES_RESPALDO = [
     },
 ]
 NIVEL_POR_DEFECTO = 1   # respaldo.json solo lista las especies de otro nivel
-NIVELES_AVISO = (3, 4)   # los que la web marca con aviso (config.js → RESPALDO_NIVELES[n].aviso)
+NIVELES_AVISO = (3, 4, 5)   # los que la web marca con aviso (config.js → RESPALDO_NIVELES[n].aviso)
 
 
 def clasificar_nivel(ctx: dict) -> dict:
@@ -296,8 +311,40 @@ def detalle_biblio_venezolana(srcs: list[int], e: dict, lr_code: str, en_lre: bo
     return hits
 
 
+def anio_texto(t: str) -> int | None:
+    """Año de una obra de obras.json («2014», «2023 [2025]» → 2025)."""
+    import re
+    m = re.search(r"(\d{4})(?:\s*\[(\d{4})\])?", str(t or ""))
+    return int(m.group(2) or m.group(1)) if m else None
+
+
+def respaldos_fechados(srcs, e, lr_code, en_lre, pro_por_pid, pid, anio_obra) -> list[tuple[str, int, list]]:
+    """Fuentes venezolanas que documentan la especie, con su año y su referencia para la web
+    ([tipo, valor]: «ref» = clave de config.js → REFS, «obra» = id de obras.json, «cita» = cita completa)."""
+    out = []
+    for etiqueta in detalle_biblio_venezolana(srcs, e, lr_code, en_lre):
+        if etiqueta in ANIO_FUENTE:
+            ref = {"Catálogo 2008": "catalogo", "LR2020": "libroRojo", "LR2020(ficha)": "libroRojo",
+                   "ÁrbolesEndémicos": "arbolesEndemicos", "LRE2010": "libroRojoEco"}[etiqueta]
+            out.append((etiqueta, ANIO_FUENTE[etiqueta], ["ref", ref]))
+        elif etiqueta.startswith("LR2020("):
+            out.append((etiqueta, 2020, ["ref", "libroRojo"]))
+    for oid, _est in e.get("reg") or []:
+        a = anio_obra.get(oid)
+        if a is None:
+            sys.exit(f"[ERROR] obras.json: sin año para la obra {oid}")
+        out.append((f"obra:{oid}", a, ["obra", oid]))
+    for cita, a in pro_por_pid.get(pid, []):
+        out.append((cita, a, ["cita", cita]))
+    return out
+
+
 def construir_motivo(ctx: dict, nivel_num: int, detalle_biblio: list[str]) -> str:
     """Genera una explicación corta y legible del respaldo de la especie."""
+    if nivel_num == 5:
+        return "; ".join(f"{'Nuevo Catálogo (Hokche et al. 2008)' if a['obra'] == 'catalogo' else a['obra']}"
+                         f"{', p. ' + str(a['pagina']) if a['pagina'] else ''}: {a['clase'].replace('_', ' ')}"
+                         for a in ctx["afirmaciones"])
     if nivel_num == 1:
         return "POWO nativa en Venezuela" if ctx["powo_nativa_ven"] else "POWO introducida en Venezuela"
     if nivel_num == 2:
@@ -311,7 +358,7 @@ def construir_motivo(ctx: dict, nivel_num: int, detalle_biblio: list[str]) -> st
         return "cultivada solo por GBIF (sin cita en obras venezolanas)"
     razones = []
     if ctx.get("mal_aplicado"):
-        razones.append("una revisión dice que el nombre está mal aplicado en Venezuela o excluye la especie de su flora")
+        razones.append("la bibliografía cuestiona el nombre en Venezuela (ver nivel 5)")
     if ctx["n_ejemplares_total"] < MIN_EJEMPLARES_HERBARIO:
         razones.append(f"solo {ctx['n_ejemplares_total']} ejemplar")
     if ctx["puntos_gps_validos"] < MIN_GPS_HERBARIO:
@@ -450,14 +497,22 @@ def main() -> None:
                     excluidas_especies.add(r["powo_id"])
                     excluidas_por_fuente[(r.get("fuente") or "").split(" (")[0]].add(r["powo_id"])
 
-    # Nombre mal aplicado en Venezuela o especie excluida de su flora según una revisión
-    # (protologos_ubicacion.csv): el ejemplar de herbario es justamente lo que está en duda, así que el
-    # herbario no basta para el nivel 2
-    mal_aplicado = set()
+    # Afirmaciones que cuestionan la presencia (Catálogo: excluida o dudosa; revisiones: mal aplicado o
+    # excluida), con su año: nombres_cuestionados.py. El ejemplar de herbario es justamente lo que está en
+    # duda: con una afirmación, el herbario nunca basta para el nivel 2.
+    afirm_por_pid = nq.afirmaciones()
+    # Revisiones y protólogos que documentan la especie en un estado (silvestre), con su año
+    pro_por_pid: dict[str, list] = defaultdict(list)
     with PROTOLOGOS_CSV.open(encoding="utf-8-sig", newline="") as fh:
         for r in csv.DictReader(fh):
-            if r["evidencia"] in EVIDENCIA_DUDA_PRESENCIA and not r["estados"].strip():
-                mal_aplicado.add(r["powo_id"])
+            if r["estados"].strip() and r.get("cultivada", "") != "si" and r["evidencia"] not in nq.EVIDENCIA_REVISION:
+                a = nq.anio_de_cita(r["cita"])
+                if a is None:
+                    sys.exit(f"[ERROR] protologos_ubicacion.csv: sin año en la cita de {r['nombre_aceptado']}")
+                if (r["cita"], a) not in pro_por_pid[r["powo_id"]]:
+                    pro_por_pid[r["powo_id"]].append((r["cita"], a))
+    anio_obra = {o["id_obra"]: anio_texto(o.get("anio")) for o in json.loads(OBRAS_JSON.read_text(encoding="utf-8"))["obras"]}
+    cuestionadas_con_posterior = []
 
     registros = []
     lejanas = []
@@ -525,9 +580,19 @@ def main() -> None:
 
         det_biblio = detalle_biblio_venezolana(srcs, e, lr_code, sp_id in lre_ids)
         en_biblio_ve = bool(det_biblio)
+        # Regla cronológica (nivel 5): la exclusión del propio Catálogo no cuenta si el Catálogo también
+        # acepta la especie (otro nombre suyo lleva a ella); una obra posterior a la última afirmación la
+        # vuelve a documentar
+        afirm = [a for a in afirm_por_pid.get(pid, []) if not (a["obra"] == "catalogo" and 0 in srcs)]
+        posteriores = []
+        if afirm:
+            tope = max(a["anio"] for a in afirm)
+            posteriores = [f for f in respaldos_fechados(srcs, e, lr_code, sp_id in lre_ids, pro_por_pid, pid, anio_obra)
+                           if f[1] > tope]
+        cuestionada = bool(afirm) and not posteriores
         herbario_suficiente = (
             bio_idx != 3
-            and pid not in mal_aplicado
+            and not afirm
             and n_gbif + n_pt >= MIN_EJEMPLARES_HERBARIO
             and gps_validos >= MIN_GPS_HERBARIO
             and nativa_vecino
@@ -545,12 +610,16 @@ def main() -> None:
             "n_ejemplares_total": n_gbif + n_pt,
             "puntos_gps_validos": gps_validos,
             "nativa_pais_vecino": nativa_vecino,
-            "mal_aplicado": pid in mal_aplicado,
+            "mal_aplicado": bool(afirm),
+            "cuestionada": cuestionada,
+            "afirmaciones": afirm,
             "n_areas_wcvp": len(areas_conf),
             "fuera_region": fuera_region,
         }
         niv = clasificar_nivel(ctx)
         motivo = construir_motivo(ctx, niv["num"], det_biblio)
+        if afirm and posteriores:
+            cuestionadas_con_posterior.append((nombre, niv["num"], afirm, posteriores))
 
         # Estatus «Por confirmar» (decisión del autor, 2026-12-08): «Nativa» solo por defecto (sin estatus
         # WCVP en Venezuela), POWO la da nativa solo fuera de la zona cercana y su respaldo es de nivel 3
@@ -559,7 +628,12 @@ def main() -> None:
         lejana = (bio_idx in (BIO_NATIVA, BIO_POR_CONFIRMAR) and not powo_nativa_ven and not powo_introducida_ven
                   and bool(areas_conf) and not nativa_cercana)
         dec_lejana = decisiones_lejanas.get(pid, {}).get("decision", "")
-        if lejana:
+        # Nivel 5: una especie «Nativa» solo por defecto cuya presencia cuestiona la bibliografía
+        cuestionada_nativa = (niv["num"] == 5 and bio_idx in (BIO_NATIVA, BIO_POR_CONFIRMAR)
+                              and not powo_nativa_ven and not powo_introducida_ven)
+        if cuestionada_nativa:
+            bio_nuevo = BIO_NATIVA if dec_lejana == "nativa" else BIO_POR_CONFIRMAR
+        if lejana and not cuestionada_nativa:
             pc = dec_lejana == "por_confirmar" or (niv["num"] == 3 and dec_lejana != "nativa")
             bio_nuevo = BIO_POR_CONFIRMAR if pc else BIO_NATIVA
             lejanas.append({"nombre": nombre, "powo_id": pid, "familia": fam,
@@ -569,7 +643,7 @@ def main() -> None:
                             "puntos_gps_validos": gps_validos,
                             "estatus_asignado": bio_statuses[bio_nuevo],
                             **decisiones_lejanas.get(pid, {"decision": "", "nota_revision": ""})})
-        else:
+        elif not cuestionada_nativa:
             bio_nuevo = BIO_NATIVA if bio_idx == BIO_POR_CONFIRMAR else bio_idx
         if bio_nuevo != bio_idx:
             cambios_bio[sp_id] = bio_nuevo
@@ -579,7 +653,7 @@ def main() -> None:
         if trunc:
             truncadas_excel[niv["num"]] += 1
 
-        if niv["num"] != NIVEL_POR_DEFECTO:
+        if niv["num"] != NIVEL_POR_DEFECTO or afirm:
             web_avisos[sid] = {
                 "n": niv["num"],
                 "g": n_gbif,
@@ -589,6 +663,11 @@ def main() -> None:
                 "neo": 0 if fuera_region else (1 if en_neotropico else None),
                 "m": motivo,
                 **({"d": documentacion} if documentacion else {}),
+                # afirmaciones que cuestionan la presencia: [clase, obra («catalogo» o cita), año, página,
+                # texto, nombre]; y las obras posteriores que la documentan ([tipo, valor], ver respaldos_fechados)
+                **({"q": [[a["clase"], a["obra"], a["anio"], a["pagina"], a["texto"], a["nombre"]] for a in afirm]}
+                   if afirm else {}),
+                **({"qp": [f[2] for f in posteriores]} if posteriores else {}),
             }
 
         registros.append({
@@ -614,7 +693,9 @@ def main() -> None:
             "n_areas_wcvp": len(areas_conf),
             "nativa_pais_vecino": nativa_vecino,
             "nativa_en_pais_vecino": "sí" if nativa_vecino else "no",
-            "nombre_mal_aplicado_en_venezuela": "sí" if pid in mal_aplicado else "",
+            "nombre_mal_aplicado_en_venezuela": "; ".join(
+                f"{'Catálogo 2008' if a['obra'] == 'catalogo' else a['obra'][:60]} ({a['anio']}): {a['clase']}" for a in afirm),
+            "obras_posteriores": "; ".join(f[0] for f in posteriores),
             "en_neotropico_wcvp": "" if en_neotropico is None else ("sí" if en_neotropico else "no"),
             "estado_wcvp_en_venezuela": estado_wcvp_ven,
             "nivel_num": niv["num"],
@@ -631,7 +712,7 @@ def main() -> None:
         *[f"est_{k}" for k in claves_estado],
         "tiene_evidencia_estado", "documentacion", "biblio_venezolana_detalle",
         "areas_nativas_wcvp", "nativa_en_pais_vecino",
-        "nombre_mal_aplicado_en_venezuela", "en_neotropico_wcvp", "estado_wcvp_en_venezuela",
+        "nombre_mal_aplicado_en_venezuela", "obras_posteriores", "en_neotropico_wcvp", "estado_wcvp_en_venezuela",
         "nivel_num", "nivel_respaldo", "motivo_respaldo",
         "gbif_occurrence_keys", "decision", "nota_revision",
     ]
@@ -660,6 +741,7 @@ def main() -> None:
                 "areas_nativas_wcvp": r["areas_nativas_wcvp"],
                 "nativa_en_pais_vecino": r["nativa_en_pais_vecino"],
                 "nombre_mal_aplicado_en_venezuela": r["nombre_mal_aplicado_en_venezuela"],
+                "obras_posteriores": r["obras_posteriores"],
                 "en_neotropico_wcvp": r["en_neotropico_wcvp"],
                 "estado_wcvp_en_venezuela": r["estado_wcvp_en_venezuela"],
                 "nivel_num": r["nivel_num"],
@@ -719,6 +801,13 @@ def main() -> None:
     por_doc = Counter(r["documentacion"] for r in registros if r["nivel_num"] == 2)
     for doc, cnt in sorted(por_doc.items()):
         print(f"       nivel 2, documentada por {doc:<16s}: {cnt:>6,}")
+    con_afirm = [r for r in registros if r["nombre_mal_aplicado_en_venezuela"]]
+    print(f"  Especies con una afirmación que cuestiona su presencia: {len(con_afirm):,} "
+          f"(por nivel: {dict(sorted(Counter(r['nivel_num'] for r in con_afirm).items()))}); "
+          f"documentadas por una obra posterior: {len(cuestionadas_con_posterior):,}")
+    for nom, n, af, po in sorted(cuestionadas_con_posterior):
+        print(f"    * {nom} (nivel {n}): {'; '.join(str(a['anio']) + ' ' + a['clase'] for a in af)} | posterior: "
+              f"{'; '.join(f[0][:50] + ' (' + str(f[1]) + ')' for f in po)}")
 
     # Control independiente: el nivel 1 «nativa» debe coincidir con la fuente WCVP de flora.json (campo 20)
     n_src_wcvp = sum(1 for s in spp if 1 in s[20])
