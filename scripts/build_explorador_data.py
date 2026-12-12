@@ -145,7 +145,7 @@ def load_json(p: Path):
 
 # celdas.json no guarda ids de especie, pero su «gps_celda» va en paralelo, posición a posición, a
 # ocurrencias_gps.json: lleva el mismo sello para delatar que uno se regeneró sin el otro (auditoría C1).
-CON_IDS_DE_ESPECIE = {"evidencia.json", "conservacion.json", "protologos.json", "wcvp.json", "catalogo_nombres.json", "areas_gps.json", "celdas.json"}
+CON_IDS_DE_ESPECIE = {"evidencia.json", "conservacion.json", "protologos.json", "wcvp.json", "catalogo_nombres.json", "nombres_comunes.json", "areas_gps.json", "celdas.json"}
 
 
 def dump_json(obj, p: Path) -> None:
@@ -1220,7 +1220,53 @@ def build_catalogo_nombres(flora):
     }, OUT / "catalogo_nombres.json")
 
 
-PASOS = ("estados", "evidencia", "areas", "wcvp", "catalogo", "altitud", "celdas", "obras")
+# ---------------------------------------------------------------------------
+# Nombres comunes de las obras que los imprimen junto a cada taxón. Hoy: Flora de los Llanos
+# (Duno de Stefano et al. 2007), cabecera de cada entrada tras la raya (scripts/estados_flora_llanos.py
+# → data-curacion/flora_llanos_estados.csv). Cruce: nombre impreso → especie POWO que le asignó
+# compilar_regionales.py (origNames de la obra compilada) → id de flora.json por powo_id.
+NOMBRES_COMUNES = {
+    "flora_llanos_duno_2007": {
+        "archivo": CUR / "flora_llanos_estados.csv",
+        "cita": "Duno de Stefano et al. 2007",
+        "obra": "Flora de los Llanos",
+        # Notas explicativas, p. 189
+        "alcance": "nombres usados en la ecorregión de los Llanos o, en su defecto, los que cita la "
+                   "Flora of the Venezuelan Guayana (p. 189)",
+    },
+}
+
+
+def build_nombres_comunes(flora):
+    log("5c) Nombres comunes de las obras (Flora de los Llanos)...")
+    pid_to_id = {s[19]: s[0] for s in flora["species"]}
+    out, meta = defaultdict(list), {}
+    for oid, cfg in NOMBRES_COMUNES.items():
+        comp = load_json(ROOT / "data-fuentes" / "regionales" / "compilado" / f"{oid}.json")
+        por_nombre = {}
+        for sp in comp["species"]:
+            for n in sp.get("origNames") or []:
+                por_nombre.setdefault(n, set()).add(sp["powoId"])
+        n_tax = n_sin = 0
+        for r in _leer_csv(cfg["archivo"]):
+            vern = [x.strip() for x in (r.get("nombres_comunes") or "").split(";") if x.strip()]
+            if not vern:
+                continue
+            n_tax += 1
+            pids = por_nombre.get(r["taxon"], set())
+            ids = {pid_to_id[p] for p in pids if p in pid_to_id}
+            if len(ids) != 1:      # sin especie en flora.json (híbrido artificial, sin cruce) o ambigua
+                n_sin += 1
+                continue
+            out[str(next(iter(ids)))].append([oid, int(r["pagina"]), r["taxon"], vern])
+        meta[oid] = {k: cfg[k] for k in ("cita", "obra", "alcance")}
+        log(f"   {oid}: {n_tax} taxones con nombres comunes; {n_tax - n_sin} unidos a una especie, {n_sin} sin especie")
+    dump_json({"meta": {"fuentes": meta, "campos": ["obra", "pagina", "taxon_impreso", "nombres"]},
+               "species": dict(out)}, OUT / "nombres_comunes.json")
+    log(f"   especies con nombres comunes: {len(out):,}")
+
+
+PASOS = ("estados", "evidencia", "areas", "wcvp", "catalogo", "nombres", "altitud", "celdas", "obras")
 
 
 def main():
@@ -1244,6 +1290,8 @@ def main():
         build_wcvp(flora)
     if "catalogo" in pasos:
         build_catalogo_nombres(flora)
+    if "nombres" in pasos:
+        build_nombres_comunes(flora)
     if "altitud" in pasos:
         build_altitude_layer()
     if "celdas" in pasos:

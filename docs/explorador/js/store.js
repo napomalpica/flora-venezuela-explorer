@@ -278,6 +278,7 @@ export async function getCultivadasOf(spId) {
 }
 export async function getWcvp() { return loadJSON("wcvp"); }
 export async function getCatalogoNombres() { return loadJSON("catalogoNombres").catch(() => null); }
+export async function getNombresComunes() { return loadJSON("nombresComunes").catch(() => null); }
 export async function getFichas() { return loadJSON("fichas"); }
 export async function getAreasGps() { return loadJSON("areasGps"); }
 export async function getEcoFlora() {

@@ -928,8 +928,8 @@ def main():
         import estados_flora_llanos
         res = estados_flora_llanos.estados_por_taxon()
         # «Ternstroemia sp.» y semejantes (sin epíteto) no son taxones de la lista
-        ents = [(nm, pag, "") for nm, (_, _, pag, _) in res.items() if len(nm.split()) >= 2]
-        estados_fila = {nm: (ests, nota) for nm, (ests, nota, _, _) in res.items()}
+        ents = [(nm, v[2], "") for nm, v in res.items() if len(nm.split()) >= 2]
+        estados_fila = {nm: (v[0], v[1]) for nm, v in res.items()}
     elif cfg.get("partes"):
         # obra repartida en varios PDF (Flora de los Llanos): cada parte entera, con la página
         # impresa leída de su primera página

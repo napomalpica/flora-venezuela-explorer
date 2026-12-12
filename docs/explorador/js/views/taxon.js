@@ -1,6 +1,6 @@
 // Ficha de especie (inspirada en POWO): nomenclatura, distribución por fuente,
 // distribución global WCVP, conservación, ecología, bibliografía y sinónimos.
-import { DB, loadJSON, taxonHref, speciesFromArg, getEvidence, getWcvp, getCatalogoNombres, getFichas, getObras, getEcoFlora, getGpsPointsOf, getCultivadasOf, getPdfCitas, getConservacion, getProtologos, getRespaldo, getCorreccionesGbif } from "../store.js";
+import { DB, loadJSON, taxonHref, speciesFromArg, getEvidence, getWcvp, getCatalogoNombres, getNombresComunes, getFichas, getObras, getEcoFlora, getGpsPointsOf, getCultivadasOf, getPdfCitas, getConservacion, getProtologos, getRespaldo, getCorreccionesGbif } from "../store.js";
 import { evidenceDef, orderedKeys } from "../evidence.js";
 import { STATES, CONS, BASEMAPS, EVIDENCE, REFS, refFull, STATE_LIST_KEYS, COUNTED_KEYS, AUDIT_KEYS, EVIDENCE_BY_KEY, cuentaComoPresencia, refName, refIn, refCite, synStatus, RESPALDO_NIVELES, NOMBRES_CUESTIONADOS, CUESTIONADA_POWO, REGISTRO_DUDOSO, citaFicha, CORRECCIONES_GBIF, ESTATUS_CULTIVADA } from "../config.js";
 import { $, $$, esc, safeUrl, fmt, sciName, sciAuth, consBadge, evBadge, toast, ICONS, loadVendor, mapTouchOptions } from "../ui.js";
@@ -28,10 +28,10 @@ export async function render(root, { args }) {
     <div class="page taxon-body taxon-skel" aria-busy="true"><div class="taxon-main"><div class="t-sec panel-loading"><div class="spinner"></div><p>Cargando la ficha…</p></div></div><aside class="taxon-side"><div class="side-card skel-map"></div></aside></div>`;
   loadVendor("maplibre").catch(() => null);   // el minimapa se descarga a la vez que los datos
 
-  const [ev, wcvp, fichas, obras, eco, pdfc, desc, consDB, catNom, protoDB, respaldoDB, corrDB] = await Promise.all([
+  const [ev, wcvp, fichas, obras, eco, pdfc, desc, consDB, catNom, protoDB, respaldoDB, corrDB, vernDB] = await Promise.all([
     getEvidence(), getWcvp().catch(() => null), getFichas().catch(() => null), getObras(), getEcoFlora().catch(() => null),
     getPdfCitas(), getDescriptions(sp.id), getConservacion(), getCatalogoNombres(), getProtologos(), getRespaldo(),
-    getCorreccionesGbif(),
+    getCorreccionesGbif(), getNombresComunes(),
   ]);
   if (tok !== renderTok) return;
   const C = consDB?.species[String(sp.id)] || {};
@@ -112,6 +112,7 @@ export async function render(root, { args }) {
         ${sp.iu !== "NE" ? `<span class="pill-c">UICN ${consBadge(sp.iu, "UICN")}</span>` : ""}
       </div>
       ${sp.vern ? `<p class="vern-line">Nombres comunes registrados por la UICN: ${esc(sp.vern)}</p>` : ""}
+      ${nombresComunesObras(vernDB, sp)}
     </div>
     <nav class="taxon-tabs"><div class="page">${sections.map(([id, l]) => `<a href="#sec-${id}" data-sec="${id}">${esc(l)}</a>`).join("")}</div></nav>
   </div>
@@ -710,4 +711,17 @@ function nombreCatalogoBlock(CN, sp, W) {
     return `en la WCVP: ${esc(synStatus(st).toLowerCase())}; corresponde a ${sciName(sp.name)}`;
   };
   return `<dt>Nombre en el Nuevo Catálogo</dt><dd>${filas.map(([n, a, pub, p]) => `${sciAuth(n, a)}${pub ? `, ${esc(pub)}` : ""} <span class="muted">(p. ${esc(p)}; ${relacion(n)})</span>`).join("<br>")}<br><span class="muted small">Tal como lo imprime el ${esc(refName("catalogo"))}. La autoría que se muestra arriba es la de la ${esc(refName("wcvp"))}.</span></dd>`;
+}
+
+
+// Nombres comunes que imprime una obra junto al taxón (nombres_comunes.json; hoy la Flora de los
+// Llanos, cabecera de cada entrada): con su cita y página, y el taxón tal como lo imprime la obra si
+// no es el nombre aceptado (una variedad, un sinónimo).
+function nombresComunesObras(vernDB, sp) {
+  const filas = vernDB?.species[String(sp.id)] || [];
+  return filas.map(([oid, pag, taxon, nombres]) => {
+    const f = vernDB.meta.fuentes[oid] || {};
+    const como = taxon !== sp.name ? `, como ${sciName(taxon)}` : "";
+    return `<p class="vern-line" title="${esc(f.alcance || "")}">Nombres comunes en la <i>${esc(f.obra || oid)}</i> (${esc(f.cita || "")}, p. ${pag}${como}): ${esc(nombres.join(", "))}</p>`;
+  }).join("");
 }

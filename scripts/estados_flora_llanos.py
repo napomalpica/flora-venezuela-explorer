@@ -152,10 +152,26 @@ def entradas():
                         # epíteto infraespecífico en redonda («Echinodorus subalatus subsp. subalatus»)
                         if re.search(r"\s(?:var|subsp|fma|f)\.\s+[a-z]", txt):
                             nm = txt.strip()   # _nombre toma el rango tras el autor («L. subsp. erecta»)
-                    act = [nm, pn + impresa, []]
+                    act = [nm, pn + impresa, [], txt.strip(), True]
                     out.append(act)
+                    continue
+                # cabecera partida en varias líneas: autor, «— nombres vernáculos» (en cursiva, a
+                # veces alineados a la derecha) y «[Lám. N-x]» (p. ej. Crateva tapia, p. 428)
+                if act and act[4]:
+                    no_cursiva = "".join(s["text"] for s in sp if "Italic" not in s["font"])
+                    solo_nombres = not re.sub(r"[\s,;.—–-]|\[Lám\.[^\]]*\]", "", no_cursiva)
+                    cab = act[3]
+                    if (("—" in txt and not act[2]) or re.match(r"\s*\[Lám", txt)
+                            or ("—" in cab and (cab.endswith((",", "—", "-")) or solo_nombres))
+                            or not any(abs(d - k) <= 2 for k in (0, 7, 10, 21))):
+                        if re.search(r"[a-záéíóúñ]-$", cab) and re.match(r"\s*[a-záéíóúñ]", txt):
+                            act[3] = cab[:-1] + txt.strip()
+                        else:
+                            act[3] = cab + " " + txt.strip()
+                        continue
+                    act[4] = False
                 # un campo en redonda en el margen, sin sangría («Erythroxylum williamsii», p. 463)
-                elif act and abs(d) <= 2 and not negrita:
+                if act and abs(d) <= 2 and not negrita:
                     act[2].append(txt.strip())
                 elif act and 5 <= d <= 9 and act[2] and act[2][-1].count("(") > act[2][-1].count(")"):
                     # paréntesis abierto: la línea sigue el párrafo aunque la maqueta la sangre a +7 pt
@@ -171,12 +187,22 @@ def entradas():
                         act[2][-1] = prev.rstrip() + " " + txt.strip()
     # las partes repiten la página de unión (magnoliopsida a y b, p. 387): una vez cada entrada
     res = []
-    for nm, pag, pars in out:
+    for nm, pag, pars, cab, _ in out:
         k = (_nombre(nm), pag)
         if k not in vistos:
             vistos.add(k)
-            res.append((_nombre(nm), pag, pars))
+            res.append((_nombre(nm), pag, pars, nombres_comunes(cab)))
     return res
+
+
+def nombres_comunes(cab: str) -> list[str]:
+    """Nombres vernáculos de la cabecera: lo que sigue a la raya «—», sin «[Lám. N-x]», separados
+    por comas, tal como se imprimen (p. 189: en orden alfabético)."""
+    if "—" not in cab:
+        return []
+    t = re.sub(r"\[Lám\.[^\]]*\]", "", cab.split("—", 1)[1])
+    t = re.sub(r"\s+", " ", t).strip(" .;")
+    return [n.strip() for n in t.split(",") if n.strip()]
 
 
 def _sin_parentesis(s: str) -> str:
@@ -240,15 +266,18 @@ def leer_estados(frase: str):
 
 
 def estados_por_taxon():
-    """{nombre: (estados, nota, página, párrafo impreso)}; se detiene ante un campo 3 sin leer."""
+    """{nombre: (estados, nota, página, párrafo impreso, nombres comunes)}; se detiene ante un campo 3
+    sin leer."""
     res, malos = {}, []
-    for nm, pag, pars in entradas():
+    ents = entradas()
+    con_infra = {" ".join(nm.split()[:2]) for nm, _, _, _ in ents if len(nm.split()) > 2}
+    for nm, pag, pars, vern in ents:
         p, frase = campo3(pars)
         nota = []
         if p is None:
             ests = []
-            nota.append("la obra no da estado llanero para este taxón" if pars else
-                        "sin estado propio en la obra (los estados van en sus variedades o subespecies)")
+            nota.append("sin estado propio en la obra (los estados van en sus variedades, subespecies o formas)"
+                        if nm in con_infra else "la obra no da estado llanero para este taxón")
         elif frase is None:
             ests = []
             nota.append("la obra la da sembrada en todos los estados llaneros (cultivada): sin estado")
@@ -264,7 +293,7 @@ def estados_por_taxon():
             if fuera:
                 nota.append("estado no llanero en la distribución en los Llanos, tal como lo imprime la obra: "
                             + ", ".join(fuera))
-        res[nm] = (ests, "; ".join(nota), pag, p or "")
+        res[nm] = (ests, "; ".join(nota), pag, p or "", vern)
     if malos:
         raise SystemExit("Campo 3 sin leer (revisar en el PDF):\n  " + "\n  ".join(malos))
     return res
@@ -275,11 +304,15 @@ def main():
     AUDITORIA.parent.mkdir(parents=True, exist_ok=True)
     with AUDITORIA.open("w", encoding="utf-8", newline="") as fh:
         w = csv.writer(fh, lineterminator="\n")
-        w.writerow(["taxon", "pagina", "estados", "nota", "parrafo_impreso"])
-        for nm, (ests, nota, pag, p) in res.items():
-            w.writerow([nm, pag, " ".join(ests), nota, p])
+        # nombres_comunes: los de la cabecera, tras la raya («— Cuaima, Maraca, Cascabel»), separados
+        # por «; » (p. 189: nombres usados en los Llanos o, en su defecto, los de la Flora of the
+        # Venezuelan Guayana); los lee el paso «nombres» de build_explorador_data.py
+        w.writerow(["taxon", "pagina", "estados", "nota", "nombres_comunes", "parrafo_impreso"])
+        for nm, (ests, nota, pag, p, vern) in res.items():
+            w.writerow([nm, pag, " ".join(ests), nota, "; ".join(vern), p])
     con = sum(1 for v in res.values() if v[0])
-    print(f"{len(res)} taxones; {con} con estado llanero; escrito {AUDITORIA.relative_to(ROOT)}")
+    nv = sum(1 for v in res.values() if v[4])
+    print(f"{len(res)} taxones; {con} con estado llanero; {nv} con nombres comunes; escrito {AUDITORIA.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

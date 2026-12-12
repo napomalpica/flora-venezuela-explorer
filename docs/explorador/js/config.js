@@ -280,6 +280,7 @@ export const PATHS = {
   wcvp: "data/wcvp.json",
   // Nombre, autor y publicación de cada especie tal como figuran en el Nuevo Catálogo (build_explorador_data.py, paso «catalogo»)
   catalogoNombres: "data/catalogo_nombres.json",
+  nombresComunes: "data/nombres_comunes.json",
   obras: "data/obras.json",
   pdfCitas: "data/pdf_citas.json",
   conservacion: "data/conservacion.json",
