@@ -14,6 +14,8 @@
 77102706-1,Anathallis humilis,Brasil,Anathallis humilis,(C.Schweinf.) Luer,(C.Schweinf.) Luer,nombre_aceptado,igual,si,Nativa,no,Roraima
 1023429-2,Anathallis obovata,Brasil,Anathallis obovata,(Lindl.) Pridgeon & M.W.Chase,(Lindl.) Pridgeon & M.W.Chase,nombre_aceptado,igual,si,Nativa,no,Bahia; Espírito Santo; Minas Gerais; Paraná; Rio Grande do Sul; Rio de Janeiro; Santa Catarina; São Paulo
 1023429-2,Anathallis obovata,Colombia,Anathallis obovata,(Lindl.) Pridgeon & M.W.Chase,(Lindl.) Pridgeon & M.W.Chase,nombre_aceptado,igual,si,Nativa,no,Santander
+17020650-1,Anemia hispida,Brasil,Anemia hispida,Kunze,Kunze,nombre_aceptado,igual,si,Nativa,si,Goiás; Maranhão; Mato Grosso; Minas Gerais; Pará; Pernambuco; Piauí; Tocantins
+17020650-1,Anemia hispida,Colombia,Anemia pastinacaria,Prantl,Moritz ex Prantl,sinonimo_wcvp,autor_parcial,si,Nativa,no,Casanare; Magdalena; Meta; Tolima
 72157-1,Annona atabapensis,Brasil,Annona atabapensis,Kunth,Kunth,nombre_aceptado,igual,si,Nativa,no,Amazonas
 272289-2,Anthurium ginesii,Colombia,Anthurium ginesii,Croat,Croat,nombre_aceptado,igual,si,Nativa,no,Cesar; Norte de Santander; Santander
 84904-1,Anthurium humboldtianum,Colombia,Anthurium humboldtianum,Kunth,Kunth,nombre_aceptado,igual,si,Nativa,no,Caldas; Cesar; Cundinamarca; La Guajira; Santander
@@ -129,6 +131,8 @@
 552881-1,Cuphea antisyphilitica,Colombia,Cuphea antisyphilitica,Kunth,Kunth,nombre_aceptado,igual,si,Nativa,no,Casanare; Meta; Tolima
 77102512-1,Cyathea ctenitoides,Brasil,Cyathea ctenitoides,(Lellinger) Christenh.,(Lellinger) Christenh.,nombre_aceptado,igual,si,Nativa,no,Roraima
 73176-2,Cyathea decomposita,Colombia,Cyathea decomposita,(H.Karst.) Domin,(H.Karst.) Domin,nombre_aceptado,igual,si,Nativa,no,
+73278-2,Cyathea macrosora,Brasil,Cyathea macrosora,(Baker) Domin,(Baker) Domin,nombre_aceptado,igual,si,Nativa,no,Amazonas; Mato Grosso; Pará
+73278-2,Cyathea macrosora,Colombia,Cyathea macrosora,(Thurn) Domin,(Baker) Domin,nombre_aceptado,difiere_basionimo,si,Nativa,no,Amazonas; Caquetá; Guainía; Vaupés
 73382-2,Cyathea senilis,Colombia,Cyathea senilis,(Klotzsch) Domin,(Klotzsch) Domin,nombre_aceptado,igual,si,Nativa,no,Antioquia; Norte de Santander
 319480-2,Cybianthus liesneri,Brasil,Cybianthus liesneri,Pipoly & Ricketson,Pipoly & Ricketson,nombre_aceptado,igual,si,Nativa,no,Roraima
 305003-2,Cybianthus maguirei,Brasil,Cybianthus maguirei,G.Agostini ex Pipoly,G.Agostini ex Pipoly,nombre_aceptado,igual,si,Nativa,no,Amazonas
@@ -248,6 +252,7 @@
 109017-2,Geophila orbicularis,Brasil,Geophila orbicularis,(Müll.Arg.) Steyerm.,(Müll.Arg.) Steyerm.,nombre_aceptado,igual,si,Nativa,no,Amazonas
 372978-1,Geranium diffusum,Colombia,Geranium columbianum,R.Knuth,R.Knuth,sinonimo_wcvp,igual,si,Nativa,no,Boyacá
 372978-1,Geranium diffusum,Colombia,Geranium diffusum,Kunth,Kunth,nombre_aceptado,igual,si,Nativa,no,Antioquia; Boyacá; Caldas; Cauca; Meta; Nariño; Putumayo; Quindío; Santander; Tolima; Valle
+1019393-2,Gnetum camporum,Colombia,Gnetum camporum,(Markgr.) D.W.Stev. & Zanoni,(Markgr.) D.W.Stev. & Zanoni,nombre_aceptado,igual,si,Nativa,no,Caquetá
 111823-2,Gomphichis gracilis,Colombia,Gomphichis gracilis,Schltr.,Schltr.,nombre_aceptado,igual,si,Nativa,no,Huila
 112961-2,Graffenrieda polymera,Brasil,Graffenrieda polymera,Gleason,Gleason,nombre_aceptado,igual,si,Nativa,si,Amazonas
 112961-2,Graffenrieda polymera,Colombia,Graffenrieda polymera,Gleason,Gleason,nombre_aceptado,igual,si,Nativa,no,Amazonas
@@ -255,8 +260,19 @@
 1201554-2,Graffenrieda rotundifolia,Colombia,Graffenrieda rotundifolia,(Bonpl.) DC.,(Bonpl.) DC.,nombre_aceptado,igual,si,Nativa,no,Guainía; Vichada
 568788-1,Graffenrieda sessilifolia,Brasil,Graffenrieda sessilifolia,Triana,Triana,nombre_aceptado,igual,si,Nativa,no,Roraima
 112977-2,Graffenrieda tamana,Colombia,Graffenrieda tamana,Wurdack,Wurdack,nombre_aceptado,igual,si,Nativa,no,Norte de Santander
+113051-2,Grammitis amphidasyon,Colombia,Mycopteris amphidasyon,(Mett.) Sundue,(Kunze ex Mett.) Sundue,sinonimo_wcvp,difiere_basionimo,si,Nativa,no,Cundinamarca
+113103-2,Grammitis erecta,Colombia,Melpomene erecta,(C.V.Morton) A.R.Sm. & R.C.Moran,(C.V.Morton) A.R.Sm. & R.C.Moran,sinonimo_wcvp,igual,si,Nativa,no,Cundinamarca; Huila
 113108-2,Grammitis fendleri,Colombia,Ceradenia fendleri,(Copel.) L.E.Bishop,(Copel.) L.E.Bishop,sinonimo_wcvp,igual,si,Nativa,no,Antioquia; Boyacá; Cauca; Cundinamarca; Meta; Nariño; Santander
+17439190-1,Grammitis flabelliformis,Brasil,Melpomene flabelliformis,(Poir.) A.R.Sm. & R.C.Moran,(Poir.) A.R.Sm. & R.C.Moran,sinonimo_wcvp,igual,si,Nativa,no,Espírito Santo; Minas Gerais; Rio de Janeiro; Roraima; São Paulo
+17439190-1,Grammitis flabelliformis,Colombia,Melpomene flabelliformis,(Poir.) A.R.Sm. & R.C.Moran,(Poir.) A.R.Sm. & R.C.Moran,sinonimo_wcvp,igual,si,Nativa,no,Antioquia; Boyacá; Cauca; Chocó; Cundinamarca; Magdalena; Meta; Nariño; Norte de Santander; Putumayo; Risaralda; Santander; Valle
+113162-2,Grammitis moniliformis,Brasil,Melpomene moniliformis,(Lag. ex Sw.) A.R.Sm. & R.C.Moran,(Lag.) A.R.Sm. & R.C.Moran,sinonimo_wcvp,difiere_basionimo,si,Nativa,no,Amazonas; Minas Gerais; Rio de Janeiro; São Paulo
+113162-2,Grammitis moniliformis,Colombia,Melpomene moniliformis,(Sw.) A.R.Sm. & R.C.Moran,(Lag.) A.R.Sm. & R.C.Moran,sinonimo_wcvp,difiere_basionimo,si,Nativa,no,Antioquia; Arauca; Boyacá; Caldas; Cauca; Cesar; Chocó; Cundinamarca; Magdalena; Meta; Nariño; Norte de Santander; Putumayo; Risaralda; Santander; Tolima; Valle
 277745-2,Grammitis peritimundi,Brasil,Grammitis peritimundi,L.E.Bishop & A.R. Sm.,L.E.Bishop & A.R.Sm.,nombre_aceptado,igual,si,Nativa,no,Amazonas
+277746-2,Grammitis plicata,Brasil,Moranopteris plicata,(A.R.Sm.) R.Y. Hirai & J. Prado,(A.R.Sm.) R.Y.Hirai & J.Prado,sinonimo_wcvp,igual,si,Nativa,si,Amazonas
+277746-2,Grammitis plicata,Colombia,Moranopteris plicata,(A.R.Sm.) R.Y.Hirai & J.Prado,(A.R.Sm.) R.Y.Hirai & J.Prado,sinonimo_wcvp,igual,si,Nativa,no,
+113225-2,Grammitis subtilis,Colombia,Terpsichore subtilis,(Klotzsch) A.R.Sm.,(Kunze ex Klotzsch) A.R.Sm.,sinonimo_wcvp,difiere_basionimo,si,Nativa,no,Antioquia; Cundinamarca; Nariño; Putumayo
+113239-2,Grammitis truncicola,Brasil,Moranopteris truncicola,(Klotzsch) R.Y. Hirai & J. Prado,(Klotzsch) R.Y.Hirai & J.Prado,sinonimo_wcvp,igual,si,Nativa,no,Amazonas
+113239-2,Grammitis truncicola,Colombia,Moranopteris truncicola,(Klotzsch) R.Y.Hirai & J.Prado,(Klotzsch) R.Y.Hirai & J.Prado,sinonimo_wcvp,igual,si,Nativa,no,Cauca; Chocó; Huila; Meta; Putumayo; Risaralda; Valle
 122898-1,Greigia alborosea,Colombia,Greigia alborosea,(Griseb.) Mez,(Griseb.) Mez,nombre_aceptado,igual,si,Nativa,no,Cundinamarca
 113404-2,Greigia aristeguietae,Colombia,Greigia aristeguietae,L.B.Sm.,L.B.Sm.,nombre_aceptado,igual,si,Nativa,no,Boyacá; Cesar; Norte de Santander
 122913-1,Greigia ocellata,Colombia,Greigia ocellata,L.B.Sm. & Steyerm.,L.B.Sm. & Steyerm.,nombre_aceptado,igual,si,Nativa,no,Norte de Santander
@@ -649,6 +665,8 @@
 30226649-2,Selaginella flabellata,Colombia,Selaginella flabellata,(L.) Spring,(L.) Spring,nombre_aceptado,igual,si,Nativa,no,Amazonas; Antioquia; Caquetá; Chocó; Valle
 284854-2,Selaginella sobolifera,Colombia,Selaginella sobolifera,A.R.Sm.,A.R.Sm.,nombre_aceptado,igual,si,Nativa,no,Boyacá; Casanare; Cundinamarca; Meta
 232339-2,Selaginella vernicosa,Brasil,Selaginella vernicosa,Baker,Baker,nombre_aceptado,igual,si,Nativa,no,Roraima
+77075095-1,Serpocaulon eleutherophlebium,Colombia,Polypodium wiesbaueri,Sodiro,,sinonimo_wcvp,sin_autor,si,Nativa,no,Cundinamarca; Nariño; Norte de Santander; Santander
+77075095-1,Serpocaulon eleutherophlebium,Colombia,Serpocaulon eleutherophlebium,(Fée) A.R.Sm.,(Fée) A.R.Sm.,nombre_aceptado,igual,si,Nativa,no,Antioquia; Cauca; Chocó; Tolima
 814098-1,Simaba guianensis,Brasil,Simaba guianensis,Aubl.,Aubl.,nombre_aceptado,igual,si,Nativa,no,Amapá; Amazonas; Bahia; Maranhão; Pará; Piauí; Roraima; Tocantins
 814098-1,Simaba guianensis,Colombia,Simaba guianensis,Aubl.,Aubl.,nombre_aceptado,igual,si,Nativa,no,Amazonas; Caquetá; Putumayo; Vaupés
 237308-2,Siphanthera cowanii,Colombia,Siphanthera cowanii,Wurdack,Wurdack,nombre_aceptado,igual,si,Nativa,no,Guainía; Meta; Vichada
@@ -719,11 +737,13 @@
 250651-2,Ternstroemia pungens,Brasil,Ternstroemia pungens,Gleason,Gleason,nombre_aceptado,igual,si,Nativa,no,Roraima
 250651-2,Ternstroemia pungens,Colombia,Ternstroemia pungens,Gleason,Gleason,nombre_aceptado,igual,si,Nativa,no,Caquetá; Guainía
 829675-1,Ternstroemia verticillata,Colombia,Ternstroemia verticillata,Wawra,Klotzsch ex Wawra,nombre_aceptado,autor_parcial,si,Nativa,no,Amazonas; Caquetá
+251257-2,Thelypteris caucaensis,Colombia,Thelypteris caucaensis,(Hieron.) Alston,(Hieron.) Alston,nombre_aceptado,igual,si,Nativa,no,Boyacá; Caldas; Cundinamarca; Santander
 251407-2,Thelypteris leprieurii,Brasil,Steiropteris leprieurii,(Hook.) Pic.Serm.,(Hook.) Pic.Serm.,sinonimo_wcvp,igual,si,Nativa,no,Acre; Amapá; Amazonas; Bahia; Distrito Federal; Espírito Santo; Goiás; Mato Grosso; Mato Grosso do Sul; Minas Gerais; Paraná; Pará; Pernambuco; Roraima; São Paulo
 251407-2,Thelypteris leprieurii,Colombia,Thelypteris leprieurii,(Hook.) R.M.Tryon,(Hook.) R.M.Tryon,nombre_aceptado,igual,si,Nativa,no,Antioquia; Cauca; Chocó; Cundinamarca; Huila; Meta; Putumayo; Valle
 252226-2,Thelypteris pachyrhachis,Brasil,Amauropelta pachyrhachis,(Kunze ex Mett.) Salino & T.E.Almeida,(Kunze ex Mett.) O.Alvarez,sinonimo_wcvp,autor_parcial,si,Nativa,no,Distrito Federal; Espírito Santo; Goiás; Minas Gerais; Paraná; Rio Grande do Sul; Rio de Janeiro; Santa Catarina; São Paulo
 252226-2,Thelypteris pachyrhachis,Colombia,Thelypteris pachyrhachis,Fée,(Kunze ex Mett.) Ching,nombre_aceptado,autor_distinto,no,Nativa,no,Boyacá; Cundinamarca; Magdalena; Meta; Nariño; Santander; Tolima; Valle
 288368-2,Thelypteris prolatipedis,Colombia,Thelypteris prolatipedis,Lellinger,Lellinger,nombre_aceptado,igual,si,Nativa,no,Antioquia
+252357-2,Thelypteris straminea,Colombia,Thelypteris straminea,Reed,(Baker) C.F.Reed,nombre_aceptado,difiere_basionimo,si,Nativa,no,La Guajira; Magdalena
 253093-2,Tibouchina fraterna,Brasil,Tibouchina fraterna,N.E.Br.,N.E.Br.,nombre_aceptado,igual,si,Nativa,no,Roraima
 124997-1,Tillandsia compacta,Colombia,Tillandsia compacta,Griseb.,Griseb.,nombre_aceptado,igual,si,Nativa,no,Antioquia; Boyacá; Caldas; Cauca; Cundinamarca; Huila; Nariño; Norte de Santander; Putumayo; Quindío; Risaralda; Santander; Tolima; Valle
 254385-2,Tillandsia turneri,Brasil,Tillandsia turneri,Baker,Baker,nombre_aceptado,igual,si,Nativa,no,Acre; Amazonas

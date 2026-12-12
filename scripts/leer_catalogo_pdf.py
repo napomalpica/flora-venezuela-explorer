@@ -416,8 +416,8 @@ def escribir_estatus(E, path):
                 "con scripts/leer_catalogo_pdf.py. frase_estatus = texto literal («Nativa y cultivada», «Introducida y "
                 "naturalizada»…); vacía = el libro no imprime estatus (nativa). clase: nativa / introducida / cultivada / "
                 "sin_estatus (= nativa) / desconocido (frase sin estatus, no decide). dudoso = 1 si solo hay estatus incierto («Naturalizada?», «Posiblemente cultivada»). "
-                "completa = 0: encabezado de especie con variedades. pagina = página impresa. El PDF disponible cubre "
-                "dicotiledóneas y monocotiledóneas (pp. 185–830).\n")
+                "completa = 0: encabezado de especie con variedades. pagina = página impresa. "
+                "Cubre pteridófitos y licófitos (pp. 113–176) y gimnospermas (pp. 179–182), transcritos del escaneo, y dicotiledóneas y monocotiledóneas (pp. 185–830, PDF).\n")
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["nombre", "binomio", "familia", "pagina", "frase_estatus", "clase", "dudoso", "completa"])
         w.writerows(sorted(filas, key=lambda r: (r[0], r[3] or 0)))
@@ -435,7 +435,7 @@ def escribir_autores(E, path):
         f.write("# Autor y publicación de cada entrada aceptada del Nuevo Catálogo (Hokche et al. 2008), "
                 "leídos del PDF con scripts/leer_catalogo_pdf.py, tal como los imprime el libro (sin corregir). "
                 "autor vacío = autónimo o entrada que no sigue la forma «Nombre Autor, Publicación. Año». "
-                "pagina = página impresa. El PDF disponible cubre dicotiledóneas y monocotiledóneas (pp. 185–830).\n")
+                "pagina = página impresa. Cubre pteridófitos y licófitos (pp. 113–176) y gimnospermas (pp. 179–182), transcritos del escaneo, y dicotiledóneas y monocotiledóneas (pp. 185–830, PDF).\n")
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["nombre", "autor", "publicacion", "familia", "pagina"])
         w.writerows(filas)
@@ -497,6 +497,12 @@ if __name__ == "__main__":
     if len(sys.argv) < 3:
         sys.exit(__doc__)
     E, X = leer(sys.argv[1])
+    # El PDF disponible empieza en la p. 185: pteridófitos, licófitos y gimnospermas (pp. 113–182) se leen
+    # de la transcripción del escaneo (scripts/leer_catalogo_escaneo.py), para que los derivados los conserven.
+    from leer_catalogo_escaneo import leer as _leer_escaneo
+    _Ep, _Xp, *_ = _leer_escaneo()
+    E += [e for e in _Ep if not e["pendiente"] or e["estados"]]
+    X += _Xp
     if "--generos" in sys.argv:
         import csv as _csv
         from pathlib import Path as _P

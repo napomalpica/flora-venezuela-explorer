@@ -1,4 +1,4 @@
-# Autor y publicación de cada entrada aceptada del Nuevo Catálogo (Hokche et al., 2008), leídos del PDF con scripts/leer_catalogo_pdf.py, tal como los imprime el libro (sin corregir). autor vacío = autónimo o entrada que no sigue la forma «Nombre Autor, Publicación. Año». pagina = página impresa. El PDF disponible cubre dicotiledóneas y monocotiledóneas (pp. 185–830).
+# Autor y publicación de cada entrada aceptada del Nuevo Catálogo (Hokche et al. 2008), tal como los imprime el libro (sin corregir), leídos con scripts/leer_catalogo_pdf.py. autor vacío = autónimo o entrada que no sigue la forma «Nombre Autor, Publicación. Año». pagina = página impresa. Cubre pteridófitos y licófitos (pp. 113–176) y gimnospermas (pp. 179–182), transcritos del escaneo del libro impreso (data-curacion/transcripciones/catalogo_2008_pteridofitas.txt y catalogo_2008_gimnospermas.txt, scripts/leer_catalogo_escaneo.py), y dicotiledóneas y monocotiledóneas (pp. 185–830, PDF).
 nombre,autor,publicacion,familia,pagina
 Aa hartwegii,Garay,Fl. Ecuador 9: 161. 1978,ORCHIDACEAE,753
 Aa maderoi,Schltr.,Repert. Spec. Nov. Regni Veg. Beih. 7: 49. 1920,ORCHIDACEAE,753
@@ -16541,3 +16541,1322 @@ Zygosepalum lindeniae,(Rolfe) Garay & Dunst. in Dunst. & Garay,Venez. Orchid. Il
 Zygosepalum tatei,(Ames & C.Schweinf.) Garay & Dunst. in Dunst. & Garay,Venez. Orchid. Ill. 5: 318. 1972,ORCHIDACEAE,785
 Zygostates apiculata,(Lindl.) Toscano,Lindleyana 16(3): 199. 2001,ORCHIDACEAE,786
 Zygostates obliqua,(Schnee) Toscano,Lindleyana 16(3): 199. 2001,ORCHIDACEAE,786
+Acrostichum aureum,L.,Sp. Pl. 2: 1069. 1753,PTERIDACEAE,160
+Acrostichum danaeifolium,Langsd. & Fisch.,Pl. Voy. Russes Monde 1: 5. 1810,PTERIDACEAE,160
+Actinostachys pennula,(Sw.) Hook.,Gen. Fil. 1842,SCHIZAEACEAE,165
+Actinostachys subtrijuga,(Mart.) C.Presl,Suppl. Tent. Pterid. 73. 1846,SCHIZAEACEAE,165
+Adiantopsis radiata,(L.) Fée,Mém. Foug. 5: 145. 1852,PTERIDACEAE,160
+Adiantum argutum,Splitg.,Tijdschr. Naturl. Gesch. Physiol. 7: 427. 1840,PTERIDACEAE,160
+Adiantum braunii,Mett. ex Kuhn,Linnaea 36: 75. 1869,PTERIDACEAE,160
+Adiantum cajennense,Willd. ex Klotzsch,Linnaea 18: 552. 1845,PTERIDACEAE,160
+Adiantum capillus-veneris,L.,Sp. Pl. 2: 1096. 1753,PTERIDACEAE,160
+Adiantum concinnum,Humb. & Bonpl. ex Willd.,Sp. Pl. 5(1): 451. 1810,PTERIDACEAE,160
+Adiantum deflectens,Mart.,Icon. Pl. Crypt. 94. 1834,PTERIDACEAE,160
+Adiantum dolosum,Kunze,Linnaea 21: 219. 1848,PTERIDACEAE,160
+Adiantum fuliginosum,Fée,"Mém. Foug., Gen. Filic. 5: 116. 1852",PTERIDACEAE,160
+Adiantum glaucescens,Klotzsch,Linnaea 18: 552. 1844,PTERIDACEAE,160
+Adiantum henslovianum,Hook.f.,Trans. Linn. Soc. London Bot. 20: 169. 1847,PTERIDACEAE,160
+Adiantum humile,Kunze,Linnaea 9: 80. 1834,PTERIDACEAE,160
+Adiantum latifolium,Lam.,Encycl. 1: 43. 1783,PTERIDACEAE,160
+Adiantum leprieurii,Hook.,Sp. Fil. 2: 31. 1851,PTERIDACEAE,160
+Adiantum lucidum,(Cav.) Sw.,Syn. Fil. 121. 1806,PTERIDACEAE,160
+Adiantum lunulatum,Burm.f.,Fl. Indica 235. 1768,PTERIDACEAE,160
+Adiantum macrophyllum,Sw.,Prodr. 135. 1788,PTERIDACEAE,160
+Adiantum nudum,A.R.Sm.,Ann. Missouri Bot. Gard. 77: 260. 1990,PTERIDACEAE,161
+Adiantum obliquum,Willd.,Sp. Pl. 5(1): 429. 1810,PTERIDACEAE,161
+Adiantum paraense,Hieron.,Hedwigia 48: 233. 1909,PTERIDACEAE,161
+Adiantum patens,Willd.,Sp. Pl. 5: 439. 1810,PTERIDACEAE,161
+Adiantum petiolatum,Desv.,Ges. Naturf. Freunde Berlin Mag. Neuesten Entdeck. Gesammten Naturk. 5: 326. 1811,PTERIDACEAE,161
+Adiantum phyllitidis,J.Sm.,London J. Bot. 1: 197. 1842,PTERIDACEAE,161
+Adiantum poiretii,Wikstr.,Kongl. Vetensk. Acad. Handl. 1825,PTERIDACEAE,161
+Adiantum polyphyllum,Willd.,Sp. Pl. 5: 454. 1810,PTERIDACEAE,161
+Adiantum princeps,T.Moore,"Gard. Chron., n.s. 4: 197. 1875",PTERIDACEAE,161
+Adiantum pulverulentum,L.,Sp. Pl. 1096. 1753,PTERIDACEAE,161
+Adiantum raddianum,C.Presl,Tent. Pterid. 158. 1836,PTERIDACEAE,161
+Adiantum serratodentatum,Willd.,Sp. Pl. 5(1): 445. 1810,PTERIDACEAE,161
+Adiantum tenerum,Sw.,Prodr. 135. 1788,PTERIDACEAE,161
+Adiantum terminatum,Kunze ex Miq.,Inst. Versl. Meded. Kon. Nederl. Inst. Wetensch. 1842,PTERIDACEAE,161
+Adiantum tetraphyllum,Humb. & Bonpl. ex Willd.,Sp. Pl. 5(1): 441. 1810,PTERIDACEAE,161
+Adiantum tomentosum,Klotzsch,Linnaea 18: 553. 1845,PTERIDACEAE,161
+Adiantum villosum,L.,"Syst. Nat. ed. 10, 2: 1328. 1759",PTERIDACEAE,161
+Aleuritopteris farinosa,(Forssk.) Fée,Mém. Foug. 5: 133. 1852,PTERIDACEAE,161
+Alsophila engelii,R.M.Tryon,Contr. Gray Herb. 200: 29. 1970,CYATHEACEAE,117
+Alsophila erinacea,(H.Karst.) D.S.Conant,J. Arnold Arbor. 64: 371. 1983,CYATHEACEAE,117
+Alsophila imrayana,(Hook.) D.S.Conant,J. Arnold Arbor. 64: 371. 1983,CYATHEACEAE,117
+Alsophila imrayana var. basilaris,(H.Christ) Lellinger,Amer. Fern J. 75: 31. 1985,CYATHEACEAE,117
+Alsophila imrayana var. imrayana,,,CYATHEACEAE,117
+Ananthacorus angustifolius,(Sw.) Underw. & Maxon,Contr. U. S. Natl. Herb. 10(7): 487. 1908,VITTARIACEAE,174
+Anemia adiantifolia,(L.) Sw.,Syn. Fil. 157. 1806,SCHIZAEACEAE,165
+Anemia ayacuchensis,Mickel,Amer. Fern J. 75: 36. 1985,SCHIZAEACEAE,165
+Anemia buniifolia,(Gardner) T.Moore,Index Fil. 64. 1857,SCHIZAEACEAE,165
+Anemia clinata,Mickel,Amer. Fern J. 56: 58 1966,SCHIZAEACEAE,166
+Anemia ferruginea,Kunth,Nov. Gen. Sp. (quarto ed.) 1: 32. 1815,SCHIZAEACEAE,166
+Anemia ferruginea var. ferruginea,,,SCHIZAEACEAE,166
+Anemia flexuosa,(Savigny) Sw.,Syn. Fil. 156. 1806,SCHIZAEACEAE,166
+Anemia hirsuta,(L.) Sw.,Syn. Fil. 156. 1806,SCHIZAEACEAE,166
+Anemia hirsuta var. humboldtiana,Hieron.,Bot. Jahrb. Syst. 34: 566. 1905,SCHIZAEACEAE,166
+Anemia hirta,(L.) Sw.,Syn. Fil. 155. 1806,SCHIZAEACEAE,166
+Anemia millefolia,(Gardner) C.Presl,Suppl. Tent. Pterid. 80. 1846,SCHIZAEACEAE,166
+Anemia oblongifolia,(Cav.) Sw.,Syn. Fil. 156. 1806,SCHIZAEACEAE,166
+Anemia pastinacaria,Moritz ex Prantl,Unters. Morph. Gefässkrypt. 2: 110. 1881,SCHIZAEACEAE,166
+Anemia phyllitidis,(L.) Sw.,Syn. Fil. 155. 1806,SCHIZAEACEAE,166
+Anemia porrecta,Mickel,Amer. Fern J. 75: 36. 1985,SCHIZAEACEAE,166
+Anemia sanctae-martae,H.Christ,"Bull. Herb. Boisser 2, 7: 91. 1907",SCHIZAEACEAE,166
+Anemia tomentosa,(Savigny) Sw.,Syn. Fil. 157. 1806,SCHIZAEACEAE,166
+Anemia tomentosa var. mexicana,(C.Presl) Mickel,Iowa State Coll. J. Sci. 36(4): 427. 1962,SCHIZAEACEAE,166
+Anemia villosa,Humb. & Bonpl. ex Willd.,Sp. Pl. 5: 92. 1810,SCHIZAEACEAE,166
+Anemia x paraphyllitidis,Mickel,Brittonia 34(4): 407. 1982,SCHIZAEACEAE,166
+Anetium citrifolium,(L.) Splitg.,Tijdschr. Natuurl. Gesch. Physiol. 7: 395. 1840,VITTARIACEAE,174
+Anogramma chaerophylla,(Desv.) Link,Fil. Spec. 138. 1841,PTERIDACEAE,161
+Anogramma leptophylla,(L.) Link,Fil. Spec. 137. 1841,PTERIDACEAE,161
+Antigramma purdieaena,(Hook.) Sylvestre & P.G.Windisch,Bradea 8(49): 333. 2002,ASPLENIACEAE,113
+Arachniodes denticulata,(Sw.) Ching,Acta Bot. Sin. 10(3): 260. 1962,DRYOPTERIDACEAE,124
+Arachniodes leucostegioides,(C.Chr.) Ching,Acta Bot. Sin. 10(3): 260. 1962,DRYOPTERIDACEAE,124
+Arachniodes macrostegia,(Hook.) R.M.Tryon & D.S.Conant,Acta Amazon. 5(1): 29. 1971,DRYOPTERIDACEAE,124
+Arachniodes ochropteroides,(Baker) Lellinger,Amer. Fern J. 77(3): 101. 1987,DRYOPTERIDACEAE,124
+Araucaria araucana,(Molina) K.Koch,Dendrol. 2(2): 206. 1873,ARAUCARIACEAE,179
+Araucaria bidwillii,Hook.,London J. Bot. 2: 503. 1843,ARAUCARIACEAE,179
+Araucaria columnaris,(J.R.Forst.) Hook.,Bot. Mag. 1852,ARAUCARIACEAE,179
+Araucaria heterophylla,(Salisb.) Franco,An. Inst. Super. Agron. (Lisboa) 19: 11. 1952,ARAUCARIACEAE,179
+Asplenium abscissum,Willd.,"Sp. Pl., ed. 4, 5: 321. 1810",ASPLENIACEAE,113
+Asplenium alatum,Humb. & Bonpl. ex Willd.,"Sp. Pl., ed. 4, 5: 319. 1810",ASPLENIACEAE,113
+Asplenium angustum,Sw.,Kongl. Svenska Vetensk. Acad. Handl. 1817,ASPLENIACEAE,113
+Asplenium auriculatum,Sw.,Kongl. Svenska Vetensk. Acad. Handl. 1817,ASPLENIACEAE,113
+Asplenium auritum,Sw.,J. Bot. (Schrader) 1800,ASPLENIACEAE,113
+Asplenium blepharophorum,Bertol.,Novi Comment. Acad. Sci. Inst. Boniensis 4: 443. 1840,ASPLENIACEAE,113
+Asplenium caripense,E.Fourn.,Mexic. Pl. 1: 106. 1872,ASPLENIACEAE,113
+Asplenium castaneum,Schldl. & Cham.,Linnaea 5: 611. 1830,ASPLENIACEAE,113
+Asplenium chimantae,A.R.Sm.,Ann. Missouri Bot. Gard. 77: 249. 1990,ASPLENIACEAE,113
+Asplenium cirrhatum,Rich. ex Willd.,Sp. Pl. 5(1): 321. 1810,ASPLENIACEAE,113
+Asplenium cladolepton,Fée,Mem. Foug. 7: 55. 1857,ASPLENIACEAE,113
+Asplenium claussenii,Hieron.,Hedwigia 60: 241. 1918,ASPLENIACEAE,113
+Asplenium cowanii,A.R.Sm.,Ann. Missouri Bot. Gard. 77: 249. 1990,ASPLENIACEAE,113
+Asplenium cristatum,Lam.,Encycl. 2: 310. 1786,ASPLENIACEAE,113
+Asplenium cruegeri,Hieron.,Hedwigia 60: 254. 1918,ASPLENIACEAE,113
+Asplenium cuneatum,Lam.,Encycl. 2: 309. 1786,ASPLENIACEAE,113
+Asplenium cuspidatum,Lam.,Encycl. 2: 310. 1786,ASPLENIACEAE,113
+Asplenium delicatulum,C.Presl,Reliq. Haenk. 1(1): 47. 1825,ASPLENIACEAE,113
+Asplenium delitescens,(Maxon) L.D.Gómez,Brenesia 8: 52. 1976,ASPLENIACEAE,113
+Asplenium dentatum,L.,"Syst. Nat., ed. 10, 2: 1323. 1759",ASPLENIACEAE,113
+Asplenium dimidiatum,Sw.,Prodr. 129. 1788,ASPLENIACEAE,113
+Asplenium dissectum,Sw.,Prodr. 130. 1788,ASPLENIACEAE,113
+Asplenium feei,Kunze ex Fée,Gen. Filic. (Mem. Foug. 5) 194. 1852,ASPLENIACEAE,113
+Asplenium flabellulatum,Kunze,Linnaea 9: 71. 1834,ASPLENIACEAE,113
+Asplenium formosum,Willd.,Sp. Pl. 5(1): 329. 1810,ASPLENIACEAE,113
+Asplenium fragile,C.Presl,Tent. Pterid. 108. 1836,ASPLENIACEAE,113
+Asplenium hallii,Hook.,Sp. Fil. 3: 202. 1860,ASPLENIACEAE,113
+Asplenium harpeodes,Kunze,Linnaea 18: 329. 1844,ASPLENIACEAE,113
+Asplenium hastatum,Klotzsch ex Kunze,"Linnaea 23: 235, 305. 1850",ASPLENIACEAE,113
+Asplenium heterochroum,Kunze,Linnaea 9: 67. 1834,ASPLENIACEAE,113
+Asplenium hoffmannii,Hieron.,Hedwigia 60: 258. 1918,ASPLENIACEAE,113
+Asplenium hostmannii,Hieron.,Hedwigia 60: 256. 1918,ASPLENIACEAE,113
+Asplenium juglandifolium,Lam.,Encycl. 2: 307. 1786,ASPLENIACEAE,113
+Asplenium laetum,Sw.,"Syn. Fil. 79, 271. 1806",ASPLENIACEAE,113
+Asplenium lividum,Mett. ex Kuhn,Linnaea 36: 100. 1869,ASPLENIACEAE,113
+Asplenium longicaudatum,Mickel & Stolze,Amer. Fern J. 74: 116. 1984,ASPLENIACEAE,113
+Asplenium macrurum,Mickel & Stolze,Fl. Ecuador 23: 41. 1986,ASPLENIACEAE,113
+Asplenium melanopus,Sod.,Anal. Univ. Quit. 9: 88. 1893,ASPLENIACEAE,114
+Asplenium miradorense,Liebm.,"Kongel. Danske Vidensk. Selsk. Skr., Naturvidensk. Math. Afd., ser. 1: 243. 1849",ASPLENIACEAE,114
+Asplenium monanthes,L.,Mant. Pl. 1: 130. 1767,ASPLENIACEAE,114
+Asplenium monodon,Liebm.,"Kongel. Danske Vidensk. Selsk. Skr., Naturvidensk. Math. Afd., ser. 5. 1: 249. 1849",ASPLENIACEAE,114
+Asplenium myriophyllum,(Sw.) C.Presl,Reliq. Haenk. 1(1): 48. 1825,ASPLENIACEAE,114
+Asplenium obtusifolium,L.,Sp. Pl. 2: 1080. 1753,ASPLENIACEAE,114
+Asplenium oligophyllum,Kaulf.,Enum. Filic. 166. 1824,ASPLENIACEAE,114
+Asplenium ortegae,N.Murak. & R.C.Moran,Ann. Missouri Bot. Gard. 80(1): 23. 1993,ASPLENIACEAE,114
+Asplenium otites,Link,Hort. Berol. 2: 60. 1833,ASPLENIACEAE,114
+Asplenium palmeri,Maxon,Contr. U. S. Natl. Herb. Ferns 2: 144. 1909,ASPLENIACEAE,114
+Asplenium pearcei,Baker in Hook. & Baker,Syn. Fil. (ed. 2) 483. 1874,ASPLENIACEAE,113
+Asplenium peruvianum,Desv.,Mem. Soc. Linn. Paris 6: 271. 1827,ASPLENIACEAE,114
+Asplenium polyphyllum,Bertol.,Novi Comment. Acad. Sci. Inst. Bononiensis 4: 443. 1840,ASPLENIACEAE,114
+Asplenium praemorsum,Sw.,Prodr. 130. 1788,ASPLENIACEAE,114
+Asplenium pteropus,Kaulf.,Enum. Filic. 170. 1824,ASPLENIACEAE,114
+Asplenium pumilum,Sw.,Prodr. 129. 1788,ASPLENIACEAE,114
+Asplenium raddianum,Gaud.,Voy. Uranie 316. 1828,ASPLENIACEAE,114
+Asplenium radicans,L.,"Syst. Nat., ed. 10, 2: 1323. 1759",ASPLENIACEAE,114
+Asplenium repandulum,Kunze,Linnaea 9: 65. 1834,ASPLENIACEAE,114
+Asplenium resiliens,Kunze,Linnaea 18: 331. 1844,ASPLENIACEAE,114
+Asplenium riparium,Liebm.,"Kongel. Danske Vidensk. Selsk. Skr., Naturvidensk. Math. Afd., ser. 5 1: 244. 1849",ASPLENIACEAE,114
+Asplenium ruizianum,Klotzsch,Linnaea 20: 354. 1847,ASPLENIACEAE,114
+Asplenium rutaceum,(Willd.) Mett.,Abh. Senckenberg. Naturf. Ges. (Asplenium) 3: 173. 1858,ASPLENIACEAE,114
+Asplenium salicifolium,L.,Sp. Pl. 1080. 1753,ASPLENIACEAE,114
+Asplenium sciadophilum,Proctor,Brit. Fern Gaz. 9: 213. 1965,ASPLENIACEAE,114
+Asplenium serra,Langsd. & Fisch.,Pl. Voy. Russes Monde 16. 1810,ASPLENIACEAE,114
+Asplenium serratum,L.,Sp. Pl. 1079. 1753,ASPLENIACEAE,114
+Asplenium squamosum,L.,Sp. Pl. 2: 1082. 1753,ASPLENIACEAE,114
+Asplenium stuebelianum,Hieron.,Hedwigia 47: 222. 1908,ASPLENIACEAE,114
+Asplenium tenerrimum,Mett. ex Kuhn,Linnaea 36: 97. 1869,ASPLENIACEAE,114
+Asplenium theciferum,(Kunth) Mett.,"Ann. Sci. Nat., Bot. Sér. 5, 2: 227. 1864",ASPLENIACEAE,114
+Asplenium trichomanes-dentatum,L.,Sp. Pl. 2: 1080. 1753,ASPLENIACEAE,114
+Asplenium uniseriale,Raddi,Opusc. Sci. Biol. 3: 291. 1819,ASPLENIACEAE,114
+Asplenium zamiifolium,Willd.,Sp. Pl. 5(1): 325. 1819,ASPLENIACEAE,114
+Astrolepis sinuata,(Lag. ex Sw.) D.M.Benham & Windham,Amer. Fern J. 82(2): 56. 1992,PTERIDACEAE,161
+Astrolepis sinuata subsp. sinuata,,,PTERIDACEAE,161
+Athyrium dombeyi,Desv.,Mem. Soc. Linn. Paris 6: 266. 1827,DRYOPTERIDACEAE,124
+Athyrium filix-femina,(L.) Roth,Tent. Fl. Germ. 3(1): 65. 1800,DRYOPTERIDACEAE,124
+Athyrium skinneri,(Baker) Diels in Engl. & Prantl,"Nat. Pflanzenfam. I, 4: 244. 1899",DRYOPTERIDACEAE,124
+Azolla caroliniana,Willd.,Sp. Pl. 5(1): 541. 1810,AZOLLACEAE,115
+Azolla filiculoides,Lam.,Encycl. 1: 343. 1783,AZOLLACEAE,115
+Azolla microphylla,Kaulf.,Enum. Filic. 273. 1824,AZOLLACEAE,115
+Blechnum asplenioides,Sw.,Kongl. Vetensk. Acad. Handl. 1817,BLECHNACEAE,115
+Blechnum atropurpureum,A.R.Sm.,Acta Bot. Venez. 14(3): 5. 1984,BLECHNACEAE,115
+Blechnum auratum,(Fée) R.M.Tryon & Stolze,"Fieldiana, Bot. n.s. 32: 67. 1993",BLECHNACEAE,115
+Blechnum auratum subsp. auratum,,,BLECHNACEAE,115
+Blechnum auratum subsp. columbiense,(Hieron.) R.M.Tryon & Stolze,"Fieldiana, Bot. n.s. 32: 67. 1993",BLECHNACEAE,115
+Blechnum binervatum,(Poir.) C.V.Morton & Lellinger,Amer. Fern J. 57: 67. 1967,BLECHNACEAE,115
+Blechnum binervatum subsp. acutum,(Desv.) R.M.Tryon & Stolze,"Fieldiana, Bot. Ser. 32: 64. 1993",BLECHNACEAE,116
+Blechnum binervatum subsp. fragile,(Liebm.) R.M.Tryon & Stolze,"Fieldiana, Bot. n. s. 32: 64. 1993",BLECHNACEAE,116
+Blechnum binervatum var. binervatum,,,BLECHNACEAE,116
+Blechnum brasiliense,Desv.,Ges. Naturf. Freunde Berlin Mag. Neuesten Entdeck. Gesammten Naturk. 5: 330. 1811,BLECHNACEAE,116
+Blechnum confluens,Schltdl. & Cham.,Linnaea 5: 613. 1830,BLECHNACEAE,116
+Blechnum cordatum,(Desv.) Hieron.,Hedwigia 47: 239. 1908,BLECHNACEAE,116
+Blechnum divergens,(Kunze) Mett.,"Ann. Sci. Nat., Bot. Sér. 5, 2: 225. 1864",BLECHNACEAE,116
+Blechnum fraxineum,Willd.,"Sp. Pl., ed. 4, 5: 413. 1810",BLECHNACEAE,116
+Blechnum glandulosum,Kaulf. ex Link,Enum. Hort. Berol. Alt. 2: 462. 1822,BLECHNACEAE,116
+Blechnum gracile,Kaulf.,Enum. Filic. 158. 1824,BLECHNACEAE,116
+Blechnum lherminieri,(Bory) C.Chr.,Index Filic. 156. 1905,BLECHNACEAE,116
+Blechnum loxense,(Kunth) Hieron. ex Salomon,Nomencl. Gefasskrypt. 117. 1883,BLECHNACEAE,116
+Blechnum obtusum,R.C.Moran & A.R.Sm.,Brittonia 57(3): 237. 2005,BLECHNACEAE,116
+Blechnum occidentale,L.,Sp. Pl. 1077. 1753,BLECHNACEAE,116
+Blechnum occidentale var. occidentale,,,BLECHNACEAE,116
+Blechnum polypodioides,Raddi,Opusc. Sci. 3: 294. 1819,BLECHNACEAE,116
+Blechnum schomburgkii,(Klotzsch) C.Chr.,"Index Filic., Suppl. 1, 159. 1905",BLECHNACEAE,116
+Blechnum serrulatum,L.C.Rich.,Actes Soc. Hist. Nat. Paris 1: 114. 1792,BLECHNACEAE,116
+Blechnum stipitellatum,(Sodiro) C.Chr.,Index Filic. 160. 1905,BLECHNACEAE,116
+Blechnum violaceum,(Fée) C.Chr.,Index Filic. 161. 1905,BLECHNACEAE,116
+Blechnum werckleanum,(H.Christ) C.Chr.,Index Filic. 161. 1905,BLECHNACEAE,116
+Blotiella lindeniana,(Hook.) R.M.Tryon,Contr. Gray Herb. 191: 99. 1962,DENNSTAEDTIACEAE,121
+Bolbitis aliena,(Sw.) Alston,Bull. Misc. Inform. Kew 1932,DRYOPTERIDACEAE,124
+Bolbitis hemiotis,(Maxon) Ching,"Index Filic., Suppl. 3: 48. 1934",DRYOPTERIDACEAE,124
+Bolbitis nicotianifolia,(Sw.) Alston,Bull. Misc. Inform. Kew 1932,DRYOPTERIDACEAE,124
+Bolbitis pergamentacea,(Maxon) Ching,"Index Filic., Suppl. 3: 49. 1934",DRYOPTERIDACEAE,124
+Bolbitis portoricensis,(Spreng.) Hennipman,Amer. Fern J. 65: 30. 1975,DRYOPTERIDACEAE,124
+Bolbitis semipinnatifida,(Fée) Alston,Bull. Misc. Inform. Kew 1932,DRYOPTERIDACEAE,124
+Bolbitis serratifolia,(Mert. ex Kaulf.) Schott,Gen. Fil. 1834,DRYOPTERIDACEAE,124
+Botrychium underwoodianum,Maxon,Bull. Torrey Bot. Club 32: 222. 1905,OPHIOGLOSSACEAE,153
+Botrychium virginianum,(L.) Sw.,J. Bot. (Schrader) 1800,OPHIOGLOSSACEAE,153
+Campyloneurum abruptum,(Lindm.) B.León,"Fieldiana, Bot. n.s. 32: 172. 1993",POLYPODIACEAE,154
+Campyloneurum amphostenon,(Kunze ex Klotzsch) Fée,Gen. Filic. (Mém. Foug. 5) 258. 1852,POLYPODIACEAE,154
+Campyloneurum amphostenon var. amphostenon,,,POLYPODIACEAE,154
+Campyloneurum angustifolium,(Sw.) Fée,Gen. Filic. (Mem. Foug. 5) 257. 1852,POLYPODIACEAE,155
+Campyloneurum aphanophlebium,(Kunze) T.Moore,Index Fil. 223. 1861,POLYPODIACEAE,155
+Campyloneurum asplundii,(C.Chr.) Ching,Sunyatsenia 5: 263. 1940,POLYPODIACEAE,155
+Campyloneurum brevifolium,(Lodd. ex Link) Link,Fil. Sp. 124. 1841,POLYPODIACEAE,155
+Campyloneurum chlorolepis,Alston,Bull. Jard. Bot. Etat 27: 56. 1957,POLYPODIACEAE,155
+Campyloneurum chrysopodum,(Klotzsch) Fée,Gen. Filic. (Mém. Foug. 5) 258. 1852,POLYPODIACEAE,155
+Campyloneurum coarctatum,(Kunze) Fée,Gen. Filic. (Mém. Foug. 5) 258. 1852,POLYPODIACEAE,155
+Campyloneurum costatum,(Kunze) C.Presl,Tent. Pterid. 190. 1836,POLYPODIACEAE,155
+Campyloneurum decurrens,(Raddi) C.Presl,Tent. Pterid. 190. 1836,POLYPODIACEAE,155
+Campyloneurum densifolium,(Hieron.) Lellinger,Amer. Fern J. 78(1): 19. 1988,POLYPODIACEAE,155
+Campyloneurum macrosorum,Fée,Gen. Filic. (Mém. Foug.) 96. 1845,POLYPODIACEAE,155
+Campyloneurum magnificum,T.Moore,Index Fil. 226. 1861,POLYPODIACEAE,155
+Campyloneurum ophiocaulon,(Klotzsch) Fée,Gen. Fil. (Mém. Foug. 5) 258. 1852,POLYPODIACEAE,155
+Campyloneurum phyllitidis,(L.) C.Presl,Tent. Pterid. 190. 1836,POLYPODIACEAE,155
+Campyloneurum repens,(Aubl.) C.Presl,Tent. Pterid. 190. 1836,POLYPODIACEAE,155
+Campyloneurum serpentinum,(H.Christ) Ching,Sunyatsenia 5(4): 263. 1940,POLYPODIACEAE,155
+Campyloneurum solutum,(Klotzsch) Fée,Gen. Fil. (Mém. Foug. 5) 258. 1852,POLYPODIACEAE,155
+Campyloneurum sphenodes,(Kunze ex Klotzsch) Fée,Gen. Fil. (Mém. Foug. 5) 258. 1852,POLYPODIACEAE,155
+Campyloneurum wurdackii,B.León,Ann. Missouri Bot. Gard. 77: 212. 1990,POLYPODIACEAE,155
+Cassebeera pinnata,Kaulf.,Enum. Filic. 217. 1824,PTERIDACEAE,161
+Ceradenia arthrothrix,L.E.Bishop & A.R.Sm.,Ann. Missouri Bot. Gard. 77: 255. 1990,GRAMMITIDACEAE,137
+Ceradenia capillaris,(Desv.) L.E.Bishop,Amer. Fern J. 78(1): 4. 1988,GRAMMITIDACEAE,137
+Ceradenia discolor,(Hook.) L.E.Bishop,Amer. Fern J. 78(1): 4. 1988,GRAMMITIDACEAE,137
+Ceradenia fendleri,(Copel.) L.E.Bishop,Amer. Fern J. 78(1): 5. 1988,GRAMMITIDACEAE,137
+Ceradenia fragillima,(Copel.) L.E.Bishop,Amer. Fern J. 78(1): 4. 1988,GRAMMITIDACEAE,137
+Ceradenia jungermannioides,(Klotzsch) L.E.Bishop,Amer. Fern J. 78(1): 4. 1988,GRAMMITIDACEAE,137
+Ceradenia kalbreyeri,(Baker) L.E.Bishop,Amer. Fern J. 78(1): 5. 1988,GRAMMITIDACEAE,137
+Ceradenia kookenamae,(Jenman) L.E.Bishop,Amer. Fern J. 78(1): 5. 1988,GRAMMITIDACEAE,137
+Ceradenia meridensis,(Klotzsch) L.E.Bishop,Amer. Fern J. 78(1): 5. 1988,GRAMMITIDACEAE,138
+Ceradenia microcystis,L.E.Bishop & A.R.Sm.,Ann. Missouri Bot. Gard. 77: 255. 1990,GRAMMITIDACEAE,138
+Ceradenia pilipes,(Hook.) L.E.Bishop,Amer. Fern J. 78(1): 4. 1988,GRAMMITIDACEAE,138
+Ceradenia pruinosa,(Maxon) L.E.Bishop,Amer. Fern J. 78(1): 5. 1988,GRAMMITIDACEAE,138
+Ceradenia spixiana,(Mart. ex Mett.) L.E.Bishop,Amer. Fern J. 78(1): 5. 1988,GRAMMITIDACEAE,138
+Ceratopteris pteridoides,(Hook.) Hieron.,Bot. Jahrb. Syst. 34: 561. 1905,PARKERIACEAE,154
+Ceratopteris thalictroides,(L.) Brongn.,"Bull. Sci. Soc. Philom. Paris., Sér. 3, 8: 186. 1821",PARKERIACEAE,154
+Cheilanthes bonariensis,(Willd.) Proctor,"Bull. Inst. Jamaica, Sci. Ser. 5: 15. 1953",PTERIDACEAE,161
+Cheilanthes cuneata,Kaulf. ex Link,Hort. Berol. 2: 40. 1833,PTERIDACEAE,161
+Cheilanthes eriophora,(Fée) Mett.,Abh. Senckenberg. Naturf. Ges. (Cheilanthes) 14. 1859,PTERIDACEAE,161
+Cheilanthes lendigera,(Cav.) Sw.,"Syn. Fil.: 128, 328. 1806",PTERIDACEAE,161
+Cheilanthes marginata,Kunth,Nov. Gen. Sp. 1: 22. 1816,PTERIDACEAE,161
+Cheilanthes microphylla,(Sw.) Sw.,Syn. Fil.: 127. 1806,PTERIDACEAE,161
+Cheilanthes microphylla var. microphylla,,,PTERIDACEAE,161
+Cheilanthes myriophylla,Desv.,Ges. Naturf. Freunde Berlin Mag. Neuesten Entdeck. Gesammten Naturk. 5: 328. 1811,PTERIDACEAE,161
+Cheilanthes notholaenoides,(Desv.) Maxon,Contr. Gray Herb. 114: 34. 1936,PTERIDACEAE,161
+Cheilanthes obducta,Mett. ex Kuhn,Linnaea 36: 83. 1869,PTERIDACEAE,161
+Cheiroglossa palmata,(L.) C.Presl,Suppl. Tent. Pterid. 57. 1845,OPHIOGLOSSACEAE,153
+Cnemidaria amabilis,(Morton) R.M.Tryon,Contr. Gray Herb. 200: 52. 1970,CYATHEACEAE,117
+Cnemidaria consimilis,Stolze,"Fieldiana, Bot. 37: 66. 1974",CYATHEACEAE,117
+Cnemidaria grandifolia,(Willd.) Proctor,Rhodora 63: 32. 1961,CYATHEACEAE,117
+Cnemidaria grandifolia var. obtusa,(Kaulf.) Stolze,"Fieldiana, Bot. 37: 47. 1974",CYATHEACEAE,117
+Cnemidaria horrida,(L.) C.Presl,Tent. Pterid. 57. 1836,CYATHEACEAE,117
+Cnemidaria karsteniana,(Klotzsch) R.M.Tryon,Contr. Gray Herb. 200: 52. 1970,CYATHEACEAE,117
+Cnemidaria mutica,(H.Christ) R.M.Tryon,Contr. Gray Herb. 200: 52. 1970,CYATHEACEAE,117
+Cnemidaria mutica var. chiricana,(Maxon) Stolze,"Fieldiana, Bot. 37: 35. 1974",CYATHEACEAE,117
+Cnemidaria mutica var. mutica,,,CYATHEACEAE,117
+Cnemidaria roraimensis,(Domin) R.M.Tryon,Contr. Gray Herb. 200: 52. 1970,CYATHEACEAE,117
+Cnemidaria spectabilis,(Kunze) R.M.Tryon,Contr. Gray Herb. 200: 52. 1970,CYATHEACEAE,117
+Cnemidaria spectabilis var. spectabilis,,,CYATHEACEAE,117
+Cochlidium attenuatum,A.C.Sm. in Gleason,Bull. Torrey Bot. Club 58: 308. 1931,GRAMMITIDACEAE,138
+Cochlidium connellii,(Baker ex C.H.Wright) A.C.Sm.,Bull. Torrey Bot. Club 57: 179. 1930,GRAMMITIDACEAE,138
+Cochlidium furcatum,(Hook. & Grev.) C.Chr.,Dansk Bot. Ark. 6(3): 20. 1929,GRAMMITIDACEAE,138
+Cochlidium linearifolium,(Desv.) Maxon ex C.Chr.,Dansk Bot. Ark. 6(3): 23. 1929,GRAMMITIDACEAE,138
+Cochlidium rostratum,(Hook.) Maxon ex C.Chr.,Dansk. Bot. Ark. 6(3): 23. 1929,GRAMMITIDACEAE,138
+Cochlidium serrulatum,(Sw.) L.E.Bishop,Amer. Fern J. 68(3): 80. 1978,GRAMMITIDACEAE,138
+Cochlidium tepuiense,(A.C.Sm.) L.E.Bishop,Amer. Fern J. 68(3): 91. 1978,GRAMMITIDACEAE,138
+Cochlidium wurdackii,L.E.Bishop,Amer. Fern J. 68(3): 93. 1978,GRAMMITIDACEAE,138
+Ctenitis ampla,(Humb. & Bonpl. ex Willd.) Ching,Sunyatsenia 5(4): 240. 1940,DRYOPTERIDACEAE,124
+Ctenitis microchlaena,(Fée) Stolze,"Fieldiana, Bot., n.s., 27: 9. 1991",DRYOPTERIDACEAE,124
+Ctenitis nigrovenia,(H.Christ) Copel.,Gen. Fil. (Ann. Cryptog. Phytopathol. 5) 124. 1947,DRYOPTERIDACEAE,124
+Ctenitis refulgens,(Klotzsch ex Mett.) Vareschi in Lasser,Fl. Venezuela 1: 404. 1968,DRYOPTERIDACEAE,124
+Ctenitis sloanei,(Poepp. ex Spreng.) C.V.Morton,Amer. Fern J. 59: 66. 1969,DRYOPTERIDACEAE,125
+Ctenitis subdryopteris,(H.Christ) Lellinger,Proc. Biol. Soc. Wash. 89(61): 710. 1977,DRYOPTERIDACEAE,125
+Ctenitis submarginalis,(Langsd. & Fisch.) Ching,Sunyatsenia 5(4): 250. 1940,DRYOPTERIDACEAE,125
+Culcita coniifolia,(Hook.) Maxon,"Annual Rep. Board Regents, Smithsonian Inst. 1911",DICKSONIACEAE,123
+Cupressus arizonica,Greene,Bull. Torrey Bot. Club 9: 64. 1882,CUPRESSACEAE,179
+Cupressus lusitanica,Mill.,"Gard. Dict. ed. 8, 3. 1768",CUPRESSACEAE,179
+Cupressus sempervirens,L.,Sp. Pl. 1: 1002. 1753,CUPRESSACEAE,179
+Cyathea andina,(H.Karst.) Domin,Pteridophyta 263. 1929,CYATHEACEAE,117
+Cyathea arborea,(L.) Sm.,Mem. Acad. Roy. Sci. (Turin) 5: 417. 1793,CYATHEACEAE,117
+Cyathea aterrima,(Hook.) Domin,Pteridophyta 262. 1929,CYATHEACEAE,117
+Cyathea barringtonii,A.R.Sm. ex Lellinger,Amer. Fern J. 77(3): 93. 1987,CYATHEACEAE,118
+Cyathea bipinnatifida,(Baker) Domin,Pteridophyta 262. 1929,CYATHEACEAE,118
+Cyathea caracasana,(Klotzsch) Domin,Pteridophyta 262. 1929,CYATHEACEAE,118
+Cyathea caracasana var. boliviensis,(Rosenst.) R.M.Tryon,Contr. Gray Herb. 206: 77. 1976,CYATHEACEAE,118
+Cyathea caracasana var. caracasana,,,CYATHEACEAE,118
+Cyathea caracasana var. chimborazensis,(Hook.) R.M.Tryon,Contr. Gray Herb. 206: 81. 1976,CYATHEACEAE,118
+Cyathea conjugata,(Spruce ex Hook.) Domin,Pteridophyta 262. 1929,CYATHEACEAE,118
+Cyathea cyatheoides,(Desv.) K.U.Kramer,Uitgaven Natuurw. Studiekring Suriname Ned. Antillen 93: 39. 1978,CYATHEACEAE,118
+Cyathea cyclodium,(R.M.Tryon) Lellinger,Amer. Fern J. 77(3): 93. 1987,CYATHEACEAE,118
+Cyathea decomposita,(H.Karst.) Domin,Pteridophyta 262. 1929,CYATHEACEAE,118
+Cyathea delgadii,Sternb.,Vers. Fl. Vorwelt 1: 47. 1820,CYATHEACEAE,118
+Cyathea demissa,(C.V.Morton) A.R.Sm. ex Lellinger,Amer. Fern J. 77: 94. 1987,CYATHEACEAE,118
+Cyathea demissa var. demissa,,,CYATHEACEAE,118
+Cyathea dissimilis,(C.V.Morton) Stolze,"Fieldiana, Bot. 37: 80. 1974",CYATHEACEAE,118
+Cyathea divergens,Kunze,Linnaea 9: 100. 1834,CYATHEACEAE,118
+Cyathea divergens var. divergens,,,CYATHEACEAE,118
+Cyathea ebenina,H.Karst.,Linnaea 28: 461. 1857,CYATHEACEAE,118
+Cyathea frigida,(H.Karst.) Domin,Pteridophyta 262. 1929,CYATHEACEAE,118
+Cyathea fulva,(M.Martens & Galeotti) Fée,Cat. Foug. Mex. (Mém. Foug. 9): 34. 1857,CYATHEACEAE,118
+Cyathea gibbosa,(Klotzsch) Domin,Pteridophyta 262. 1929,CYATHEACEAE,118
+Cyathea intramarginalis,(P.G.Windish) Lellinger,Amer. Fern J. 74: 57. 1984,CYATHEACEAE,118
+Cyathea kalbreyeri,(Baker) Domin,Pteridophyta 262. 1929,CYATHEACEAE,118
+Cyathea lasiosora,(Kuhn) Domin,Pteridophyta 262. 1929,CYATHEACEAE,118
+Cyathea lechleri,Mett.,Fil. Lechl. 2: 32. 1859,CYATHEACEAE,118
+Cyathea liesneri,A.R.Sm.,Ann. Missouri Bot. Gard. 77: 250. 1990,CYATHEACEAE,118
+Cyathea lockwoodiana,(P.G.Windisch) Lellinger,Amer. Fern J. 74(2): 57. 1984,CYATHEACEAE,118
+Cyathea macrocarpa,(C.Presl) Domin,Pteridophyta 264. 1929,CYATHEACEAE,118
+Cyathea macrosora,(Baker) Domin,Pteridophyta 263. 1929,CYATHEACEAE,118
+Cyathea macrosora var. macrosora,,,CYATHEACEAE,118
+Cyathea macrosora var. reginae,(P.G.Windisch) A.R.Sm.,Ann. Missouri Bot. Gard. 77: 250. 1990,CYATHEACEAE,118
+Cyathea macrosora var. vaupensis,(P.G.Windisch) A.R.Sm.,Ann. Missouri Bot. Gard. 77: 250. 1990,CYATHEACEAE,118
+Cyathea marginalis,(Klotzsch) Domin,Pteridophyta 263. 1929,CYATHEACEAE,118
+Cyathea microdonta,(Desv.) Domin,Pteridophyta 263. 1929,CYATHEACEAE,118
+Cyathea multiflora,Sm.,Mem. Acad. Roy. Sci. (Turin) 5(1790,CYATHEACEAE,118
+Cyathea neblinae,A.R.Sm.,Ann. Missouri Bot. Gard. 77: 250. 1990,CYATHEACEAE,118
+Cyathea parianensis,(P.G.Windisch) Lellinger,Amer. Fern J. 74(2): 57. 1984,CYATHEACEAE,118
+Cyathea pauciflora,(Kuhn) Lellinger,Amer. Fern J. 77(3): 94. 1987,CYATHEACEAE,118
+Cyathea platylepis,(Hook.) Domin,Pteridophyta 264. 1929,CYATHEACEAE,118
+Cyathea poeppigii,(Hook.) Domin,Pteridophyta 263. 1929,CYATHEACEAE,118
+Cyathea praeceps,A.R.Sm.,Ann. Missouri Bot. Gard. 77: 253. 1990,CYATHEACEAE,119
+Cyathea pungens,(Willd.) Domin,Pteridophyta 263. 1929,CYATHEACEAE,119
+Cyathea schlimii,(Kuhn) Domin,Pteridophyta 263. 1929,CYATHEACEAE,119
+Cyathea senilis,(Klotzsch) Domin,"Rozpr. Kral. Ceske Spolecn. Nauk, Tr. Mat.-Prir. 263. 1929",CYATHEACEAE,119
+Cyathea simplex,R.M.Tryon,Contr. Gray Herb. 206: 60. 1976,CYATHEACEAE,119
+Cyathea sipapoensis,(R.M.Tryon) Lellinger,Amer. Fern J. 74: 57. 1984,CYATHEACEAE,119
+Cyathea speciosa,Humb. & Bonpl. ex Willd.,Sp. Pl. 5: 490. 1810,CYATHEACEAE,119
+Cyathea squamata,(Klotzsch) Domin,Acta Bot. Bohem. 9: 160. 1930,CYATHEACEAE,119
+Cyathea steyermarkii,R.M.Tryon,Rhodora 74: 449. 1972,CYATHEACEAE,119
+Cyathea surinamensis,(Miq.) Domin,Pteridophyta 264. 1929,CYATHEACEAE,119
+Cyathea tenera,(Hook.) T.Moore,Ind. Fil. 274. 1861,CYATHEACEAE,119
+Cyathea thysanolepis,(Barrington) A.R.Sm.,Ann. Missouri Bot. Gard. 77: 250. 1990,CYATHEACEAE,119
+Cyathea trichiata,(Maxon) Domin,Acta Bot. Bohem. 9: 166. 1930,CYATHEACEAE,119
+Cyathea tryonorum,(Riba) Lellinger,Amer. Fern J. 77(3): 94. 1987,CYATHEACEAE,119
+Cyathea ulei,(H.Christ) Domin,Acta Bot. Bohem. 9: 168. 1930,CYATHEACEAE,119
+Cyathea venezuelensis,A.R.Sm. ex Lellinger,Amer. Fern J. 77(3): 94. 1987,CYATHEACEAE,119
+Cyathea villosa,Willd.,Sp. Pl. 5(1): 495. 1810,CYATHEACEAE,119
+Cyathea williamsii,(Maxon) Domin,Acta Bot. Bohem. 9: 171. 1930,CYATHEACEAE,119
+Cycas revoluta,Thunb.,Verh. Holl. Maatsch. Weetensch. Haarlem 20 (2): 424. 1782,CYCADACEAE,179
+Cycas rumphii,Miq.,Bull. Sci. Phys. Mat. Neerl. 1839,CYCADACEAE,179
+Cyclodium akawaiourum,A.R.Sm.,Amer. Fern J. 76(2): 71. 1986,DRYOPTERIDACEAE,125
+Cyclodium calophyllum,(C.V.Morton) A.R.Sm.,Amer. Fern J. 76(2): 73. 1986,DRYOPTERIDACEAE,125
+Cyclodium guianense,(Klotzsch) van der Werff ex L.D.Gómez,Phytologia 60(5): 371. 1986,DRYOPTERIDACEAE,125
+Cyclodium inerme,(Fée) A.R.Sm.,Amer. Fern J. 76(2): 82. 1986,DRYOPTERIDACEAE,125
+Cyclodium meniscioides,(Willd.) C.Presl,Tent. Pterid. 85. 1836,DRYOPTERIDACEAE,125
+Cyclodium meniscioides var. meniscioides,,,DRYOPTERIDACEAE,125
+Cyclodium varians,(Fée) A.R.Sm.,Amer. Fern J. 76(2): 94. 1986,DRYOPTERIDACEAE,125
+Cyclopeltis semicordata,(Sw.) J.Sm.,Bot. Mag. 72: Comp. 36. 1846,DRYOPTERIDACEAE,125
+Cystopteris fragilis,(L.) Bernh.,Neues J. Bot. 1(2): 27. 1805,DRYOPTERIDACEAE,125
+Danaea alata,Sm.,Mém. Acad. Roy. Sci. (Turin) 5: 420. 1793,MARATTIACEAE,152
+Danaea leprieurii,Kunze,Die Farrnkräuter 1: 137. 1843,MARATTIACEAE,152
+Danaea moritziana,C.Presl,"Gen. Fil., Suppl. Tent. Pterid. 35. 1846",MARATTIACEAE,152
+Danaea nodosa,(L.) Sm.,Mém. Acad. Roy. Sci. (Turin) 5: 420. 1793,MARATTIACEAE,152
+Danaea polymorpha,Lepr. ex Baker,Ann. Bot. 5: 116. 1891,MARATTIACEAE,152
+Danaea simplicifolia,Rudge,Pl. Guian. Rar. 1: 24. 1805,MARATTIACEAE,152
+Decussocarpus rospigliosii,(Pilg.) de Laub.,J. Arnold Arbor. 50(3): 347. 1969,PODOCARPACEAE,181
+Dennstaedtia bipinnata,(Cav.) Maxon,Proc. Biol. Soc. Wash. 51: 39. 1938,DENNSTAEDTIACEAE,121
+Dennstaedtia cicutaria,(Sw.) T.Moore,Index Fil. 97. 1857,DENNSTAEDTIACEAE,121
+Dennstaedtia dissecta,(Sw.) T.Moore,Index Fil. 305. 1861,DENNSTAEDTIACEAE,121
+Dennstaedtia globulifera,(Poir.) Hieron.,Bot. Jahrb. Syst. 34: 455. 1904,DENNSTAEDTIACEAE,121
+Dicksonia sellowiana,Hook.,Index Filic. 1: 67. 1844,DICKSONIACEAE,123
+Dicranoglossum desvauxii,(Klotzsch) Proctor,Rhodora 63: 35. 1961,POLYPODIACEAE,155
+Dicranoglossum furcatum,(L.) J.E.Sm.,Bot. Voy. Herald 232. 1854,POLYPODIACEAE,155
+Dicranopteris flexuosa,(Schrad.) Underw.,Bull. Torrey Bot. Club 34: 254. 1907,GLEICHENIACEAE,136
+Dicranopteris schomburgkiana,(J.W.Sturm) C.V.Morton,"Fieldiana, Bot. 28(1): 16. 1951",GLEICHENIACEAE,136
+Dicranopteris seminuda,(Klotzsch) Maxon,Proc. Biol. Soc. Wash. 46: 140. 1933,GLEICHENIACEAE,136
+Didymochlaena truncatula,(Sw.) J.Sm.,J. Bot. (Hooker) 4: 196. 1842,DRYOPTERIDACEAE,125
+Diplazium avitaguense,Hieron.,Hedwigia 47: 216. 1908,DRYOPTERIDACEAE,125
+Diplazium caracasanum,(Willd.) Kunze ex T.Moore,Index Filic. 324. 1861,DRYOPTERIDACEAE,125
+Diplazium celtidifolium,Kunze,Bot. Zeitung (Berlin) 3(17): 285. 1845,DRYOPTERIDACEAE,125
+Diplazium centripetale,(Baker) Maxon,Pteridophyt. Porto Rico 6: 441. 1926,DRYOPTERIDACEAE,125
+Diplazium cristatum,(Desr.) Alston,J. Bot. 74: 173. 1936,DRYOPTERIDACEAE,125
+Diplazium diplazioides,(Klotzsch & H.Karst. ex Klotzsch) Alston,J. Bot. 74(882): 174. 1936,DRYOPTERIDACEAE,125
+Diplazium expansum,Willd.,"Sp. Pl. ed. 4, 5: 354. 1810",DRYOPTERIDACEAE,125
+Diplazium grandifolium,(Sw.) Sw.,J. Bot. (Schrader) 1800,DRYOPTERIDACEAE,125
+Diplazium hians,Kunze ex Klotzsch,Linnaea 20: 361. 1847,DRYOPTERIDACEAE,125
+Diplazium lechleri,(Mett.) T.Moore,Index Filic. 141: 331. 1859,DRYOPTERIDACEAE,125
+Diplazium lindbergii,(Mett.) H.Christ in Pittier,Prim. Fl. Costaric. 3(1): 27. 1901,DRYOPTERIDACEAE,125
+Diplazium lonchophyllum,Kunze,Linnaea 13: 141. 1839,DRYOPTERIDACEAE,125
+Diplazium macrophyllum,Desv. in DC.,Mem. Soc. Linn. Paris 6: 280. 1827,DRYOPTERIDACEAE,125
+Diplazium moritzianum,Stolze,"Fieldiana, Bot. n.s., 27: 73. 1991",DRYOPTERIDACEAE,125
+Diplazium mutilum,Kunze,Flora 37. 1839,DRYOPTERIDACEAE,125
+Diplazium neglectum,(H.Karst.) C.Chr.,Index Filic. 236. 1905,DRYOPTERIDACEAE,125
+Diplazium ottonis,Klotzsch,Linnaea 20: 360. 1847,DRYOPTERIDACEAE,125
+Diplazium pedatum,Klotzsch,Linnaea 20: 360. 1847,DRYOPTERIDACEAE,125
+Diplazium plantaginifolium,(L.) Urb.,Symb. Antill. 4: 31. 1903,DRYOPTERIDACEAE,125
+Diplazium remotum,Fée,Crypt. Vasc. Bresil 1: 81. 1869,DRYOPTERIDACEAE,125
+Diplazium roemerianum,(Kunze) C.Presl,Tent. Pterid. 113. 1836,DRYOPTERIDACEAE,125
+Diplazium roemerianum var. roemerianum,,,DRYOPTERIDACEAE,125
+Diplazium roraimense,Cremers & K.U.Kramer in Görts,"Fl. Guianas, Series B, fasc. 6, 31. 1993",DRYOPTERIDACEAE,125
+Diplazium striatum,(L.) C.Presl,Tent. Pterid.: 114. 1836,DRYOPTERIDACEAE,125
+Diplazium tabalosense,Hieron.,Hedwigia 47: 214. 1908,DRYOPTERIDACEAE,125
+Diplazium wilsonii,(Baker) Diels in Engl. & Prantl,"Nat. Pflanzenfam. I, 4: 228. 1899",DRYOPTERIDACEAE,125
+Diplopterygium bancroftii,(Hook.) A.R.Sm.,Amer. Fern J. 70(1): 26. 1980,GLEICHENIACEAE,136
+Doryopteris concolor,(Langsd. & Fisch.) Kuhn in Decken,Reisen in Ost-Afrika 3(3): 19. 1879,PTERIDACEAE,161
+Doryopteris concolor var. concolor,,,PTERIDACEAE,161
+Doryopteris conformis,K.U.Kramer & R.M.Tryon,Ann. Missouri Bot. Gard. 42: 213. 1955,PTERIDACEAE,161
+Doryopteris cyclophylla,A.R.Sm.,Ann. Missouri Bot. Gard. 77: 262. 1900,PTERIDACEAE,161
+Doryopteris davidsei,A.R.Sm.,Ann. Missouri Bot. Gard. 77: 262. 1990,PTERIDACEAE,161
+Doryopteris lomariacea,Kunze ex Klotzsch,Linnaea 20: 343. 1847,PTERIDACEAE,161
+Doryopteris pedata,(L.) Fée,"Mém. Foug., Gen. Filic. 5: 133. 1852",PTERIDACEAE,161
+Doryopteris pedata var. multipartita,(Fée) R.M.Tryon,Contr. Gray Herb. 143: 38. 1942,PTERIDACEAE,161
+Doryopteris pedata var. palmata,(Willd.) Hicken,Revista Mus. La Plata 15: 253. 1908,PTERIDACEAE,161
+Doryopteris pedata var. pedata,,,PTERIDACEAE,161
+Doryopteris rediviva,Fée,Crypt. Vasc. Brésil 2: 30. 1872,PTERIDACEAE,161
+Doryopteris rufa,Brade,Bol. Mus. Nac. Rio de Janeiro 5: 94. 1929,PTERIDACEAE,162
+Doryopteris sagittifolia,(Raddi) J.Sm.,J. Bot. (Hooker) 4: 163. 1841,PTERIDACEAE,162
+Dryopteris patula,(Sw.) Underw.,Native Ferns (ed. 4) 117. 1893,DRYOPTERIDACEAE,125
+Dryopteris wallichiana,(Spreng.) Hyl.,Bot. Not. Suppl. 1953,DRYOPTERIDACEAE,126
+Elaphoglossum acrocarpum,(Mart.) T.Moore,Index Filic. 4. 1857,DRYOPTERIDACEAE,126
+Elaphoglossum affine,(M.Martens & Galeotti) T.Moore,Index Filic. 4. 1857,DRYOPTERIDACEAE,126
+Elaphoglossum albescens,(Sodiro) H.Christ,Neue Denkschr. Allg. Schweiz. Ges. Gesammten Naturwiss. 36(1): 123. 1899,DRYOPTERIDACEAE,126
+Elaphoglossum ambiguum,(Mett. ex H.Christ) Alston,J. Wash. Acad. Sci. 48: 234. 1958,DRYOPTERIDACEAE,126
+Elaphoglossum anceps,Mickel,Brittonia 39(3): 313. 1987,DRYOPTERIDACEAE,126
+Elaphoglossum andicola,(Fée) T.Moore,Index Filic. 5. 1857,DRYOPTERIDACEAE,126
+Elaphoglossum antioquianum,Hieron.,Bot. Jahrb. Syst. 34: 543. 1904,DRYOPTERIDACEAE,126
+Elaphoglossum appressum,Mickel,Brittonia 39(3): 314. 1987,DRYOPTERIDACEAE,126
+Elaphoglossum atrorubens,Mickel,Brittonia 39(3): 314. 1987,DRYOPTERIDACEAE,126
+Elaphoglossum atrosquamatum,Mickel,Brittonia 39(3): 315. 1987,DRYOPTERIDACEAE,126
+Elaphoglossum auricomum,(Kunze) T.Moore,Index Filic. 7. 1857,DRYOPTERIDACEAE,126
+Elaphoglossum bellermannianum,(Klotzsch) T.Moore,Index Filic. 7. 1857,DRYOPTERIDACEAE,126
+Elaphoglossum boryanum,(Feé) T.Moore,Index Filic. 7. 1857,DRYOPTERIDACEAE,126
+Elaphoglossum boryanum var. eutecnum,Mickel,Brittonia 37(3): 266. 1985,DRYOPTERIDACEAE,126
+Elaphoglossum brachyneuron,(Fée) J.Sm.,Cult. Ferns 26. 1857,DRYOPTERIDACEAE,126
+Elaphoglossum burchellii,(Baker) C.Chr.,Index Filic. 304. 1906,DRYOPTERIDACEAE,126
+Elaphoglossum chrysopogon,Mickel,Brittonia 39(3): 316. 1987,DRYOPTERIDACEAE,126
+Elaphoglossum crinitum,(L.) H.Christ,Neue Denkschr. Allg. Schweiz. Ges. Gesammten Naturw. 36(1): 102. 1899,DRYOPTERIDACEAE,126
+Elaphoglossum crispatum,Mickel,Brittonia 39(3): 316. 1987,DRYOPTERIDACEAE,126
+Elaphoglossum crispatum var. beitelii,Mickel,Brittonia 39(3): 316. 1987,DRYOPTERIDACEAE,126
+Elaphoglossum crispatum var. crispatum,,,DRYOPTERIDACEAE,126
+Elaphoglossum cuspidatum,(Willd.) T.Moore,Index Filic. 16. 1857,DRYOPTERIDACEAE,126
+Elaphoglossum decoratum,(Kunze) T.Moore,Index Filic. 8. 1857,DRYOPTERIDACEAE,126
+Elaphoglossum delicatulum,Mickel,Brittonia 39(3): 317. 1987,DRYOPTERIDACEAE,126
+Elaphoglossum deorsum,(H.Karst.) Vareschi,Fl. Venezuela 1(2): 799. 1969,DRYOPTERIDACEAE,126
+Elaphoglossum discolor,(Kuhn) C.Chr.,Index Filic. 306. 1905,DRYOPTERIDACEAE,126
+Elaphoglossum dissimile,(Kunze) T.Moore,Index Filic. 8. 1857,DRYOPTERIDACEAE,126
+Elaphoglossum doanense,L.D.Gómez,Revista Biol. Trop. 20(2): 181. 1972,DRYOPTERIDACEAE,126
+Elaphoglossum dolichopus,Mickel,Brittonia 39(3): 317. 1987,DRYOPTERIDACEAE,126
+Elaphoglossum dombeyanum,(Fée) Hieron.,Gard. Mag. Bot. 3: 95. 1851,DRYOPTERIDACEAE,126
+Elaphoglossum drewianum,Mickel,Brittonia 39(3): 318. 1987,DRYOPTERIDACEAE,126
+Elaphoglossum engelii,(H.Karst.) H.Christ,Neue Denkschr. Allg. Schweiz. Ges. Gesammten Naturwiss. 36(1): 81. 1899,DRYOPTERIDACEAE,126
+Elaphoglossum erinaceum,(Fée) T.Moore,Index Filic. 9. 1857,DRYOPTERIDACEAE,126
+Elaphoglossum eriopus,Mickel,Brittonia 39(3): 318. 1987,DRYOPTERIDACEAE,126
+Elaphoglossum eximium,(Mett.) H.Christ,Neue Denkschr. Allg. Schweiz. Ges. Gesammten Naturwiss. 36(1): 107. 1899,DRYOPTERIDACEAE,126
+Elaphoglossum flaccidum,(Fée) T.Moore,Index Filic. 356. 1862,DRYOPTERIDACEAE,126
+Elaphoglossum foldatsii,Vareschi,Acta Bot. Venez. 1(2): 110. 1966,DRYOPTERIDACEAE,126
+Elaphoglossum glabellum,J.Sm.,London J. Bot. 1: 197. 1842,DRYOPTERIDACEAE,126
+Elaphoglossum grallator,Mickel,Brittonia 39(3): 319. 1987,DRYOPTERIDACEAE,127
+Elaphoglossum hayesii,(Mett. ex Kuhn) Maxon,Proc. Biol. Soc. Wash. 46: 105. 1933,DRYOPTERIDACEAE,127
+Elaphoglossum herminieri,(Bory & Fée ex Fée) T.Moore,Index Filic. 16. 1857,DRYOPTERIDACEAE,127
+Elaphoglossum heteroglossum,Mickel,Ann. Missouri Bot. Gard. 78(1): 260. 1991,DRYOPTERIDACEAE,127
+Elaphoglossum heteromorphum,(Klotzsch) T.Moore,Index Filic. 10. 1857,DRYOPTERIDACEAE,127
+Elaphoglossum hieracioides,Mickel,Brittonia 39(3): 320. 1987,DRYOPTERIDACEAE,127
+Elaphoglossum hoffmannii,(Mett. ex Kuhn) H.Christ,Neue Denkschr. Allg. Schweiz. Ges. Gesammten Naturwiss. 36: 36. 1899,DRYOPTERIDACEAE,127
+Elaphoglossum horridulum,(Kaulf.) J.Sm. in Seem.,Bot. Voy. Herald 232. 1854,DRYOPTERIDACEAE,127
+Elaphoglossum huacsaro,(Ruiz) H.Christ,Neue Denkschr. Allg. Schweiz. Ges. Gesammten Naturwiss. 36(1): 96. 1899,DRYOPTERIDACEAE,127
+Elaphoglossum inaequalifolium,(Jenman) C.Chr.,Index Filic. 309. 1905,DRYOPTERIDACEAE,127
+Elaphoglossum incubus,Mickel,Brittonia 39(3): 320. 1987,DRYOPTERIDACEAE,127
+Elaphoglossum laminarioides,(Bory ex Fée) T.Moore,Index Filic. 10. 1857,DRYOPTERIDACEAE,127
+Elaphoglossum langsdorffii,(Hook. & Grev.) T.Moore,Index Filic. 11. 1857,DRYOPTERIDACEAE,127
+Elaphoglossum latebricolum,Vareschi,Acta Bot. Venez. 1: 2. 1966,DRYOPTERIDACEAE,127
+Elaphoglossum lepidotum,(Willd.) H.Christ,Cult. Ferns 26. 1857,DRYOPTERIDACEAE,127
+Elaphoglossum leptophlebium,(Baker) C.Chr.,Index Filic. 309. 1905,DRYOPTERIDACEAE,127
+Elaphoglossum lindenii,(Bory ex Fée) T.Moore,Index Filic. 360. 1862,DRYOPTERIDACEAE,127
+Elaphoglossum lingua,(Raddi) Brack.,U. S. Expl. Exped. Filic. 16: 74. 1854,DRYOPTERIDACEAE,127
+Elaphoglossum lloense,(Hook.) T.Moore,Index Filic. 11. 1857,DRYOPTERIDACEAE,127
+Elaphoglossum longicaudatum,Mickel,Ann. Missouri Bot. Gard. 77: 594. 1990,DRYOPTERIDACEAE,127
+Elaphoglossum longifolium,(Jacq.) J.Sm.,Bot. Mag. 72 (Comp.): 17. 1846,DRYOPTERIDACEAE,127
+Elaphoglossum luridum,(Fée) H.Christ,Neue Denkschr. Allg. Schweiz. Ges. Gesammten Naturwiss. 36: 33. 1899,DRYOPTERIDACEAE,127
+Elaphoglossum luteynii,Mickel,Brittonia 39(3): 321. 1987,DRYOPTERIDACEAE,127
+Elaphoglossum macrophyllum,(Mett. ex Kuhn) H.Christ,"Bull. Herb. Boissier, sér. 2, 5: 10. 1905",DRYOPTERIDACEAE,127
+Elaphoglossum maguirei,Mickel,Brittonia 39(3): 321. 1987,DRYOPTERIDACEAE,127
+Elaphoglossum mathewsii,(Fée) T.Moore,Index Filic. 12. 1857,DRYOPTERIDACEAE,127
+Elaphoglossum melancholicum,Vareschi,Acta Bot. Venez. 1: 109. 1966,DRYOPTERIDACEAE,127
+Elaphoglossum meridense,(Klotzsch) T.Moore,Index Filic. 12. 1857,DRYOPTERIDACEAE,127
+Elaphoglossum minutum,(Pohl ex Fée) T.Moore,Index Filic. 12. 1857,DRYOPTERIDACEAE,127
+Elaphoglossum moritzianum,(Klotzsch) T.Moore,Index Filic. 12. 1857,DRYOPTERIDACEAE,127
+Elaphoglossum muscosum,(Sw.) T.Moore,Index Filic. 12. 1857,DRYOPTERIDACEAE,127
+Elaphoglossum nanoglossum,Mickel,Brittonia 37(3): 273. 1985,DRYOPTERIDACEAE,127
+Elaphoglossum nigrescens,(Hook.) T.Moore ex Diels in Engl. & Prantl,"Nat. Pflanzenfam. I, 4: 332. 1899",DRYOPTERIDACEAE,127
+Elaphoglossum nigrocostatum,Mickel,Brittonia 39(3): 322. 1987,DRYOPTERIDACEAE,127
+Elaphoglossum nivosum,(Kunze) Mickel,"Fieldiana, Bot. 27: 148. 1991",DRYOPTERIDACEAE,127
+Elaphoglossum obovatum,Mickel,Brittonia 39(3): 322. 1987,DRYOPTERIDACEAE,127
+Elaphoglossum orbignyanum,(Fée) T.Moore,Index Filic. 16. 1857,DRYOPTERIDACEAE,127
+Elaphoglossum ornatum,(Mett.) H.Christ,Neue Denkschr. Allg. Schweiz. Ges. Gesammten Naturwiss. 36: 38. 1899,DRYOPTERIDACEAE,127
+Elaphoglossum ornithoglossum,Mickel,Brittonia 39(3): 323. 1987,DRYOPTERIDACEAE,128
+Elaphoglossum ortegae,Mickel,Brittonia 39(3): 323. 1987,DRYOPTERIDACEAE,128
+Elaphoglossum ovatum,(Hook. & Grev.) T.Moore,Index Filic. 16. 1857,DRYOPTERIDACEAE,128
+Elaphoglossum pala,André ex H.Christ,Neue Denkschr. Allg. Schweiz. Ges. Gesammten Naturwiss. 36: 55. 1899,DRYOPTERIDACEAE,128
+Elaphoglossum paleaceum,(Hook. & Grev.) Sledge,"Bull. Brit. Mus. (Nat. Hist.), Bot. 4: 95. 1967",DRYOPTERIDACEAE,128
+Elaphoglossum papillosum,(Baker) H.Christ,Neue Denkschr. Allg. Schweiz. Ges. Gesammten Naturwiss. 36: 130. 1899,DRYOPTERIDACEAE,128
+Elaphoglossum parvulum,Mickel,Ann. Missouri Bot. Gard. 77: 594. 1990,DRYOPTERIDACEAE,128
+Elaphoglossum peltatum,(Sw.) Urb.,Symb. Antill. 4: 60. 1903,DRYOPTERIDACEAE,128
+Elaphoglossum piloselloides,(C.Presl) T.Moore,Index Filic. 13. 1857,DRYOPTERIDACEAE,128
+Elaphoglossum pilosius,Mickel,Brittonia 39(3): 324. 1987,DRYOPTERIDACEAE,128
+Elaphoglossum plicatum,(Cav.) C.Chr.,Index Filic. 313. 1905,DRYOPTERIDACEAE,128
+Elaphoglossum plumosum,(Fée) T.Moore,Index Filic. 364. 1862,DRYOPTERIDACEAE,128
+Elaphoglossum polyblepharum,Mickel,Ann. Missouri Bot. Gard. 78(1): 259. 1991,DRYOPTERIDACEAE,128
+Elaphoglossum praetermissum,Mickel,Brittonia 39(3): 324. 1987,DRYOPTERIDACEAE,128
+Elaphoglossum productum,Rosenst.,Repert. Spec. Nov. Regni Veg. 6: 315. 1909,DRYOPTERIDACEAE,128
+Elaphoglossum pteropus,C.Chr.,Index Filic. 314. 1905,DRYOPTERIDACEAE,128
+Elaphoglossum pusillum,(Mett. ex Kuhn) C.Chr.,Index Filic. 314. 1905,DRYOPTERIDACEAE,128
+Elaphoglossum raywaense,(Jenman) Alston,"Bol. Soc. Brot., Ser. 2, 32: 24. 1958",DRYOPTERIDACEAE,128
+Elaphoglossum revolutum,(Liebm.) T.Moore,Index Filic. 365. 1862,DRYOPTERIDACEAE,128
+Elaphoglossum sellowianum,(Klotsch ex Kuhn) C.Chr.,Index Filic. 366. 1862,DRYOPTERIDACEAE,128
+Elaphoglossum sporadolepis,(Kunze ex Kuhn) T.Moore ex C.Chr.,Index Filic. 316. 1905,DRYOPTERIDACEAE,128
+Elaphoglossum squamipes,(Hook.) T.Moore,Index Filic. 15. 1857,DRYOPTERIDACEAE,128
+Elaphoglossum squarrosum,(Klotzsch) T.Moore,Index Filic. 15. 1857,DRYOPTERIDACEAE,128
+Elaphoglossum stenoglossum,Mickel,Brittonia 39(3): 325. 1987,DRYOPTERIDACEAE,128
+Elaphoglossum stergiosii,Mickel,Brittonia 39(3): 325. 1987,DRYOPTERIDACEAE,128
+Elaphoglossum steyermarkii,Mickel,Brittonia 39(3): 326. 1987,DRYOPTERIDACEAE,128
+Elaphoglossum styriacum,Mickel,Brittonia 39(3): 326. 1987,DRYOPTERIDACEAE,128
+Elaphoglossum succubus,Mickel,Brittonia 39(3): 327. 1987,DRYOPTERIDACEAE,128
+Elaphoglossum tachirense,Mickel,Brittonia 39(3): 327. 1987,DRYOPTERIDACEAE,128
+Elaphoglossum tambillense,(Hook.) T.Moore,Index Filic. 15. 1857,DRYOPTERIDACEAE,128
+Elaphoglossum tantalinum,Mickel,Brittonia 39(3): 328. 1987,DRYOPTERIDACEAE,128
+Elaphoglossum tectum,(Humb. & Bonpl. ex Willd.) T.Moore,Index Filic. 15. 1857,DRYOPTERIDACEAE,128
+Elaphoglossum tenuiculum,(Fée) T.Moore,Neue Denkschr. Allg. Schweiz. Ges. Gesammten Naturwiss. 93. 1899,DRYOPTERIDACEAE,128
+Elaphoglossum tovarense,(Mett. ex Kuhn) T.Moore,Index Filic. 317. 1905,DRYOPTERIDACEAE,128
+Elaphoglossum urophyllum,Mickel,Brittonia 39(3): 325. 1987,DRYOPTERIDACEAE,128
+Elaphoglossum vanderwerffii,Mickel,Brittonia 39(3): 329. 1987,DRYOPTERIDACEAE,128
+Elaphoglossum vareschianum,Mickel,Brittonia 39(3): 329. 1987,DRYOPTERIDACEAE,128
+Elaphoglossum variolatum,Mickel,Brittonia 39(3): 330. 1987,DRYOPTERIDACEAE,128
+Elaphoglossum wurdackii,Vareschi,Acta Bot. Venez. 1: 107. 1966,DRYOPTERIDACEAE,128
+Elaphoglossum zettleri,Vareschi,Acta Bot. Venez 1(2): 104. 1966,DRYOPTERIDACEAE,128
+Elaphoglossum zosteriformis,Mickel,Ann. Missouri Bot. Gard. 78(1): 261. 1991,DRYOPTERIDACEAE,128
+Enterosora campbellii,Baker in Thurn,Timehri 5: 218. 1886,GRAMMITIDACEAE,138
+Enterosora campbellii subsp. campbellii,,,GRAMMITIDACEAE,138
+Enterosora parietina,(Klotzsch) L.E.Bishop,Syst. Bot. 17(3): 357. 1992,GRAMMITIDACEAE,138
+Enterosora trifurcata,(L.) L.E.Bishop,Syst. Bot. 17(3): 353. 1992,GRAMMITIDACEAE,138
+Ephedra americana,Humb. & Bonpl. ex Willd.,Sp. Pl. 4(2): 860. 1806,EPHEDRACEAE,179
+Equisetum bogotense,Kunth in Humb.,"Bonpl. ex Kunth, Nov. Gen. Sp. 1: 42. 1815",EQUISETACEAE,136
+Equisetum giganteum,L.,"Syst. Nat. ed. 10, 2: 1318. 1759",EQUISETACEAE,136
+Equisetum myriochaetum,Schltdl. & Cham.,Linnaea 5: 623. 1830,EQUISETACEAE,136
+Equisetum × schaffneri,J.Milde,Verh. K.K. Zool.-Bot. Ges. Wien 11: 345. 1861,EQUISETACEAE,136
+Eriosorus flexuosus,(Kunth) Copel.,Gen. Fil. (Ann. Cryptog. Phytopathol. 5) 58. 1947,PTERIDACEAE,162
+Eriosorus flexuosus var. flexuosus,,,PTERIDACEAE,162
+Eriosorus hirtus,(Kunth) Copel.,Gen. Fil. (Ann. Cryptog. Phytopathol. 5) 58. 1947,PTERIDACEAE,162
+Eriosorus hirtus var. hirtus,,,PTERIDACEAE,162
+Eriosorus hispidulus,(Kunze) Vareschi in Lasser,Fl. Venezuela 1: 640. 1968,PTERIDACEAE,162
+Eriosorus hispidulus var. hispidulus,,,PTERIDACEAE,162
+Eriosorus paucifolius,(A.C.Sm.) Vareschi in Lasser,Fl. Venezuela 1: 641. 1968,PTERIDACEAE,162
+Eriosorus rufescens,(Fée) A.F.Tryon,Rhodora 65: 56. 1963,PTERIDACEAE,162
+Eriosorus x lasseri,Vareschi,Acta Bot. Venez. 1: 94. 1966,PTERIDACEAE,162
+Gleichenella pectinata,(Willd.) Ching,Sunyatsenia 5(4): 276. 1940,GLEICHENIACEAE,136
+Gnetum camporum,(Markgr.) D.W.Stev. & T.Zanoni in Görts,Fl. Guianas Ser. A. Phanerogams 9: 14. 1991,GNETACEAE,180
+Gnetum leyboldii,Tul.,"Ann. Sci. Nat., Bot. Sér. 4, 10: 117. 1858",GNETACEAE,180
+Gnetum nodiflorum,Brongn.,Voy. Monde (Phan.) 1: 12. 1829,GNETACEAE,180
+Gnetum paniculatum,Spruce ex Benth.,Hooker's J. Bot. Kew Gard. Misc. 8: 357. 1856,GNETACEAE,180
+Gnetum schwackeanum,Taub. ex Markgr.,Bull. Jard. Bot. Buitenzorg Ser. 10: 450. 1930,GNETACEAE,180
+Gnetum urens,(Aubl.) Blume,Tijdschr. Natuurk. Gesch. Physiol. 1: 155. 1834,GNETACEAE,180
+Gnetum venosum,Spruce ex Benth.,Hooker's J. Bot. Kew Gard. Misc. 8: 358. 1856,GNETACEAE,180
+Grammitis blanchetii,(C.Chr.) A.R.Sm.,Ann. Missouri Bot. Gard. 77: 257. 1990,GRAMMITIDACEAE,138
+Grammitis bryophila,(Maxon) F.Seym.,Phytologia 31(2): 172. 1975,GRAMMITIDACEAE,138
+Grammitis gameriana,(Vareschi) Duek & Lellinger,Amer. Fern J. 68: 120. 1978,GRAMMITIDACEAE,138
+Grammitis leptopoda,(C.H.Wright) Copel.,Philipp. J. Sci. 80: 255. 1952,GRAMMITIDACEAE,138
+Grammitis paramicola,L.E.Bishop,Amer. Fern J. 67(4): 105. 1977,GRAMMITIDACEAE,138
+Grammitis peritimundi,L.E.Bishop & A.R.Sm.,Ann. Missouri Bot. Gard. 77: 258. 1990,GRAMMITIDACEAE,138
+Grammitis pumila,(Massee ex C.Chr.) Stolze,"Fieldiana, Bot. 32: 82. 1993",GRAMMITIDACEAE,138
+Grammitis scabra,(Klotzsch) C.V.Morton,Phytologia 22: 80. 1971,GRAMMITIDACEAE,138
+Grammitis tegetiformis,L.E.Bishop,Amer. Fern J. 67(4): 105. 1977,GRAMMITIDACEAE,138
+Hecistopteris pumila,(Spreng.) J.Sm.,London J. Bot. 1: 193. 1842,VITTARIACEAE,174
+Hemidictyum marginatum,(L.) C.Presl,Tent. Pterid. 111. 1836,DRYOPTERIDACEAE,129
+Hemionitis palmata,L.,Sp. Pl. 2: 1077. 1753,PTERIDACEAE,162
+Hemionitis rufa,(L.) Sw.,J. Bot. (Schrader) 1800,PTERIDACEAE,162
+Histiopteris incisa,(Thunb.) J.Sm.,Hist. Fil. 295. 1875,DENNSTAEDTIACEAE,121
+Huperzia acerosa,(Sw.) Holub,Folia Geobot. Phytotax. 20(1): 70. 1985,LYCOPODIACEAE,148
+Huperzia acifolia,(Rolleri) Rolleri & Deferrari,"Notas Mus. La Plata, Bot. 21 (100): 155. 1988",LYCOPODIACEAE,148
+Huperzia amentacea,(B.Øllg.) Holub,Folia Geobot. Phytotax. 20: 70. 1985,LYCOPODIACEAE,148
+Huperzia aqualupiana,(Spring) Rothm.,Feddes Repert. Spec. Nov. Regni Veg. 54: 62. 1944,LYCOPODIACEAE,149
+Huperzia beitelii,B.Øllg.,Amer. Fern J. 79: 151. 1989,LYCOPODIACEAE,149
+Huperzia capellae,(Herter) Holub,Folia Geobot. Phytotax. 20: 71. 1985,LYCOPODIACEAE,149
+Huperzia capillaris,(Sodiro) Holub,Folia Geobot. Phytotax. 20: 71. 1985,LYCOPODIACEAE,149
+Huperzia crassa,(Humb. & Bonpl. ex Willd.) Rothm.,Repert. Spec. Nov. Regni Veg. 54: 60. 1944,LYCOPODIACEAE,149
+Huperzia cruenta,(Spring) Rothm.,Feddes Repert. 54: 59. 1944,LYCOPODIACEAE,149
+Huperzia cuneifolia,(Hieron.) Holub,Folia Geobot. Phytotax. 20: 72. 1985,LYCOPODIACEAE,149
+Huperzia dichotoma,(Jacq.) Trevis.,Atti Soc. Ital. Sci. Nat. 17: 248. 1874,LYCOPODIACEAE,149
+Huperzia eversa,(Poir.) B.Øllg.,Fl. Ecuador 33: 28. 1988,LYCOPODIACEAE,149
+Huperzia filiformis,(Sw.) Holub,Folia Geobot. Phytotax. 20: 72. 1985,LYCOPODIACEAE,149
+Huperzia firma,(Mett.) Holub,Folia Geobot. Phytotax. 20: 72. 1985,LYCOPODIACEAE,149
+Huperzia funiformis,(Cham. ex Spring) Trevis.,Atti Soc. Ital. Sci. Nat. 17: 248. 1874,LYCOPODIACEAE,149
+Huperzia hartwegiana,(Spring) Trevis.,Atti Soc. Ital. Sci. Nat. 17: 248. 1874,LYCOPODIACEAE,149
+Huperzia hippuridea,(H.Christ) Holub,Folia Geobot. Phytotax. 20: 73. 1985,LYCOPODIACEAE,149
+Huperzia homocarpa,(Herter) Holub,Folia Geobot. Phytotax. 20: 73. 1985,LYCOPODIACEAE,149
+Huperzia huberi,B.Øllg.,Amer. Fern J. 79: 153. 1989,LYCOPODIACEAE,149
+Huperzia intermedia,Trevis.,Atti Soc. Ital. Sci. Nat. 17: 248. 1874,LYCOPODIACEAE,149
+Huperzia killipii,(Herter) B.Øllg.,Opera Bot. 92: 169. 1987,LYCOPODIACEAE,149
+Huperzia linifolia,(L.) Trevis.,Atti Soc. Ital. Sci. Nat. 17: 248. 1874,LYCOPODIACEAE,149
+Huperzia linifolia var. jenmanii,(Underw. & F.E.Lloyd) B.Øllg. & P.G.Windisch,Bradea 5: 13. 1987,LYCOPODIACEAE,149
+Huperzia linifolia var. linifolia,,,LYCOPODIACEAE,149
+Huperzia linifolia var. tenuifolia,(Nessel) B.Øllg. in Harling & Andersson,Fl. Ecuador 33: 90. 1988,LYCOPODIACEAE,149
+Huperzia mollicoma,(Spring) Holub,Folia Geobot. Phytotax. 20: 75. 1985,LYCOPODIACEAE,149
+Huperzia molongensis,(Herter) Holub,Folia Geobot. Phytotax. 20: 75. 1985,LYCOPODIACEAE,149
+Huperzia myrsinites,(Lam.) Trevis.,Atti Soc. Ital. Sci. Nat. 17: 249. 1874,LYCOPODIACEAE,149
+Huperzia myrtuosa,(Spring) Trevis.,Atti Soc. Ital. Sci. Nat. 17: 248. 1874,LYCOPODIACEAE,149
+Huperzia ocanana,(Herter) Holub,Folia Geobot. Phytotax. 20: 75. 1985,LYCOPODIACEAE,149
+Huperzia pithyoides,(Schltdl. & Cham.) Holub,Folia Geobot. Phytotax. 20: 76. 1985,LYCOPODIACEAE,149
+Huperzia recurvifolia,Rolleri,"Notas Mus. La Plata, Bot. 21 (103): 210. 1989",LYCOPODIACEAE,149
+Huperzia reflexa,(Lam.) Trevis.,Atti Soc. Ital. Sci. Nat. 17: 248. 1874,LYCOPODIACEAE,149
+Huperzia reflexa var. reflexa,,,LYCOPODIACEAE,149
+Huperzia riobambensis,(Nessel) B.Øllg,Opera Bot. 92: 169. 1987,LYCOPODIACEAE,149
+Huperzia robusta,(Klotzsch) Holub,Folia Geobot. Phytotax. 20: 76. 1985,LYCOPODIACEAE,149
+Huperzia rufescens,(Hook.) Trevis.,Atti Soc. Ital. Sci. Nat. 17: 249. 1874,LYCOPODIACEAE,149
+Huperzia taxifolia,(Sw.) Trevis.,Atti Soc. Ital. Sci. Nat. 17: 248. 1874,LYCOPODIACEAE,149
+Huperzia tenuis,(Humb. & Bonpl. ex Willd.) Trevis.,Atti Soc. Ital. Sci. Nat. 17: 248. 1874,LYCOPODIACEAE,149
+Huperzia venezuelanica,(Herter) Holub,Folia Geobot. Phytotax. 20: 77. 1985,LYCOPODIACEAE,149
+Huperzia wilsonii,(Underw. & F.E.Lloyd) B.Øllg.,Opera Bot. 92: 170. 1987,LYCOPODIACEAE,150
+Hymenophyllopsis asplenioides,A.C.Sm.,Bull. Torrey Bot. Club 58: 302. 1931,HYMENOPHYLLOPSIDACEAE,147
+Hymenophyllopsis ctenitoides,Lellinger,Mem. New York Bot. Gard. 38: 3. 1984,HYMENOPHYLLOPSIDACEAE,147
+Hymenophyllopsis dejecta,(Baker) K.I.Goebel,Flora 124: 3. 1929,HYMENOPHYLLOPSIDACEAE,147
+Hymenophyllopsis hymenophylloides,L.D.Gómez,Revista Biol. Trop. 21: 103. 1973,HYMENOPHYLLOPSIDACEAE,147
+Hymenophyllopsis incognita,Lellinger,Mem. New York Bot. Gard. 38: 6. 1984,HYMENOPHYLLOPSIDACEAE,147
+Hymenophyllopsis steyermarkii,Vareschi,Acta Bot. Venez. 1: 89. 1966,HYMENOPHYLLOPSIDACEAE,147
+Hymenophyllopsis superba,Lellinger,Mem. New York Bot. Gard. 38: 3. 1984,HYMENOPHYLLOPSIDACEAE,147
+Hymenophyllopsis universitatis,Vareschi,Acta Biol. Venez. 2: 156. 1958,HYMENOPHYLLOPSIDACEAE,147
+Hymenophyllum angustum,Bosch,Ned. Kruidk. Arch. 5(3): 183. 1863,HYMENOPHYLLACEAE,142
+Hymenophyllum antillense,Jenman,Bull. Dept. Agric. Jamaica 18: 6. 1890,HYMENOPHYLLACEAE,142
+Hymenophyllum apiculatum,Mett. ex Kuhn,Linnaea 35: 391. 1868,HYMENOPHYLLACEAE,142
+Hymenophyllum asplenioides,(Sw.) Sw.,J. Bot. (Schrader) 1800,HYMENOPHYLLACEAE,142
+Hymenophyllum axillare,Sw.,J. Bot. (Schrader) 1800,HYMENOPHYLLACEAE,142
+Hymenophyllum brevifrons,Kunze,Bot. Zeitung (Berlin) 5: 185. 1847,HYMENOPHYLLACEAE,142
+Hymenophyllum crispum,Kunth in Humb.,"Bonpl. & Kunth, Nov. Gen. Sp. (quarto ed.) 1: 26. 1815",HYMENOPHYLLACEAE,142
+Hymenophyllum dependens,C.V.Morton,Contr. U. S. Natl. Herb. 29(3): 179. 1947,HYMENOPHYLLACEAE,142
+Hymenophyllum elegans,Spreng.,"Syst. Veg. ed. 16, 4(1): 133. 1827",HYMENOPHYLLACEAE,142
+Hymenophyllum fendlerianum,J.W.Sturm in Mart.,Fl. Bras. 1(2): 291. 1859,HYMENOPHYLLACEAE,142
+Hymenophyllum ferax,Bosch,Ned. Kruidk. Arch. 4: 392. 1859,HYMENOPHYLLACEAE,142
+Hymenophyllum fragile,(Hedw.) C.V.Morton,Contr. U. S. Natl. Herb. 29(3): 172. 1947,HYMENOPHYLLACEAE,142
+Hymenophyllum fucoides,(Sw.) Sw.,J. Bot. (Schrader) 1800,HYMENOPHYLLACEAE,142
+Hymenophyllum hirsutum,(L.) Sw.,J. Bot. (Schrader) 1800,HYMENOPHYLLACEAE,142
+Hymenophyllum interruptum,Kunze,Linnaea 9: 107. 1834,HYMENOPHYLLACEAE,142
+Hymenophyllum jamesonii,Hook.,Sp. Fil. 1: 96. 1844,HYMENOPHYLLACEAE,142
+Hymenophyllum karstenianum,J.W.Sturm,Bot. Zeitung (Berlin) 17: 298. 1859,HYMENOPHYLLACEAE,142
+Hymenophyllum lanatum,Fée,Hist. Foug. Antill. (Mém. Foug.) 11: 116. 1866,HYMENOPHYLLACEAE,142
+Hymenophyllum lehmannii,Hieron.,Bot. Jahrb. Syst. 34(4): 428. 1904,HYMENOPHYLLACEAE,142
+Hymenophyllum lindenii,Hook.,Sp. Fil. 1: 94. 1844,HYMENOPHYLLACEAE,142
+Hymenophyllum microcarpum,Desv.,Mém. Soc. Linn. Paris 6: 333. 1827,HYMENOPHYLLACEAE,142
+Hymenophyllum myriocarpum,Hook.,Sp. Fil. 1: 106. 1844,HYMENOPHYLLACEAE,142
+Hymenophyllum nanostellatum,Lellinger,Mem. New York Bot. Gard. 38: 20. 1984,HYMENOPHYLLACEAE,142
+Hymenophyllum plumieri,Hook. & Grev.,Icon. Filic. 2. 1831,HYMENOPHYLLACEAE,142
+Hymenophyllum polyanthos,(Sw.) Sw.,J. Bot. (Schrader) 1800,HYMENOPHYLLACEAE,142
+Hymenophyllum polyanthos var. protrusum,(Hook.) Farwell,Amer. Midl. Naturalist 12: 249. 1931,HYMENOPHYLLACEAE,142
+Hymenophyllum roraimense,C.V.Morton,Contr. U. S. Natl. Herb. 29(3): 152. 1947,HYMENOPHYLLACEAE,142
+Hymenophyllum sericeum,(Sw.) Sw.,J. Bot. (Schrader) 1800,HYMENOPHYLLACEAE,142
+Hymenophyllum sieberi,(C.Presl) Bosch,Ned. Kruidk. Arch. 4(4): 414. 1859,HYMENOPHYLLACEAE,142
+Hymenophyllum subrigidum,H.Christ,"Bull. Herb. Boissier, Ser. 2, 5: 260. 1905",HYMENOPHYLLACEAE,142
+Hymenophyllum tegularis,(Desv.) Proctor & Lourteig,Bradea 5(40): 385. 1990,HYMENOPHYLLACEAE,143
+Hymenophyllum tomentosum,Kunze,Linnaea 9: 107. 1834,HYMENOPHYLLACEAE,143
+Hymenophyllum tomentosum var. tomentosum,,,HYMENOPHYLLACEAE,143
+Hymenophyllum trapezoidale,Liebm.,"Köngel. Danske Vidensk. Selsk. Skr., Naturvidensk. Math. Afd., ser. 5, 1: 293. 1849",HYMENOPHYLLACEAE,143
+Hymenophyllum trichomanoides,Bosch,Ned. Kruidk. Arch. 5(3): 158. 1863,HYMENOPHYLLACEAE,143
+Hymenophyllum trichophyllum,Kunth in Humb.,"Bonpl. & Kunth, Nov. Gen. Sp. (quarto ed.) 1: 27. 1815",HYMENOPHYLLACEAE,143
+Hymenophyllum tunbrigense,(L.) Sm.,Mém. Acad. Roy. Sci. (Turin) 5(1790,HYMENOPHYLLACEAE,143
+Hymenophyllum undulatum,(Sw.) Sw.,J. Bot. (Schrader) 1800,HYMENOPHYLLACEAE,143
+Hymenophyllum valvatum,Hook. & Grev.,Icon. Filic. 2. 1831,HYMENOPHYLLACEAE,143
+Hypoderris brownii,J.Sm. in Hook.,Gen. Fil. (London) 1838,DRYOPTERIDACEAE,129
+Hypolepis bogotensis,H.Karst.,Fl. Columb. 2: 91. 1865,DENNSTAEDTIACEAE,121
+Hypolepis hostilis,(Kunze) C.Presl,Tent. Pterid. 162. 1836,DENNSTAEDTIACEAE,121
+Hypolepis melanochlaena,A.R.Sm.,"Proc. Calif. Acad. Sci., Ser. 4, 40(8): 221. 1975",DENNSTAEDTIACEAE,121
+Hypolepis nigrescens,Hook.,Sp. Fil. 2: 66. 1852,DENNSTAEDTIACEAE,121
+Hypolepis nuda,Mett. ex Kuhn,Linnaea 36: 105. 1869,DENNSTAEDTIACEAE,121
+Hypolepis parallelogramma,(Kunze) C.Presl,Tent. Pterid. 162. 1836,DENNSTAEDTIACEAE,121
+Hypolepis repens,(L.) C.Presl,Tent. Pterid. 162. 1836,DENNSTAEDTIACEAE,121
+Hypolepis stuebelii,Hieron.,Hedwigia 48: 230. 1909,DENNSTAEDTIACEAE,121
+Hypolepis viscosa,Mett.,"Ann. Sci. Nat., Bot. Sér. 5, 2: 238. 1864",DENNSTAEDTIACEAE,122
+Isoëtes andina,Spruce ex Hook.,Brit. Ferns ad t. 55. 1861,ISOETACEAE,148
+Isoëtes karstenii,A.Braun,Verh. Bot. Vereins Prov. Brandenberg 3/4: 332. 1862,ISOETACEAE,148
+Isoëtes karstenii var. karstenii,,,ISOETACEAE,148
+Isoëtes killipii,C.V.Morton,Amer. Fern J. 35: 49. 1945,ISOETACEAE,148
+Isoëtes palmeri,H.P.Fuchs,"Proc. Kon. Ned. Akad. Wetensch., C. 84(2): 168. 1981",ISOETACEAE,148
+Isoëtes precocia,R.L.Small & Hickey,Amer. Fern J. 91(2): 61. 2001,ISOETACEAE,148
+Isoëtes triangula,U.Weber,Hedwigia 63: 253. 1922,ISOETACEAE,148
+Isoëtes vermiculata,Hickey,Ann. Missouri Bot. Gard. 76: 1160. 1989,ISOETACEAE,148
+Jamesonia auriculata,A.F.Tryon,Contr. Gray Herb. 191: 143. 1962,PTERIDACEAE,162
+Jamesonia bogotensis,H.Karst.,Fl. Columb. 2: 29. 1862,PTERIDACEAE,162
+Jamesonia canescens,Kunze,Farrnkrauter 1: 95. 1846,PTERIDACEAE,162
+Jamesonia cuatrecasasii,A.F.Tryon,Contr. Gray Herb. 191: 150. 1962,PTERIDACEAE,162
+Jamesonia imbricata,(Sw.) Hook. & Grev.,Icon. Filic. 1 [addenda et corrigenda]: 2. 1831,PTERIDACEAE,162
+Jamesonia imbricata var. imbricata,,,PTERIDACEAE,162
+Jamesonia laxa,Mett.,Linnaea 36: 69. 1869,PTERIDACEAE,162
+Jamesonia pulchra,Hook. & Grev.,Icon. Fil. 2. 1830,PTERIDACEAE,162
+Lastreopsis amplissima,(C.Presl) Tindale,Victoria Naturalist 73: 185. 1957,DRYOPTERIDACEAE,129
+Lastreopsis effusa,(Sw.) Tindale,Victoria Naturalist 73: 184. 1957,DRYOPTERIDACEAE,129
+Lastreopsis effusa subsp. divergens,(Willd. ex Schkuhr) Tindale,Contr. New S. Wales Natl. Herb. 3(5): 299. 1965,DRYOPTERIDACEAE,129
+Lastreopsis exculta,(Mett.) Tindale,Victoria Naturalist 73: 185. 1957,DRYOPTERIDACEAE,129
+Lastreopsis exculta subsp. exculta,,,DRYOPTERIDACEAE,129
+Lastreopsis killipii,(C.Chr. & Maxon) Tindale,Victoria Naturalist 73: 185. 1957,DRYOPTERIDACEAE,129
+Lellingeria apiculata,(Kunze ex Klotzsch) A.R.Sm. & R.C.Moran,Amer. Fern J. 81(3): 83. 1991,GRAMMITIDACEAE,138
+Lellingeria laxifolia,A.R.Sm. & R.C.Moran,Amer. Fern J. 81(3): 81. 1991,GRAMMITIDACEAE,138
+Lellingeria limula,(H.Christ) A.R.Sm. & R.C.Moran,Amer. Fern J. 81(3): 84. 1991,GRAMMITIDACEAE,138
+Lellingeria major,(Copel.) A.R.Sm. & R.C.Moran,Amer. Fern J. 81(3): 84. 1991,GRAMMITIDACEAE,138
+Lellingeria melanotrichia,(Baker) A.R.Sm. & R.C.Moran,Amer. Fern J. 81(3): 85. 1991,GRAMMITIDACEAE,138
+Lellingeria myosuroides,(Sw.) A.R.Sm. & R.C.Moran,Amer. Fern J. 81(3): 85. 1991,GRAMMITIDACEAE,138
+Lellingeria pendula,(Sw.) A.R.Sm. & R.C.Moran,Amer. Fern J. 81(3): 86. 1991,GRAMMITIDACEAE,138
+Lellingeria pendulina,A.R.Sm. & R.C.Moran,Amer. Fern J. 81(3): 81. 1991,GRAMMITIDACEAE,138
+Lellingeria phlegmaria,(J.Sm.) A.R.Sm. & R.C.Moran,Amer. Fern J. 81(3): 86. 1991,GRAMMITIDACEAE,138
+Lellingeria phlegmaria var. phlegmaria,,,GRAMMITIDACEAE,138
+Lellingeria sinuosa,(A.R.Sm.) A.R.Sm. & R.C.Moran,Amer. Fern J. 81(3): 87. 1991,GRAMMITIDACEAE,139
+Lellingeria subsessilis,(Baker) A.R.Sm. & R.C.Moran,Amer. Fern J. 81(3): 87. 1991,GRAMMITIDACEAE,139
+Lellingeria suspensa,(L.) A.R.Sm. & R.C.Moran,Amer. Fern J. 81(3): 87. 1991,GRAMMITIDACEAE,139
+Lellingeria tenuicula,(Fée) A.R.Sm. & R.C.Moran,Amer. Fern J. 81(3): 87. 1991,GRAMMITIDACEAE,139
+Lindsaea arcuata,Kunze,Linnaea 9: 86. 1834,DENNSTAEDTIACEAE,122
+Lindsaea bolivarensis,V.Marcano,Bol. Soc. Venez. Ci. Nat. 146: 254. 1989,DENNSTAEDTIACEAE,122
+Lindsaea cultriformis,K.U.Kramer,Acta Bot. Neerl. 6: 179. 1957,DENNSTAEDTIACEAE,122
+Lindsaea cyclophylla,K.U.Kramer,Acta Bot. Neerl. 6: 264. 1957,DENNSTAEDTIACEAE,122
+Lindsaea divaricata,Klotzsch,Linnaea 18: 547. 1844,DENNSTAEDTIACEAE,122
+Lindsaea dubia,Spreng.,Syst. Veg. 4(1): 79. 1827,DENNSTAEDTIACEAE,122
+Lindsaea falcata,Dryand.,Trans. Linn. Soc. London 3: 41. 1797,DENNSTAEDTIACEAE,122
+Lindsaea guianensis,(Aubl.) Dryand.,Trans. Linn. Soc. London 3: 42. 1797,DENNSTAEDTIACEAE,122
+Lindsaea guianensis subsp. guianensis,,,DENNSTAEDTIACEAE,122
+Lindsaea hemiptera,K.U.Kramer,Acta Bot. Neerl. 6: 218. 1957,DENNSTAEDTIACEAE,122
+Lindsaea javitensis,Humb. & Bonpl. ex Willd.,Sp. Pl. 5(1): 42. 1810,DENNSTAEDTIACEAE,122
+Lindsaea klotzschiana,Moritz ex Ettingsh.,Farnkr. Jetztw. 212. 1865,DENNSTAEDTIACEAE,122
+Lindsaea lancea,(L.) Bedd.,Suppl. Ferns S. Ind. 6. 1876,DENNSTAEDTIACEAE,122
+Lindsaea lancea var. elatior,(Kunze) K.U.Kramer,Acta Bot. Neerl. 6: 248. 1957,DENNSTAEDTIACEAE,122
+Lindsaea lancea var. lancea,,,DENNSTAEDTIACEAE,122
+Lindsaea lancea var. leprieurii,(Hook.) K.U.Kramer,Acta Bot. Neerl. 6: 251. 1957,DENNSTAEDTIACEAE,122
+Lindsaea lancea var. remota,(Kunze) K.U.Kramer,Acta Bot. Neerl. 6: 247. 1957,DENNSTAEDTIACEAE,122
+Lindsaea meifolia,(Kunth) Mett. ex Kuhn,Linnaea 36: 79. 1869,DENNSTAEDTIACEAE,122
+Lindsaea mesarum,K.U.Kramer,Ann. Missouri Bot. Gard. 76: 605. 1989,DENNSTAEDTIACEAE,122
+Lindsaea pallida,Klotzsch,Linnaea 18: 547. 1844,DENNSTAEDTIACEAE,122
+Lindsaea parkeri,(Hook.) Kuhn,Festchr. 50 Jahr. Jub. Konigstadt. Realschule Berlin 26. 1882,DENNSTAEDTIACEAE,122
+Lindsaea parkeri subsp. parkeri,,,DENNSTAEDTIACEAE,122
+Lindsaea parkeri subsp. steyermarkiana,K.U.Kramer,Acta Bot. Neerl. 6: 184. 1957,DENNSTAEDTIACEAE,122
+Lindsaea pendula,Klotzsch,Linnaea 18: 548. 1844,DENNSTAEDTIACEAE,122
+Lindsaea pleioptera,K.U.Kramer,Acta Bot. Venez. 1(2): 92. 1966,DENNSTAEDTIACEAE,122
+Lindsaea portoricensis,Desv.,Ges. Naturf. Freunde Berlin Mag. Neuesten Entdeck. Gesammten Naturk. 5: 326. 1811,DENNSTAEDTIACEAE,122
+Lindsaea quadrangularis,Raddi,Opusc. Sci. 3: 294. 1819,DENNSTAEDTIACEAE,122
+Lindsaea quadrangularis subsp. antillensis,K.U.Kramer,Acta Bot. Neerl. 6(2): 194. 1957,DENNSTAEDTIACEAE,122
+Lindsaea quadrangularis subsp. quadrangularis,,,DENNSTAEDTIACEAE,122
+Lindsaea reniformis,Dryand.,Trans. Linn. Soc. London 3: 40. 1797,DENNSTAEDTIACEAE,122
+Lindsaea rigidiuscula,Lindm.,Hedwigia 43: 308. 1904,DENNSTAEDTIACEAE,122
+Lindsaea sagittata,(Aubl.) Dryand.,Trans. Linn. Soc. London 3: 40. 1797,DENNSTAEDTIACEAE,122
+Lindsaea schomburgkii,Klotzsch,Linnaea 18: 545. 1844,DENNSTAEDTIACEAE,122
+Lindsaea semilunata,(C.Chr.) C.Chr.,Index Filic. 397. 1906,DENNSTAEDTIACEAE,122
+Lindsaea sphenomeridopsis,K.U.Kramer,Acta Bot. Neerl. 6(2): 167. 1957,DENNSTAEDTIACEAE,122
+Lindsaea stenomeris,K.U.Kramer,Acta Bot. Neerl. 6: 180. 1957,DENNSTAEDTIACEAE,122
+Lindsaea stricta,(Sw.) Dryand.,Trans. Linn. Soc. London 3: 42. 1797,DENNSTAEDTIACEAE,122
+Lindsaea stricta var. jamesoniiformis,K.U.Kramer,Acta Bot. Neerl. 6: 231. 1957,DENNSTAEDTIACEAE,122
+Lindsaea stricta var. parvula,(Fée) K.U.Kramer,Acta Bot. Neerl. 6: 230. 1957,DENNSTAEDTIACEAE,122
+Lindsaea stricta var. stricta,,,DENNSTAEDTIACEAE,122
+Lindsaea taeniata,K.U.Kramer,Acta Bot. Neerl. 6: 208. 1957,DENNSTAEDTIACEAE,122
+Lindsaea tenuis,Klotzsch,Linnaea 18: 550. 1844,DENNSTAEDTIACEAE,122
+Lindsaea tetraptera,K.U.Kramer,Acta Bot. Neerl. 6: 181. 1957,DENNSTAEDTIACEAE,122
+Lindsaea ulei,Hieron. in H.Christ,Hedwigia 44: 365. 1905,DENNSTAEDTIACEAE,122
+Lomagramma guianensis,(Aubl.) Ching,Amer. Fern J. 22: 17. 1932,DRYOPTERIDACEAE,129
+Lomariopsis fendleri,D.C.Eaton,Mem. Amer. Acad. Arts n.s. 8: 195. 1860,DRYOPTERIDACEAE,129
+Lomariopsis japurensis,(Mart.) J.Sm.,Hist. Fil. 140. 1875,DRYOPTERIDACEAE,129
+Lomariopsis prieuriana,Fée,Mém. Foug. 2: 66. 1845,DRYOPTERIDACEAE,129
+Lonchitis hirsuta,L.,Sp. Pl. 2: 1078. 1753,DENNSTAEDTIACEAE,122
+Lophosoria quadripinnata,(J.F.Gmel.) C.Chr. in Skottsb.,"Nat. Hist. Juan Fernandez, Bot. 2: 16. 1920",LOPHOSORIACEAE,148
+Lophosoria quadripinnata var. quadripinnata,,,LOPHOSORIACEAE,148
+Lycopodiella alopecuroides,(L.) Cranfill,Amer. Fern. J. 71: 97. 1981,LYCOPODIACEAE,150
+Lycopodiella alopecuroides var. integerrima,(Spring) B.Øllg. & P.G.Windisch,Bradea 5: 29. 1987,LYCOPODIACEAE,150
+Lycopodiella camporum,B.Øllg. & P.G.Windisch,Bradea 5: 24. 1987,LYCOPODIACEAE,150
+Lycopodiella caroliniana,(L.) Pic.Serm.,Webbia 23 (1): 165. 1968,LYCOPODIACEAE,150
+Lycopodiella caroliniana var. meridionalis,(Underw. & F.E.Lloyd) B.Øllg.,Bradea 5: 27. 1987,LYCOPODIACEAE,150
+Lycopodiella caroliniana var. paradoxa,(Mart.) B.Øllg. & P.G.Windisch,Bradea 5: 27. 1987,LYCOPODIACEAE,150
+Lycopodiella cernua,(L.) Pic.Serm.,Webbia 23 (1): 165. 1968,LYCOPODIACEAE,150
+Lycopodiella contexta,(Mart.) Holub,Folia Geobot. Phytotax. 18: 441. 1983,LYCOPODIACEAE,150
+Lycopodiella glaucescens,(C.Presl) B.Øllg.,Opera Bot. 92: 176. 1987,LYCOPODIACEAE,150
+Lycopodiella iuliformis,(Underw. & F.E.Lloyd) B.Øllg.,Opera Bot. 92: 176. 1987,LYCOPODIACEAE,150
+Lycopodiella iuliformis var. iuliformis,,,LYCOPODIACEAE,150
+Lycopodiella iuliformis var. tatei,(A.C.Sm.) B.Øllg.,Amer. Fern J. 79: 153. 1989,LYCOPODIACEAE,150
+Lycopodiella pendulina,(Hook.) B.Øllg.,Opera Bot. 92: 176. 1987,LYCOPODIACEAE,150
+Lycopodiella riofrioi,(Sodiro) B.Øllg.,Opera Bot. 92: 176. 1987,LYCOPODIACEAE,150
+Lycopodiella steyermarkii,B.Øllg. in Harling & Andersson,Fl. Ecuador 33: 149. 1988,LYCOPODIACEAE,150
+Lycopodium clavatum,L.,Sp. Pl. 1101. 1753,LYCOPODIACEAE,150
+Lycopodium clavatum subsp. clavatum,,,LYCOPODIACEAE,150
+Lycopodium clavatum subsp. contiguum,(Klotzsch) B.Øllg.,Fl. Ecuador 33: 126. 1988,LYCOPODIACEAE,150
+Lycopodium jussiaei,Desv. ex Poir. in Lam.,Encycl. Suppl. 3: 543. 1813,LYCOPODIACEAE,150
+Lycopodium magellanicum,(P.Beauv.) Sw.,Syn. Fil. 180. 1806,LYCOPODIACEAE,150
+Lycopodium thyoides,Humb. & Bonpl. ex Willd.,Sp. Pl. 5: 18. 1810,LYCOPODIACEAE,150
+Lygodium oligostachyum,(Willd.) Desv.,Mem. Soc. Linn. Paris 6: 205. 1827,SCHIZAEACEAE,166
+Lygodium polymorphum,(Cav.) Kunth,Nov. Gen. Sp. (quarto ed.) 1: 31. 1815,SCHIZAEACEAE,166
+Lygodium venustum,Sw.,J. Bot. (Schrader) 1801,SCHIZAEACEAE,166
+Lygodium volubile,Sw.,J. Bot. (Schrader). 1801,SCHIZAEACEAE,166
+Macrothelypteris torresiana,(Gaudich.) Ching,Acta Phytotax. Sin. 8: 310. 1963,THELYPTERIDACEAE,170
+Marattia laevis,Sm.,Pl. Icon. Ined. 2. 1790,MARATTIACEAE,152
+Marsilea ancylopoda,A.Braun,Monatsber. Königl. Preuss. Akad. Wiss. Berlin 1863,MARSILEACEAE,152
+Marsilea crotophora,D.M.Johnson,Syst. Bot. Monogr. 11: 46. 1986,MARSILEACEAE,152
+Marsilea deflexa,A.Braun,Monatsber. Königl. Preuss. Akad. Wiss. Berlin 1863,MARSILEACEAE,152
+Marsilea deflexa × polycarpa,,,MARSILEACEAE,152
+Marsilea polycarpa,Hook. & Grev.,Icon. Filic. 2. 1831,MARSILEACEAE,152
+Marsilea x subangulata,A.Braun (pro sp.),Monatsber. Königl. Preuss. Akad. Wiss. Berlin 1870,MARSILEACEAE,152
+Megalastrum crenulans,(Fée) A.R.Sm. & R.C.Moran,Amer. Fern J. 77(4): 127. 1987,DRYOPTERIDACEAE,129
+Megalastrum platylobum,(Baker) A.R.Sm. & R.C.Moran,Amer. Fern J. 77(4): 128. 1987,DRYOPTERIDACEAE,129
+Megalastrum pulverulentum,(Poir.) A.R.Sm. & R.C.Moran,Amer. Fern J. 77(4): 129. 1987,DRYOPTERIDACEAE,129
+Megalastrum pulverulentum var. pulverulentum,,,DRYOPTERIDACEAE,129
+Megalastrum subincisum,(Willd.) A.R.Sm. & R.C.Moran,Amer. Fern J. 77(4): 129. 1987,DRYOPTERIDACEAE,129
+Melpomene anfractuosa,(Kunze ex Klotzsch) A.R.Sm. & R.C.Moran,Novon 2(4): 429. 1992,GRAMMITIDACEAE,139
+Melpomene erecta,(C.V.Morton) A.R.Sm. & R.C.Moran,Novon 2(4): 429. 1992,GRAMMITIDACEAE,139
+Melpomene firma,(J.Sm.) A.R.Sm. & R.C.Moran,Novon 2(4): 430. 1992,GRAMMITIDACEAE,139
+Melpomene flabelliformis,(Poir. in Lam.) A.R.Sm. & R.C.Moran,Novon 2(4): 430. 1992,GRAMMITIDACEAE,139
+Melpomene melanosticta,(Kunze) A.R.Sm. & R.C.Moran,Novon 2(4): 430. 1992,GRAMMITIDACEAE,139
+Melpomene moniliformis,(Lag. ex Sw.) A.R.Sm. & R.C.Moran,Novon 2(4): 430. 1992,GRAMMITIDACEAE,139
+Melpomene pilosissima,(M.Martens & Galeotti) A.R.Sm. & R.C.Moran,Novon 2(4): 431. 1992,GRAMMITIDACEAE,139
+Melpomene vernicosa,(Maxon ex Copel.) A.R.Sm. & R.C.Moran,Novon 2(4): 431. 1992,GRAMMITIDACEAE,139
+Melpomene xiphopteroides,(Liebm.) A.R.Sm. & R.C.Moran,Novon 2(4): 431. 1992,GRAMMITIDACEAE,139
+Metaxya lanosa,A.R.Sm. & H.Tuomisto,Syst. Bot. 26: 480. 2001,METAXYACEAE,153
+Metaxya rostrata,(Kunth) C.Presl,Tent. Pterid. 60. 1836,METAXYACEAE,153
+Microgramma baldwinii,Brade,Arch. Jar. Bot. Rio de Janeiro 18: 30. 1965,POLYPODIACEAE,155
+Microgramma fuscopunctata,(Hook.) Vareschi,Fl. Venezuela 1: 893. 1968,POLYPODIACEAE,155
+Microgramma lycopodioides,(L.) Copel.,Gen. Fil. (Ann. Cryptog. Phytopathol. 5) 185. 1947,POLYPODIACEAE,155
+Microgramma megalophylla,(Desv.) de la Sota,Bol. Soc. Argent. Bot. 10: 158. 1963,POLYPODIACEAE,155
+Microgramma percussa,(Cav.) de la Sota,"Physis (Buenos Aires), Secc. C. 44(106): 28. 1986",POLYPODIACEAE,155
+Microgramma persicariifolia,(Schrad.) C.Presl,Tent. Pterid. 214. 1836,POLYPODIACEAE,155
+Microgramma reptans,(Cav.) A.R.Sm.,"Proc. Calif. Acad. Sci. Ser. 4, 40(8): 230. 1975",POLYPODIACEAE,155
+Microgramma tecta,(Kaulf.) Alston,J. Wash. Acad. Sci. 48: 232. 1958,POLYPODIACEAE,155
+Microgramma tecta var. nana,(Liebm.) Mickel & Beitel,Mem. New York Bot. Gard. 46: 251. 1988,POLYPODIACEAE,155
+Microgramma thurnii,(Baker) R.M.Tryon & Stolze,"Fieldiana, Bot. 32: 156. 1993",POLYPODIACEAE,155
+Microgramma vacciniifolia,(Langsd. & Fisch.) Copel.,Gen. Fil. (Ann. Cryptog. Phytopathol. 5) 185. 1947,POLYPODIACEAE,155
+Micropolypodium caucanum,(Hieron.) A.R.Sm.,Novon 2(4): 422. 1992,GRAMMITIDACEAE,139
+Micropolypodium liesneri,(A.R.Sm.) A.R.Sm.,Novon 3(4): 422. 1993,GRAMMITIDACEAE,139
+Micropolypodium nanum,(Fée) A.R.Sm.,Novon 2(4): 422. 1992,GRAMMITIDACEAE,139
+Micropolypodium plicatum,(A.R.Sm.) A.R.Sm.,Novon 2(4): 422. 1992,GRAMMITIDACEAE,139
+Micropolypodium taenifolium,(Jenman) A.R.Sm.,Novon 2(4): 423. 1992,GRAMMITIDACEAE,139
+Micropolypodium trichomanoides,(Sw.) A.R.Sm.,Novon 2(4): 423. 1992,GRAMMITIDACEAE,139
+Micropolypodium truncicola,(Klotzsch) A.R.Sm.,Novon 2(4): 423. 1992,GRAMMITIDACEAE,139
+Nephrolepis biserrata,(Sw.) Schott,Gen. Fil. 1834,DAVALLIACEAE,120
+Nephrolepis multiflora,(Roxb.) F.M.Jarrett ex C.V.Morton,Contr. U. S. Natl. Herb. 38(7): 309. 1974,DAVALLIACEAE,120
+Nephrolepis pectinata,(Willd.) Schott,Gen. Fil. Pl. 3. 1834,DAVALLIACEAE,120
+Nephrolepis pendula,(Raddi) J.Sm.,J. Bot. (Hooker) 4: 197. 1842,DAVALLIACEAE,120
+Nephrolepis rivularis,(Vahl) Mett. ex Krug in Urb.,Bot. Jahrb. Syst. 24: 122. 1897,DAVALLIACEAE,120
+Nephrolepis undulata,(Afzel. ex Sw.) J.Sm.,Bot. Mag. 72 (Companion): 35 bis. 1846,DAVALLIACEAE,120
+Neurocallis praestantissima,Bory ex Fée,Mém. Foug. 2: 89. 1845,PTERIDACEAE,162
+Niphidium crassifolium,(L.) Lellinger,Amer. Fern. J. 62: 106. 1972,POLYPODIACEAE,155
+Niphidium mortonianum,Lellinger,Amer. Fern J. 62: 115. 1972,POLYPODIACEAE,155
+Oleandra articulata,(Sw.) C.Presl,Tent. Pterid. 78. 1836,DRYOPTERIDACEAE,129
+Oleandra lehmanii,Maxon,Contr. U.S. Natl. Herb. 17(4): 395. 1914,DRYOPTERIDACEAE,129
+Oleandra pilosa,Hook.,Gen. Fil. 1840,DRYOPTERIDACEAE,129
+Olfersia cervina,(L.) Kunze,Flora 7: 312. 1824,DRYOPTERIDACEAE,129
+Ophioglossum crotalophoroides,Walter,Fl. Carol. 256. 1788,OPHIOGLOSSACEAE,153
+Ophioglossum nudicaule,L.f.,Suppl. Pl. 443. 1781,OPHIOGLOSSACEAE,153
+Ophioglossum reticulatum,L.,Sp. Pl. 2: 1063. 1753,OPHIOGLOSSACEAE,153
+Ormoloma imrayanum,(Hook.) Maxon,Proc. Biol. Soc. Wash. 46: 144. 1933,DENNSTAEDTIACEAE,122
+Osmunda cinnamomea,L.,Sp. Pl. 2: 1066. 1753,OSMUNDACEAE,153
+Osmunda regalis,L.,Sp. Pl. 2: 1065. 1753,OSMUNDACEAE,153
+Paesia acclivis,(Kunze) Kuhn,Festchr. 50 Jahr. Jub. Konigstadt. Realschule Berlin 347. 1882,DENNSTAEDTIACEAE,122
+Paesia glandulosa,(Sw.) Kuhn,Festchr. 50 Jahr. Jub. Konigstadt. Realschule Berlin 347. 1882,DENNSTAEDTIACEAE,123
+Pecluma absidata,(A.M.Evans) M.G.Price,Amer. Fern J. 73(4): 113. 1983,POLYPODIACEAE,156
+Pecluma camptophyllaria,(Fée) M.G.Price,Amer. Fern J. 73(4): 113. 1983,POLYPODIACEAE,156
+Pecluma camptophyllaria var. camptophyllaria,,,POLYPODIACEAE,156
+Pecluma camptophyllaria var. lachnifera,(Hieron.) Lellinger,Amer. Fern J. 74: 59. 1984,POLYPODIACEAE,156
+Pecluma consimilis,(Mett.) M.G.Price,Amer. Fern J. 73(4): 113. 1983,POLYPODIACEAE,156
+Pecluma consimilis var. consimilis,,,POLYPODIACEAE,156
+Pecluma dispersa,(A.M.Evans) M.G.Price,Amer. Fern J. 73(4): 114. 1983,POLYPODIACEAE,156
+Pecluma divaricata,(E.Fourn.) Mickel & Beitel,Mem. New York Bot. Gard. 46: 269. 1988,POLYPODIACEAE,156
+Pecluma eurybasis,(C.Chr.) M.G.Price,Amer. Fern J. 73(4): 114. 1983,POLYPODIACEAE,156
+Pecluma eurybasis var. eurybasis,,,POLYPODIACEAE,156
+Pecluma eurybasis var. glabrescens,(Rosenst.) Lellinger,Amer. Fern J. 74(2): 59. 1984,POLYPODIACEAE,156
+Pecluma eurybasis var. villosa,(A.M.Evans) Lellinger,Amer. Fern. J. 74(2): 59. 1984,POLYPODIACEAE,156
+Pecluma hygrometrica,(Splitg.) M.G.Price,Amer. Fern J. 73(4): 115. 1983,POLYPODIACEAE,156
+Pecluma pectinata,(L.) M.G.Price,Amer. Fern J. 73(4): 115. 1983,POLYPODIACEAE,156
+Pecluma plumula,(Humb. & Bonpl. ex Willd.) M.G.Price,Amer. Fern J. 73 (4): 115. 1983,POLYPODIACEAE,156
+Pecluma ptilodon,(Kunze) M.G.Price,Amer. Fern J. 73(4): 115. 1983,POLYPODIACEAE,156
+Pecluma ptilodon var. pilosa,(A.M.Evans) Stolze,"Fieldiana, Bot., n.s. 32: 124. 1993",POLYPODIACEAE,156
+Pellaea ovata,(Desv.) Weath.,Contr. Gray. Herb. 114: 34. 1936,PTERIDACEAE,162
+Pellaea ternifolia,(Cav.) Link,Fil. Spec. 59. 1841,PTERIDACEAE,162
+Pellaea ternifolia subsp. ternifolia,,,PTERIDACEAE,162
+Phanerophlebia juglandifolia,(Humb. & Bonpl. ex Willd.) J.Sm.,J. Bot. (Hooker) 4: 187. 1841,DRYOPTERIDACEAE,129
+Pilularia americana,A.Braun,Monatsber. Königl. Preuss. Akad. Wiss. Berlin 1863,MARSILEACEAE,152
+Pinus caribaea,Morelet,Rev. Hort. Cote d'Or 1: 107. 1851,PINACEAE,180
+Pinus halepensis,Mill.,Gard. Dict. (ed 8). 8. 1768,PINACEAE,180
+Pinus parviflora,Siebold & Zucc.,Fl. Jap. 2: 27. 1844,PINACEAE,180
+Pinus radiata,D.Don,Trans. Linn. Soc. London 17: 442. 1837,PINACEAE,180
+Pityrogramma calomelanos,(L.) Link,Handbuch 3: 20. 1833,PTERIDACEAE,162
+Pityrogramma calomelanos var. calomelanos,,,PTERIDACEAE,162
+Pityrogramma chrysoconia,(Desv.) Maxon ex Domin,Spisy Prir. Fak. Karlovy Univ. 88: 10. 1928,PTERIDACEAE,162
+Pityrogramma chrysophylla,(Sw.) Link,Handb. Gew. 3: 19. 1833,PTERIDACEAE,162
+Pityrogramma ebenea,(L.) Proctor,Brit. Fern Gaz. 9: 219. 1965,PTERIDACEAE,162
+Pityrogramma ebenea var. ebenea,,,PTERIDACEAE,162
+Pityrogramma pulchella,(T.Moore) Domin,Spisy Prír. Fark. Karlovy Univ. 88: 9. 1928,PTERIDACEAE,162
+Pityrogramma tartarea,(Cav.) Maxon,Contr. U. S. Natl. Herb. 17: 173. 1913,PTERIDACEAE,162
+Pityrogramma tartarea var. tartarea,,,PTERIDACEAE,162
+Pityrogramma trifoliata,(L.) R.M.Tryon,Contr. Gray Herb. 189: 68. 1962,PTERIDACEAE,162
+Plagiogyria pectinata,(Liebm.) Lellinger,Amer. Fern J. 61: 115. 1971,PLAGIOGYRIACEAE,154
+Pleopeltis astrolepis,(Liebm.) E.Fourn.,Mex. Pl. 1: 87. 1872,POLYPODIACEAE,156
+Pleopeltis macrocarpa,(Bory ex Willd.) Kaulf.,Berlin Jahrb. Pharm. Verbundenen Wiss. 21: 41. 1820,POLYPODIACEAE,156
+Pleopeltis macrocarpa var. macrocarpa,,,POLYPODIACEAE,156
+Pleopeltis repanda,A.R.Sm.,Ann. Missouri Bot. Gard. 77: 259. 1990,POLYPODIACEAE,156
+Pleopeltis x leucospora,(Klotzsch) T.Moore,Index Fil. 77. 1857,POLYPODIACEAE,156
+Podocarpus acuminatus,de Laub.,Novon 2(4): 329. 1992,PODOCARPACEAE,181
+Podocarpus aracensis,de Laub. & Silba,Phytologia 65(5): 330. 1988,PODOCARPACEAE,181
+Podocarpus brasiliensis,de Laub. in Luces & Steyerm.,Fl. Venezuela 11(2): 32. 1982,PODOCARPACEAE,181
+Podocarpus buchholzii,de Laub. in Luces & Steyerm.,Fl. Venezuela 11(2): 31. 1982,PODOCARPACEAE,181
+Podocarpus buchholzii var. neblinensis,Silba,Phytologia 68(1): 66. 1990,PODOCARPACEAE,181
+Podocarpus celatus,de Laub. in Luces & Steyerm.,Fl. Venezuela 11(2): 35. 1982,PODOCARPACEAE,181
+Podocarpus coriaceus,Rich.,Comm. Bot. Conif. Cycad. 14. 1826,PODOCARPACEAE,181
+Podocarpus guatemalensis,Standl.,Proc. Biol. Soc. Wash. 37: 49. 1924,PODOCARPACEAE,181
+Podocarpus magnifolius,J.Buchholz & N.E.Gray,J. Arnold Arbor. 29: 133. 1948,PODOCARPACEAE,181
+Podocarpus oleifolius,D.Don ex Lamb.,Descr. Pinus 2: 20. 1924,PODOCARPACEAE,181
+Podocarpus oleifolius var. macrostachys,(Parl.) J.Buchholz & N.E.Gray,J. Arnold Arbor. 29: 140. 1948,PODOCARPACEAE,181
+Podocarpus pendulifolius,J.Buchholz & N.E.Gray,J. Arnold Arbor. 29: 138. 1948,PODOCARPACEAE,181
+Podocarpus roraimae,Pilg.,Notizbl. Königl. Bot. Gart. Berlin 5: 299. 1903,PODOCARPACEAE,181
+Podocarpus salicifolius,Klotzsch & H.Karst. ex Endl.,Syn. Conif. 209. 1847,PODOCARPACEAE,181
+Podocarpus steyermarkii,J.Buchholz & N.E.Gray,J. Arnold Arbor. 29: 133. 1948,PODOCARPACEAE,181
+Podocarpus tepuiensis,J.Buchholz & N.E.Gray,J. Arnold Arbor. 29: 134. 1948,PODOCARPACEAE,181
+Polybotrya canaliculata,Klotzsch,Linnaea 20: 429. 1847,DRYOPTERIDACEAE,129
+Polybotrya caudata,Kunze,Linnaea 9: 23. 1834,DRYOPTERIDACEAE,129
+Polybotrya crassirhizoma,Lellinger,Amer. Fern J. 62(2): 49. 1972,DRYOPTERIDACEAE,129
+Polybotrya glandulosa,Mett. ex Kuhn,Linnaea 36: 65. 1869,DRYOPTERIDACEAE,129
+Polybotrya osmundacea,Humb. & Bonpl. ex Willd.,"Sp. Pl. ed. 4, 5: 99. 1810",DRYOPTERIDACEAE,129
+Polybotrya serratifolia,(Fée) Klotzsch,Linnaea 20: 430. 1847,DRYOPTERIDACEAE,129
+Polybotrya sessilisora,R.C.Moran,Bull. Illinois Nat. Hist. Surv. 34(1): 108. 1987,DRYOPTERIDACEAE,129
+Polybotrya sorbifolia,Mett. ex Kuhn,Linnaea 36: 64. 1869,DRYOPTERIDACEAE,129
+Polypodium adnatum,Kunze ex Klotzsch,Linnaea 20: 395. 1847,POLYPODIACEAE,156
+Polypodium attenuatum,Humb. & Bonpl. ex Willd.,Sp. Pl. 5(1): 191. 1810,POLYPODIACEAE,156
+Polypodium aturense,Maury,J. Bot. (Morot) 3: 134. 1889,POLYPODIACEAE,156
+Polypodium aureum,L.,Sp. Pl. 1087. 1753,POLYPODIACEAE,156
+Polypodium bombycinum,Maxon,Contr. U. S. Natl. Herb. 17: 592. 1916,POLYPODIACEAE,156
+Polypodium buchtienii,H.Christ & Rosenst.,Repert. Spec. Nov. Regni Veg. 5: 237. 1908,POLYPODIACEAE,156
+Polypodium caceresii,Sodiro,Crypt. Vasc. Quit. 360. 1893,POLYPODIACEAE,156
+Polypodium decumanum,Willd.,Sp. Pl. 5(1): 170. 1810,POLYPODIACEAE,156
+Polypodium dissimile,L.,"Syst. Nat., ed. 10, 2: 1325. 1759",POLYPODIACEAE,156
+Polypodium dulce,Poir.,Encycl. 5: 523. 1804,POLYPODIACEAE,156
+Polypodium eleutherophlebium,(Fée) Mett.,Farngatt. 1: 75. 1857,POLYPODIACEAE,156
+Polypodium fraxinifolium,Jacq.,Collectanea 3: 187. 1789,POLYPODIACEAE,156
+Polypodium fraxinifolium subsp. ornatum,(Klotzsch) H.Christ,"Bull. Herb. Boissier, Ser. 2, 6(1): 49. 1906",POLYPODIACEAE,156
+Polypodium funckii,Mett.,Abh. Senckenberg. Naturf. Ges. 2: 57. 1857,POLYPODIACEAE,156
+Polypodium fuscopetiolatum,A.R.Sm.,Amer. Fern J. 70(1): 24. 1980,POLYPODIACEAE,156
+Polypodium giganteum,Desv.,Mem. Soc. Linn. Paris 6: 236. 1827,POLYPODIACEAE,156
+Polypodium lasiopus,Klotzsch,Linnaea 20: 393. 1847,POLYPODIACEAE,157
+Polypodium levigatum,Cav.,Descr. Pl. 244. 1801,POLYPODIACEAE,157
+Polypodium loriceum,L.,Sp. Pl. 2: 1086. 1753,POLYPODIACEAE,157
+Polypodium maritimum,Hieron.,Bot. Jahrb. Syst. 34: 527. 1904,POLYPODIACEAE,157
+Polypodium moritzianum,Link.,Fil. Sp. 126. 1841,POLYPODIACEAE,157
+Polypodium murorum,Hook.,Icon. Pl. 1. 1837,POLYPODIACEAE,157
+Polypodium platylepis,Mett. ex Kuhn,Linnaea 36: 137. 1869,POLYPODIACEAE,157
+Polypodium polypodioides,(L.) Watt.,"Canad. Naturalist & Quart. J. Sci., New ser. 3: 158. 1867",POLYPODIACEAE,157
+Polypodium polypodioides var. burchellii,(Baker) Weath.,Contr. Gray Herb. 124: 29. 1939,POLYPODIACEAE,157
+Polypodium polypodioides var. polypodioides,,,POLYPODIACEAE,157
+Polypodium pseudoaureum,Cav.,Descr. Pl. 247. 1802,POLYPODIACEAE,157
+Polypodium remotum,Desv.,Prodr. 232. 1827,POLYPODIACEAE,157
+Polypodium sessilifolium,Desv.,Mém. Soc. Linn. Paris 6: 238. 1827,POLYPODIACEAE,157
+Polypodium steirolepis,C.Chr.,Amer. Fern J. 7:33. 1917,POLYPODIACEAE,157
+Polypodium thyssanolepis,A.Braun ex Klotzsch,Linnaea 20: 392. 1847,POLYPODIACEAE,157
+Polypodium thyssanolepis var. thyssanolepis,,,POLYPODIACEAE,157
+Polypodium triseriale,Sw.,J. Bot. (Schrader). 1800,POLYPODIACEAE,157
+Polypodium ursipes,Moritz ex C.Chr.,Index Filic. 572. 1906,POLYPODIACEAE,157
+Polypodium wagneri,Mett.,"Ann. Sci. Nat., Bot. Sér. 5, 2: 255. 1864",POLYPODIACEAE,157
+Polystichopsis muscosa,(Vahl) Proctor,Amer. Fern J. 51: 146. 1961,DRYOPTERIDACEAE,129
+Polystichum dubium,(H.Karst.) Diels,"Nat. Pflanzenfam. I, 4: 194. 1899",DRYOPTERIDACEAE,129
+Polystichum fournieri,A.R.Sm.,Amer. Fern. J. 70(1): 27. 1980,DRYOPTERIDACEAE,129
+Polystichum lehmannii,Hieron.,Bot. Jahrb. Syst. 34(4): 452. 1904,DRYOPTERIDACEAE,129
+Polystichum montevidense,(Spreng.) Rosenst.,Hedwigia 46: 111. 1906,DRYOPTERIDACEAE,129
+Polystichum montevidense var. nudicaule,(Rosenst.) Tryon,"Fieldiana, Bot. 27: 52. 1991",DRYOPTERIDACEAE,129
+Polystichum muricatum,(L.) Fée,Mém. Foug. 5: 278. 1852,DRYOPTERIDACEAE,129
+Polystichum orbiculatum,(Desv.) J.Remy & Fée,Fl. Chil. 6: 515. 1853,DRYOPTERIDACEAE,130
+Polystichum platyphyllum,(Willd.) C.Presl,Tent. Pterid. 84. 1836,DRYOPTERIDACEAE,130
+Polystichum stuebelii,Hieron.,Hedwigia 46: 355. 1907,DRYOPTERIDACEAE,130
+Polytaenium cajenense,(Desv.) Benedict,Bull. Torrey Bot. Club 38(4): 169. 1911,VITTARIACEAE,174
+Polytaenium elongatum,(Cav.) Pic.Serm.,Webbia 28: 469. 1973,VITTARIACEAE,174
+Polytaenium guayanense,(Hieron.) Alston,Kew Bull. 1932,VITTARIACEAE,174
+Polytaenium lineatum,(Sw.) J.Sm.,J. Bot. (Hooker) 4: 68. 1841,VITTARIACEAE,174
+Polytaenium ophioglossoides,(Lellinger) S.Lindsay,"comb. ined. Antrophyum ophioglossoides Lellinger, Mem. New York Bot. Gard. 23: 21. 1972",VITTARIACEAE,174
+Prumnopitys harmsiana,(Pilg.) de Laub.,Blumea 24(1): 190. 1978,PODOCARPACEAE,181
+Prumnopitys montana,(Humb. & Bonpl. ex Willd.) de Laub.,Blumea 24(1): 189. 1978,PODOCARPACEAE,181
+Psilotum nudum,(L.) P.Beauv.,"Prodr. Aethéogam. 106, 112. 1805",PSILOTACEAE,159
+Pteridium aquilinum,(L.) Kuhn in Kerst.,Decken's Reisen Ost-Afrika 3(3): 11. 1879,DENNSTAEDTIACEAE,123
+Pteridium arachnoideum,(Kaulf.) Maxon,J. Wash. Acad. Sci. 14: 89. 1924,DENNSTAEDTIACEAE,123
+Pteridium caudatum,(L.) Maxon,Proc. U. S. Natl. Mus. 23(1226): 631. 1901,DENNSTAEDTIACEAE,123
+Pteris altissima,Poir in Lam.,Encycl. 5: 722. 1804,PTERIDACEAE,162
+Pteris biaurita,L.,Sp. Pl. 2: 1076. 1753,PTERIDACEAE,162
+Pteris consanguinea,Mett. ex Kuhn,Linnaea 36: 89. 1869,PTERIDACEAE,162
+Pteris decurrens,C.Presl,Delic. Prag. 1: 183. 1822,PTERIDACEAE,162
+Pteris deflexa,Link,Hort. Berol. 2: 30. 1833,PTERIDACEAE,162
+Pteris denticulata,Sw.,Prodr. 129. 1788,PTERIDACEAE,162
+Pteris denticulata var. denticulata,,,PTERIDACEAE,162
+Pteris gigantea,Willd.,Sp. Pl. 5: 381. 1810,PTERIDACEAE,162
+Pteris grandifolia,L.,Sp. Pl. 2: 1073. 1753,PTERIDACEAE,162
+Pteris livida,Mett.,"Ann. Sci. Nat., Bot. Sér. 5, 2: 222. 1864",PTERIDACEAE,162
+Pteris longifolia,L.,Sp. Pl. 2: 1074. 1753,PTERIDACEAE,162
+Pteris muricella,Fée,Mém. Foug. 8: 73. 1857,PTERIDACEAE,162
+Pteris pearcei,Baker,Ann. Bot. (London) 5: 218. 1891,PTERIDACEAE,162
+Pteris plumula,Desv.,Mém. Soc. Linn. Paris 5: 297. 1827,PTERIDACEAE,163
+Pteris podophylla,Sw.,J. Bot. (Schrader). 1800,PTERIDACEAE,163
+Pteris propinqua,J.Agardh.,Recens. Spec. Pter. 65. 1839,PTERIDACEAE,163
+Pteris pungens,Willd.,Sp. Pl. 5(1): 387. 1810,PTERIDACEAE,163
+Pteris tripartita,Sw.,J. Bot. (Schrader). 1800,PTERIDACEAE,163
+Pteris venezuelensis,A.R.Sm. & Prado,Brittonia 56(1): 86. 2004,PTERIDACEAE,163
+Pteris vittata,L.,Sp. Pl. 1074. 1753,PTERIDACEAE,163
+Pterozonium brevifrons,(A.C.Sm.) Lellinger,Mem. New York Bot. Gard. 17: 12. 1967,PTERIDACEAE,163
+Pterozonium cyclophyllum,(Baker) Diels in Engl. & Prantl,"Nat. Pflanzenfam. I, 4: 257. 1899",PTERIDACEAE,163
+Pterozonium cyclosorum,A.C.Sm. in Gleason,Bull. Torrey Bot. Club 58: 303. 1931,PTERIDACEAE,163
+Pterozonium elaphoglossoides,(Baker) Lellinger,Mem. New York Bot. Gard. 17: 8. 1967,PTERIDACEAE,163
+Pterozonium lineare,Lellinger,Mem. New York Bot. Gard. 17: 14. 1967,PTERIDACEAE,163
+Pterozonium maguirei,Lellinger,Mem. New York Bot. Gard. 17: 14. 1967,PTERIDACEAE,163
+Pterozonium paraphysatum,(A.C.Sm.) Lellinger,Mem. New York Bot. Gard. 17: 13. 1967,PTERIDACEAE,163
+Pterozonium reniforme,(Mart.) Fée,Gen. Filic. (Mém. Foug. 5) 178. 1852,PTERIDACEAE,163
+Pterozonium retroflexum,Mickel,Acta Bot. Venez. 14(3): 7. 1984,PTERIDACEAE,163
+Pterozonium scopulinum,Lellinger,Mem. New York Bot. Gard. 17: 8. 1967,PTERIDACEAE,163
+Pterozonium spectabile,Maxon & A.C.Sm.,Brittonia 3: 146. 1939,PTERIDACEAE,163
+Pterozonium steyermarkii,Vareschi,Acta Bot. Venez. 1(2): 96. 1966,PTERIDACEAE,163
+Pterozonium tatei,A.C.Sm.,Bull. Torrey Bot. Club 58: 304. 1931,PTERIDACEAE,163
+Pterozonium terrestre,Lellinger,Mem. New York Bot. Gard. 17: 10. 1967,PTERIDACEAE,163
+Radiovittaria gardneriana,(Fée) E.H.Crane,Syst. Bot. 22(3): 515. 1997,VITTARIACEAE,174
+Radiovittaria moritziana,(Mett.) E.H.Crane,Syst. Bot. 22(3): 515. 1997,VITTARIACEAE,174
+Radiovittaria remota,(Fée) E.H.Crane,Syst. Bot. 22(3): 515. 1997,VITTARIACEAE,174
+Radiovittaria stipitata,(Kunze) E.H.Crane,Syst. Bot. 22(3): 515. 1997,VITTARIACEAE,174
+Radiovittaria vittarioides,(Desv.) S.Lindsay,"comb. ined. Pteropsis vittarioides Desv., Mém. Soc. Linn. Paris 6(3): 219. 1827",VITTARIACEAE,174
+Rumohra adiantiformis,(G.Forst.) Ching,Sinensia 5: 70. 1934,DRYOPTERIDACEAE,130
+Saccoloma domingense,(Spreng.) C.Chr.,Index Filic. 612. 1906,DENNSTAEDTIACEAE,123
+Saccoloma elegans,Kaulf.,Berlin. Jahrb. Pharm. Verbundenen Wiss. 21: 51. 1820,DENNSTAEDTIACEAE,123
+Saccoloma inaequale,(Kunze) Mett.,"Ann. Sci. Nat., Bot. Sér. 4, 15: 80. 1861",DENNSTAEDTIACEAE,123
+Salpichlaena hookeriana,(Kuntze) Alston,Bull. Misc. Inform. Kew 1932,BLECHNACEAE,116
+Salpichlaena volubilis,(Kaulf.) J.Sm. in Hook.,J. Bot. 4: 168. 1841,BLECHNACEAE,116
+Salpichlaena volubilis var. lomarioidea,(Baker) A.R.Sm.,Ann. Missouri Bot. Gard. 77: 250. 1990,BLECHNACEAE,116
+Salpichlaena volubilis var. volubilis,,,BLECHNACEAE,116
+Salvinia auriculata,Aubl.,Hist. Pl. Guiane 2: 969. 1775,SALVINIACEAE,165
+Salvinia minima,Baker,J. Bot. 24: 98. 1886,SALVINIACEAE,165
+Salvinia sprucei,Kuhn in Mart.,Fl. Bras. 1(2): 655. 1884,SALVINIACEAE,165
+Schizaea elegans,(Vahl) Sw.,J. Bot. (Schrader) 1800,SCHIZAEACEAE,166
+Schizaea elegans var. flabellum,(Mart.) Prantl,Schiz. 140. 1881,SCHIZAEACEAE,166
+Schizaea fluminensis,Miers ex J.W.Sturm in Mart.,Fl. Bras. 1(2): 184. 1859,SCHIZAEACEAE,166
+Schizaea incurvata,Schkuhr,24 Kl. Linn. Pfl.-Syst. 138. 1809,SCHIZAEACEAE,166
+Schizaea poeppigiana,J.W.Sturm in Mart.,Fl. Bras. 1(2): 181. 1859,SCHIZAEACEAE,166
+Schizaea sprucei,Hook.,Icon. Pl. 11. 1867,SCHIZAEACEAE,166
+Schizaea stricta,Lellinger,Mem. New York Bot. Gard. 18: 8. 1969,SCHIZAEACEAE,166
+Selaginella albolineata,A.R.Sm.,Ann. Missouri Bot. Gard. 77: 262. 1990,SELAGINELLACEAE,167
+Selaginella amazonica,Spring in Mart.,Fl. Bras. 1(2): 124. 1840,SELAGINELLACEAE,167
+Selaginella anaclasta,Alston ex Crabbe & Jermy,Amer. Fern J. 63(3): 135. 1973,SELAGINELLACEAE,167
+Selaginella anceps,(C.Presl) C.Presl,"Abl. Böhm. Ges. 5, 3: 581. 1845",SELAGINELLACEAE,167
+Selaginella applanata,A.Braun,"Ann. Sci. Nat., Bot. Sér. 5, 3: 274. 1865",SELAGINELLACEAE,167
+Selaginella arrecta,A.R.Sm.,Ann. Missouri Bot. Gard. 77(2): 264. 1990,SELAGINELLACEAE,167
+Selaginella asperula,Spring in Mart.,Fl. Bras. 1(2): 127. 1840,SELAGINELLACEAE,167
+Selaginella beitelii,A.R.Sm.,Ann. Missouri Bot. Gard. 77(2): 264. 1990,SELAGINELLACEAE,167
+Selaginella brevifolia,Baker,J. Bot. 21(3): 83. 1883,SELAGINELLACEAE,167
+Selaginella breweriana,A.R.Sm.,Ann. Missouri Bot. Gard. 77(2): 266. 1990,SELAGINELLACEAE,167
+Selaginella breynii,Spring in Mart.,Fl. Bras. 1(2): 121. 1840,SELAGINELLACEAE,167
+Selaginella cabrerensis,Hieron.,Hedwigia 43: 29. 1904,SELAGINELLACEAE,167
+Selaginella calceolata,Jermy & J.M.Rankin,"Bull. Brit. Mus. (Nat. Hist.), Bot. 9(4): 314. 1981",SELAGINELLACEAE,167
+Selaginella calosticha,Spring,Mém. Acad. Roy. Sci. Belgique 24(1): 206. 1850,SELAGINELLACEAE,167
+Selaginella cardiophylla,Valdespino,Brittonia 44(2): 200. 1992,SELAGINELLACEAE,167
+Selaginella cavifolia,A.Braun,"Ann. Sci. Nat., Bot. Sér. 5, 3: 272. 1865",SELAGINELLACEAE,167
+Selaginella chrysoleuca,Spring,Bull. Acad. Roy. Sci. Bruxelles 10(1): 226. 1843,SELAGINELLACEAE,167
+Selaginella coarctata,Spring in Mart.,Fl. Bras. 1(2): 126. 1840,SELAGINELLACEAE,167
+Selaginella conduplicata,Spring in Mart.,Fl. Bras. 1(2): 129. 1840,SELAGINELLACEAE,167
+Selaginella convoluta,(Arnott) Spring in Mart.,Fl. Bras. 1(2): 131. 1840,SELAGINELLACEAE,167
+Selaginella cruciformis,Alston ex Crabbe & Jermy,Fern Gaz. 11: 257. 1976,SELAGINELLACEAE,167
+Selaginella cyclophylla,A.R.Sm.,Ann. Missouri Bot. Gard. 77(2): 266. 1990,SELAGINELLACEAE,167
+Selaginella difussa,(C.Presl) Spring,Bull. Acad. Roy. Sci. Bruxelles 10(1): 143. 1843,SELAGINELLACEAE,167
+Selaginella epirrhizos,Spring,Bull. Acad. Roy. Sci. Bruxelles 10(1): 229. 1843,SELAGINELLACEAE,167
+Selaginella flabellata,(L.) Spring,"Bull. Acad. Roy. Sci. Bruxelles 10(1): 225, no. 86. 1843",SELAGINELLACEAE,167
+Selaginella flabellata var. latifrons,A.Braun,"Ann. Sci. Nat. Bot., Sér. 5, 3: 278. 1865",SELAGINELLACEAE,167
+Selaginella flacca,Alston,Bull. Br. Mus. Nat. Hist. (Bot.) 9(4): 269. 1981,SELAGINELLACEAE,167
+Selaginella flagellata,Spring,Bull. Acad. Roy. Sci. Bruxelles 10(1): 228. 1843,SELAGINELLACEAE,167
+Selaginella fragilis,A.Braun,"Ann. Sci. Nat. Bot., Sér. 5, 3: 305. 1865",SELAGINELLACEAE,167
+Selaginella gigantea,Steyerm. & A.R.Sm.,Ann. Missouri Bot. Gard. 73: 209. 1986,SELAGINELLACEAE,167
+Selaginella haematodes,(Kunze) Spring in Mart.,Fl. Bras. 1(2): 126. 1840,SELAGINELLACEAE,167
+Selaginella hartii,Hieron. in Urb.,Symb. Antill. 3: 525. 1903,SELAGINELLACEAE,168
+Selaginella hemicardia,Valdespino,Brittonia 44(2): 210. 1992,SELAGINELLACEAE,168
+Selaginella hirsuta,Alston ex Crabbe & Jermy,Amer. Fern J. 63(3): 138. 1973,SELAGINELLACEAE,168
+Selaginella horizontalis,(C.Presl) Spring,Bull. Acad. Roy. Sci. Bruxelles 10(1): 226. 1843,SELAGINELLACEAE,168
+Selaginella humboldtiana,A.Braun,"Ann. Sci. Nat., Bot. Sér. 5, 3: 293. 1865",SELAGINELLACEAE,168
+Selaginella imbricans,A.R.Sm.,Ann. Missouri Bot. Gard. 77(2): 266. 1990,SELAGINELLACEAE,168
+Selaginella kochii,Hieron. in Kock-Grünberg,Reisen in Nordwest-Brazilien 2: 361. 1910,SELAGINELLACEAE,168
+Selaginella kunzeana,A.Braun,"Ann. Sci. Nat., Bot. Sér. 5, 3: 296. 1865",SELAGINELLACEAE,168
+Selaginella lechleri,Hieron. in Engl. & Prantl,"Nat. Pflanzenfam. I, 4: 683. 1901",SELAGINELLACEAE,168
+Selaginella lychnuchus,Spring,Mém. Acad. Roy. Sci. Belgique 24(1): 247. 1850,SELAGINELLACEAE,168
+Selaginella marahuacae,A.R.Sm.,Ann. Missouri Bot. Gard. 77(2): 268. 1990,SELAGINELLACEAE,168
+Selaginella marginata,(Humb. & Bonpl. ex Willd.) Spring,Flora 21: 194. 1838,SELAGINELLACEAE,168
+Selaginella meridensis,Alston,"Bull. Brit. Mus. (Nat. Hist.), Bot. 9(4): 267. 1981",SELAGINELLACEAE,168
+Selaginella microdonta,A.C.Sm.,Bull. Torrey Bot. Club 58: 313. 1931,SELAGINELLACEAE,168
+Selaginella microphylla,(Kunth) Spring,Bull. Acad. Roy. Sci. Bruxelles 10(1): 234. 1843,SELAGINELLACEAE,168
+Selaginella minima,Spring,Bull. Acad. Roy. Sci. Bruxelles 10(1): 139. 1843,SELAGINELLACEAE,168
+Selaginella moritziana,Spring ex Klotzsch,Linnaea 20: 436. 1847,SELAGINELLACEAE,168
+Selaginella muscosa,Spring in Mart.,Fl. Bras. 1(2): 120. 1840,SELAGINELLACEAE,168
+Selaginella neblinae,A.R.Sm.,Ann. Missouri Bot. Gard. 77(2): 268. 1990,SELAGINELLACEAE,168
+Selaginella novae-hollandiae,(Sw.) Spring,Bull. Acad. Roy. Sci. Bruxelles 10(1): 234. 1843,SELAGINELLACEAE,168
+Selaginella ovifolia,Baker,J. Bot. London 2: 90. 1884,SELAGINELLACEAE,168
+Selaginella ovifolia subsp. philipsonii,Jermy & Rankin,"Bull. Brit. Mus. (Nat. Hist.), Bot. 9(4): 294. 1981",SELAGINELLACEAE,168
+Selaginella pallescens,(C.Presl) Spring in Mart.,Fl. Bras. 1(2): 132. 1840,SELAGINELLACEAE,168
+Selaginella pallescens var. pallescens,,,SELAGINELLACEAE,168
+Selaginella palmiformis,Alston ex Crabbe & Jermy,Amer. Fern J. 63(3): 141. 1973,SELAGINELLACEAE,168
+Selaginella parkeri,(Hook. & Grev.) Spring,Bull. Acad. Roy. Sci. Bruxelles 10(1): 146. 1843,SELAGINELLACEAE,168
+Selaginella pearcei,Baker,"J. Bot., Lond. 22: 246. 1884",SELAGINELLACEAE,168
+Selaginella poeppigiana,(Spring) Spring ex Splitg.,Tijdschr. Natuurl. Gesch. Physiol. 7: 443. 1840,SELAGINELLACEAE,168
+Selaginella popayanensis,Hieron.,Hedwigia 43: 9. 1904,SELAGINELLACEAE,168
+Selaginella porelloides,(Lam.) Spring,Bull. Acad. Roy. Sci. Bruxelles 10(1): 141. 1843,SELAGINELLACEAE,168
+Selaginella porphyrospora,A.Braun,"Ann. Sci. Nat., Bot. Sér. 5, 3: 286. 1865",SELAGINELLACEAE,168
+Selaginella potaroensis,Jenman,"Gard. Chron. Sér. 3, 2: 154. 1887",SELAGINELLACEAE,168
+Selaginella producta,Baker,J. Bot. 21(8): 243. 1883,SELAGINELLACEAE,168
+Selaginella pruskiana,Valdespino,Brittonia 44(2): 202. 1992,SELAGINELLACEAE,168
+Selaginella pubens,A.R.Sm.,Ann. Missouri Bot. Gard. 77(2): 269. 1990,SELAGINELLACEAE,168
+Selaginella radiata,(Aubl.) Spring,Bull. Acad. Roy. Sci. Bruxelles 10(1): 143. 1843,SELAGINELLACEAE,168
+Selaginella revoluta,Baker,J. Bot. 21(5): 141. 1883,SELAGINELLACEAE,168
+Selaginella rhodostachya,Baker,Timehri 5: 221. 1886,SELAGINELLACEAE,168
+Selaginella roraimensis,Baker,Timehri 5: 221. 1886,SELAGINELLACEAE,168
+Selaginella sartorii,Hieron.,Hedwigia 39: 304. 1900,SELAGINELLACEAE,168
+Selaginella scalariformis,A.C.Sm.,Bull. Torrey Bot. Club 58: 314. 1931,SELAGINELLACEAE,168
+Selaginella schultesii,Alston ex Crabbe & Jermy,Amer. Fern J. 63(3): 141. 1973,SELAGINELLACEAE,168
+Selaginella sellowii,Hieron.,Hedwigia 39: 306. 1900,SELAGINELLACEAE,168
+Selaginella silvestris,Asplund,Ark. Bot. 20A(7): 30. 1926,SELAGINELLACEAE,168
+Selaginella simplex,Baker,J. Bot. 23: 293. 1885,SELAGINELLACEAE,168
+Selaginella smithiorum,Valdespino,Brittonia 45(4): 322. 1993,SELAGINELLACEAE,168
+Selaginella sobolifera,A.R.Sm.,Ann. Missouri Bot. Gard. 77(2): 269. 1990,SELAGINELLACEAE,168
+Selaginella sobolifera var. sobolifera,,,SELAGINELLACEAE,168
+Selaginella substipitata,Spring,Bull. Acad. Roy. Sci. Bruxelles 10(1): 227. 1843,SELAGINELLACEAE,168
+Selaginella tenella,(P.Beauv.) Spring,Bull. Acad. Roy. Sci. Bruxelles 10: 234. 1843,SELAGINELLACEAE,168
+Selaginella terezoana,Bautista,"Bol. Mus. Paraense Hist. Nat., Sér. 2, Bot. 45: 1. 1974",SELAGINELLACEAE,168
+Selaginella thysanophylla,A.R.Sm.,Ann. Missouri Bot. Gard. 77(2): 270. 1990,SELAGINELLACEAE,168
+Selaginella truncata,H.Karst. ex A.Braun,"Index Sem. Hort. Bot., Berl. Appendix 1857",SELAGINELLACEAE,169
+Selaginella tuberculata,Spruce ex Baker,J. Bot. 21(3): 83. 1883,SELAGINELLACEAE,169
+Selaginella tyleri,A.C.Sm.,Bull. Torrey Bot. Club 58: 311. 1931,SELAGINELLACEAE,169
+Selaginella umbrosa,Lem. ex Hieron. in Engl. & Prantl,"Nat. Pflanzenfam. I, 4: 683. 1901",SELAGINELLACEAE,169
+Selaginella valdepilosa,Baker,J. Bot. 21: 82. 1883,SELAGINELLACEAE,169
+Selaginella valdepilosa subsp. valdepilosa,,,SELAGINELLACEAE,169
+Selaginella vernicosa,Baker,Timehri 5: 220. 1886,SELAGINELLACEAE,169
+Selaginella versatilis,A.R.Sm.,Ann. Missouri Bot. Gard. 77(2): 270. 1990,SELAGINELLACEAE,169
+Selaginella viticulosa,Klotzsch,Linnaea 18: 524. 1844,SELAGINELLACEAE,169
+Selaginella wurdackii,Alston,"Bull. Brit. Mus. (Nat. Hist.), Bot. 9(4): 280. 1981",SELAGINELLACEAE,169
+Sticherus bifidus,(Willd.) Ching,Sunyatsenia 5(4): 282. 1940,GLEICHENIACEAE,136
+Sticherus cundinimarcensis,(Hieron.) Nakai,Bull. Natl. Sci. Mus. 29: 15. 1950,GLEICHENIACEAE,136
+Sticherus nudus,(Moritz ex Reichardt) Nakai,Bull. Natl. Sci. Mus. 29: 23. 1950,GLEICHENIACEAE,136
+Sticherus pallescens,(Mett.) Vareschi,Fl. Venezuela 1: 180. 1968,GLEICHENIACEAE,136
+Sticherus penniger,(Mart.) Copel.,Gen. Fil. (Ann. Cryptog. Phytopathol.) 5: 27. 1947,GLEICHENIACEAE,136
+Sticherus remotus,(Kaulf.) Chrysler,Amer. J. Bot. 31: 483. 1944,GLEICHENIACEAE,136
+Sticherus revolutus,(Kunth) Ching,Sunyatsenia 5(4): 285. 1940,GLEICHENIACEAE,136
+Sticherus rubiginosus,(Mett.) Nakai,Bull. Natl. Sci. Mus. 29: 28. 1950,GLEICHENIACEAE,136
+Sticherus tepuiensis,A.R.Sm.,Ann. Missouri Bot. Gard. 77: 253. 1990,GLEICHENIACEAE,137
+Sticherus tomentosus,(Cav. ex Sw.) A.R.Sm.,Ann. Missouri Bot. Gard. 77: 255. 1990,GLEICHENIACEAE,137
+Stigmatopteris lechleri,(Mett.) C.Chr.,Kongel. Danske Vidensk. Selsk. Skr. Naturvidensk. Math. Afd. ser. 8(6): 28. 1919,DRYOPTERIDACEAE,130
+Stigmatopteris longicaudata,(Liebm.) C.Chr.,Bot. Tidsskr. 29: 300. 1909,DRYOPTERIDACEAE,130
+Stigmatopteris nephrodioides,(Klotzsch) C.Chr.,Bot. Tidsskr. 29: 299. 1909,DRYOPTERIDACEAE,130
+Stigmatopteris pterorhachis,R.C.Moran,Ann. Missouri Bot. Gard. 78: 904. 1991,DRYOPTERIDACEAE,130
+Stigmatopteris rotundata,(Willd.) C.Chr.,Bot. Tidsskr. 29: 297. 1909,DRYOPTERIDACEAE,130
+Stigmatopteris tyucana,(Raddi) C.Chr.,Index Filic. 98. 1906,DRYOPTERIDACEAE,130
+Taxodium distichum,(L.) Rich.,Ann. Mus. Natl. Hist. Nat. 16: 298. 1810,TAXODIACEAE,182
+Tectaria amphiblestra,R.M.Tryon & A.F.Tryon,Rhodora 83(833): 136. 1981,DRYOPTERIDACEAE,130
+Tectaria antioquoiana,(Baker) C.Chr.,"Index Filic., Suppl. 3, 177. 1934",DRYOPTERIDACEAE,130
+Tectaria heracleifolia,(Willd.) Underw.,Bull. Torrey Bot. Club 33(3): 200. 1906,DRYOPTERIDACEAE,130
+Tectaria incisa,Cav.,Descr. Pl. 249. 1802,DRYOPTERIDACEAE,130
+Tectaria lizarzaburui,(Sodiro) C.Chr.,"Index Filic., Suppl. 3, 181. 1934",DRYOPTERIDACEAE,130
+Tectaria plantaginea,(Jacq.) Maxon,Contr. U. S. Natl. Herb. 10(7): 494. 1908,DRYOPTERIDACEAE,130
+Tectaria plantaginea var. macrocarpa,(Fée) C.V.Morton,Amer. Fern J. 56(3): 123. 1956,DRYOPTERIDACEAE,130
+Tectaria plantaginea var. plantaginea,,,DRYOPTERIDACEAE,130
+Tectaria trifoliata,(L.) Cav.,Descr. Pl. 249. 1802,DRYOPTERIDACEAE,130
+Tectaria trinitensis,Maxon,Amer. Fern J. 20: 3. 1930,DRYOPTERIDACEAE,130
+Terpsichore alfarii,(Donn.Sm.) A.R.Sm.,Novon 3(4): 485. 1993,GRAMMITIDACEAE,139
+Terpsichore amphidasyon,(Kunze ex Mett.) A.R.Sm.,Novon 3(4): 485. 1993,GRAMMITIDACEAE,139
+Terpsichore asplenifolia,(L.) A.R.Sm.,Novon 3(4): 485. 1993,GRAMMITIDACEAE,139
+Terpsichore chrysleri,(Proctor ex Copel.) A.R.Sm.,Novon 3(4): 486. 1993,GRAMMITIDACEAE,139
+Terpsichore concinna,(A.R.Sm.) A.R.Sm.,Novon 3(4): 486. 1993,GRAMMITIDACEAE,139
+Terpsichore cultrata,(Bory ex Willd.) A.R.Sm.,Novon 3(4): 486. 1993,GRAMMITIDACEAE,139
+Terpsichore jamesonioides,(Fée) A.R.Sm.,Novon 3(4): 487. 1993,GRAMMITIDACEAE,139
+Terpsichore longisetosa,(Hook.) A.R.Sm.,Novon 3(4): 487. 1993,GRAMMITIDACEAE,139
+Terpsichore mollissima,(Fée) A.R.Sm.,Novon 3(4): 487. 1993,GRAMMITIDACEAE,139
+Terpsichore semihirsuta,(Klotzsch) A.R.Sm.,Novon 3(4): 488. 1993,GRAMMITIDACEAE,139
+Terpsichore senilis,(Fée) A.R.Sm.,Novon 3(4): 488. 1993,GRAMMITIDACEAE,140
+Terpsichore staheliana,(Posth.) A.R.Sm.,Novon 3(4): 488. 1993,GRAMMITIDACEAE,140
+Terpsichore subtilis,(Kunze ex Klotzsch) A.R.Sm.,Novon 3(4): 488. 1993,GRAMMITIDACEAE,140
+Terpsichore taxifolia,(L.) A.R.Sm.,Novon 3(4): 488. 1993,GRAMMITIDACEAE,140
+Terpsichore variabilis,(Mett. ex Kuhn) A.R.Sm.,Novon 3(4): 488. 1993,GRAMMITIDACEAE,140
+Terpsichore xanthotrichia,(Klotzsch) A.R.Sm.,Novon 3(4): 488. 1993,GRAMMITIDACEAE,140
+Thelypteris abrupta,(Desv.) Proctor,Rhodora 61: 306. 1959,THELYPTERIDACEAE,170
+Thelypteris andicola,A.R.Sm.,"Fieldiana, Bot. 29(16): 17. 1992",THELYPTERIDACEAE,170
+Thelypteris angustifolia,(Willd.) Proctor,"Bull. Inst. Jamaica, Sci. Ser. 5: 57. 1953",THELYPTERIDACEAE,170
+Thelypteris arborea,(Brause) A.R.Sm.,Acta Bot. Venez. 14(3): 7. 1984,THELYPTERIDACEAE,170
+Thelypteris arborescens,(Humb. & Bonpl. ex Willd.) C.V.Morton,Contr. U. S. Natl. Herb. 38 (2): 50. 1967,THELYPTERIDACEAE,170
+Thelypteris arenosa,A.R.Sm.,Fl. Ecuador 18: 21. 1983,THELYPTERIDACEAE,170
+Thelypteris aspidioides,(Willd.) R.M.Tryon,Rhodora 69: 5. 1967,THELYPTERIDACEAE,170
+Thelypteris balbisii,(Spreng.) Ching,"Bull. Fan Mem. Inst. Biol., Bot. 10: 250. 1941",THELYPTERIDACEAE,170
+Thelypteris binervata,A.R.Sm.,Acta Bot. Venez. 14(3): 6. 1984,THELYPTERIDACEAE,170
+Thelypteris biolleyi,(H.Christ) Proctor,"Bull. Inst. Jamaica, Sci. Ser. 5: 58. 1953",THELYPTERIDACEAE,170
+Thelypteris brachypoda,(Baker) C.V.Morton,"Fieldiana, Bot. 28(1): 10. 1951",THELYPTERIDACEAE,170
+Thelypteris caucaensis,(Hieron.) Alston,J. Wash. Acad. Sci. 48(7): 233. 1958,THELYPTERIDACEAE,170
+Thelypteris cheilanthoides,(Kunze) Proctor,"Bull. Inst. Jamaica, Sci. Ser. 5: 58. 1953",THELYPTERIDACEAE,170
+Thelypteris cheilanthoides var. cheilanthoides,,,THELYPTERIDACEAE,170
+Thelypteris chrysodioides,(Fée) C.V.Morton,Contr. U. S. Natl. Herb. 38: 51. 1967,THELYPTERIDACEAE,170
+Thelypteris chrysodioides var. goyazensis,(Maxon & C.V.Morton) C.V.Morton,Contr. U.S. Natl. Herb. 38: 51. 1967,THELYPTERIDACEAE,170
+Thelypteris cinerea,(Sodiro) A.R.Sm.,Phytologia 34: 233. 1976,THELYPTERIDACEAE,171
+Thelypteris clivalis,A.R.Sm.,"Fieldiana, Bot. 29(16): 45. 1992",THELYPTERIDACEAE,171
+Thelypteris concinna,(Willd.) Ching,"Bull. Fan Mem. Inst. Biol., Bot. 10: 251. 1941",THELYPTERIDACEAE,171
+Thelypteris conspersa,(Schrad.) A.R.Sm.,Univ. Calif. Publ. Bot. 59: 60. 1971,THELYPTERIDACEAE,171
+Thelypteris curta,(H.Christ) C.F.Reed,Phytologia 17(4): 270. 1968,THELYPTERIDACEAE,171
+Thelypteris decussata,(L.) Proctor,"Bull. Inst. Jamaica, Sci. Ser. 5: 58. 1953",THELYPTERIDACEAE,171
+Thelypteris decussata var. decussata,,,THELYPTERIDACEAE,171
+Thelypteris deflexa,(C.Presl) R.M.Tryon,Rhodora 69: 5. 1967,THELYPTERIDACEAE,171
+Thelypteris demerarana,(Baker) C.F.Reed,Phytologia 17(4): 271. 1968,THELYPTERIDACEAE,171
+Thelypteris dentata,(Forssk.) E.St.John,Amer. Fern J. 26: 44. 1936,THELYPTERIDACEAE,171
+Thelypteris diplazioides,(Moritz ex Mett.) Ching,"Bull. Inst. Jamaica, Sci. Ser. 5: 59. 1953",THELYPTERIDACEAE,171
+Thelypteris ensiformis,(C.Chr.) R.M.Tryon,Rhodora 69: 6. 1967,THELYPTERIDACEAE,171
+Thelypteris euchlora,(Sodiro) C.F.Reed,Phytologia 17(4): 275. 1968,THELYPTERIDACEAE,171
+Thelypteris fendleri,(Eaton) C.F.Reed,Phytologia 17(4): 276. 1968,THELYPTERIDACEAE,171
+Thelypteris frigida,(H.Christ) A.R.Sm. & Lellinger,Amer. Fern J. 75: 31. 1985,THELYPTERIDACEAE,171
+Thelypteris funckii,(Mett.) Alston,J. Wash. Acad. Sci. 48(7): 233. 1958,THELYPTERIDACEAE,171
+Thelypteris gardneriana,(Baker) C.F.Reed,Phytologia 17(4): 278. 1968,THELYPTERIDACEAE,171
+Thelypteris gemmulifera,(Hieron.) A.R.Sm.,Opera Bot. 56: 30. 1980,THELYPTERIDACEAE,171
+Thelypteris glandulosa,(Desv.) Proctor,Rhodora 61: 306. 1959,THELYPTERIDACEAE,171
+Thelypteris glandulosa var. glandulosa,,,THELYPTERIDACEAE,171
+Thelypteris gracilis,(Heward) Proctor,"Bull. Inst. Jamaica, Sci. Ser. 5: 60. 1953",THELYPTERIDACEAE,171
+Thelypteris grandis,A.R.Sm.,Univ. Calif. Publ. Bot. 59: 96. 1971,THELYPTERIDACEAE,171
+Thelypteris grandis var. grandis,,,THELYPTERIDACEAE,171
+Thelypteris grandis var. pallescens,(C.Chr.) A.R.Sm.,Univ. Calif. Publ. Bot. 59: 99. 1971,THELYPTERIDACEAE,171
+Thelypteris hispidula,(Decne.) C.F.Reed,Phytologia 17(4): 283. 1968,THELYPTERIDACEAE,171
+Thelypteris interrupta,(Willd.) K.Iwats.,J. Jap. Bot. 38(10): 314. 1963,THELYPTERIDACEAE,171
+Thelypteris kunthii,(Desv.) C.V.Morton,Contr. U. S. Natl. Herb. 38: 53. 1967,THELYPTERIDACEAE,171
+Thelypteris lepidula,(Hieron.) Alston,J. Wash. Acad. Sci. 48(7): 233. 1958,THELYPTERIDACEAE,171
+Thelypteris leprieurii,(Hook.) R.M.Tryon,Rhodora 69: 6. 1967,THELYPTERIDACEAE,171
+Thelypteris leprieurii var. costalis,(Baker) A.R.Sm.,Univ. Calif. Publ. Bot. 76: 26. 1980,THELYPTERIDACEAE,171
+Thelypteris leprieurii var. incana,(H.Christ) A.R.Sm.,Univ. Calif. Publ. Bot. 76: 26. 1980,THELYPTERIDACEAE,171
+Thelypteris leprieurii var. leprieurii,,,THELYPTERIDACEAE,171
+Thelypteris linkiana,(C.Presl) R.M.Tryon,Rhodora 69: 6. 1967,THELYPTERIDACEAE,171
+Thelypteris longifolia,(Desv.) R.M.Tryon,Rhodora 69: 7. 1967,THELYPTERIDACEAE,171
+Thelypteris macrophylla,(Kunze) C.V.Morton,Amer. Fern J. 61(1): 17. 1971,THELYPTERIDACEAE,171
+Thelypteris nephrodioides,(Klotzsch) Proctor,"Bull. Inst. Jamaica, Sci. Ser. 5: 61. 1953",THELYPTERIDACEAE,171
+Thelypteris nesiotica,(Maxon & C.V.Morton) C.V.Morton,Contr. U. S. Natl. Herb. 38: 43. 1967,THELYPTERIDACEAE,171
+Thelypteris oligocarpa,(Humb. & Bonpl. ex Willd.) Ching,"Bull. Fan Mem. Inst. Biol., Bot. 10: 253. 1941",THELYPTERIDACEAE,171
+Thelypteris opposita,(Vahl) Ching,"Bull. Fan Mem. Inst. Biol., Bot. 10: 251. 1941",THELYPTERIDACEAE,172
+Thelypteris opulenta,(Kaulf.) Fosberg,Smithsonian Contr. Bot. 8: 3. 1972,THELYPTERIDACEAE,172
+Thelypteris pachyrhachis,(Kunze ex Mett.) Ching,"Bull. Fan Mem. Inst. Biol., Bot. 10: 253. 1941",THELYPTERIDACEAE,172
+Thelypteris pachyrhachis var. pachyrhachis,,,THELYPTERIDACEAE,172
+Thelypteris patens,(Sw.) Small,Ferns Southeast. States 243. 1938,THELYPTERIDACEAE,172
+Thelypteris patens var. patens,,,THELYPTERIDACEAE,172
+Thelypteris patens var. scabriuscula,(C.Presl) A.R.Sm.,Univ. Calif. Publ. Bot. 59: 76. 1971,THELYPTERIDACEAE,172
+Thelypteris patens var. smithiana,Ponce,Darwiniana 28: 373. 1987,THELYPTERIDACEAE,172
+Thelypteris paucijuga,(Klotzsch) A.R.Sm.,Univ. Calif. Publ. Bot. 59: 98. 1971,THELYPTERIDACEAE,172
+Thelypteris pellita,(Willd.) Proctor & Lourteig,Bradea 5: 384. 1990,THELYPTERIDACEAE,172
+Thelypteris pennata,(Poir.) C.V.Morton,Contr. U. S. Natl. Herb. 38: 64. 1967,THELYPTERIDACEAE,172
+Thelypteris peradenia,A.R.Sm.,Ann. Missouri Bot. Gard. 77: 272. 1990,THELYPTERIDACEAE,172
+Thelypteris pilosissima,C.V.Morton,"Fieldiana, Bot. 28(1): 11. 1951",THELYPTERIDACEAE,172
+Thelypteris piloso-hispida,(Hook.) Alston,J. Wash. Sci. 48(7): 233. 1958,THELYPTERIDACEAE,172
+Thelypteris pilosula,(Klotzsch & H.Karst. ex Mett.) R.M.Tryon,Rhodora 69: 7. 1967,THELYPTERIDACEAE,172
+Thelypteris poiteana,(Bory) Proctor,"Bull. Inst. Jamaica, Sci. Ser. 5: 63. 1953",THELYPTERIDACEAE,172
+Thelypteris praetermissa,(Maxon) A.R.Sm.,Phytologia 34(3): 232. 1976,THELYPTERIDACEAE,172
+Thelypteris praetervisa,(Kuhn) A.R.Sm.,Univ. Calif. Publ. Bot. 76: 29. 1980,THELYPTERIDACEAE,172
+Thelypteris proctorii,A.R.Sm. & Lellinger,Proc. Biol. Soc. Wash. 98: 925. 1985,THELYPTERIDACEAE,172
+Thelypteris prolatipedis,Lellinger,Amer. Fern J. 67: 60. 1977,THELYPTERIDACEAE,172
+Thelypteris pteroidea,(Klotzsch) R.M.Tryon,Rhodora 69: 8. 1967,THELYPTERIDACEAE,172
+Thelypteris pusilla,(Mett.) Ching,"Bull. Fan Mem. Inst. Biol., Bot. 10: 254. 1941",THELYPTERIDACEAE,172
+Thelypteris reptans,(J.F.Gmel.) C.V.Morton,"Fieldiana, Bot. 28(1): 12. 1951",THELYPTERIDACEAE,172
+Thelypteris resinifera,(Desv.) Proctor,"Bull. Inst. Jamaica, Sci. Ser. 5: 63. 1953",THELYPTERIDACEAE,172
+Thelypteris reticulata,(L.) Proctor,"Bull. Inst. Jamaica, Sci. Ser. 5: 63. 1953",THELYPTERIDACEAE,172
+Thelypteris rolandii,(C.Chr.) R.M.Tryon,Rhodora 69: 8. 1967,THELYPTERIDACEAE,172
+Thelypteris roraimensis,(Baker) C.F.Reed,Phytologia 17(4): 310. 1968,THELYPTERIDACEAE,172
+Thelypteris rudis,(Kunze) Proctor,"Bull. Inst. Jamaica, Sci. Ser. 5: 64. 1953",THELYPTERIDACEAE,172
+Thelypteris rupestris,(Klotzsch) C.F.Reed,Phytologia 17(4): 310. 1968,THELYPTERIDACEAE,172
+Thelypteris salzmannii,(Fée) Maxon & C.V.Morton,Los Angeles Country Mus. Contr. Sci. 35: 7. 1960,THELYPTERIDACEAE,172
+Thelypteris scalaris,(H.Christ) Alston,J. Wash. Acad. Sci. 48 (7): 234. 1958,THELYPTERIDACEAE,172
+Thelypteris serrata,(Cav.) Alston,Kew Bull. 1932,THELYPTERIDACEAE,172
+Thelypteris straminea,(Baker) C.F.Reed,Phytologia 17(4): 316. 1968,THELYPTERIDACEAE,172
+Thelypteris tetragona,(Sw.) Small,Ferns S. E. States 256. 1938,THELYPTERIDACEAE,172
+Thelypteris tristis,(Kunze) R.M.Tryon,Rhodora 69: 8. 1967,THELYPTERIDACEAE,172
+Thuja orientalis,L.,Sp. Pl. 1: 1002. 1753,CUPRESSACEAE,179
+Trichomanes accedens,C.Presl,"Abh. Konigl. Bohm. Ges. Wiss., ser. 5, 6: 374. 1851",HYMENOPHYLLACEAE,143
+Trichomanes alatum,Sw.,J. Bot. (Schrader) 1800,HYMENOPHYLLACEAE,143
+Trichomanes angustatum,Carmich.,Trans. Linn. Soc. London 12: 513. 1818,HYMENOPHYLLACEAE,143
+Trichomanes angustifrons,(Fée) Wess.Boer in K.U.Kramer,Fl. Netherl. Antilles 1 (Pterid.): 17. 1962,HYMENOPHYLLACEAE,143
+Trichomanes ankersii,Parker ex Hook. & Grev.,Icon. Filic. 2(11). 1831,HYMENOPHYLLACEAE,143
+Trichomanes anomalum,Maxon & C.V.Morton,Bull. Torrey Bot. Club 75: 67. 1948,HYMENOPHYLLACEAE,143
+Trichomanes arbuscula,Desv.,Mém. Soc. Linn. Paris 6: 326. 1827,HYMENOPHYLLACEAE,143
+Trichomanes bicorne,Hook.,Icon. Pl. 1854,HYMENOPHYLLACEAE,143
+Trichomanes botryoides,Kaulf.,Enum. Filic. 263. 1824,HYMENOPHYLLACEAE,143
+Trichomanes caliginum,Lellinger,Amer. Fern J. 84(1): 1. 1994,HYMENOPHYLLACEAE,143
+Trichomanes capillaceum,L.,Sp. Pl. 2. 1099. 1753,HYMENOPHYLLACEAE,143
+Trichomanes capillaceum var. capillaceum,,,HYMENOPHYLLACEAE,143
+Trichomanes cellulosum,Klotzsch,Linnaea 18: 531. 1844,HYMENOPHYLLACEAE,143
+Trichomanes collariatum,Bosch,Ned. Kruidk. Arch. 4: 368. 1859,HYMENOPHYLLACEAE,143
+Trichomanes crinitum,Sw.,Prodr. 136. 1788,HYMENOPHYLLACEAE,143
+Trichomanes crispum,L.,Sp. Pl. 2: 1097. 1753,HYMENOPHYLLACEAE,143
+Trichomanes cristatum,Kaulf.,Enum. Filic. 265. 1824,HYMENOPHYLLACEAE,143
+Trichomanes dactylites,Sodiro,Anales Univ. Centr. Ecuador 6(44): 70. 1892,HYMENOPHYLLACEAE,143
+Trichomanes debile,Bosch,Ned. Kruidk. Arch. 5(2): 154. 1861,HYMENOPHYLLACEAE,143
+Trichomanes delicatum,Bosch,Ned. Kruidk. Arch. 5(2): 145. 1861,HYMENOPHYLLACEAE,143
+Trichomanes diaphanum,Kunth in Humb.,"Bonpl. & Kunth, Nov. Gen. Sp. (quarto ed.) 1: 25. 1816",HYMENOPHYLLACEAE,143
+Trichomanes diversifrons,(Bory) Mett. ex Sadeb. in Engl. & Prantl,"Nat. Pflanzenfam. I, 4: 108. 1899",HYMENOPHYLLACEAE,143
+Trichomanes egleri,P.G.Windisch,Bradea 4: 10. 1983,HYMENOPHYLLACEAE,143
+Trichomanes elegans,Rich.,Actes Soc. Hist. Nat. Paris 1: 114. 1792,HYMENOPHYLLACEAE,143
+Trichomanes guidoi,P.G.Windisch,Bradea 4: 9. 1983,HYMENOPHYLLACEAE,143
+Trichomanes hostmannianum,(Klotzsch) Kunze,Bot. Zeitung (Berlin) 5: 352. 1847,HYMENOPHYLLACEAE,143
+Trichomanes humboldtii,(Bosch) Lellinger,Mem. New York Bot. Gard. 38: 35. 1984,HYMENOPHYLLACEAE,143
+Trichomanes hymenoides,Hedw.,Fil. Gen. Sp. 14. 1799,HYMENOPHYLLACEAE,143
+Trichomanes hymenophylloides,Bosch,Ned. Kruidk. Arch. 5(3): 209. 1863,HYMENOPHYLLACEAE,143
+Trichomanes kapplerianum,J.W.Sturm in Mart.,Fl. Bras. 1(2): 276. 1859,HYMENOPHYLLACEAE,143
+Trichomanes krausii,Hook. & Grev.,Icon. Filic. 2. 1831,HYMENOPHYLLACEAE,143
+Trichomanes lineolatum,(Bosch) Hook. in Hook. & Baker,Syn. Fil. 73. 1867,HYMENOPHYLLACEAE,143
+Trichomanes lucens,Sw.,Prodr. 136. 1788,HYMENOPHYLLACEAE,143
+Trichomanes macilentum,Bosch,Ned. Kruidk. Arch. 5(2): 146. 1861,HYMENOPHYLLACEAE,143
+Trichomanes martiusii,C.Presl,"Hymenophyllaceae 15, 36. 1843",HYMENOPHYLLACEAE,143
+Trichomanes membranaceum,L.,Sp. Pl. 2: 1097. 1753,HYMENOPHYLLACEAE,143
+Trichomanes nummularium,(Bosch) C.Chr.,Index Filic. 645. 1906,HYMENOPHYLLACEAE,143
+Trichomanes osmundoides,DC. ex Poir. in Lam.,Encycl. 8: 65. 1808,HYMENOPHYLLACEAE,144
+Trichomanes ovale,(E.Fourn.) Wess.Boer,Acta Bot. Neerl. 11(3): 296. 1962,HYMENOPHYLLACEAE,144
+Trichomanes pedicellatum,Desv.,Ges. Naturf. Freunde Berlin Mag. Neuesten Entdeck. Gesammten Naturk. 5: 328. 1811,HYMENOPHYLLACEAE,144
+Trichomanes pellucens,Kunze,Linnaea 9: 104. 1834,HYMENOPHYLLACEAE,144
+Trichomanes pinnatum,Hedw.,Fil. Gen. Sp. 1799,HYMENOPHYLLACEAE,144
+Trichomanes plumosum,Kunze,Linnaea 9: 104. 1834,HYMENOPHYLLACEAE,144
+Trichomanes polypodioides,L.,Sp. Pl. 2: 1098. 1753,HYMENOPHYLLACEAE,144
+Trichomanes punctatum,Poir. in Lam.,Encycl. 8: 64. 1808,HYMENOPHYLLACEAE,144
+Trichomanes punctatum subsp. labiatum,(Jenman) Wess.Boer,Acta Bot. Neerl. 11(3): 302. 1962,HYMENOPHYLLACEAE,144
+Trichomanes punctatum subsp. punctatum,,,HYMENOPHYLLACEAE,144
+Trichomanes punctatum subsp. sphenoides,(Kunze) Wess.Boer,Acta Bot. Neerl. 11(3): 301. 1962,HYMENOPHYLLACEAE,144
+Trichomanes pusillum,Sw.,Prodr. 136. 1788,HYMENOPHYLLACEAE,144
+Trichomanes pyxidiferum,L.,Sp. Pl. 2: 1098. 1753,HYMENOPHYLLACEAE,144
+Trichomanes radicans,Sw.,J. Bot. (Schrader) 1800,HYMENOPHYLLACEAE,144
+Trichomanes reptans,Sw.,Prodr. 136. 1788,HYMENOPHYLLACEAE,144
+Trichomanes resinosum,R.C.Moran,Brittonia 52(3): 238. 2000,HYMENOPHYLLACEAE,144
+Trichomanes rigidum,Sw.,Prodr. 137. 1788,HYMENOPHYLLACEAE,144
+Trichomanes robustum,E.Fourn.,Bull. Soc. Bot. France 15: 147. 1868,HYMENOPHYLLACEAE,144
+Trichomanes roraimense,Jenman,"Gard. Chron. Ser. 3, 20: 716. 1896",HYMENOPHYLLACEAE,144
+Trichomanes rupestre,(Raddi) Bosch,Ned. Kruidk. Arch. 4: 370. 1859,HYMENOPHYLLACEAE,144
+Trichomanes spruceanum,Hook.,Icon. Pl. 1854,HYMENOPHYLLACEAE,144
+Trichomanes sprucei,Baker in Hook. & Baker,Syn. Fil. (ed. 1) 87. 1867,HYMENOPHYLLACEAE,144
+Trichomanes steyermarkii,P.G.Windisch & A.R.Sm.,Amer. Fern J. 80(1): 18. 1990,HYMENOPHYLLACEAE,144
+Trichomanes sublabiatum,Bosch,Ned. Kruidk. Arch. 5(2): 152. 1861,HYMENOPHYLLACEAE,144
+Trichomanes superbum,Bosch,Ned. Kruidk. Arch. 5(2): 203. 1861,HYMENOPHYLLACEAE,144
+Trichomanes tanaicum,Hook. ex J.W.Sturm in Mart.,Fl. Bras. 1(2): 260. 1859,HYMENOPHYLLACEAE,144
+Trichomanes trigonum,Desv.,Ges. Naturf. Freunde Berlin Mag. Neuesten Entdeck. Gesammten Naturk. 5: 328. 1811,HYMENOPHYLLACEAE,144
+Trichomanes trollii,Bergdolt,"Flora 127: 256, 264. 1933",HYMENOPHYLLACEAE,144
+Trichomanes tuerckheimii,H.Christ,Hedwigia 44: 361. 1905,HYMENOPHYLLACEAE,144
+Trichomanes vandenboschii,P.G.Windisch,Bradea 5(4): 57. 1988,HYMENOPHYLLACEAE,144
+Trichomanes vittaria,DC. ex Poir.,Encycl. 8: 65. 1808,HYMENOPHYLLACEAE,144
+Trichomanes windischianum,Lellinger,Amer. Fern J. 81(1): 34. 1991,HYMENOPHYLLACEAE,144
+Triplophyllum dicksonioides,(Fée) Holttum,Kew Bull. 41: 257. 1986,DRYOPTERIDACEAE,130
+Triplophyllum funestum,(Kunze) Holttum,Kew Bull. 41: 255. 1986,DRYOPTERIDACEAE,130
+Vittaria graminifolia,Kaulf.,Enum. Filic. 192. 1824,VITTARIACEAE,174
+Vittaria lineata,(L.) Sm.,Mém. Acad. Roy. Sci. (Turin) 5: 421. 1793,VITTARIACEAE,174
+Woodsia montevidensis,(Spreng.) Hieron.,Bot. Jahrb. Syst. 22: 363. 1896,DRYOPTERIDACEAE,130
+Zamia amazonum,D.W.Stev.,Fl. Colombia 21: 33. 2001,ZAMIACEAE,182
+Zamia lecointei,Ducke,Arch. Jar. Bot. Rio de Janeiro. 1: 9. 1915,ZAMIACEAE,182
+Zamia loddigesii,Miq.,Tijdschr. Natuurl. Gesch. Physiol. 10: 73. 1843,ZAMIACEAE,182
+Zamia muricata,Willd.,Sp. Pl. 4: 847. 1806,ZAMIACEAE,182
+Zamia ulei,Dammer,Verh. Bot. Vereins Prov. Brandenburg 47: 117. 1907,ZAMIACEAE,182
+Zygophlebia sectifrons,(Kunze ex Mett.) L.E.Bishop,Amer. Fern J. 79(3): 110. 1989,GRAMMITIDACEAE,140

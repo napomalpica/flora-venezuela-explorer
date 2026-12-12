@@ -1,0 +1,33 @@
+# Variedades y subespecies del Nuevo Catálogo (Hokche et al. 2008; pteridófitos, licófitos y gimnospermas, transcripción del escaneo) que la WCVP, por su nombre exacto, lleva a una especie aceptada distinta de la de su binomio. Sus estados y su altitud se asignan a esa especie, con nota en la ficha (POWO manda). Generado por scripts/build_web_data.py (calcular_reubicados_escaneo).
+nombre_catalogo,pagina,familia_catalogo,binomio,especie_del_binomio,estatus_wcvp,especie_wcvp,powo_id
+Alsophila imrayana var. basilaris,117,CYATHEACEAE,Alsophila imrayana,Alsophila imrayana,Synonym,Alsophila basilaris,3310951-4
+Blechnum auratum subsp. columbiense,115,BLECHNACEAE,Blechnum auratum,Blechnum auratum,Synonym,Blechnum columbiense,308369-2
+Blechnum binervatum subsp. acutum,116,BLECHNACEAE,Blechnum binervatum,Blechnum binervatum,Synonym,Blechnum acutum,17057930-1
+Blechnum binervatum subsp. fragile,116,BLECHNACEAE,Blechnum binervatum,Blechnum binervatum,Synonym,Blechnum fragile,33554-2
+Cnemidaria grandifolia var. obtusa,117,CYATHEACEAE,Cnemidaria grandifolia,Cyathea grandifolia,Synonym,Cyathea obtusa,73305-2
+Cnemidaria mutica var. chiricana,117,CYATHEACEAE,Cnemidaria mutica,Cyathea mutica,Synonym,Cyathea chiricana,73155-2
+Cyathea caracasana var. boliviensis,118,CYATHEACEAE,Cyathea caracasana,Cyathea caracasana,Synonym,Cyathea squamipes,17074430-1
+Cyathea caracasana var. chimborazensis,118,CYATHEACEAE,Cyathea caracasana,Cyathea caracasana,Synonym,Cyathea chimborazensis,73153-2
+Cyathea macrosora var. reginae,118,CYATHEACEAE,Cyathea macrosora,Cyathea macrosora,Synonym,Cyathea traillii,73410-2
+Cyathea macrosora var. vaupensis,118,CYATHEACEAE,Cyathea macrosora,Cyathea macrosora,Synonym,Cyathea vaupensis,77114671-1
+Doryopteris pedata var. multipartita,161,PTERIDACEAE,Doryopteris pedata,Hemionitis doryopteris,Synonym,Hemionitis raddiana,77182112-1
+Doryopteris pedata var. palmata,161,PTERIDACEAE,Doryopteris pedata,Hemionitis doryopteris,Synonym,Hemionitis mayoris,3321318-4
+Elaphoglossum boryanum var. eutecnum,126,DRYOPTERIDACEAE,Elaphoglossum boryanum,Elaphoglossum boryanum,Synonym,Elaphoglossum eutecnum,60431195-2
+Elaphoglossum crispatum var. beitelii,126,DRYOPTERIDACEAE,Elaphoglossum crispatum,Elaphoglossum crispatum,Synonym,Elaphoglossum beitelii,77088004-1
+Hymenophyllum polyanthos var. protrusum,142,HYMENOPHYLLACEAE,Hymenophyllum polyanthos,Hymenophyllum polyanthos,Synonym,Hymenophyllum protrusum,125849-2
+Lindsaea lancea var. elatior,122,DENNSTAEDTIACEAE,Lindsaea lancea,Lindsaea lancea,Synonym,Lindsaea elatior,77201912-1
+Lindsaea lancea var. leprieurii,122,DENNSTAEDTIACEAE,Lindsaea lancea,Lindsaea lancea,Synonym,Lindsaea leprieurii,140627-2
+Lindsaea lancea var. remota,122,DENNSTAEDTIACEAE,Lindsaea lancea,Lindsaea lancea,Synonym,Lindsaea pusilla,17136160-1
+Lindsaea parkeri subsp. steyermarkiana,122,DENNSTAEDTIACEAE,Lindsaea parkeri,Lindsaea parkeri,Synonym,Lindsaea steyermarkiana,3320496-4
+Lindsaea quadrangularis subsp. antillensis,122,DENNSTAEDTIACEAE,Lindsaea quadrangularis,Lindsaea quadrangularis,Synonym,Lindsaea antillensis,3320490-4
+Lindsaea stricta var. jamesoniiformis,122,DENNSTAEDTIACEAE,Lindsaea stricta,Lindsaea stricta,Synonym,Lindsaea jamesoniiformis,77201913-1
+Lycopodiella alopecuroides var. integerrima,150,LYCOPODIACEAE,Lycopodiella alopecuroides,Lycopodiella alopecuroides,Synonym,Lycopodiella longipes,17543840-1
+Microgramma tecta var. nana,155,POLYPODIACEAE,Microgramma tecta,Microgramma tecta,Synonym,Microgramma nana,77181916-1
+Polypodium polypodioides var. burchellii,157,POLYPODIACEAE,Polypodium polypodioides,Pleopeltis polypodioides,Synonym,Pleopeltis burchellii,77181917-1
+Polystichum montevidense var. nudicaule,129,DRYOPTERIDACEAE,Polystichum montevidense,Polystichum montevidense,Synonym,Polystichum nudicaule,283601-2
+Selaginella ovifolia subsp. philipsonii,168,SELAGINELLACEAE,Selaginella ovifolia,Selaginella ovifolia,Synonym,Selaginella philipsonii,77173692-1
+Tectaria plantaginea var. macrocarpa,130,DRYOPTERIDACEAE,Tectaria plantaginea,Dracoglossum plantagineum,Synonym,Dracoglossum sinuatum,77088174-1
+Thelypteris patens var. scabriuscula,172,THELYPTERIDACEAE,Thelypteris patens,Thelypteris patens,Synonym,Thelypteris schizotis,77146532-1
+Thelypteris patens var. smithiana,172,THELYPTERIDACEAE,Thelypteris patens,Thelypteris patens,Synonym,Thelypteris schizotis,77146532-1
+Trichomanes punctatum subsp. labiatum,144,HYMENOPHYLLACEAE,Trichomanes punctatum,Trichomanes punctatum,Synonym,Trichomanes labiatum,17230230-1
+Trichomanes punctatum subsp. sphenoides,144,HYMENOPHYLLACEAE,Trichomanes punctatum,Trichomanes punctatum,Synonym,Trichomanes sphenoides,257451-2

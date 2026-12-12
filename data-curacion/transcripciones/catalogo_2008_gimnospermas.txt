@@ -1,0 +1,79 @@
+# Nuevo Catálogo de la Flora Vascular de Venezuela (Hokche, Berry & Huber 2008), gimnospermas, pp. 179–182.
+# Transcripción literal de un escaneo del libro impreso (sin capa de texto; 4 páginas, recibido del autor el 2026-12-11),
+# hecha leyendo la imagen de cada columna ampliada y cotejada con una segunda lectura independiente (OCR de Windows)
+# por scripts/leer_catalogo_escaneo.py. Mismo formato que catalogo_2008_pteridofitas.txt:
+#   «== p. N»            página impresa
+#   «@ FAMILIA | resumen» encabezado de familia del margen, con su resumen literal
+#   «! texto»            nota del transcriptor (no es texto del libro)
+#   cualquier otra línea = una entrada aceptada completa, tal como la imprime el libro, con los cortes de línea unidos
+#   «X FAMILIA | texto»  nombre de «Sinónimos y nombres excluidos» impreso en redonda negrita (no es un simple sinónimo)
+#                        Los sinónimos «= aceptado» en cursiva y las «Referencias de interés» no se transcriben.
+! El escaneo empieza en la p. 179 con el encabezado completo de Araucariaceae y termina en la p. 182 con las referencias de Zamiaceae: las familias van en orden alfabético y todas traen su resumen, así que no falta ninguna. Las pp. 177–178 y 183–184 no se recibieron (portadilla o páginas sin entradas, por confirmar en el libro).
+== p. 179
+@ ARAUCARIACEAE | 1 género, 4 especies introducidas y cultivadas
+Araucaria araucana (Molina) K.Koch, Dendrol. 2(2): 206. 1873. Pinus araucana Molina, Sag. Stor. Nat. Chili 182. 1782. Arbol. Introducida y cultivada. 0–1630 m ME MI TA
+Araucaria bidwillii Hook., London J. Bot. 2: 503. 1843. Arbol. Introducida y cultivada. 50–1200 m AM DF
+Araucaria columnaris (J.R.Forst.) Hook., Bot. Mag. 1852. Cupressus columnaris J.R.Forst., Fl. Ins. Austr. 67. 1786. Arbol. Introducida y cultivada. 100–1000 m DF
+Araucaria heterophylla (Salisb.) Franco, An. Inst. Super. Agron. (Lisboa) 19: 11. 1952. Eutassa heterophylla Salisb., Trans. Linn. Soc. 8: 316. 1807. Arbol. Introducida y cultivada. 0–1630 m DF ME MI NE PO TA
+X ARAUCARIACEAE | Araucaria excelsa R.Br. = Araucaria columnaris, introducida y cultivada
+X ARAUCARIACEAE | Araucaria imbricata Pav. = Araucaria araucana, introducida y cultivada
+@ CUPRESSACEAE | 2 géneros, 4 especies introducidas y cultivadas
+Cupressus arizonica Greene, Bull. Torrey Bot. Club 9: 64. 1882. Arbol. Introducida y cultivada. DF MI
+Cupressus lusitanica Mill., Gard. Dict. ed. 8, 3. 1768. Arbol. Introducida y cultivada. 0–2200 m DF ME MI NE PO TA
+Cupressus sempervirens L., Sp. Pl. 1: 1002. 1753. Arbol. Introducida y cultivada. 290–760 m NE
+Thuja orientalis L., Sp. Pl. 1: 1002. 1753. Arbol o arbusto. Introducida y cultivada. NE PO
+@ CYCADACEAE | 1 género, 2 especies introducidas y cultivadas
+Cycas rumphii Miq., Bull. Sci. Phys. Mat. Neerl. 1839: 45. 1839. Arbol. Introducida y cultivada. 0–1000 m NE
+Cycas revoluta Thunb., Verh. Holl. Maatsch. Weetensch. Haarlem 20 (2): 424. 1782. Arbol. Introducida y cultivada. 0–1000 m MI NE PO
+@ EPHEDRACEAE | 1 género, 1 especie introducida y cultivada
+Ephedra americana Humb. & Bonpl. ex Willd., Sp. Pl. 4(2): 860. 1806. Arbusto. Introducida y cultivada. AM
+! Ephedra americana: el libro la da «Introducida y cultivada» en Amazonas (AM); se transcribe tal cual.
+== p. 180
+@ GNETACEAE | 1 género, 7 especies, incluyendo 1 especie endémica
+! p. 180: el escaneo de esta página está desenfocado; las cifras se leyeron en la imagen original del PDF (2355 × 3269 px), ampliada.
+Gnetum camporum (Markgr.) D.W.Stev. & T.Zanoni in Görts, Fl. Guianas Ser. A. Phanerogams 9: 14. 1991. Gnetum urens var. camporum Markgr., Acta Bot. Venez. 6: 371. 1972 [1971]. Liana. Endémica. 500–1500 m BO
+Gnetum leyboldii Tul., Ann. Sci. Nat., Bot. Sér. 4, 10: 117. 1858. Liana. 50–1700 m AM BO
+Gnetum nodiflorum ["nodiflora"] Brongn., Voy. Monde (Phan.) 1: 12. 1829. Liana. 50–1800 m AM BO
+Gnetum paniculatum Spruce ex Benth., Hooker's J. Bot. Kew Gard. Misc. 8: 357. 1856. Liana. 200–1100 m AM BO
+Gnetum schwackeanum Taub. ex Markgr., Bull. Jard. Bot. Buitenzorg Ser. 10: 450. 1930. Trepadora. 50–1300 m AM
+Gnetum urens (Aubl.) Blume, Tijdschr. Natuurk. Gesch. Physiol. 1: 155. 1834. Thoa urens Aubl., Hist. Pl. Guiane 2: 874. 1775. Trepadora. 130–1700 m AM BO
+Gnetum venosum Spruce ex Benth., Hooker's J. Bot. Kew Gard. Misc. 8: 358. 1856. Trepadora. 75 m BO
+@ PINACEAE | 1 géneros, 4 especies introducidas y cultivadas
+Pinus caribaea Morelet, Rev. Hort. Cote d'Or 1: 107. 1851. Arbol. Introducida y cultivada. 10 m MO PO
+Pinus halepensis Mill., Gard. Dict. (ed 8). 8. 1768. Arbol o arbusto. Introducida y cultivada. 1700 m AR
+Pinus parviflora Siebold & Zucc., Fl. Jap. 2: 27. 1844. Arbol o arbusto. Introducida y cultivada. 1700 m AR
+Pinus radiata D.Don, Trans. Linn. Soc. London 17: 442. 1837. Arbol o arbusto. Introducida y cultivada. 2200 m ME
+== p. 181
+@ PODOCARPACEAE | 3 géneros, 17 especies, incluyendo 4 especies endémicas
+Decussocarpus rospigliosii (Pilg.) de Laub., J. Arnold Arbor. 50(3): 347. 1969. Podocarpus rospigliosii Pilg., Notizbl. Bot. Gart. Berlin 8: 273. 1923. Arbol. 1700–3000 m ME TA TR
+Podocarpus acuminatus de Laub., Novon 2(4): 329. 1992. Arbol. 1900–2400 m AM BO
+Podocarpus aracensis de Laub. & Silba, Phytologia 65(5): 330. 1988. Arbol. 1200–2500 m AM BO
+Podocarpus brasiliensis de Laub. in Luces & Steyerm., Fl. Venezuela 11(2): 32. 1982. Arbol. 800–2300 m AM AN BO
+Podocarpus buchholzii de Laub. in Luces & Steyerm., Fl. Venezuela 11(2): 31. 1982. Arbusto o árbol. Endémica? 1500–2500 m AM AN BO
+! Podocarpus buchholzii: el libro imprime «Endémica?» (endemismo dudoso); no cuenta en las 4 endémicas del resumen de la familia.
+Podocarpus buchholzii var. neblinensis Silba, Phytologia 68(1): 66. 1990. Arbol o arbusto. 1200–2200 m AM
+Podocarpus celatus de Laub. in Luces & Steyerm., Fl. Venezuela 11(2): 35. 1982. Arbol. 400–1850 m AM BO ME TA TR
+Podocarpus coriaceus Rich., Comm. Bot. Conif. Cycad. 14. 1826. Arbol. 1600–2600 m AR DF MI TR
+Podocarpus guatemalensis Standl., Proc. Biol. Soc. Wash. 37: 49. 1924. Arbol. 400–700 m MI
+Podocarpus magnifolius J.Buchholz & N.E.Gray, J. Arnold Arbor. 29: 133. 1948. Arbol. 600–1900 m AM AR BO CA MI YA
+Podocarpus oleifolius D.Don ex Lamb., Descr. Pinus 2: 20. 1924 [Gen. Pin. ed. I. 2: 20. 1824]. Arbol. 700–3300 m AR BO DF LA ME TA TR
+Podocarpus oleifolius var. macrostachys (Parl.) J.Buchholz & N.E.Gray, J. Arnold Arbor. 29: 140. 1948. Podocarpus macrostachys Parl., Prodr. 16(2): 510. 1868. Arbol. 0–3400 m AR BO? DF LA? ME MI TA TR YA?
+Podocarpus pendulifolius J.Buchholz & N.E.Gray, J. Arnold Arbor. 29: 138. 1948. Arbol. Endémica. 0–3000 m ME TA TR
+Podocarpus roraimae Pilg., Notizbl. Königl. Bot. Gart. Berlin 5: 299. 1903. Arbol. Endémica. 1800–2700 m AM BO
+Podocarpus salicifolius Klotzsch & H.Karst. ex Endl., Syn. Conif. 209. 1847. Arbol. Endémica. 1400–2300 m AN AR CA DF MI YA
+Podocarpus steyermarkii J.Buchholz & N.E.Gray, J. Arnold Arbor. 29: 133. 1948. Arbol. 1500–2600 m AM AN BO
+Podocarpus tepuiensis J.Buchholz & N.E.Gray, J. Arnold Arbor. 29: 134. 1948. Arbol. Endémica. (100-) 700–2000 m AM BO
+Prumnopitys harmsiana (Pilg.) de Laub., Blumea 24(1): 190. 1978. Podocarpus harmsianus Pilg., Pflanzenr. IV, 5: 68. 1903. Arbol. 1600–3500 m AR DF ME MI TA TR
+Prumnopitys montana (Humb. & Bonpl. ex Willd.) de Laub., Blumea 24(1): 189. 1978. Taxus montana Humb. & Bonpl. ex Willd., Sp. Pl. 4: 857. 1805. Arbol. 1800–3600 m LA ME TA TR ZU
+X PODOCARPACEAE | Dacrydium lycopodioides Al.Brongn. & Gris, introducida y cultivada
+X PODOCARPACEAE | Podocarpus macrophyllus (Thunb.) Sweet, cultivada. No colectada nuevamente desde 1924
+== p. 182
+@ TAXODIACEAE | 1 género, 1 especie introducida y cultivada
+Taxodium distichum (L.) Rich., Ann. Mus. Natl. Hist. Nat. 16: 298. 1810. Cupressus disticha L., Sp. Pl. 1003. 1753. Arbusto. Introducida y cultivada. 2500–2800 m TA
+@ ZAMIACEAE | 1 género, 4 especies nativas
+Zamia amazonum D.W.Stev., Fl. Colombia 21: 33. 2001. Hierba. 50–1200 m AM
+Zamia lecointei Ducke, Arch. Jar. Bot. Rio de Janeiro. 1: 9. 1915. Hierba. 50–1700 m AM BO
+Zamia loddigesii Miq., Tijdschr. Natuurl. Gesch. Physiol. 10: 73. 1843. Hierba. 50–1200 m AR
+Zamia muricata Willd., Sp. Pl. 4: 847. 1806. Hierba. Introducida y cultivada. 0–250 m AM AR BO CA DF FA YA
+Zamia ulei Dammer, Verh. Bot. Vereins Prov. Brandenburg 47: 117. 1907 [1906]. Hierba. 200–300 m AM
+! Zamiaceae: el resumen dice «4 especies nativas» y el libro imprime 5 entradas; la quinta, Zamia muricata, la da «Introducida y cultivada» (p. 182), así que el resumen cuenta solo las nativas. Se transcribe tal cual; el estatus publicado sigue a POWO.

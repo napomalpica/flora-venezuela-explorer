@@ -13,7 +13,10 @@ Reglas científicas y de curación:
      entran en la tabla principal de especies válidas (0 sinónimos duplicados).
   3. Columna vertebral florística (presencia en Venezuela) basada únicamente en los
      3 grandes catálogos: Nuevo Catálogo (2008), WCVP / POWO (Kew) y GBIF (Herbario)
-     (más fuentes adicionales curadas como PteridoPortal).
+     (más fuentes adicionales curadas como PteridoPortal). El Excel base no transcribe los
+     pteridófitos, licófitos ni gimnospermas del Catálogo: salen de la transcripción del libro
+     impreso (pp. 113–182; data-curacion/catalogo_2008_escaneo.csv, scripts/leer_catalogo_escaneo.py),
+     con la misma forma de registro y la misma fuente «Nuevo Catálogo (2008)».
   4. El Libro Rojo de la Flora Venezolana (2020) opera como capa de evaluación de
      conservación y endemismo (igual que IUCN Red List): enriquece especies ya
      respaldadas en los catálogos, registra trazabilidad cuando el cruce es vía
@@ -1255,6 +1258,158 @@ def leer_fuente_excel_principal(ruta_excel):
     return registros_catalogo, registros_solo_lr
 
 
+ESCANEO_CATALOGO_CSV = os.path.join(CARPETA_CURACION, "catalogo_2008_escaneo.csv")
+
+
+HABITO_PTERIDO = re.compile(r"^(?:Hierba|Ep[ií]fita|Hemiep[ií]fita|Terrestre|Sax[ií]cola|Rup[ií]cola|Trepadora|"
+                            r"Subtrepadora|Acu[aá]tica|Lit[oó]fita|Helecho|[ÁA]rbol|Arbusto|Liana)")
+
+
+def _habito_impreso(texto):
+    """Frase de hábito de una entrada del Catálogo («Hierba terrestre», «Epífita o saxícola»,
+    «Helecho arborescente»): la primera frase que empieza por una palabra de hábito. Lo que
+    classify_functional_habit no reconoce («Terrestre», «Helecho arborescente») queda «No especificado»."""
+    return next((f for f in texto.split(". ") if HABITO_PTERIDO.match(f)), "")
+
+
+REUBICADOS_ESCANEO_CSV = os.path.join(CARPETA_CURACION, "catalogo_2008_escaneo_reubicados.csv")
+
+
+def _filas_escaneo():
+    """Entradas completas de data-curacion/catalogo_2008_escaneo.csv (sin los encabezados de especies con
+    variedades) y los híbridos escritos como fórmula, que se dejan fuera."""
+    filas, formulas = [], []
+    if not os.path.exists(ESCANEO_CATALOGO_CSV):
+        return filas, formulas
+    with open(ESCANEO_CATALOGO_CSV, encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(line for line in f if not line.startswith("#")):
+            if r["completa"] != "1":
+                continue
+            if "×" in r["nombre"].split()[2:3]:
+                formulas.append(r["nombre"])
+                continue
+            filas.append(r)
+    return filas, formulas
+
+
+def _es_infraespecifico(nombre):
+    return bool(re.search(r"\s(var|subsp)\.\s", nombre))
+
+
+def nombres_infra_escaneo():
+    """Variedades y subespecies impresas en el escaneo, para indexarlas en la WCVP antes del cruce."""
+    return {r["nombre"] for r in _filas_escaneo()[0] if _es_infraespecifico(r["nombre"])}
+
+
+def calcular_reubicados_escaneo(backbone, overrides):
+    """Variedades y subespecies del escaneo que la WCVP (nombre exacto, sin parecidos) lleva a una especie
+    aceptada distinta de la de su binomio (p. ej. «Lindsaea lancea var. remota» = Lindsaea pusilla).
+    POWO manda: esa entrada se une a esa especie, no a la del binomio. Escribe la auditoría
+    data-curacion/catalogo_2008_escaneo_reubicados.csv, que lee leer_catalogo_escaneo (también desde
+    build_explorador_data.py → catalog_altitude, para que la altitud siga la misma regla)."""
+    filas_out = []
+    for r in _filas_escaneo()[0]:
+        nombre = r["nombre"]
+        if not _es_infraespecifico(nombre):
+            continue
+        res_i = backbone.resolver(nombre, r["familia"], overrides=overrides, allow_fuzzy=False)
+        if not (res_i["matched"] and res_i["acc"]):
+            continue
+        binom = extraer_binomio_limpio(nombre)
+        res_b = backbone.resolver(binom, r["familia"], overrides=overrides, allow_fuzzy=False)
+        if res_b["matched"] and res_b["acc_id"] == res_i["acc_id"]:
+            continue
+        filas_out.append([nombre, r["pagina"], r["familia"], binom,
+                          res_b["acc"]["name"] if res_b["matched"] and res_b["acc"] else "",
+                          res_i["wcvp_status"], res_i["acc"]["name"], res_i["acc"]["powo_id"]])
+    with open(REUBICADOS_ESCANEO_CSV, "w", encoding="utf-8", newline="") as f:
+        f.write("# Variedades y subespecies del Nuevo Catálogo (Hokche et al. 2008; pteridófitos, licófitos y "
+                "gimnospermas, transcripción del escaneo) que la WCVP, por su nombre exacto, lleva a una especie "
+                "aceptada distinta de la de su binomio. Sus estados y su altitud se asignan a esa especie, con nota "
+                "en la ficha (POWO manda). Generado por scripts/build_web_data.py (calcular_reubicados_escaneo).\n")
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["nombre_catalogo", "pagina", "familia_catalogo", "binomio", "especie_del_binomio",
+                    "estatus_wcvp", "especie_wcvp", "powo_id"])
+        w.writerows(sorted(filas_out))
+    print(f"  Catálogo, escaneo: {len(filas_out)} variedades o subespecies que la WCVP une a otra especie "
+          f"({os.path.basename(REUBICADOS_ESCANEO_CSV)})")
+    return {r[0]: (r[6], r[1]) for r in filas_out}
+
+
+def _leer_reubicados_escaneo():
+    if not os.path.exists(REUBICADOS_ESCANEO_CSV):
+        return {}
+    with open(REUBICADOS_ESCANEO_CSV, encoding="utf-8", newline="") as f:
+        return {r["nombre_catalogo"]: (r["especie_wcvp"], r["pagina"])
+                for r in csv.DictReader(line for line in f if not line.startswith("#"))}
+
+
+def leer_catalogo_escaneo(reubicados=None):
+    """Pteridófitos y licófitos (pp. 113–176) y gimnospermas (pp. 179–182) del Nuevo Catálogo, que el
+    Excel base no incluye: data-curacion/catalogo_2008_escaneo.csv, leído de la transcripción del escaneo
+    del libro con scripts/leer_catalogo_escaneo.py. Un registro por binomio, con la misma forma que los del
+    Excel (fuente «Nuevo Catálogo (2008)»), a partir de sus entradas completas (no los encabezados de
+    especies con variedades):
+      - estados: unión de las siglas firmes; dudosos («?»): las que ninguna entrada da como firmes;
+      - altitud: envolvente de las entradas con rango; una sola cota = [X, X]; «< X m» no da altitud
+        (solo máximo: el mínimo no se inventa);
+      - endémica solo si todas sus entradas completas lo son (una variedad endémica no hace endémica a
+        la especie, como el «*» del Libro Rojo); «Endémica?» no cuenta (endemica_dudosa);
+      - clado según el grupo de la transcripción (pteridófitos 2, gimnospermas 3; Taxodiaceae del libro
+        no está en FAMILIAS_GIMNO porque POWO pone Taxodium en Cupressaceae);
+      - un híbrido escrito como fórmula («Marsilea deflexa × polycarpa») no es un nombre de la WCVP y no
+        se une a ninguno de sus progenitores: queda fuera, con aviso;
+      - una variedad o subespecie que la WCVP lleva a otra especie (`reubicados`, o si es None
+        data-curacion/catalogo_2008_escaneo_reubicados.csv; ver calcular_reubicados_escaneo) es un
+        registro aparte, con su nombre completo (el cruce la lleva a esa especie) y una nota.
+    El estatus impreso va por catalogo_2008_estatus.csv (leer_estatus_catalogo), como el del resto del libro."""
+    if reubicados is None:
+        reubicados = _leer_reubicados_escaneo()
+    filas_todas, formulas = _filas_escaneo()
+    por_clave = {}
+    for r in filas_todas:
+        clave = r["nombre"] if r["nombre"] in reubicados else extraer_binomio_limpio(r["nombre"])
+        por_clave.setdefault(clave, []).append(r)
+    recs = []
+    for clave, filas in por_clave.items():
+        firmes = sorted({s for r in filas for s in r["estados"].split()})
+        dudosos = sorted({s for r in filas for s in r["dudosos"].split()} - set(firmes))
+        alts = [(int(r["alt_min"]), int(r["alt_max"])) for r in filas if r["alt_min"] and r["alt_max"]]
+        fam = filas[0]["familia"]
+        clase = {r["clase_estatus"] for r in filas}
+        nota = ""
+        if clave in reubicados:
+            destino, pag = reubicados[clave]
+            nota = (f"Nuevo Catálogo (Hokche et al. 2008), p. {pag}: «{clave}», que la WCVP une a {destino}; "
+                    f"sus estados y su altitud se asignan a esa especie, no a {extraer_binomio_limpio(clave)}")
+        recs.append({
+            "fuentes": [FUENTE_CATALOGO],
+            "tiene_lr": False, "solo_lr": False, "es_gbif": False, "n_registros": 1,
+            "estatus_origen": "Cultivada" if clase == {"cultivada"} else "",
+            "nombre_original": clave,
+            "nombre_crudo": filas[0]["nombre"],
+            "familia_original": fam,
+            "habito": classify_functional_habit(_habito_impreso(filas[0]["texto"]), fam),
+            "end_cat": int(all(r["endemica"] == "1" for r in filas)),
+            "end_lr": 0, "lr_code": "NE", "lr_extra": [],
+            "alt_min": min(a for a, _ in alts) if alts else None,
+            "alt_max": max(b for _, b in alts) if alts else None,
+            "estados": firmes,
+            "nota": nota,
+            "clado_id": inferir_clado_id(fam, {"pteridofitos": 2, "gimnospermas": 3}[filas[0]["grupo"]]),
+            "estados_dudosos": dudosos,
+            "correccion_catalogo": "",
+            "escaneo_catalogo": True,
+        })
+    if formulas:
+        print(f"  [Catálogo, escaneo] híbridos escritos como fórmula, sin nombre en la WCVP: {', '.join(formulas)}")
+    por_grupo = Counter(r["clado_id"] for r in recs)
+    print(f"  Catálogo, transcripción del escaneo (pp. 113–182): {len(recs):,} registros "
+          f"(pteridófitos y licófitos {por_grupo[2]:,}; gimnospermas {sum(por_grupo.values()) - por_grupo[2]:,}; "
+          f"variedades unidas a otra especie {sum(1 for c in por_clave if c in reubicados)})")
+    return recs
+
+
 def _cargar_familias_genero_catalogo():
     """Familia de cada género según el Catálogo (leída del PDF) más los géneros que el Catálogo no
     acepta, comprobados en la WCVP (data-curacion/familias_genero_manual.csv)."""
@@ -1844,6 +1999,8 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
         raise SystemExit(f"Falta {ESTATUS_CATALOGO_CSV}: ejecute scripts/leer_catalogo_pdf.py --estatus.")
 
     registros_excel, registros_solo_lr = leer_fuente_excel_principal(ruta_excel)
+    # el Excel base no tiene los pteridófitos: van aparte, como entradas del mismo Catálogo
+    registros_excel += leer_catalogo_escaneo()
     registros_adicionales_curados, registros_gbif = leer_fuentes_adicionales()
     registros_adicionales_curados += leer_especies_nuevas_bibliografia()
     registros_crudos = registros_excel + registros_solo_lr + registros_adicionales_curados + registros_gbif
@@ -1854,6 +2011,9 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
     }
 
     nombres_obj = {r["nombre_original"].lower() for r in registros_crudos if r["nombre_original"]}
+    # variedades y subespecies del escaneo del Catálogo: se indexan para ver a qué especie las lleva la WCVP
+    infra_escaneo = nombres_infra_escaneo()
+    nombres_obj.update(n.lower() for n in infra_escaneo)
     nombres_obj.update(v.lower() for v in overrides.values())
     # GRIIS Venezuela (regla 5): sus nombres se resuelven con la WCVP como los de cualquier fuente
     griis_regs = griis_venezuela.leer()
@@ -1864,6 +2024,14 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
 
     backbone = WCVPBackbone(ruta_wcvp)
     backbone.cargar(nombres_obj, generos_obj, familias_obj)
+
+    # escaneo del Catálogo: una variedad que la WCVP une a otra especie va a esa especie (POWO manda)
+    reubicados_escaneo = calcular_reubicados_escaneo(backbone, overrides)
+    if reubicados_escaneo:
+        nuevos_escaneo = leer_catalogo_escaneo(reubicados_escaneo)
+        registros_excel[:] = [r for r in registros_excel if not r.get("escaneo_catalogo")] + nuevos_escaneo
+        registros_crudos = registros_excel + registros_solo_lr + registros_adicionales_curados + registros_gbif
+        nombres_excel_exactos.update(r["nombre_original"].lower() for r in nuevos_escaneo)
 
     # GRIIS → especie aceptada de la WCVP: primero el nombre de GRIIS (POWO manda); si la WCVP no lo
     # resuelve, el que GRIIS acepta. Sin parecidos (allow_fuzzy=False); el autor decide los homónimos.

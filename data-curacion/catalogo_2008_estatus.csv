@@ -1,4 +1,4 @@
-# Estatus en Venezuela de cada entrada aceptada del Nuevo Catálogo (Hokche et al. 2008), leído del PDF con scripts/leer_catalogo_pdf.py. frase_estatus = texto literal («Nativa y cultivada», «Introducida y naturalizada»…); vacía = el libro no imprime estatus (nativa). clase: nativa / introducida / cultivada / sin_estatus (= nativa) / desconocido (frase sin estatus, no decide). dudoso = 1 si solo hay estatus incierto («Naturalizada?», «Posiblemente cultivada»). completa = 0: encabezado de especie con variedades. pagina = página impresa. El PDF disponible cubre dicotiledóneas y monocotiledóneas (pp. 185–830).
+# Estatus en Venezuela de cada entrada aceptada del Nuevo Catálogo (Hokche et al. 2008), leído con scripts/leer_catalogo_pdf.py. frase_estatus = texto literal («Nativa y cultivada», «Introducida y naturalizada»…); vacía = el libro no imprime estatus (nativa). clase: nativa / introducida / cultivada / sin_estatus (= nativa) / desconocido (frase sin estatus, no decide). dudoso = 1 si solo hay estatus incierto («Naturalizada?», «Posiblemente cultivada»). completa = 0: encabezado de especie con variedades. pagina = página impresa. Cubre pteridófitos y licófitos (pp. 113–176) y gimnospermas (pp. 179–182), transcritos del escaneo del libro impreso (data-curacion/transcripciones/catalogo_2008_pteridofitas.txt y catalogo_2008_gimnospermas.txt, scripts/leer_catalogo_escaneo.py), y dicotiledóneas y monocotiledóneas (pp. 185–830, PDF).
 nombre,binomio,familia,pagina,frase_estatus,clase,dudoso,completa
 Aa hartwegii,Aa hartwegii,ORCHIDACEAE,753,,sin_estatus,0,1
 Aa maderoi,Aa maderoi,ORCHIDACEAE,753,,sin_estatus,0,1
@@ -16540,3 +16540,1322 @@ Zygosepalum lindeniae,Zygosepalum lindeniae,ORCHIDACEAE,785,,sin_estatus,0,1
 Zygosepalum tatei,Zygosepalum tatei,ORCHIDACEAE,785,,sin_estatus,0,1
 Zygostates apiculata,Zygostates apiculata,ORCHIDACEAE,786,,sin_estatus,0,1
 Zygostates obliqua,Zygostates obliqua,ORCHIDACEAE,786,,sin_estatus,0,1
+Acrostichum aureum,Acrostichum aureum,PTERIDACEAE,160,,sin_estatus,0,1
+Acrostichum danaeifolium,Acrostichum danaeifolium,PTERIDACEAE,160,,sin_estatus,0,1
+Actinostachys pennula,Actinostachys pennula,SCHIZAEACEAE,165,,sin_estatus,0,1
+Actinostachys subtrijuga,Actinostachys subtrijuga,SCHIZAEACEAE,165,,sin_estatus,0,1
+Adiantopsis radiata,Adiantopsis radiata,PTERIDACEAE,160,,sin_estatus,0,1
+Adiantum argutum,Adiantum argutum,PTERIDACEAE,160,,sin_estatus,0,1
+Adiantum braunii,Adiantum braunii,PTERIDACEAE,160,,sin_estatus,0,1
+Adiantum cajennense,Adiantum cajennense,PTERIDACEAE,160,,sin_estatus,0,1
+Adiantum capillus-veneris,Adiantum capillus-veneris,PTERIDACEAE,160,,sin_estatus,0,1
+Adiantum concinnum,Adiantum concinnum,PTERIDACEAE,160,,sin_estatus,0,1
+Adiantum deflectens,Adiantum deflectens,PTERIDACEAE,160,,sin_estatus,0,1
+Adiantum dolosum,Adiantum dolosum,PTERIDACEAE,160,,sin_estatus,0,1
+Adiantum fuliginosum,Adiantum fuliginosum,PTERIDACEAE,160,,sin_estatus,0,1
+Adiantum glaucescens,Adiantum glaucescens,PTERIDACEAE,160,,sin_estatus,0,1
+Adiantum henslovianum,Adiantum henslovianum,PTERIDACEAE,160,,sin_estatus,0,1
+Adiantum humile,Adiantum humile,PTERIDACEAE,160,,sin_estatus,0,1
+Adiantum latifolium,Adiantum latifolium,PTERIDACEAE,160,,sin_estatus,0,1
+Adiantum leprieurii,Adiantum leprieurii,PTERIDACEAE,160,,sin_estatus,0,1
+Adiantum lucidum,Adiantum lucidum,PTERIDACEAE,160,,sin_estatus,0,1
+Adiantum lunulatum,Adiantum lunulatum,PTERIDACEAE,160,,sin_estatus,0,1
+Adiantum macrophyllum,Adiantum macrophyllum,PTERIDACEAE,160,,sin_estatus,0,1
+Adiantum nudum,Adiantum nudum,PTERIDACEAE,161,,sin_estatus,0,1
+Adiantum obliquum,Adiantum obliquum,PTERIDACEAE,161,,sin_estatus,0,1
+Adiantum paraense,Adiantum paraense,PTERIDACEAE,161,,sin_estatus,0,1
+Adiantum patens,Adiantum patens,PTERIDACEAE,161,,sin_estatus,0,1
+Adiantum petiolatum,Adiantum petiolatum,PTERIDACEAE,161,,sin_estatus,0,1
+Adiantum phyllitidis,Adiantum phyllitidis,PTERIDACEAE,161,,sin_estatus,0,1
+Adiantum poiretii,Adiantum poiretii,PTERIDACEAE,161,,sin_estatus,0,1
+Adiantum polyphyllum,Adiantum polyphyllum,PTERIDACEAE,161,,sin_estatus,0,1
+Adiantum princeps,Adiantum princeps,PTERIDACEAE,161,,sin_estatus,0,1
+Adiantum pulverulentum,Adiantum pulverulentum,PTERIDACEAE,161,,sin_estatus,0,1
+Adiantum raddianum,Adiantum raddianum,PTERIDACEAE,161,,sin_estatus,0,1
+Adiantum serratodentatum,Adiantum serratodentatum,PTERIDACEAE,161,,sin_estatus,0,1
+Adiantum tenerum,Adiantum tenerum,PTERIDACEAE,161,,sin_estatus,0,1
+Adiantum terminatum,Adiantum terminatum,PTERIDACEAE,161,,sin_estatus,0,1
+Adiantum tetraphyllum,Adiantum tetraphyllum,PTERIDACEAE,161,,sin_estatus,0,1
+Adiantum tomentosum,Adiantum tomentosum,PTERIDACEAE,161,,sin_estatus,0,1
+Adiantum villosum,Adiantum villosum,PTERIDACEAE,161,,sin_estatus,0,1
+Aleuritopteris farinosa,Aleuritopteris farinosa,PTERIDACEAE,161,,sin_estatus,0,1
+Alsophila engelii,Alsophila engelii,CYATHEACEAE,117,,sin_estatus,0,1
+Alsophila erinacea,Alsophila erinacea,CYATHEACEAE,117,,sin_estatus,0,1
+Alsophila imrayana,Alsophila imrayana,CYATHEACEAE,117,,sin_estatus,0,0
+Alsophila imrayana var. basilaris,Alsophila imrayana,CYATHEACEAE,117,,sin_estatus,0,1
+Alsophila imrayana var. imrayana,Alsophila imrayana,CYATHEACEAE,117,,sin_estatus,0,1
+Ananthacorus angustifolius,Ananthacorus angustifolius,VITTARIACEAE,174,,sin_estatus,0,1
+Anemia adiantifolia,Anemia adiantifolia,SCHIZAEACEAE,165,,sin_estatus,0,1
+Anemia ayacuchensis,Anemia ayacuchensis,SCHIZAEACEAE,165,,sin_estatus,0,1
+Anemia buniifolia,Anemia buniifolia,SCHIZAEACEAE,165,,sin_estatus,0,1
+Anemia clinata,Anemia clinata,SCHIZAEACEAE,166,,sin_estatus,0,1
+Anemia ferruginea,Anemia ferruginea,SCHIZAEACEAE,166,,sin_estatus,0,0
+Anemia ferruginea var. ferruginea,Anemia ferruginea,SCHIZAEACEAE,166,,sin_estatus,0,1
+Anemia flexuosa,Anemia flexuosa,SCHIZAEACEAE,166,,sin_estatus,0,1
+Anemia hirsuta,Anemia hirsuta,SCHIZAEACEAE,166,,sin_estatus,0,1
+Anemia hirsuta var. humboldtiana,Anemia hirsuta,SCHIZAEACEAE,166,,sin_estatus,0,1
+Anemia hirta,Anemia hirta,SCHIZAEACEAE,166,,sin_estatus,0,1
+Anemia millefolia,Anemia millefolia,SCHIZAEACEAE,166,,sin_estatus,0,1
+Anemia oblongifolia,Anemia oblongifolia,SCHIZAEACEAE,166,,sin_estatus,0,1
+Anemia pastinacaria,Anemia pastinacaria,SCHIZAEACEAE,166,,sin_estatus,0,1
+Anemia phyllitidis,Anemia phyllitidis,SCHIZAEACEAE,166,,sin_estatus,0,1
+Anemia porrecta,Anemia porrecta,SCHIZAEACEAE,166,,sin_estatus,0,1
+Anemia sanctae-martae,Anemia sanctae-martae,SCHIZAEACEAE,166,,sin_estatus,0,1
+Anemia tomentosa,Anemia tomentosa,SCHIZAEACEAE,166,,sin_estatus,0,0
+Anemia tomentosa var. mexicana,Anemia tomentosa,SCHIZAEACEAE,166,,sin_estatus,0,1
+Anemia villosa,Anemia villosa,SCHIZAEACEAE,166,,sin_estatus,0,1
+Anemia x paraphyllitidis,Anemia x,SCHIZAEACEAE,166,,sin_estatus,0,1
+Anetium citrifolium,Anetium citrifolium,VITTARIACEAE,174,,sin_estatus,0,1
+Anogramma chaerophylla,Anogramma chaerophylla,PTERIDACEAE,161,,sin_estatus,0,1
+Anogramma leptophylla,Anogramma leptophylla,PTERIDACEAE,161,,sin_estatus,0,1
+Antigramma purdieaena,Antigramma purdieaena,ASPLENIACEAE,113,,sin_estatus,0,1
+Arachniodes denticulata,Arachniodes denticulata,DRYOPTERIDACEAE,124,,sin_estatus,0,1
+Arachniodes leucostegioides,Arachniodes leucostegioides,DRYOPTERIDACEAE,124,,sin_estatus,0,1
+Arachniodes macrostegia,Arachniodes macrostegia,DRYOPTERIDACEAE,124,,sin_estatus,0,1
+Arachniodes ochropteroides,Arachniodes ochropteroides,DRYOPTERIDACEAE,124,,sin_estatus,0,1
+Araucaria araucana,Araucaria araucana,ARAUCARIACEAE,179,Introducida y cultivada,introducida,0,1
+Araucaria bidwillii,Araucaria bidwillii,ARAUCARIACEAE,179,Introducida y cultivada,introducida,0,1
+Araucaria columnaris,Araucaria columnaris,ARAUCARIACEAE,179,Introducida y cultivada,introducida,0,1
+Araucaria heterophylla,Araucaria heterophylla,ARAUCARIACEAE,179,Introducida y cultivada,introducida,0,1
+Asplenium abscissum,Asplenium abscissum,ASPLENIACEAE,113,,sin_estatus,0,1
+Asplenium alatum,Asplenium alatum,ASPLENIACEAE,113,,sin_estatus,0,1
+Asplenium angustum,Asplenium angustum,ASPLENIACEAE,113,,sin_estatus,0,1
+Asplenium auriculatum,Asplenium auriculatum,ASPLENIACEAE,113,,sin_estatus,0,1
+Asplenium auritum,Asplenium auritum,ASPLENIACEAE,113,,sin_estatus,0,1
+Asplenium blepharophorum,Asplenium blepharophorum,ASPLENIACEAE,113,,sin_estatus,0,1
+Asplenium caripense,Asplenium caripense,ASPLENIACEAE,113,,sin_estatus,0,1
+Asplenium castaneum,Asplenium castaneum,ASPLENIACEAE,113,,sin_estatus,0,1
+Asplenium chimantae,Asplenium chimantae,ASPLENIACEAE,113,,sin_estatus,0,1
+Asplenium cirrhatum,Asplenium cirrhatum,ASPLENIACEAE,113,,sin_estatus,0,1
+Asplenium cladolepton,Asplenium cladolepton,ASPLENIACEAE,113,,sin_estatus,0,1
+Asplenium claussenii,Asplenium claussenii,ASPLENIACEAE,113,,sin_estatus,0,1
+Asplenium cowanii,Asplenium cowanii,ASPLENIACEAE,113,,sin_estatus,0,1
+Asplenium cristatum,Asplenium cristatum,ASPLENIACEAE,113,,sin_estatus,0,1
+Asplenium cruegeri,Asplenium cruegeri,ASPLENIACEAE,113,,sin_estatus,0,1
+Asplenium cuneatum,Asplenium cuneatum,ASPLENIACEAE,113,,sin_estatus,0,1
+Asplenium cuspidatum,Asplenium cuspidatum,ASPLENIACEAE,113,,sin_estatus,0,1
+Asplenium delicatulum,Asplenium delicatulum,ASPLENIACEAE,113,,sin_estatus,0,1
+Asplenium delitescens,Asplenium delitescens,ASPLENIACEAE,113,,sin_estatus,0,1
+Asplenium dentatum,Asplenium dentatum,ASPLENIACEAE,113,,sin_estatus,0,1
+Asplenium dimidiatum,Asplenium dimidiatum,ASPLENIACEAE,113,,sin_estatus,0,1
+Asplenium dissectum,Asplenium dissectum,ASPLENIACEAE,113,,sin_estatus,0,1
+Asplenium feei,Asplenium feei,ASPLENIACEAE,113,,sin_estatus,0,1
+Asplenium flabellulatum,Asplenium flabellulatum,ASPLENIACEAE,113,,sin_estatus,0,1
+Asplenium formosum,Asplenium formosum,ASPLENIACEAE,113,,sin_estatus,0,1
+Asplenium fragile,Asplenium fragile,ASPLENIACEAE,113,,sin_estatus,0,1
+Asplenium hallii,Asplenium hallii,ASPLENIACEAE,113,,sin_estatus,0,1
+Asplenium harpeodes,Asplenium harpeodes,ASPLENIACEAE,113,,sin_estatus,0,1
+Asplenium hastatum,Asplenium hastatum,ASPLENIACEAE,113,,sin_estatus,0,1
+Asplenium heterochroum,Asplenium heterochroum,ASPLENIACEAE,113,,sin_estatus,0,1
+Asplenium hoffmannii,Asplenium hoffmannii,ASPLENIACEAE,113,,sin_estatus,0,1
+Asplenium hostmannii,Asplenium hostmannii,ASPLENIACEAE,113,,sin_estatus,0,1
+Asplenium juglandifolium,Asplenium juglandifolium,ASPLENIACEAE,113,,sin_estatus,0,1
+Asplenium laetum,Asplenium laetum,ASPLENIACEAE,113,,sin_estatus,0,1
+Asplenium lividum,Asplenium lividum,ASPLENIACEAE,113,,sin_estatus,0,1
+Asplenium longicaudatum,Asplenium longicaudatum,ASPLENIACEAE,113,,sin_estatus,0,1
+Asplenium macrurum,Asplenium macrurum,ASPLENIACEAE,113,,sin_estatus,0,1
+Asplenium melanopus,Asplenium melanopus,ASPLENIACEAE,114,,sin_estatus,0,1
+Asplenium miradorense,Asplenium miradorense,ASPLENIACEAE,114,,sin_estatus,0,1
+Asplenium monanthes,Asplenium monanthes,ASPLENIACEAE,114,,sin_estatus,0,1
+Asplenium monodon,Asplenium monodon,ASPLENIACEAE,114,,sin_estatus,0,1
+Asplenium myriophyllum,Asplenium myriophyllum,ASPLENIACEAE,114,,sin_estatus,0,1
+Asplenium obtusifolium,Asplenium obtusifolium,ASPLENIACEAE,114,,sin_estatus,0,1
+Asplenium oligophyllum,Asplenium oligophyllum,ASPLENIACEAE,114,,sin_estatus,0,1
+Asplenium ortegae,Asplenium ortegae,ASPLENIACEAE,114,,sin_estatus,0,1
+Asplenium otites,Asplenium otites,ASPLENIACEAE,114,,sin_estatus,0,1
+Asplenium palmeri,Asplenium palmeri,ASPLENIACEAE,114,,sin_estatus,0,1
+Asplenium pearcei,Asplenium pearcei,ASPLENIACEAE,113,,sin_estatus,0,1
+Asplenium peruvianum,Asplenium peruvianum,ASPLENIACEAE,114,,sin_estatus,0,1
+Asplenium polyphyllum,Asplenium polyphyllum,ASPLENIACEAE,114,,sin_estatus,0,1
+Asplenium praemorsum,Asplenium praemorsum,ASPLENIACEAE,114,,sin_estatus,0,1
+Asplenium pteropus,Asplenium pteropus,ASPLENIACEAE,114,,sin_estatus,0,1
+Asplenium pumilum,Asplenium pumilum,ASPLENIACEAE,114,,sin_estatus,0,1
+Asplenium raddianum,Asplenium raddianum,ASPLENIACEAE,114,,sin_estatus,0,1
+Asplenium radicans,Asplenium radicans,ASPLENIACEAE,114,,sin_estatus,0,1
+Asplenium repandulum,Asplenium repandulum,ASPLENIACEAE,114,,sin_estatus,0,1
+Asplenium resiliens,Asplenium resiliens,ASPLENIACEAE,114,,sin_estatus,0,1
+Asplenium riparium,Asplenium riparium,ASPLENIACEAE,114,,sin_estatus,0,1
+Asplenium ruizianum,Asplenium ruizianum,ASPLENIACEAE,114,,sin_estatus,0,1
+Asplenium rutaceum,Asplenium rutaceum,ASPLENIACEAE,114,,sin_estatus,0,1
+Asplenium salicifolium,Asplenium salicifolium,ASPLENIACEAE,114,,sin_estatus,0,1
+Asplenium sciadophilum,Asplenium sciadophilum,ASPLENIACEAE,114,,sin_estatus,0,1
+Asplenium serra,Asplenium serra,ASPLENIACEAE,114,,sin_estatus,0,1
+Asplenium serratum,Asplenium serratum,ASPLENIACEAE,114,,sin_estatus,0,1
+Asplenium squamosum,Asplenium squamosum,ASPLENIACEAE,114,,sin_estatus,0,1
+Asplenium stuebelianum,Asplenium stuebelianum,ASPLENIACEAE,114,,sin_estatus,0,1
+Asplenium tenerrimum,Asplenium tenerrimum,ASPLENIACEAE,114,,sin_estatus,0,1
+Asplenium theciferum,Asplenium theciferum,ASPLENIACEAE,114,,sin_estatus,0,1
+Asplenium trichomanes-dentatum,Asplenium trichomanes-dentatum,ASPLENIACEAE,114,,sin_estatus,0,1
+Asplenium uniseriale,Asplenium uniseriale,ASPLENIACEAE,114,,sin_estatus,0,1
+Asplenium zamiifolium,Asplenium zamiifolium,ASPLENIACEAE,114,,sin_estatus,0,1
+Astrolepis sinuata,Astrolepis sinuata,PTERIDACEAE,161,,sin_estatus,0,0
+Astrolepis sinuata subsp. sinuata,Astrolepis sinuata,PTERIDACEAE,161,,sin_estatus,0,1
+Athyrium dombeyi,Athyrium dombeyi,DRYOPTERIDACEAE,124,,sin_estatus,0,1
+Athyrium filix-femina,Athyrium filix-femina,DRYOPTERIDACEAE,124,,sin_estatus,0,1
+Athyrium skinneri,Athyrium skinneri,DRYOPTERIDACEAE,124,,sin_estatus,0,1
+Azolla caroliniana,Azolla caroliniana,AZOLLACEAE,115,,sin_estatus,0,1
+Azolla filiculoides,Azolla filiculoides,AZOLLACEAE,115,,sin_estatus,0,1
+Azolla microphylla,Azolla microphylla,AZOLLACEAE,115,,sin_estatus,0,1
+Blechnum asplenioides,Blechnum asplenioides,BLECHNACEAE,115,,sin_estatus,0,1
+Blechnum atropurpureum,Blechnum atropurpureum,BLECHNACEAE,115,,sin_estatus,0,1
+Blechnum auratum,Blechnum auratum,BLECHNACEAE,115,,sin_estatus,0,0
+Blechnum auratum subsp. auratum,Blechnum auratum,BLECHNACEAE,115,,sin_estatus,0,1
+Blechnum auratum subsp. columbiense,Blechnum auratum,BLECHNACEAE,115,,sin_estatus,0,1
+Blechnum binervatum,Blechnum binervatum,BLECHNACEAE,115,,sin_estatus,0,0
+Blechnum binervatum subsp. acutum,Blechnum binervatum,BLECHNACEAE,116,,sin_estatus,0,1
+Blechnum binervatum subsp. fragile,Blechnum binervatum,BLECHNACEAE,116,,sin_estatus,0,1
+Blechnum binervatum var. binervatum,Blechnum binervatum,BLECHNACEAE,116,,sin_estatus,0,1
+Blechnum brasiliense,Blechnum brasiliense,BLECHNACEAE,116,,sin_estatus,0,1
+Blechnum confluens,Blechnum confluens,BLECHNACEAE,116,,sin_estatus,0,1
+Blechnum cordatum,Blechnum cordatum,BLECHNACEAE,116,,sin_estatus,0,1
+Blechnum divergens,Blechnum divergens,BLECHNACEAE,116,,sin_estatus,0,1
+Blechnum fraxineum,Blechnum fraxineum,BLECHNACEAE,116,,sin_estatus,0,1
+Blechnum glandulosum,Blechnum glandulosum,BLECHNACEAE,116,,sin_estatus,0,1
+Blechnum gracile,Blechnum gracile,BLECHNACEAE,116,,sin_estatus,0,1
+Blechnum lherminieri,Blechnum lherminieri,BLECHNACEAE,116,,sin_estatus,0,1
+Blechnum loxense,Blechnum loxense,BLECHNACEAE,116,,sin_estatus,0,1
+Blechnum obtusum,Blechnum obtusum,BLECHNACEAE,116,,sin_estatus,0,1
+Blechnum occidentale,Blechnum occidentale,BLECHNACEAE,116,,sin_estatus,0,0
+Blechnum occidentale var. occidentale,Blechnum occidentale,BLECHNACEAE,116,,sin_estatus,0,1
+Blechnum polypodioides,Blechnum polypodioides,BLECHNACEAE,116,,sin_estatus,0,1
+Blechnum schomburgkii,Blechnum schomburgkii,BLECHNACEAE,116,,sin_estatus,0,1
+Blechnum serrulatum,Blechnum serrulatum,BLECHNACEAE,116,,sin_estatus,0,1
+Blechnum stipitellatum,Blechnum stipitellatum,BLECHNACEAE,116,,sin_estatus,0,1
+Blechnum violaceum,Blechnum violaceum,BLECHNACEAE,116,,sin_estatus,0,1
+Blechnum werckleanum,Blechnum werckleanum,BLECHNACEAE,116,,sin_estatus,0,1
+Blotiella lindeniana,Blotiella lindeniana,DENNSTAEDTIACEAE,121,,sin_estatus,0,1
+Bolbitis aliena,Bolbitis aliena,DRYOPTERIDACEAE,124,,sin_estatus,0,1
+Bolbitis hemiotis,Bolbitis hemiotis,DRYOPTERIDACEAE,124,,sin_estatus,0,1
+Bolbitis nicotianifolia,Bolbitis nicotianifolia,DRYOPTERIDACEAE,124,,sin_estatus,0,1
+Bolbitis pergamentacea,Bolbitis pergamentacea,DRYOPTERIDACEAE,124,,sin_estatus,0,1
+Bolbitis portoricensis,Bolbitis portoricensis,DRYOPTERIDACEAE,124,,sin_estatus,0,1
+Bolbitis semipinnatifida,Bolbitis semipinnatifida,DRYOPTERIDACEAE,124,,sin_estatus,0,1
+Bolbitis serratifolia,Bolbitis serratifolia,DRYOPTERIDACEAE,124,,sin_estatus,0,1
+Botrychium underwoodianum,Botrychium underwoodianum,OPHIOGLOSSACEAE,153,,sin_estatus,0,1
+Botrychium virginianum,Botrychium virginianum,OPHIOGLOSSACEAE,153,,sin_estatus,0,1
+Campyloneurum abruptum,Campyloneurum abruptum,POLYPODIACEAE,154,,sin_estatus,0,1
+Campyloneurum amphostenon,Campyloneurum amphostenon,POLYPODIACEAE,154,,sin_estatus,0,0
+Campyloneurum amphostenon var. amphostenon,Campyloneurum amphostenon,POLYPODIACEAE,154,,sin_estatus,0,1
+Campyloneurum angustifolium,Campyloneurum angustifolium,POLYPODIACEAE,155,,sin_estatus,0,1
+Campyloneurum aphanophlebium,Campyloneurum aphanophlebium,POLYPODIACEAE,155,,sin_estatus,0,1
+Campyloneurum asplundii,Campyloneurum asplundii,POLYPODIACEAE,155,,sin_estatus,0,1
+Campyloneurum brevifolium,Campyloneurum brevifolium,POLYPODIACEAE,155,,sin_estatus,0,1
+Campyloneurum chlorolepis,Campyloneurum chlorolepis,POLYPODIACEAE,155,,sin_estatus,0,1
+Campyloneurum chrysopodum,Campyloneurum chrysopodum,POLYPODIACEAE,155,,sin_estatus,0,1
+Campyloneurum coarctatum,Campyloneurum coarctatum,POLYPODIACEAE,155,,sin_estatus,0,1
+Campyloneurum costatum,Campyloneurum costatum,POLYPODIACEAE,155,,sin_estatus,0,1
+Campyloneurum decurrens,Campyloneurum decurrens,POLYPODIACEAE,155,,sin_estatus,0,1
+Campyloneurum densifolium,Campyloneurum densifolium,POLYPODIACEAE,155,,sin_estatus,0,1
+Campyloneurum macrosorum,Campyloneurum macrosorum,POLYPODIACEAE,155,,sin_estatus,0,1
+Campyloneurum magnificum,Campyloneurum magnificum,POLYPODIACEAE,155,,sin_estatus,0,1
+Campyloneurum ophiocaulon,Campyloneurum ophiocaulon,POLYPODIACEAE,155,,sin_estatus,0,1
+Campyloneurum phyllitidis,Campyloneurum phyllitidis,POLYPODIACEAE,155,,sin_estatus,0,1
+Campyloneurum repens,Campyloneurum repens,POLYPODIACEAE,155,,sin_estatus,0,1
+Campyloneurum serpentinum,Campyloneurum serpentinum,POLYPODIACEAE,155,,sin_estatus,0,1
+Campyloneurum solutum,Campyloneurum solutum,POLYPODIACEAE,155,,sin_estatus,0,1
+Campyloneurum sphenodes,Campyloneurum sphenodes,POLYPODIACEAE,155,,sin_estatus,0,1
+Campyloneurum wurdackii,Campyloneurum wurdackii,POLYPODIACEAE,155,,sin_estatus,0,1
+Cassebeera pinnata,Cassebeera pinnata,PTERIDACEAE,161,,sin_estatus,0,1
+Ceradenia arthrothrix,Ceradenia arthrothrix,GRAMMITIDACEAE,137,,sin_estatus,0,1
+Ceradenia capillaris,Ceradenia capillaris,GRAMMITIDACEAE,137,,sin_estatus,0,1
+Ceradenia discolor,Ceradenia discolor,GRAMMITIDACEAE,137,,sin_estatus,0,1
+Ceradenia fendleri,Ceradenia fendleri,GRAMMITIDACEAE,137,,sin_estatus,0,1
+Ceradenia fragillima,Ceradenia fragillima,GRAMMITIDACEAE,137,,sin_estatus,0,1
+Ceradenia jungermannioides,Ceradenia jungermannioides,GRAMMITIDACEAE,137,,sin_estatus,0,1
+Ceradenia kalbreyeri,Ceradenia kalbreyeri,GRAMMITIDACEAE,137,,sin_estatus,0,1
+Ceradenia kookenamae,Ceradenia kookenamae,GRAMMITIDACEAE,137,,sin_estatus,0,1
+Ceradenia meridensis,Ceradenia meridensis,GRAMMITIDACEAE,138,,sin_estatus,0,1
+Ceradenia microcystis,Ceradenia microcystis,GRAMMITIDACEAE,138,,sin_estatus,0,1
+Ceradenia pilipes,Ceradenia pilipes,GRAMMITIDACEAE,138,,sin_estatus,0,1
+Ceradenia pruinosa,Ceradenia pruinosa,GRAMMITIDACEAE,138,,sin_estatus,0,1
+Ceradenia spixiana,Ceradenia spixiana,GRAMMITIDACEAE,138,,sin_estatus,0,1
+Ceratopteris pteridoides,Ceratopteris pteridoides,PARKERIACEAE,154,,sin_estatus,0,1
+Ceratopteris thalictroides,Ceratopteris thalictroides,PARKERIACEAE,154,,sin_estatus,0,1
+Cheilanthes bonariensis,Cheilanthes bonariensis,PTERIDACEAE,161,,sin_estatus,0,1
+Cheilanthes cuneata,Cheilanthes cuneata,PTERIDACEAE,161,,sin_estatus,0,1
+Cheilanthes eriophora,Cheilanthes eriophora,PTERIDACEAE,161,,sin_estatus,0,1
+Cheilanthes lendigera,Cheilanthes lendigera,PTERIDACEAE,161,,sin_estatus,0,1
+Cheilanthes marginata,Cheilanthes marginata,PTERIDACEAE,161,,sin_estatus,0,1
+Cheilanthes microphylla,Cheilanthes microphylla,PTERIDACEAE,161,,sin_estatus,0,0
+Cheilanthes microphylla var. microphylla,Cheilanthes microphylla,PTERIDACEAE,161,,sin_estatus,0,1
+Cheilanthes myriophylla,Cheilanthes myriophylla,PTERIDACEAE,161,,sin_estatus,0,1
+Cheilanthes notholaenoides,Cheilanthes notholaenoides,PTERIDACEAE,161,,sin_estatus,0,1
+Cheilanthes obducta,Cheilanthes obducta,PTERIDACEAE,161,,sin_estatus,0,1
+Cheiroglossa palmata,Cheiroglossa palmata,OPHIOGLOSSACEAE,153,,sin_estatus,0,1
+Cnemidaria amabilis,Cnemidaria amabilis,CYATHEACEAE,117,,sin_estatus,0,1
+Cnemidaria consimilis,Cnemidaria consimilis,CYATHEACEAE,117,,sin_estatus,0,1
+Cnemidaria grandifolia,Cnemidaria grandifolia,CYATHEACEAE,117,,sin_estatus,0,0
+Cnemidaria grandifolia var. obtusa,Cnemidaria grandifolia,CYATHEACEAE,117,,sin_estatus,0,1
+Cnemidaria horrida,Cnemidaria horrida,CYATHEACEAE,117,,sin_estatus,0,1
+Cnemidaria karsteniana,Cnemidaria karsteniana,CYATHEACEAE,117,,sin_estatus,0,1
+Cnemidaria mutica,Cnemidaria mutica,CYATHEACEAE,117,,sin_estatus,0,0
+Cnemidaria mutica var. chiricana,Cnemidaria mutica,CYATHEACEAE,117,,sin_estatus,0,1
+Cnemidaria mutica var. mutica,Cnemidaria mutica,CYATHEACEAE,117,,sin_estatus,0,1
+Cnemidaria roraimensis,Cnemidaria roraimensis,CYATHEACEAE,117,,sin_estatus,0,1
+Cnemidaria spectabilis,Cnemidaria spectabilis,CYATHEACEAE,117,,sin_estatus,0,0
+Cnemidaria spectabilis var. spectabilis,Cnemidaria spectabilis,CYATHEACEAE,117,,sin_estatus,0,1
+Cochlidium attenuatum,Cochlidium attenuatum,GRAMMITIDACEAE,138,,sin_estatus,0,1
+Cochlidium connellii,Cochlidium connellii,GRAMMITIDACEAE,138,,sin_estatus,0,1
+Cochlidium furcatum,Cochlidium furcatum,GRAMMITIDACEAE,138,,sin_estatus,0,1
+Cochlidium linearifolium,Cochlidium linearifolium,GRAMMITIDACEAE,138,,sin_estatus,0,1
+Cochlidium rostratum,Cochlidium rostratum,GRAMMITIDACEAE,138,,sin_estatus,0,1
+Cochlidium serrulatum,Cochlidium serrulatum,GRAMMITIDACEAE,138,,sin_estatus,0,1
+Cochlidium tepuiense,Cochlidium tepuiense,GRAMMITIDACEAE,138,,sin_estatus,0,1
+Cochlidium wurdackii,Cochlidium wurdackii,GRAMMITIDACEAE,138,,sin_estatus,0,1
+Ctenitis ampla,Ctenitis ampla,DRYOPTERIDACEAE,124,,sin_estatus,0,1
+Ctenitis microchlaena,Ctenitis microchlaena,DRYOPTERIDACEAE,124,,sin_estatus,0,1
+Ctenitis nigrovenia,Ctenitis nigrovenia,DRYOPTERIDACEAE,124,,sin_estatus,0,1
+Ctenitis refulgens,Ctenitis refulgens,DRYOPTERIDACEAE,124,,sin_estatus,0,1
+Ctenitis sloanei,Ctenitis sloanei,DRYOPTERIDACEAE,125,,sin_estatus,0,1
+Ctenitis subdryopteris,Ctenitis subdryopteris,DRYOPTERIDACEAE,125,,sin_estatus,0,1
+Ctenitis submarginalis,Ctenitis submarginalis,DRYOPTERIDACEAE,125,,sin_estatus,0,1
+Culcita coniifolia,Culcita coniifolia,DICKSONIACEAE,123,,sin_estatus,0,1
+Cupressus arizonica,Cupressus arizonica,CUPRESSACEAE,179,Introducida y cultivada,introducida,0,1
+Cupressus lusitanica,Cupressus lusitanica,CUPRESSACEAE,179,Introducida y cultivada,introducida,0,1
+Cupressus sempervirens,Cupressus sempervirens,CUPRESSACEAE,179,Introducida y cultivada,introducida,0,1
+Cyathea andina,Cyathea andina,CYATHEACEAE,117,,sin_estatus,0,1
+Cyathea arborea,Cyathea arborea,CYATHEACEAE,117,,sin_estatus,0,1
+Cyathea aterrima,Cyathea aterrima,CYATHEACEAE,117,,sin_estatus,0,1
+Cyathea barringtonii,Cyathea barringtonii,CYATHEACEAE,118,,sin_estatus,0,1
+Cyathea bipinnatifida,Cyathea bipinnatifida,CYATHEACEAE,118,,sin_estatus,0,1
+Cyathea caracasana,Cyathea caracasana,CYATHEACEAE,118,,sin_estatus,0,0
+Cyathea caracasana var. boliviensis,Cyathea caracasana,CYATHEACEAE,118,,sin_estatus,0,1
+Cyathea caracasana var. caracasana,Cyathea caracasana,CYATHEACEAE,118,,sin_estatus,0,1
+Cyathea caracasana var. chimborazensis,Cyathea caracasana,CYATHEACEAE,118,,sin_estatus,0,1
+Cyathea conjugata,Cyathea conjugata,CYATHEACEAE,118,,sin_estatus,0,1
+Cyathea cyatheoides,Cyathea cyatheoides,CYATHEACEAE,118,,sin_estatus,0,1
+Cyathea cyclodium,Cyathea cyclodium,CYATHEACEAE,118,,sin_estatus,0,1
+Cyathea decomposita,Cyathea decomposita,CYATHEACEAE,118,,sin_estatus,0,1
+Cyathea delgadii,Cyathea delgadii,CYATHEACEAE,118,,sin_estatus,0,1
+Cyathea demissa,Cyathea demissa,CYATHEACEAE,118,,sin_estatus,0,0
+Cyathea demissa var. demissa,Cyathea demissa,CYATHEACEAE,118,,sin_estatus,0,1
+Cyathea dissimilis,Cyathea dissimilis,CYATHEACEAE,118,,sin_estatus,0,1
+Cyathea divergens,Cyathea divergens,CYATHEACEAE,118,,sin_estatus,0,0
+Cyathea divergens var. divergens,Cyathea divergens,CYATHEACEAE,118,,sin_estatus,0,1
+Cyathea ebenina,Cyathea ebenina,CYATHEACEAE,118,,sin_estatus,0,1
+Cyathea frigida,Cyathea frigida,CYATHEACEAE,118,,sin_estatus,0,1
+Cyathea fulva,Cyathea fulva,CYATHEACEAE,118,,sin_estatus,0,1
+Cyathea gibbosa,Cyathea gibbosa,CYATHEACEAE,118,,sin_estatus,0,1
+Cyathea intramarginalis,Cyathea intramarginalis,CYATHEACEAE,118,,sin_estatus,0,1
+Cyathea kalbreyeri,Cyathea kalbreyeri,CYATHEACEAE,118,,sin_estatus,0,1
+Cyathea lasiosora,Cyathea lasiosora,CYATHEACEAE,118,,sin_estatus,0,1
+Cyathea lechleri,Cyathea lechleri,CYATHEACEAE,118,,sin_estatus,0,1
+Cyathea liesneri,Cyathea liesneri,CYATHEACEAE,118,,sin_estatus,0,1
+Cyathea lockwoodiana,Cyathea lockwoodiana,CYATHEACEAE,118,,sin_estatus,0,1
+Cyathea macrocarpa,Cyathea macrocarpa,CYATHEACEAE,118,,sin_estatus,0,1
+Cyathea macrosora,Cyathea macrosora,CYATHEACEAE,118,,sin_estatus,0,0
+Cyathea macrosora var. macrosora,Cyathea macrosora,CYATHEACEAE,118,,sin_estatus,0,1
+Cyathea macrosora var. reginae,Cyathea macrosora,CYATHEACEAE,118,,sin_estatus,0,1
+Cyathea macrosora var. vaupensis,Cyathea macrosora,CYATHEACEAE,118,,sin_estatus,0,1
+Cyathea marginalis,Cyathea marginalis,CYATHEACEAE,118,,sin_estatus,0,1
+Cyathea microdonta,Cyathea microdonta,CYATHEACEAE,118,,sin_estatus,0,1
+Cyathea multiflora,Cyathea multiflora,CYATHEACEAE,118,,sin_estatus,0,1
+Cyathea neblinae,Cyathea neblinae,CYATHEACEAE,118,,sin_estatus,0,1
+Cyathea parianensis,Cyathea parianensis,CYATHEACEAE,118,,sin_estatus,0,1
+Cyathea pauciflora,Cyathea pauciflora,CYATHEACEAE,118,,sin_estatus,0,1
+Cyathea platylepis,Cyathea platylepis,CYATHEACEAE,118,,sin_estatus,0,1
+Cyathea poeppigii,Cyathea poeppigii,CYATHEACEAE,118,,sin_estatus,0,1
+Cyathea praeceps,Cyathea praeceps,CYATHEACEAE,119,,sin_estatus,0,1
+Cyathea pungens,Cyathea pungens,CYATHEACEAE,119,,sin_estatus,0,1
+Cyathea schlimii,Cyathea schlimii,CYATHEACEAE,119,,sin_estatus,0,1
+Cyathea senilis,Cyathea senilis,CYATHEACEAE,119,,sin_estatus,0,1
+Cyathea simplex,Cyathea simplex,CYATHEACEAE,119,,sin_estatus,0,1
+Cyathea sipapoensis,Cyathea sipapoensis,CYATHEACEAE,119,,sin_estatus,0,1
+Cyathea speciosa,Cyathea speciosa,CYATHEACEAE,119,,sin_estatus,0,1
+Cyathea squamata,Cyathea squamata,CYATHEACEAE,119,,sin_estatus,0,1
+Cyathea steyermarkii,Cyathea steyermarkii,CYATHEACEAE,119,,sin_estatus,0,1
+Cyathea surinamensis,Cyathea surinamensis,CYATHEACEAE,119,,sin_estatus,0,1
+Cyathea tenera,Cyathea tenera,CYATHEACEAE,119,,sin_estatus,0,1
+Cyathea thysanolepis,Cyathea thysanolepis,CYATHEACEAE,119,,sin_estatus,0,1
+Cyathea trichiata,Cyathea trichiata,CYATHEACEAE,119,,sin_estatus,0,1
+Cyathea tryonorum,Cyathea tryonorum,CYATHEACEAE,119,,sin_estatus,0,1
+Cyathea ulei,Cyathea ulei,CYATHEACEAE,119,,sin_estatus,0,1
+Cyathea venezuelensis,Cyathea venezuelensis,CYATHEACEAE,119,,sin_estatus,0,1
+Cyathea villosa,Cyathea villosa,CYATHEACEAE,119,,sin_estatus,0,1
+Cyathea williamsii,Cyathea williamsii,CYATHEACEAE,119,,sin_estatus,0,1
+Cycas revoluta,Cycas revoluta,CYCADACEAE,179,Introducida y cultivada,introducida,0,1
+Cycas rumphii,Cycas rumphii,CYCADACEAE,179,Introducida y cultivada,introducida,0,1
+Cyclodium akawaiourum,Cyclodium akawaiourum,DRYOPTERIDACEAE,125,,sin_estatus,0,1
+Cyclodium calophyllum,Cyclodium calophyllum,DRYOPTERIDACEAE,125,,sin_estatus,0,1
+Cyclodium guianense,Cyclodium guianense,DRYOPTERIDACEAE,125,,sin_estatus,0,1
+Cyclodium inerme,Cyclodium inerme,DRYOPTERIDACEAE,125,,sin_estatus,0,1
+Cyclodium meniscioides,Cyclodium meniscioides,DRYOPTERIDACEAE,125,,sin_estatus,0,0
+Cyclodium meniscioides var. meniscioides,Cyclodium meniscioides,DRYOPTERIDACEAE,125,,sin_estatus,0,1
+Cyclodium varians,Cyclodium varians,DRYOPTERIDACEAE,125,,sin_estatus,0,1
+Cyclopeltis semicordata,Cyclopeltis semicordata,DRYOPTERIDACEAE,125,,sin_estatus,0,1
+Cystopteris fragilis,Cystopteris fragilis,DRYOPTERIDACEAE,125,,sin_estatus,0,1
+Danaea alata,Danaea alata,MARATTIACEAE,152,,sin_estatus,0,1
+Danaea leprieurii,Danaea leprieurii,MARATTIACEAE,152,,sin_estatus,0,1
+Danaea moritziana,Danaea moritziana,MARATTIACEAE,152,,sin_estatus,0,1
+Danaea nodosa,Danaea nodosa,MARATTIACEAE,152,,sin_estatus,0,1
+Danaea polymorpha,Danaea polymorpha,MARATTIACEAE,152,,sin_estatus,0,1
+Danaea simplicifolia,Danaea simplicifolia,MARATTIACEAE,152,,sin_estatus,0,1
+Decussocarpus rospigliosii,Decussocarpus rospigliosii,PODOCARPACEAE,181,,sin_estatus,0,1
+Dennstaedtia bipinnata,Dennstaedtia bipinnata,DENNSTAEDTIACEAE,121,,sin_estatus,0,1
+Dennstaedtia cicutaria,Dennstaedtia cicutaria,DENNSTAEDTIACEAE,121,,sin_estatus,0,1
+Dennstaedtia dissecta,Dennstaedtia dissecta,DENNSTAEDTIACEAE,121,,sin_estatus,0,1
+Dennstaedtia globulifera,Dennstaedtia globulifera,DENNSTAEDTIACEAE,121,,sin_estatus,0,1
+Dicksonia sellowiana,Dicksonia sellowiana,DICKSONIACEAE,123,,sin_estatus,0,1
+Dicranoglossum desvauxii,Dicranoglossum desvauxii,POLYPODIACEAE,155,,sin_estatus,0,1
+Dicranoglossum furcatum,Dicranoglossum furcatum,POLYPODIACEAE,155,,sin_estatus,0,1
+Dicranopteris flexuosa,Dicranopteris flexuosa,GLEICHENIACEAE,136,,sin_estatus,0,1
+Dicranopteris schomburgkiana,Dicranopteris schomburgkiana,GLEICHENIACEAE,136,,sin_estatus,0,1
+Dicranopteris seminuda,Dicranopteris seminuda,GLEICHENIACEAE,136,,sin_estatus,0,1
+Didymochlaena truncatula,Didymochlaena truncatula,DRYOPTERIDACEAE,125,,sin_estatus,0,1
+Diplazium avitaguense,Diplazium avitaguense,DRYOPTERIDACEAE,125,,sin_estatus,0,1
+Diplazium caracasanum,Diplazium caracasanum,DRYOPTERIDACEAE,125,,sin_estatus,0,1
+Diplazium celtidifolium,Diplazium celtidifolium,DRYOPTERIDACEAE,125,,sin_estatus,0,1
+Diplazium centripetale,Diplazium centripetale,DRYOPTERIDACEAE,125,,sin_estatus,0,1
+Diplazium cristatum,Diplazium cristatum,DRYOPTERIDACEAE,125,,sin_estatus,0,1
+Diplazium diplazioides,Diplazium diplazioides,DRYOPTERIDACEAE,125,,sin_estatus,0,1
+Diplazium expansum,Diplazium expansum,DRYOPTERIDACEAE,125,,sin_estatus,0,1
+Diplazium grandifolium,Diplazium grandifolium,DRYOPTERIDACEAE,125,,sin_estatus,0,1
+Diplazium hians,Diplazium hians,DRYOPTERIDACEAE,125,,sin_estatus,0,1
+Diplazium lechleri,Diplazium lechleri,DRYOPTERIDACEAE,125,,sin_estatus,0,1
+Diplazium lindbergii,Diplazium lindbergii,DRYOPTERIDACEAE,125,,sin_estatus,0,1
+Diplazium lonchophyllum,Diplazium lonchophyllum,DRYOPTERIDACEAE,125,,sin_estatus,0,1
+Diplazium macrophyllum,Diplazium macrophyllum,DRYOPTERIDACEAE,125,,sin_estatus,0,1
+Diplazium moritzianum,Diplazium moritzianum,DRYOPTERIDACEAE,125,,sin_estatus,0,1
+Diplazium mutilum,Diplazium mutilum,DRYOPTERIDACEAE,125,,sin_estatus,0,1
+Diplazium neglectum,Diplazium neglectum,DRYOPTERIDACEAE,125,,sin_estatus,0,1
+Diplazium ottonis,Diplazium ottonis,DRYOPTERIDACEAE,125,,sin_estatus,0,1
+Diplazium pedatum,Diplazium pedatum,DRYOPTERIDACEAE,125,,sin_estatus,0,1
+Diplazium plantaginifolium,Diplazium plantaginifolium,DRYOPTERIDACEAE,125,,sin_estatus,0,1
+Diplazium remotum,Diplazium remotum,DRYOPTERIDACEAE,125,,sin_estatus,0,1
+Diplazium roemerianum,Diplazium roemerianum,DRYOPTERIDACEAE,125,,sin_estatus,0,0
+Diplazium roemerianum var. roemerianum,Diplazium roemerianum,DRYOPTERIDACEAE,125,,sin_estatus,0,1
+Diplazium roraimense,Diplazium roraimense,DRYOPTERIDACEAE,125,,sin_estatus,0,1
+Diplazium striatum,Diplazium striatum,DRYOPTERIDACEAE,125,,sin_estatus,0,1
+Diplazium tabalosense,Diplazium tabalosense,DRYOPTERIDACEAE,125,,sin_estatus,0,1
+Diplazium wilsonii,Diplazium wilsonii,DRYOPTERIDACEAE,125,,sin_estatus,0,1
+Diplopterygium bancroftii,Diplopterygium bancroftii,GLEICHENIACEAE,136,,sin_estatus,0,1
+Doryopteris concolor,Doryopteris concolor,PTERIDACEAE,161,,sin_estatus,0,0
+Doryopteris concolor var. concolor,Doryopteris concolor,PTERIDACEAE,161,,sin_estatus,0,1
+Doryopteris conformis,Doryopteris conformis,PTERIDACEAE,161,,sin_estatus,0,1
+Doryopteris cyclophylla,Doryopteris cyclophylla,PTERIDACEAE,161,,sin_estatus,0,1
+Doryopteris davidsei,Doryopteris davidsei,PTERIDACEAE,161,,sin_estatus,0,1
+Doryopteris lomariacea,Doryopteris lomariacea,PTERIDACEAE,161,,sin_estatus,0,1
+Doryopteris pedata,Doryopteris pedata,PTERIDACEAE,161,,sin_estatus,0,0
+Doryopteris pedata var. multipartita,Doryopteris pedata,PTERIDACEAE,161,,sin_estatus,0,1
+Doryopteris pedata var. palmata,Doryopteris pedata,PTERIDACEAE,161,,sin_estatus,0,1
+Doryopteris pedata var. pedata,Doryopteris pedata,PTERIDACEAE,161,,sin_estatus,0,1
+Doryopteris rediviva,Doryopteris rediviva,PTERIDACEAE,161,,sin_estatus,0,1
+Doryopteris rufa,Doryopteris rufa,PTERIDACEAE,162,,sin_estatus,0,1
+Doryopteris sagittifolia,Doryopteris sagittifolia,PTERIDACEAE,162,,sin_estatus,0,1
+Dryopteris patula,Dryopteris patula,DRYOPTERIDACEAE,125,,sin_estatus,0,1
+Dryopteris wallichiana,Dryopteris wallichiana,DRYOPTERIDACEAE,126,,sin_estatus,0,1
+Elaphoglossum acrocarpum,Elaphoglossum acrocarpum,DRYOPTERIDACEAE,126,,sin_estatus,0,1
+Elaphoglossum affine,Elaphoglossum affine,DRYOPTERIDACEAE,126,,sin_estatus,0,1
+Elaphoglossum albescens,Elaphoglossum albescens,DRYOPTERIDACEAE,126,,sin_estatus,0,1
+Elaphoglossum ambiguum,Elaphoglossum ambiguum,DRYOPTERIDACEAE,126,,sin_estatus,0,1
+Elaphoglossum anceps,Elaphoglossum anceps,DRYOPTERIDACEAE,126,,sin_estatus,0,1
+Elaphoglossum andicola,Elaphoglossum andicola,DRYOPTERIDACEAE,126,,sin_estatus,0,1
+Elaphoglossum antioquianum,Elaphoglossum antioquianum,DRYOPTERIDACEAE,126,,sin_estatus,0,1
+Elaphoglossum appressum,Elaphoglossum appressum,DRYOPTERIDACEAE,126,,sin_estatus,0,1
+Elaphoglossum atrorubens,Elaphoglossum atrorubens,DRYOPTERIDACEAE,126,,sin_estatus,0,1
+Elaphoglossum atrosquamatum,Elaphoglossum atrosquamatum,DRYOPTERIDACEAE,126,,sin_estatus,0,1
+Elaphoglossum auricomum,Elaphoglossum auricomum,DRYOPTERIDACEAE,126,,sin_estatus,0,1
+Elaphoglossum bellermannianum,Elaphoglossum bellermannianum,DRYOPTERIDACEAE,126,,sin_estatus,0,1
+Elaphoglossum boryanum,Elaphoglossum boryanum,DRYOPTERIDACEAE,126,,sin_estatus,0,0
+Elaphoglossum boryanum var. eutecnum,Elaphoglossum boryanum,DRYOPTERIDACEAE,126,,sin_estatus,0,1
+Elaphoglossum brachyneuron,Elaphoglossum brachyneuron,DRYOPTERIDACEAE,126,,sin_estatus,0,1
+Elaphoglossum burchellii,Elaphoglossum burchellii,DRYOPTERIDACEAE,126,,sin_estatus,0,1
+Elaphoglossum chrysopogon,Elaphoglossum chrysopogon,DRYOPTERIDACEAE,126,,sin_estatus,0,1
+Elaphoglossum crinitum,Elaphoglossum crinitum,DRYOPTERIDACEAE,126,,sin_estatus,0,1
+Elaphoglossum crispatum,Elaphoglossum crispatum,DRYOPTERIDACEAE,126,,sin_estatus,0,0
+Elaphoglossum crispatum var. beitelii,Elaphoglossum crispatum,DRYOPTERIDACEAE,126,,sin_estatus,0,1
+Elaphoglossum crispatum var. crispatum,Elaphoglossum crispatum,DRYOPTERIDACEAE,126,,sin_estatus,0,1
+Elaphoglossum cuspidatum,Elaphoglossum cuspidatum,DRYOPTERIDACEAE,126,,sin_estatus,0,1
+Elaphoglossum decoratum,Elaphoglossum decoratum,DRYOPTERIDACEAE,126,,sin_estatus,0,1
+Elaphoglossum delicatulum,Elaphoglossum delicatulum,DRYOPTERIDACEAE,126,,sin_estatus,0,1
+Elaphoglossum deorsum,Elaphoglossum deorsum,DRYOPTERIDACEAE,126,,sin_estatus,0,1
+Elaphoglossum discolor,Elaphoglossum discolor,DRYOPTERIDACEAE,126,,sin_estatus,0,1
+Elaphoglossum dissimile,Elaphoglossum dissimile,DRYOPTERIDACEAE,126,,sin_estatus,0,1
+Elaphoglossum doanense,Elaphoglossum doanense,DRYOPTERIDACEAE,126,,sin_estatus,0,1
+Elaphoglossum dolichopus,Elaphoglossum dolichopus,DRYOPTERIDACEAE,126,,sin_estatus,0,1
+Elaphoglossum dombeyanum,Elaphoglossum dombeyanum,DRYOPTERIDACEAE,126,,sin_estatus,0,1
+Elaphoglossum drewianum,Elaphoglossum drewianum,DRYOPTERIDACEAE,126,,sin_estatus,0,1
+Elaphoglossum engelii,Elaphoglossum engelii,DRYOPTERIDACEAE,126,,sin_estatus,0,1
+Elaphoglossum erinaceum,Elaphoglossum erinaceum,DRYOPTERIDACEAE,126,,sin_estatus,0,1
+Elaphoglossum eriopus,Elaphoglossum eriopus,DRYOPTERIDACEAE,126,,sin_estatus,0,1
+Elaphoglossum eximium,Elaphoglossum eximium,DRYOPTERIDACEAE,126,,sin_estatus,0,1
+Elaphoglossum flaccidum,Elaphoglossum flaccidum,DRYOPTERIDACEAE,126,,sin_estatus,0,1
+Elaphoglossum foldatsii,Elaphoglossum foldatsii,DRYOPTERIDACEAE,126,,sin_estatus,0,1
+Elaphoglossum glabellum,Elaphoglossum glabellum,DRYOPTERIDACEAE,126,,sin_estatus,0,1
+Elaphoglossum grallator,Elaphoglossum grallator,DRYOPTERIDACEAE,127,,sin_estatus,0,1
+Elaphoglossum hayesii,Elaphoglossum hayesii,DRYOPTERIDACEAE,127,,sin_estatus,0,1
+Elaphoglossum herminieri,Elaphoglossum herminieri,DRYOPTERIDACEAE,127,,sin_estatus,0,1
+Elaphoglossum heteroglossum,Elaphoglossum heteroglossum,DRYOPTERIDACEAE,127,,sin_estatus,0,1
+Elaphoglossum heteromorphum,Elaphoglossum heteromorphum,DRYOPTERIDACEAE,127,,sin_estatus,0,1
+Elaphoglossum hieracioides,Elaphoglossum hieracioides,DRYOPTERIDACEAE,127,,sin_estatus,0,1
+Elaphoglossum hoffmannii,Elaphoglossum hoffmannii,DRYOPTERIDACEAE,127,,sin_estatus,0,1
+Elaphoglossum horridulum,Elaphoglossum horridulum,DRYOPTERIDACEAE,127,,sin_estatus,0,1
+Elaphoglossum huacsaro,Elaphoglossum huacsaro,DRYOPTERIDACEAE,127,,sin_estatus,0,1
+Elaphoglossum inaequalifolium,Elaphoglossum inaequalifolium,DRYOPTERIDACEAE,127,,sin_estatus,0,1
+Elaphoglossum incubus,Elaphoglossum incubus,DRYOPTERIDACEAE,127,,sin_estatus,0,1
+Elaphoglossum laminarioides,Elaphoglossum laminarioides,DRYOPTERIDACEAE,127,,sin_estatus,0,1
+Elaphoglossum langsdorffii,Elaphoglossum langsdorffii,DRYOPTERIDACEAE,127,,sin_estatus,0,1
+Elaphoglossum latebricolum,Elaphoglossum latebricolum,DRYOPTERIDACEAE,127,,sin_estatus,0,1
+Elaphoglossum lepidotum,Elaphoglossum lepidotum,DRYOPTERIDACEAE,127,,sin_estatus,0,1
+Elaphoglossum leptophlebium,Elaphoglossum leptophlebium,DRYOPTERIDACEAE,127,,sin_estatus,0,1
+Elaphoglossum lindenii,Elaphoglossum lindenii,DRYOPTERIDACEAE,127,,sin_estatus,0,1
+Elaphoglossum lingua,Elaphoglossum lingua,DRYOPTERIDACEAE,127,,sin_estatus,0,1
+Elaphoglossum lloense,Elaphoglossum lloense,DRYOPTERIDACEAE,127,,sin_estatus,0,1
+Elaphoglossum longicaudatum,Elaphoglossum longicaudatum,DRYOPTERIDACEAE,127,,sin_estatus,0,1
+Elaphoglossum longifolium,Elaphoglossum longifolium,DRYOPTERIDACEAE,127,,sin_estatus,0,1
+Elaphoglossum luridum,Elaphoglossum luridum,DRYOPTERIDACEAE,127,,sin_estatus,0,1
+Elaphoglossum luteynii,Elaphoglossum luteynii,DRYOPTERIDACEAE,127,,sin_estatus,0,1
+Elaphoglossum macrophyllum,Elaphoglossum macrophyllum,DRYOPTERIDACEAE,127,,sin_estatus,0,1
+Elaphoglossum maguirei,Elaphoglossum maguirei,DRYOPTERIDACEAE,127,,sin_estatus,0,1
+Elaphoglossum mathewsii,Elaphoglossum mathewsii,DRYOPTERIDACEAE,127,,sin_estatus,0,1
+Elaphoglossum melancholicum,Elaphoglossum melancholicum,DRYOPTERIDACEAE,127,,sin_estatus,0,1
+Elaphoglossum meridense,Elaphoglossum meridense,DRYOPTERIDACEAE,127,,sin_estatus,0,1
+Elaphoglossum minutum,Elaphoglossum minutum,DRYOPTERIDACEAE,127,,sin_estatus,0,1
+Elaphoglossum moritzianum,Elaphoglossum moritzianum,DRYOPTERIDACEAE,127,,sin_estatus,0,1
+Elaphoglossum muscosum,Elaphoglossum muscosum,DRYOPTERIDACEAE,127,,sin_estatus,0,1
+Elaphoglossum nanoglossum,Elaphoglossum nanoglossum,DRYOPTERIDACEAE,127,,sin_estatus,0,1
+Elaphoglossum nigrescens,Elaphoglossum nigrescens,DRYOPTERIDACEAE,127,,sin_estatus,0,1
+Elaphoglossum nigrocostatum,Elaphoglossum nigrocostatum,DRYOPTERIDACEAE,127,,sin_estatus,0,1
+Elaphoglossum nivosum,Elaphoglossum nivosum,DRYOPTERIDACEAE,127,,sin_estatus,0,1
+Elaphoglossum obovatum,Elaphoglossum obovatum,DRYOPTERIDACEAE,127,,sin_estatus,0,1
+Elaphoglossum orbignyanum,Elaphoglossum orbignyanum,DRYOPTERIDACEAE,127,,sin_estatus,0,1
+Elaphoglossum ornatum,Elaphoglossum ornatum,DRYOPTERIDACEAE,127,,sin_estatus,0,1
+Elaphoglossum ornithoglossum,Elaphoglossum ornithoglossum,DRYOPTERIDACEAE,128,,sin_estatus,0,1
+Elaphoglossum ortegae,Elaphoglossum ortegae,DRYOPTERIDACEAE,128,,sin_estatus,0,1
+Elaphoglossum ovatum,Elaphoglossum ovatum,DRYOPTERIDACEAE,128,,sin_estatus,0,1
+Elaphoglossum pala,Elaphoglossum pala,DRYOPTERIDACEAE,128,,sin_estatus,0,1
+Elaphoglossum paleaceum,Elaphoglossum paleaceum,DRYOPTERIDACEAE,128,,sin_estatus,0,1
+Elaphoglossum papillosum,Elaphoglossum papillosum,DRYOPTERIDACEAE,128,,sin_estatus,0,1
+Elaphoglossum parvulum,Elaphoglossum parvulum,DRYOPTERIDACEAE,128,,sin_estatus,0,1
+Elaphoglossum peltatum,Elaphoglossum peltatum,DRYOPTERIDACEAE,128,,sin_estatus,0,1
+Elaphoglossum piloselloides,Elaphoglossum piloselloides,DRYOPTERIDACEAE,128,,sin_estatus,0,1
+Elaphoglossum pilosius,Elaphoglossum pilosius,DRYOPTERIDACEAE,128,,sin_estatus,0,1
+Elaphoglossum plicatum,Elaphoglossum plicatum,DRYOPTERIDACEAE,128,,sin_estatus,0,1
+Elaphoglossum plumosum,Elaphoglossum plumosum,DRYOPTERIDACEAE,128,,sin_estatus,0,1
+Elaphoglossum polyblepharum,Elaphoglossum polyblepharum,DRYOPTERIDACEAE,128,,sin_estatus,0,1
+Elaphoglossum praetermissum,Elaphoglossum praetermissum,DRYOPTERIDACEAE,128,,sin_estatus,0,1
+Elaphoglossum productum,Elaphoglossum productum,DRYOPTERIDACEAE,128,,sin_estatus,0,1
+Elaphoglossum pteropus,Elaphoglossum pteropus,DRYOPTERIDACEAE,128,,sin_estatus,0,1
+Elaphoglossum pusillum,Elaphoglossum pusillum,DRYOPTERIDACEAE,128,,sin_estatus,0,1
+Elaphoglossum raywaense,Elaphoglossum raywaense,DRYOPTERIDACEAE,128,,sin_estatus,0,1
+Elaphoglossum revolutum,Elaphoglossum revolutum,DRYOPTERIDACEAE,128,,sin_estatus,0,1
+Elaphoglossum sellowianum,Elaphoglossum sellowianum,DRYOPTERIDACEAE,128,,sin_estatus,0,1
+Elaphoglossum sporadolepis,Elaphoglossum sporadolepis,DRYOPTERIDACEAE,128,,sin_estatus,0,1
+Elaphoglossum squamipes,Elaphoglossum squamipes,DRYOPTERIDACEAE,128,,sin_estatus,0,1
+Elaphoglossum squarrosum,Elaphoglossum squarrosum,DRYOPTERIDACEAE,128,,sin_estatus,0,1
+Elaphoglossum stenoglossum,Elaphoglossum stenoglossum,DRYOPTERIDACEAE,128,,sin_estatus,0,1
+Elaphoglossum stergiosii,Elaphoglossum stergiosii,DRYOPTERIDACEAE,128,,sin_estatus,0,1
+Elaphoglossum steyermarkii,Elaphoglossum steyermarkii,DRYOPTERIDACEAE,128,,sin_estatus,0,1
+Elaphoglossum styriacum,Elaphoglossum styriacum,DRYOPTERIDACEAE,128,,sin_estatus,0,1
+Elaphoglossum succubus,Elaphoglossum succubus,DRYOPTERIDACEAE,128,,sin_estatus,0,1
+Elaphoglossum tachirense,Elaphoglossum tachirense,DRYOPTERIDACEAE,128,,sin_estatus,0,1
+Elaphoglossum tambillense,Elaphoglossum tambillense,DRYOPTERIDACEAE,128,,sin_estatus,0,1
+Elaphoglossum tantalinum,Elaphoglossum tantalinum,DRYOPTERIDACEAE,128,,sin_estatus,0,1
+Elaphoglossum tectum,Elaphoglossum tectum,DRYOPTERIDACEAE,128,,sin_estatus,0,1
+Elaphoglossum tenuiculum,Elaphoglossum tenuiculum,DRYOPTERIDACEAE,128,,sin_estatus,0,1
+Elaphoglossum tovarense,Elaphoglossum tovarense,DRYOPTERIDACEAE,128,,sin_estatus,0,1
+Elaphoglossum urophyllum,Elaphoglossum urophyllum,DRYOPTERIDACEAE,128,,sin_estatus,0,1
+Elaphoglossum vanderwerffii,Elaphoglossum vanderwerffii,DRYOPTERIDACEAE,128,,sin_estatus,0,1
+Elaphoglossum vareschianum,Elaphoglossum vareschianum,DRYOPTERIDACEAE,128,,sin_estatus,0,1
+Elaphoglossum variolatum,Elaphoglossum variolatum,DRYOPTERIDACEAE,128,,sin_estatus,0,1
+Elaphoglossum wurdackii,Elaphoglossum wurdackii,DRYOPTERIDACEAE,128,,sin_estatus,0,1
+Elaphoglossum zettleri,Elaphoglossum zettleri,DRYOPTERIDACEAE,128,,sin_estatus,0,1
+Elaphoglossum zosteriformis,Elaphoglossum zosteriformis,DRYOPTERIDACEAE,128,,sin_estatus,0,1
+Enterosora campbellii,Enterosora campbellii,GRAMMITIDACEAE,138,,sin_estatus,0,0
+Enterosora campbellii subsp. campbellii,Enterosora campbellii,GRAMMITIDACEAE,138,,sin_estatus,0,1
+Enterosora parietina,Enterosora parietina,GRAMMITIDACEAE,138,,sin_estatus,0,1
+Enterosora trifurcata,Enterosora trifurcata,GRAMMITIDACEAE,138,,sin_estatus,0,1
+Ephedra americana,Ephedra americana,EPHEDRACEAE,179,Introducida y cultivada,introducida,0,1
+Equisetum bogotense,Equisetum bogotense,EQUISETACEAE,136,,sin_estatus,0,1
+Equisetum giganteum,Equisetum giganteum,EQUISETACEAE,136,,sin_estatus,0,1
+Equisetum myriochaetum,Equisetum myriochaetum,EQUISETACEAE,136,,sin_estatus,0,1
+Equisetum × schaffneri,Equisetum ×,EQUISETACEAE,136,,sin_estatus,0,1
+Eriosorus flexuosus,Eriosorus flexuosus,PTERIDACEAE,162,,sin_estatus,0,0
+Eriosorus flexuosus var. flexuosus,Eriosorus flexuosus,PTERIDACEAE,162,,sin_estatus,0,1
+Eriosorus hirtus,Eriosorus hirtus,PTERIDACEAE,162,,sin_estatus,0,0
+Eriosorus hirtus var. hirtus,Eriosorus hirtus,PTERIDACEAE,162,,sin_estatus,0,1
+Eriosorus hispidulus,Eriosorus hispidulus,PTERIDACEAE,162,,sin_estatus,0,0
+Eriosorus hispidulus var. hispidulus,Eriosorus hispidulus,PTERIDACEAE,162,,sin_estatus,0,1
+Eriosorus paucifolius,Eriosorus paucifolius,PTERIDACEAE,162,,sin_estatus,0,1
+Eriosorus rufescens,Eriosorus rufescens,PTERIDACEAE,162,,sin_estatus,0,1
+Eriosorus x lasseri,Eriosorus x,PTERIDACEAE,162,,sin_estatus,0,1
+Gleichenella pectinata,Gleichenella pectinata,GLEICHENIACEAE,136,,sin_estatus,0,1
+Gnetum camporum,Gnetum camporum,GNETACEAE,180,,sin_estatus,0,1
+Gnetum leyboldii,Gnetum leyboldii,GNETACEAE,180,,sin_estatus,0,1
+Gnetum nodiflorum,Gnetum nodiflorum,GNETACEAE,180,,sin_estatus,0,1
+Gnetum paniculatum,Gnetum paniculatum,GNETACEAE,180,,sin_estatus,0,1
+Gnetum schwackeanum,Gnetum schwackeanum,GNETACEAE,180,,sin_estatus,0,1
+Gnetum urens,Gnetum urens,GNETACEAE,180,,sin_estatus,0,1
+Gnetum venosum,Gnetum venosum,GNETACEAE,180,,sin_estatus,0,1
+Grammitis blanchetii,Grammitis blanchetii,GRAMMITIDACEAE,138,,sin_estatus,0,1
+Grammitis bryophila,Grammitis bryophila,GRAMMITIDACEAE,138,,sin_estatus,0,1
+Grammitis gameriana,Grammitis gameriana,GRAMMITIDACEAE,138,,sin_estatus,0,1
+Grammitis leptopoda,Grammitis leptopoda,GRAMMITIDACEAE,138,,sin_estatus,0,1
+Grammitis paramicola,Grammitis paramicola,GRAMMITIDACEAE,138,,sin_estatus,0,1
+Grammitis peritimundi,Grammitis peritimundi,GRAMMITIDACEAE,138,,sin_estatus,0,1
+Grammitis pumila,Grammitis pumila,GRAMMITIDACEAE,138,,sin_estatus,0,1
+Grammitis scabra,Grammitis scabra,GRAMMITIDACEAE,138,,sin_estatus,0,1
+Grammitis tegetiformis,Grammitis tegetiformis,GRAMMITIDACEAE,138,,sin_estatus,0,1
+Hecistopteris pumila,Hecistopteris pumila,VITTARIACEAE,174,,sin_estatus,0,1
+Hemidictyum marginatum,Hemidictyum marginatum,DRYOPTERIDACEAE,129,,sin_estatus,0,1
+Hemionitis palmata,Hemionitis palmata,PTERIDACEAE,162,,sin_estatus,0,1
+Hemionitis rufa,Hemionitis rufa,PTERIDACEAE,162,,sin_estatus,0,1
+Histiopteris incisa,Histiopteris incisa,DENNSTAEDTIACEAE,121,,sin_estatus,0,1
+Huperzia acerosa,Huperzia acerosa,LYCOPODIACEAE,148,,sin_estatus,0,1
+Huperzia acifolia,Huperzia acifolia,LYCOPODIACEAE,148,,sin_estatus,0,1
+Huperzia amentacea,Huperzia amentacea,LYCOPODIACEAE,148,,sin_estatus,0,1
+Huperzia aqualupiana,Huperzia aqualupiana,LYCOPODIACEAE,149,,sin_estatus,0,1
+Huperzia beitelii,Huperzia beitelii,LYCOPODIACEAE,149,,sin_estatus,0,1
+Huperzia capellae,Huperzia capellae,LYCOPODIACEAE,149,,sin_estatus,0,1
+Huperzia capillaris,Huperzia capillaris,LYCOPODIACEAE,149,,sin_estatus,0,1
+Huperzia crassa,Huperzia crassa,LYCOPODIACEAE,149,,sin_estatus,0,1
+Huperzia cruenta,Huperzia cruenta,LYCOPODIACEAE,149,,sin_estatus,0,1
+Huperzia cuneifolia,Huperzia cuneifolia,LYCOPODIACEAE,149,,sin_estatus,0,1
+Huperzia dichotoma,Huperzia dichotoma,LYCOPODIACEAE,149,,sin_estatus,0,1
+Huperzia eversa,Huperzia eversa,LYCOPODIACEAE,149,,sin_estatus,0,1
+Huperzia filiformis,Huperzia filiformis,LYCOPODIACEAE,149,,sin_estatus,0,1
+Huperzia firma,Huperzia firma,LYCOPODIACEAE,149,,sin_estatus,0,1
+Huperzia funiformis,Huperzia funiformis,LYCOPODIACEAE,149,,sin_estatus,0,1
+Huperzia hartwegiana,Huperzia hartwegiana,LYCOPODIACEAE,149,,sin_estatus,0,1
+Huperzia hippuridea,Huperzia hippuridea,LYCOPODIACEAE,149,,sin_estatus,0,1
+Huperzia homocarpa,Huperzia homocarpa,LYCOPODIACEAE,149,,sin_estatus,0,1
+Huperzia huberi,Huperzia huberi,LYCOPODIACEAE,149,,sin_estatus,0,1
+Huperzia intermedia,Huperzia intermedia,LYCOPODIACEAE,149,,sin_estatus,0,1
+Huperzia killipii,Huperzia killipii,LYCOPODIACEAE,149,,sin_estatus,0,1
+Huperzia linifolia,Huperzia linifolia,LYCOPODIACEAE,149,,sin_estatus,0,0
+Huperzia linifolia var. jenmanii,Huperzia linifolia,LYCOPODIACEAE,149,,sin_estatus,0,1
+Huperzia linifolia var. linifolia,Huperzia linifolia,LYCOPODIACEAE,149,,sin_estatus,0,1
+Huperzia linifolia var. tenuifolia,Huperzia linifolia,LYCOPODIACEAE,149,,sin_estatus,0,1
+Huperzia mollicoma,Huperzia mollicoma,LYCOPODIACEAE,149,,sin_estatus,0,1
+Huperzia molongensis,Huperzia molongensis,LYCOPODIACEAE,149,,sin_estatus,0,1
+Huperzia myrsinites,Huperzia myrsinites,LYCOPODIACEAE,149,,sin_estatus,0,1
+Huperzia myrtuosa,Huperzia myrtuosa,LYCOPODIACEAE,149,,sin_estatus,0,1
+Huperzia ocanana,Huperzia ocanana,LYCOPODIACEAE,149,,sin_estatus,0,1
+Huperzia pithyoides,Huperzia pithyoides,LYCOPODIACEAE,149,,sin_estatus,0,1
+Huperzia recurvifolia,Huperzia recurvifolia,LYCOPODIACEAE,149,,sin_estatus,0,1
+Huperzia reflexa,Huperzia reflexa,LYCOPODIACEAE,149,,sin_estatus,0,0
+Huperzia reflexa var. reflexa,Huperzia reflexa,LYCOPODIACEAE,149,,sin_estatus,0,1
+Huperzia riobambensis,Huperzia riobambensis,LYCOPODIACEAE,149,,sin_estatus,0,1
+Huperzia robusta,Huperzia robusta,LYCOPODIACEAE,149,,sin_estatus,0,1
+Huperzia rufescens,Huperzia rufescens,LYCOPODIACEAE,149,,sin_estatus,0,1
+Huperzia taxifolia,Huperzia taxifolia,LYCOPODIACEAE,149,,sin_estatus,0,1
+Huperzia tenuis,Huperzia tenuis,LYCOPODIACEAE,149,,sin_estatus,0,1
+Huperzia venezuelanica,Huperzia venezuelanica,LYCOPODIACEAE,149,,sin_estatus,0,1
+Huperzia wilsonii,Huperzia wilsonii,LYCOPODIACEAE,150,,sin_estatus,0,1
+Hymenophyllopsis asplenioides,Hymenophyllopsis asplenioides,HYMENOPHYLLOPSIDACEAE,147,,sin_estatus,0,1
+Hymenophyllopsis ctenitoides,Hymenophyllopsis ctenitoides,HYMENOPHYLLOPSIDACEAE,147,,sin_estatus,0,1
+Hymenophyllopsis dejecta,Hymenophyllopsis dejecta,HYMENOPHYLLOPSIDACEAE,147,,sin_estatus,0,1
+Hymenophyllopsis hymenophylloides,Hymenophyllopsis hymenophylloides,HYMENOPHYLLOPSIDACEAE,147,,sin_estatus,0,1
+Hymenophyllopsis incognita,Hymenophyllopsis incognita,HYMENOPHYLLOPSIDACEAE,147,,sin_estatus,0,1
+Hymenophyllopsis steyermarkii,Hymenophyllopsis steyermarkii,HYMENOPHYLLOPSIDACEAE,147,,sin_estatus,0,1
+Hymenophyllopsis superba,Hymenophyllopsis superba,HYMENOPHYLLOPSIDACEAE,147,,sin_estatus,0,1
+Hymenophyllopsis universitatis,Hymenophyllopsis universitatis,HYMENOPHYLLOPSIDACEAE,147,,sin_estatus,0,1
+Hymenophyllum angustum,Hymenophyllum angustum,HYMENOPHYLLACEAE,142,,sin_estatus,0,1
+Hymenophyllum antillense,Hymenophyllum antillense,HYMENOPHYLLACEAE,142,,sin_estatus,0,1
+Hymenophyllum apiculatum,Hymenophyllum apiculatum,HYMENOPHYLLACEAE,142,,sin_estatus,0,1
+Hymenophyllum asplenioides,Hymenophyllum asplenioides,HYMENOPHYLLACEAE,142,,sin_estatus,0,1
+Hymenophyllum axillare,Hymenophyllum axillare,HYMENOPHYLLACEAE,142,,sin_estatus,0,1
+Hymenophyllum brevifrons,Hymenophyllum brevifrons,HYMENOPHYLLACEAE,142,,sin_estatus,0,1
+Hymenophyllum crispum,Hymenophyllum crispum,HYMENOPHYLLACEAE,142,,sin_estatus,0,1
+Hymenophyllum dependens,Hymenophyllum dependens,HYMENOPHYLLACEAE,142,,sin_estatus,0,1
+Hymenophyllum elegans,Hymenophyllum elegans,HYMENOPHYLLACEAE,142,,sin_estatus,0,1
+Hymenophyllum fendlerianum,Hymenophyllum fendlerianum,HYMENOPHYLLACEAE,142,,sin_estatus,0,1
+Hymenophyllum ferax,Hymenophyllum ferax,HYMENOPHYLLACEAE,142,,sin_estatus,0,1
+Hymenophyllum fragile,Hymenophyllum fragile,HYMENOPHYLLACEAE,142,,sin_estatus,0,1
+Hymenophyllum fucoides,Hymenophyllum fucoides,HYMENOPHYLLACEAE,142,,sin_estatus,0,1
+Hymenophyllum hirsutum,Hymenophyllum hirsutum,HYMENOPHYLLACEAE,142,,sin_estatus,0,1
+Hymenophyllum interruptum,Hymenophyllum interruptum,HYMENOPHYLLACEAE,142,,sin_estatus,0,1
+Hymenophyllum jamesonii,Hymenophyllum jamesonii,HYMENOPHYLLACEAE,142,,sin_estatus,0,1
+Hymenophyllum karstenianum,Hymenophyllum karstenianum,HYMENOPHYLLACEAE,142,,sin_estatus,0,1
+Hymenophyllum lanatum,Hymenophyllum lanatum,HYMENOPHYLLACEAE,142,,sin_estatus,0,1
+Hymenophyllum lehmannii,Hymenophyllum lehmannii,HYMENOPHYLLACEAE,142,,sin_estatus,0,1
+Hymenophyllum lindenii,Hymenophyllum lindenii,HYMENOPHYLLACEAE,142,,sin_estatus,0,1
+Hymenophyllum microcarpum,Hymenophyllum microcarpum,HYMENOPHYLLACEAE,142,,sin_estatus,0,1
+Hymenophyllum myriocarpum,Hymenophyllum myriocarpum,HYMENOPHYLLACEAE,142,,sin_estatus,0,1
+Hymenophyllum nanostellatum,Hymenophyllum nanostellatum,HYMENOPHYLLACEAE,142,,sin_estatus,0,1
+Hymenophyllum plumieri,Hymenophyllum plumieri,HYMENOPHYLLACEAE,142,,sin_estatus,0,1
+Hymenophyllum polyanthos,Hymenophyllum polyanthos,HYMENOPHYLLACEAE,142,,sin_estatus,0,1
+Hymenophyllum polyanthos var. protrusum,Hymenophyllum polyanthos,HYMENOPHYLLACEAE,142,,sin_estatus,0,1
+Hymenophyllum roraimense,Hymenophyllum roraimense,HYMENOPHYLLACEAE,142,,sin_estatus,0,1
+Hymenophyllum sericeum,Hymenophyllum sericeum,HYMENOPHYLLACEAE,142,,sin_estatus,0,1
+Hymenophyllum sieberi,Hymenophyllum sieberi,HYMENOPHYLLACEAE,142,,sin_estatus,0,1
+Hymenophyllum subrigidum,Hymenophyllum subrigidum,HYMENOPHYLLACEAE,142,,sin_estatus,0,1
+Hymenophyllum tegularis,Hymenophyllum tegularis,HYMENOPHYLLACEAE,143,,sin_estatus,0,1
+Hymenophyllum tomentosum,Hymenophyllum tomentosum,HYMENOPHYLLACEAE,143,,sin_estatus,0,0
+Hymenophyllum tomentosum var. tomentosum,Hymenophyllum tomentosum,HYMENOPHYLLACEAE,143,,sin_estatus,0,1
+Hymenophyllum trapezoidale,Hymenophyllum trapezoidale,HYMENOPHYLLACEAE,143,,sin_estatus,0,1
+Hymenophyllum trichomanoides,Hymenophyllum trichomanoides,HYMENOPHYLLACEAE,143,,sin_estatus,0,1
+Hymenophyllum trichophyllum,Hymenophyllum trichophyllum,HYMENOPHYLLACEAE,143,,sin_estatus,0,1
+Hymenophyllum tunbrigense,Hymenophyllum tunbrigense,HYMENOPHYLLACEAE,143,,sin_estatus,0,1
+Hymenophyllum undulatum,Hymenophyllum undulatum,HYMENOPHYLLACEAE,143,,sin_estatus,0,1
+Hymenophyllum valvatum,Hymenophyllum valvatum,HYMENOPHYLLACEAE,143,,sin_estatus,0,1
+Hypoderris brownii,Hypoderris brownii,DRYOPTERIDACEAE,129,,sin_estatus,0,1
+Hypolepis bogotensis,Hypolepis bogotensis,DENNSTAEDTIACEAE,121,,sin_estatus,0,1
+Hypolepis hostilis,Hypolepis hostilis,DENNSTAEDTIACEAE,121,,sin_estatus,0,1
+Hypolepis melanochlaena,Hypolepis melanochlaena,DENNSTAEDTIACEAE,121,,sin_estatus,0,1
+Hypolepis nigrescens,Hypolepis nigrescens,DENNSTAEDTIACEAE,121,,sin_estatus,0,1
+Hypolepis nuda,Hypolepis nuda,DENNSTAEDTIACEAE,121,,sin_estatus,0,1
+Hypolepis parallelogramma,Hypolepis parallelogramma,DENNSTAEDTIACEAE,121,,sin_estatus,0,1
+Hypolepis repens,Hypolepis repens,DENNSTAEDTIACEAE,121,,sin_estatus,0,1
+Hypolepis stuebelii,Hypolepis stuebelii,DENNSTAEDTIACEAE,121,,sin_estatus,0,1
+Hypolepis viscosa,Hypolepis viscosa,DENNSTAEDTIACEAE,122,,sin_estatus,0,1
+Isoëtes andina,Isoëtes andina,ISOETACEAE,148,,sin_estatus,0,1
+Isoëtes karstenii,Isoëtes karstenii,ISOETACEAE,148,,sin_estatus,0,0
+Isoëtes karstenii var. karstenii,Isoëtes karstenii,ISOETACEAE,148,,sin_estatus,0,1
+Isoëtes killipii,Isoëtes killipii,ISOETACEAE,148,,sin_estatus,0,1
+Isoëtes palmeri,Isoëtes palmeri,ISOETACEAE,148,,sin_estatus,0,1
+Isoëtes precocia,Isoëtes precocia,ISOETACEAE,148,,sin_estatus,0,1
+Isoëtes triangula,Isoëtes triangula,ISOETACEAE,148,,sin_estatus,0,1
+Isoëtes vermiculata,Isoëtes vermiculata,ISOETACEAE,148,,sin_estatus,0,1
+Jamesonia auriculata,Jamesonia auriculata,PTERIDACEAE,162,,sin_estatus,0,1
+Jamesonia bogotensis,Jamesonia bogotensis,PTERIDACEAE,162,,sin_estatus,0,1
+Jamesonia canescens,Jamesonia canescens,PTERIDACEAE,162,,sin_estatus,0,1
+Jamesonia cuatrecasasii,Jamesonia cuatrecasasii,PTERIDACEAE,162,,sin_estatus,0,1
+Jamesonia imbricata,Jamesonia imbricata,PTERIDACEAE,162,,sin_estatus,0,0
+Jamesonia imbricata var. imbricata,Jamesonia imbricata,PTERIDACEAE,162,,sin_estatus,0,1
+Jamesonia laxa,Jamesonia laxa,PTERIDACEAE,162,,sin_estatus,0,1
+Jamesonia pulchra,Jamesonia pulchra,PTERIDACEAE,162,,sin_estatus,0,1
+Lastreopsis amplissima,Lastreopsis amplissima,DRYOPTERIDACEAE,129,,sin_estatus,0,1
+Lastreopsis effusa,Lastreopsis effusa,DRYOPTERIDACEAE,129,,sin_estatus,0,0
+Lastreopsis effusa subsp. divergens,Lastreopsis effusa,DRYOPTERIDACEAE,129,,sin_estatus,0,1
+Lastreopsis exculta,Lastreopsis exculta,DRYOPTERIDACEAE,129,,sin_estatus,0,0
+Lastreopsis exculta subsp. exculta,Lastreopsis exculta,DRYOPTERIDACEAE,129,,sin_estatus,0,1
+Lastreopsis killipii,Lastreopsis killipii,DRYOPTERIDACEAE,129,,sin_estatus,0,1
+Lellingeria apiculata,Lellingeria apiculata,GRAMMITIDACEAE,138,,sin_estatus,0,1
+Lellingeria laxifolia,Lellingeria laxifolia,GRAMMITIDACEAE,138,,sin_estatus,0,1
+Lellingeria limula,Lellingeria limula,GRAMMITIDACEAE,138,,sin_estatus,0,1
+Lellingeria major,Lellingeria major,GRAMMITIDACEAE,138,,sin_estatus,0,1
+Lellingeria melanotrichia,Lellingeria melanotrichia,GRAMMITIDACEAE,138,,sin_estatus,0,1
+Lellingeria myosuroides,Lellingeria myosuroides,GRAMMITIDACEAE,138,,sin_estatus,0,1
+Lellingeria pendula,Lellingeria pendula,GRAMMITIDACEAE,138,,sin_estatus,0,1
+Lellingeria pendulina,Lellingeria pendulina,GRAMMITIDACEAE,138,,sin_estatus,0,1
+Lellingeria phlegmaria,Lellingeria phlegmaria,GRAMMITIDACEAE,138,,sin_estatus,0,0
+Lellingeria phlegmaria var. phlegmaria,Lellingeria phlegmaria,GRAMMITIDACEAE,138,,sin_estatus,0,1
+Lellingeria sinuosa,Lellingeria sinuosa,GRAMMITIDACEAE,139,,sin_estatus,0,1
+Lellingeria subsessilis,Lellingeria subsessilis,GRAMMITIDACEAE,139,,sin_estatus,0,1
+Lellingeria suspensa,Lellingeria suspensa,GRAMMITIDACEAE,139,,sin_estatus,0,1
+Lellingeria tenuicula,Lellingeria tenuicula,GRAMMITIDACEAE,139,,sin_estatus,0,1
+Lindsaea arcuata,Lindsaea arcuata,DENNSTAEDTIACEAE,122,,sin_estatus,0,1
+Lindsaea bolivarensis,Lindsaea bolivarensis,DENNSTAEDTIACEAE,122,,sin_estatus,0,1
+Lindsaea cultriformis,Lindsaea cultriformis,DENNSTAEDTIACEAE,122,,sin_estatus,0,1
+Lindsaea cyclophylla,Lindsaea cyclophylla,DENNSTAEDTIACEAE,122,,sin_estatus,0,1
+Lindsaea divaricata,Lindsaea divaricata,DENNSTAEDTIACEAE,122,,sin_estatus,0,1
+Lindsaea dubia,Lindsaea dubia,DENNSTAEDTIACEAE,122,,sin_estatus,0,1
+Lindsaea falcata,Lindsaea falcata,DENNSTAEDTIACEAE,122,,sin_estatus,0,1
+Lindsaea guianensis,Lindsaea guianensis,DENNSTAEDTIACEAE,122,,sin_estatus,0,0
+Lindsaea guianensis subsp. guianensis,Lindsaea guianensis,DENNSTAEDTIACEAE,122,,sin_estatus,0,1
+Lindsaea hemiptera,Lindsaea hemiptera,DENNSTAEDTIACEAE,122,,sin_estatus,0,1
+Lindsaea javitensis,Lindsaea javitensis,DENNSTAEDTIACEAE,122,,sin_estatus,0,1
+Lindsaea klotzschiana,Lindsaea klotzschiana,DENNSTAEDTIACEAE,122,,sin_estatus,0,1
+Lindsaea lancea,Lindsaea lancea,DENNSTAEDTIACEAE,122,,sin_estatus,0,0
+Lindsaea lancea var. elatior,Lindsaea lancea,DENNSTAEDTIACEAE,122,,sin_estatus,0,1
+Lindsaea lancea var. lancea,Lindsaea lancea,DENNSTAEDTIACEAE,122,,sin_estatus,0,1
+Lindsaea lancea var. leprieurii,Lindsaea lancea,DENNSTAEDTIACEAE,122,,sin_estatus,0,1
+Lindsaea lancea var. remota,Lindsaea lancea,DENNSTAEDTIACEAE,122,,sin_estatus,0,1
+Lindsaea meifolia,Lindsaea meifolia,DENNSTAEDTIACEAE,122,,sin_estatus,0,1
+Lindsaea mesarum,Lindsaea mesarum,DENNSTAEDTIACEAE,122,,sin_estatus,0,1
+Lindsaea pallida,Lindsaea pallida,DENNSTAEDTIACEAE,122,,sin_estatus,0,1
+Lindsaea parkeri,Lindsaea parkeri,DENNSTAEDTIACEAE,122,,sin_estatus,0,0
+Lindsaea parkeri subsp. parkeri,Lindsaea parkeri,DENNSTAEDTIACEAE,122,,sin_estatus,0,1
+Lindsaea parkeri subsp. steyermarkiana,Lindsaea parkeri,DENNSTAEDTIACEAE,122,,sin_estatus,0,1
+Lindsaea pendula,Lindsaea pendula,DENNSTAEDTIACEAE,122,,sin_estatus,0,1
+Lindsaea pleioptera,Lindsaea pleioptera,DENNSTAEDTIACEAE,122,,sin_estatus,0,1
+Lindsaea portoricensis,Lindsaea portoricensis,DENNSTAEDTIACEAE,122,,sin_estatus,0,1
+Lindsaea quadrangularis,Lindsaea quadrangularis,DENNSTAEDTIACEAE,122,,sin_estatus,0,0
+Lindsaea quadrangularis subsp. antillensis,Lindsaea quadrangularis,DENNSTAEDTIACEAE,122,,sin_estatus,0,1
+Lindsaea quadrangularis subsp. quadrangularis,Lindsaea quadrangularis,DENNSTAEDTIACEAE,122,,sin_estatus,0,1
+Lindsaea reniformis,Lindsaea reniformis,DENNSTAEDTIACEAE,122,,sin_estatus,0,1
+Lindsaea rigidiuscula,Lindsaea rigidiuscula,DENNSTAEDTIACEAE,122,,sin_estatus,0,1
+Lindsaea sagittata,Lindsaea sagittata,DENNSTAEDTIACEAE,122,,sin_estatus,0,1
+Lindsaea schomburgkii,Lindsaea schomburgkii,DENNSTAEDTIACEAE,122,,sin_estatus,0,1
+Lindsaea semilunata,Lindsaea semilunata,DENNSTAEDTIACEAE,122,,sin_estatus,0,1
+Lindsaea sphenomeridopsis,Lindsaea sphenomeridopsis,DENNSTAEDTIACEAE,122,,sin_estatus,0,1
+Lindsaea stenomeris,Lindsaea stenomeris,DENNSTAEDTIACEAE,122,,sin_estatus,0,1
+Lindsaea stricta,Lindsaea stricta,DENNSTAEDTIACEAE,122,,sin_estatus,0,0
+Lindsaea stricta var. jamesoniiformis,Lindsaea stricta,DENNSTAEDTIACEAE,122,,sin_estatus,0,1
+Lindsaea stricta var. parvula,Lindsaea stricta,DENNSTAEDTIACEAE,122,,sin_estatus,0,1
+Lindsaea stricta var. stricta,Lindsaea stricta,DENNSTAEDTIACEAE,122,,sin_estatus,0,1
+Lindsaea taeniata,Lindsaea taeniata,DENNSTAEDTIACEAE,122,,sin_estatus,0,1
+Lindsaea tenuis,Lindsaea tenuis,DENNSTAEDTIACEAE,122,,sin_estatus,0,1
+Lindsaea tetraptera,Lindsaea tetraptera,DENNSTAEDTIACEAE,122,,sin_estatus,0,1
+Lindsaea ulei,Lindsaea ulei,DENNSTAEDTIACEAE,122,,sin_estatus,0,1
+Lomagramma guianensis,Lomagramma guianensis,DRYOPTERIDACEAE,129,,sin_estatus,0,1
+Lomariopsis fendleri,Lomariopsis fendleri,DRYOPTERIDACEAE,129,,sin_estatus,0,1
+Lomariopsis japurensis,Lomariopsis japurensis,DRYOPTERIDACEAE,129,,sin_estatus,0,1
+Lomariopsis prieuriana,Lomariopsis prieuriana,DRYOPTERIDACEAE,129,,sin_estatus,0,1
+Lonchitis hirsuta,Lonchitis hirsuta,DENNSTAEDTIACEAE,122,,sin_estatus,0,1
+Lophosoria quadripinnata,Lophosoria quadripinnata,LOPHOSORIACEAE,148,,sin_estatus,0,0
+Lophosoria quadripinnata var. quadripinnata,Lophosoria quadripinnata,LOPHOSORIACEAE,148,,sin_estatus,0,1
+Lycopodiella alopecuroides,Lycopodiella alopecuroides,LYCOPODIACEAE,150,,sin_estatus,0,0
+Lycopodiella alopecuroides var. integerrima,Lycopodiella alopecuroides,LYCOPODIACEAE,150,,sin_estatus,0,1
+Lycopodiella camporum,Lycopodiella camporum,LYCOPODIACEAE,150,,sin_estatus,0,1
+Lycopodiella caroliniana,Lycopodiella caroliniana,LYCOPODIACEAE,150,,sin_estatus,0,0
+Lycopodiella caroliniana var. meridionalis,Lycopodiella caroliniana,LYCOPODIACEAE,150,,sin_estatus,0,1
+Lycopodiella caroliniana var. paradoxa,Lycopodiella caroliniana,LYCOPODIACEAE,150,,sin_estatus,0,1
+Lycopodiella cernua,Lycopodiella cernua,LYCOPODIACEAE,150,,sin_estatus,0,1
+Lycopodiella contexta,Lycopodiella contexta,LYCOPODIACEAE,150,,sin_estatus,0,1
+Lycopodiella glaucescens,Lycopodiella glaucescens,LYCOPODIACEAE,150,,sin_estatus,0,1
+Lycopodiella iuliformis,Lycopodiella iuliformis,LYCOPODIACEAE,150,,sin_estatus,0,0
+Lycopodiella iuliformis var. iuliformis,Lycopodiella iuliformis,LYCOPODIACEAE,150,,sin_estatus,0,1
+Lycopodiella iuliformis var. tatei,Lycopodiella iuliformis,LYCOPODIACEAE,150,,sin_estatus,0,1
+Lycopodiella pendulina,Lycopodiella pendulina,LYCOPODIACEAE,150,,sin_estatus,0,1
+Lycopodiella riofrioi,Lycopodiella riofrioi,LYCOPODIACEAE,150,,sin_estatus,0,1
+Lycopodiella steyermarkii,Lycopodiella steyermarkii,LYCOPODIACEAE,150,,sin_estatus,0,1
+Lycopodium clavatum,Lycopodium clavatum,LYCOPODIACEAE,150,,sin_estatus,0,0
+Lycopodium clavatum subsp. clavatum,Lycopodium clavatum,LYCOPODIACEAE,150,,sin_estatus,0,1
+Lycopodium clavatum subsp. contiguum,Lycopodium clavatum,LYCOPODIACEAE,150,,sin_estatus,0,1
+Lycopodium jussiaei,Lycopodium jussiaei,LYCOPODIACEAE,150,,sin_estatus,0,1
+Lycopodium magellanicum,Lycopodium magellanicum,LYCOPODIACEAE,150,,sin_estatus,0,1
+Lycopodium thyoides,Lycopodium thyoides,LYCOPODIACEAE,150,,sin_estatus,0,1
+Lygodium oligostachyum,Lygodium oligostachyum,SCHIZAEACEAE,166,,sin_estatus,0,1
+Lygodium polymorphum,Lygodium polymorphum,SCHIZAEACEAE,166,,sin_estatus,0,1
+Lygodium venustum,Lygodium venustum,SCHIZAEACEAE,166,,sin_estatus,0,1
+Lygodium volubile,Lygodium volubile,SCHIZAEACEAE,166,,sin_estatus,0,1
+Macrothelypteris torresiana,Macrothelypteris torresiana,THELYPTERIDACEAE,170,Introducida y naturalizada,introducida,0,1
+Marattia laevis,Marattia laevis,MARATTIACEAE,152,,sin_estatus,0,1
+Marsilea ancylopoda,Marsilea ancylopoda,MARSILEACEAE,152,,sin_estatus,0,1
+Marsilea crotophora,Marsilea crotophora,MARSILEACEAE,152,,sin_estatus,0,1
+Marsilea deflexa,Marsilea deflexa,MARSILEACEAE,152,,sin_estatus,0,1
+Marsilea deflexa × polycarpa,Marsilea deflexa,MARSILEACEAE,152,,sin_estatus,0,1
+Marsilea polycarpa,Marsilea polycarpa,MARSILEACEAE,152,,sin_estatus,0,1
+Marsilea x subangulata,Marsilea x,MARSILEACEAE,152,,sin_estatus,0,1
+Megalastrum crenulans,Megalastrum crenulans,DRYOPTERIDACEAE,129,,sin_estatus,0,1
+Megalastrum platylobum,Megalastrum platylobum,DRYOPTERIDACEAE,129,,sin_estatus,0,1
+Megalastrum pulverulentum,Megalastrum pulverulentum,DRYOPTERIDACEAE,129,,sin_estatus,0,0
+Megalastrum pulverulentum var. pulverulentum,Megalastrum pulverulentum,DRYOPTERIDACEAE,129,,sin_estatus,0,1
+Megalastrum subincisum,Megalastrum subincisum,DRYOPTERIDACEAE,129,,sin_estatus,0,1
+Melpomene anfractuosa,Melpomene anfractuosa,GRAMMITIDACEAE,139,,sin_estatus,0,1
+Melpomene erecta,Melpomene erecta,GRAMMITIDACEAE,139,,sin_estatus,0,1
+Melpomene firma,Melpomene firma,GRAMMITIDACEAE,139,,sin_estatus,0,1
+Melpomene flabelliformis,Melpomene flabelliformis,GRAMMITIDACEAE,139,,sin_estatus,0,1
+Melpomene melanosticta,Melpomene melanosticta,GRAMMITIDACEAE,139,,sin_estatus,0,1
+Melpomene moniliformis,Melpomene moniliformis,GRAMMITIDACEAE,139,,sin_estatus,0,1
+Melpomene pilosissima,Melpomene pilosissima,GRAMMITIDACEAE,139,,sin_estatus,0,1
+Melpomene vernicosa,Melpomene vernicosa,GRAMMITIDACEAE,139,,sin_estatus,0,1
+Melpomene xiphopteroides,Melpomene xiphopteroides,GRAMMITIDACEAE,139,,sin_estatus,0,1
+Metaxya lanosa,Metaxya lanosa,METAXYACEAE,153,,sin_estatus,0,1
+Metaxya rostrata,Metaxya rostrata,METAXYACEAE,153,,sin_estatus,0,1
+Microgramma baldwinii,Microgramma baldwinii,POLYPODIACEAE,155,,sin_estatus,0,1
+Microgramma fuscopunctata,Microgramma fuscopunctata,POLYPODIACEAE,155,,sin_estatus,0,1
+Microgramma lycopodioides,Microgramma lycopodioides,POLYPODIACEAE,155,,sin_estatus,0,1
+Microgramma megalophylla,Microgramma megalophylla,POLYPODIACEAE,155,,sin_estatus,0,1
+Microgramma percussa,Microgramma percussa,POLYPODIACEAE,155,,sin_estatus,0,1
+Microgramma persicariifolia,Microgramma persicariifolia,POLYPODIACEAE,155,,sin_estatus,0,1
+Microgramma reptans,Microgramma reptans,POLYPODIACEAE,155,,sin_estatus,0,1
+Microgramma tecta,Microgramma tecta,POLYPODIACEAE,155,,sin_estatus,0,1
+Microgramma tecta var. nana,Microgramma tecta,POLYPODIACEAE,155,,sin_estatus,0,1
+Microgramma thurnii,Microgramma thurnii,POLYPODIACEAE,155,,sin_estatus,0,1
+Microgramma vacciniifolia,Microgramma vacciniifolia,POLYPODIACEAE,155,,sin_estatus,0,1
+Micropolypodium caucanum,Micropolypodium caucanum,GRAMMITIDACEAE,139,,sin_estatus,0,1
+Micropolypodium liesneri,Micropolypodium liesneri,GRAMMITIDACEAE,139,,sin_estatus,0,1
+Micropolypodium nanum,Micropolypodium nanum,GRAMMITIDACEAE,139,,sin_estatus,0,1
+Micropolypodium plicatum,Micropolypodium plicatum,GRAMMITIDACEAE,139,,sin_estatus,0,1
+Micropolypodium taenifolium,Micropolypodium taenifolium,GRAMMITIDACEAE,139,,sin_estatus,0,1
+Micropolypodium trichomanoides,Micropolypodium trichomanoides,GRAMMITIDACEAE,139,,sin_estatus,0,1
+Micropolypodium truncicola,Micropolypodium truncicola,GRAMMITIDACEAE,139,,sin_estatus,0,1
+Nephrolepis biserrata,Nephrolepis biserrata,DAVALLIACEAE,120,,sin_estatus,0,1
+Nephrolepis multiflora,Nephrolepis multiflora,DAVALLIACEAE,120,Introducida desde el Paleotrópico y naturalizada en el Neotrópico,introducida,0,1
+Nephrolepis pectinata,Nephrolepis pectinata,DAVALLIACEAE,120,,sin_estatus,0,1
+Nephrolepis pendula,Nephrolepis pendula,DAVALLIACEAE,120,,sin_estatus,0,1
+Nephrolepis rivularis,Nephrolepis rivularis,DAVALLIACEAE,120,,sin_estatus,0,1
+Nephrolepis undulata,Nephrolepis undulata,DAVALLIACEAE,120,,sin_estatus,0,1
+Neurocallis praestantissima,Neurocallis praestantissima,PTERIDACEAE,162,,sin_estatus,0,1
+Niphidium crassifolium,Niphidium crassifolium,POLYPODIACEAE,155,,sin_estatus,0,1
+Niphidium mortonianum,Niphidium mortonianum,POLYPODIACEAE,155,,sin_estatus,0,1
+Oleandra articulata,Oleandra articulata,DRYOPTERIDACEAE,129,,sin_estatus,0,1
+Oleandra lehmanii,Oleandra lehmanii,DRYOPTERIDACEAE,129,,sin_estatus,0,1
+Oleandra pilosa,Oleandra pilosa,DRYOPTERIDACEAE,129,,sin_estatus,0,1
+Olfersia cervina,Olfersia cervina,DRYOPTERIDACEAE,129,,sin_estatus,0,1
+Ophioglossum crotalophoroides,Ophioglossum crotalophoroides,OPHIOGLOSSACEAE,153,,sin_estatus,0,1
+Ophioglossum nudicaule,Ophioglossum nudicaule,OPHIOGLOSSACEAE,153,,sin_estatus,0,1
+Ophioglossum reticulatum,Ophioglossum reticulatum,OPHIOGLOSSACEAE,153,,sin_estatus,0,1
+Ormoloma imrayanum,Ormoloma imrayanum,DENNSTAEDTIACEAE,122,,sin_estatus,0,1
+Osmunda cinnamomea,Osmunda cinnamomea,OSMUNDACEAE,153,,sin_estatus,0,1
+Osmunda regalis,Osmunda regalis,OSMUNDACEAE,153,,sin_estatus,0,1
+Paesia acclivis,Paesia acclivis,DENNSTAEDTIACEAE,122,,sin_estatus,0,1
+Paesia glandulosa,Paesia glandulosa,DENNSTAEDTIACEAE,123,Cultivada,cultivada,0,1
+Pecluma absidata,Pecluma absidata,POLYPODIACEAE,156,,sin_estatus,0,1
+Pecluma camptophyllaria,Pecluma camptophyllaria,POLYPODIACEAE,156,,sin_estatus,0,0
+Pecluma camptophyllaria var. camptophyllaria,Pecluma camptophyllaria,POLYPODIACEAE,156,,sin_estatus,0,1
+Pecluma camptophyllaria var. lachnifera,Pecluma camptophyllaria,POLYPODIACEAE,156,,sin_estatus,0,1
+Pecluma consimilis,Pecluma consimilis,POLYPODIACEAE,156,,sin_estatus,0,0
+Pecluma consimilis var. consimilis,Pecluma consimilis,POLYPODIACEAE,156,,sin_estatus,0,1
+Pecluma dispersa,Pecluma dispersa,POLYPODIACEAE,156,,sin_estatus,0,1
+Pecluma divaricata,Pecluma divaricata,POLYPODIACEAE,156,,sin_estatus,0,1
+Pecluma eurybasis,Pecluma eurybasis,POLYPODIACEAE,156,,sin_estatus,0,0
+Pecluma eurybasis var. eurybasis,Pecluma eurybasis,POLYPODIACEAE,156,,sin_estatus,0,1
+Pecluma eurybasis var. glabrescens,Pecluma eurybasis,POLYPODIACEAE,156,,sin_estatus,0,1
+Pecluma eurybasis var. villosa,Pecluma eurybasis,POLYPODIACEAE,156,,sin_estatus,0,1
+Pecluma hygrometrica,Pecluma hygrometrica,POLYPODIACEAE,156,,sin_estatus,0,1
+Pecluma pectinata,Pecluma pectinata,POLYPODIACEAE,156,,sin_estatus,0,1
+Pecluma plumula,Pecluma plumula,POLYPODIACEAE,156,,sin_estatus,0,1
+Pecluma ptilodon,Pecluma ptilodon,POLYPODIACEAE,156,,sin_estatus,0,1
+Pecluma ptilodon var. pilosa,Pecluma ptilodon,POLYPODIACEAE,156,,sin_estatus,0,1
+Pellaea ovata,Pellaea ovata,PTERIDACEAE,162,,sin_estatus,0,1
+Pellaea ternifolia,Pellaea ternifolia,PTERIDACEAE,162,,sin_estatus,0,0
+Pellaea ternifolia subsp. ternifolia,Pellaea ternifolia,PTERIDACEAE,162,,sin_estatus,0,1
+Phanerophlebia juglandifolia,Phanerophlebia juglandifolia,DRYOPTERIDACEAE,129,,sin_estatus,0,1
+Pilularia americana,Pilularia americana,MARSILEACEAE,152,,sin_estatus,0,1
+Pinus caribaea,Pinus caribaea,PINACEAE,180,Introducida y cultivada,introducida,0,1
+Pinus halepensis,Pinus halepensis,PINACEAE,180,Introducida y cultivada,introducida,0,1
+Pinus parviflora,Pinus parviflora,PINACEAE,180,Introducida y cultivada,introducida,0,1
+Pinus radiata,Pinus radiata,PINACEAE,180,Introducida y cultivada,introducida,0,1
+Pityrogramma calomelanos,Pityrogramma calomelanos,PTERIDACEAE,162,,sin_estatus,0,0
+Pityrogramma calomelanos var. calomelanos,Pityrogramma calomelanos,PTERIDACEAE,162,,sin_estatus,0,1
+Pityrogramma chrysoconia,Pityrogramma chrysoconia,PTERIDACEAE,162,,sin_estatus,0,1
+Pityrogramma chrysophylla,Pityrogramma chrysophylla,PTERIDACEAE,162,,sin_estatus,0,1
+Pityrogramma ebenea,Pityrogramma ebenea,PTERIDACEAE,162,,sin_estatus,0,0
+Pityrogramma ebenea var. ebenea,Pityrogramma ebenea,PTERIDACEAE,162,,sin_estatus,0,1
+Pityrogramma pulchella,Pityrogramma pulchella,PTERIDACEAE,162,,sin_estatus,0,1
+Pityrogramma tartarea,Pityrogramma tartarea,PTERIDACEAE,162,,sin_estatus,0,0
+Pityrogramma tartarea var. tartarea,Pityrogramma tartarea,PTERIDACEAE,162,,sin_estatus,0,1
+Pityrogramma trifoliata,Pityrogramma trifoliata,PTERIDACEAE,162,,sin_estatus,0,1
+Plagiogyria pectinata,Plagiogyria pectinata,PLAGIOGYRIACEAE,154,,sin_estatus,0,1
+Pleopeltis astrolepis,Pleopeltis astrolepis,POLYPODIACEAE,156,,sin_estatus,0,1
+Pleopeltis macrocarpa,Pleopeltis macrocarpa,POLYPODIACEAE,156,,sin_estatus,0,0
+Pleopeltis macrocarpa var. macrocarpa,Pleopeltis macrocarpa,POLYPODIACEAE,156,,sin_estatus,0,1
+Pleopeltis repanda,Pleopeltis repanda,POLYPODIACEAE,156,,sin_estatus,0,1
+Pleopeltis x leucospora,Pleopeltis x,POLYPODIACEAE,156,,sin_estatus,0,1
+Podocarpus acuminatus,Podocarpus acuminatus,PODOCARPACEAE,181,,sin_estatus,0,1
+Podocarpus aracensis,Podocarpus aracensis,PODOCARPACEAE,181,,sin_estatus,0,1
+Podocarpus brasiliensis,Podocarpus brasiliensis,PODOCARPACEAE,181,,sin_estatus,0,1
+Podocarpus buchholzii,Podocarpus buchholzii,PODOCARPACEAE,181,,sin_estatus,0,1
+Podocarpus buchholzii var. neblinensis,Podocarpus buchholzii,PODOCARPACEAE,181,,sin_estatus,0,1
+Podocarpus celatus,Podocarpus celatus,PODOCARPACEAE,181,,sin_estatus,0,1
+Podocarpus coriaceus,Podocarpus coriaceus,PODOCARPACEAE,181,,sin_estatus,0,1
+Podocarpus guatemalensis,Podocarpus guatemalensis,PODOCARPACEAE,181,,sin_estatus,0,1
+Podocarpus magnifolius,Podocarpus magnifolius,PODOCARPACEAE,181,,sin_estatus,0,1
+Podocarpus oleifolius,Podocarpus oleifolius,PODOCARPACEAE,181,,sin_estatus,0,1
+Podocarpus oleifolius var. macrostachys,Podocarpus oleifolius,PODOCARPACEAE,181,,sin_estatus,0,1
+Podocarpus pendulifolius,Podocarpus pendulifolius,PODOCARPACEAE,181,,sin_estatus,0,1
+Podocarpus roraimae,Podocarpus roraimae,PODOCARPACEAE,181,,sin_estatus,0,1
+Podocarpus salicifolius,Podocarpus salicifolius,PODOCARPACEAE,181,,sin_estatus,0,1
+Podocarpus steyermarkii,Podocarpus steyermarkii,PODOCARPACEAE,181,,sin_estatus,0,1
+Podocarpus tepuiensis,Podocarpus tepuiensis,PODOCARPACEAE,181,,sin_estatus,0,1
+Polybotrya canaliculata,Polybotrya canaliculata,DRYOPTERIDACEAE,129,,sin_estatus,0,1
+Polybotrya caudata,Polybotrya caudata,DRYOPTERIDACEAE,129,,sin_estatus,0,1
+Polybotrya crassirhizoma,Polybotrya crassirhizoma,DRYOPTERIDACEAE,129,,sin_estatus,0,1
+Polybotrya glandulosa,Polybotrya glandulosa,DRYOPTERIDACEAE,129,,sin_estatus,0,1
+Polybotrya osmundacea,Polybotrya osmundacea,DRYOPTERIDACEAE,129,,sin_estatus,0,1
+Polybotrya serratifolia,Polybotrya serratifolia,DRYOPTERIDACEAE,129,,sin_estatus,0,1
+Polybotrya sessilisora,Polybotrya sessilisora,DRYOPTERIDACEAE,129,,sin_estatus,0,1
+Polybotrya sorbifolia,Polybotrya sorbifolia,DRYOPTERIDACEAE,129,,sin_estatus,0,1
+Polypodium adnatum,Polypodium adnatum,POLYPODIACEAE,156,,sin_estatus,0,1
+Polypodium attenuatum,Polypodium attenuatum,POLYPODIACEAE,156,,sin_estatus,0,1
+Polypodium aturense,Polypodium aturense,POLYPODIACEAE,156,,sin_estatus,0,1
+Polypodium aureum,Polypodium aureum,POLYPODIACEAE,156,,sin_estatus,0,1
+Polypodium bombycinum,Polypodium bombycinum,POLYPODIACEAE,156,,sin_estatus,0,1
+Polypodium buchtienii,Polypodium buchtienii,POLYPODIACEAE,156,,sin_estatus,0,1
+Polypodium caceresii,Polypodium caceresii,POLYPODIACEAE,156,,sin_estatus,0,1
+Polypodium decumanum,Polypodium decumanum,POLYPODIACEAE,156,,sin_estatus,0,1
+Polypodium dissimile,Polypodium dissimile,POLYPODIACEAE,156,,sin_estatus,0,1
+Polypodium dulce,Polypodium dulce,POLYPODIACEAE,156,,sin_estatus,0,1
+Polypodium eleutherophlebium,Polypodium eleutherophlebium,POLYPODIACEAE,156,,sin_estatus,0,1
+Polypodium fraxinifolium,Polypodium fraxinifolium,POLYPODIACEAE,156,,sin_estatus,0,1
+Polypodium fraxinifolium subsp. ornatum,Polypodium fraxinifolium,POLYPODIACEAE,156,,sin_estatus,0,1
+Polypodium funckii,Polypodium funckii,POLYPODIACEAE,156,,sin_estatus,0,1
+Polypodium fuscopetiolatum,Polypodium fuscopetiolatum,POLYPODIACEAE,156,,sin_estatus,0,1
+Polypodium giganteum,Polypodium giganteum,POLYPODIACEAE,156,,sin_estatus,0,1
+Polypodium lasiopus,Polypodium lasiopus,POLYPODIACEAE,157,,sin_estatus,0,1
+Polypodium levigatum,Polypodium levigatum,POLYPODIACEAE,157,,sin_estatus,0,1
+Polypodium loriceum,Polypodium loriceum,POLYPODIACEAE,157,,sin_estatus,0,1
+Polypodium maritimum,Polypodium maritimum,POLYPODIACEAE,157,,sin_estatus,0,1
+Polypodium moritzianum,Polypodium moritzianum,POLYPODIACEAE,157,,sin_estatus,0,1
+Polypodium murorum,Polypodium murorum,POLYPODIACEAE,157,,sin_estatus,0,1
+Polypodium platylepis,Polypodium platylepis,POLYPODIACEAE,157,,sin_estatus,0,1
+Polypodium polypodioides,Polypodium polypodioides,POLYPODIACEAE,157,,sin_estatus,0,0
+Polypodium polypodioides var. burchellii,Polypodium polypodioides,POLYPODIACEAE,157,,sin_estatus,0,1
+Polypodium polypodioides var. polypodioides,Polypodium polypodioides,POLYPODIACEAE,157,,sin_estatus,0,1
+Polypodium pseudoaureum,Polypodium pseudoaureum,POLYPODIACEAE,157,,sin_estatus,0,1
+Polypodium remotum,Polypodium remotum,POLYPODIACEAE,157,,sin_estatus,0,1
+Polypodium sessilifolium,Polypodium sessilifolium,POLYPODIACEAE,157,,sin_estatus,0,1
+Polypodium steirolepis,Polypodium steirolepis,POLYPODIACEAE,157,,sin_estatus,0,1
+Polypodium thyssanolepis,Polypodium thyssanolepis,POLYPODIACEAE,157,,sin_estatus,0,0
+Polypodium thyssanolepis var. thyssanolepis,Polypodium thyssanolepis,POLYPODIACEAE,157,,sin_estatus,0,1
+Polypodium triseriale,Polypodium triseriale,POLYPODIACEAE,157,,sin_estatus,0,1
+Polypodium ursipes,Polypodium ursipes,POLYPODIACEAE,157,,sin_estatus,0,1
+Polypodium wagneri,Polypodium wagneri,POLYPODIACEAE,157,,sin_estatus,0,1
+Polystichopsis muscosa,Polystichopsis muscosa,DRYOPTERIDACEAE,129,,sin_estatus,0,1
+Polystichum dubium,Polystichum dubium,DRYOPTERIDACEAE,129,,sin_estatus,0,1
+Polystichum fournieri,Polystichum fournieri,DRYOPTERIDACEAE,129,,sin_estatus,0,1
+Polystichum lehmannii,Polystichum lehmannii,DRYOPTERIDACEAE,129,,sin_estatus,0,1
+Polystichum montevidense,Polystichum montevidense,DRYOPTERIDACEAE,129,,sin_estatus,0,0
+Polystichum montevidense var. nudicaule,Polystichum montevidense,DRYOPTERIDACEAE,129,,sin_estatus,0,1
+Polystichum muricatum,Polystichum muricatum,DRYOPTERIDACEAE,129,,sin_estatus,0,1
+Polystichum orbiculatum,Polystichum orbiculatum,DRYOPTERIDACEAE,130,,sin_estatus,0,1
+Polystichum platyphyllum,Polystichum platyphyllum,DRYOPTERIDACEAE,130,,sin_estatus,0,1
+Polystichum stuebelii,Polystichum stuebelii,DRYOPTERIDACEAE,130,,sin_estatus,0,1
+Polytaenium cajenense,Polytaenium cajenense,VITTARIACEAE,174,,sin_estatus,0,1
+Polytaenium elongatum,Polytaenium elongatum,VITTARIACEAE,174,,sin_estatus,0,1
+Polytaenium guayanense,Polytaenium guayanense,VITTARIACEAE,174,,sin_estatus,0,1
+Polytaenium lineatum,Polytaenium lineatum,VITTARIACEAE,174,,sin_estatus,0,1
+Polytaenium ophioglossoides,Polytaenium ophioglossoides,VITTARIACEAE,174,,sin_estatus,0,1
+Prumnopitys harmsiana,Prumnopitys harmsiana,PODOCARPACEAE,181,,sin_estatus,0,1
+Prumnopitys montana,Prumnopitys montana,PODOCARPACEAE,181,,sin_estatus,0,1
+Psilotum nudum,Psilotum nudum,PSILOTACEAE,159,,sin_estatus,0,1
+Pteridium aquilinum,Pteridium aquilinum,DENNSTAEDTIACEAE,123,,sin_estatus,0,1
+Pteridium arachnoideum,Pteridium arachnoideum,DENNSTAEDTIACEAE,123,,sin_estatus,0,1
+Pteridium caudatum,Pteridium caudatum,DENNSTAEDTIACEAE,123,,sin_estatus,0,1
+Pteris altissima,Pteris altissima,PTERIDACEAE,162,,sin_estatus,0,1
+Pteris biaurita,Pteris biaurita,PTERIDACEAE,162,,sin_estatus,0,1
+Pteris consanguinea,Pteris consanguinea,PTERIDACEAE,162,,sin_estatus,0,1
+Pteris decurrens,Pteris decurrens,PTERIDACEAE,162,,sin_estatus,0,1
+Pteris deflexa,Pteris deflexa,PTERIDACEAE,162,,sin_estatus,0,1
+Pteris denticulata,Pteris denticulata,PTERIDACEAE,162,,sin_estatus,0,0
+Pteris denticulata var. denticulata,Pteris denticulata,PTERIDACEAE,162,,sin_estatus,0,1
+Pteris gigantea,Pteris gigantea,PTERIDACEAE,162,,sin_estatus,0,1
+Pteris grandifolia,Pteris grandifolia,PTERIDACEAE,162,,sin_estatus,0,1
+Pteris livida,Pteris livida,PTERIDACEAE,162,,sin_estatus,0,1
+Pteris longifolia,Pteris longifolia,PTERIDACEAE,162,,sin_estatus,0,1
+Pteris muricella,Pteris muricella,PTERIDACEAE,162,,sin_estatus,0,1
+Pteris pearcei,Pteris pearcei,PTERIDACEAE,162,,sin_estatus,0,1
+Pteris plumula,Pteris plumula,PTERIDACEAE,163,,sin_estatus,0,1
+Pteris podophylla,Pteris podophylla,PTERIDACEAE,163,,sin_estatus,0,1
+Pteris propinqua,Pteris propinqua,PTERIDACEAE,163,,sin_estatus,0,1
+Pteris pungens,Pteris pungens,PTERIDACEAE,163,,sin_estatus,0,1
+Pteris tripartita,Pteris tripartita,PTERIDACEAE,163,Introducida y naturalizada,introducida,0,1
+Pteris venezuelensis,Pteris venezuelensis,PTERIDACEAE,163,,sin_estatus,0,1
+Pteris vittata,Pteris vittata,PTERIDACEAE,163,Introducida y naturalizada,introducida,0,1
+Pterozonium brevifrons,Pterozonium brevifrons,PTERIDACEAE,163,,sin_estatus,0,1
+Pterozonium cyclophyllum,Pterozonium cyclophyllum,PTERIDACEAE,163,,sin_estatus,0,1
+Pterozonium cyclosorum,Pterozonium cyclosorum,PTERIDACEAE,163,,sin_estatus,0,1
+Pterozonium elaphoglossoides,Pterozonium elaphoglossoides,PTERIDACEAE,163,,sin_estatus,0,1
+Pterozonium lineare,Pterozonium lineare,PTERIDACEAE,163,,sin_estatus,0,1
+Pterozonium maguirei,Pterozonium maguirei,PTERIDACEAE,163,,sin_estatus,0,1
+Pterozonium paraphysatum,Pterozonium paraphysatum,PTERIDACEAE,163,,sin_estatus,0,1
+Pterozonium reniforme,Pterozonium reniforme,PTERIDACEAE,163,,sin_estatus,0,1
+Pterozonium retroflexum,Pterozonium retroflexum,PTERIDACEAE,163,,sin_estatus,0,1
+Pterozonium scopulinum,Pterozonium scopulinum,PTERIDACEAE,163,,sin_estatus,0,1
+Pterozonium spectabile,Pterozonium spectabile,PTERIDACEAE,163,,sin_estatus,0,1
+Pterozonium steyermarkii,Pterozonium steyermarkii,PTERIDACEAE,163,,sin_estatus,0,1
+Pterozonium tatei,Pterozonium tatei,PTERIDACEAE,163,,sin_estatus,0,1
+Pterozonium terrestre,Pterozonium terrestre,PTERIDACEAE,163,,sin_estatus,0,1
+Radiovittaria gardneriana,Radiovittaria gardneriana,VITTARIACEAE,174,,sin_estatus,0,1
+Radiovittaria moritziana,Radiovittaria moritziana,VITTARIACEAE,174,,sin_estatus,0,1
+Radiovittaria remota,Radiovittaria remota,VITTARIACEAE,174,,sin_estatus,0,1
+Radiovittaria stipitata,Radiovittaria stipitata,VITTARIACEAE,174,,sin_estatus,0,1
+Radiovittaria vittarioides,Radiovittaria vittarioides,VITTARIACEAE,174,,sin_estatus,0,1
+Rumohra adiantiformis,Rumohra adiantiformis,DRYOPTERIDACEAE,130,,sin_estatus,0,1
+Saccoloma domingense,Saccoloma domingense,DENNSTAEDTIACEAE,123,,sin_estatus,0,1
+Saccoloma elegans,Saccoloma elegans,DENNSTAEDTIACEAE,123,,sin_estatus,0,1
+Saccoloma inaequale,Saccoloma inaequale,DENNSTAEDTIACEAE,123,,sin_estatus,0,1
+Salpichlaena hookeriana,Salpichlaena hookeriana,BLECHNACEAE,116,,sin_estatus,0,1
+Salpichlaena volubilis,Salpichlaena volubilis,BLECHNACEAE,116,,sin_estatus,0,1
+Salpichlaena volubilis var. lomarioidea,Salpichlaena volubilis,BLECHNACEAE,116,,sin_estatus,0,1
+Salpichlaena volubilis var. volubilis,Salpichlaena volubilis,BLECHNACEAE,116,,sin_estatus,0,1
+Salvinia auriculata,Salvinia auriculata,SALVINIACEAE,165,,sin_estatus,0,1
+Salvinia minima,Salvinia minima,SALVINIACEAE,165,,sin_estatus,0,1
+Salvinia sprucei,Salvinia sprucei,SALVINIACEAE,165,,sin_estatus,0,1
+Schizaea elegans,Schizaea elegans,SCHIZAEACEAE,166,,sin_estatus,0,1
+Schizaea elegans var. flabellum,Schizaea elegans,SCHIZAEACEAE,166,,sin_estatus,0,1
+Schizaea fluminensis,Schizaea fluminensis,SCHIZAEACEAE,166,,sin_estatus,0,1
+Schizaea incurvata,Schizaea incurvata,SCHIZAEACEAE,166,,sin_estatus,0,1
+Schizaea poeppigiana,Schizaea poeppigiana,SCHIZAEACEAE,166,,sin_estatus,0,1
+Schizaea sprucei,Schizaea sprucei,SCHIZAEACEAE,166,,sin_estatus,0,1
+Schizaea stricta,Schizaea stricta,SCHIZAEACEAE,166,,sin_estatus,0,1
+Selaginella albolineata,Selaginella albolineata,SELAGINELLACEAE,167,,sin_estatus,0,1
+Selaginella amazonica,Selaginella amazonica,SELAGINELLACEAE,167,,sin_estatus,0,1
+Selaginella anaclasta,Selaginella anaclasta,SELAGINELLACEAE,167,,sin_estatus,0,1
+Selaginella anceps,Selaginella anceps,SELAGINELLACEAE,167,,sin_estatus,0,1
+Selaginella applanata,Selaginella applanata,SELAGINELLACEAE,167,,sin_estatus,0,1
+Selaginella arrecta,Selaginella arrecta,SELAGINELLACEAE,167,,sin_estatus,0,1
+Selaginella asperula,Selaginella asperula,SELAGINELLACEAE,167,,sin_estatus,0,1
+Selaginella beitelii,Selaginella beitelii,SELAGINELLACEAE,167,,sin_estatus,0,1
+Selaginella brevifolia,Selaginella brevifolia,SELAGINELLACEAE,167,,sin_estatus,0,1
+Selaginella breweriana,Selaginella breweriana,SELAGINELLACEAE,167,,sin_estatus,0,1
+Selaginella breynii,Selaginella breynii,SELAGINELLACEAE,167,,sin_estatus,0,1
+Selaginella cabrerensis,Selaginella cabrerensis,SELAGINELLACEAE,167,,sin_estatus,0,1
+Selaginella calceolata,Selaginella calceolata,SELAGINELLACEAE,167,,sin_estatus,0,1
+Selaginella calosticha,Selaginella calosticha,SELAGINELLACEAE,167,,sin_estatus,0,1
+Selaginella cardiophylla,Selaginella cardiophylla,SELAGINELLACEAE,167,,sin_estatus,0,1
+Selaginella cavifolia,Selaginella cavifolia,SELAGINELLACEAE,167,,sin_estatus,0,1
+Selaginella chrysoleuca,Selaginella chrysoleuca,SELAGINELLACEAE,167,,sin_estatus,0,1
+Selaginella coarctata,Selaginella coarctata,SELAGINELLACEAE,167,,sin_estatus,0,1
+Selaginella conduplicata,Selaginella conduplicata,SELAGINELLACEAE,167,,sin_estatus,0,1
+Selaginella convoluta,Selaginella convoluta,SELAGINELLACEAE,167,,sin_estatus,0,1
+Selaginella cruciformis,Selaginella cruciformis,SELAGINELLACEAE,167,,sin_estatus,0,1
+Selaginella cyclophylla,Selaginella cyclophylla,SELAGINELLACEAE,167,,sin_estatus,0,1
+Selaginella difussa,Selaginella difussa,SELAGINELLACEAE,167,,sin_estatus,0,1
+Selaginella epirrhizos,Selaginella epirrhizos,SELAGINELLACEAE,167,,sin_estatus,0,1
+Selaginella flabellata,Selaginella flabellata,SELAGINELLACEAE,167,,sin_estatus,0,0
+Selaginella flabellata var. latifrons,Selaginella flabellata,SELAGINELLACEAE,167,,sin_estatus,0,1
+Selaginella flacca,Selaginella flacca,SELAGINELLACEAE,167,,sin_estatus,0,1
+Selaginella flagellata,Selaginella flagellata,SELAGINELLACEAE,167,,sin_estatus,0,1
+Selaginella fragilis,Selaginella fragilis,SELAGINELLACEAE,167,,sin_estatus,0,1
+Selaginella gigantea,Selaginella gigantea,SELAGINELLACEAE,167,,sin_estatus,0,1
+Selaginella haematodes,Selaginella haematodes,SELAGINELLACEAE,167,,sin_estatus,0,1
+Selaginella hartii,Selaginella hartii,SELAGINELLACEAE,168,,sin_estatus,0,1
+Selaginella hemicardia,Selaginella hemicardia,SELAGINELLACEAE,168,,sin_estatus,0,1
+Selaginella hirsuta,Selaginella hirsuta,SELAGINELLACEAE,168,,sin_estatus,0,1
+Selaginella horizontalis,Selaginella horizontalis,SELAGINELLACEAE,168,,sin_estatus,0,1
+Selaginella humboldtiana,Selaginella humboldtiana,SELAGINELLACEAE,168,,sin_estatus,0,1
+Selaginella imbricans,Selaginella imbricans,SELAGINELLACEAE,168,,sin_estatus,0,1
+Selaginella kochii,Selaginella kochii,SELAGINELLACEAE,168,,sin_estatus,0,1
+Selaginella kunzeana,Selaginella kunzeana,SELAGINELLACEAE,168,,sin_estatus,0,1
+Selaginella lechleri,Selaginella lechleri,SELAGINELLACEAE,168,,sin_estatus,0,1
+Selaginella lychnuchus,Selaginella lychnuchus,SELAGINELLACEAE,168,,sin_estatus,0,1
+Selaginella marahuacae,Selaginella marahuacae,SELAGINELLACEAE,168,,sin_estatus,0,1
+Selaginella marginata,Selaginella marginata,SELAGINELLACEAE,168,,sin_estatus,0,1
+Selaginella meridensis,Selaginella meridensis,SELAGINELLACEAE,168,,sin_estatus,0,1
+Selaginella microdonta,Selaginella microdonta,SELAGINELLACEAE,168,,sin_estatus,0,1
+Selaginella microphylla,Selaginella microphylla,SELAGINELLACEAE,168,,sin_estatus,0,1
+Selaginella minima,Selaginella minima,SELAGINELLACEAE,168,,sin_estatus,0,1
+Selaginella moritziana,Selaginella moritziana,SELAGINELLACEAE,168,,sin_estatus,0,1
+Selaginella muscosa,Selaginella muscosa,SELAGINELLACEAE,168,,sin_estatus,0,1
+Selaginella neblinae,Selaginella neblinae,SELAGINELLACEAE,168,,sin_estatus,0,1
+Selaginella novae-hollandiae,Selaginella novae-hollandiae,SELAGINELLACEAE,168,,sin_estatus,0,1
+Selaginella ovifolia,Selaginella ovifolia,SELAGINELLACEAE,168,,sin_estatus,0,0
+Selaginella ovifolia subsp. philipsonii,Selaginella ovifolia,SELAGINELLACEAE,168,,sin_estatus,0,1
+Selaginella pallescens,Selaginella pallescens,SELAGINELLACEAE,168,,sin_estatus,0,0
+Selaginella pallescens var. pallescens,Selaginella pallescens,SELAGINELLACEAE,168,,sin_estatus,0,1
+Selaginella palmiformis,Selaginella palmiformis,SELAGINELLACEAE,168,,sin_estatus,0,1
+Selaginella parkeri,Selaginella parkeri,SELAGINELLACEAE,168,,sin_estatus,0,1
+Selaginella pearcei,Selaginella pearcei,SELAGINELLACEAE,168,,sin_estatus,0,1
+Selaginella poeppigiana,Selaginella poeppigiana,SELAGINELLACEAE,168,,sin_estatus,0,1
+Selaginella popayanensis,Selaginella popayanensis,SELAGINELLACEAE,168,,sin_estatus,0,1
+Selaginella porelloides,Selaginella porelloides,SELAGINELLACEAE,168,,sin_estatus,0,1
+Selaginella porphyrospora,Selaginella porphyrospora,SELAGINELLACEAE,168,,sin_estatus,0,1
+Selaginella potaroensis,Selaginella potaroensis,SELAGINELLACEAE,168,,sin_estatus,0,1
+Selaginella producta,Selaginella producta,SELAGINELLACEAE,168,,sin_estatus,0,1
+Selaginella pruskiana,Selaginella pruskiana,SELAGINELLACEAE,168,,sin_estatus,0,1
+Selaginella pubens,Selaginella pubens,SELAGINELLACEAE,168,,sin_estatus,0,1
+Selaginella radiata,Selaginella radiata,SELAGINELLACEAE,168,,sin_estatus,0,1
+Selaginella revoluta,Selaginella revoluta,SELAGINELLACEAE,168,,sin_estatus,0,1
+Selaginella rhodostachya,Selaginella rhodostachya,SELAGINELLACEAE,168,,sin_estatus,0,1
+Selaginella roraimensis,Selaginella roraimensis,SELAGINELLACEAE,168,,sin_estatus,0,1
+Selaginella sartorii,Selaginella sartorii,SELAGINELLACEAE,168,,sin_estatus,0,1
+Selaginella scalariformis,Selaginella scalariformis,SELAGINELLACEAE,168,,sin_estatus,0,1
+Selaginella schultesii,Selaginella schultesii,SELAGINELLACEAE,168,,sin_estatus,0,1
+Selaginella sellowii,Selaginella sellowii,SELAGINELLACEAE,168,,sin_estatus,0,1
+Selaginella silvestris,Selaginella silvestris,SELAGINELLACEAE,168,,sin_estatus,0,1
+Selaginella simplex,Selaginella simplex,SELAGINELLACEAE,168,,sin_estatus,0,1
+Selaginella smithiorum,Selaginella smithiorum,SELAGINELLACEAE,168,,sin_estatus,0,1
+Selaginella sobolifera,Selaginella sobolifera,SELAGINELLACEAE,168,,sin_estatus,0,0
+Selaginella sobolifera var. sobolifera,Selaginella sobolifera,SELAGINELLACEAE,168,,sin_estatus,0,1
+Selaginella substipitata,Selaginella substipitata,SELAGINELLACEAE,168,,sin_estatus,0,1
+Selaginella tenella,Selaginella tenella,SELAGINELLACEAE,168,,sin_estatus,0,1
+Selaginella terezoana,Selaginella terezoana,SELAGINELLACEAE,168,,sin_estatus,0,1
+Selaginella thysanophylla,Selaginella thysanophylla,SELAGINELLACEAE,168,,sin_estatus,0,1
+Selaginella truncata,Selaginella truncata,SELAGINELLACEAE,169,,sin_estatus,0,1
+Selaginella tuberculata,Selaginella tuberculata,SELAGINELLACEAE,169,,sin_estatus,0,1
+Selaginella tyleri,Selaginella tyleri,SELAGINELLACEAE,169,,sin_estatus,0,1
+Selaginella umbrosa,Selaginella umbrosa,SELAGINELLACEAE,169,,sin_estatus,0,1
+Selaginella valdepilosa,Selaginella valdepilosa,SELAGINELLACEAE,169,,sin_estatus,0,0
+Selaginella valdepilosa subsp. valdepilosa,Selaginella valdepilosa,SELAGINELLACEAE,169,,sin_estatus,0,1
+Selaginella vernicosa,Selaginella vernicosa,SELAGINELLACEAE,169,,sin_estatus,0,1
+Selaginella versatilis,Selaginella versatilis,SELAGINELLACEAE,169,,sin_estatus,0,1
+Selaginella viticulosa,Selaginella viticulosa,SELAGINELLACEAE,169,,sin_estatus,0,1
+Selaginella wurdackii,Selaginella wurdackii,SELAGINELLACEAE,169,,sin_estatus,0,1
+Sticherus bifidus,Sticherus bifidus,GLEICHENIACEAE,136,,sin_estatus,0,1
+Sticherus cundinimarcensis,Sticherus cundinimarcensis,GLEICHENIACEAE,136,,sin_estatus,0,1
+Sticherus nudus,Sticherus nudus,GLEICHENIACEAE,136,,sin_estatus,0,1
+Sticherus pallescens,Sticherus pallescens,GLEICHENIACEAE,136,,sin_estatus,0,1
+Sticherus penniger,Sticherus penniger,GLEICHENIACEAE,136,,sin_estatus,0,1
+Sticherus remotus,Sticherus remotus,GLEICHENIACEAE,136,,sin_estatus,0,1
+Sticherus revolutus,Sticherus revolutus,GLEICHENIACEAE,136,,sin_estatus,0,1
+Sticherus rubiginosus,Sticherus rubiginosus,GLEICHENIACEAE,136,,sin_estatus,0,1
+Sticherus tepuiensis,Sticherus tepuiensis,GLEICHENIACEAE,137,,sin_estatus,0,1
+Sticherus tomentosus,Sticherus tomentosus,GLEICHENIACEAE,137,,sin_estatus,0,1
+Stigmatopteris lechleri,Stigmatopteris lechleri,DRYOPTERIDACEAE,130,,sin_estatus,0,1
+Stigmatopteris longicaudata,Stigmatopteris longicaudata,DRYOPTERIDACEAE,130,,sin_estatus,0,1
+Stigmatopteris nephrodioides,Stigmatopteris nephrodioides,DRYOPTERIDACEAE,130,,sin_estatus,0,1
+Stigmatopteris pterorhachis,Stigmatopteris pterorhachis,DRYOPTERIDACEAE,130,,sin_estatus,0,1
+Stigmatopteris rotundata,Stigmatopteris rotundata,DRYOPTERIDACEAE,130,,sin_estatus,0,1
+Stigmatopteris tyucana,Stigmatopteris tyucana,DRYOPTERIDACEAE,130,,sin_estatus,0,1
+Taxodium distichum,Taxodium distichum,TAXODIACEAE,182,Introducida y cultivada,introducida,0,1
+Tectaria amphiblestra,Tectaria amphiblestra,DRYOPTERIDACEAE,130,,sin_estatus,0,1
+Tectaria antioquoiana,Tectaria antioquoiana,DRYOPTERIDACEAE,130,,sin_estatus,0,1
+Tectaria heracleifolia,Tectaria heracleifolia,DRYOPTERIDACEAE,130,,sin_estatus,0,1
+Tectaria incisa,Tectaria incisa,DRYOPTERIDACEAE,130,,sin_estatus,0,1
+Tectaria lizarzaburui,Tectaria lizarzaburui,DRYOPTERIDACEAE,130,,sin_estatus,0,1
+Tectaria plantaginea,Tectaria plantaginea,DRYOPTERIDACEAE,130,,sin_estatus,0,0
+Tectaria plantaginea var. macrocarpa,Tectaria plantaginea,DRYOPTERIDACEAE,130,,sin_estatus,0,1
+Tectaria plantaginea var. plantaginea,Tectaria plantaginea,DRYOPTERIDACEAE,130,,sin_estatus,0,1
+Tectaria trifoliata,Tectaria trifoliata,DRYOPTERIDACEAE,130,,sin_estatus,0,1
+Tectaria trinitensis,Tectaria trinitensis,DRYOPTERIDACEAE,130,,sin_estatus,0,1
+Terpsichore alfarii,Terpsichore alfarii,GRAMMITIDACEAE,139,,sin_estatus,0,1
+Terpsichore amphidasyon,Terpsichore amphidasyon,GRAMMITIDACEAE,139,,sin_estatus,0,1
+Terpsichore asplenifolia,Terpsichore asplenifolia,GRAMMITIDACEAE,139,,sin_estatus,0,1
+Terpsichore chrysleri,Terpsichore chrysleri,GRAMMITIDACEAE,139,,sin_estatus,0,1
+Terpsichore concinna,Terpsichore concinna,GRAMMITIDACEAE,139,,sin_estatus,0,1
+Terpsichore cultrata,Terpsichore cultrata,GRAMMITIDACEAE,139,,sin_estatus,0,1
+Terpsichore jamesonioides,Terpsichore jamesonioides,GRAMMITIDACEAE,139,,sin_estatus,0,1
+Terpsichore longisetosa,Terpsichore longisetosa,GRAMMITIDACEAE,139,,sin_estatus,0,1
+Terpsichore mollissima,Terpsichore mollissima,GRAMMITIDACEAE,139,,sin_estatus,0,1
+Terpsichore semihirsuta,Terpsichore semihirsuta,GRAMMITIDACEAE,139,,sin_estatus,0,1
+Terpsichore senilis,Terpsichore senilis,GRAMMITIDACEAE,140,,sin_estatus,0,1
+Terpsichore staheliana,Terpsichore staheliana,GRAMMITIDACEAE,140,,sin_estatus,0,1
+Terpsichore subtilis,Terpsichore subtilis,GRAMMITIDACEAE,140,,sin_estatus,0,1
+Terpsichore taxifolia,Terpsichore taxifolia,GRAMMITIDACEAE,140,,sin_estatus,0,1
+Terpsichore variabilis,Terpsichore variabilis,GRAMMITIDACEAE,140,,sin_estatus,0,1
+Terpsichore xanthotrichia,Terpsichore xanthotrichia,GRAMMITIDACEAE,140,,sin_estatus,0,1
+Thelypteris abrupta,Thelypteris abrupta,THELYPTERIDACEAE,170,,sin_estatus,0,1
+Thelypteris andicola,Thelypteris andicola,THELYPTERIDACEAE,170,,sin_estatus,0,1
+Thelypteris angustifolia,Thelypteris angustifolia,THELYPTERIDACEAE,170,,sin_estatus,0,1
+Thelypteris arborea,Thelypteris arborea,THELYPTERIDACEAE,170,,sin_estatus,0,1
+Thelypteris arborescens,Thelypteris arborescens,THELYPTERIDACEAE,170,,sin_estatus,0,1
+Thelypteris arenosa,Thelypteris arenosa,THELYPTERIDACEAE,170,,sin_estatus,0,1
+Thelypteris aspidioides,Thelypteris aspidioides,THELYPTERIDACEAE,170,,sin_estatus,0,1
+Thelypteris balbisii,Thelypteris balbisii,THELYPTERIDACEAE,170,,sin_estatus,0,1
+Thelypteris binervata,Thelypteris binervata,THELYPTERIDACEAE,170,,sin_estatus,0,1
+Thelypteris biolleyi,Thelypteris biolleyi,THELYPTERIDACEAE,170,,sin_estatus,0,1
+Thelypteris brachypoda,Thelypteris brachypoda,THELYPTERIDACEAE,170,,sin_estatus,0,1
+Thelypteris caucaensis,Thelypteris caucaensis,THELYPTERIDACEAE,170,,sin_estatus,0,1
+Thelypteris cheilanthoides,Thelypteris cheilanthoides,THELYPTERIDACEAE,170,,sin_estatus,0,0
+Thelypteris cheilanthoides var. cheilanthoides,Thelypteris cheilanthoides,THELYPTERIDACEAE,170,,sin_estatus,0,1
+Thelypteris chrysodioides,Thelypteris chrysodioides,THELYPTERIDACEAE,170,,sin_estatus,0,0
+Thelypteris chrysodioides var. goyazensis,Thelypteris chrysodioides,THELYPTERIDACEAE,170,,sin_estatus,0,1
+Thelypteris cinerea,Thelypteris cinerea,THELYPTERIDACEAE,171,,sin_estatus,0,1
+Thelypteris clivalis,Thelypteris clivalis,THELYPTERIDACEAE,171,,sin_estatus,0,1
+Thelypteris concinna,Thelypteris concinna,THELYPTERIDACEAE,171,,sin_estatus,0,1
+Thelypteris conspersa,Thelypteris conspersa,THELYPTERIDACEAE,171,,sin_estatus,0,1
+Thelypteris curta,Thelypteris curta,THELYPTERIDACEAE,171,,sin_estatus,0,1
+Thelypteris decussata,Thelypteris decussata,THELYPTERIDACEAE,171,,sin_estatus,0,0
+Thelypteris decussata var. decussata,Thelypteris decussata,THELYPTERIDACEAE,171,,sin_estatus,0,1
+Thelypteris deflexa,Thelypteris deflexa,THELYPTERIDACEAE,171,,sin_estatus,0,1
+Thelypteris demerarana,Thelypteris demerarana,THELYPTERIDACEAE,171,,sin_estatus,0,1
+Thelypteris dentata,Thelypteris dentata,THELYPTERIDACEAE,171,,sin_estatus,0,1
+Thelypteris diplazioides,Thelypteris diplazioides,THELYPTERIDACEAE,171,,sin_estatus,0,1
+Thelypteris ensiformis,Thelypteris ensiformis,THELYPTERIDACEAE,171,,sin_estatus,0,1
+Thelypteris euchlora,Thelypteris euchlora,THELYPTERIDACEAE,171,,sin_estatus,0,1
+Thelypteris fendleri,Thelypteris fendleri,THELYPTERIDACEAE,171,,sin_estatus,0,1
+Thelypteris frigida,Thelypteris frigida,THELYPTERIDACEAE,171,,sin_estatus,0,1
+Thelypteris funckii,Thelypteris funckii,THELYPTERIDACEAE,171,,sin_estatus,0,1
+Thelypteris gardneriana,Thelypteris gardneriana,THELYPTERIDACEAE,171,,sin_estatus,0,1
+Thelypteris gemmulifera,Thelypteris gemmulifera,THELYPTERIDACEAE,171,,sin_estatus,0,1
+Thelypteris glandulosa,Thelypteris glandulosa,THELYPTERIDACEAE,171,,sin_estatus,0,0
+Thelypteris glandulosa var. glandulosa,Thelypteris glandulosa,THELYPTERIDACEAE,171,,sin_estatus,0,1
+Thelypteris gracilis,Thelypteris gracilis,THELYPTERIDACEAE,171,,sin_estatus,0,1
+Thelypteris grandis,Thelypteris grandis,THELYPTERIDACEAE,171,,sin_estatus,0,0
+Thelypteris grandis var. grandis,Thelypteris grandis,THELYPTERIDACEAE,171,,sin_estatus,0,1
+Thelypteris grandis var. pallescens,Thelypteris grandis,THELYPTERIDACEAE,171,,sin_estatus,0,1
+Thelypteris hispidula,Thelypteris hispidula,THELYPTERIDACEAE,171,,sin_estatus,0,1
+Thelypteris interrupta,Thelypteris interrupta,THELYPTERIDACEAE,171,,sin_estatus,0,1
+Thelypteris kunthii,Thelypteris kunthii,THELYPTERIDACEAE,171,,sin_estatus,0,1
+Thelypteris lepidula,Thelypteris lepidula,THELYPTERIDACEAE,171,,sin_estatus,0,1
+Thelypteris leprieurii,Thelypteris leprieurii,THELYPTERIDACEAE,171,,sin_estatus,0,0
+Thelypteris leprieurii var. costalis,Thelypteris leprieurii,THELYPTERIDACEAE,171,,sin_estatus,0,1
+Thelypteris leprieurii var. incana,Thelypteris leprieurii,THELYPTERIDACEAE,171,,sin_estatus,0,1
+Thelypteris leprieurii var. leprieurii,Thelypteris leprieurii,THELYPTERIDACEAE,171,,sin_estatus,0,1
+Thelypteris linkiana,Thelypteris linkiana,THELYPTERIDACEAE,171,,sin_estatus,0,1
+Thelypteris longifolia,Thelypteris longifolia,THELYPTERIDACEAE,171,,sin_estatus,0,1
+Thelypteris macrophylla,Thelypteris macrophylla,THELYPTERIDACEAE,171,,sin_estatus,0,1
+Thelypteris nephrodioides,Thelypteris nephrodioides,THELYPTERIDACEAE,171,,sin_estatus,0,1
+Thelypteris nesiotica,Thelypteris nesiotica,THELYPTERIDACEAE,171,,sin_estatus,0,1
+Thelypteris oligocarpa,Thelypteris oligocarpa,THELYPTERIDACEAE,171,,sin_estatus,0,1
+Thelypteris opposita,Thelypteris opposita,THELYPTERIDACEAE,172,,sin_estatus,0,1
+Thelypteris opulenta,Thelypteris opulenta,THELYPTERIDACEAE,172,Cultivada y naturalizada,introducida,0,1
+Thelypteris pachyrhachis,Thelypteris pachyrhachis,THELYPTERIDACEAE,172,,sin_estatus,0,0
+Thelypteris pachyrhachis var. pachyrhachis,Thelypteris pachyrhachis,THELYPTERIDACEAE,172,,sin_estatus,0,1
+Thelypteris patens,Thelypteris patens,THELYPTERIDACEAE,172,,sin_estatus,0,0
+Thelypteris patens var. patens,Thelypteris patens,THELYPTERIDACEAE,172,,sin_estatus,0,1
+Thelypteris patens var. scabriuscula,Thelypteris patens,THELYPTERIDACEAE,172,,sin_estatus,0,1
+Thelypteris patens var. smithiana,Thelypteris patens,THELYPTERIDACEAE,172,,sin_estatus,0,1
+Thelypteris paucijuga,Thelypteris paucijuga,THELYPTERIDACEAE,172,,sin_estatus,0,1
+Thelypteris pellita,Thelypteris pellita,THELYPTERIDACEAE,172,,sin_estatus,0,1
+Thelypteris pennata,Thelypteris pennata,THELYPTERIDACEAE,172,,sin_estatus,0,1
+Thelypteris peradenia,Thelypteris peradenia,THELYPTERIDACEAE,172,,sin_estatus,0,1
+Thelypteris pilosissima,Thelypteris pilosissima,THELYPTERIDACEAE,172,,sin_estatus,0,1
+Thelypteris piloso-hispida,Thelypteris piloso-hispida,THELYPTERIDACEAE,172,,sin_estatus,0,1
+Thelypteris pilosula,Thelypteris pilosula,THELYPTERIDACEAE,172,,sin_estatus,0,1
+Thelypteris poiteana,Thelypteris poiteana,THELYPTERIDACEAE,172,,sin_estatus,0,1
+Thelypteris praetermissa,Thelypteris praetermissa,THELYPTERIDACEAE,172,,sin_estatus,0,1
+Thelypteris praetervisa,Thelypteris praetervisa,THELYPTERIDACEAE,172,,sin_estatus,0,1
+Thelypteris proctorii,Thelypteris proctorii,THELYPTERIDACEAE,172,,sin_estatus,0,1
+Thelypteris prolatipedis,Thelypteris prolatipedis,THELYPTERIDACEAE,172,,sin_estatus,0,1
+Thelypteris pteroidea,Thelypteris pteroidea,THELYPTERIDACEAE,172,,sin_estatus,0,1
+Thelypteris pusilla,Thelypteris pusilla,THELYPTERIDACEAE,172,,sin_estatus,0,1
+Thelypteris reptans,Thelypteris reptans,THELYPTERIDACEAE,172,,sin_estatus,0,1
+Thelypteris resinifera,Thelypteris resinifera,THELYPTERIDACEAE,172,,sin_estatus,0,1
+Thelypteris reticulata,Thelypteris reticulata,THELYPTERIDACEAE,172,,sin_estatus,0,1
+Thelypteris rolandii,Thelypteris rolandii,THELYPTERIDACEAE,172,,sin_estatus,0,1
+Thelypteris roraimensis,Thelypteris roraimensis,THELYPTERIDACEAE,172,,sin_estatus,0,1
+Thelypteris rudis,Thelypteris rudis,THELYPTERIDACEAE,172,,sin_estatus,0,1
+Thelypteris rupestris,Thelypteris rupestris,THELYPTERIDACEAE,172,,sin_estatus,0,1
+Thelypteris salzmannii,Thelypteris salzmannii,THELYPTERIDACEAE,172,,sin_estatus,0,1
+Thelypteris scalaris,Thelypteris scalaris,THELYPTERIDACEAE,172,,sin_estatus,0,1
+Thelypteris serrata,Thelypteris serrata,THELYPTERIDACEAE,172,,sin_estatus,0,1
+Thelypteris straminea,Thelypteris straminea,THELYPTERIDACEAE,172,,sin_estatus,0,1
+Thelypteris tetragona,Thelypteris tetragona,THELYPTERIDACEAE,172,,sin_estatus,0,1
+Thelypteris tristis,Thelypteris tristis,THELYPTERIDACEAE,172,,sin_estatus,0,1
+Thuja orientalis,Thuja orientalis,CUPRESSACEAE,179,Introducida y cultivada,introducida,0,1
+Trichomanes accedens,Trichomanes accedens,HYMENOPHYLLACEAE,143,,sin_estatus,0,1
+Trichomanes alatum,Trichomanes alatum,HYMENOPHYLLACEAE,143,,sin_estatus,0,1
+Trichomanes angustatum,Trichomanes angustatum,HYMENOPHYLLACEAE,143,,sin_estatus,0,1
+Trichomanes angustifrons,Trichomanes angustifrons,HYMENOPHYLLACEAE,143,,sin_estatus,0,1
+Trichomanes ankersii,Trichomanes ankersii,HYMENOPHYLLACEAE,143,,sin_estatus,0,1
+Trichomanes anomalum,Trichomanes anomalum,HYMENOPHYLLACEAE,143,,sin_estatus,0,1
+Trichomanes arbuscula,Trichomanes arbuscula,HYMENOPHYLLACEAE,143,,sin_estatus,0,1
+Trichomanes bicorne,Trichomanes bicorne,HYMENOPHYLLACEAE,143,,sin_estatus,0,1
+Trichomanes botryoides,Trichomanes botryoides,HYMENOPHYLLACEAE,143,,sin_estatus,0,1
+Trichomanes caliginum,Trichomanes caliginum,HYMENOPHYLLACEAE,143,,sin_estatus,0,1
+Trichomanes capillaceum,Trichomanes capillaceum,HYMENOPHYLLACEAE,143,,sin_estatus,0,0
+Trichomanes capillaceum var. capillaceum,Trichomanes capillaceum,HYMENOPHYLLACEAE,143,,sin_estatus,0,1
+Trichomanes cellulosum,Trichomanes cellulosum,HYMENOPHYLLACEAE,143,,sin_estatus,0,1
+Trichomanes collariatum,Trichomanes collariatum,HYMENOPHYLLACEAE,143,,sin_estatus,0,1
+Trichomanes crinitum,Trichomanes crinitum,HYMENOPHYLLACEAE,143,,sin_estatus,0,1
+Trichomanes crispum,Trichomanes crispum,HYMENOPHYLLACEAE,143,,sin_estatus,0,1
+Trichomanes cristatum,Trichomanes cristatum,HYMENOPHYLLACEAE,143,,sin_estatus,0,1
+Trichomanes dactylites,Trichomanes dactylites,HYMENOPHYLLACEAE,143,,sin_estatus,0,1
+Trichomanes debile,Trichomanes debile,HYMENOPHYLLACEAE,143,,sin_estatus,0,1
+Trichomanes delicatum,Trichomanes delicatum,HYMENOPHYLLACEAE,143,,sin_estatus,0,1
+Trichomanes diaphanum,Trichomanes diaphanum,HYMENOPHYLLACEAE,143,,sin_estatus,0,1
+Trichomanes diversifrons,Trichomanes diversifrons,HYMENOPHYLLACEAE,143,,sin_estatus,0,1
+Trichomanes egleri,Trichomanes egleri,HYMENOPHYLLACEAE,143,,sin_estatus,0,1
+Trichomanes elegans,Trichomanes elegans,HYMENOPHYLLACEAE,143,,sin_estatus,0,1
+Trichomanes guidoi,Trichomanes guidoi,HYMENOPHYLLACEAE,143,,sin_estatus,0,1
+Trichomanes hostmannianum,Trichomanes hostmannianum,HYMENOPHYLLACEAE,143,,sin_estatus,0,1
+Trichomanes humboldtii,Trichomanes humboldtii,HYMENOPHYLLACEAE,143,,sin_estatus,0,1
+Trichomanes hymenoides,Trichomanes hymenoides,HYMENOPHYLLACEAE,143,,sin_estatus,0,1
+Trichomanes hymenophylloides,Trichomanes hymenophylloides,HYMENOPHYLLACEAE,143,,sin_estatus,0,1
+Trichomanes kapplerianum,Trichomanes kapplerianum,HYMENOPHYLLACEAE,143,,sin_estatus,0,1
+Trichomanes krausii,Trichomanes krausii,HYMENOPHYLLACEAE,143,,sin_estatus,0,1
+Trichomanes lineolatum,Trichomanes lineolatum,HYMENOPHYLLACEAE,143,,sin_estatus,0,1
+Trichomanes lucens,Trichomanes lucens,HYMENOPHYLLACEAE,143,,sin_estatus,0,1
+Trichomanes macilentum,Trichomanes macilentum,HYMENOPHYLLACEAE,143,,sin_estatus,0,1
+Trichomanes martiusii,Trichomanes martiusii,HYMENOPHYLLACEAE,143,,sin_estatus,0,1
+Trichomanes membranaceum,Trichomanes membranaceum,HYMENOPHYLLACEAE,143,,sin_estatus,0,1
+Trichomanes nummularium,Trichomanes nummularium,HYMENOPHYLLACEAE,143,,sin_estatus,0,1
+Trichomanes osmundoides,Trichomanes osmundoides,HYMENOPHYLLACEAE,144,,sin_estatus,0,1
+Trichomanes ovale,Trichomanes ovale,HYMENOPHYLLACEAE,144,,sin_estatus,0,1
+Trichomanes pedicellatum,Trichomanes pedicellatum,HYMENOPHYLLACEAE,144,,sin_estatus,0,1
+Trichomanes pellucens,Trichomanes pellucens,HYMENOPHYLLACEAE,144,,sin_estatus,0,1
+Trichomanes pinnatum,Trichomanes pinnatum,HYMENOPHYLLACEAE,144,,sin_estatus,0,1
+Trichomanes plumosum,Trichomanes plumosum,HYMENOPHYLLACEAE,144,,sin_estatus,0,1
+Trichomanes polypodioides,Trichomanes polypodioides,HYMENOPHYLLACEAE,144,,sin_estatus,0,1
+Trichomanes punctatum,Trichomanes punctatum,HYMENOPHYLLACEAE,144,,sin_estatus,0,0
+Trichomanes punctatum subsp. labiatum,Trichomanes punctatum,HYMENOPHYLLACEAE,144,,sin_estatus,0,1
+Trichomanes punctatum subsp. punctatum,Trichomanes punctatum,HYMENOPHYLLACEAE,144,,sin_estatus,0,1
+Trichomanes punctatum subsp. sphenoides,Trichomanes punctatum,HYMENOPHYLLACEAE,144,,sin_estatus,0,1
+Trichomanes pusillum,Trichomanes pusillum,HYMENOPHYLLACEAE,144,,sin_estatus,0,1
+Trichomanes pyxidiferum,Trichomanes pyxidiferum,HYMENOPHYLLACEAE,144,,sin_estatus,0,1
+Trichomanes radicans,Trichomanes radicans,HYMENOPHYLLACEAE,144,,sin_estatus,0,1
+Trichomanes reptans,Trichomanes reptans,HYMENOPHYLLACEAE,144,,sin_estatus,0,1
+Trichomanes resinosum,Trichomanes resinosum,HYMENOPHYLLACEAE,144,,sin_estatus,0,1
+Trichomanes rigidum,Trichomanes rigidum,HYMENOPHYLLACEAE,144,,sin_estatus,0,1
+Trichomanes robustum,Trichomanes robustum,HYMENOPHYLLACEAE,144,,sin_estatus,0,1
+Trichomanes roraimense,Trichomanes roraimense,HYMENOPHYLLACEAE,144,,sin_estatus,0,1
+Trichomanes rupestre,Trichomanes rupestre,HYMENOPHYLLACEAE,144,,sin_estatus,0,1
+Trichomanes spruceanum,Trichomanes spruceanum,HYMENOPHYLLACEAE,144,,sin_estatus,0,1
+Trichomanes sprucei,Trichomanes sprucei,HYMENOPHYLLACEAE,144,,sin_estatus,0,1
+Trichomanes steyermarkii,Trichomanes steyermarkii,HYMENOPHYLLACEAE,144,,sin_estatus,0,1
+Trichomanes sublabiatum,Trichomanes sublabiatum,HYMENOPHYLLACEAE,144,,sin_estatus,0,1
+Trichomanes superbum,Trichomanes superbum,HYMENOPHYLLACEAE,144,,sin_estatus,0,1
+Trichomanes tanaicum,Trichomanes tanaicum,HYMENOPHYLLACEAE,144,,sin_estatus,0,1
+Trichomanes trigonum,Trichomanes trigonum,HYMENOPHYLLACEAE,144,,sin_estatus,0,1
+Trichomanes trollii,Trichomanes trollii,HYMENOPHYLLACEAE,144,,sin_estatus,0,1
+Trichomanes tuerckheimii,Trichomanes tuerckheimii,HYMENOPHYLLACEAE,144,,sin_estatus,0,1
+Trichomanes vandenboschii,Trichomanes vandenboschii,HYMENOPHYLLACEAE,144,,sin_estatus,0,1
+Trichomanes vittaria,Trichomanes vittaria,HYMENOPHYLLACEAE,144,,sin_estatus,0,1
+Trichomanes windischianum,Trichomanes windischianum,HYMENOPHYLLACEAE,144,,sin_estatus,0,1
+Triplophyllum dicksonioides,Triplophyllum dicksonioides,DRYOPTERIDACEAE,130,,sin_estatus,0,1
+Triplophyllum funestum,Triplophyllum funestum,DRYOPTERIDACEAE,130,,sin_estatus,0,1
+Vittaria graminifolia,Vittaria graminifolia,VITTARIACEAE,174,,sin_estatus,0,1
+Vittaria lineata,Vittaria lineata,VITTARIACEAE,174,,sin_estatus,0,1
+Woodsia montevidensis,Woodsia montevidensis,DRYOPTERIDACEAE,130,,sin_estatus,0,1
+Zamia amazonum,Zamia amazonum,ZAMIACEAE,182,,sin_estatus,0,1
+Zamia lecointei,Zamia lecointei,ZAMIACEAE,182,,sin_estatus,0,1
+Zamia loddigesii,Zamia loddigesii,ZAMIACEAE,182,,sin_estatus,0,1
+Zamia muricata,Zamia muricata,ZAMIACEAE,182,Introducida y cultivada,introducida,0,1
+Zamia ulei,Zamia ulei,ZAMIACEAE,182,,sin_estatus,0,1
+Zygophlebia sectifrons,Zygophlebia sectifrons,GRAMMITIDACEAE,140,,sin_estatus,0,1

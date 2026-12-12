@@ -72,7 +72,6 @@ Opuntia monacantha Haw.,,Cactaceae,Alien,,Terrestrial,,,,,,no_en_flora
 Opuntia rosea DC.,Cylindropuntia rosea (DC.) Backeb.,Cactaceae,Alien,,Terrestrial,,,,,,no_en_flora
 Opuntia stricta var. dillenii L.D.Benson,,Cactaceae,Alien,,Terrestrial,,,,,,no_en_flora
 Phalaris arundinacea L.,,Poaceae,Alien,,Terrestrial|Freshwater,,,,,,no_en_flora
-Pinus halepensis Mill.,,Pinaceae,Alien,sí,Terrestrial,,,,,,no_en_flora
 Pinus patula Schiede & Deppe ex Schltdl.,,Pinaceae,Alien,,Terrestrial,,,,,,no_en_flora
 Pinus pinaster Aiton,,Pinaceae,Alien,,Terrestrial,,,,,,no_en_flora
 Psidium cattleianum Sabine,,Myrtaceae,Alien,,Terrestrial,,,,,,no_en_flora
@@ -187,7 +186,8 @@ Persicaria nepalensis (Meisn.) H.Gross,,Polygonaceae,Alien,sí,Terrestrial,60433
 Phaseolus lunatus L.,,Fabaceae,Alien,,Terrestrial,513918-1,Phaseolus lunatus,Introducida / Naturalizada,i,,coincide
 Phyllanthus tenellus Roxb.,,Phyllanthaceae,Alien,,Terrestrial,354756-1,Phyllanthus tenellus,Introducida / Naturalizada,i,,coincide
 Phyllanthus urinaria L.,,Phyllanthaceae,Alien,,Terrestrial,354815-1,Phyllanthus urinaria,Introducida / Naturalizada,i,,coincide
-Pinus caribaea Morelet,,Pinaceae,Alien,,Terrestrial,314859-2,Pinus caribaea,Introducida / Naturalizada,,sí,coincide
+Pinus caribaea Morelet,,Pinaceae,Alien,,Terrestrial,314859-2,Pinus caribaea,Introducida / Naturalizada,,,coincide
+Pinus halepensis Mill.,,Pinaceae,Alien,sí,Terrestrial,262982-1,Pinus halepensis,Introducida / Naturalizada,,,coincide
 Plantago major L.,,Plantaginaceae,Alien,,Terrestrial,321286-2,Plantago major,Introducida / Naturalizada,i,,coincide
 Poa annua L.,,Poaceae,Alien,,Terrestrial,320035-2,Poa annua,Introducida / Naturalizada,i,,coincide
 Portulaca oleracea L.,,Portulacaceae,Alien,,Terrestrial,323270-2,Portulaca oleracea,Introducida / Naturalizada,i,,coincide

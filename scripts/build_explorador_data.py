@@ -702,7 +702,7 @@ def altitud_respaldo(ficha):
 # ---------------------------------------------------------------------------
 def catalog_altitude(flora):
     """Devuelve {sp_id: [alt_min, alt_max]} tomada SOLO del Nuevo Catálogo (Hoja1 del
-    Excel base), con las mismas reglas de limpieza del pipeline principal
+    Excel base y, para los pteridófitos, licófitos y gimnospermas, data-curacion/catalogo_2008_escaneo.csv), con las mismas reglas de limpieza del pipeline principal
     (scripts/build_web_data.py -> leer_fuente_excel_principal). Cuando varias filas
     del Catálogo (p. ej. sinónimos) recaen en la misma especie aceptada, se toma la
     envolvente de sus rangos."""
@@ -721,6 +721,8 @@ def catalog_altitude(flora):
     sys.path.insert(0, str(ROOT / "scripts"))
     import build_web_data as bwd  # reglas de limpieza del propio proyecto
     registros, _ = bwd.leer_fuente_excel_principal(str(excel))
+    # pteridófitos, licófitos y gimnospermas (pp. 113–182), que el Excel no tiene: transcripción del libro impreso
+    registros += bwd.leer_catalogo_escaneo()
     pid_to_id = {s[19]: s[0] for s in flora["species"]}
     binom_pid = {}
     with (CUR / "auditoria_taxonomia.csv").open("r", encoding="utf-8-sig", newline="") as f:
@@ -1197,7 +1199,7 @@ def build_catalogo_nombres(flora):
         "meta": {
             "fuente": "Hokche, O., P. E. Berry & O. Huber (eds.). 2008. Nuevo Catálogo de la Flora Vascular de Venezuela.",
             "archivo": "data-curacion/catalogo_2008_autores.csv",
-            "cobertura": "Dicotiledóneas y monocotiledóneas (pp. 185–830 del libro)",
+            "cobertura": "Pteridófitos y licófitos (pp. 113–176) y gimnospermas (pp. 179–182), transcritos del escaneo del libro impreso, y dicotiledóneas y monocotiledóneas (pp. 185–830)",
             "campos": ["nombre", "autor", "publicacion", "pagina"],
             "cruce": dict(res),
         },
