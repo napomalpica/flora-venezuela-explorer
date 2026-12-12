@@ -22,8 +22,10 @@ Dos fuentes de afirmaciones, cada una con su obra, página y año:
 El cruce de los nombres del Catálogo con la WCVP lo hace build_web_data.py (calcular, con el
 resolutor ya cargado: nombre exacto, sin parecidos; el autor impreso decide los homónimos) y lo
 escribe en data-curacion/catalogo_2008_nombres_cuestionados.csv. La regla cronológica (una
-afirmación anula como respaldo a las fuentes anteriores o del mismo año que citan el nombre; una
-obra posterior que lo documenta vuelve a contar) la aplica scripts/auditar_respaldo_especies.py.
+afirmación firme —excluida, mal aplicado— anula como respaldo a las fuentes anteriores o del mismo
+año que citan el nombre; una obra posterior que lo documenta vuelve a contar) la aplica
+scripts/auditar_respaldo_especies.py. Un registro dudoso no anula ninguna obra: solo impide que el
+herbario baste para el nivel 2 (CLASES_FIRMES; decisión del autor, 2026-12-12).
 """
 from __future__ import annotations
 
@@ -45,6 +47,10 @@ EVIDENCIA_REVISION = {
 # Clases de afirmación (las mismas en el Catálogo y en las revisiones); texto llano para la web en
 # config.js → NOMBRES_CUESTIONADOS
 CLASES = ("excluida", "mal_aplicado", "dudosa")
+# Firmes: niegan la presencia y llevan al nivel 5 de respaldo, con la regla cronológica. «dudosa» (el
+# Catálogo no pudo confirmar el registro) solo impide que el herbario baste para el nivel 2: la especie
+# queda en el nivel 3 si nada más la documenta (decisión del autor, 2026-12-12).
+CLASES_FIRMES = ("excluida", "mal_aplicado")
 
 # Frases del Catálogo. «excluida» se evalúa antes que «dudosa» («registro dudoso (VEN), no presente en
 # Venezuela» niega la presencia); «posible/probablemente error de identificación» es duda, no exclusión.

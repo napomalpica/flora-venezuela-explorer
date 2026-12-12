@@ -21,10 +21,10 @@ parámetros del pipeline:
   3. Registro de herbario sin corroborar.
   4. Fuera de su área conocida (la WCVP no la da nativa en la región neotropical).
   5. Cuestionada por la bibliografía (decisión del autor, 2026-12-12): el Nuevo Catálogo excluye el
-     nombre o lo da como registro dudoso, o una revisión dice que está mal aplicado en Venezuela o
-     excluye la especie (`scripts/nombres_cuestionados.py`), y ninguna obra POSTERIOR a esa afirmación
+     nombre, o una revisión dice que está mal aplicado en Venezuela o excluye la especie (`scripts/nombres_cuestionados.py`), y ninguna obra POSTERIOR a esa afirmación
      documenta la especie en Venezuela. La afirmación anula como respaldo al herbario y a las obras
-     anteriores o del mismo año; se evalúa justo después del nivel 1 (POWO manda).
+     anteriores o del mismo año; se evalúa justo después del nivel 1 (POWO manda). Un «registro
+     dudoso» del Catálogo no lleva al nivel 5: solo impide que el herbario baste para el nivel 2.
 Las fuentes siguen por separado en sus columnas: el nivel es un resumen.
 
 Además asigna el estatus «Por confirmar» (decisión del autor, 2026-12-08): especie «Nativa» solo por
@@ -112,8 +112,8 @@ NIVELES_RESPALDO = [
         "num": 5,
         "nombre": "Cuestionada por la bibliografía",
         "descripcion": (
-            "El Nuevo Catálogo excluye el nombre o lo da como registro dudoso, o una revisión dice que está mal "
-            "aplicado en Venezuela o excluye la especie, y ninguna obra posterior la documenta en Venezuela."
+            "El Nuevo Catálogo excluye el nombre, o una revisión dice que está mal aplicado en Venezuela o "
+            "excluye la especie, y ninguna obra posterior la documenta en Venezuela."
         ),
         "regla": lambda c: c["cuestionada"],
     },
@@ -133,7 +133,8 @@ NIVELES_RESPALDO = [
         "nombre": "Registro de herbario sin corroborar",
         "descripcion": (
             "La documentan solo ejemplares de herbario que ninguna otra fuente corrobora y que no alcanzan el umbral "
-            "del nivel 2 (1 ejemplar, sin GPS válido, no nativa en un país vecino o cultivada solo según GBIF)."
+            "del nivel 2 (1 ejemplar, sin GPS válido, no nativa en un país vecino, registro que el Catálogo da como "
+            "dudoso o cultivada solo según GBIF)."
         ),
         "regla": lambda c: not (c["bio_idx"] != 3 and c["fuera_region"]),
     },
@@ -358,7 +359,9 @@ def construir_motivo(ctx: dict, nivel_num: int, detalle_biblio: list[str]) -> st
         return "cultivada solo por GBIF (sin cita en obras venezolanas)"
     razones = []
     if ctx.get("mal_aplicado"):
-        razones.append("la bibliografía cuestiona el nombre en Venezuela (ver nivel 5)")
+        firmes = [a for a in ctx["afirmaciones"] if a["clase"] in nq.CLASES_FIRMES]
+        razones.append("una obra posterior la documenta, pero la bibliografía cuestionó el nombre" if firmes
+                       else "el Nuevo Catálogo da el registro de Venezuela como dudoso")
     if ctx["n_ejemplares_total"] < MIN_EJEMPLARES_HERBARIO:
         razones.append(f"solo {ctx['n_ejemplares_total']} ejemplar")
     if ctx["puntos_gps_validos"] < MIN_GPS_HERBARIO:
@@ -584,12 +587,15 @@ def main() -> None:
         # acepta la especie (otro nombre suyo lleva a ella); una obra posterior a la última afirmación la
         # vuelve a documentar
         afirm = [a for a in afirm_por_pid.get(pid, []) if not (a["obra"] == "catalogo" and 0 in srcs)]
+        # Solo las afirmaciones firmes (excluida, mal aplicado) anulan a las obras y llevan al nivel 5; un
+        # «registro dudoso» solo impide que el herbario baste para el nivel 2 (decisión del autor, 2026-12-12)
+        firmes = [a for a in afirm if a["clase"] in nq.CLASES_FIRMES]
         posteriores = []
-        if afirm:
-            tope = max(a["anio"] for a in afirm)
+        if firmes:
+            tope = max(a["anio"] for a in firmes)
             posteriores = [f for f in respaldos_fechados(srcs, e, lr_code, sp_id in lre_ids, pro_por_pid, pid, anio_obra)
                            if f[1] > tope]
-        cuestionada = bool(afirm) and not posteriores
+        cuestionada = bool(firmes) and not posteriores
         herbario_suficiente = (
             bio_idx != 3
             and not afirm

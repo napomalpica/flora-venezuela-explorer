@@ -2,7 +2,7 @@
 // distribución global WCVP, conservación, ecología, bibliografía y sinónimos.
 import { DB, loadJSON, taxonHref, speciesFromArg, getEvidence, getWcvp, getCatalogoNombres, getFichas, getObras, getEcoFlora, getGpsPointsOf, getCultivadasOf, getPdfCitas, getConservacion, getProtologos, getRespaldo, getCorreccionesGbif } from "../store.js";
 import { evidenceDef, orderedKeys } from "../evidence.js";
-import { STATES, CONS, BASEMAPS, EVIDENCE, REFS, refFull, STATE_LIST_KEYS, EVIDENCE_BY_KEY, cuentaComoPresencia, refName, refIn, refCite, synStatus, RESPALDO_NIVELES, NOMBRES_CUESTIONADOS, CUESTIONADA_POWO, citaFicha, CORRECCIONES_GBIF, ESTATUS_CULTIVADA } from "../config.js";
+import { STATES, CONS, BASEMAPS, EVIDENCE, REFS, refFull, STATE_LIST_KEYS, EVIDENCE_BY_KEY, cuentaComoPresencia, refName, refIn, refCite, synStatus, RESPALDO_NIVELES, NOMBRES_CUESTIONADOS, CUESTIONADA_POWO, REGISTRO_DUDOSO, citaFicha, CORRECCIONES_GBIF, ESTATUS_CULTIVADA } from "../config.js";
 import { $, $$, esc, fmt, sciName, sciAuth, consBadge, evBadge, toast, ICONS, loadVendor, mapTouchOptions } from "../ui.js";
 
 let miniMap = null;
@@ -120,7 +120,7 @@ export async function render(root, { args }) {
     <div class="taxon-main">
       <section id="sec-general" class="t-sec">
         <h2>Información general</h2>
-        ${AV && R && !R.q ? respaldoNotice(R, AV, W) : ""}
+        ${AV && R && R.n !== 5 ? respaldoNotice(R, AV, W) : ""}
         ${R?.q ? cuestionadaBlock(R, RN, obras, sp) : ""}
         <dl class="facts">
           ${RN ? `<dt>Respaldo de la presencia</dt><dd>${esc(RN.label)} <a class="small" href="#/especies?resp=${sp.resp}">(ver todas)</a><br><span class="small muted">${esc(RN.explicaEspecie && estatusWcvp(W) ? RN.explicaEspecie.replace("{estatus}", estatusWcvp(W)) : RN.explica)}${R?.d ? ` Documentada por: ${esc(R.d)}.` : ""}</span></dd>` : ""}
@@ -280,13 +280,16 @@ function cuestionadaBlock(R, RN, obras, sp) {
   const ref = ([t, v]) => (t === "ref" ? refIn(v) : t === "obra" ? obraCite(obras, v) : v);
   const items = R.q.map(([clase, obra, , pag, texto, nombre]) => `<li>${obra === "catalogo" ? `${esc(obraTxt(obra))}${pag ? `, p. ${esc(pag)}` : ""}` : `<span class="cite">${esc(obra)}</span>${pag ? ` (p. ${esc(pag)})` : ""}`}: ${esc(NOMBRES_CUESTIONADOS[clase] || clase)}${nombre && nombre !== sp.name ? ` (con el nombre ${sciName(nombre)}, que POWO une a esta especie)` : ""}.${texto ? ` <span class="small muted">«${esc(texto)}»</span>` : ""}</li>`).join("");
   const cls = RN?.aviso ? RN.aviso.alertCls : "respaldo-warn";
+  const soloDuda = R.q.every(([clase]) => clase === "dudosa");
   const cab = R.n === 5
     ? `<strong>${esc(RN.label)}: hay que corroborarla.</strong> POWO/WCVP no registra esta especie en Venezuela y la bibliografía cuestiona el nombre en el país; ninguna obra posterior la documenta aquí.`
     : R.n === 1
       ? `<strong>${esc(CUESTIONADA_POWO.titulo)}</strong>`
-      : `<strong>La bibliografía cuestionó este nombre en Venezuela.</strong>`;
+      : soloDuda
+        ? `<strong>${esc(REGISTRO_DUDOSO.titulo)}</strong>`
+        : `<strong>La bibliografía cuestionó este nombre en Venezuela.</strong>`;
   const post = R.qp?.length ? `<p>Una obra posterior la documenta en Venezuela: ${R.qp.map((x) => esc(ref(x))).join("; ")}.${R.n === 1 ? "" : ` Por eso cuenta su respaldo (${esc(RN?.label || "")}).`}</p>` : "";
-  const pie = R.n === 5 && RN?.aviso ? RN.aviso.nota : R.n === 1 ? CUESTIONADA_POWO.nota : "";
+  const pie = R.n === 5 && RN?.aviso ? RN.aviso.nota : R.n === 1 ? CUESTIONADA_POWO.nota : soloDuda ? REGISTRO_DUDOSO.nota : "";
   return `<div class="respaldo-box ${cls}">${cab}<ul>${items}</ul>${post}${pie ? `<p>${esc(pie)}</p>` : ""}</div>`;
 }
 

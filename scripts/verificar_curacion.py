@@ -295,10 +295,10 @@ def c6_nombres_cuestionados() -> None:
     rj = EXP / "respaldo.json"
     if rj.exists():
         sp = json.loads(rj.read_text(encoding="utf-8"))["species"]
-        malas = [k for k, v in sp.items() if (v["n"] == 5) != (bool(v.get("q")) and not v.get("qp"))
-                 and not (v["n"] == 1 and v.get("q"))]
+        firme = lambda v: any(a[0] in nq.CLASES_FIRMES for a in v.get("q") or [])
+        malas = [k for k, v in sp.items() if v["n"] != 1 and (v["n"] == 5) != (firme(v) and not v.get("qp"))]
         n5 = sum(1 for v in sp.values() if v["n"] == 5)
-        check(not malas, f"respaldo.json: {n5} especies de nivel 5, todas con afirmación y sin obra posterior"
+        check(not malas, f"respaldo.json: {n5} especies de nivel 5, todas con afirmación firme y sin obra posterior"
                          + (f"; incoherentes: {malas[:5]}" if malas else ""))
 
 

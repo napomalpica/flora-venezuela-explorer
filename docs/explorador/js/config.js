@@ -682,7 +682,7 @@ export const RESPALDO_NIVELES = {
   3: {
     color: "#d9a21b",   // diagrama de «Fuentes y método»
     label: "Registro de herbario sin corroborar",
-    explica: "Solo la documentan ejemplares de herbario (GBIF o PteridoPortal) que ninguna otra fuente corrobora: un único ejemplar, ninguno con coordenadas válidas, o una especie que POWO no da nativa en ningún país vecino. El registro existe; hay que corroborar su identificación.",
+    explica: "Solo la documentan ejemplares de herbario (GBIF o PteridoPortal) que ninguna otra fuente corrobora: un único ejemplar, ninguno con coordenadas válidas, una especie que POWO no da nativa en ningún país vecino o un registro que el Nuevo Catálogo da como dudoso. El registro existe; hay que corroborar su identificación.",
     aviso: {
       short: "Sin corroborar",
       cls: "pill-warn",
@@ -706,7 +706,7 @@ export const RESPALDO_NIVELES = {
   5: {
     color: "#8e3b2a",   // diagrama de «Fuentes y método»
     label: "Cuestionada por la bibliografía",
-    explica: "POWO no la registra en Venezuela y la bibliografía cuestiona el nombre en el país: el Nuevo Catálogo lo excluye de la flora o lo da como registro dudoso, o una revisión taxonómica dice que está mal aplicado en Venezuela o excluye la especie. Ninguna obra posterior a esa afirmación la documenta en Venezuela: los ejemplares de herbario y las obras anteriores que la citan quedan en entredicho.",
+    explica: "POWO no la registra en Venezuela y la bibliografía cuestiona el nombre en el país: el Nuevo Catálogo lo excluye de la flora, o una revisión taxonómica dice que está mal aplicado en Venezuela o excluye la especie. Ninguna obra posterior a esa afirmación la documenta en Venezuela: los ejemplares de herbario y las obras anteriores que la citan quedan en entredicho.",
     aviso: {
       short: "Cuestionada",
       cls: "pill-doubt",
@@ -724,6 +724,12 @@ export const NOMBRES_CUESTIONADOS = {
 };
 // Especie que POWO registra en Venezuela (nivel 1) pero que la bibliografía cuestiona: cuenta como presente
 // (POWO manda) y la ficha lo dice (decisión del autor, 2026-12-12). Etiqueta de la cabecera y nota.
+// Registro que el Nuevo Catálogo da como dudoso (clase «dudosa»): no anula ninguna obra; solo impide que el
+// herbario baste para el nivel 2 (decisión del autor, 2026-12-12). Cabecera de la nota de la ficha.
+export const REGISTRO_DUDOSO = {
+  titulo: "El Nuevo Catálogo da como dudoso el registro de Venezuela.",
+  nota: "Un registro dudoso no es una exclusión: el Catálogo no pudo confirmarlo. Si una obra venezolana documenta la especie, esa obra cuenta; si solo hay ejemplares de herbario, la especie queda «sin corroborar».",
+};
 export const CUESTIONADA_POWO = {
   short: "Cuestionada en la bibliografía",
   cls: "pill-warn",
