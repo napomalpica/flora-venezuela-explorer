@@ -2,8 +2,8 @@
 // distribución global WCVP, conservación, ecología, bibliografía y sinónimos.
 import { DB, loadJSON, taxonHref, speciesFromArg, getEvidence, getWcvp, getCatalogoNombres, getFichas, getObras, getEcoFlora, getGpsPointsOf, getCultivadasOf, getPdfCitas, getConservacion, getProtologos, getRespaldo, getCorreccionesGbif } from "../store.js";
 import { evidenceDef, orderedKeys } from "../evidence.js";
-import { STATES, CONS, BASEMAPS, EVIDENCE, REFS, refFull, STATE_LIST_KEYS, EVIDENCE_BY_KEY, cuentaComoPresencia, refName, refIn, refCite, synStatus, RESPALDO_NIVELES, NOMBRES_CUESTIONADOS, CUESTIONADA_POWO, REGISTRO_DUDOSO, citaFicha, CORRECCIONES_GBIF, ESTATUS_CULTIVADA } from "../config.js";
-import { $, $$, esc, fmt, sciName, sciAuth, consBadge, evBadge, toast, ICONS, loadVendor, mapTouchOptions } from "../ui.js";
+import { STATES, CONS, BASEMAPS, EVIDENCE, REFS, refFull, STATE_LIST_KEYS, COUNTED_KEYS, AUDIT_KEYS, EVIDENCE_BY_KEY, cuentaComoPresencia, refName, refIn, refCite, synStatus, RESPALDO_NIVELES, NOMBRES_CUESTIONADOS, CUESTIONADA_POWO, REGISTRO_DUDOSO, citaFicha, CORRECCIONES_GBIF, ESTATUS_CULTIVADA } from "../config.js";
+import { $, $$, esc, safeUrl, fmt, sciName, sciAuth, consBadge, evBadge, toast, ICONS, loadVendor, mapTouchOptions } from "../ui.js";
 
 let miniMap = null;
 let renderTok = 0;   // una ficha que termina de cargar después de abrir otra no se pinta
@@ -58,7 +58,7 @@ export async function render(root, { args }) {
   const matrix = new Map();
   const put = (st, k, v = true) => { if (!matrix.has(st)) matrix.set(st, {}); matrix.get(st)[k] = v; };
   for (const k of STATE_LIST_KEYS) for (const st of E[k] || []) put(st, k);
-  for (const k of ["gg", "gp"]) for (const [st, n] of Object.entries(E[k] || {})) put(st, k, n);
+  for (const k of COUNTED_KEYS) for (const [st, n] of Object.entries(E[k] || {})) put(st, k, n);
   for (const [obra, sts] of E.reg || []) for (const st of sts) { const cur = matrix.get(st)?.reg || []; put(st, "reg", [...cur, obra]); }
   const evKeys = orderedKeys(new Set([...matrix.values()].flatMap((o) => Object.keys(o))));
   const states = [...matrix.keys()].sort((a, b) => (STATES[a] || a).localeCompare(STATES[b] || b));
@@ -160,7 +160,7 @@ export async function render(root, { args }) {
             if (typeof v === "number") return `<td class="yes">${fmt(v)} reg.</td>`;
             return `<td class="yes">✓</td>`;
           }).join("")}</tr>`).join("")}</tbody></table></div>` : ""}
-        ${evKeys.includes("res") ? `<p class="note">«${esc(evidenceDef("res").short)}»: ${esc(evidenceDef("res").desc)}</p>` : ""}
+        ${AUDIT_KEYS.filter((k) => evKeys.includes(k)).map((k) => `<p class="note">«${esc(evidenceDef(k).short)}»: ${esc(evidenceDef(k).desc)}</p>`).join("")}
         ${correccionesBlock(corrDB?.species[String(sp.id)] || [], corrDB?.meta)}
         ${protologoBlock(P)}
         ${altitudeBySource(F, E, obras, P)}
@@ -205,7 +205,7 @@ export async function render(root, { args }) {
         <h2>Bibliografía regional</h2>
         ${(F.regionales || []).length ? `<ol class="biblio">${F.regionales.map((r) => {
           const o = obras.get(r.id);
-          return `<li><p>${o ? `${esc(o.cita_completa)}${o.url ? ` <a href="${esc(o.url)}" target="_blank" rel="noopener">Enlace ↗</a>` : ""}` : esc(r.id)}</p>
+          return `<li><p>${o ? `${esc(o.cita_completa)}${safeUrl(o.url) ? ` <a href="${esc(safeUrl(o.url))}" target="_blank" rel="noopener">Enlace ↗</a>` : ""}` : esc(r.id)}</p>
             ${pdfRefs.has(r.id) ? `<p class="small">Localizada en ${pageRefs(pdfRefs.get(r.id), pdfc)}</p>` : ""}
             <p class="muted">Citada como ${r.nombre_obra ? r.nombre_obra.split(/;\s*/).map((n) => sciName(n)).join("; ") : "—"}${r.states?.length ? ` · ${r.states.map((s) => esc(STATES[s] || s)).join(", ")}` : ""}${r.alt_min != null || r.alt_max != null ? ` · ${altText(r.alt_min, r.alt_max)}` : ""}${r.notas ? ` · ${esc(r.notas)}` : ""}</p></li>`;
         }).join("")}</ol>` : `<p class="muted">La especie no aparece en las ${fmt(obras.size)} obras regionales indexadas.</p>`}
@@ -310,7 +310,7 @@ function multiEval(sp) {
   const rel = (n, k) => (k === "sinonimo" ? " (sinónimo en POWO)" : k === "infra" ? (/ subsp\. /.test(n) ? " (subespecie)" : / var\. /.test(n) ? " (variedad)" : / f\. /.test(n) ? " (forma)" : "") : "");
   return `<div class="note multi-eval">
     <p><b>Esta especie tiene más de una evaluación en el Libro Rojo.</b> El libro la evaluó por separado ${why}, con categorías distintas:</p>
-    <ul>${ev.map(([n, c, p, k]) => `<li>${sciName(n)}${rel(n, k)}: ${esc(catTxt(c))}, p. ${p}</li>`).join("")}</ul>
+    <ul>${ev.map(([n, c, p, k]) => `<li>${sciName(n)}${rel(n, k)}: ${esc(catTxt(c))}, p. ${esc(p)}</li>`).join("")}</ul>
     <p>Aquí se usa la de mayor amenaza: <b>${esc(catTxt(sp.lr))}</b> (${esc(inText("libroRojo"))}).</p>
   </div>`;
 }
@@ -320,12 +320,12 @@ function redBookHistory(sp, C) {
   const lr20 = inText("libroRojo"), lr03 = inText("libroRojo2003");
   const f = C.lrf;
   if (f) {
-    out.push(`<p>${f.nf ? `Con el nombre ${sciName(f.nf)}, su` : "Su"} ficha en el Libro Rojo la evalúa como <b>${esc(catTxt(f.c))}</b>${f.cr ? `, criterios ${esc(f.cr)}` : ""}${f.alt ? `, entre ${fmt(f.alt[0])} y ${fmt(f.alt[1])} m de altitud` : ""} (${esc(lr20)}, p. ${f.p}).</p>`);
+    out.push(`<p>${f.nf ? `Con el nombre ${sciName(f.nf)}, su` : "Su"} ficha en el Libro Rojo la evalúa como <b>${esc(catTxt(f.c))}</b>${f.cr ? `, criterios ${esc(f.cr)}` : ""}${f.alt ? `, entre ${fmt(f.alt[0])} y ${fmt(f.alt[1])} m de altitud` : ""} (${esc(lr20)}, p. ${esc(f.p)}).</p>`);
     if (f.c !== sp.lr) out.push(`<p class="note">La categoría de la ficha (${esc(f.c)}) no coincide con la que la base del proyecto asigna a la especie (${esc(sp.lr)}). Se muestran ambas hasta revisar la capa del Libro Rojo.</p>`);
   }
   const h = C.lr03;
   if (h) {
-    const ref = `${esc(lr20)}, p. ${h.p}`;
+    const ref = `${esc(lr20)}, p. ${esc(h.p)}`;
     // Nombre con el que la tabla de cambios cita la especie (si difiere del aceptado)
     const pre = h.nf ? `Con el nombre ${sciName(h.nf)}, ` : "";
     const n03 = h.n03 && h.n03 !== h.nf ? ` (entonces como ${sciName(h.n03)})` : "";
@@ -411,11 +411,7 @@ function descriptionBlock(sp, desc, powoUrl, obras, pdfRefs, pdfc) {
 function pageRefs(hits, pdfc) {
   const byFile = new Map();
   for (const [fi, p] of hits) { if (!byFile.has(fi)) byFile.set(fi, []); byFile.get(fi).push(p); }
-  return [...byFile].map(([fi, ps]) => {
-    const f = pdfc.archivos[fi];
-    const fname = f ? f.ruta.split("/").pop() : "";
-    return `p. ${ps.join(", ")} del PDF <span class="muted small" title="${esc(fname)}">(${esc(fname.length > 48 ? fname.slice(0, 45) + "…" : fname)})</span>`;
-  }).join("; ");
+  return [...byFile].map(([, ps]) => `p. ${esc(ps.join(", "))} del PDF`).join("; ");
 }
 
 // --- Galería GBIF (licencias abiertas; carga diferida, no afecta al resto de la página)
@@ -439,7 +435,7 @@ async function loadGallery(sp) {
     if (!document.body.contains(box)) return;
     if (!items.length) { box.innerHTML = `<p class="muted">GBIF no tiene imágenes con licencia abierta para este nombre.</p>`; return; }
     box.innerHTML = `<div class="gal-grid">${items.map((it) => `<figure>
-        <a href="${esc(it.link)}" target="_blank" rel="noopener"><img src="${esc(thumb(it.url))}" alt="${esc(sp.name)} — ${esc(it.kind)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"/></a>
+        <a href="${esc(safeUrl(it.link))}" target="_blank" rel="noopener"><img src="${esc(safeUrl(thumb(it.url)))}" alt="${esc(sp.name)} — ${esc(it.kind)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"/></a>
         <figcaption>${esc(it.kind)}${it.ve ? " · Venezuela" : it.country ? ` · ${esc(it.country)}` : ""}<br>© ${esc(it.creator || it.publisher || "autor no indicado")} · ${esc(it.lic)}</figcaption></figure>`).join("")}</div>
       <p class="cite" id="gal-cite">Imágenes de GBIF.org con licencia Creative Commons; la identificación es la del publicador. Pulsa una imagen para ver el registro.</p>`;
     // Si ninguna imagen llega a cargar (servidor de origen caído), se informa.
@@ -519,7 +515,7 @@ function protologoBlock(P) {
     <ol class="biblio">${P.map((r) => `<li>
       <p><strong>${[...(r.est || []).map((s) => esc(STATES[s] || s) + (r.cult ? " (planta cultivada)" : "")), ...(r.estQ || []).map((s) => `${esc(STATES[s] || s)} (dudoso, «?»)`)].join(", ") || (r.fuera ? `Fuera de Venezuela: ${esc(r.fuera)}` : "Sin estado en la obra")}</strong>${r.loc ? ` · ${esc(r.loc)}` : ""}${r.alt ? ` · ${altText(r.alt[0], r.alt[1])}` : ""}</p>
       <p class="small">${esc(r.ev || "")}${r.ej ? `: ${esc(r.ej)}` : ""}</p>
-      <p class="cite">${esc(r.cita)}${r.p ? ` Página: ${esc(r.p)}.` : ""}${r.url ? ` <a href="${esc(r.url)}" target="_blank" rel="noopener">Enlace ↗</a>` : ""}</p>
+      <p class="cite">${esc(r.cita)}${r.p ? ` Página: ${esc(r.p)}.` : ""}${safeUrl(r.url) ? ` <a href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">Enlace ↗</a>` : ""}</p>
       ${r.leido ? `<p class="muted small">Leído en: ${esc(r.leido)}</p>` : ""}
       ${r.nota ? `<p class="note">${esc(r.nota)}</p>` : ""}
     </li>`).join("")}</ol>
@@ -636,7 +632,7 @@ async function drawMap(sp, matrix) {
     // Solo cuentan las evidencias de presencia: no las de auditoría ni las dudosas
     const ks = matrix.has(f.properties.id) ? Object.keys(matrix.get(f.properties.id)) : [];
     const n = ks.filter(cuentaComoPresencia).length;
-    const hasRes = ks.includes("res");
+    const hasRes = ks.some((k) => EVIDENCE_BY_KEY[k]?.audit);
     const hasDud = ks.some((k) => EVIDENCE_BY_KEY[k]?.doubtful);
     const hasCul = ks.some((k) => EVIDENCE_BY_KEY[k]?.cultivated);
     return { ...f, properties: { ...f.properties, n, res: hasRes ? 1 : 0, dud: hasDud ? 1 : 0, cul: hasCul ? 1 : 0 } };

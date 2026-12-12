@@ -42,7 +42,7 @@ export function destroy() { renderTok++; document.body.classList.remove("filters
 function readQuery(q) {
   st.f = FILTER_DEFAULTS();
   for (const k of Object.keys(st.f)) if (q[k] != null) st.f[k] = q[k];
-  st.page = Number(q.p) || 1;
+  st.page = Math.max(1, Math.trunc(Number(q.p)) || 1);   // nunca una página negativa (auditoría H2)
   st.sort = q.orden || "name";
 }
 

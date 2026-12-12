@@ -9,7 +9,7 @@
 import { DB, getEvidence, loadJSON, getPdfCitas, getObras, getProtologos, getRespaldo, taxonHref } from "../store.js";
 import { EVIDENCE, LAYERS, STATES, REFS, CONS, RESPALDO_NIVELES, CUESTIONADA_POWO, refFull, refIn, refName, citaProyecto } from "../config.js";
 import { evidenceDef } from "../evidence.js";
-import { $, $$, esc, fmt, evBadge, downloadCSV, ICONS } from "../ui.js";
+import { $, $$, esc, safeUrl, fmt, evBadge, downloadCSV, ICONS } from "../ui.js";
 
 const REPO = "https://github.com/napomalpica/flora-venezuela-explorer";
 
@@ -143,7 +143,7 @@ export async function render(root) {
       ${detalle(`<ul class="plain-list">
         <li><b>La WCVP es el criterio de referencia.</b> Si la WCVP (y POWO, que la publica) trata dos nombres como especies distintas, aquí también se consideran distintas, aunque una obra los trate como una sola.</li>
         <li><b>No se fuerza ningún nombre.</b> Un nombre que la WCVP deja «sin ubicar» no se une a ningún otro. Un nombre que no aparece en la WCVP solo se considera igual a otro casi idéntico de la misma familia (como mucho dos letras de diferencia), y la ficha lo avisa. Los nombres mal aplicados (<i>auct., non</i>) no se usan para cruzar.</li>
-        <li><b>El autor del nombre es el de la WCVP</b>, con las abreviaturas normalizadas de IPNI. La ficha muestra aparte cómo figura la especie en el Nuevo Catálogo (nombre, autor, publicación y página, tal como los imprime el libro), solo para dicotiledóneas y monocotiledóneas.</li>
+        <li><b>El autor del nombre es el de la WCVP</b>, con las abreviaturas normalizadas de IPNI. La ficha muestra aparte cómo figura la especie en el Nuevo Catálogo (nombre, autor, publicación y página, tal como los imprime el libro), solo cuando el nombre o el autor difieren de los de la WCVP.</li>
         <li><b>Cada ficha tiene una dirección permanente</b>, basada en el identificador de POWO (<code>#/taxon/powo:…</code>), que no cambia cuando se añaden especies.</li>
         <li><b>Los híbridos llevan el signo «×».</b> Delante del género indica un cruce entre géneros; delante del epíteto, entre especies. La ficha nombra a los padres según la WCVP.</li>
       </ul>
@@ -209,7 +209,7 @@ export async function render(root) {
     <section id="limites">${h2("limites")}
       ${enPocas("lo que conviene tener en cuenta al usar los datos.")}
       <ul class="plain-list">
-        <li><b>La escala del estado.</b> El Catálogo, los ejemplares de herbario sin coordenadas y la mayoría de la bibliografía solo dicen en qué estado está una planta. En áreas protegidas y cuencas, que no coinciden con estados, solo cuentan las coordenadas.</li>
+        <li><b>La escala del estado.</b> El Catálogo, los ejemplares de herbario sin coordenadas y la mayoría de la bibliografía solo dicen en qué estado está una planta. Por eso solo documentan la presencia en un área que cubre el estado entero; si lo cubre en parte (como casi todas las áreas protegidas y cuencas), la especie figura como potencial.</li>
         <li><b>Áreas muy pequeñas.</b> Al analizar una zona muy pequeña (por ejemplo, un polígono de 1 km²), la lista puede incluir especies que no están en ese lugar concreto, porque muchos registros solo indican el estado. Para áreas pequeñas, los registros con coordenadas son lo más fiable.</li>
         <li><b>La precisión de las coordenadas.</b> Se redondean a unos 110 m: un punto en el borde entre dos zonas puede caer en una u otra. No se usan como puntos ni para asignar estados las coordenadas de herbario con mucha incertidumbre, con una altitud de etiqueta que no coincide con el terreno o a más de 1.000 m de todos los demás puntos de la especie (un frailejón a 100 m).</li>
         <li><b>Errores de georreferenciación.</b> Si la coordenada de un ejemplar de GBIF y el estado de su etiqueta no coinciden (manglares de Los Roques situados en Amazonas por un error de tecleo), el portal decide cuál está mal con pistas independientes: el ${esc(refName("catalogo"))}, los demás ejemplares de la especie, la altitud y la localidad. Si no puede decidirlo, el ejemplar no cuenta en ningún estado. Cada corrección se anota en la ficha («Distribución en Venezuela»). Los registros de PteridoPortal aún no pasan por esta revisión.</li>
@@ -239,7 +239,7 @@ export async function render(root) {
       <p>«Especies» es el número de nombres de la obra que corresponden a una especie aceptada del explorador; «Nuevas» son las que no registra ninguna fuente nacional. Pasa el cursor sobre ⓘ para ver dónde se comprobó cada cita.</p>
       <div class="results-tools"><button type="button" class="btn-ghost" id="obras-csv">${ICONS.download} Descargar tabla</button></div>
       <div class="table-wrap"><table class="data-table obras"><thead><tr><th>Obra</th><th>Estados</th><th>Especies</th><th>Nuevas</th><th>Área de estudio en el mapa</th></tr></thead><tbody>
-        ${obras.map((o) => `<tr><td>${esc(o.cita_completa)}${o.cita_verificacion ? ` <span class="muted" title="Verificación: ${esc(o.cita_verificacion)}">ⓘ</span>` : o.cita_provisional ? ` <span class="note-inline">cita sin verificar</span>` : ""}${/Cita incompleta/.test(o.cita_verificacion || "") ? ` <span class="note-inline">Cita incompleta: falta el rango de páginas, que no se ha podido comprobar.</span>` : ""}${o.url ? ` <a href="${esc(o.url)}" target="_blank" rel="noopener">↗</a>` : ""}</td>
+        ${obras.map((o) => `<tr><td>${esc(o.cita_completa)}${o.cita_verificacion ? ` <span class="muted" title="Verificación: ${esc(o.cita_verificacion)}">ⓘ</span>` : o.cita_provisional ? ` <span class="note-inline">cita sin verificar</span>` : ""}${/Cita incompleta/.test(o.cita_verificacion || "") ? ` <span class="note-inline">Cita incompleta: falta el rango de páginas, que no se ha podido comprobar.</span>` : ""}${safeUrl(o.url) ? ` <a href="${esc(safeUrl(o.url))}" target="_blank" rel="noopener">↗</a>` : ""}</td>
           <td>${(o.estados || []).map((s) => esc(STATES[s] || s)).join(", ")}</td><td>${fmt(o.n_en_base)}</td><td>${fmt(o.n_nuevas_para_portal)}</td><td>${o.tiene_poligono ? `<a href="#/mapa?capas=estados,zonas">Sí</a>` : "No"}</td></tr>`).join("")}
       </tbody></table></div>
     </section>
@@ -256,7 +256,7 @@ export async function render(root) {
       </ul>`)}
       ${protoList.length ? `<div class="results-tools"><button type="button" class="btn-ghost" id="proto-csv">${ICONS.download} Descargar tabla</button></div>
       <div class="table-wrap"><table class="data-table obras"><thead><tr><th>Obra</th><th>Especies</th><th>Leída en</th></tr></thead><tbody>
-        ${protoList.map((o) => `<tr><td>${esc(o.cita)}${protoIncompletas.has(o.cita) ? ` <span class="note-inline">Cita incompleta: falta un dato que no se ha podido comprobar.</span>` : ""}${o.url ? ` <a href="${esc(o.url)}" target="_blank" rel="noopener">↗</a>` : ""}</td>
+        ${protoList.map((o) => `<tr><td>${esc(o.cita)}${protoIncompletas.has(o.cita) ? ` <span class="note-inline">Cita incompleta: falta un dato que no se ha podido comprobar.</span>` : ""}${safeUrl(o.url) ? ` <a href="${esc(safeUrl(o.url))}" target="_blank" rel="noopener">↗</a>` : ""}</td>
           <td>${[...o.sp.values()].map((s) => `<a href="${taxonHref(s)}"><i>${esc(s.name)}</i></a>`).join(", ")}</td><td class="small">${esc(o.leido || "")}</td></tr>`).join("")}
       </tbody></table></div>` : `<p class="muted">Aún no hay protólogos cargados.</p>`}
     </section>

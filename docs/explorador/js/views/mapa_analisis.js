@@ -3,7 +3,7 @@
 //   menú «Analizar» (dibujar, subir archivo, selección rápida), herramienta de
 //   dibujo, capas de selección/hallazgos y widgets del informe territorial.
 // =============================================================================
-import { STATES, CONS, CITAS, AREA_SUMMARY, refFull, refName, refCite, refIn, consLabel } from "../config.js";
+import { STATES, CONS, CITAS, AREA_SUMMARY, COUNTED_KEYS, refFull, refName, refCite, refIn, consLabel } from "../config.js";
 import { DB } from "../store.js";
 import { analyzeSelection, selectionSummary, territoryCatalog, getCeldas, TERRITORY_TYPES, citaPagina, readUploadedFile, normalizeUpload, FULL_COVER_PCT, ALT_BAND_M, BORDE_FORMACION_PCT } from "../analisis.js";
 import { evidenceDef, presenceClass } from "../evidence.js";
@@ -234,8 +234,12 @@ export function createAnalyzer(ctx) {
     catalog = catalog || await territoryCatalog(STATES);
     const items = String(q.zona).split("|").map((k) => catalog.find((c) => `${c.tipo}:${c.id}` === k)).filter(Boolean).map((c) => ({ tipo: c.tipo, id: c.id, nombre: c.tipo === "cuencas" ? `Cuenca ${c.nombre}` : c.nombre }));
     if (!items.length) return;
-    const alt = q.alt ? q.alt.split("-").map((v) => (v === "" ? null : Number(v))) : null;
-    S.zona = { items, alt, formaciones: q.fv ? q.fv.split(",").map(Number) : null };
+    // alt = «mín-máx» en metros (cada lado puede faltar); fv = índices de formación. Un valor que no
+    // tenga esa forma se ignora, en vez de analizar con NaN (auditoría H2, 2026-12-12).
+    const mAlt = /^(\d*)-(\d*)$/.exec(String(q.alt || ""));
+    const alt = mAlt && (mAlt[1] || mAlt[2]) ? [mAlt[1] === "" ? null : Number(mAlt[1]), mAlt[2] === "" ? null : Number(mAlt[2])] : null;
+    const fv = String(q.fv || "").split(",").filter((v) => /^\d+$/.test(v)).map(Number);
+    S.zona = { items, alt, formaciones: fv.length ? fv : null };
     run(S.zona);
   }
   // Parámetros del enlace para una zona sin polígonos dibujados (reproducible y compartible)
@@ -505,7 +509,7 @@ export function createAnalyzer(ctx) {
     const statesTxt = stL.length > 1 ? `${stL.slice(0, -1).join(", ")} y ${stL[stL.length - 1]}` : stL[0] || "";
     const sup = (m2) => m2 >= 1e6 ? `${fmt(Math.round(m2 / 1e6))} km²` : `${fmt(Math.round(m2 / 1e4))} ha`;
     const soloBordes = rep.crop && rep.crop.lo == null && rep.crop.hi == null && !rep.crop.formaciones && rep.crop.bordes;
-    const gps = withKeys(["gg", "gp"]), bibLocal = withKeys(["rega"]), bibTerr = withKeys(["regt", "rev"]), bibPot = withKeys(["regp", "revp"]);
+    const gps = withKeys(COUNTED_KEYS), bibLocal = withKeys(["rega"]), bibTerr = withKeys(["regt", "rev"]), bibPot = withKeys(["regp", "revp"]);
     const pj = rep.proj || { states: [], byState: {}, ids: new Set() };
     const projF = [...pj.ids].filter((id) => S.filteredIds.has(id));
     const projBy = (c) => projF.filter((id) => S.evMap.get(id) && presenceClass(S.evMap.get(id)) === c).length;
@@ -524,8 +528,9 @@ export function createAnalyzer(ctx) {
       const parts = c.keys.length > 1 ? c.keys.map((k) => [k, nKey(k)]).filter(([, n]) => n).map(([k, n]) => `${esc(evidenceDef(k).short)}: ${fmt(n)}`) : [];
       return card(c.color, l.length, esc(c.label), [extra[c.id], parts.join(" · ")].filter(Boolean).join(" · "));
     }).join("");
-    const dirL = inCls(recs, ["area"]), weakL = inCls(recs, ["dudoso", "potencial"]);
-    const split = (f) => `${fmt(f(dirL))} con presencia confirmada en el área · ${fmt(f(weakL))} potenciales o dudosas (sin confirmar)`;
+    const dirL = inCls(recs, ["area"]), weakL = inCls(recs, ["dudoso", "potencial"]), cultL = inCls(recs, ["cultivada"]);
+    const split = (f) => [`${fmt(f(dirL))} con presencia confirmada en el área`, `${fmt(f(weakL))} potenciales o dudosas (sin confirmar)`,
+      f(cultL) ? `${fmt(f(cultL))} solo cultivadas` : ""].filter(Boolean).join(" · ");
     const cards = `<div class="kpi-cards">${summary}
       ${card("#c8553d", nEnd(recs), "Especies endémicas de Venezuela", split(nEnd))}
       ${card("#d81e05", nThr(recs), `Especies amenazadas (${refName("libroRojo")}, o Lista Roja de la UICN)`, split(nThr))}
@@ -547,7 +552,7 @@ export function createAnalyzer(ctx) {
     const estadosPct = rep.states.length > 1 ? `; ${rep.states.map((x) => `${stName(x.s)} ${x.pct >= 0.5 ? `${fmt(Math.round(x.pct))} %` : "menos del 1 %"}`).join(", ")}`
       : rep.states.length === 1 && stName(rep.states[0].s) !== esc(S.area.name) ? `, en ${stName(rep.states[0].s)}` : "";
     const potL = inCls(recs, ["potencial"]), dudL = inCls(recs, ["dudoso"]);
-    const nConf = dirL.length, nPotT = potL.length, nDud = dudL.length;
+    const nConf = dirL.length, nPotT = potL.length, nDud = dudL.length, nCult = cultL.length;
     const potBibAll = withKeys(["regp", "revp"]);
     const potAmbas = recs.filter(([, r]) => r.keys.has("pot") && (r.keys.has("regp") || r.keys.has("revp"))).length;
     const wPot = wTerr.filter((w) => w.potIds.length);
@@ -562,6 +567,7 @@ export function createAnalyzer(ctx) {
     lis.push(`<li><strong>${especies(nConf)} con presencia confirmada</strong>.${entreEllas(dirL)}</li>`);
     if (nPotT) lis.push(`<li><strong>${especies(nPotT)} potenciales</strong> (presencia no confirmada), citadas por ${fuentesPot.join(" y ")}.${entreEllas(potL)}</li>`);
     if (nDud) lis.push(`<li><strong>${especies(nDud)}</strong> solo con un registro dudoso («?») o sin fuente desagregada, que no cuentan como presencia.${entreEllas(dudL)}</li>`);
+    if (nCult) lis.push(`<li><strong>${especies(nCult)}</strong> solo con registros de planta cultivada, que documentan el cultivo y no la presencia silvestre.${entreEllas(cultL)}</li>`);
     parts.push(`<p><strong>En resumen.</strong> En ${esc(S.area.name)} (${sup(rep.areaM2)}${estadosPct}) hay <strong>${especies(recs.length)}</strong> de plantas vasculares${ctx.filterSentence()} con alguna fuente:</p><ul class="narr-list">${lis.join("")}</ul>`);
 
     // 2. Presencia confirmada, fuente por fuente

@@ -400,7 +400,7 @@ export const EVIDENCE = [
     key: "res", short: "Sin desglose", label: "Estado consolidado sin fuente desagregada",
     color: "#8a8a8a", method: "Control de auditoría",
     desc: "El estado está en la distribución consolidada (flora.json) pero no se explica por ninguna de las fuentes anteriores en los archivos de auditoría. Se muestra para no ocultarlo; requiere revisión.",
-    scopes: ["estado", "custom"], audit: true, stateList: true, presence: "area",
+    scopes: ["estado", "custom"], audit: true, stateList: true,
   },
   // --- Evidencias exclusivas del analizador de áreas (polígonos dibujados o subidos) ---
   {
@@ -445,6 +445,10 @@ export const EVIDENCE_BY_KEY = Object.fromEntries(EVIDENCE.map((e) => [e.key, e]
 // (las de recuento, gg/gp, son objetos {estado: nº}; reg es [obra, estados]).
 // Añadir una fuente nueva de este tipo = declarar stateList: true en su entrada.
 export const STATE_LIST_KEYS = EVIDENCE.filter((e) => e.stateList).map((e) => e.key);
+// Evidencias de RECUENTO por estado (puntos GPS: {estado: nº}) y de auditoría («Sin desglose»):
+// derivadas de las marcas «counted» y «audit», para no repetir las claves en otros módulos.
+export const COUNTED_KEYS = EVIDENCE.filter((e) => e.counted).map((e) => e.key);
+export const AUDIT_KEYS = EVIDENCE.filter((e) => e.audit).map((e) => e.key);
 // Evidencias que documentan la presencia DENTRO del área (presence: "area").
 export const IN_AREA_KEYS = EVIDENCE.filter((e) => e.presence === "area").map((e) => e.key);
 // Evidencias reales de presencia. Una especie con cualquiera de ellas nunca lleva una
@@ -457,10 +461,19 @@ export const PRESENCE_KEYS = EVIDENCE.filter((e) => e.presence).map((e) => e.key
 // («?»), «Sin desglose» y las plantas cultivadas se pueden añadir en la leyenda, pero no inflan el mapa
 // por defecto.
 export const CHOR_DEFAULT_KEYS = EVIDENCE.filter((e) => e.scopes.includes("estado") && !e.doubtful && !e.audit && !e.cultivated).map((e) => e.key);
-// ¿La evidencia cuenta como presencia en un estado? No: registros dudosos («?»), auditoría («Sin desglose»)
-// ni plantas cultivadas. Única definición para la ficha, el minimapa y los recuentos de estados.
-export const cuentaComoPresencia = (k) => { const d = EVIDENCE_BY_KEY[k]; return Boolean(d) && !d.doubtful && !d.audit && !d.cultivated; };
-export const STATE_CONFIRM_KEYS = EVIDENCE.filter((e) => e.presence === "area" && !e.doubtful && !e.audit && (e.stateList || e.counted)).map((e) => e.key);
+// ¿La evidencia cuenta como presencia? Solo las declaradas con «presence»; nunca los registros dudosos
+// («?»), la auditoría («Sin desglose»), las plantas cultivadas ni los potenciales. Única definición para
+// la ficha, el minimapa, «Con ubicación», el alcance de los gráficos y los recuentos de estados.
+export const cuentaComoPresencia = (k) => {
+  const d = EVIDENCE_BY_KEY[k];
+  return Boolean(d?.presence) && !d.doubtful && !d.audit && !d.cultivated && !d.inferred;
+};
+// Una entrada con «presence» y a la vez dudosa, de auditoría, cultivada o potencial es un error de
+// configuración: contaría como presencia en el analizador (PRESENCE_KEYS) y no en la ficha.
+for (const e of EVIDENCE) {
+  if (e.presence && (e.doubtful || e.audit || e.cultivated || e.inferred)) throw new Error(`config.js: «${e.key}» no puede ser presencia y a la vez dudosa, de auditoría, cultivada o potencial`);
+}
+export const STATE_CONFIRM_KEYS = EVIDENCE.filter((e) => cuentaComoPresencia(e.key) && (e.stateList || e.counted)).map((e) => e.key);
 // Fuentes base, activadas por defecto en el filtro por fuente de cada área (decisión del autor,
 // 2026-12-02): las cuatro fuentes nacionales de la base (Nuevo Catálogo, WCVP, GBIF y
 // PteridoPortal) en todas sus formas de presencia. WCVP solo da la distribución por país, así que
@@ -584,14 +597,14 @@ export const LAYERS = [
     label: "Áreas naturales protegidas",
     path: PORTAL + "parques_nacionales.geojson", nameProp: "nombre",
     citation: "Provita (2017), capa de áreas naturales protegidas de Venezuela (Geoportal de Provita).",
-    info: "Parques nacionales, monumentos naturales y otras figuras. Análisis basado solo en ocurrencias georreferenciadas.",
+    info: "Parques nacionales, monumentos naturales y otras figuras. El clic abre el informe completo del área, con los mismos criterios que cualquier zona.",
   },
   {
     id: "cuencas", group: "agua", areaType: "cuencas", selectable: true, defaultOn: false,
     label: "Cuencas hidrográficas",
     path: PORTAL + "cuencas_hidrograficas.geojson", nameProp: "Nombre",
     citation: "Provita (s. f.), cuencas hidrográficas de Venezuela (Geoportal de Provita).",
-    info: "Análisis basado en ocurrencias georreferenciadas dentro de cada cuenca.",
+    info: "El clic abre el informe completo de la cuenca, con los mismos criterios que cualquier zona.",
   },
   {
     id: "zonas", group: "literatura", areaType: "zonas", selectable: true, defaultOn: false,

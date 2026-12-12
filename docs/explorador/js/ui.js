@@ -12,6 +12,13 @@ export function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
 
+// Enlace externo seguro: solo http(s). Una URL de terceros (API de GBIF, CSV curados) con otro
+// esquema (javascript:, data:…) se descarta (auditoría H1, 2026-12-12).
+export function safeUrl(u) {
+  const s = String(u ?? "").trim();
+  return /^https?:\/\//i.test(s) ? s : "";
+}
+
 export function h(html) {
   const t = document.createElement("template");
   t.innerHTML = html.trim();
@@ -153,9 +160,12 @@ export function pager(page, pages) {
 }
 
 export function downloadCSV(filename, header, rows) {
+  // Celdas que empiezan por = + - @ (o tabulador / retorno) se anteponen con «'» para que una hoja de
+  // cálculo no las ejecute como fórmula; los números no se tocan (auditoría H1, 2026-12-12).
   const q = (v) => {
-    const s = String(v ?? "");
-    return /[",;\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+    let s = String(v ?? "");
+    if (typeof v !== "number" && /^[=+\-@\t\r]/.test(s)) s = "'" + s;
+    return /[",;\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
   };
   const csv = "﻿" + [header, ...rows].map((r) => r.map(q).join(",")).join("\n");
   const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });

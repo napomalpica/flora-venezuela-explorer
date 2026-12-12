@@ -4,7 +4,7 @@
 // scripts/build_web_data.py (species_payload) y se decodifica aquí en un único
 // lugar para mantener la coherencia Python ↔ JS.
 // =============================================================================
-import { PATHS, THREAT_LR, THREAT_IUCN, STATES, NATIONAL_SOURCES, STATE_LIST_KEYS, EVIDENCE, usarMetaEnCitas } from "./config.js";
+import { PATHS, THREAT_LR, THREAT_IUCN, STATES, NATIONAL_SOURCES, STATE_LIST_KEYS, COUNTED_KEYS, EVIDENCE, cuentaComoPresencia, usarMetaEnCitas } from "./config.js";
 
 const cache = new Map();
 
@@ -179,7 +179,7 @@ export async function getEvidence() {
   for (const [sid, e] of Object.entries(ev.species)) {
     const sp = Number(sid);
     for (const k of STATE_LIST_KEYS) for (const st of e[k] || []) touch(st, sp).keys.add(k);
-    for (const k of ["gg", "gp"]) for (const [st, n] of Object.entries(e[k] || {})) {
+    for (const k of COUNTED_KEYS) for (const [st, n] of Object.entries(e[k] || {})) {
       const r = touch(st, sp); r.keys.add(k); r.n[k] = (r.n[k] || 0) + n;
     }
     for (const [obra, sts] of e.reg || []) {
@@ -189,10 +189,10 @@ export async function getEvidence() {
     }
   }
   // Especies con alguna ubicación subnacional (estado o coordenada) confirmada en alguna fuente: un
-  // registro dudoso («?») o «Sin desglose» solo no cuenta como ubicación (auditoría H12)
-  const noUbica = new Set(EVIDENCE.filter((e) => e.doubtful || e.audit).map((e) => e.key));
+  // registro dudoso («?»), «Sin desglose» o de planta cultivada solo no cuenta como ubicación
+  // (auditorías H12 de 2026-12-03 y B2 de 2026-12-12; config.js → cuentaComoPresencia)
   DB.locatedIds = new Set();
-  for (const [, m] of byState) for (const [sp, r] of m) if ([...r.keys].some((k) => !noUbica.has(k))) DB.locatedIds.add(sp);
+  for (const [, m] of byState) for (const [sp, r] of m) if ([...r.keys].some(cuentaComoPresencia)) DB.locatedIds.add(sp);
   evidenceDB = { raw: ev, byState, byObra };
   return evidenceDB;
 }

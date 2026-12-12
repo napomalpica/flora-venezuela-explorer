@@ -2,10 +2,13 @@
 import { search, taxonHref } from "./store.js";
 import { esc, sciName, sciAuth, debounce } from "./ui.js";
 
+// Un enlace truncado («%» suelto) no debe detener la aplicación: se deja el trozo tal cual (auditoría H2)
+const decodeSafe = (s) => { try { return decodeURIComponent(s); } catch (_) { return s; } };
+
 export function parseHash() {
   const raw = location.hash.replace(/^#\/?/, "");
   const [path, qs = ""] = raw.split("?");
-  const parts = path.split("/").filter(Boolean).map(decodeURIComponent);
+  const parts = path.split("/").filter(Boolean).map(decodeSafe);
   return { route: parts[0] || "", args: parts.slice(1), query: Object.fromEntries(new URLSearchParams(qs)) };
 }
 

@@ -402,6 +402,24 @@ async function collectCells(items, onProgress = () => {}) {
     }
   }
   if (!cells.size && !partialGeoms.length) throw new Error("Los territorios elegidos no se cruzan con la capa de estados de referencia (por ejemplo, zona marina o fuera del territorio cubierto).");
+  // Celdas cubiertas en parte por dos o más territorios: la superficie es la de la UNIÓN de sus
+  // trozos (celda ∩ territorio), calculada con Turf, nunca la suma (que contaba dos veces lo que se
+  // solapa; auditoría F1, 2026-12-12). Si la geometría falla, se usa el trozo mayor (cota inferior).
+  const solapadas = [...cells].filter(([, c]) => c.overlap);
+  if (solapadas.length) {
+    const geo = await getCeldasGeo();
+    geo._byC = geo._byC || new Map(geo.features.map((f) => [f.properties.c, f]));
+    const geomOf = new Map(partialGeoms.map((g) => [g.idx, g.parts]));
+    for (const [i, c] of solapadas) {
+      const cel = geo._byC.get(i);
+      const trozos = cel ? c.parts.flatMap((k) => (geomOf.get(k) || [])
+        .filter(({ bb }) => bboxOverlap(bb, cel._bbox))
+        .map(({ p }) => safe(() => t.intersect(p, cel)))).filter(Boolean) : [];
+      const u = trozos.length ? safe(() => trozos.reduce((acc, g) => (acc ? t.union(acc, g) : g), null)) : null;
+      const a = u ? safe(() => t.area(u), 0) : 0;
+      c.area = Math.min(cellArea(i), a > 0 ? a : Math.max(...c.pieces));
+    }
+  }
   return { cells, partialGeoms, display, perimKm, outsideM2 };
 }
 
@@ -588,6 +606,12 @@ export async function analyzeSelection(sel, { onProgress = () => {} } = {}) {
   onProgress("Seleccionando bibliografía regional aplicable…");
   const [ev, obras, zones] = await Promise.all([getEvidence(), getObras(), getZones()]);
   const withGeom = new Set(), spatialHit = new Set(), fullCover = new Set(), hitArea = new Map(), zoneArea = new Map();
+  // Obras de localidad puntual (Point o MultiPoint) en celdas que el territorio no cubre del todo (o solo
+  // «aprox»): cuenta un punto que esté en ESA celda y dentro del territorio, no un punto de otra celda de
+  // la obra (auditoría F1, 2026-12-12). Geometría de las celdas solo si hace falta.
+  const geoC = [...cells.values()].some((c) => !c.whole || c.aprox) ? await getCeldasGeo() : null;
+  if (geoC) geoC._byC = geoC._byC || new Map(geoC.features.map((f) => [f.properties.c, f]));
+  const enCelda = (ci, q) => { const f = geoC?._byC.get(ci); return Boolean(f) && safe(() => t.booleanPointInPolygon(q, f), false); };
   zones.features.forEach((z, zi) => {
     const oid = z.properties.id_obra;
     if (!oid) return;
@@ -609,7 +633,12 @@ export async function analyzeSelection(sel, { onProgress = () => {} } = {}) {
     const enRango = (ci) => { const c = C.celdas[ci]; return (zMin === null || c[3] > zMin) && (zMax === null || c[2] < zMax || (zMin === zMax && c[2] === zMax)); };
     if (Z.puntos) {   // localidad puntual: dentro si su celda está y, en celda parcial, si el punto cae en el territorio
       const pts = z.geometry.type === "Point" ? [z.geometry.coordinates] : z.geometry.coordinates;
-      const hit = Z.puntos.some((ci) => { const c = cells.get(ci); return c && enRango(ci) && (c.whole || pts.some((q) => c.parts.some((k) => inside(pg.get(k), q[0], q[1])))); });
+      const hit = Z.puntos.some((ci) => {
+        const c = cells.get(ci);
+        if (!c || !enRango(ci)) return false;
+        if (c.whole && !c.aprox) return true;
+        return pts.some((q) => enCelda(ci, q) && c.parts.some((k) => pg.get(k) && inside(pg.get(k), q[0], q[1])));
+      });
       if (hit) { spatialHit.add(oid); fullCover.add(oid); }
       return;
     }
@@ -620,7 +649,7 @@ export async function analyzeSelection(sel, { onProgress = () => {} } = {}) {
       // Celda entera: superficie exacta zona∩celda. Celda parcial: hay cruce si la zona toca
       // el territorio; la superficie se acota por la de la pieza (aproximación conservadora).
       let s = 0;
-      if (c.whole) s = a;
+      if (c.whole && !c.aprox) s = a;
       else if (c.parts.some((k) => pg.get(k).some(({ p }) => safe(() => t.booleanIntersects(p, z), false)))) s = Math.min(a, c.area);
       if (s > 1) { spatialHit.add(oid); hitArea.set(oid, (hitArea.get(oid) || 0) + s); }
     }

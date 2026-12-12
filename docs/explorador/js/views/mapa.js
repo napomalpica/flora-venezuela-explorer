@@ -2,7 +2,7 @@
 // Vista Mapa (inspirada en Global Forest Watch):
 //   carril de grupos | menú de capas/filtros | mapa | leyenda | panel de análisis
 // =============================================================================
-import { LAYERS, LAYER_GROUPS, BASEMAPS, DEFAULT_BASEMAP, STATES, CONS, CONS_ORDER, BIO_COLORS, EVIDENCE, EVIDENCE_BY_KEY, PAGE_SIZE, WORK_KEYS, DEFAULT_EV_KEYS, CHOR_DEFAULT_KEYS, REGIONES_PAISAJE, RESPALDO_NIVELES, iucnDownloadDate, consLabel, consInk, csvCons, refName, refCite, refParen, refIn, citaEnTexto, REFS } from "../config.js";
+import { LAYERS, LAYER_GROUPS, BASEMAPS, DEFAULT_BASEMAP, STATES, CONS, CONS_ORDER, BIO_COLORS, EVIDENCE, EVIDENCE_BY_KEY, PAGE_SIZE, WORK_KEYS, DEFAULT_EV_KEYS, CHOR_DEFAULT_KEYS, COUNTED_KEYS, cuentaComoPresencia, REGIONES_PAISAJE, RESPALDO_NIVELES, iucnDownloadDate, consLabel, consInk, csvCons, refName, refCite, refParen, refIn, citaEnTexto, REFS } from "../config.js";
 import { DB, loadJSON, getEvidence, getGpsPoints, getCultivadas, getEcoFlora, getObras, getRespaldo, applyFilters, facetPools, FILTER_DEFAULTS, filtersActive, norm, multi, toggleValue, matchOne, taxonHref } from "../store.js";
 import { resolveArea, countEvidence, evidenceDef, matchEvidence, orderedKeys, presenceClass } from "../evidence.js";
 import { setQuery } from "../nav.js";
@@ -169,14 +169,18 @@ function readQuery(q) {
   S.metric = q.metrica || "total";
   S.evMode = ["any", "all", "only"].includes(q.modo) ? q.modo : "any";
   // ev ausente = fuentes por defecto; «ninguna» = el lector las desactivó todas
-  S.evSel = q.ev == null || q.ev === "" ? null : new Set(q.ev === "ninguna" ? [] : q.ev.split(",").filter(Boolean));
-  S.chorKeys = q.coro ? new Set(q.coro.split(",")) : null;
+  // Claves desconocidas en el enlace se ignoran; si no queda ninguna válida, valen las de por defecto
+  // (auditoría H2, 2026-12-12). «ninguna» sigue siendo la elección explícita de no marcar ninguna.
+  const evValidas = (s) => String(s).split(",").filter((k) => EVIDENCE_BY_KEY[k]);
+  S.evSel = q.ev == null || q.ev === "" ? null : q.ev === "ninguna" ? new Set() : evValidas(q.ev).length ? new Set(evValidas(q.ev)) : null;
+  S.chorKeys = q.coro && evValidas(q.coro).length ? new Set(evValidas(q.coro)) : null;
   S.tab = q.tab === "especies" ? "especies" : "resumen";
   // Zona analizada compartible por enlace (territorios + recortes; sin polígonos dibujados)
   S.zonaQ = q.zona ? { zona: q.zona, alt: q.alt || "", fv: q.fv || "" } : null;
   if (q.area) {
     const [type, ...rest] = q.area.split(":");
     S.area = { type, id: rest.join(":"), name: "" };
+    if (type === "estado" && !STATES[S.area.id]) S.area = { type: "pais", id: "VE", name: "Venezuela" };   // sigla inexistente (H2)
   } else S.area = { type: "pais", id: "VE", name: "Venezuela" };
 }
 
@@ -917,9 +921,9 @@ function evidenceWidget(ev, baseN, selN, base) {
   if (S.area.type === "custom") notes.push(`Las evidencias estatales (Catálogo, herbario con estado declarado) solo se asignan si el área cubre ≥ 98 % del estado y no hay recorte altitudinal. «Potencial» quiere decir presencia no confirmada (la especie puede estar o no) y nunca se asigna a una especie con otra evidencia en el área.`);
   const body = `
     ${S.area.type === "custom"
-      ? `<p class="sentence">Las barras reparten por fuente las <strong>${fmt(baseN)}</strong> especies de ${esc(S.area.name)}${filterSentence()}: <strong>${nC("area")}</strong> con presencia confirmada en el área${nPotCat || nPotBib ? `, <strong>${nC("potencial")}</strong> potenciales, cuya presencia no está confirmada (${[nPotCat ? `${fmt(nPotCat)} según el Nuevo Catálogo de la Flora Vascular de Venezuela` : "", nPotBib ? `${fmt(nPotBib)} según bibliografía regional sin localidad en el área` : ""].filter(Boolean).join(" y ")}${nPotCat && nPotBib ? "; una especie puede estar en ambas" : ""})` : ""}${byClass.dudoso ? ` y <strong>${nC("dudoso")}</strong> solo con un registro dudoso` : ""}${byClass.cultivada ? ` y <strong>${nC("cultivada")}</strong> solo como planta cultivada` : ""}.${nBib ? ` En total, <strong>${fmt(nBib)}</strong> de estas especies aparecen en la bibliografía regional, incluidas las que ya tienen otra evidencia (ver «Bibliografía regional aplicable» en el informe).` : ""}</p>`
+      ? `<p class="sentence">Las barras reparten por fuente las <strong>${fmt(baseN)}</strong> especies de ${esc(S.area.name)}${filterSentence()}: <strong>${nC("area")}</strong> con presencia confirmada en el área${nPotCat || nPotBib ? `, <strong>${nC("potencial")}</strong> potenciales, cuya presencia no está confirmada (${[nPotCat ? `${fmt(nPotCat)} según el Nuevo Catálogo de la Flora Vascular de Venezuela` : "", nPotBib ? `${fmt(nPotBib)} según bibliografía regional sin localidad en el área` : ""].filter(Boolean).join(" y ")}${nPotCat && nPotBib ? "; una especie puede estar en ambas" : ""})` : ""}${byClass.dudoso ? ` y <strong>${nC("dudoso")}</strong> solo con un registro dudoso o sin fuente desagregada` : ""}${byClass.cultivada ? ` y <strong>${nC("cultivada")}</strong> solo como planta cultivada` : ""}.${nBib ? ` En total, <strong>${fmt(nBib)}</strong> de estas especies aparecen en la bibliografía regional, incluidas las que ya tienen otra evidencia (ver «Bibliografía regional aplicable» en el informe).` : ""}</p>`
       : `<p class="sentence">En <strong>${esc(S.area.name)}</strong> hay <strong>${fmt(baseN)}</strong> plantas (especies)${filterSentence()} registradas por al menos una fuente; <strong>${fmt(ev.multi)}</strong> (${pct(ev.multi, baseN)}) aparecen en más de una fuente.</p>`}
-    <p class="muted small">Cada barra cuenta las plantas que registra esa fuente en el área; debajo, cuántas aparecen <b>solo</b> en esa fuente. <b>Marca o desmarca una barra</b> para incluir o quitar esa fuente de la lista de plantas y de los gráficos. ${S.area.type === "pais" ? "Vienen marcadas las cuatro fuentes nacionales de la base." : `Vienen marcadas las fuentes base —el Nuevo Catálogo ${esc(refParen("catalogo"))}, GBIF y PteridoPortal— y la bibliografía que documenta presencia en el área (Libro Rojo de los Ecosistemas, obras regionales y protólogos). WCVP, la cuarta fuente base, solo da la distribución por país y no tiene datos dentro de Venezuela. ${S.area.type === "custom" ? " También vienen marcadas las especies <b>potenciales</b> del Nuevo Catálogo y de la bibliografía regional sin localidad en el área, cada una en su barra: su presencia no está confirmada y se cuentan siempre aparte." : ""} Vienen desmarcados los registros dudosos o de auditoría${S.area.type === "custom" ? " y las revisiones taxonómicas (opcionales)" : ""}.`}${!ev.present.includes("cat") && ev.present.includes("pot") ? ` Aquí el Nuevo Catálogo solo aporta especies <b>potenciales</b>: registra estados, no esta zona.` : ""}</p>
+    <p class="muted small">Cada barra cuenta las plantas que registra esa fuente en el área; debajo, cuántas aparecen <b>solo</b> en esa fuente. <b>Marca o desmarca una barra</b> para incluir o quitar esa fuente de la lista de plantas y de los gráficos. ${S.area.type === "pais" ? `Vienen marcadas las ${fmt(ev.present.filter((k) => /^src\d+$/.test(k)).length)} fuentes nacionales.` : `Vienen marcadas las fuentes base —el Nuevo Catálogo ${esc(refParen("catalogo"))}, GBIF y PteridoPortal— y la bibliografía que documenta presencia en el área (Libro Rojo de los Ecosistemas, obras regionales y protólogos). WCVP, la cuarta fuente base, solo da la distribución por país y no tiene datos dentro de Venezuela. ${S.area.type === "custom" ? " También vienen marcadas las especies <b>potenciales</b> del Nuevo Catálogo y de la bibliografía regional sin localidad en el área, cada una en su barra: su presencia no está confirmada y se cuentan siempre aparte." : ""} Vienen desmarcados los registros dudosos o de auditoría${S.area.type === "custom" ? " y las revisiones taxonómicas (opcionales)" : ""}.`}${!ev.present.includes("cat") && ev.present.includes("pot") ? ` Aquí el Nuevo Catálogo solo aporta especies <b>potenciales</b>: registra estados, no esta zona.` : ""}</p>
     ${filterPanel(base)}
     ${barList(rows, { clickable: true, active: S.evSel, max: baseN, check: true })}
     ${sumBars > baseN ? `<p class="muted small">Las evidencias no son excluyentes: la suma de las barras (${fmt(sumBars)}) supera el total de especies (${fmt(baseN)}).</p>` : ""}
@@ -933,11 +937,11 @@ function scoped(sel) {
   if (S.area.type !== "custom" || S.chartScope === "all") return sel;
   return sel.filter((id) => {
     const r = S.evMap.get(id);
-    if (S.chartScope === "gps") return r.keys.has("gg") || r.keys.has("gp");
+    if (S.chartScope === "gps") return COUNTED_KEYS.some((k) => r.keys.has(k));
     // Potenciales: del Catálogo o de la bibliografía regional (todas las claves «inferred»)
     if (S.chartScope === "pot") return [...r.keys].some((k) => evidenceDef(k).inferred);
-    // Evidencia directa: presencia en el área (sin registros dudosos «?» ni «Sin desglose»)
-    return [...r.keys].some((k) => { const d = evidenceDef(k); return d.presence === "area" && !d.doubtful && !d.audit; });
+    // Evidencia directa: presencia en el área (sin registros dudosos «?», «Sin desglose» ni cultivadas)
+    return [...r.keys].some(cuentaComoPresencia);
   });
 }
 
