@@ -193,7 +193,12 @@ def main():
             if not binom:
                 continue
 
-            ests = norm_states(r.get("estados", "")) or default_states
+            # «-»: la obra da el estado de cada especie y esta no tiene ninguno (p. ej. *Flora de los
+            # Llanos*, especie sembrada o cuyos estados van en sus variedades): sin estado
+            if (r.get("estados") or "").strip() == "-":
+                ests = []
+            else:
+                ests = norm_states(r.get("estados", "")) or default_states
             # Altitud por especie: solo la que trae la fila de la obra. El rango de la obra
             # (área de estudio) NO se copia a sus especies (decisión del autor, 2026-12-03):
             # un checklist sin altitudes (p. ej. Funk et al. 2007) no da altitud a ninguna especie.

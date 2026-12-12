@@ -44,6 +44,7 @@ from __future__ import annotations
 import argparse
 import csv
 import re
+import sys
 from pathlib import Path
 
 import unicodedata
@@ -368,18 +369,22 @@ OBRAS = {
             "Flora_Llanos_VE_18_18catllanos_parte_02_catalogo_sis_magnoliopsida_s.pdf",
             "Flora_Llanos_VE_19_19catllanos_parte_02_catalogo_sis_magnoliopsida_tuvz.pdf",
         ],
+        # nombres y estados llaneros por la maqueta del PDF (scripts/estados_flora_llanos.py):
+        # campo 3 de cada entrada, «distribución en los Llanos (por estado)», p. 189
+        "lector": "estados_flora_llanos",
         "fuente_pagina": "Hoefler",                        # número de página impreso
         "fuente": "Palatino-Bold",                         # entrada: nombre en negrita, autor en redonda
         "desplazado": True,
         "excluir": ("Referencias bibliograficas",),       # encabezado de la bibliografía de cada familia
         "especies": 3219, "pagina_total": "Diversidad, Tabla 5", "cita": "Duno de Stefano et al. 2007",
-        "diferencia": "Se leen 3528 taxones y 3217 binomios distintos: la suma de las especies por familia de "
-                      "la Tabla 8 (Diversidad) es 3217, aunque su fila TOTAL y la Tabla 5 dicen 3219 (la obra "
-                      "no cuadra en 2). Dos de los binomios son erratas del libro en la línea de una variedad "
-                      "(«Clicoria falcata var. falcata», magnoliopsida f, y «Sabiacea villosa var. adpressa», "
-                      "magnoliopsida r, bajo Clitoria falcata y Sabicea villosa): se dejan tal como se imprimen "
-                      "y el cruce con la WCVP las resuelve; sin ellas quedan 3215 especies, 2 menos que la Tabla 8, sin localizar. Los sinónimos (cursiva bajo el nombre aceptado) ya "
-                      "no se toman: la lista anterior tenía 3737 nombres.",
+        "diferencia": "Se leen 3538 taxones y 3219 binomios distintos, lo que declaran la Tabla 5 y la fila "
+                      "TOTAL de la Tabla 8 (Diversidad). Dos de esos binomios son erratas del libro en la línea de "
+                      "una variedad («Clicoria falcata var. falcata», magnoliopsida f, y «Sabiacea villosa var. "
+                      "adpressa», magnoliopsida r, bajo Clitoria falcata y Sabicea villosa): se dejan tal como se "
+                      "imprimen y el cruce con la WCVP las resuelve; sin ellas quedan 3217 especies, la suma por "
+                      "familia de la Tabla 8. Los sinónimos (cursiva bajo el nombre aceptado) no se toman. La "
+                      "lectura por la maqueta recupera Kalanchoe pinnata (p. 452) y Catasetum x tapiriceps "
+                      "(p. 283), que la lectura anterior perdía.",
     },
     "bosque_deciduo_lopez_ramirez_2004": {
         "pdf": "OA_2004_Composición florística y abundancia de las especies en un remanente de bosque deciduo.pdf",
@@ -917,7 +922,15 @@ def main():
     if not pdf:
         raise SystemExit(f"No está el PDF {cfg['pdf']} en data-fuentes/regionales/pdfs*")
     lector = {"bloque": entradas_bloque, "linea": entradas_linea}.get(cfg.get("modo"), entradas)
-    if cfg.get("partes"):
+    estados_fila = {}   # {taxón: (estados, nota)} cuando la obra da el estado de cada entrada
+    if cfg.get("lector") == "estados_flora_llanos":
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import estados_flora_llanos
+        res = estados_flora_llanos.estados_por_taxon()
+        # «Ternstroemia sp.» y semejantes (sin epíteto) no son taxones de la lista
+        ents = [(nm, pag, "") for nm, (_, _, pag, _) in res.items() if len(nm.split()) >= 2]
+        estados_fila = {nm: (ests, nota) for nm, (ests, nota, _, _) in res.items()}
+    elif cfg.get("partes"):
         # obra repartida en varios PDF (Flora de los Llanos): cada parte entera, con la página
         # impresa leída de su primera página
         ents = []
@@ -963,8 +976,12 @@ def main():
             # «cultivada»: la entrada dice que el ejemplar estaba cultivado («Ll. Williams 11905.
             # Cultivada.», Rodríguez et al. 2008): se anota, no se descarta
             marca = ("; cultivada según la obra" if cfg.get("cultivada") and re.search(cfg["cultivada"], txt) else "")
-            w.writerow({"nombre_original": n, "estados": "", "alt_min": amin, "alt_max": amax,
-                        "notas": f"{cfg['cita']}, p. {pag}{marca}"})
+            ests, nota = estados_fila.get(n, (None, ""))
+            # «-»: la obra da el estado de cada entrada y esta no tiene ninguno (compilar_regionales.py
+            # no le pone entonces los estados de la obra)
+            est = "" if ests is None else (" ".join(ests) or "-")
+            w.writerow({"nombre_original": n, "estados": est, "alt_min": amin, "alt_max": amax,
+                        "notas": f"{cfg['cita']}, p. {pag}{marca}" + (f"; {nota}" if nota else "")})
         for r in adicionales:
             w.writerow({"nombre_original": r["taxon_impreso"], "estados": "", "alt_min": r["alt_min"],
                         "alt_max": r["alt_max"], "notas": f"{cfg['cita_adicionales']}, {r['parte']}, p. {r['pagina']}"})

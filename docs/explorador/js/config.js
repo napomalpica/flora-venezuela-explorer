@@ -466,7 +466,7 @@ export const IN_AREA_KEYS = EVIDENCE.filter((e) => e.presence === "area").map((e
 export const PRESENCE_KEYS = EVIDENCE.filter((e) => e.presence).map((e) => e.key);
 // Evidencias que CONFIRMAN una especie en un estado concreto (presencia por estado, ni dudosa ni
 // de auditoría): se usan para acotar las obras regionales que no dicen en qué estado está cada
-// especie (p. ej. Flora de los Llanos: la obra cubre 7 estados, pero no los desglosa por especie).
+// especie (p. ej. Meier 2004, suplemento a la Flora del Ávila: Distrito Capital y Miranda, sin desglose).
 // Evidencias de la coropleta por estado marcadas por defecto: las de presencia. Los registros dudosos
 // («?»), «Sin desglose» y las plantas cultivadas se pueden añadir en la leyenda, pero no inflan el mapa
 // por defecto.

@@ -1,0 +1,286 @@
+# -*- coding: utf-8 -*-
+"""
+estados_flora_llanos.py
+=======================
+Estados llaneros de cada taxón del catálogo sistemático de
+  Duno de Stefano, R., G. Aymard & O. Huber (eds.). 2007. Catálogo anotado e ilustrado de la
+  flora vascular de los Llanos de Venezuela. FUDENA, Fundación Empresas Polar, FIBV, Caracas.
+
+Formato de cada entrada (Notas explicativas, p. 189):
+  1a. nombre y autor — nombre vernáculo [lámina]     1b. sinónimos
+  2.  hábito, ecología
+  3.  distribución geográfica EN LOS LLANOS (por estado): los ocho estados «llaneros» en orden
+      alfabético (Anzoátegui, Apure, Barinas, Cojedes, Guárico, Monagas, Portuguesa y Táchira, por su
+      porción llanera, «San Camilo»), con al menos un ejemplar por especie;
+  4.  distribución en el resto de Venezuela (ecorregión y estados): NO se toma;
+  5-6. notas.
+En el PDF cada campo es un párrafo con sangría francesa: el nombre empieza en el margen de la
+columna, cada campo a +7 pt y las líneas siguientes a +21 pt. Aquí se lee esa maqueta (el texto
+corrido mezclaba entradas en los saltos de página y en las láminas).
+
+El campo 3 es el primer párrafo que empieza por un estado y que, o empieza por un estado llanero,
+o cita un ejemplar (cifra entre paréntesis). Se toma hasta el primer punto fuera de paréntesis.
+Reglas:
+  - los estados que la obra da como «probablemente» o «posiblemente» no se asignan (se anotan);
+  - erratas de nombre de estado del libro («Portguesa», «Anzóategui», «Apures») se leen como el
+    estado y se anotan;
+  - un estado no llanero en el campo 3 (Aragua, Carabobo, Mérida…) se toma tal como lo imprime la
+    obra y se anota;
+  - «Sembrada en todos los estados llaneros» (cultivada) no es presencia: sin estado, anotado;
+  - un taxón sin campo 3 (especie con variedades, que llevan los estados) queda sin estado.
+Todo párrafo que no se reduce a estados y separadores se detiene: hay que revisarlo en el PDF.
+
+Uso:
+  python scripts/estados_flora_llanos.py        # escribe data-curacion/flora_llanos_estados.csv
+"""
+from __future__ import annotations
+
+import csv
+import re
+import sys
+import unicodedata
+from pathlib import Path
+
+import pymupdf
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import extraer_listas_regionales as X  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+AUDITORIA = ROOT / "data-curacion" / "flora_llanos_estados.csv"
+ID_OBRA = "flora_llanos_duno_2007"
+
+LLANEROS = {"Anzoátegui": "AN", "Apure": "AP", "Barinas": "BA", "Cojedes": "CO", "Guárico": "GU",
+            "Monagas": "MO", "Portuguesa": "PO", "Táchira": "TA"}
+ESTADOS = {**LLANEROS,
+           "Amazonas": "AM", "Aragua": "AR", "Bolívar": "BO", "Carabobo": "CA", "Delta Amacuro": "DA",
+           "Distrito Federal": "DF", "Falcón": "FA", "Lara": "LA", "Mérida": "ME", "Miranda": "MI",
+           "Nueva Esparta": "NE", "Sucre": "SU", "Trujillo": "TR", "Yaracuy": "YA", "Zulia": "ZU"}
+# erratas del libro en el nombre de un estado, vistas en el PDF (página en la auditoría)
+ERRATAS = {"Portguesa": "Portuguesa", "Potuguesa": "Portuguesa", "Anzóategui": "Anzoátegui",
+           "Apures": "Apure"}
+_NOMBRES = sorted(list(ESTADOS) + list(ERRATAS), key=len, reverse=True)
+RE_EST = re.compile(r"(?<![\wáéíóú])(" + "|".join(map(re.escape, _NOMBRES)) + r")(?![\wáéíóú])")
+DUDA = re.compile(r"\b(probablemente|posiblemente|quizás)\b", re.I)
+SEMBRADA = re.compile(r"^Sembrada en todos los estados llaneros", re.I)
+
+
+def _nfc(t: str) -> str:
+    return unicodedata.normalize("NFKC", t)
+
+
+def _nombre(n: str) -> str:
+    """Nombre como lo escribe extraer_listas_regionales.normalizar (sin diacríticos)."""
+    n = "".join(c for c in unicodedata.normalize("NFKD", n) if not unicodedata.combining(c))
+    m = re.match(r"([A-Z][a-z]+ (?:x )?[a-z][a-z\-]+)", n)
+    if not m:
+        return n.strip()
+    # rango infraespecífico, también tras un autor en negrita («Sauvagesia erecta L. subsp. erecta»,
+    # p. 608); «fma.» = forma («Fimbristylis dichotoma fma. annua», p. 255)
+    r = re.search(r"\s(var|subsp|ssp|fma|f)\.\s+([a-z][a-z\-]+)", n[m.end():])
+    if r and r.group(2) != "ex":
+        rango = {"fma": "f", "ssp": "subsp"}.get(r.group(1), r.group(1))
+        return f"{m.group(1)} {rango}. {r.group(2)}"
+    return m.group(1)
+
+
+def entradas():
+    """[(nombre, página impresa, [párrafos])] en el orden del libro, leídos por la maqueta."""
+    cfg = X.OBRAS[ID_OBRA]
+    out, vistos, leidas = [], set(), set()
+    act = None        # entrada abierta: sigue en la columna o en la página siguiente
+    for parte in cfg["partes"]:
+        f = next(d / parte for d in X.PDF_DIRS if (d / parte).exists())
+        doc = pymupdf.open(f)
+        impresa = next(int(s["text"]) for b in doc[0].get_text("dict")["blocks"] for l in b.get("lines", [])
+                       for s in l["spans"] if cfg["fuente_pagina"] in s["font"] and s["text"].strip().isdigit())
+        for pn, page in enumerate(doc):
+            # las partes repiten la página de unión (magnoliopsida a y b, p. 387): se lee una vez
+            if pn + impresa in leidas:
+                continue
+            leidas.add(pn + impresa)
+            lineas = []
+            for b in page.get_text("dict")["blocks"]:
+                for l in b.get("lines", []):
+                    sp = [s for s in l["spans"] if s["text"].strip()]
+                    # cuerpo de las entradas: Palatino de 10 pt (cabeceras, láminas y bibliografía, no)
+                    if not sp or round(sp[0]["size"]) != 10 or not sp[0]["font"].startswith("Palatino"):
+                        continue
+                    X.decodificar(l["spans"])   # helechos: texto cifrado en la fuente del PDF
+                    lineas.append((l["bbox"][0], l["bbox"][1], l["spans"]))
+            # pie de una lámina en 10 pt («Lámina 21» / «CYPERACEAE (cont.): a = …; b = …»), arriba,
+            # en medio o abajo de la página: la línea «Lámina N», las de la leyenda («x = Nombre») y,
+            # pegadas debajo (≤ 14 pt), las que no caen en una sangría de las entradas
+            def es_pie(t):
+                return bool(re.match(r"\s*Lámina \d", t) or re.search(r"(?:^|[;:.]\s*)[a-iA-I]\s?=\s?[A-Z]", t))
+            xs0 = {round(x) for x, _, _ in lineas}
+            m1, m2 = (57, 306) if xs0 & {56, 57, 58, 305, 306, 307} else (71, 320)
+            def sangria(x):
+                d = x - (m2 if x > 290 else m1)
+                return any(abs(d - k) <= 2 for k in (0, 7, 10, 21))
+            fuera, ult = set(), []
+            for i, (x, y, sp) in sorted(enumerate(lineas), key=lambda t: t[1][1]):
+                if es_pie("".join(s["text"] for s in sp)) or any(0 < y - y0 <= 14 for y0 in ult) and not sangria(x):
+                    fuera.add(i)
+                    ult.append(y)
+            lineas = [t for i, t in enumerate(lineas) if i not in fuera]
+            # dos maquetas: margen de columna en 71/320 pt o en 57/306 pt
+            xs = {round(x) for x, _, _ in lineas}
+            ancha = bool(xs & {56, 57, 58, 305, 306, 307})
+            for x, _, spans in sorted(lineas, key=lambda t: (t[0] > 290, t[1])):
+                margen = (306 if x > 290 else 57) if ancha else (320 if x > 290 else 71)
+                d = round(x - margen)
+                txt = _nfc("".join(s["text"] for s in spans))
+                sp = [s for s in spans if s["text"].strip()]
+                negrita = "Bold" in sp[0]["font"]
+                if out and out[-1][0].endswith("-") and 19 <= d <= 23 and negrita:
+                    out[-1][0] = out[-1][0][:-1] + txt.strip().split()[0]   # epíteto partido
+                    continue
+                # nombre: en el margen (especie) o a +7 pt (variedad, subespecie), en negrita
+                # (a +10 pt en una variedad larga: «Agonandra brasiliensis subsp. racemigera», p. 613)
+                if (abs(d) <= 2 or 5 <= d <= 11) and negrita and not re.fullmatch(r"\s*[a-z]\s*", sp[0]["text"]):
+                    nm = ""
+                    for k, s in enumerate(spans):
+                        sig = spans[k + 1] if k + 1 < len(spans) else None
+                        if ("Bold" in s["font"] or not s["text"].strip()
+                                or (re.fullmatch(r"\s*(?:(?:var|subsp|fma|f)\.|x|×)\s*", s["text"]) and sig and "Bold" in sig["font"])):
+                            nm += s["text"]
+                        else:
+                            break
+                    nm = re.sub(r"\s+", " ", _nfc(nm)).strip()
+                    if d > 3 and not re.search(r" (var|subsp|fma|f)\. ", nm):
+                        # epíteto infraespecífico en redonda («Echinodorus subalatus subsp. subalatus»)
+                        if re.search(r"\s(?:var|subsp|fma|f)\.\s+[a-z]", txt):
+                            nm = txt.strip()   # _nombre toma el rango tras el autor («L. subsp. erecta»)
+                    act = [nm, pn + impresa, []]
+                    out.append(act)
+                # un campo en redonda en el margen, sin sangría («Erythroxylum williamsii», p. 463)
+                elif act and abs(d) <= 2 and not negrita:
+                    act[2].append(txt.strip())
+                elif act and 5 <= d <= 9 and act[2] and act[2][-1].count("(") > act[2][-1].count(")"):
+                    # paréntesis abierto: la línea sigue el párrafo aunque la maqueta la sangre a +7 pt
+                    # («Apure (PNCC:» / «G. Davidse y A. González 14602, MO, VEN)…», p. 281)
+                    act[2][-1] = act[2][-1].rstrip() + " " + txt.strip()
+                elif act and 5 <= d <= 9:
+                    act[2].append(txt.strip())
+                elif act and 19 <= d <= 23 and act[2]:
+                    prev = act[2][-1]
+                    if re.search(r"[a-záéíóúñ]-\s*$", prev) and re.match(r"\s*[a-záéíóúñ]", txt):
+                        act[2][-1] = prev.rstrip()[:-1] + txt.strip()   # palabra partida con guion
+                    else:
+                        act[2][-1] = prev.rstrip() + " " + txt.strip()
+    # las partes repiten la página de unión (magnoliopsida a y b, p. 387): una vez cada entrada
+    res = []
+    for nm, pag, pars in out:
+        k = (_nombre(nm), pag)
+        if k not in vistos:
+            vistos.add(k)
+            res.append((_nombre(nm), pag, pars))
+    return res
+
+
+def _sin_parentesis(s: str) -> str:
+    prev = None
+    while prev != s:
+        prev, s = s, re.sub(r"\([^()]*\)", "", s)
+    return re.sub(r"\([^()]*$", "", s)      # paréntesis sin cerrar al final («PORT.»)
+
+
+def _primera_frase(p: str) -> str:
+    prof = 0
+    for i, c in enumerate(p):
+        prof += (c == "(") - (c == ")")
+        if c == "." and prof <= 0 and (i + 1 == len(p) or p[i + 1] == " "):
+            return p[:i]
+    return p
+
+
+def campo3(pars: list[str]):
+    """(párrafo impreso, frase del campo 3) o (None, None)."""
+    for p in pars:
+        if SEMBRADA.match(p):
+            return p, None
+        # el campo 3 puede ir pegado al de ecología en el mismo párrafo («…bancos de ríos. Apure (…)»)
+        trozos = [p] + [p[m.end():] for m in re.finditer(r"\.\s+(?=[A-Z])", p)]
+        for t in trozos:
+            m = RE_EST.match(t)
+            if not m:
+                continue
+            nombre = ERRATAS.get(m.group(1), m.group(1))
+            frase = _primera_frase(t)
+            if nombre in LLANEROS or re.search(r"\(.*\d", frase):
+                return p, frase
+    return None, None
+
+
+def leer_estados(frase: str):
+    """(estados, dudosos, erratas, no llaneros, resto sin reconocer)."""
+    # guion de composición que el PDF conserva en medio de la línea («Portu-guesa», pp. 432, 490, 499)
+    frase = re.sub(r"(?<=[a-záéíóú])-(?=[a-záéíóú])", "", frase)
+    duda = DUDA.search(frase)
+    firme, dudosa = (frase[:duda.start()], frase[duda.start():]) if duda else (frase, "")
+    def nombres(t):
+        return [m.group(1) for m in RE_EST.finditer(t)]
+    limpio = _sin_parentesis(firme)
+    resto = RE_EST.sub("", limpio)
+    resto = re.sub(r"[,;.:]|\by\b|\be\b|\ben\b|\s", "", resto)
+    ests, erratas, fuera = [], [], []
+    for n in nombres(limpio):
+        if n in ERRATAS:
+            erratas.append(n)
+            n = ERRATAS[n]
+        if n not in LLANEROS:
+            fuera.append(n)
+        if ESTADOS[n] not in ests:
+            ests.append(ESTADOS[n])
+    dud = [ESTADOS[ERRATAS.get(n, n)] for n in nombres(_sin_parentesis(dudosa))]
+    if re.search(r"todos los estados llaneros", dudosa):
+        dud = ["todos los estados llaneros"]
+    return ests, dud, erratas, fuera, resto
+
+
+def estados_por_taxon():
+    """{nombre: (estados, nota, página, párrafo impreso)}; se detiene ante un campo 3 sin leer."""
+    res, malos = {}, []
+    for nm, pag, pars in entradas():
+        p, frase = campo3(pars)
+        nota = []
+        if p is None:
+            ests = []
+            nota.append("la obra no da estado llanero para este taxón" if pars else
+                        "sin estado propio en la obra (los estados van en sus variedades o subespecies)")
+        elif frase is None:
+            ests = []
+            nota.append("la obra la da sembrada en todos los estados llaneros (cultivada): sin estado")
+        else:
+            ests, dud, erratas, fuera, resto = leer_estados(frase)
+            if resto or not ests:
+                malos.append(f"{nm} (p. {pag}): «{frase}»")
+                continue
+            if dud:
+                nota.append("la obra la da como probable en " + ", ".join(dud) + ": no se asigna")
+            if erratas:
+                nota.append("errata del libro en el estado: " + ", ".join(f"«{e}» = {ERRATAS[e]}" for e in erratas))
+            if fuera:
+                nota.append("estado no llanero en la distribución en los Llanos, tal como lo imprime la obra: "
+                            + ", ".join(fuera))
+        res[nm] = (ests, "; ".join(nota), pag, p or "")
+    if malos:
+        raise SystemExit("Campo 3 sin leer (revisar en el PDF):\n  " + "\n  ".join(malos))
+    return res
+
+
+def main():
+    res = estados_por_taxon()
+    AUDITORIA.parent.mkdir(parents=True, exist_ok=True)
+    with AUDITORIA.open("w", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh, lineterminator="\n")
+        w.writerow(["taxon", "pagina", "estados", "nota", "parrafo_impreso"])
+        for nm, (ests, nota, pag, p) in res.items():
+            w.writerow([nm, pag, " ".join(ests), nota, p])
+    con = sum(1 for v in res.values() if v[0])
+    print(f"{len(res)} taxones; {con} con estado llanero; escrito {AUDITORIA.relative_to(ROOT)}")
+
+
+if __name__ == "__main__":
+    main()
