@@ -136,7 +136,7 @@ flowchart LR
 - **Data pipeline:** Python 3.13 · pandas · NumPy · SciPy · Shapely 2 · GeoPandas · PyMuPDF · openpyxl · rasterio · pyproj · Pillow (pinned in [`requirements.txt`](requirements.txt)). Orchestrated by [`actualizar_portal.py`](actualizar_portal.py).
 - **GIS preparation:** QGIS for the elevation model and vector layers.
 - **Website:** native ES modules, no build step, no framework, no backend or database. Bundled libraries in `docs/explorador/vendor/`: MapLibre GL JS, Turf.js, JSZip, shpjs.
-- **Hosting:** Cloudflare Pages (static site); `functions/` adds a single password for the test version.
+- **Hosting:** Cloudflare Pages (static site, public).
 - **Checks:** Node.js ≥ 22 for the analysis verification script; GitHub Actions.
 
 ## Setup and usage
@@ -191,7 +191,6 @@ python scripts/verificar_curacion.py
 ├── docs/                    Published website
 │   ├── data/                Generated data (flora.json, ecosystems, regional works)
 │   └── explorador/          Explorer (map, area analysis, taxon pages)
-├── functions/               Password for the test deployment (Cloudflare Pages)
 ├── guias/                   Step-by-step guides
 ├── CLAUDE.md                Method decisions and instructions for the coding assistant
 └── requirements.txt         Python dependencies

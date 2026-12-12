@@ -7,7 +7,7 @@ Procedimientos paso a paso, escritos para que los pueda seguir cualquier persona
 | [1 · Ver la web en tu ordenador](01_ver_la_web_en_tu_ordenador.md) | Quieres abrir el explorador sin internet o probar un cambio antes de publicarlo. |
 | [2 · Actualizar los datos](02_actualizar_los_datos.md) | Hay una descarga nueva (GBIF, PteridoPortal, WCVP, UICN), una obra regional nueva o una capa nueva. |
 | [3 · Corregir un dato](03_corregir_un_dato.md) | Encuentras un error (un estado, una altitud, un nombre, una familia) y quieres corregirlo con su fuente. |
-| [4 · Publicar y compartir la web](04_publicar_y_compartir.md) | Quieres que tus cambios salgan en la web, cambiar la contraseña o dar acceso a alguien. |
+| [4 · Publicar y compartir la web](04_publicar_y_compartir.md) | Quieres que tus cambios salgan en la web, o compartir la dirección. |
 | [5 · Guardar los cambios con Git y GitHub](05_guardar_cambios_con_git.md) | Terminaste un cambio y quieres guardarlo en el historial y subirlo a GitHub. |
 | [6 · Verificación automática en GitHub](06_verificacion_automatica.md) | GitHub marca un commit con una cruz roja, o quieres saber qué se comprueba solo en cada cambio. |
 
@@ -24,7 +24,6 @@ Procedimientos paso a paso, escritos para que los pueda seguir cualquier persona
 | `data-fuentes/` | Fuentes originales de terceros (descargas, PDF, capas GIS). En GitHub solo están las listas regionales transcritas a mano. | No (salvo las transcripciones) |
 | `data-wcvp/`, `data-iucn/` | Descargas de WCVP (Kew) y de la Lista Roja de la UICN. No se suben a GitHub. | No |
 | `docs/` | La web publicada: el explorador (`docs/explorador/`) y sus datos (`docs/data/`, `docs/explorador/data/`). | El código de la web, sí; los datos, nunca: los generan los scripts |
-| `functions/` | Contraseña de acceso de la versión de prueba (Cloudflare Pages). | Casi nunca |
 | `actualizar_portal.py` | Atajo que ejecuta los scripts en el orden correcto. | No |
 | `requirements.txt` | Librerías de Python necesarias. | Solo al añadir una librería |
 | `CLAUDE.md` | Instrucciones y decisiones del autor para el asistente de programación (Claude Code). Es también el registro más completo de las decisiones de método. | Sí |

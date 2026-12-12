@@ -16,8 +16,6 @@
 3. Abre en el navegador **http://localhost:8000/explorador/**
 4. Para apagarlo, vuelve a PowerShell y pulsa **Ctrl + C**.
 
-En tu ordenador la web **no pide contraseña**: la contraseña solo existe en la versión publicada (guía 4).
-
 ## Si algo no funciona
 
 | Síntoma | Causa | Solución |
