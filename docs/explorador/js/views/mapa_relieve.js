@@ -154,7 +154,7 @@ export function createRelief(ctx) {
     setPainter(painter);
     const before = firstThematicLayer();
     const common = { type: "raster", tileSize: 256, minzoom: R.info.zmin, maxzoom: R.info.zmax, ...(R.info.bounds ? { bounds: R.info.bounds } : {}) };
-    m.addSource("rel-shade", { ...common, tiles: [new URL(RELIEF.shade, document.baseURI).href], attribution: "Relieve: SRTM (USGS) · Geoportal de Provita" });
+    m.addSource("rel-shade", { ...common, tiles: [new URL(RELIEF.shade, document.baseURI).href], attribution: "Relieve: SRTM (USGS)" });
     m.addSource("rel-color", { ...common, tiles: [`${PROTOCOL}://{z}/{x}/{y}?v=${R.version}`] });
     m.addLayer({ id: "rel-shade", type: "raster", source: "rel-shade", layout: { visibility: "none" }, paint: { "raster-opacity": 0.55, "raster-fade-duration": 0 } }, before);
     m.addLayer({ id: "rel-color", type: "raster", source: "rel-color", layout: { visibility: "none" }, paint: { "raster-opacity": 1, "raster-fade-duration": 0, "raster-resampling": "linear" } }, before);

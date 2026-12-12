@@ -374,7 +374,7 @@ export function createAnalyzer(ctx) {
       <li><b>Estado completo.</b> Si la zona cubre ≥ ${FULL_COVER_PCT} % de un estado y no hay recorte, se incorporan sus registros estatales: los del ${refName("catalogo")} y los de especímenes de herbario con estado declarado (GBIF, PteridoPortal).</li>
       <li><b>Potencial.</b> Si la zona cubre solo parte de un estado, se proyectan las especies que el Catálogo registra en ese estado con un rango de altitud compatible. Lo mismo con la bibliografía regional sin localidad en la zona. Solo quedan como potenciales las que no tienen ninguna otra evidencia en la zona. <i>Su presencia no está confirmada: pueden estar o no.</i></li>
     </ol>
-    <p class="small muted">Altitud: bandas de ${ALT_BAND_M} m del modelo digital de elevación (${refCite("provitaEstados")}). Formaciones vegetales: ${refName("ecosistemas")}; las superficies por formación son exactas (cruce de capas), no un muestreo.</p>`;
+    <p class="small muted">Altitud: bandas de ${ALT_BAND_M} m del modelo SRTM (${refIn("srtm")}). Formaciones vegetales: ${refName("ecosistemas")}; las superficies por formación son exactas (cruce de capas), no un muestreo.</p>`;
   }
 
   // ---------------------------------------------------------------- widgets
@@ -600,7 +600,7 @@ export function createAnalyzer(ctx) {
 
     parts.push(`<p class="disclaimer"><strong>Cómo leerlo.</strong> <b>Presencia confirmada</b>: un registro sitúa la especie dentro del área (una coordenada, un inventario de esta zona o la cita para un estado que el área cubre entero). <b>Potencial</b>: una obra la cita en un estado que el área cubre solo en parte y su altitud es compatible; puede estar aquí o no, y sirve como lista de referencia para verificar en campo. Una especie con presencia confirmada nunca se cuenta como potencial.</p>`);
     // Referencias citadas en esta lectura (fuentes principales + obras activas)
-    const refKeys = ["catalogo", "gbif", "pterido", "provitaEstados", "libroRojo", "iucn"];
+    const refKeys = ["catalogo", "gbif", "pterido", "provitaEstados", "srtm", "libroRojo", "iucn"];
     const refList = [...refKeys.map((k) => refFull(k, DB.meta)), ...works.map((w) => w.meta.cita_completa)]
       .sort((a, b) => a.localeCompare(b, "es"));
     parts.push(`<h4 class="ref-h">Referencias</h4><ul class="ref-list">${refList.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>`);

@@ -45,7 +45,8 @@ This project:
 | Provita & BGCI 2022 | Red list of endemic trees of Venezuela (CC BY 4.0). |
 | Rodríguez, Rojas-Suárez & Giraldo Hernández (eds.) 2010, *Libro rojo de los ecosistemas terrestres de Venezuela* | Vegetation formations: description, elevation range, national risk category, species named per formation. |
 | Regional floristic literature | 81 regional works (inventories, checklists, local floras) with their study areas; 132 protologues and taxonomic revisions documenting 457 species by state. |
-| Provita Geoportal | State boundaries, SRTM 1″ elevation model (USGS EROS, 2000), protected areas, river basins. |
+| USGS EROS | SRTM digital elevation model, February 2000, 1 arc-second (30 m). |
+| Provita Geoportal | State boundaries, protected areas, river basins. |
 
 Full references, in the citation style of *Acta Botanica Venezuelica* and *Ernstia*, are listed in the [References](#references) section, in [`scripts/citas.py`](scripts/citas.py), in `data-curacion/citas_obras.csv` and `data-curacion/citas_protologos.csv`, and on the website's *Fuentes y método* page.
 
@@ -225,7 +226,8 @@ python scripts/verificar_curacion.py
 - Oliveira-Miranda, M. A., O. Huber, J. P. Rodríguez, F. Rojas-Suárez, R. De Oliveira-Miranda, M. Hernández-Montilla & S. Zambrano-Martínez. 2010. Riesgo de eliminación de los ecosistemas terrestres de Venezuela. Pp. 109-235. En: J. P. Rodríguez, F. Rojas-Suárez & D. Giraldo Hernández (eds.), Libro rojo de los ecosistemas terrestres de Venezuela. Provita, Shell Venezuela y Lenovo (Venezuela), Caracas.
 - Huber, O. 1988. Vegetación y flora de Pantepui, Región Guayana. Acta Bot. Brasil. 1(2, supl.): 41-52. https://doi.org/10.1590/S0102-33061987000300005
 - Brummitt, R. K. 2001. World geographical scheme for recording plant distributions. 2nd ed. Hunt Institute for Botanical Documentation, Pittsburgh.
-- Provita. Geoportal de Provita: state boundaries, digital elevation model (SRTM 1″, USGS EROS, 2000), protected natural areas and river basins.
+- Provita. s. f. Geoportal de Provita: state boundaries, protected natural areas and river basins.
+- U.S. Geological Survey (USGS). 2014. Shuttle Radar Topography Mission (SRTM) digital elevation model, February 2000, 1 arc-second (30 m). EROS Center. https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-shuttle-radar-topography-mission-srtm-1-arc
 - Regional floristic literature, protologues and taxonomic revisions: `data-curacion/citas_obras.csv` and `data-curacion/citas_protologos.csv`, also shown on the website's *Fuentes y método* page.
 
 ## How to cite

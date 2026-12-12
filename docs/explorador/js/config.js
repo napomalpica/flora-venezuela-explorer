@@ -133,14 +133,14 @@ export const REFS = {
     completa: "Rodríguez, J. P., F. Rojas-Suárez & D. Giraldo Hernández (eds.). 2010. Libro rojo de los ecosistemas terrestres de Venezuela. Provita, Shell Venezuela y Lenovo (Venezuela), Caracas. 324 pp. ISBN 978-980-6774-05-6.",
   },
   srtm: {
-    nombre: "Modelo digital de elevación SRTM (1″)",
+    nombre: "Modelo digital de elevación SRTM (30 m)",
     corta: "USGS (2014)",
-    completa: "U.S. Geological Survey (USGS). 2014. Modelo digital de elevación de Venezuela de la misión de topografía por radar del transbordador espacial (Shuttle Radar Topography Mission, SRTM), febrero de 2000, resolución de 1 arcosegundo (≈30 m). Centro de Observación y Ciencia de los Recursos Terrestres (EROS), USGS: https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-shuttle-radar-topography-mission-srtm-1-arc. Distribuido por el Geoportal de Provita (capa ModelodeElevacion_SRTM_interp_WGS84), con las áreas sin dato del radar rellenadas por interpolación (gdal_fillnodata.py -md 200).",
+    completa: "U.S. Geological Survey (USGS). 2014. Modelo digital de elevación de la misión de topografía por radar del transbordador espacial (SRTM), febrero de 2000, resolución de 1 arcosegundo (30 m). Centro de Observación y Ciencia de los Recursos Terrestres (EROS). https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-shuttle-radar-topography-mission-srtm-1-arc",
   },
   provitaEstados: {
-    nombre: "Límites estatales y modelo digital de elevación",
-    corta: "Geoportal de Provita",
-    completa: "Provita. s. f. Geoportal de Provita: límites estatales de Venezuela y modelo digital de elevación (capa combinada Altura_UP_estados). Año de publicación no indicado en los metadatos disponibles.",
+    nombre: "Límites estatales",
+    corta: "Provita (s. f.)",
+    completa: "Provita. s. f. Límites estatales de Venezuela. Geoportal de Provita.",
   },
   provitaANP: {
     nombre: "Áreas naturales protegidas",
@@ -149,8 +149,8 @@ export const REFS = {
   },
   provitaCuencas: {
     nombre: "Cuencas hidrográficas",
-    corta: "Geoportal de Provita (s. f.)",
-    completa: "Provita. s. f. Cuencas hidrográficas de Venezuela (capa 241115_Cuencas_hidrograficas_WGS84). Geoportal de Provita. Año de publicación no indicado en los metadatos disponibles.",
+    corta: "Provita (s. f.)",
+    completa: "Provita. s. f. Cuencas hidrográficas de Venezuela. Geoportal de Provita.",
   },
 };
 
@@ -260,7 +260,7 @@ export const NATIONAL_SOURCES = {
 export const CITAS = {
   catalogo: REFS.catalogo.completa,
   catalogoCorta: refName("catalogo"),
-  dem: "límites estatales y modelo digital de elevación del Geoportal de Provita",
+  dem: `SRTM, ${refIn("srtm")}`,
   gps: `${refIn("gbif")}; ${refIn("pterido")}`,
 };
 
@@ -548,7 +548,7 @@ export const LAYERS = [
     id: "estados", group: "biodiversidad", areaType: "estado", selectable: true, defaultOn: true,
     label: "Riqueza de especies por estado",
     source: "estados", path: "data/estados.geojson", idProp: "id", nameProp: "name",
-    citation: "Geoportal de Provita: límites estatales cruzados con un modelo digital de elevación del mismo geoportal (capa Altura_UP_estados), disueltos por estado en el pipeline del proyecto.",
+    citation: "Provita (s. f.), límites estatales; USGS (2014), modelo de elevación SRTM.",
     info: "Número de especies con al menos una de las evidencias activas en cada estado, tras aplicar los filtros taxonómicos.",
   },
   {
@@ -590,7 +590,7 @@ export const LAYERS = [
     id: "cuencas", group: "agua", areaType: "cuencas", selectable: true, defaultOn: false,
     label: "Cuencas hidrográficas",
     path: PORTAL + "cuencas_hidrograficas.geojson", nameProp: "Nombre",
-    citation: "Geoportal de Provita, capa 241115_Cuencas_hidrograficas_WGS84 (año de publicación no indicado en los metadatos disponibles).",
+    citation: "Provita (s. f.), cuencas hidrográficas de Venezuela (Geoportal de Provita).",
     info: "Análisis basado en ocurrencias georreferenciadas dentro de cada cuenca.",
   },
   {
