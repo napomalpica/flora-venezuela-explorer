@@ -39,7 +39,8 @@ ROOT = Path(__file__).resolve().parents[1]
 REG = ROOT / "data-fuentes" / "regionales"
 SALIDA = ROOT / "data-curacion" / "revision_obras_regionales.csv"
 PDF_DIRS = [REG / "pdfs", REG / "pdfs_flora_venezuela",
-            ROOT / "data-fuentes" / "biblioteca_referencia" / "literatura_cientifica_ve"]
+            ROOT / "data-fuentes" / "biblioteca_referencia" / "literatura_cientifica_ve",
+            REG]   # archivo_pdf relativo a data-fuentes/regionales/ («../biblioteca_referencia/…»)
 
 # Obras con extractor propio (script que lee la estructura de la obra)
 EXTRACTOR_PROPIO = {

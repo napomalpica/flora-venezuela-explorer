@@ -73,9 +73,14 @@ def obra_files():
     out = {}
     for r in read_csv(REG / "catalogo_obras.csv"):
         if r.get("archivo_pdf"):
-            # archivo_pdf es solo el nombre: está en pdfs/ o en pdfs_flora_venezuela/
-            carpeta = next((c for c in ("pdfs", "pdfs_flora_venezuela", "../biblioteca_referencia/literatura_cientifica_ve") if (REG / c / r["archivo_pdf"]).exists()), "pdfs")
-            out[r["id_obra"]] = {"files": [carpeta + "/" + r["archivo_pdf"]], "p0": to_int(r.get("pag_inicio")), "p1": to_int(r.get("pag_fin"))}
+            # archivo_pdf es el nombre (en pdfs/, pdfs_flora_venezuela/ o la biblioteca) o una ruta ya relativa
+            # a data-fuentes/regionales/ («../biblioteca_referencia/literatura_cientifica_ve/…»)
+            if "/" in r["archivo_pdf"] and (REG / r["archivo_pdf"]).exists():
+                rel = r["archivo_pdf"]
+            else:
+                carpeta = next((c for c in ("pdfs", "pdfs_flora_venezuela", "../biblioteca_referencia/literatura_cientifica_ve") if (REG / c / r["archivo_pdf"]).exists()), "pdfs")
+                rel = carpeta + "/" + r["archivo_pdf"]
+            out[r["id_obra"]] = {"files": [rel], "p0": to_int(r.get("pag_inicio")), "p1": to_int(r.get("pag_fin"))}
     for r in read_csv(ROOT / "data-curacion" / "obras_complemento.csv"):
         if r.get("archivos_pdf"):
             out[r["id_obra"]] = {"files": [x.strip() for x in r["archivos_pdf"].split("|") if x.strip()],

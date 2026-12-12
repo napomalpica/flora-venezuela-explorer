@@ -22,8 +22,12 @@ Reglas:
   - con OBRAS[...]["abreviado"], «E. spicata» es especie del último género escrito completo con esa
     inicial (y se comprueba que lo haya); OBRAS[...]["marcas_final"]: marcas al final del nombre
     («Azorella julianii Mathias & Constance*»), que se anotan;
+  - columna opcional `nota`: nota de la fila (p. ej. «nuevo registro para el estado según la obra»,
+    «observada y no colectada»), que se añade a las notas;
+  - OBRAS[...]["con_autor"]: nombre_original con el autor impreso (desempate de homónimos, regla 8);
   - OBRAS[...]["no_cuentan"]: {nombre: motivo} de filas que la obra imprime pero que no se escriben
-    porque otra obra dice que el nombre está mal aplicado en Venezuela (decisión del autor); el motivo,
+    porque otra obra dice que el nombre está mal aplicado en Venezuela (decisión del autor) o porque la
+    propia obra da la especie por desaparecida del área; el motivo,
     con su cita, queda aquí y en la nota de la ficha (protologos_ubicacion.csv);
   - control: el número de especies distintas debe coincidir con el que declara la obra o la
     diferencia debe estar explicada en OBRAS[...]["diferencia"].
@@ -188,6 +192,40 @@ OBRAS = {
         "diferencia": "La Tabla 1 (pp. 229-234) da 256 filas con nombre de especie en la capa de texto: 8 sin localizar "
                       "frente a las 264 del texto (filas partidas o con caracteres ilegibles en el PDF).",
     },
+    "pn_mochima_cumana_2008": {
+        "cita": "Cumana Campos 2008, Tablas II-IV",
+        "con_autor": True,
+        "especies": 1124, "fuente_total": "Compendio y Tabla I (pp. 107 y 117): «1.124 especies y 632 géneros de 156 "
+                                           "familias» (832 Magnoliopsida, 219 Liliopsida, 73 Pteridophyta)",
+        "diferencia": "1.110 filas transcritas (825 de la Tabla II completa de la addenda, 214 de la III y 71 de la IV), "
+                      "1.109 especies distintas (Ruellia geminiflora y su var. angustifolia), frente a 1.124 del texto "
+                      "(832, 219 y 73). Dos lecturas OCR independientes de la addenda y la capa de texto de las páginas "
+                      "impresas dan las mismas filas, y el conteo de casillas de las páginas revisadas coincide: la "
+                      "diferencia es de la obra (p. ej. Solanaceae: 24 filas en la addenda frente a 29 del texto; "
+                      "Poaceae: 83 frente a 89).",
+    },
+    "laguna_los_patos_cumana_2010": {
+        "cita": "Cumana Campos 2010, Tabla 1",
+        "con_autor": True,
+        "no_cuentan": {
+            "Najas marina": "la propia obra dice que «han desaparecido» del parque y que se cita solo «para poner en "
+                            "evidencia la alteración de la composición florística» (p. 131)",
+            "Nymphaea amazonum": "la propia obra dice que «han desaparecido» del parque y que se cita solo «para poner "
+                                 "en evidencia la alteración de la composición florística» (p. 131)",
+        },
+        "especies": 61, "fuente_total": "Resumen y Resultados (pp. 127 y 129): «61 especies pertenecientes a 31 familias»",
+        "diferencia": "La Tabla 1 tiene 61 filas = 61 especies; se escriben 59: Najas marina y Nymphaea amazonum, que la "
+                      "obra da por desaparecidas del parque, no cuentan (como en Laguna El Morro).",
+    },
+    "kanarakuni_delascio_2023": {
+        "cita": "Delascio-Chitty & Brewer-Carías 2023, Anexos 1 y 3",
+        "con_autor": True,
+        "especies": 321, "fuente_total": "Diversidad florística (p. 115): 289 especies colectadas (Anexo 1) y 32 "
+                                          "observadas sin colectar (Anexo 3): «al menos 321»",
+        "diferencia": "Anexo 1: 289 entradas (Tectaria incisa figura dos veces, en Dryopteridaceae y en Tectariaceae: "
+                      "288 especies distintas). Anexo 3: 32 filas, 30 con epíteto (Brosimum sp. y Moronobea sp. no se "
+                      "escriben). 288 + 30 = 318 frente a las 321 que da la obra.",
+    },
 }
 
 INFRA = r"(?:subsp|ssp|var|f)\."
@@ -255,7 +293,10 @@ def main():
         especies.add((mt["gen"], mt["ep"]))
         # altitud opcional (columnas alt_min / alt_max de la transcripción): la que la obra da al
         # material examinado en el área (Delascio-Chitty 2006), nunca la de la especie en el país
-        filas.append({"nombre_original": nombre, "estados": (r.get("estados") or "").strip(), "alt_min": (r.get("alt_min") or "").strip(),
+        if (r.get("nota") or "").strip():
+            notas.append(r["nota"].strip())
+        # con_autor: el nombre sale con el autor que imprime la obra (regla 8 de homónimos en compilar_regionales.py)
+        filas.append({"nombre_original": t if cfg.get("con_autor") else nombre, "estados": (r.get("estados") or "").strip(), "alt_min": (r.get("alt_min") or "").strip(),
                       "alt_max": (r.get("alt_max") or "").strip(),
                       "notas": "; ".join([f"{cfg['cita']} (PDF p. {r['pagina_pdf']}): {t_lista}"] + notas)})
     print(f"{a.id_obra}: {len(filas)} filas con epíteto, {len(especies)} especies; "
