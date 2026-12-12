@@ -722,6 +722,14 @@ export const NOMBRES_CUESTIONADOS = {
   mal_aplicado: "dice que el nombre está mal aplicado en Venezuela",
   dudosa: "da el registro de Venezuela como dudoso",
 };
+// Especie que POWO registra en Venezuela (nivel 1) pero que la bibliografía cuestiona: cuenta como presente
+// (POWO manda) y la ficha lo dice (decisión del autor, 2026-12-12). Etiqueta de la cabecera y nota.
+export const CUESTIONADA_POWO = {
+  short: "Cuestionada en la bibliografía",
+  cls: "pill-warn",
+  titulo: "POWO registra esta especie en Venezuela, pero la bibliografía lo cuestiona.",
+  nota: "Aquí cuenta como presente, porque la referencia taxonómica del portal es POWO (Plants of the World Online). Si la obra tiene razón, los registros venezolanos pueden corresponder a otra especie: conviene revisar los ejemplares.",
+};
 export const RESPALDO_ORDER = Object.keys(RESPALDO_NIVELES);
 export const respaldoNivel = (n) => RESPALDO_NIVELES[n] || null;
 

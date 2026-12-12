@@ -7,7 +7,7 @@
 // Las secciones se numeran solas (SECCIONES): las remisiones internas usan num(id).
 // =============================================================================
 import { DB, getEvidence, loadJSON, getPdfCitas, getObras, getProtologos, getRespaldo, taxonHref } from "../store.js";
-import { EVIDENCE, LAYERS, STATES, REFS, CONS, RESPALDO_NIVELES, refFull, refIn, refName, citaProyecto } from "../config.js";
+import { EVIDENCE, LAYERS, STATES, REFS, CONS, RESPALDO_NIVELES, CUESTIONADA_POWO, refFull, refIn, refName, citaProyecto } from "../config.js";
 import { evidenceDef } from "../evidence.js";
 import { $, $$, esc, fmt, evBadge, downloadCSV, ICONS } from "../ui.js";
 
@@ -100,6 +100,8 @@ export async function render(root) {
   for (const s of DB.species) if (s.resp != null) respN[s.resp] = (respN[s.resp] || 0) + 1;
   const respDoc = {};
   for (const r of Object.values(resp?.species || {})) if (r.n === 2 && r.d) respDoc[r.d] = (respDoc[r.d] || 0) + 1;
+  // Especies que POWO registra en Venezuela y la bibliografía cuestiona (respaldo.json → n = 1 con q)
+  const nPowoCuest = Object.values(resp?.species || {}).filter((r) => r.n === 1 && r.q).length;
   const iWcvp = (M.fuentesRaw || []).findIndex((f) => /WCVP/.test(f));
   const nPowoNativas = iWcvp < 0 ? null : DB.species.filter((s) => s.src.includes(iWcvp)).length;
   const RM = resp?.meta || {};
@@ -151,7 +153,7 @@ export async function render(root) {
       </tbody></table></div>`)}
     </section>
 
-    ${resp ? seccionRespaldo({ respN, respDoc, nPowoNativas, RM }) : ""}
+    ${resp ? seccionRespaldo({ respN, respDoc, nPowoNativas, RM, nPowoCuest }) : ""}
 
     <section id="evidencia">${h2("evidencia")}
       ${enPocas("los registros difieren en precisión. Una coordenada da el punto de recolección; la cita de una obra o la etiqueta de un ejemplar dan solo el estado; la presencia potencial no se apoya en ningún registro del lugar. El explorador muestra cada tipo por separado, ordenados del más preciso al menos preciso.")}
@@ -303,7 +305,7 @@ const GLOSARIO = [
 
 // Sección del respaldo de la presencia de cada especie en Venezuela. Cifras de respaldo.json y flora.json;
 // nombres y explicaciones de config.js → RESPALDO_NIVELES (nada escrito a mano aquí).
-function seccionRespaldo({ respN, respDoc, nPowoNativas, RM }) {
+function seccionRespaldo({ respN, respDoc, nPowoNativas, RM, nPowoCuest }) {
   const total = DB.species.length;
   const U = RM.umbral_herbario || {};
   const vecinos = (RM.paises_vecinos || []).join(", ").replace(/, ([^,]*)$/, " y $1");
@@ -320,7 +322,7 @@ function seccionRespaldo({ respN, respDoc, nPowoNativas, RM }) {
       </tbody></table></div>
       ${detalle(`<ul class="plain-list">
         <li><b>Un ejemplar de herbario es un registro.</b> Por eso el herbario y la bibliografía venezolana van en el mismo nivel: las obras se basan, a su vez, en ejemplares. Para el nivel 2, el herbario necesita al menos ${fmt(U.ejemplares ?? 2)} ejemplares, ${fmt(U.gps ?? 1)} con coordenadas válidas, de una especie nativa en un país vecino${vecinos ? ` (${esc(vecinos)})` : ""} según POWO. Las listas nacionales de Colombia y Brasil no cuentan aquí: sirven para las notas de endemismo, pero no documentan la presencia en Venezuela. No basta si la bibliografía cuestiona el nombre en Venezuela: el ejemplar es justamente lo que está en duda.</li>
-        <li><b>Se siguen las revisiones taxonómicas (nivel 5).</b> Si el ${esc(refName("catalogo"))} excluye un nombre de la flora de Venezuela o da su registro como dudoso (sección «Sinónimos y nombres excluidos»), o una revisión posterior dice que está mal aplicado en el país o excluye la especie, esa afirmación deja sin valor, como respaldo, a los ejemplares de herbario y a las obras anteriores o del mismo año que citan el nombre. Si una obra posterior a la afirmación vuelve a documentar la especie en Venezuela, cuenta esa obra, y la ficha muestra las dos. Si POWO registra la especie en Venezuela, sigue en el nivel 1 (POWO manda) y la ficha muestra igualmente la afirmación. Una especie del nivel 5 que solo por defecto figuraba como nativa pasa a «Por confirmar».</li>
+        <li><b>Se siguen las revisiones taxonómicas (nivel 5).</b> Si el ${esc(refName("catalogo"))} excluye un nombre de la flora de Venezuela o da su registro como dudoso (sección «Sinónimos y nombres excluidos»), o una revisión posterior dice que está mal aplicado en el país o excluye la especie, esa afirmación deja sin valor, como respaldo, a los ejemplares de herbario y a las obras anteriores o del mismo año que citan el nombre. Si una obra posterior a la afirmación vuelve a documentar la especie en Venezuela, cuenta esa obra, y la ficha muestra las dos. Si POWO registra la especie en Venezuela, sigue en el nivel 1 y cuenta como presente (POWO manda), pero la ficha lleva la etiqueta «${esc(CUESTIONADA_POWO.short)}» y una nota con la obra, la página y la frase${nPowoCuest ? ` (${fmt(nPowoCuest)} especies)` : ""}. Una especie del nivel 5 que solo por defecto figuraba como nativa pasa a «Por confirmar».</li>
         <li><b>Sin corroborar no es lo mismo que ausente.</b> Las especies del nivel 3 cuentan en todos los totales del sitio, igual que las demás. La ficha avisa de que hay que corroborar su identificación, con el número de ejemplares, si tienen coordenadas y la distribución que da POWO.</li>
         <li><b>Control de las colecciones de herbario.</b> Una especie que solo aportan GBIF o PteridoPortal, y que ni el Catálogo ni otra fuente curada ni POWO registran en Venezuela, solo entra si POWO la da como nativa de Sudamérica o el Caribe. Si POWO la registra en Venezuela como introducida, entra siempre. Así se descartan ejemplares con una identificación o una etiqueta probablemente errónea (por ejemplo, helechos que POWO solo conoce en el Pacífico)${ex.especies ? `: hoy quedan fuera ${fmt(ex.especies)} especies${exCol ? ` (${exCol}; una especie puede venir de las dos)` : ""}. La lista, con el motivo de cada una, está en el repositorio (<code>${esc(ex.archivo || "")}</code>)` : ""}.</li>
         <li><b>El nivel resume; no sustituye a las fuentes.</b> Cada fuente sigue por separado en la ficha y en el mapa. El filtro «Respaldo de la presencia» del catálogo y del mapa permite ver o excluir cada nivel, y la descarga del catálogo incluye la columna <code>respaldo_presencia</code>.</li>

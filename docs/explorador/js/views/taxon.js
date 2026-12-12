@@ -2,7 +2,7 @@
 // distribución global WCVP, conservación, ecología, bibliografía y sinónimos.
 import { DB, loadJSON, taxonHref, speciesFromArg, getEvidence, getWcvp, getCatalogoNombres, getFichas, getObras, getEcoFlora, getGpsPointsOf, getCultivadasOf, getPdfCitas, getConservacion, getProtologos, getRespaldo, getCorreccionesGbif } from "../store.js";
 import { evidenceDef, orderedKeys } from "../evidence.js";
-import { STATES, CONS, BASEMAPS, EVIDENCE, REFS, refFull, STATE_LIST_KEYS, EVIDENCE_BY_KEY, cuentaComoPresencia, refName, refIn, refCite, synStatus, RESPALDO_NIVELES, NOMBRES_CUESTIONADOS, citaFicha, CORRECCIONES_GBIF, ESTATUS_CULTIVADA } from "../config.js";
+import { STATES, CONS, BASEMAPS, EVIDENCE, REFS, refFull, STATE_LIST_KEYS, EVIDENCE_BY_KEY, cuentaComoPresencia, refName, refIn, refCite, synStatus, RESPALDO_NIVELES, NOMBRES_CUESTIONADOS, CUESTIONADA_POWO, citaFicha, CORRECCIONES_GBIF, ESTATUS_CULTIVADA } from "../config.js";
 import { $, $$, esc, fmt, sciName, sciAuth, consBadge, evBadge, toast, ICONS, loadVendor, mapTouchOptions } from "../ui.js";
 
 let miniMap = null;
@@ -107,6 +107,7 @@ export async function render(root, { args }) {
         <span class="pill bio-pill bio-${sp.bio}"${CC ? ` title="${esc(`${refIn("catalogo")}: «${CC[0]}»`)}"` : ""}>${esc(bioLabel)}</span>
         ${G ? `<span class="pill ${G[1] ? "pill-doubt" : "pill-warn"}" title="${esc(`Según ${refIn("griis")}`)}">${G[1] ? "Exótica invasora" : "Exótica"} · GRIIS</span>` : ""}
         ${AV ? `<span class="pill ${AV.aviso.cls}" title="${esc(AV.explica)}">${esc(AV.label)}</span>` : ""}
+        ${R?.q && R.n === 1 ? `<a class="pill ${CUESTIONADA_POWO.cls}" href="#sec-general" title="${esc(CUESTIONADA_POWO.titulo)}">${esc(CUESTIONADA_POWO.short)}</a>` : ""}
         ${sp.lr !== "NE" ? `<span class="pill-c">Libro Rojo ${consBadge(sp.lr, `${refName("libroRojo")}`)}</span>` : ""}
         ${sp.iu !== "NE" ? `<span class="pill-c">UICN ${consBadge(sp.iu, "UICN")}</span>` : ""}
       </div>
@@ -281,9 +282,12 @@ function cuestionadaBlock(R, RN, obras, sp) {
   const cls = RN?.aviso ? RN.aviso.alertCls : "respaldo-warn";
   const cab = R.n === 5
     ? `<strong>${esc(RN.label)}: hay que corroborarla.</strong> POWO/WCVP no registra esta especie en Venezuela y la bibliografía cuestiona el nombre en el país; ninguna obra posterior la documenta aquí.`
-    : `<strong>La bibliografía cuestionó este nombre en Venezuela.</strong>`;
-  const post = R.qp?.length ? `<p>Una obra posterior la documenta en Venezuela: ${R.qp.map((x) => esc(ref(x))).join("; ")}. Por eso cuenta su respaldo (${esc(RN?.label || "")}).</p>` : "";
-  return `<div class="respaldo-box ${cls}">${cab}<ul>${items}</ul>${post}${R.n === 5 && RN?.aviso ? `<p>${esc(RN.aviso.nota)}</p>` : ""}</div>`;
+    : R.n === 1
+      ? `<strong>${esc(CUESTIONADA_POWO.titulo)}</strong>`
+      : `<strong>La bibliografía cuestionó este nombre en Venezuela.</strong>`;
+  const post = R.qp?.length ? `<p>Una obra posterior la documenta en Venezuela: ${R.qp.map((x) => esc(ref(x))).join("; ")}.${R.n === 1 ? "" : ` Por eso cuenta su respaldo (${esc(RN?.label || "")}).`}</p>` : "";
+  const pie = R.n === 5 && RN?.aviso ? RN.aviso.nota : R.n === 1 ? CUESTIONADA_POWO.nota : "";
+  return `<div class="respaldo-box ${cls}">${cab}<ul>${items}</ul>${post}${pie ? `<p>${esc(pie)}</p>` : ""}</div>`;
 }
 
 // --- Conservación: ficha del Libro Rojo 2020, historia desde 2003 y árboles endémicos 2022.
