@@ -2,7 +2,7 @@
 
 A static web application and data pipeline for answering three questions about the vascular plants of Venezuela: **which species occur in the country, where they have been recorded, and on what evidence**. It brings together the national catalogue, international checklists, herbarium specimens, conservation lists and regional floristic literature, and keeps every source separate and traceable.
 
-**Status:** under active development · **Test version:** https://flora-venezuela-explorer.pages.dev (password-protected; access can be requested from the author)
+**Status:** under active development · **Website:** https://flora-venezuela-explorer.pages.dev (public since 12 December 2026)
 
 *Resumen en español: [más abajo](#resumen-en-español).*
 
@@ -16,7 +16,7 @@ Information on the Venezuelan flora is scattered across a printed national catal
 
 This project:
 
-1. **Compiles** those sources into a single list of accepted vascular plant species (19,412 species and 4,525 synonyms in the current build; `docs/data/flora.json → meta.total`, `meta.total_synonyms`).
+1. **Compiles** those sources into a single list of accepted vascular plant species (19,442 species and 4,615 synonyms in the current build; `docs/data/flora.json → meta.total`, `meta.total_synonyms`).
 2. **Reconciles scientific names** against the World Checklist of Vascular Plants (WCVP / POWO, Royal Botanic Gardens, Kew), so that a species recorded under different names in different sources is treated as one taxon.
 3. **Intersects records spatially** with states, protected areas, river basins, vegetation formations, landscape units and elevation.
 4. **Publishes the result** as a map-based website for botanists, students and the general public, where the origin of every figure is shown.
@@ -37,14 +37,14 @@ This project:
 |---|---|
 | Hokche, Berry & Huber (eds.) 2008, *Nuevo catálogo de la flora vascular de Venezuela* | National checklist: distribution by state, elevation, endemism. Transcribed manually by the author (2015–2020) and checked row by row against the printed PDF. |
 | WCVP / POWO (Govaerts et al. 2021; Govaerts 2026) | Taxonomic backbone, native/introduced status, world distribution, authorship. |
-| GBIF occurrence download ([10.15468/dl.ap459n](https://doi.org/10.15468/dl.ap459n)) | Herbarium specimens of Venezuela (312,130 rows; 236,991 matched to accepted species). |
-| PteridoPortal (Rothfels et al. 2025) | Fern and lycophyte specimens (46,925 rows; 20,536 matched). |
+| GBIF occurrence download ([10.15468/dl.ap459n](https://doi.org/10.15468/dl.ap459n)) | Herbarium specimens of Venezuela (312,247 rows; 215,500 georeferenced records of accepted species pass the quality rules and become GPS points). |
+| PteridoPortal (Rothfels et al. 2025) | Fern and lycophyte specimens (46,925 rows; 20,634 georeferenced records of accepted species). |
 | Huérfano, Fedón & Mostacero (eds.) 2020, *Libro rojo de la flora venezolana*, 2nd ed. | National threat categories and endemism marks (primary conservation source; 6,120 entries verified against the book). |
 | Llamozas et al. 2003, *Libro rojo de la flora venezolana* | Previous threat categories (2003 → 2020 history). |
 | IUCN Red List (version 2026-1) | Global threat categories. |
 | Provita & BGCI 2022 | Red list of endemic trees of Venezuela (CC BY 4.0). |
 | Rodríguez, Rojas-Suárez & Giraldo Hernández (eds.) 2010, *Libro rojo de los ecosistemas terrestres de Venezuela* | Vegetation formations: description, elevation range, national risk category, species named per formation. |
-| Regional floristic literature | 81 regional works (inventories, checklists, local floras) with their study areas; 132 protologues and taxonomic revisions documenting 457 species by state. |
+| Regional floristic literature | 85 regional works (inventories, checklists, local floras) with their study areas; 145 protologues and taxonomic revisions citing 529 species (497 with a state). |
 | USGS EROS | SRTM digital elevation model, February 2000, 1 arc-second (30 m). |
 | Provita Geoportal | State boundaries, protected areas, river basins. |
 
@@ -73,12 +73,13 @@ Every species carries a support level for its presence in Venezuela ([`scripts/a
 
 | Level | Meaning | Species |
 |---|---|---|
-| 1 | Recognised for Venezuela by POWO/WCVP | 16,962 |
-| 2 | Documented in Venezuela by a Venezuelan publication and/or by herbarium material (≥ 2 specimens, ≥ 1 valid coordinate, native in a neighbouring country), but not by POWO | 1,362 |
-| 3 | Herbarium record not corroborated by any other source | 1,088 |
+| 1 | Recognised for Venezuela by POWO/WCVP | 16,963 |
+| 2 | Documented in Venezuela by a Venezuelan publication and/or by herbarium material (≥ 2 specimens, ≥ 1 valid coordinate, native in a neighbouring country), but not by POWO | 1,332 |
+| 3 | Herbarium record not corroborated by any other source | 1,021 |
 | 4 | Outside its known range (not native to the Neotropics according to WCVP); kept as a control | 0 |
+| 5 | Questioned by the literature: a revision or the national catalogue says the name is misapplied in Venezuela or excludes the species, and no later work documents it | 126 |
 
-All levels are included in totals; levels 3 and 4 carry a warning on the species page.
+All levels are included in totals; levels 3, 4 and 5 carry a warning on the species page.
 
 ### Curation rules (summary)
 
@@ -90,7 +91,7 @@ All levels are included in totals; levels 3 and 4 carry a warning on the species
 
 ### Verification
 
-- `node scripts/verificar_analisis_areas.mjs` recomputes the area-analysis counts directly from the data (checks R1–R12) and checks that every derived file carries the same species-id stamp (`flora_hash`).
+- `node scripts/verificar_analisis_areas.mjs` recomputes the area-analysis counts directly from the data (checks R1–R13) and checks that every derived file carries the same species-id stamp (`flora_hash`).
 - `python scripts/verificar_curacion.py` checks the structure of the curation tables, elevation ranges of works, protologue records and citation style.
 - Both run on every push via GitHub Actions ([`.github/workflows/verificar.yml`](.github/workflows/verificar.yml)). The full pipeline is not run in CI because raw third-party data are not in the repository.
 
@@ -100,7 +101,7 @@ All levels are included in totals; levels 3 and 4 carry a warning on the species
 
 | Section | What it does |
 |---|---|
-| **Map** | Layers for species richness by state, GPS occurrences (167,776 points, 14,470 species), vegetation formations, landscape units, relief, protected areas, river basins and study areas of regional works. **Area analysis** for a state, formation, landscape unit, protected area, basin, elevation band, or a user-drawn or uploaded zone (KML, KMZ, GeoJSON, GPX, Shapefile), with optional elevation and formation filters. The report lists species with their evidence and generates a data-only description of landscape, vegetation and flora. |
+| **Map** | Layers for species richness by state, GPS occurrences (167,970 points, 14,487 species), vegetation formations, landscape units, relief, protected areas, river basins and study areas of regional works. **Area analysis** for a state, formation, landscape unit, protected area, basin, elevation band, or a user-drawn or uploaded zone (KML, KMZ, GeoJSON, GPX, Shapefile), with optional elevation and formation filters. The report lists species with their evidence and generates a data-only description of landscape, vegetation and flora. |
 | **Species** | Search and filter by name, synonym, genus, family, evidence source and support level; CSV export. |
 | **Taxon page** | Nomenclature (WCVP author and catalogue author shown separately), conservation status (national and IUCN), distribution by state broken down by source, world distribution from WCVP, published morphological description when available from GBIF (with work and licence), and the works that cite the species. Permanent link `#/taxon/powo:<id>` and a ready-made citation. |
 | **Families** | Browse the flora by family. |
@@ -177,7 +178,7 @@ python scripts/verificar_curacion.py
 | [1 · View the website on your computer](guias/01_ver_la_web_en_tu_ordenador.md) | Run the explorer offline or test a change. |
 | [2 · Update the data](guias/02_actualizar_los_datos.md) | Regenerate after a new download, a new work or a correction; check the counts. |
 | [3 · Correct a record](guias/03_corregir_un_dato.md) | Fix a state, elevation, name or family, with its source. |
-| [4 · Publish and share](guias/04_publicar_y_compartir.md) | Deploy, change the password, grant access. |
+| [4 · Publish and share](guias/04_publicar_y_compartir.md) | Deploy and share the website. |
 | [5 · Git and GitHub](guias/05_guardar_cambios_con_git.md) | Branches, commits, pull requests. |
 | [6 · Automatic checks](guias/06_verificacion_automatica.md) | What CI checks and what to do if it fails. |
 

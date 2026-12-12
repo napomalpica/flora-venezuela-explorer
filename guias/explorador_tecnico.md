@@ -1,6 +1,6 @@
 # Explorador · Flora Vascular de Venezuela
 
-Aplicación web estática (HTML/CSS/JS con módulos ES, sin compilación) que vive en `docs/explorador/` y usa los datos de `docs/data/` y `docs/explorador/data/`. Procedimientos paso a paso: [`guias/`](../../guias/README.md) en la raíz del repositorio.
+Aplicación web estática (HTML/CSS/JS con módulos ES, sin compilación) que vive en `docs/explorador/` y usa los datos de `docs/data/` y `docs/explorador/data/`. Procedimientos paso a paso: [`guias/`](README.md) (esta misma carpeta). Este documento estaba en `docs/explorador/README.md`; se movió aquí para que no se publique en la web (auditoría H1, 2026-12-12).
 
 ## Ejecutar en local
 

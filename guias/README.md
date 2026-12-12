@@ -10,6 +10,7 @@ Procedimientos paso a paso, escritos para que los pueda seguir cualquier persona
 | [4 · Publicar y compartir la web](04_publicar_y_compartir.md) | Quieres que tus cambios salgan en la web, o compartir la dirección. |
 | [5 · Guardar los cambios con Git y GitHub](05_guardar_cambios_con_git.md) | Terminaste un cambio y quieres guardarlo en el historial y subirlo a GitHub. |
 | [6 · Verificación automática en GitHub](06_verificacion_automatica.md) | GitHub marca un commit con una cruz roja, o quieres saber qué se comprueba solo en cada cambio. |
+| [Referencia técnica del explorador](explorador_tecnico.md) | Quieres saber qué archivo de datos genera cada script y qué lee cada módulo de la web. |
 
 ## Mapa del repositorio
 
