@@ -29,7 +29,7 @@ Las fuentes siguen por separado en sus columnas: el nivel es un resumen.
 
 Además asigna el estatus «Por confirmar» (decisión del autor, 2026-12-08): especie «Nativa» solo por
 defecto (sin estatus WCVP en Venezuela), con respaldo de nivel 3 y que POWO da nativa solo fuera de
-`territorio.ZONA_CERCANA`, o con respaldo de nivel 5 (presencia cuestionada por la bibliografía). Es lo único que escribe en `flora.json` (campo 23 y `meta.por_confirmar`)
+`territorio.ZONA_CERCANA`, o con respaldo de nivel 5 (presencia cuestionada por la bibliografía), o de nivel 3 con un registro que el Catálogo da como dudoso. Es lo único que escribe en `flora.json` (campo 23 y `meta.por_confirmar`)
 y en `mega_flora_venezuela_valida.csv`; ids y sello `flora_hash` no cambian. Lista de revisión de las
 nativas de área lejana, con la decisión del autor: `data-curacion/revision_nativas_area_lejana.csv`.
 
@@ -635,7 +635,9 @@ def main() -> None:
                   and bool(areas_conf) and not nativa_cercana)
         dec_lejana = decisiones_lejanas.get(pid, {}).get("decision", "")
         # Nivel 5: una especie «Nativa» solo por defecto cuya presencia cuestiona la bibliografía
-        cuestionada_nativa = (niv["num"] == 5 and bio_idx in (BIO_NATIVA, BIO_POR_CONFIRMAR)
+        # y nivel 3 con un registro que el Catálogo da como dudoso (decisión del autor, 2026-12-12)
+        dudosa_sin_corroborar = niv["num"] == 3 and any(a["clase"] == "dudosa" for a in afirm)
+        cuestionada_nativa = ((niv["num"] == 5 or dudosa_sin_corroborar) and bio_idx in (BIO_NATIVA, BIO_POR_CONFIRMAR)
                               and not powo_nativa_ven and not powo_introducida_ven)
         if cuestionada_nativa:
             bio_nuevo = BIO_NATIVA if dec_lejana == "nativa" else BIO_POR_CONFIRMAR

@@ -131,7 +131,7 @@ export async function render(root, { args }) {
           ${W?.hy ? `<dt>Origen híbrido</dt><dd>${esc(W.hy === "g" ? "Híbrido entre dos géneros (notogénero)" : "Híbrido entre dos especies (notoespecie)")}${W.hf || W.hfg ? `: ${formulaHibrido(W.hf || W.hfg)}` : ""} <span class="muted">(según WCVP${!W.hf && W.hfg ? ", fórmula del género" : ""})</span><br><span class="muted">El signo «×» del nombre lo indica.</span></dd>` : ""}
           <dt>Forma de vida</dt><dd>${esc(sp.habit)} <span class="muted">(base del proyecto)</span>${W?.lf ? `<br><span class="muted">Según WCVP: ${esc(W.lf)}</span>` : ""}</dd>
           ${W?.cl ? `<dt>Clima donde vive</dt><dd>${esc(W.cl)} <span class="muted">(según WCVP)</span></dd>` : ""}
-          <dt>Estatus en Venezuela</dt><dd>${esc(bioLabel)}${CC ? `<br><span class="small">${esc(refIn("catalogo"))}${CC[1].length ? `, p. ${esc(CC[1].join(", "))}` : ""}: «${esc(CC[0])}».</span>` : ""}${endSources.length ? `<br><span class="muted">Endemismo documentado en: ${endSources.map(esc).join(", ")}</span>` : ""}${notaFuera(sp, P)}${griisNota(G, sp, W)}${notaZonaCercana(sp, W, wcvp?.areas, M)}</dd>
+          <dt>Estatus en Venezuela</dt><dd>${esc(bioLabel)}${CC ? `<br><span class="small">${esc(refIn("catalogo"))}${CC[1].length ? `, p. ${esc(CC[1].join(", "))}` : ""}: «${esc(CC[0])}».</span>` : ""}${endSources.length ? `<br><span class="muted">Endemismo documentado en: ${endSources.map(esc).join(", ")}</span>` : ""}${notaFuera(sp, P)}${griisNota(G, sp, W)}${notaZonaCercana(sp, W, wcvp?.areas, M, R)}</dd>
           <dt>Altitud</dt><dd>${altText(sp.altMin, sp.altMax)} <span class="muted">(rango consolidado de todas las fuentes; detalle en «Altitud por fuente»)</span></dd>
           ${sp.note ? `<dt>Nota de curación</dt><dd>${esc(sp.note)}</dd>` : ""}
         </dl>
@@ -556,8 +556,16 @@ function griisNota(G, sp, W) {
 
 // Especie sin estatus WCVP en Venezuela (decisión del autor, 2026-12-08; scripts/territorio.py →
 // ZONA_CERCANA, copiada en flora.json → meta.por_confirmar.zona_cercana): si es «Nativa», dice en qué
-// zonas cercanas la da nativa POWO; si es «Por confirmar» (bio 4, auditar_respaldo_especies.py), por qué.
-function notaZonaCercana(sp, W, areas, M) {
+// zonas cercanas la da nativa POWO; si es «Por confirmar» (bio 4, auditar_respaldo_especies.py), por qué:
+// presencia cuestionada por la bibliografía (respaldo nivel 5), registro dudoso del Catálogo sin corroborar
+// (nivel 3 con afirmación «dudosa»; decisión del autor, 2026-12-12) o área nativa lejana.
+function notaZonaCercana(sp, W, areas, M, R) {
+  if (sp.bio === 4 && R?.q) {
+    const porQue = R.n === 5
+      ? "la bibliografía cuestiona el nombre en Venezuela y ninguna obra posterior la documenta (ver «Información general»)"
+      : "el Nuevo Catálogo da su registro de Venezuela como dudoso y solo la documentan ejemplares de herbario que ninguna otra fuente corrobora";
+    return `<br><span class="note">${esc(refName("wcvp"))} no la registra en Venezuela; ${esc(porQue)}. Su estatus en Venezuela queda por confirmar.</span>`;
+  }
   const Z = M.por_confirmar?.zona_cercana;
   if (!W || !areas || !Z || Object.keys(W.ven || {}).length || !(sp.bio === 1 || sp.bio === 4)) return "";
   const zona = new Set(Z);
