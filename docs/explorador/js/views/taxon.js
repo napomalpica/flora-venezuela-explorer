@@ -127,7 +127,7 @@ export async function render(root, { args }) {
           <dt>Familia</dt><dd><a href="#/familia/${encodeURIComponent(sp.family)}">${esc(sp.family)}</a></dd>
           <dt>Género</dt><dd><a href="#/especies?genus=${encodeURIComponent(sp.genus)}"><i>${esc(sp.genus)}</i></a> (${fmt(DB.genera.get(sp.genus).length)} especies en Venezuela)</dd>
           <dt>Grupo</dt><dd>${esc(sp.clade)}</dd>
-          ${CN.length ? `<dt>Nombre en el Nuevo Catálogo</dt><dd>${CN.map(([n, a, pub, p]) => `${sciAuth(n, a)}${pub ? `, ${esc(pub)}` : ""} <span class="muted">(p. ${esc(p)}${n !== sp.name ? "; nombre del Catálogo, hoy sinónimo o variante según la WCVP" : ""})</span>`).join("<br>")}<br><span class="muted small">Tal como lo imprime el ${esc(refName("catalogo"))}. La autoría que se muestra arriba es la de la ${esc(refName("wcvp"))}.</span></dd>` : ""}
+          ${nombreCatalogoBlock(CN, sp, W)}
           ${W?.hy ? `<dt>Origen híbrido</dt><dd>${esc(W.hy === "g" ? "Híbrido entre dos géneros (notogénero)" : "Híbrido entre dos especies (notoespecie)")}${W.hf || W.hfg ? `: ${formulaHibrido(W.hf || W.hfg)}` : ""} <span class="muted">(según WCVP${!W.hf && W.hfg ? ", fórmula del género" : ""})</span><br><span class="muted">El signo «×» del nombre lo indica.</span></dd>` : ""}
           <dt>Forma de vida</dt><dd>${esc(sp.habit)} <span class="muted">(base del proyecto)</span>${W?.lf ? `<br><span class="muted">Según WCVP: ${esc(W.lf)}</span>` : ""}</dd>
           ${W?.cl ? `<dt>Clima donde vive</dt><dd>${esc(W.cl)} <span class="muted">(según WCVP)</span></dd>` : ""}
@@ -681,4 +681,22 @@ async function drawMap(sp, matrix) {
         + (cult.length ? `<br><span class="dot" style="background:${colCult}"></span> ${fmt(cult.length)} coordenada${cult.length === 1 ? "" : "s"} de ejemplares cultivados (no cuentan como presencia)` : "");
     } catch (err) { console.warn(err); }
   });
+}
+
+// «Nombre en el Nuevo Catálogo»: solo las entradas del Catálogo que no repiten el nombre y el autor de la
+// cabecera (WCVP). Si el Catálogo usa otro nombre, se dice qué es según la WCVP (sinónimos de flora.json);
+// un nombre que no está entre ellos o que es una «Variante ortográfica» se unió por la regla de grafías.
+const normAutor = (a) => (a || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[\s.]/g, "").toLowerCase();
+function nombreCatalogoBlock(CN, sp, W) {
+  const autorWcvp = sp.author || W?.a || "";
+  const filas = CN.filter(([n, a]) => n !== sp.name || normAutor(a) !== normAutor(autorWcvp));
+  if (!filas.length) return "";
+  const relacion = (n) => {
+    if (n === sp.name) return "el Catálogo imprime otro autor";
+    const st = sp.synonyms.find((x) => x.name === n)?.status;
+    if (!st || st === "Variante ortográfica") return `grafía del Catálogo; se une a ${sciName(sp.name)}`;
+    if (st.startsWith("Sinónimo")) return `en la WCVP es sinónimo de ${sciName(sp.name)}`;
+    return `en la WCVP: ${esc(synStatus(st).toLowerCase())}; corresponde a ${sciName(sp.name)}`;
+  };
+  return `<dt>Nombre en el Nuevo Catálogo</dt><dd>${filas.map(([n, a, pub, p]) => `${sciAuth(n, a)}${pub ? `, ${esc(pub)}` : ""} <span class="muted">(p. ${esc(p)}; ${relacion(n)})</span>`).join("<br>")}<br><span class="muted small">Tal como lo imprime el ${esc(refName("catalogo"))}. La autoría que se muestra arriba es la de la ${esc(refName("wcvp"))}.</span></dd>`;
 }
