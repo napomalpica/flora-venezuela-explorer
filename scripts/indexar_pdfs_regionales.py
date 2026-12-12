@@ -112,7 +112,9 @@ def main():
                 print(f"  [falta] {obra}: {rel}")
                 continue
             fi = len(archivos)
-            archivos.append({"obra": obra, "ruta": rel})
+            # Solo la obra: el nombre y la ruta de los PDF del autor no se publican (decisión del autor,
+            # 2026-12-12: la web cita las obras, nunca da acceso a sus archivos)
+            archivos.append({"obra": obra})
             ok_files.append(fi)
             doc = fitz.open(p)
             single = len(info["files"]) == 1

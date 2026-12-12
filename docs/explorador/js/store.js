@@ -199,7 +199,7 @@ export async function getEvidence() {
 
 export async function getObras() {
   // data/obras.json = regionales_index.json + correcciones curadas (pipeline del explorador)
-  const idx = await loadJSON("obras").catch(() => loadJSON("regIndex"));
+  const idx = await loadJSON("obras");
   const map = new Map();
   for (const o of idx.obras || []) {
     // cita_corta / cita_completa vienen verificadas de data-curacion/citas_obras.csv.

@@ -12,8 +12,8 @@ de forma 100 % verificable (sin inventar datos) y vectorizada con Shapely 2:
      con coordenadas GPS georreferenciadas sobre la capa de Rodríguez et al. (2010).
   3. Extrae distribución y cotas altitudinales por fuente (GBIF tabulado, PteridoPortal
      y Nuevo Catálogo de Hokche et al. 2008).
-  4. Vincula todas las citas de los Catálogos Regionales (docs/data/regionales_index.json
-     y docs/data/regionales/<id_obra>.json) con referencia bibliográfica completa.
+  4. Vincula todas las citas de los Catálogos Regionales (data-fuentes/regionales/compilado/
+     regionales_index.json y <id_obra>.json) con referencia bibliográfica completa.
 """
 
 import csv
@@ -31,6 +31,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from flora_hash import sellar  # noqa: E402  (sello de coherencia de ids)
+import coordenadas_relleno  # noqa: E402  (centro del país o de un estado: no da altitud)
+import leer_gbif  # noqa: E402  (lectura única de GBIF: TSV sin comillas, sin ausencias ni fósiles)
+from territorio import TECHO_ALTITUD_M  # noqa: E402
 import calidad_gbif  # noqa: E402  (regla única de calidad de GBIF: cultivo, altitud, conflicto de estado)
 
 try:
@@ -46,7 +49,9 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "docs" / "data"
 FLORA_JSON = DATA_DIR / "flora.json"
 GPS_JSON = DATA_DIR / "ocurrencias_gps.json"
-REGIONALES_DIR = DATA_DIR / "regionales"
+# Listas compiladas de las obras regionales: paso intermedio del pipeline, fuera de docs/ (la web
+# no las usa y no se publican; decisión del autor, 2026-12-12).
+REGIONALES_DIR = ROOT / "data-fuentes" / "regionales" / "compilado"
 OUT_JSON = DATA_DIR / "fichas_detalle.json"
 
 RE_INVALID_TAXON = re.compile(r"\b(sp\.|spp\.|cf\.|aff\.|indet\.|x\s)\b", re.IGNORECASE)
@@ -194,7 +199,7 @@ def parse_elev_number(val):
         return None
     try:
         n = float(m.group(0))
-        if 0 <= n <= 5100:
+        if 0 <= n <= TECHO_ALTITUD_M:
             return int(round(n))
     except ValueError:
         pass
@@ -333,13 +338,8 @@ def discover_dwc_sources():
                 seen.add(rp)
                 candidates.append(p)
 
-    if ROOT.parent.exists():
-        for p in ROOT.parent.iterdir():
-            if p.is_file():
-                rp = p.resolve()
-                if rp not in seen:
-                    seen.add(rp)
-                    candidates.append(p)
+    # Solo dentro del repositorio: la carpeta superior puede tener archivos ajenos en otro ordenador
+    # (auditoría G1, 2026-12-12).
 
     gbif_sources = []
     pterido_sources = []
@@ -376,8 +376,8 @@ def match_species_from_row(row, exact_map, bino_map):
     return None
 
 
-def scan_dwc_stream(text_stream, delimiter: str, exact_map, bino_map, target_dict, calidad=None):
-    reader = csv.DictReader(text_stream, delimiter=delimiter)
+def scan_dwc_stream(text_stream, delimiter: str, exact_map, bino_map, target_dict, calidad=None, relleno=None):
+    reader = leer_gbif.filas(text_stream, delimiter)   # TSV de GBIF sin comillas; sin ausencias ni fósiles
     for row in reader:
         sp_id = match_species_from_row(row, exact_map, bino_map)
         if sp_id is None:
@@ -401,6 +401,15 @@ def scan_dwc_stream(text_stream, delimiter: str, exact_map, bino_map, target_dic
 
         if not alt_ok:
             continue
+        # Coordenada de relleno (centro del país o de un estado; coordenadas_relleno.py): no da altitud,
+        # como en procesar_gbif.py (auditoría E2, 2026-12-12)
+        if relleno is not None:
+            try:
+                lat, lon = float(row.get("decimalLatitude") or ""), float(row.get("decimalLongitude") or "")
+            except ValueError:
+                lat = lon = None
+            if lat is not None and coordenadas_relleno.motivo(row, lat, lon, relleno):
+                continue
         e_min = parse_elev_number(row.get("minimumElevationInMeters") or row.get("elevation"))
         e_max = parse_elev_number(row.get("maximumElevationInMeters") or row.get("elevation"))
         if e_min is not None:
@@ -409,7 +418,7 @@ def scan_dwc_stream(text_stream, delimiter: str, exact_map, bino_map, target_dic
             entry["alt_max"] = e_max if entry["alt_max"] is None else max(entry["alt_max"], e_max)
 
 
-def scan_dwc_source(file_path: Path, inner_name, exact_map, bino_map, target_dict, calidad=None):
+def scan_dwc_source(file_path: Path, inner_name, exact_map, bino_map, target_dict, calidad=None, relleno=None):
     if inner_name:
         with zipfile.ZipFile(file_path, "r") as zf:
             with zf.open(inner_name, "r") as raw_head:
@@ -417,13 +426,13 @@ def scan_dwc_source(file_path: Path, inner_name, exact_map, bino_map, target_dic
             delim = detect_delimiter(header_line, "\t" if inner_name.lower().endswith(".txt") else ",")
             with zf.open(inner_name, "r") as raw_f:
                 stream = io.TextIOWrapper(raw_f, encoding="utf-8", errors="replace", newline="")
-                scan_dwc_stream(stream, delim, exact_map, bino_map, target_dict, calidad)
+                scan_dwc_stream(stream, delim, exact_map, bino_map, target_dict, calidad, relleno)
     else:
         with file_path.open("r", encoding="utf-8", errors="replace", newline="") as f_head:
             header_line = f_head.readline()
         delim = detect_delimiter(header_line, "\t" if file_path.suffix.lower() == ".txt" else ",")
         with file_path.open("r", encoding="utf-8", errors="replace", newline="") as stream:
-            scan_dwc_stream(stream, delim, exact_map, bino_map, target_dict, calidad)
+            scan_dwc_stream(stream, delim, exact_map, bino_map, target_dict, calidad, relleno)
 
 
 def load_first_geojson(candidates):
@@ -633,16 +642,32 @@ def main():
         log(f"3) Extrayendo altitudes y estados declarados -> GBIF: {[p.name for p, _ in gbif_sources]} | Pterido: {[p.name for p, _ in pterido_sources]}")
         for fp, inner in gbif_sources:
             calidad = calidad_gbif.cargar(fp, inner) if inner else None
-            scan_dwc_source(fp, inner, exact_map, bino_map, gbif_meta, calidad)
+            relleno = coordenadas_relleno.detectar_coordenadas(fp, inner) if inner else None
+            scan_dwc_source(fp, inner, exact_map, bino_map, gbif_meta, calidad, relleno)
         for fp, inner in pterido_sources:
             scan_dwc_source(fp, inner, exact_map, bino_map, pter_meta)
+        # Altitud de GBIF estimada con el modelo de elevación (procesar_gbif.py → gbif_herbario.csv,
+        # alt_min_dem / alt_max_dem): se muestra aparte de la declarada en la etiqueta (auditoría D1).
+        ruta_gh = ROOT / "data-fuentes" / "adicionales" / "gbif_herbario.csv"
+        if ruta_gh.exists():
+            with ruta_gh.open(encoding="utf-8-sig", newline="") as fh:
+                for r in csv.DictReader(fh):
+                    if not (r.get("alt_min_dem") or "").strip():
+                        continue
+                    sp_dem = match_species_from_row({"species": r.get("nombre") or ""}, exact_map, bino_map)
+                    if sp_dem is None:
+                        continue
+                    a0, a1 = int(float(r["alt_min_dem"])), int(float(r["alt_max_dem"]))
+                    gm = gbif_meta[sp_dem]
+                    old = gm.get("alt_dem")
+                    gm["alt_dem"] = [min(a0, old[0]), max(a1, old[1]), (old[2] if old else 0) + int(r.get("registros_alt_dem") or 0)] if old else [a0, a1, int(r.get("registros_alt_dem") or 0)]
         log(f"      -> Metadatos Darwin Core listos en {time.time() - t_dwc:.1f}s")
 
-    # 4) Indexar todas las citas de Catálogos Regionales (docs/data/regionales_index.json)
+    # 4) Indexar todas las citas de Catálogos Regionales (data-fuentes/regionales/compilado/regionales_index.json)
     obras_dict = {}
     regionales_by_sp = defaultdict(list)
     indice_path = None
-    for cand in (DATA_DIR / "regionales_index.json", REGIONALES_DIR / "indice.json"):
+    for cand in (REGIONALES_DIR / "regionales_index.json", REGIONALES_DIR / "indice.json"):
         if cand.exists():
             indice_path = cand
             break
@@ -714,7 +739,7 @@ def main():
             log(f"   [aviso] {desfasados:,} filas de las obras traen un baseId desfasado (flora.json cambió desde que se "
                 "compilaron); se cruzan por powoId/nombre, pero conviene ejecutar `python actualizar_portal.py regionales`.")
     else:
-        log("4) No se encontró docs/data/regionales_index.json.")
+        log("4) No se encontró data-fuentes/regionales/compilado/regionales_index.json (python scripts/compilar_regionales.py).")
 
     # 5) Ensamblar payload compacto (incluyendo estimación de ecosistemas para especies sin GPS en capa)
     species_out = {}
@@ -751,7 +776,8 @@ def main():
                         "alt_max": base["alt_max"],
                     }
 
-        if sp_id in gbif_meta and (gbif_meta[sp_id]["states"] or gbif_meta[sp_id]["gps_count"] > 0 or gbif_meta[sp_id]["alt_min"] is not None):
+        if sp_id in gbif_meta and (gbif_meta[sp_id]["states"] or gbif_meta[sp_id]["gps_count"] > 0 or gbif_meta[sp_id]["alt_min"] is not None
+                                   or gbif_meta[sp_id].get("alt_dem")):
             gm = gbif_meta[sp_id]
             fuentes_sp["gbif"] = {
                 "states": sorted(gm["states"]),
@@ -759,6 +785,9 @@ def main():
                 "alt_max": gm["alt_max"],
                 "gps_count": gm["gps_count"],
             }
+            if gm.get("alt_dem"):
+                # [mín, máx, nº de ejemplares]: altitud estimada con el modelo de elevación
+                fuentes_sp["gbif"]["alt_dem"] = gm["alt_dem"]
 
         if sp_id in pter_meta and (pter_meta[sp_id]["states"] or pter_meta[sp_id]["gps_count"] > 0 or pter_meta[sp_id]["alt_min"] is not None):
             pm = pter_meta[sp_id]

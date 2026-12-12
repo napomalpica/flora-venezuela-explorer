@@ -27,6 +27,8 @@ data-fuentes/*
 data-fuentes/regionales/*
 !data-fuentes/regionales/csv/
 !data-fuentes/regionales/catalogo_obras.csv
+# Listas compiladas de las obras (paso intermedio del pipeline; no se publican en la web)
+!data-fuentes/regionales/compilado/
 # Listas rojas descargadas con licencia abierta que permite redistribuirlas con cita
 # (p. ej. árboles endémicos, Provita & BGCI 2022, CC BY 4.0, vía GBIF).
 !data-fuentes/listas_rojas/

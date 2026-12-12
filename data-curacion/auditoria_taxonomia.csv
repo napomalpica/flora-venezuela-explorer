@@ -1992,7 +1992,7 @@ Nuevo Catálogo (2008),Catostemma hirsutulum,Catostemma hirsutulum,BOMBACACEAE,E
 Nuevo Catálogo (2008),Catostemma lemense,Catostemma lemense,BOMBACACEAE,Exacto,Accepted,Catostemma lemense,Catostemma lemense,MALVACEAE,60439005-2,BO,,,,NO
 Nuevo Catálogo (2008),Catostemma marahuacense,Catostemma marahuacense,BOMBACACEAE,Exacto,Accepted,Catostemma marahuacense,Catostemma marahuacense,MALVACEAE,274234-2,AM,,,,NO
 Nuevo Catálogo (2008),Catostemma sancarlosianum,Catostemma sancarlosianum,BOMBACACEAE,Exacto,Accepted,Catostemma sancarlosianum,Catostemma sancarlosianum,MALVACEAE,274236-2,AM,,,C384,NO
-Nuevo Catálogo (2008),Cavanillesia,Cavanillesia,BOMBACACEAE,Manual (PDF/Curado),Accepted,Cavanillesia umbellata,Cavanillesia umbellata,MALVACEAE,559275-1,AM,,,,NO
+Nuevo Catálogo (2008),Cavanillesia,Cavanillesia,BOMBACACEAE,Sin epíteto,Inválido,,,,,AM,,,,SI
 Nuevo Catálogo (2008),Ceiba pentandra,Ceiba pentandra,BOMBACACEAE,Exacto,Accepted,Ceiba pentandra,Ceiba pentandra,MALVACEAE,1166232-2,AM AN AP BO CO DA DF GU MI NE SU TA ZU,,,,NO
 Nuevo Catálogo (2008),Gyranthera caribensis,Gyranthera caribensis,BOMBACACEAE,Exacto,Accepted,Gyranthera caribensis,Gyranthera caribensis,MALVACEAE,116045-2,AR CA DF MI YA,,,,NO
 Nuevo Catálogo (2008),Matisia amplifolia,Matisia amplifolia,BOMBACACEAE,Exacto,Accepted,Matisia amplifolia,Matisia amplifolia,MALVACEAE,154668-2,BA BO ME TA TR YA,,,,NO
@@ -9686,7 +9686,7 @@ Nuevo Catálogo (2008),Maurandia scandens,Maurandia scandens,SCROPHULARIACEAE,Ma
 Nuevo Catálogo (2008),Mecardonia procumbens,Mecardonia procumbens,SCROPHULARIACEAE,Exacto,Accepted,Mecardonia procumbens,Mecardonia procumbens,PLANTAGINACEAE,155661-2,AM AR BA BO DA DF FA LA ME MI PO TA ZU,,,,NO
 Nuevo Catálogo (2008),Micranthemum umbrosum,Micranthemum umbrosum,SCROPHULARIACEAE,Exacto,Accepted,Micranthemum umbrosum,Micranthemum umbrosum,LINDERNIACEAE,805826-1,DA FA PO,,,,NO
 Nuevo Catálogo (2008),Mimulus glabratus,Mimulus glabratus,SCROPHULARIACEAE,Exacto,Synonym,Mimulus glabratus,Erythranthe glabrata,PHRYMACEAE,77120251-1,ME TA TR,,,,NO
-Nuevo Catálogo (2008),Nuttallanthus,Nuttallanthus,SCROPHULARIACEAE,Manual (PDF/Curado),Synonym,Nuttallanthus canadensis,Linaria canadensis,PLANTAGINACEAE,1207761-2,AR DF ME,,,,NO
+Nuevo Catálogo (2008),Nuttallanthus,Nuttallanthus,SCROPHULARIACEAE,Sin epíteto,Inválido,,,,,AR DF ME,,,,SI
 Nuevo Catálogo (2008),Ourisia chamaedrifolia,Ourisia chamaedrifolia,SCROPHULARIACEAE,Exacto,Accepted,Ourisia chamaedrifolia,Ourisia chamaedrifolia,PLANTAGINACEAE,806573-1,ME,,,,NO
 Nuevo Catálogo (2008),Russelia equisetiformis,Russelia equisetiformis,SCROPHULARIACEAE,Exacto,Accepted,Russelia equisetiformis,Russelia equisetiformis,PLANTAGINACEAE,808903-1,AR DF MI NE SU,,,,NO
 Nuevo Catálogo (2008),Scoparia annua,Scoparia annua,SCROPHULARIACEAE,Exacto,Synonym,Scoparia annua,Scoparia montevidensis,PLANTAGINACEAE,230917-2,AP DE FA GU LA PO,,,,NO
@@ -26608,7 +26608,7 @@ GBIF (Herbario),Jaltomata repandidentata,Jaltomata repandidentata,SOLANACEAE,Exa
 GBIF (Herbario),Jaltomata viridiflora,Jaltomata viridiflora,SOLANACEAE,Exacto,Accepted,Jaltomata viridiflora,Jaltomata viridiflora,SOLANACEAE,1029212-2,,,,,NO
 GBIF (Herbario),Jamesonia auriculata,Jamesonia auriculata,PTERIDACEAE,Exacto,Accepted,Jamesonia auriculata,Jamesonia auriculata,PTERIDACEAE,131328-2,ME,,,,NO
 GBIF (Herbario),Jamesonia bogotensis,Jamesonia bogotensis,PTERIDACEAE,Exacto,Accepted,Jamesonia bogotensis,Jamesonia bogotensis,PTERIDACEAE,17127250-1,TR,,,,NO
-GBIF (Herbario),Jamesonia canescens,Jamesonia canescens,PTERIDACEAE,Exacto,Accepted,Jamesonia canescens,Jamesonia canescens,PTERIDACEAE,17127270-1,BO ME TR,,,,NO
+GBIF (Herbario),Jamesonia canescens,Jamesonia canescens,PTERIDACEAE,Exacto,Accepted,Jamesonia canescens,Jamesonia canescens,PTERIDACEAE,17127270-1,ME TR,,,,NO
 GBIF (Herbario),Jamesonia cinnamomea,Jamesonia cinnamomea,PTERIDACEAE,Exacto,Accepted,Jamesonia cinnamomea,Jamesonia cinnamomea,PTERIDACEAE,17127290-1,,,,,NO
 GBIF (Herbario),Jamesonia cuatrecasasii,Jamesonia cuatrecasasii,PTERIDACEAE,Exacto,Accepted,Jamesonia cuatrecasasii,Jamesonia cuatrecasasii,PTERIDACEAE,131338-2,ME,,,,NO
 GBIF (Herbario),Jamesonia flexuosa,Jamesonia flexuosa,PTERIDACEAE,Exacto,Accepted,Jamesonia flexuosa,Jamesonia flexuosa,PTERIDACEAE,77110633-1,AM BO LA ME TR,,,,NO

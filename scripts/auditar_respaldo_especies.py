@@ -58,6 +58,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import flora_hash as fh_mod  # noqa: E402
 import nombres_cuestionados as nq  # noqa: E402
+import leer_gbif  # noqa: E402  (lectura única de GBIF)
 from territorio import AREAS_VENEZUELA, FLAG_DUDOSA, PAISES_VECINOS, ZONA_CERCANA, areas_neotropicales, nombre_area  # noqa: E402
 
 try:
@@ -222,7 +223,7 @@ def cargar_gbif_occurrence_keys(gbif_nombre_a_powo: dict[str, str]) -> tuple[dic
             first = stream.readline()
             delim = "\t" if first.count("\t") >= first.count(",") else ","
             stream.seek(0)
-            rdr = csv.DictReader(stream, delimiter=delim, quoting=csv.QUOTE_NONE)
+            rdr = leer_gbif.lector(stream, delim)
             for row in rdr:
                 if (row.get("occurrenceStatus") or "PRESENT").strip().upper() == "ABSENT":
                     continue

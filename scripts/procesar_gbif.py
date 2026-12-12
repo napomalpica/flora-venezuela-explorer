@@ -34,6 +34,8 @@ import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import coordenadas_relleno   # centro del país o de un estado: no es un lugar de colecta
+from territorio import TECHO_ALTITUD_M   # techo único de altitud de Venezuela
+import leer_gbif             # lectura única de GBIF (TSV sin comillas)
 import calidad_gbif          # regla única de calidad de GBIF: conflicto de estado, cultivo, incertidumbre, altitud
 
 try:
@@ -254,7 +256,7 @@ def procesar_gbif():
 
         with zf.open(target_csv) as raw:
             text_stream = io.TextIOWrapper(raw, encoding="utf-8", errors="ignore", newline="")
-            reader = csv.DictReader(text_stream, delimiter="\t", quoting=csv.QUOTE_NONE)
+            reader = leer_gbif.lector(text_stream, "\t")
 
             for row in reader:
                 stats["filas_totales"] += 1
@@ -311,7 +313,7 @@ def procesar_gbif():
                 if elev_raw:
                     try:
                         ev = float(elev_raw)
-                        if 0.0 <= ev <= 5050.0:
+                        if 0.0 <= ev <= TECHO_ALTITUD_M:
                             elev_label = int(round(ev))
                     except ValueError:
                         elev_label = None
@@ -361,6 +363,7 @@ def procesar_gbif():
 
                 alt_min_usar = None
                 alt_max_usar = None
+                alt_de_dem = False   # la altitud sale del modelo de elevación, no de la etiqueta
 
                 # Coordenada de relleno (scripts/coordenadas_relleno.py): no da altitud, y el estado
                 # solo cuenta si el propio registro lo nombra y la coordenada cae dentro de él.
@@ -384,6 +387,7 @@ def procesar_gbif():
                 elif alt_unc_ok and prec_ok:
                     alt_min_usar = dem_min
                     alt_max_usar = dem_max
+                    alt_de_dem = True
                     stats["altitud_desde_dem"] += 1
                 else:
                     stats["sin_altitud_por_baja_precision"] += 1
@@ -405,6 +409,7 @@ def procesar_gbif():
                         "estados_wild": set(),
                         "alts_min_wild": [],
                         "alts_max_wild": [],
+                        "alts_dem": [],
                         "estados_cult": set(),
                         "n_wild": 0,
                         "n_cult": 0,
@@ -425,6 +430,8 @@ def procesar_gbif():
                     if alt_min_usar is not None and alt_max_usar is not None:
                         ent["alts_min_wild"].append(alt_min_usar)
                         ent["alts_max_wild"].append(alt_max_usar)
+                        if alt_de_dem:
+                            ent["alts_dem"].append((alt_min_usar, alt_max_usar))
 
                 stats["registros_aceptados"] += 1
 
@@ -457,6 +464,12 @@ def procesar_gbif():
             "estados_cultivados": " ".join(sorted(ent["estados_cult"])),
             "registros_cultivados": ent["n_cult"],
             "registros_con_alt": n_alt,
+            # Parte de la altitud estimada con el modelo de elevación (franja de 200 m del SRTM en la
+            # coordenada) para ejemplares sin altitud en la etiqueta: la ficha la muestra aparte, para
+            # que se sepa de dónde sale (auditoría D1, 2026-12-12).
+            "alt_min_dem": min(a for a, _ in ent["alts_dem"]) if ent["alts_dem"] else "",
+            "alt_max_dem": max(b for _, b in ent["alts_dem"]) if ent["alts_dem"] else "",
+            "registros_alt_dem": len(ent["alts_dem"]),
         })
 
     df_out = pd.DataFrame(filas_salida)

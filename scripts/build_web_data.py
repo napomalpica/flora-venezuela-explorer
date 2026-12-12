@@ -313,6 +313,14 @@ def _quitar_flexion_latina(ep):
     return ep
 
 
+# Umbrales de la regla de grafías (única definición; los usa también grafias_obras_regionales.py).
+# Las dos reglas no son la misma a propósito: aquí, género O epíteto distintos y sin familia; en las
+# obras regionales, la distancia del binomio entero, pero solo dentro de la familia que imprime la obra
+# (unirlas quitaría 44 uniones de obras ya revisadas; auditoría D2, 2026-12-12).
+MAX_LETRAS_GRAFIA = 2          # letras de diferencia como máximo
+MIN_LETRAS_EPITETO_2 = 7       # un epíteto con 2 letras de diferencia debe tener al menos 7
+
+
 def es_variante_ortografica_segura(orig_binom, cand_binom, exact_names_set=None):
     o = orig_binom.lower().replace("× ", "").replace("×", "").strip()
     c = cand_binom.lower().replace("× ", "").replace("×", "").strip()
@@ -342,13 +350,13 @@ def es_variante_ortografica_segura(orig_binom, cand_binom, exact_names_set=None)
     if d_g > 0 and d_e > 0:
         return False
     if d_g > 0:
-        return d_g <= 2 and og[:2] == cg[:2]
-    if d_e > 2:
+        return d_g <= MAX_LETRAS_GRAFIA and og[:2] == cg[:2]
+    if d_e > MAX_LETRAS_GRAFIA:
         return False
     if oe_nh[:2] != ce_nh[:2]:
         if not (len(oe_nh) >= 4 and sorted(oe_nh[:2]) == sorted(ce_nh[:2])):
             return False
-    if d_e == 2 and min(len(oe_nh), len(ce_nh)) < 7:
+    if d_e == MAX_LETRAS_GRAFIA and min(len(oe_nh), len(ce_nh)) < MIN_LETRAS_EPITETO_2:
         return False
     return True
 
@@ -488,11 +496,12 @@ def construir_trazabilidad_lr(acc_name, lr_entries):
 # ==========================================================================
 # Territorio venezolano en las áreas TDWG de la WCVP (VEN + VNA): ver scripts/territorio.py
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from territorio import AREAS_VENEZUELA  # noqa: E402
+from territorio import AREAS_VENEZUELA, TECHO_ALTITUD_M  # noqa: E402
 from autores import COINCIDE, ORDEN, comparar  # noqa: E402  (regla 8: homónimos)
 import coordenadas_relleno  # noqa: E402  (centro del país o de un estado: no es un punto GPS)
 import calidad_gbif  # noqa: E402  (regla única de calidad de GBIF: conflicto de estado, cultivo, incertidumbre, altitud)
 import griis_venezuela  # noqa: E402  (GRIIS Venezuela: exóticas e invasoras, fuente aparte; regla 5)
+import leer_gbif  # noqa: E402  (lectura única de la descarga de GBIF: TSV sin comillas)
 import nombres_cuestionados  # noqa: E402  (nombres que el Catálogo excluye o da como dudosos)
 
 
@@ -804,7 +813,7 @@ class WCVPBackbone:
                     break
 
         if not hit_name and pool:
-            close = difflib.get_close_matches(key, list(pool), n=5, cutoff=0.88)
+            close = difflib.get_close_matches(key, sorted(pool), n=5, cutoff=0.88)   # orden fijo (auditoría G1)
             if close:
                 best_close = None
                 best_rank = (9, 9, 9)
@@ -829,7 +838,7 @@ class WCVPBackbone:
                     method = "Ortográfico (similitud)"
 
         if not hit_name and fam_up and fam_up in self.genera_by_family:
-            gen_pool = list(self.genera_by_family[fam_up])
+            gen_pool = sorted(self.genera_by_family[fam_up])   # orden fijo (auditoría G1)
             close_gens = difflib.get_close_matches(gen, gen_pool, n=3, cutoff=0.85)
             for cg in close_gens:
                 cand_nm = f"{cg} {ep}"
@@ -1119,7 +1128,7 @@ def _aplicar_correccion(rec, c):
     return True
 
 
-TECHO_ALTITUD_M = 5000      # techo único de Venezuela (Pico Bolívar ≈ 4.978 m)
+# TECHO_ALTITUD_M: techo único de Venezuela (Pico Bolívar ≈ 4.978 m), de territorio.py
 
 
 def _validar_fila_excel(rec, row, corr, fila):
@@ -1868,8 +1877,8 @@ def enriquecer_estados_por_gps(validas_por_acc_id, backbone, overrides):
                     first_line = sample.splitlines()[0] if sample else ""
                     delim = "\t" if first_line.count("\t") >= first_line.count(",") else ","
                 with zf.open(member) as fh:
-                    reader = csv.DictReader(io.TextIOWrapper(fh, encoding="utf-8", errors="replace"), delimiter=delim)
-                    for row in reader:
+                    # leer_gbif: TSV sin comillas, sin ausencias ni fósiles (auditoría E2)
+                    for row in leer_gbif.filas(io.TextIOWrapper(fh, encoding="utf-8", errors="replace", newline=""), delim):
                         resumen["gbif_filas"] += 1
                         cc = (row.get("countryCode") or "").strip().upper()
                         if cc and cc != "VE":

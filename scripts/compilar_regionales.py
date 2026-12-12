@@ -21,8 +21,10 @@ CSV_DIR = REG_DIR / "csv"
 CATALOGO_CSV = REG_DIR / "catalogo_obras.csv"
 FLORA_JSON = ROOT / "docs" / "data" / "flora.json"
 ZONAS_GEOJSON = ROOT / "docs" / "data" / "zonas_regionales.geojson"
-OUT_INDEX = ROOT / "docs" / "data" / "regionales_index.json"
-OUT_DIR = ROOT / "docs" / "data" / "regionales"
+# Listas compiladas de las obras regionales: paso intermedio del pipeline, fuera de docs/ (la web
+# no las usa y no se publican; decisión del autor, 2026-12-12).
+OUT_DIR = ROOT / "data-fuentes" / "regionales" / "compilado"
+OUT_INDEX = OUT_DIR / "regionales_index.json"
 
 
 def norm_states(raw_val):

@@ -10,7 +10,7 @@ usando únicamente evidencia verificable (sin asignaciones artificiales solo por
   2. Evidencia bibliográfica — Libro Rojo de los Ecosistemas Terrestres (2010):
      extracción capítulo por capítulo de especies citadas en `libro_rojo_ecosistemas_terrestre.pdf`,
      validadas contra nombres aceptados y sinónimos de `flora.json`.
-  3. Evidencia bibliográfica — Catálogos regionales especializados (`docs/data/regionales/*.json`):
+  3. Evidencia bibliográfica — Catálogos regionales especializados (`data-fuentes/regionales/compilado/*.json`):
      inventarios cuya formación vegetal está explícitamente definida.
 
 Genera:
@@ -33,6 +33,7 @@ from shapely.strtree import STRtree
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from flora_hash import sellar  # noqa: E402
 import coordenadas_relleno  # noqa: E402  (centro del país o de un estado: no es un punto GPS)
+import leer_gbif  # noqa: E402  (lectura única de GBIF)
 import calidad_gbif  # noqa: E402  (regla única de calidad de GBIF: conflicto de estado, cultivo, incertidumbre, altitud)
 
 csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
@@ -42,7 +43,9 @@ DATA_FUENTES = ROOT / "data-fuentes"
 DOCS_DATA = ROOT / "docs" / "data"
 ECO_GEOJSON = DOCS_DATA / "Altura_ecosistemas_estados_web.geojson"
 FLORA_JSON = DOCS_DATA / "flora.json"
-REGIONALES_DIR = DOCS_DATA / "regionales"
+# Listas compiladas de las obras regionales: paso intermedio del pipeline, fuera de docs/ (la web
+# no las usa y no se publican; decisión del autor, 2026-12-12).
+REGIONALES_DIR = ROOT / "data-fuentes" / "regionales" / "compilado"
 OUT_JSON = DOCS_DATA / "ecosistemas_flora.json"
 PDF_ECO = DATA_FUENTES / "libro_rojo_ecosistemas_terrestre.pdf"
 GBIF_ZIP = DATA_FUENTES / "gbif_venezuela.zip"
@@ -273,7 +276,7 @@ def collect_occurrence_points(by_norm):
                     first_line = sample.splitlines()[0] if sample else ""
                     delim = "\t" if first_line.count("\t") >= first_line.count(",") else ","
                 with zf.open(member) as fh:
-                    reader = csv.DictReader(io.TextIOWrapper(fh, encoding="utf-8", errors="replace"), delimiter=delim)
+                    reader = leer_gbif.filas(io.TextIOWrapper(fh, encoding="utf-8", errors="replace", newline=""), delim)
                     for row in reader:
                         stats["gbif_rows"] += 1
                         cc = (row.get("countryCode") or "").strip().upper()

@@ -114,6 +114,8 @@ import unicodedata
 import zipfile
 
 import coordenadas_relleno
+import leer_gbif
+from territorio import TECHO_ALTITUD_M
 
 DISTANCIA_CONFLICTO_KM = 10.0   # tolerancia de frontera y de coordenadas redondeadas (0,1° ≈ 11 km)
 MAX_INCERTIDUMBRE_M = 20000.0   # la de Herbario · GBIF (procesar_gbif.py); antes 15 km en build_web_data y procesar_ecosistemas
@@ -383,8 +385,7 @@ def _evaluar(ruta_zip, interno, ref, decisiones, decisiones_nicho):
     with zipfile.ZipFile(ruta_zip) as zf:
         nombre = interno or next(n for n in zf.namelist() if n.lower().endswith((".csv", ".txt", ".tsv")))
         with zf.open(nombre) as raw:
-            lector = csv.DictReader(io.TextIOWrapper(raw, encoding="utf-8", errors="ignore", newline=""),
-                                    delimiter="\t", quoting=csv.QUOTE_NONE)
+            lector = leer_gbif.lector(io.TextIOWrapper(raw, encoding="utf-8", errors="ignore", newline=""), "\t")
             for row in lector:
                 gid = (row.get("gbifID") or "").strip()
                 lat, lon = _float(row.get("decimalLatitude")), _float(row.get("decimalLongitude"))
@@ -419,7 +420,7 @@ def _evaluar(ruta_zip, interno, ref, decisiones, decisiones_nicho):
                         g["localidades"][(row.get("locality") or "(vacía)").strip()[:120]] += 1
                         g["loc_norm"][loc_n] += 1
                         e = _float(row.get("elevation"))
-                        if e is not None and 0.0 <= e <= 5050.0:
+                        if e is not None and 0.0 <= e <= TECHO_ALTITUD_M:
                             g["elevs"].append(e)
                         if len(g["gbif"]) < 5:
                             g["gbif"].append(gid)
@@ -431,7 +432,7 @@ def _evaluar(ruta_zip, interno, ref, decisiones, decisiones_nicho):
                     motivos.append("incertidumbre")
                 u = franja(lat, lon)
                 elev = _float(row.get("elevation"))
-                if elev is not None and 0.0 <= elev <= 5050.0 and u is not None \
+                if elev is not None and 0.0 <= elev <= TECHO_ALTITUD_M and u is not None \
                         and abs(round(elev) - 0.5 * (u[1] + u[2])) > MAX_DIF_ALTITUD_DEM_M:
                     motivos.append("altitud_discordante")
                 if motivos:

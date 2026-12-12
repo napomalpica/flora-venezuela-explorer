@@ -16,6 +16,10 @@ lista_roja_2020.py y notas_endemismo.py.
 from __future__ import annotations
 
 AREAS_VENEZUELA = frozenset({"VEN", "VNA"})
+# Techo de altitud de Venezuela (Pico Bolívar ≈ 4.978 m): ninguna altitud de una fuente puede
+# superarlo. Única definición para el Excel del Catálogo, GBIF y las fichas (auditoría E1, 2026-12-12:
+# las fichas aceptaban hasta 5.100 m y publicaban 5.060 m en dos especies de tierras bajas y medias).
+TECHO_ALTITUD_M = 5000
 FLAG_DUDOSA = 2          # wcvp.json: 1 = extinto en el área, 2 = localidad dudosa
 
 # Áreas TDWG vecinas de Venezuela (auditar_respaldo_especies.py): frontera terrestre (CLM, BZN,

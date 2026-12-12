@@ -534,6 +534,12 @@ function altitudeBySource(F, E, obras, P = []) {
     rows.push([`Sin altitud en el ${refName("catalogo")}: respaldo para «Potencial» tomado de ${de}`, a0, a1]);
   }
   if (fs.gbif && (fs.gbif.alt_min != null || fs.gbif.alt_max != null)) rows.push(["Especímenes GBIF (elevación declarada)", fs.gbif.alt_min, fs.gbif.alt_max]);
+  // Ejemplares de GBIF sin altitud en la etiqueta: franja de 200 m del modelo de elevación en su coordenada
+  // (procesar_gbif.py; auditoría D1, 2026-12-12)
+  if (fs.gbif?.alt_dem) {
+    const [a0, a1, n] = fs.gbif.alt_dem;
+    rows.push([`Especímenes GBIF sin altitud en la etiqueta (${fmt(n)}): franja de 200 m del modelo SRTM (${refIn("srtm")}) en su coordenada`, a0, a1]);
+  }
   if (fs.pterido && (fs.pterido.alt_min != null || fs.pterido.alt_max != null)) rows.push(["Especímenes PteridoPortal (elevación declarada)", fs.pterido.alt_min, fs.pterido.alt_max]);
   for (const r of F.regionales || []) if (r.alt_min != null || r.alt_max != null) rows.push([`Obra regional: ${obraCite(obras, r.id)}`, r.alt_min, r.alt_max]);
   for (const r of P) if (r.alt) rows.push([`Protólogo o literatura taxonómica: ${r.cita}${r.p ? `, p. ${r.p}` : ""}`, r.alt[0], r.alt[1]]);

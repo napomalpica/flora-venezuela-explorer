@@ -56,7 +56,7 @@ CUR = ROOT / "data-curacion"
 SALIDA = CUR / "grafias_obras_regionales.csv"
 EQUIV = CUR / "familias_equivalentes.csv"
 TRANS = CUR / "transcripciones"
-MAX_LETRAS = 2
+MAX_LETRAS = bwd.MAX_LETRAS_GRAFIA   # única definición en build_web_data.py
 COLS = ["id_obra", "nombre_impreso", "familia_obra", "fuente_familia", "nombre_powo", "familia_wcvp",
         "letras", "estado", "decision", "nota"]
 
@@ -130,7 +130,7 @@ def candidatos(gen: str, ep: str, idx: dict) -> list[tuple[str, int, set]]:
             # epíteto con 2 letras de diferencia: solo si tiene >= 7 letras (como
             # build_web_data.es_variante_ortografica_segura): «Calliandra saeri» no es «C. seleri»
             de = bwd.levenshtein_dist(ep.replace("-", ""), e.replace("-", ""))
-            if de == 2 and min(len(ep), len(e)) < 7:
+            if de == MAX_LETRAS and min(len(ep), len(e)) < bwd.MIN_LETRAS_EPITETO_2:
                 continue
             if 0 < d <= MAX_LETRAS:
                 out.append((f"{g} {e}", d, fams))

@@ -54,7 +54,7 @@ def find_wcvp(custom_path=None):
 
     # 1) Buscar rutas explícitas en build_web_data.py si existe
     build_script = ROOT / "scripts" / "build_web_data.py"
-    search_roots = [DATA_DIR, ROOT, ROOT.parent]
+    search_roots = [DATA_DIR, ROOT]   # nunca la carpeta superior (auditoría G1)
 
     def match_wcvp_file(path_obj):
         low = path_obj.name.lower()
@@ -94,7 +94,7 @@ def find_wcvp(custom_path=None):
             hint = "\nReferencias a WCVP encontradas en build_web_data.py:\n  " + "\n  ".join(hits[:5])
 
     raise FileNotFoundError(
-        f"No se encontró wcvp_names (.csv/.txt/.zip) en {DATA_DIR} ni en {ROOT.parent}.{hint}\n"
+        f"No se encontró wcvp_names (.csv/.txt/.zip) en {DATA_DIR} ni en {ROOT}.{hint}\n"
         f"Puedes pasar la ruta exacta con: --wcvp \"RUTA_AL_ARCHIVO\""
     )
 

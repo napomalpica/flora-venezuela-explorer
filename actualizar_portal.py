@@ -11,6 +11,7 @@ Uso desde la raíz del proyecto:
 Cuál usar en cada caso y cómo comprobar el resultado: guias/02_actualizar_los_datos.md
 """
 
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -59,7 +60,9 @@ def run_step(script_name: str):
         print(f"[AVISO] No se encontró {path}, se omite.")
         return
     print(f"\n>>> Ejecutando {script_name}...")
-    res = subprocess.run([sys.executable, str(path)], cwd=str(ROOT))
+    # PYTHONUTF8: los scripts escriben «→», «≥»… y en Windows, con la salida redirigida a un archivo,
+    # la consola cp1252 los rechaza y detiene el paso
+    res = subprocess.run([sys.executable, str(path)], cwd=str(ROOT), env={**os.environ, "PYTHONUTF8": "1"})
     if res.returncode != 0:
         print(f"\n[ERROR] Falló {script_name} (código {res.returncode}). Proceso detenido.")
         sys.exit(res.returncode)

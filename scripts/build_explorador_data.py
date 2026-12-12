@@ -143,7 +143,9 @@ def load_json(p: Path):
         return json.load(f)
 
 
-CON_IDS_DE_ESPECIE = {"evidencia.json", "conservacion.json", "protologos.json", "wcvp.json", "catalogo_nombres.json", "areas_gps.json"}
+# celdas.json no guarda ids de especie, pero su «gps_celda» va en paralelo, posición a posición, a
+# ocurrencias_gps.json: lleva el mismo sello para delatar que uno se regeneró sin el otro (auditoría C1).
+CON_IDS_DE_ESPECIE = {"evidencia.json", "conservacion.json", "protologos.json", "wcvp.json", "catalogo_nombres.json", "areas_gps.json", "celdas.json"}
 
 
 def dump_json(obj, p: Path) -> None:
@@ -1101,7 +1103,7 @@ def build_obras(states_full):
         oid = (ft.get("properties") or {}).get("id_obra")
         if oid and ft.get("geometry"):
             geom_by_obra.setdefault(oid, []).append(fix(ft["geometry"]))
-    idx = load_json(DATA / "regionales_index.json")
+    idx = load_json(ROOT / "data-fuentes" / "regionales" / "compilado" / "regionales_index.json")
     obras = idx.get("obras") or []
     comp = {}
     p = CUR / "obras_complemento.csv"
@@ -1159,6 +1161,11 @@ def build_obras(states_full):
             incompletos.append(f"{o['id_obra']} ({' '.join(faltan)})")
     if incompletos:
         log("   polígonos que no cubren estados declarados: " + "; ".join(incompletos))
+    # El comienzo del resumen de cada obra (copiado de su PDF) no se publica: la web no lo muestra y es
+    # texto de la obra (decisión del autor, 2026-12-12: se cita la obra, no se reproduce).
+    for o in obras:
+        o.pop("resumen_obra", None)
+        o.pop("resumen_origen", None)
     dump_json({"total_obras": len(obras), "obras": obras}, OUT / "obras.json")
     log(f"   campos completados desde obras_complemento.csv: {n}")
 

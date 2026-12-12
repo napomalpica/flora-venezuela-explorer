@@ -269,7 +269,6 @@ export const PATHS = {
   fichas: PORTAL + "fichas_detalle.json",
   gps: PORTAL + "ocurrencias_gps.json",
   ecoFlora: PORTAL + "ecosistemas_flora.json",
-  regIndex: PORTAL + "regionales_index.json",
   estados: "data/estados.geojson",
   evidencia: "data/evidencia.json",
   areasGps: "data/areas_gps.json",

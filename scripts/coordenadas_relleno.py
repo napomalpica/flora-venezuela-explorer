@@ -36,6 +36,8 @@ import re
 import unicodedata
 import zipfile
 
+import leer_gbif  # lectura única de GBIF (TSV sin comillas)
+
 MIN_REGISTROS = 100     # decisión del autor (2026-12-03)
 MIN_FRACCION = 0.80     # decisión del autor (2026-12-03)
 DECIMALES_CLAVE = 4     # misma coordenada = iguales a 4 decimales (~11 m)
@@ -128,8 +130,7 @@ def _detectar(ruta_zip, interno):
     with zipfile.ZipFile(ruta_zip) as zf:
         nombre = interno or next(n for n in zf.namelist() if n.lower().endswith((".csv", ".txt", ".tsv")))
         with zf.open(nombre) as raw:
-            lector = csv.DictReader(io.TextIOWrapper(raw, encoding="utf-8", errors="ignore", newline=""),
-                                    delimiter="\t", quoting=csv.QUOTE_NONE)
+            lector = leer_gbif.lector(io.TextIOWrapper(raw, encoding="utf-8", errors="ignore", newline=""), "\t")
             for row in lector:
                 try:
                     k = clave(float(row.get("decimalLatitude")), float(row.get("decimalLongitude")))

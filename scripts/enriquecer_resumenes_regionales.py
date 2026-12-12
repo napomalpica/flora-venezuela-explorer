@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from indexar_pdfs_regionales import obra_files, REG  # única definición de los PDF de cada obra
 
 ROOT = Path(__file__).resolve().parent.parent
-REG_INDEX = ROOT / "docs" / "data" / "regionales_index.json"
+REG_INDEX = ROOT / "data-fuentes" / "regionales" / "compilado" / "regionales_index.json"
 PDF_DIRS = [
     ROOT / "data-fuentes" / "regionales" / "pdfs",
     ROOT / "data-fuentes" / "regionales" / "pdfs_flora_venezuela",

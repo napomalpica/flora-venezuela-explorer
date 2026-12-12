@@ -42,6 +42,10 @@ from pathlib import Path
 
 import pymupdf
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from territorio import TECHO_ALTITUD_M  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 PDF = (ROOT / "data-fuentes" / "biblioteca_referencia" / "literatura_cientifica_ve"
        / "Larez_Rivas_2025_Monagas_Material_Suplementario.pdf")
@@ -164,6 +168,12 @@ def main():
         notas = [f"{CITA}, p. MS{r['pagina']}"]
         if r["limite_su"] and not r["municipios"]:
             notas.append("la obra solo cita ejemplares «entre Acosta (Monagas) y Montes (Sucre)», en el límite con Sucre")
+        # Una altitud imposible en Venezuela es una errata de la obra: no se corrige sola (regla del
+        # proyecto); la fila queda sin altitud y la nota lo dice (p. ej. Lygodium volubile, «6150 m snm», p. MS8)
+        if r["alt_max"] is not None and r["alt_max"] > TECHO_ALTITUD_M:
+            notas.append(f"la obra imprime {r['alt_min']}-{r['alt_max']} m snm, imposible en Venezuela "
+                         f"(máximo {TECHO_ALTITUD_M} m): errata de la obra, no se usa")
+            r["alt_min"] = r["alt_max"] = None
         sin_alt += r["alt_min"] is None
         filas.append({
             "nombre_original": r["cabecera"], "estados": "MO",

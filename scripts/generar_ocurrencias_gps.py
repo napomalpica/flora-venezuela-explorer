@@ -20,6 +20,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from flora_hash import sellar  # noqa: E402  (sello de coherencia de ids)
 import coordenadas_relleno  # noqa: E402  (centro del país o de un estado: no es un punto GPS)
+import leer_gbif  # noqa: E402  (lectura única de GBIF)
 import calidad_gbif  # noqa: E402  (regla única de calidad de GBIF: conflicto de estado, cultivo, incertidumbre, altitud)
 
 csv.field_size_limit(min(sys.maxsize, 2147483647))
@@ -139,13 +140,8 @@ def discover_dwc_sources():
                 seen.add(rp)
                 candidates.append(p)
 
-    if ROOT.parent.exists():
-        for p in ROOT.parent.iterdir():
-            if p.is_file():
-                rp = p.resolve()
-                if rp not in seen:
-                    seen.add(rp)
-                    candidates.append(p)
+    # Solo dentro del repositorio: la carpeta superior puede tener archivos ajenos en otro ordenador
+    # (auditoría G1, 2026-12-12).
 
     gbif_sources = []
     pterido_sources = []
@@ -190,7 +186,7 @@ def parse_dwc_stream(text_stream, delimiter: str, src_code: str, exact_map, bino
                      calidad=None, correcciones=None, cultivadas=None):
     total_rows = 0
     matched_rows = 0
-    reader = csv.DictReader(text_stream, delimiter=delimiter)
+    reader = leer_gbif.filas(text_stream, delimiter)   # TSV de GBIF sin comillas; sin ausencias ni fósiles
 
     for row in reader:
         total_rows += 1
