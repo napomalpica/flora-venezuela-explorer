@@ -486,25 +486,33 @@ function notaFuera(sp, P) {
   return `<br><span class="note">${sp.bio === 0 ? "Endémica de Venezuela según POWO/WCVP, que manda en este proyecto; pero, según" : "Según"} la bibliografía, también existe fuera del país (${esc(paises)}): ${R.map((r) => `${esc(r.cita.replace(/\.\s*$/, ""))}${r.p ? `, p. ${esc(r.p)}` : ""}`).join("; ")}. Detalle en «Publicación original».</span>`;
 }
 
-// Nota de las correcciones automáticas de registros de GBIF (correcciones_gbif.json; textos en
-// config.js → CORRECCIONES_GBIF). Cada entrada es un grupo de ejemplares (misma coordenada, institución
-// y estado declarado) o un punto con la altitud fuera del rango de la especie.
+// Nota de las correcciones automáticas de registros de herbario de GBIF y PteridoPortal (correcciones_gbif.json;
+// textos en config.js → CORRECCIONES_GBIF). Cada entrada es un grupo de ejemplares (misma fuente, coordenada,
+// institución y estado declarado) o un punto con la altitud fuera del rango de la especie; dice su fuente.
 function correccionesBlock(L, meta) {
   if (!L.length) return "";
   const T = CORRECCIONES_GBIF.tipos;
   const est = (s) => (s ? esc(STATES[s] || s) : "el mar o fuera del país");
   const ej = (n) => `${fmt(n)} ejemplar${n === 1 ? "" : "es"}`;
   const coord = (e) => `${e.lat.toLocaleString("es")}, ${e.lon.toLocaleString("es")}`;
+  const fte = (e) => esc(CORRECCIONES_GBIF.fuentes[e.f || "G"] || e.f);
   const item = (e) => {
     const tipo = T[e.t] || { label: e.t, efecto: "" };
+    if (e.t === "coord_aprox") {
+      return `<li><strong>${esc(tipo.label)}.</strong> ${fte(e)}: ${ej(e.n)} con la altitud de la etiqueta a más de ${fmt(meta?.parametros?.max_dif_altitud_dem_m ?? 800)} m de todo el terreno alrededor de su coordenada. ${esc(tipo.efecto)}</li>`;
+    }
+    if (e.t === "alt_atipica") {
+      return `<li><strong>${esc(tipo.label)}.</strong> ${fte(e)}: ${ej(e.n)} con ${fmt(e.alt)} m en la etiqueta, a más de ${fmt(meta?.parametros?.nicho_salto_m ?? 1000)} m de las demás altitudes de la especie (${fmt(e.min)}–${fmt(e.max)} m, ${fmt(e.otros)} registros)${e.cat ? ` y fuera del rango del ${esc(refName("catalogo"))} (${fmt(e.cat[0])}–${fmt(e.cat[1])} m)` : ""}. ${esc(tipo.efecto)}</li>`;
+    }
     if (e.t === "nicho") {
-      return `<li><strong>${esc(tipo.label)}.</strong> ${ej(e.n)} en ${coord(e)}, a unos ${fmt(e.alt)} m según el modelo de elevación: más de ${fmt(meta?.parametros?.nicho_salto_m ?? 1000)} m fuera de los demás puntos de la especie (${fmt(e.min)}–${fmt(e.max)} m, ${fmt(e.puntos)} puntos)${e.cat ? ` y del rango del ${esc(refName("catalogo"))} (${fmt(e.cat[0])}–${fmt(e.cat[1])} m)` : ""}. ${esc(tipo.efecto)}</li>`;
+      return `<li><strong>${esc(tipo.label)}.</strong> ${fte(e)}: ${ej(e.n)} en ${coord(e)}, a unos ${fmt(e.alt)} m según el modelo de elevación: más de ${fmt(meta?.parametros?.nicho_salto_m ?? 1000)} m fuera de los demás puntos de la especie (${fmt(e.min)}–${fmt(e.max)} m, ${fmt(e.puntos)} puntos)${e.cat ? ` y del rango del ${esc(refName("catalogo"))} (${fmt(e.cat[0])}–${fmt(e.cat[1])} m)` : ""}. ${esc(tipo.efecto)}</li>`;
     }
     const pistas = (e.pistas || []).map((p) => CORRECCIONES_GBIF.pistas[p] || p);
-    return `<li><strong>${esc(tipo.label)}${e.origen === "autor" ? " (decisión del autor)" : ""}.</strong> ${ej(e.n)}${e.inst ? ` de ${esc(e.inst)}` : ""}: la etiqueta dice ${est(e.decl)} y la coordenada (${coord(e)}) cae en ${est(e.coord)}${e.lugar ? `; la localidad es ${esc(e.lugar)}` : ""}. ${esc(tipo.efecto)}${pistas.length ? ` <span class="muted">Pistas: ${esc(pistas.join("; "))}.</span>` : ""}</li>`;
+    return `<li><strong>${esc(tipo.label)}${e.origen === "autor" ? " (decisión del autor)" : ""}.</strong> ${fte(e)}: ${ej(e.n)}${e.inst ? ` de ${esc(e.inst)}` : ""}: la etiqueta dice ${est(e.decl)} y la coordenada (${coord(e)}) cae en ${est(e.coord)}${e.lugar ? `; la localidad es ${esc(e.lugar)}` : ""}. ${esc(tipo.efecto)}${pistas.length ? ` <span class="muted">Pistas: ${esc(pistas.join("; "))}.</span>` : ""}</li>`;
   };
   const n = L.reduce((s, e) => s + e.n, 0);
-  return `<div class="note correcciones-gbif"><p><strong>Datos de GBIF corregidos.</strong> ${ej(n)} de esta especie tenían la coordenada en desacuerdo con el estado de su etiqueta o con la altitud del resto de la especie, y se corrigieron automáticamente con reglas fijas (<a href="#/fuentes">Fuentes y método</a>).</p>
+  const fts = [...new Set(L.map((e) => CORRECCIONES_GBIF.fuentes[e.f || "G"] || e.f))];
+  return `<div class="note correcciones-gbif"><p><strong>Datos de herbario corregidos.</strong> ${ej(n)} de esta especie (${esc(fts.join(" y "))}) tenían la coordenada en desacuerdo con el estado o la altitud de su etiqueta, o una altitud atípica para la especie, y se corrigieron automáticamente con reglas fijas (<a href="#/fuentes">Fuentes y método</a>).</p>
     <details><summary>Ver las correcciones (${fmt(L.length)})</summary><ul class="small">${L.map(item).join("")}</ul></details></div>`;
 }
 
@@ -672,11 +680,12 @@ async function drawMap(sp, matrix) {
       for (const [, lat, lon, src, n] of await getGpsPointsOf(sp.id)) feats.push({ type: "Feature", properties: { src, n }, geometry: { type: "Point", coordinates: [lon, lat] } });
       // Ejemplares cultivados de GBIF («Cultivada (herbario)»): se ven, con su color, pero no son presencia
       const cult = await getCultivadasOf(sp.id);
-      for (const [, lat, lon, n] of cult) feats.push({ type: "Feature", properties: { src: "C", n }, geometry: { type: "Point", coordinates: [lon, lat] } });
+      for (const [, lat, lon, n, f] of cult) feats.push({ type: "Feature", properties: { src: "C" + (f || "G"), n }, geometry: { type: "Point", coordinates: [lon, lat] } });
       if (!miniMap) return;
       const colCult = EVIDENCE_BY_KEY.hgc?.color || "#b08d57";
       miniMap.addSource("pts", { type: "geojson", data: { type: "FeatureCollection", features: feats } });
-      miniMap.addLayer({ id: "pts", type: "circle", source: "pts", paint: { "circle-radius": 3.5, "circle-color": ["match", ["get", "src"], "P", "#138a72", "C", colCult, "#e8590c"], "circle-stroke-color": "#fff", "circle-stroke-width": 1 } });
+      const colCultP = EVIDENCE_BY_KEY.hpc?.color || "#c9a36b";
+      miniMap.addLayer({ id: "pts", type: "circle", source: "pts", paint: { "circle-radius": 3.5, "circle-color": ["match", ["get", "src"], "P", "#138a72", "CG", colCult, "CP", colCultP, "#e8590c"], "circle-stroke-color": "#fff", "circle-stroke-width": 1 } });
       const lg = document.getElementById("gps-legend");
       const nGps = feats.length - cult.length;
       if (lg) lg.innerHTML = (nGps ? `<span class="dot" style="background:#e8590c"></span> GBIF · <span class="dot" style="background:#138a72"></span> PteridoPortal — ${fmt(nGps)} coordenadas únicas` : "Sin coordenadas georreferenciadas.")

@@ -16,7 +16,7 @@ Information on the Venezuelan flora is scattered across a printed national catal
 
 This project:
 
-1. **Compiles** those sources into a single list of accepted vascular plant species (19,442 species and 4,615 synonyms in the current build; `docs/data/flora.json → meta.total`, `meta.total_synonyms`).
+1. **Compiles** those sources into a single list of accepted vascular plant species (19,494 species and 4,626 synonyms in the current build; `docs/data/flora.json → meta.total`, `meta.total_synonyms`).
 2. **Reconciles scientific names** against the World Checklist of Vascular Plants (WCVP / POWO, Royal Botanic Gardens, Kew), so that a species recorded under different names in different sources is treated as one taxon.
 3. **Intersects records spatially** with states, protected areas, river basins, vegetation formations, landscape units and elevation.
 4. **Publishes the result** as a map-based website for botanists, students and the general public, where the origin of every figure is shown.
@@ -38,7 +38,7 @@ This project:
 | Hokche, Berry & Huber (eds.) 2008, *Nuevo catálogo de la flora vascular de Venezuela* | National checklist: distribution by state, elevation, endemism. Transcribed manually by the author (2015–2020) and checked row by row against the printed PDF. |
 | WCVP / POWO (Govaerts et al. 2021; Govaerts 2026) | Taxonomic backbone, native/introduced status, world distribution, authorship. |
 | GBIF occurrence download ([10.15468/dl.ap459n](https://doi.org/10.15468/dl.ap459n)) | Herbarium specimens of Venezuela (312,247 rows; 215,500 georeferenced records of accepted species pass the quality rules and become GPS points). |
-| PteridoPortal (Rothfels et al. 2025) | Fern and lycophyte specimens (46,925 rows; 20,634 georeferenced records of accepted species). |
+| PteridoPortal (Rothfels et al. 2025) | Fern and lycophyte specimens (46,925 rows; 18,790 georeferenced records of accepted species after the quality rule). |
 | Huérfano, Fedón & Mostacero (eds.) 2020, *Libro rojo de la flora venezolana*, 2nd ed. | National threat categories and endemism marks (primary conservation source; 6,120 entries verified against the book). |
 | Llamozas et al. 2003, *Libro rojo de la flora venezolana* | Previous threat categories (2003 → 2020 history). |
 | IUCN Red List (version 2026-1) | Global threat categories. |
@@ -58,7 +58,7 @@ Full references, in the citation style of *Acta Botanica Venezuelica* and *Ernst
 |---|---|
 | National catalogue | The state appears in the distribution published by Hokche et al. (2008). |
 | GPS · GBIF / GPS · PteridoPortal | Georeferenced records fall inside the area (point-in-polygon). Filler coordinates (country or state centroids assigned to specimens without a precise locality) are excluded ([`scripts/coordenadas_relleno.py`](scripts/coordenadas_relleno.py)), and so are cultivated specimens, uncertainty > 20 km, label elevation > 800 m off the DEM, coordinates ≥ 10 km away from the state the record itself declares unless independent clues (Catálogo, the species' other specimens, label elevation, twin localities, typing errors) show the coordinate is right, and points whose elevation lies > 1,000 m beyond every other point of the species ([`scripts/calidad_gbif.py`](scripts/calidad_gbif.py), [`data-curacion/conflictos_estado_gbif.csv`](data-curacion/conflictos_estado_gbif.csv), [`data-curacion/altitud_fuera_de_nicho_gbif.csv`](data-curacion/altitud_fuera_de_nicho_gbif.csv)). Each correction is noted on the species page. |
-| Herbarium GBIF / Herbarium Pterido | State of the specimen, from its coordinate (GBIF, after an uncertainty filter) or from its label (PteridoPortal). |
+| Herbarium GBIF / Herbarium Pterido | State of the specimen, from its coordinate (GBIF, after an uncertainty filter) or from its label (PteridoPortal; if the coordinate contradicts the label, the same quality rule as GBIF decides). |
 | Regional literature | The species is listed in a floristic work whose study area overlaps the zone. |
 | Protologues and revisions | State of the type locality or of the material examined, read in the original publication, with page. |
 | Ecosystem Red Book | The species is named in the description of the vegetation formation. |
@@ -73,11 +73,11 @@ Every species carries a support level for its presence in Venezuela ([`scripts/a
 
 | Level | Meaning | Species |
 |---|---|---|
-| 1 | Recognised for Venezuela by POWO/WCVP | 16,963 |
-| 2 | Documented in Venezuela by a Venezuelan publication and/or by herbarium material (≥ 2 specimens, ≥ 1 valid coordinate, native in a neighbouring country), but not by POWO | 1,332 |
-| 3 | Herbarium record not corroborated by any other source | 1,021 |
+| 1 | Recognised for Venezuela by POWO/WCVP | 16,964 |
+| 2 | Documented in Venezuela by a Venezuelan publication and/or by herbarium material (≥ 2 specimens, ≥ 1 valid coordinate, native in a neighbouring country), but not by POWO | 1,356 |
+| 3 | Herbarium record not corroborated by any other source | 1,045 |
 | 4 | Outside its known range (not native to the Neotropics according to WCVP); kept as a control | 0 |
-| 5 | Questioned by the literature: a revision or the national catalogue says the name is misapplied in Venezuela or excludes the species, and no later work documents it | 126 |
+| 5 | Questioned by the literature: a revision or the national catalogue says the name is misapplied in Venezuela or excludes the species, and no later work documents it | 129 |
 
 All levels are included in totals; levels 3, 4 and 5 carry a warning on the species page.
 
@@ -101,7 +101,7 @@ All levels are included in totals; levels 3, 4 and 5 carry a warning on the spec
 
 | Section | What it does |
 |---|---|
-| **Map** | Layers for species richness by state, GPS occurrences (167,970 points, 14,487 species), vegetation formations, landscape units, relief, protected areas, river basins and study areas of regional works. **Area analysis** for a state, formation, landscape unit, protected area, basin, elevation band, or a user-drawn or uploaded zone (KML, KMZ, GeoJSON, GPX, Shapefile), with optional elevation and formation filters. The report lists species with their evidence and generates a data-only description of landscape, vegetation and flora. |
+| **Map** | Layers for species richness by state, GPS occurrences (172,602 points, 14,630 species), vegetation formations, landscape units, relief, protected areas, river basins and study areas of regional works. **Area analysis** for a state, formation, landscape unit, protected area, basin, elevation band, or a user-drawn or uploaded zone (KML, KMZ, GeoJSON, GPX, Shapefile), with optional elevation and formation filters. The report lists species with their evidence and generates a data-only description of landscape, vegetation and flora. |
 | **Species** | Search and filter by name, synonym, genus, family, evidence source and support level; CSV export. |
 | **Taxon page** | Nomenclature (WCVP author and catalogue author shown separately), conservation status (national and IUCN), distribution by state broken down by source, world distribution from WCVP, published morphological description when available from GBIF (with work and licence), and the works that cite the species. Permanent link `#/taxon/powo:<id>` and a ready-made citation. |
 | **Families** | Browse the flora by family. |

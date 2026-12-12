@@ -376,26 +376,33 @@ def match_species_from_row(row, exact_map, bino_map):
     return None
 
 
-def scan_dwc_stream(text_stream, delimiter: str, exact_map, bino_map, target_dict, calidad=None, relleno=None):
-    reader = leer_gbif.filas(text_stream, delimiter)   # TSV de GBIF sin comillas; sin ausencias ni fósiles
+def scan_dwc_stream(text_stream, delimiter: str, exact_map, bino_map, target_dict, calidad=None, relleno=None,
+                    filas=None, por_etiqueta=False):
+    """por_etiqueta (PteridoPortal): el estado es el de la etiqueta salvo que la regla de calidad lo cambie
+    (Calidad.estado_etiqueta), como en procesar_pteridoportal.py → «hp»."""
+    # TSV de GBIF sin comillas, o las filas ya normalizadas de PteridoPortal; sin ausencias ni fósiles
+    reader = filas if filas is not None else leer_gbif.filas(text_stream, delimiter)
     for row in reader:
         sp_id = match_species_from_row(row, exact_map, bino_map)
         if sp_id is None:
             continue
-        # Regla única de calidad de GBIF (calidad_gbif.py): un registro cultivado, con la altitud
-        # incompatible con el DEM, fuera del nicho altitudinal de la especie o en conflicto de estado
-        # no da altitud; el estado declarado no cuenta si es cultivado, si la altitud es incompatible
-        # o si su coordenada está en conflicto sin decidir a favor del estado declarado.
+        # Regla única de calidad (calidad_gbif.py): la altitud de la etiqueta vale salvo cultivado, conflicto
+        # sin resolver o altitud atípica (altitud_etiqueta_valida); el estado declarado no cuenta si es
+        # cultivado o si la coordenada está en conflicto sin decidir a favor del estado declarado (una
+        # coordenada aproximada no quita el estado de la etiqueta: B+D, 2026-12-12).
         alt_ok, est_ok = True, True
         if calidad is not None:
             motivos = calidad.motivos(row)
             alt_ok = calidad.altitud_etiqueta_valida(row)
-            est_ok = not ({"cultivado", "altitud_discordante"} & set(motivos)) and (
+            est_ok = "cultivado" not in motivos and (
                 "conflicto_estado" not in motivos or calidad.decision(row) == "estado_declarado")
 
         entry = target_dict[sp_id]
         st_raw = row.get("stateProvince") or row.get("state") or ""
         sig = resolve_state(st_raw)
+        if por_etiqueta and calidad is not None:
+            sig = None if calidad_gbif.es_cultivado(row) else calidad.estado_etiqueta(row, sig)
+            est_ok = True
         if sig and est_ok:
             entry["states"].add(sig)
 
@@ -645,7 +652,11 @@ def main():
             relleno = coordenadas_relleno.detectar_coordenadas(fp, inner) if inner else None
             scan_dwc_source(fp, inner, exact_map, bino_map, gbif_meta, calidad, relleno)
         for fp, inner in pterido_sources:
-            scan_dwc_source(fp, inner, exact_map, bino_map, pter_meta)
+            # Misma regla de calidad y de relleno que GBIF, con los registros de PteridoPortal (2026-12-12)
+            calidad_p = calidad_gbif.cargar(fp, inner, fuente="pterido") if inner else None
+            relleno_p = coordenadas_relleno.detectar_coordenadas(fp, inner, fuente="pterido") if inner else None
+            scan_dwc_stream(None, ",", exact_map, bino_map, pter_meta, calidad_p, relleno_p,
+                            filas=leer_gbif.filas_pteridoportal(fp, inner), por_etiqueta=True)
         # Altitud de GBIF estimada con el modelo de elevación (procesar_gbif.py → gbif_herbario.csv,
         # alt_min_dem / alt_max_dem): se muestra aparte de la declarada en la etiqueta (auditoría D1).
         ruta_gh = ROOT / "data-fuentes" / "adicionales" / "gbif_herbario.csv"

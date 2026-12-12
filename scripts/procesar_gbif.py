@@ -331,7 +331,7 @@ def procesar_gbif():
                 # de ese estado, sin altitud (la coordenada es errónea); con «excluir» (no es una localidad
                 # venezolana, p. ej. Humaitá, Amazonas de Brasil, con la latitud sin signo) no cuenta.
                 motivos_calidad = calidad.motivos(row)
-                conflicto = "conflicto_estado" in motivos_calidad and "altitud_discordante" not in motivos_calidad
+                conflicto = "conflicto_estado" in motivos_calidad
                 if conflicto:
                     dec = calidad.decision(row) or "pendiente"
                     stats["conflicto_estado_" + dec] += 1
@@ -349,7 +349,14 @@ def procesar_gbif():
                 if fuera_nicho and ubic is not None:
                     stats["altitud_fuera_de_nicho"] += 1
                     ubic = (calidad.estado_herbario(row, ubic[0]) or "", None, None)
-                sin_coordenada = conflicto or fuera_nicho
+                # Coordenada aproximada (calidad_gbif.py, B+D 2026-12-12): la altitud de la etiqueta no cabe en
+                # el terreno del círculo de incertidumbre. La coordenada no se usa; el ejemplar cuenta en el
+                # estado que declara su etiqueta, con la altitud de la etiqueta.
+                coord_aprox = "altitud_discordante" in motivos_calidad and not conflicto
+                if coord_aprox and ubic is not None:
+                    stats["coordenada_aproximada"] += 1
+                    ubic = (calidad.estado_herbario(row, ubic[0]) or "", None, None)
+                sin_coordenada = conflicto or fuera_nicho or coord_aprox
 
                 if ubic is None:
                     stats["fuera_de_poligonos_ve"] += 1
@@ -374,16 +381,16 @@ def procesar_gbif():
                     estado_ok = coordenadas_relleno.estado_declarado(row) == sigla
                     if not estado_ok:
                         stats["relleno_sin_estado"] += 1
-                elif "altitud_discordante" in motivos_calidad:
-                    # altitud de la etiqueta a más de calidad_gbif.MAX_DIF_ALTITUD_DEM_M del DEM de la coordenada
-                    stats["descartadas_discordancia_dem"] += 1
-                    continue
-                elif sin_coordenada:
-                    pass  # sin altitud: la coordenada no es fiable (conflicto de estado o fuera del nicho)
-                elif elev_label is not None:
+                elif elev_label is not None and calidad.altitud_etiqueta_valida(row):
+                    # La altitud de la etiqueta es el dato del colector: vale aunque la coordenada no sea
+                    # fiable (B, 2026-12-12), salvo cultivado, conflicto sin resolver o altitud atípica
                     alt_min_usar = elev_label
                     alt_max_usar = elev_label
                     stats["altitud_etiqueta_validada"] += 1
+                elif elev_label is not None:
+                    stats["altitud_etiqueta_no_usada"] += 1
+                elif sin_coordenada:
+                    pass  # sin altitud de etiqueta y la coordenada no es fiable: el DEM no se usa
                 elif alt_unc_ok and prec_ok:
                     alt_min_usar = dem_min
                     alt_max_usar = dem_max
@@ -398,7 +405,7 @@ def procesar_gbif():
                     stats["descartadas_alta_incertidumbre"] += 1
                     continue
                 if not estado_ok and sin_coordenada:
-                    stats["ejemplar_sin_estado_por_" + ("conflicto" if conflicto else "nicho")] += 1
+                    stats["ejemplar_sin_estado_por_" + ("conflicto" if conflicto else "nicho" if fuera_nicho else "coordenada_aproximada")] += 1
 
                 key = (fuente, sp_name)
                 if key not in agregado:

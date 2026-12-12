@@ -1162,6 +1162,10 @@ def _cols_correccion(rec):
             "correccion_catalogo": rec.get("correccion_catalogo", "")}
 
 
+# Altitudes del Excel sin fuente que no se usan (filas «fuera del Catálogo»): [(nombre, mín, máx)]
+ALTITUD_SIN_FUENTE_EXCEL = []
+
+
 def leer_fuente_excel_principal(ruta_excel):
     """
     Separa el Excel en:
@@ -1257,6 +1261,12 @@ def leer_fuente_excel_principal(ruta_excel):
         problemas_excel += _validar_fila_excel(rec, row, corr, df.index[i] + 2)
 
         if fuera_cat:
+            # Fila «fuera del Catálogo» (capa del Libro Rojo 2020): el Excel no dice de dónde sale su altitud
+            # y el Libro Rojo no la da; sin fuente, no se usa (decisión del autor, 2026-12-12: Mikania
+            # johnstonii 0–1.000 m y Oxycarpha suaedifolia 0–100 m, las dos únicas con altitud).
+            if rec["alt_min"] is not None or rec["alt_max"] is not None:
+                ALTITUD_SIN_FUENTE_EXCEL.append((rec["nombre_original"], rec["alt_min"], rec["alt_max"]))
+            rec["alt_min"] = rec["alt_max"] = None
             registros_solo_lr.append(rec)
         else:
             registros_catalogo.append(rec)
@@ -1905,17 +1915,10 @@ def enriquecer_estados_por_gps(validas_por_acc_id, backbone, overrides):
             if not member:
                 continue
             print(f"  Leyendo coordenadas PteridoPortal: {os.path.basename(pzip)} -> {member}")
-            raw_bytes = zf.read(member)
-            try:
-                raw_bytes[:4096].decode("utf-8")
-                enc = "utf-8"
-            except UnicodeDecodeError:
-                enc = "cp1252"
-            text = raw_bytes.decode(enc, errors="replace")
-            first_line = text.splitlines()[0] if text else ""
-            delim = "\t" if first_line.count("\t") > first_line.count(",") else ","
-            reader = csv.DictReader(io.StringIO(text), delimiter=delim)
-            for row in reader:
+            # Misma regla de calidad y de relleno que GBIF, con los registros de PteridoPortal (2026-12-12)
+            relleno_p = coordenadas_relleno.detectar_coordenadas(pzip, member, fuente="pterido")
+            calidad_p = calidad_gbif.cargar(pzip, member, fuente="pterido")
+            for row in leer_gbif.filas_pteridoportal(pzip, member):
                 resumen["pterido_filas"] += 1
                 registrar_punto(
                     row.get("scientificName") or row.get("sciname") or "",
@@ -1927,6 +1930,9 @@ def enriquecer_estados_por_gps(validas_por_acc_id, backbone, overrides):
                     row.get("occurrenceStatus"),
                     "PteridoPortal (GPS)",
                     "pterido_pts",
+                    row,
+                    relleno_p,
+                    calidad_p,
                 )
 
     resumen["especies_con_gps"] = len(occ_por_acc_id)
@@ -2009,6 +2015,8 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
         raise SystemExit(f"Falta {ESTATUS_CATALOGO_CSV}: ejecute scripts/leer_catalogo_pdf.py --estatus.")
 
     registros_excel, registros_solo_lr = leer_fuente_excel_principal(ruta_excel)
+    if ALTITUD_SIN_FUENTE_EXCEL:
+        print(f"  Altitud del Excel sin fuente, no usada (filas fuera del Catálogo): {ALTITUD_SIN_FUENTE_EXCEL}")
     # el Excel base no tiene los pteridófitos: van aparte, como entradas del mismo Catálogo
     registros_excel += leer_catalogo_escaneo()
     registros_adicionales_curados, registros_gbif = leer_fuentes_adicionales()

@@ -350,8 +350,8 @@ await runCase("Mérida, solo páramo, 3.000–4.600 m (recorte por formación y 
   check(noPres.length > 0 && noPres.every((k) => !cfg.cuentaComoPresencia(k)), `ninguna clave dudosa, de auditoría, cultivada o inferida cuenta como presencia (${noPres.join(", ")})`);
   check(!cfg.cuentaComoPresencia("res") && !cfg.CHOR_DEFAULT_KEYS.includes("res"), "«Sin desglose» (res) no es presencia ni entra en la coropleta por defecto");
   const clase = (keys) => evm.presenceClass({ keys: new Set(keys) });
-  check(clase(["res"]) !== "area" && clase(["hgc"]) === "cultivada" && clase(["proC"]) === "cultivada" && clase(["catQ"]) === "dudoso",
-    `clase de presencia: res → ${clase(["res"])}, hgc → ${clase(["hgc"])}, proC → ${clase(["proC"])}, catQ → ${clase(["catQ"])}`);
+  check(clase(["res"]) !== "area" && clase(["hgc"]) === "cultivada" && clase(["hpc"]) === "cultivada" && clase(["proC"]) === "cultivada" && clase(["catQ"]) === "dudoso",
+    `clase de presencia: res → ${clase(["res"])}, hgc → ${clase(["hgc"])}, hpc → ${clase(["hpc"])}, proC → ${clase(["proC"])}, catQ → ${clase(["catQ"])}`);
   // «Con ubicación»: recálculo independiente sobre evidencia.json
   const exp = new Set();
   for (const [sid, e] of Object.entries(RAW)) {
@@ -359,7 +359,8 @@ await runCase("Mérida, solo páramo, 3.000–4.600 m (recorte por formación y 
   }
   const got = store.DB.locatedIds;
   check(eqSet(exp, got), `«Con ubicación»: ${got.size} = especies con alguna presencia firme en evidencia.json (${exp.size})`);
-  const soloCult = Object.entries(RAW).filter(([, e]) => (e.hgc || e.proC) && !Object.keys(e).some((k) => cfg.cuentaComoPresencia(k))).map(([s]) => Number(s));
+  const cultKeys = cfg.EVIDENCE.filter((d) => d.cultivated).map((d) => d.key);
+  const soloCult = Object.entries(RAW).filter(([, e]) => cultKeys.some((k) => e[k]) && !Object.keys(e).some((k) => cfg.cuentaComoPresencia(k))).map(([s]) => Number(s));
   check(soloCult.every((id) => !got.has(id)), `las ${soloCult.length} especies solo cultivadas no figuran «con ubicación»`);
   // Dos polígonos iguales: la superficie de la unión, no la suma
   const a = await ana.analyzeSelection({ items: [box(-71.3, 8.5, -71.0, 8.7)], recorte: {} });

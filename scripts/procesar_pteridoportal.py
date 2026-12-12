@@ -5,6 +5,16 @@ Lee `occurrences.csv` directamente desde el .zip descargado de PteridoPortal,
 detecta codificación (UTF-8 o Windows-1252), normaliza los 24 estados de Venezuela
 y cotas altitudinales (0–5000 m), y exporta:
   data-fuentes/adicionales/pteridoportal_venezuela.csv
+
+Regla de calidad (decisión del autor, 2026-12-12: la misma de GBIF, scripts/calidad_gbif.py, evaluada con
+los registros de PteridoPortal). El estado de un ejemplar es el de su etiqueta (stateProvince), como antes,
+salvo que tenga coordenada y esta caiga a >= 10 km del estado declarado: entonces decide el grupo con sus
+pistas («coordenada» -> el estado de la coordenada; «estado_declarado» -> el de la etiqueta; «excluir» -> el
+ejemplar no cuenta en nada; pendiente -> no cuenta en ningún estado, pero sigue siendo un ejemplar en
+Venezuela). Los ejemplares sin coordenada cuentan por su etiqueta, como hasta ahora. Los cultivados no dan
+estado ni altitud de la especie silvestre: sus estados van a la columna «estados_cultivados» (evidencia
+«Cultivada · herbario PteridoPortal», hpc). La altitud de la etiqueta no se usa si difiere del modelo de
+elevación, queda fuera del nicho de la especie o el conflicto no se resolvió a favor de la coordenada.
 """
 
 import argparse
@@ -12,9 +22,15 @@ import csv
 import io
 import re
 import unicodedata
+import sys
 import zipfile
 from collections import Counter
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import calidad_gbif  # noqa: E402  (regla única de calidad, también para PteridoPortal)
+import leer_gbif  # noqa: E402  (lectura única de PteridoPortal)
+from territorio import TECHO_ALTITUD_M  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data-fuentes"
@@ -104,7 +120,7 @@ def parse_elev(val):
         return None
     try:
         v = float(str(val).strip().replace(",", "."))
-        if 0 <= v <= 5000:
+        if 0 <= v <= TECHO_ALTITUD_M:
             return int(round(v))
     except ValueError:
         pass
@@ -112,30 +128,8 @@ def parse_elev(val):
 
 
 def extract_binomial(row):
-    gen = (row.get("genus") or "").strip()
-    ep = (row.get("specificEpithet") or "").strip().lower()
-    if gen and ep and re.match(r"^[A-Za-z\-]+$", gen) and re.match(r"^[a-z\-]{2,}$", ep):
-        if ep not in ("sp", "spp", "cf", "aff", "indet"):
-            return f"{gen.capitalize()} {ep}"
-
-    sc = (row.get("scientificName") or "").strip()
-    if not sc:
-        return ""
-    parts = [p.strip("(),.;:") for p in sc.split() if p.strip("(),.;:")]
-    if len(parts) < 2:
-        return ""
-    g = parts[0]
-    idx = 1
-    while idx < len(parts) and parts[idx].lower() in ("x", "×", "cf.", "cf", "aff.", "aff"):
-        idx += 1
-    if idx >= len(parts):
-        return ""
-    e = parts[idx].lower()
-    if not re.match(r"^[A-Z][a-z\-]{2,}$", g) or not re.match(r"^[a-z\-]{2,}$", e):
-        return ""
-    if e in ("sp", "spp", "indet", "nov"):
-        return ""
-    return f"{g} {e}"
+    """Binomio de la fila (única definición: leer_gbif.binomio_pteridoportal)."""
+    return leer_gbif.binomio_pteridoportal(row)
 
 
 def find_pterido_zip(custom_path=None):
@@ -189,63 +183,79 @@ def main():
     kept_rows = 0
     unmapped_states = Counter()
     state_counts = Counter()
+    stats = Counter()
+    calidad = calidad_gbif.cargar(zp, fuente="pterido")
 
-    with zipfile.ZipFile(zp, "r") as zf:
-        occ_name = next(n for n in zf.namelist() if n.lower() == "occurrences.csv")
-        enc = detect_encoding(zf, occ_name)
-        print(f"Codificación detectada en {occ_name}: {enc}")
-        with zf.open(occ_name) as raw:
-            reader = csv.DictReader(io.TextIOWrapper(raw, encoding=enc, errors="replace"))
-            for row in reader:
-                total_rows += 1
-                country = (row.get("country") or "").strip().upper()
-                cc = (row.get("countryCode") or "").strip().upper()
-                if country and "VENEZUELA" not in country and cc != "VE":
-                    continue
+    for row in leer_gbif.filas_pteridoportal(zp, validar=False):
+        total_rows += 1
+        country = (row.get("country") or "").strip().upper()
+        cc = (row.get("countryCode") or "").strip().upper()
+        if country and "VENEZUELA" not in country and cc != "VE":
+            continue
 
-                binom = extract_binomial(row)
-                if not binom:
-                    continue
+        binom = extract_binomial(row)
+        if not binom:
+            continue
 
-                kept_rows += 1
-                key = binom.lower()
-                if key not in by_species:
-                    by_species[key] = {
-                        "nombre": binom,
-                        "familias": Counter(),
-                        "estados": set(),
-                        "alts": [],
-                        "n_reg": 0,
-                        "cultivada_cnt": 0,
-                    }
+        kept_rows += 1
+        key = binom.lower()
+        if key not in by_species:
+            by_species[key] = {
+                "nombre": binom,
+                "familias": Counter(),
+                "estados": set(),
+                "alts": [],
+                "n_reg": 0,
+                "cultivada_cnt": 0,
+                "estados_cult": set(),
+            }
 
-                entry = by_species[key]
-                entry["n_reg"] += 1
+        motivos = calidad.motivos(row)
+        if "conflicto_estado" in motivos and calidad.decision(row) == "excluir":
+            stats["excluidos_no_venezolanos"] += 1   # no es una localidad venezolana: no cuenta en nada
+            kept_rows -= 1
+            if by_species[key]["n_reg"] == 0:
+                del by_species[key]
+            continue
 
-                fam = (row.get("family") or "").strip().upper()
-                if fam:
-                    entry["familias"][fam] += 1
+        entry = by_species[key]
+        entry["n_reg"] += 1
 
-                st_raw = (row.get("stateProvince") or "").strip()
-                if st_raw:
-                    sig = map_state(st_raw)
-                    if sig:
-                        entry["estados"].add(sig)
-                        state_counts[sig] += 1
-                    else:
-                        unmapped_states[st_raw] += 1
+        fam = (row.get("family") or "").strip().upper()
+        if fam:
+            entry["familias"][fam] += 1
 
-                emin = parse_elev(row.get("minimumElevationInMeters"))
-                emax = parse_elev(row.get("maximumElevationInMeters"))
-                if emin is not None:
-                    entry["alts"].append(emin)
-                if emax is not None:
-                    entry["alts"].append(emax)
+        cultivado = calidad_gbif.es_cultivado(row)
+        st_raw = (row.get("stateProvince") or "").strip()
+        if st_raw:
+            sig = map_state(st_raw)
+            if sig:
+                sig_final = calidad.estado_etiqueta(row, sig)
+                if "conflicto_estado" in motivos:
+                    stats["conflicto_" + (calidad.decision(row) or "pendiente")] += 1
+                elif sig_final != sig:
+                    stats["conflicto_coordenada"] += 1
+                if sig_final and cultivado:
+                    entry["estados_cult"].add(sig_final)
+                elif sig_final:
+                    entry["estados"].add(sig_final)
+                    state_counts[sig_final] += 1
+            else:
+                unmapped_states[st_raw] += 1
 
-                cult = (row.get("cultivationStatus") or "").strip().lower()
-                est_m = (row.get("establishmentMeans") or "").strip().lower()
-                if cult in ("1", "true", "yes", "cultivated") or "cultiv" in est_m:
-                    entry["cultivada_cnt"] += 1
+        # Altitud: solo de la planta silvestre y si la regla de calidad no la invalida
+        if not cultivado and calidad.altitud_etiqueta_valida(row):
+            emin = parse_elev(row.get("minimumElevationInMeters"))
+            emax = parse_elev(row.get("maximumElevationInMeters"))
+            if emin is not None:
+                entry["alts"].append(emin)
+            if emax is not None:
+                entry["alts"].append(emax)
+        elif not cultivado:
+            stats["altitud_no_usada"] += 1
+
+        if cultivado:
+            entry["cultivada_cnt"] += 1
 
     OUT_CSV.parent.mkdir(parents=True, exist_ok=True)
     rows_out = []
@@ -273,12 +283,15 @@ def main():
             "fuente": FUENTE_NOMBRE,
             "n_registros": entry["n_reg"],
             "estatus_origen": estatus_orig,
+            "estados_cultivados": " ".join(sorted(entry["estados_cult"])),
+            "registros_cultivados": entry["cultivada_cnt"],
         })
 
     with open(OUT_CSV, "w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(
             f,
-            fieldnames=["nombre", "familia", "estados", "alt_min", "alt_max", "habito", "fuente", "n_registros", "estatus_origen"],
+            fieldnames=["nombre", "familia", "estados", "alt_min", "alt_max", "habito", "fuente", "n_registros", "estatus_origen",
+                        "estados_cultivados", "registros_cultivados"],
         )
         w.writeheader()
         w.writerows(rows_out)
@@ -292,6 +305,8 @@ def main():
     print(f"Top 8 estados por registros     : {state_counts.most_common(8)}")
     if unmapped_states:
         print(f"Valores de stateProvince sin mapear (top 10): {unmapped_states.most_common(10)}")
+    print(f"Regla de calidad (calidad_gbif.py): {dict(stats)}")
+    calidad_gbif.escribir_auditoria(calidad)
     print(f"Archivo generado: {OUT_CSV}")
 
 

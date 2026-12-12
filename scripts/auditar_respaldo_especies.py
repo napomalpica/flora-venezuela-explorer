@@ -97,7 +97,7 @@ MIN_GPS_HERBARIO = 1
 CLAVES_ALTITUD = frozenset({"catAlt", "altRef"})
 # catQ/proQ: dudosos («?»); res: auditoría; hgc/proC: plantas cultivadas (ejemplar de GBIF o material de una
 # revisión), que documentan el cultivo en ese estado, no la presencia silvestre (decisión del autor, 2026-12-08)
-CLAVES_NO_PRESENCIA_ESTADO = frozenset({"catQ", "proQ", "res", "hgc", "proC"})
+CLAVES_NO_PRESENCIA_ESTADO = frozenset({"catQ", "proQ", "res", "hgc", "hpc", "proC"})
 FLAG_EXTINTO = 1
 MAX_GBIF_IDS_POR_FILA = 200
 

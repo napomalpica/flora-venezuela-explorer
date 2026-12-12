@@ -25,10 +25,10 @@ definición de cada regla (altitud_obras.cargar, build_explorador_data.load_prot
       protologos_ubicacion.csv debe estar en citas_protologos.csv (scripts/citas_protologos.py).
       El estilo se comprueba aquí; que los datos sean ciertos se comprobó contra la obra y queda
       escrito en la columna de verificación de cada tabla.
-  C5  conflictos_estado_gbif.csv: decisiones del autor válidas según el lector de calidad_gbif.py
-      (coordenada, estado_declarado, excluir o vacía) y estados declarados con sigla de estados.geojson;
-      altitud_fuera_de_nicho_gbif.csv (mantener o vacía) y localidades_fuera_de_venezuela.csv (patrones
-      válidos, con lugar, país y fuente).
+  C5  conflictos_estado_gbif.csv y conflictos_estado_pteridoportal.csv: decisiones del autor válidas
+      según el lector de calidad_gbif.py (coordenada, estado_declarado, excluir o vacía) y estados
+      declarados con sigla de estados.geojson; altitud_fuera_de_nicho_{gbif,pteridoportal}.csv (mantener
+      o vacía) y localidades_fuera_de_venezuela.csv (patrones válidos, con lugar, país y fuente).
   C6  Nombres cuestionados por la bibliografía (scripts/nombres_cuestionados.py): frases de control del
       Catálogo clasificadas como se espera, año en cada cita de revisión que cuestiona un nombre,
       catalogo_2008_nombres_cuestionados.csv coherente (clase válida, powo_id si aplica) y respaldo.json
@@ -239,27 +239,29 @@ def c4_citas() -> None:
 
 
 def c5_conflictos_gbif() -> None:
-    print("\n== C5 conflictos_estado_gbif.csv (decisiones leídas por scripts/calidad_gbif.py)")
+    print("\n== C5 conflictos de estado de GBIF y PteridoPortal (decisiones leídas por scripts/calidad_gbif.py)")
     import calidad_gbif
-    if not Path(calidad_gbif.RUTA_AUDITORIA).exists():
-        check(True, "conflictos_estado_gbif.csv no existe todavía (lo escribe procesar_gbif.py)")
-        return
-    try:
-        dec = calidad_gbif._leer_decisiones()
-    except ValueError as e:
-        check(False, str(e))
-        return
     siglas = {f["properties"]["id"] for f in json.loads((EXP / "estados.geojson").read_text(encoding="utf-8"))["features"]}
-    malas = sorted({k.split("|")[3] for k in dec} - siglas)
-    check(not malas, f"conflictos_estado_gbif.csv: {len(dec)} grupos, "
-                     f"{sum(1 for d in dec.values() if d['decision'])} decididos por el autor"
-                     + (f"; siglas no válidas: {malas}" if malas else ""))
-    try:
-        dn = calidad_gbif._leer_decisiones_nicho()
-        check(True, f"altitud_fuera_de_nicho_gbif.csv: {len(dn)} puntos, "
-                    f"{sum(1 for d in dn.values() if d['decision'])} mantenidos por el autor")
-    except (ValueError, KeyError) as e:
-        check(False, f"altitud_fuera_de_nicho_gbif.csv: {e}")
+    for rutas in calidad_gbif.FUENTES.values():
+        nom, nom_n = Path(rutas["auditoria"]).name, Path(rutas["nicho"]).name
+        if not Path(rutas["auditoria"]).exists():
+            check(True, f"{nom} no existe todavía (lo escribe el pipeline)")
+            continue
+        try:
+            dec = calidad_gbif._leer_decisiones(rutas["auditoria"])
+        except ValueError as e:
+            check(False, f"{nom}: {e}")
+            continue
+        malas = sorted({k.split("|")[3] for k in dec} - siglas)
+        check(not malas, f"{nom}: {len(dec)} grupos, "
+                         f"{sum(1 for d in dec.values() if d['decision'])} decididos por el autor"
+                         + (f"; siglas no válidas: {malas}" if malas else ""))
+        try:
+            dn = calidad_gbif._leer_decisiones_nicho(rutas["nicho"])
+            check(True, f"{nom_n}: {len(dn)} puntos, "
+                        f"{sum(1 for d in dn.values() if d['decision'])} mantenidos por el autor")
+        except (ValueError, KeyError) as e:
+            check(False, f"{nom_n}: {e}")
     import re
     filas = calidad_gbif._leer_csv_curacion(calidad_gbif.RUTA_EXTRANJERAS)
     malas = []
@@ -349,12 +351,8 @@ def c7_altitudes() -> None:
                    or ((cons.get(s) or {}).get("lrf") or {}).get("alt"))
         if not visible:
             sin_fuente.append((r[3], r[13], r[14]))
-    # Aviso, no fallo, hasta que el autor decida (2026-12-12): altitud de las filas del Excel «fuera del
-    # Catálogo» (capa del Libro Rojo) y de PteridoPortal cruzado por sinónimo, que la ficha aún no muestra.
-    if sin_fuente:
-        print(f"  AVISO {len(sin_fuente)} especies con altitud en la cabecera sin fuente de altitud visible en la ficha: {sin_fuente}")
-    else:
-        check(True, "toda especie con altitud en la cabecera tiene una fuente de altitud visible en la ficha")
+    check(not sin_fuente, "toda especie con altitud en la cabecera tiene una fuente de altitud visible en la ficha"
+                          + (f"; sin fuente ({len(sin_fuente)}): {sin_fuente[:10]}" if sin_fuente else ""))
 
 
 def c8_lectura_gbif() -> None:

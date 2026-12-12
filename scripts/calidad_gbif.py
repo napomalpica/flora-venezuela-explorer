@@ -1,7 +1,10 @@
 """
 calidad_gbif.py
 ===============
-Regla única de calidad de los registros de GBIF (decisión del autor, 2026-12-08). Antes, cada uno de
+Regla única de calidad de los registros de GBIF (decisión del autor, 2026-12-08) y, desde el 2026-12-12, también
+de los de PteridoPortal (decisión del autor: «lo resuelvo con el mismo sistema automático de pistas que GBIF»).
+Cada fuente se evalúa por separado, con sus propios registros como pistas, su caché y sus auditorías
+(FUENTES; las filas de PteridoPortal llegan normalizadas por leer_gbif.filas_pteridoportal). Antes, cada uno de
 los cinco scripts que leen la descarga de GBIF aplicaba sus propios filtros: `procesar_gbif.py`
 (Herbario · GBIF, `hg`) apartaba los cultivados, la incertidumbre > 20 km y la altitud de etiqueta
 incompatible con el DEM; `generar_ocurrencias_gps.py` (GPS · GBIF, `gg`) no aplicaba ninguno;
@@ -40,15 +43,28 @@ Motivos (un registro puede tener varios):
   incertidumbre        coordinateUncertaintyInMeters > MAX_INCERTIDUMBRE_M: no es punto GPS ni da
                        estado. Sin altitud de etiqueta, el registro no cuenta (como antes en procesar_gbif.py:
                        un ejemplar con 500 u 850 km de incertidumbre no prueba ni el país).
-  altitud_discordante  la altitud de la etiqueta difiere > MAX_DIF_ALTITUD_DEM_M de la franja DEM de
-                       la coordenada (altura_estados.geojson): o la coordenada o la altitud están mal
-                       (p. ej. etiquetas en pies). El registro no cuenta en nada.
+  altitud_discordante  coordenada aproximada (decisión del autor, 2026-12-12, opciones B+D): la altitud
+                       de la etiqueta queda a > MAX_DIF_ALTITUD_DEM_M de TODO el terreno (SRTM de 30 m,
+                       RUTA_DEM_RASTER) dentro del círculo de incertidumbre de la coordenada (radio =
+                       coordinateUncertaintyInMeters o, si falta o es menor, la precisión de los decimales:
+                       medio último decimal; coordenada redondeada al minuto, 1/120°; al segundo, 1/7200°).
+                       La altitud la anotó el colector en el campo y la coordenada suele asignarse después a
+                       partir de la localidad; el radio de incertidumbre es el de Chapman & Wieczorek (2020,
+                       Georeferencing Best Practices, §1.6): la que falla es la coordenada. El punto no es GPS ni da estado por coordenada; el
+                       ejemplar cuenta en el estado que declara su etiqueta y su altitud de etiqueta se usa
+                       (salvo altitud_etiqueta_atipica). Antes (2026-12-08): no contaba en nada.
+  altitud_etiqueta_atipica  la altitud de la etiqueta queda a más de NICHO_SALTO_M por encima o por
+                       debajo de TODAS las demás altitudes de etiqueta de la especie en la misma fuente
+                       (al menos NICHO_MIN_PUNTOS registros con otra altitud) y fuera del Nuevo Catálogo ±
+                       NICHO_MARGEN_CATALOGO_M: probable errata (p. ej. pies por metros). Solo quita la
+                       altitud; el punto y el estado siguen sus propias reglas.
   altitud_fuera_de_nicho  coherencia ecológica de la especie: la franja DEM del punto queda a más de
                        NICHO_SALTO_M por encima o por debajo de TODOS los demás puntos de la especie
                        (con al menos NICHO_MIN_PUNTOS puntos distintos) y fuera del rango del Nuevo
                        Catálogo ± NICHO_MARGEN_CATALOGO_M (si lo tiene). Ejemplos: *Valeriana
                        phylicoides* (páramo) a 10 m; especies de tierras bajas a 1.800 m en una
-                       coordenada redondeada del macizo guayanés. El punto no es GPS ni da altitud;
+                       coordenada redondeada del macizo guayanés. El punto no es GPS (la altitud de la
+                       etiqueta sí vale, salvo altitud_etiqueta_atipica);
                        cuenta en el estado de la coordenada solo si la etiqueta declara ese mismo estado;
                        sigue siendo un ejemplar en Venezuela. Auditoría:
                        data-curacion/altitud_fuera_de_nicho_gbif.csv (decision = mantener lo anula).
@@ -142,7 +158,9 @@ NICHO_MIN_PUNTOS = 6
 NICHO_MARGEN_CATALOGO_M = 500.0
 NICHO_DECIMALES = 3            # punto distinto = coordenada a 3 decimales (~110 m), como ocurrencias_gps.json
 
-MOTIVOS = ("conflicto_estado", "cultivado", "incertidumbre", "altitud_discordante", "altitud_fuera_de_nicho")
+MOTIVOS = ("conflicto_estado", "cultivado", "incertidumbre", "altitud_discordante", "altitud_fuera_de_nicho",
+           "altitud_etiqueta_atipica")
+MOTIVOS_SOLO_ALTITUD = ("altitud_etiqueta_atipica",)   # no impiden que el punto sea GPS
 DECISIONES = ("coordenada", "estado_declarado", "excluir")
 DECISIONES_NICHO = ("mantener",)
 PISTAS_DECLARADO = ("fuera_de_tierra", "tipografia", "coordenada_comodin", "coordenada_de_relleno",
@@ -169,13 +187,24 @@ ALIAS_ESTADO = (
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 RUTA_ESTADOS = os.path.join(BASE_DIR, "docs", "explorador", "data", "estados.geojson")
 RUTA_DEM_ESTADOS = os.path.join(BASE_DIR, "data-fuentes", "gis", "altura_estados.geojson")
+# Modelo de elevación SRTM de 1″ (≈ 30 m; USGS EROS 2000), el mismo de scripts/build_relieve.py
+RUTA_DEM_RASTER = os.path.join(BASE_DIR, "data-fuentes", "gis", "dem", "ModelodeElevacion_SRTM_interp_WGS84",
+                               "ModelodeElevacion_SRTM_interp_WGS84.tif")
 RUTA_FLORA = os.path.join(BASE_DIR, "docs", "data", "flora.json")
 RUTA_EVIDENCIA = os.path.join(BASE_DIR, "docs", "explorador", "data", "evidencia.json")
 RUTA_CACHE = os.path.join(BASE_DIR, "data-fuentes", "adicionales", "calidad_gbif.json")
 RUTA_AUDITORIA = os.path.join(BASE_DIR, "data-curacion", "conflictos_estado_gbif.csv")
 RUTA_AUDITORIA_NICHO = os.path.join(BASE_DIR, "data-curacion", "altitud_fuera_de_nicho_gbif.csv")
+# Una entrada por fuente: nombre para los textos, caché y auditorías (cada fuente, por separado)
+FUENTES = {
+    "gbif": {"nombre": "GBIF", "cache": RUTA_CACHE, "auditoria": RUTA_AUDITORIA, "nicho": RUTA_AUDITORIA_NICHO},
+    "pterido": {"nombre": "PteridoPortal",
+                "cache": os.path.join(BASE_DIR, "data-fuentes", "adicionales", "calidad_pteridoportal.json"),
+                "auditoria": os.path.join(BASE_DIR, "data-curacion", "conflictos_estado_pteridoportal.csv"),
+                "nicho": os.path.join(BASE_DIR, "data-curacion", "altitud_fuera_de_nicho_pteridoportal.csv")},
+}
 RUTA_EXTRANJERAS = os.path.join(BASE_DIR, "data-curacion", "localidades_fuera_de_venezuela.csv")
-VERSION_REGLA = 2
+VERSION_REGLA = 3   # 3: coordenada aproximada y altitud de etiqueta atípica (B+D, 2026-12-12)
 
 
 def _norm(texto):
@@ -218,7 +247,9 @@ def es_cultivado(row):
     basis = (row.get("basisOfRecord") or "").strip().upper()
     est = (row.get("establishmentMeans") or "").strip().upper()
     loc = (row.get("locality") or "").strip()
-    return basis == "LIVING_SPECIMEN" or est in ("MANAGED", "CULTIVATED") or bool(loc and CULT_LOC_RE.search(loc))
+    cult = (row.get("cultivationStatus") or "").strip().upper()   # Symbiota (PteridoPortal): 1 = cultivado
+    return (basis == "LIVING_SPECIMEN" or est in ("MANAGED", "CULTIVATED") or cult in ("1", "TRUE", "YES", "CULTIVATED")
+            or bool(loc and CULT_LOC_RE.search(loc)))
 
 
 def _float(v):
@@ -301,6 +332,32 @@ def _nombre_especie(row):
     return (row.get("species") or "").strip()
 
 
+def radio_coordenada_grados(row):
+    """Radio del círculo de incertidumbre de la coordenada, en grados (≤ MAX_INCERTIDUMBRE_M).
+
+    El mayor de: coordinateUncertaintyInMeters y la precisión de los decimales de la latitud y la
+    longitud (medio último decimal; si el valor es un múltiplo exacto de 1′, 1/120°; de 1″, 1/7200°)."""
+    r = 0.0
+    for campo in ("decimalLatitude", "decimalLongitude"):
+        s = (row.get(campo) or "").strip().replace(",", ".")
+        try:
+            v = abs(float(s))
+        except ValueError:
+            continue
+        d = len(s.split(".")[1]) if "." in s else 0
+        rc = 0.5 * 10 ** -d
+        tol = 0.5 * 10 ** -d
+        if d >= 2 and abs(v * 60 - round(v * 60)) <= tol * 60:
+            rc = max(rc, 1 / 120)
+        elif d >= 4 and abs(v * 3600 - round(v * 3600)) <= tol * 3600:
+            rc = max(rc, 1 / 7200)
+        r = max(r, rc)
+    unc = _float(row.get("coordinateUncertaintyInMeters"))
+    if unc is not None and unc > 0:
+        r = max(r, unc / (KM_POR_GRADO * 1000))
+    return min(r, MAX_INCERTIDUMBRE_M / (KM_POR_GRADO * 1000))
+
+
 # ---------------------------------------------------------------------------
 # Evaluación de la descarga (una vez; se guarda en caché)
 # ---------------------------------------------------------------------------
@@ -308,13 +365,14 @@ def _hash(obj):
     return hashlib.sha256(json.dumps(obj, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()[:16]
 
 
-def _firma(ruta_zip, interno, ref, decisiones, decisiones_nicho):
+def _firma(ruta_zip, interno, ref, decisiones, decisiones_nicho, fuente="gbif"):
     def stat(p):
         st = os.stat(p)
         return [os.path.basename(p), st.st_size, int(st.st_mtime)]
     with open(RUTA_EXTRANJERAS, encoding="utf-8") as f:
         extranjeras = f.read()
-    return [stat(ruta_zip), interno, stat(RUTA_ESTADOS), stat(RUTA_DEM_ESTADOS), VERSION_REGLA,
+    return [fuente, stat(ruta_zip), interno, stat(RUTA_ESTADOS), stat(RUTA_DEM_ESTADOS), stat(RUTA_DEM_RASTER),
+            VERSION_REGLA,
             DISTANCIA_CONFLICTO_KM, MAX_INCERTIDUMBRE_M, MAX_DIF_ALTITUD_DEM_M, DECIMALES_GRUPO,
             CULT_LOC_RE.pattern, ALIAS_ESTADO, COMODIN_MIN_ESTADOS, FRACCION_RELLENO,
             DISTANCIA_MIN_TIPOGRAFIA_GM_KM, ALTITUD_LEJOS_M, ALTITUD_CERCA_M, MARGEN_ESTADO_M, GEMELA_MIN_LETRAS,
@@ -335,7 +393,7 @@ def _grados_minutos(x):
     return s * (g + m / 60.0) if m < 60 else None
 
 
-def _evaluar(ruta_zip, interno, ref, decisiones, decisiones_nicho):
+def _evaluar(ruta_zip, interno, ref, decisiones, decisiones_nicho, fuente="gbif"):
     from shapely.geometry import Point, shape
     from shapely import STRtree
     from shapely.prepared import prep
@@ -351,8 +409,33 @@ def _evaluar(ruta_zip, interno, ref, decisiones, decisiones_nicho):
     for sig, amin, amax, *_ in dem.polys:
         r = rango_estado.setdefault(sig, [amin, amax])
         r[0], r[1] = min(r[0], amin), max(r[1], amax)
-    relleno = coordenadas_relleno.detectar_coordenadas(ruta_zip, interno)
+    relleno = coordenadas_relleno.detectar_coordenadas(ruta_zip, interno, fuente=fuente)
     extranjeras = _extranjeras()
+    import numpy as np
+    import rasterio
+    from rasterio.windows import Window, from_bounds
+    if not os.path.exists(RUTA_DEM_RASTER):
+        raise FileNotFoundError(f"[calidad_gbif] falta el modelo de elevación: {RUTA_DEM_RASTER}")
+    raster = rasterio.open(RUTA_DEM_RASTER)
+    lienzo = Window(0, 0, raster.width, raster.height)
+    cache_rango = {}
+
+    def rango_dem(lat, lon, r):
+        """(mín, máx) del SRTM dentro del cuadrado de lado 2r centrado en la coordenada, o None."""
+        k = (round(lat, 5), round(lon, 5), round(r, 5))
+        if k not in cache_rango:
+            try:
+                w = from_bounds(lon - r, lat - r, lon + r, lat + r, raster.transform).intersection(lienzo)
+                w = Window(int(w.col_off), int(w.row_off), max(1, int(round(w.width))), max(1, int(round(w.height))))
+                a = raster.read(1, window=w).astype(float)
+                if raster.nodata is not None:
+                    a[a == raster.nodata] = np.nan
+                cache_rango[k] = (float(np.nanmin(a)), float(np.nanmax(a))) if np.isfinite(a).any() else None
+            except Exception:
+                cache_rango[k] = None
+        return cache_rango[k]
+
+    alts_etiqueta = collections.defaultdict(list)   # especie -> [(altitud, gbifID)] para la altitud atípica
 
     cache_estado, cache_dist, cache_dem = {}, {}, {}
 
@@ -382,71 +465,77 @@ def _evaluar(ruta_zip, interno, ref, decisiones, decisiones_nicho):
     elegibles = []   # (especie, lat3, lon3, franja media, gbifID, grupo) para la coherencia altitudinal
     declarados_coord = collections.defaultdict(set)   # (lat4, lon4, institución) -> estados declarados
 
-    with zipfile.ZipFile(ruta_zip) as zf:
-        nombre = interno or next(n for n in zf.namelist() if n.lower().endswith((".csv", ".txt", ".tsv")))
-        with zf.open(nombre) as raw:
-            lector = leer_gbif.lector(io.TextIOWrapper(raw, encoding="utf-8", errors="ignore", newline=""), "\t")
-            for row in lector:
-                gid = (row.get("gbifID") or "").strip()
-                lat, lon = _float(row.get("decimalLatitude")), _float(row.get("decimalLongitude"))
-                if not gid or lat is None or lon is None or (lat == 0 and lon == 0):
-                    continue
-                motivos = []
-                grupo = None
-                decl = estado_declarado(row)
-                ec = estado_coord(lat, lon)
-                loc_n = _norm_loc(row.get("locality"))
-                especie = _nombre_especie(row)
-                es_relleno = coordenadas_relleno.motivo(row, lat, lon, relleno) is not None
-                if decl:
-                    declarados_coord[(round(lat, DECIMALES_GRUPO), round(lon, DECIMALES_GRUPO),
-                                      row.get("institutionCode") or "")].add(decl)
-                if decl and decl in geoms and ec != decl:
-                    d = distancia_km(decl, lat, lon)
-                    if d >= DISTANCIA_CONFLICTO_KM:
-                        motivos.append("conflicto_estado")
-                        grupo = clave_grupo(lat, lon, row.get("institutionCode"), decl)
-                        g = grupos.get(grupo)
-                        if g is None:
-                            g = grupos[grupo] = {"lat": lat, "lon": lon, "decl": decl,
-                                                 "estado_coordenada": ec or "", "distancia_km": round(d, 1),
-                                                 "registros": 0, "especies": collections.Counter(),
-                                                 "localidades": collections.Counter(),
-                                                 "loc_norm": collections.Counter(), "elevs": [], "gbif": [],
-                                                 "relleno": 0, "inst": row.get("institutionCode") or ""}
-                        g["registros"] += 1
-                        g["relleno"] += es_relleno
-                        g["especies"][especie or (row.get("scientificName") or "").strip()] += 1
-                        g["localidades"][(row.get("locality") or "(vacía)").strip()[:120]] += 1
-                        g["loc_norm"][loc_n] += 1
-                        e = _float(row.get("elevation"))
-                        if e is not None and 0.0 <= e <= TECHO_ALTITUD_M:
-                            g["elevs"].append(e)
-                        if len(g["gbif"]) < 5:
-                            g["gbif"].append(gid)
-                cultivado = es_cultivado(row)
-                if cultivado:
-                    motivos.append("cultivado")
-                unc = _float(row.get("coordinateUncertaintyInMeters"))
-                if unc is not None and unc > MAX_INCERTIDUMBRE_M:
-                    motivos.append("incertidumbre")
-                u = franja(lat, lon)
-                elev = _float(row.get("elevation"))
-                if elev is not None and 0.0 <= elev <= TECHO_ALTITUD_M and u is not None \
-                        and abs(round(elev) - 0.5 * (u[1] + u[2])) > MAX_DIF_ALTITUD_DEM_M:
-                    motivos.append("altitud_discordante")
-                if motivos:
-                    registros[gid] = [motivos, grupo or ""]
+    for row in leer_gbif.filas_zip(ruta_zip, interno, fuente, validar=False):
+        gid = (row.get("gbifID") or "").strip()
+        lat, lon = _float(row.get("decimalLatitude")), _float(row.get("decimalLongitude"))
+        # Altitudes de etiqueta de la especie (con o sin coordenada) para la altitud atípica
+        elev = _float(row.get("elevation"))
+        if gid and elev is not None and 0.0 <= elev <= TECHO_ALTITUD_M and _nombre_especie(row) \
+                and not es_cultivado(row):
+            alts_etiqueta[_nombre_especie(row)].append((round(elev), gid))
+        if not gid or lat is None or lon is None or (lat == 0 and lon == 0):
+            continue
+        motivos = []
+        grupo = None
+        decl = estado_declarado(row)
+        ec = estado_coord(lat, lon)
+        loc_n = _norm_loc(row.get("locality"))
+        especie = _nombre_especie(row)
+        es_relleno = coordenadas_relleno.motivo(row, lat, lon, relleno) is not None
+        if decl:
+            declarados_coord[(round(lat, DECIMALES_GRUPO), round(lon, DECIMALES_GRUPO),
+                              row.get("institutionCode") or "")].add(decl)
+        if decl and decl in geoms and ec != decl:
+            d = distancia_km(decl, lat, lon)
+            if d >= DISTANCIA_CONFLICTO_KM:
+                motivos.append("conflicto_estado")
+                grupo = clave_grupo(lat, lon, row.get("institutionCode"), decl)
+                g = grupos.get(grupo)
+                if g is None:
+                    g = grupos[grupo] = {"lat": lat, "lon": lon, "decl": decl,
+                                         "estado_coordenada": ec or "", "distancia_km": round(d, 1),
+                                         "registros": 0, "especies": collections.Counter(),
+                                         "localidades": collections.Counter(),
+                                         "loc_norm": collections.Counter(), "elevs": [], "gbif": [],
+                                         "relleno": 0, "inst": row.get("institutionCode") or ""}
+                g["registros"] += 1
+                g["relleno"] += es_relleno
+                g["especies"][especie or (row.get("scientificName") or "").strip()] += 1
+                g["localidades"][(row.get("locality") or "(vacía)").strip()[:120]] += 1
+                g["loc_norm"][loc_n] += 1
+                e = _float(row.get("elevation"))
+                if e is not None and 0.0 <= e <= TECHO_ALTITUD_M:
+                    g["elevs"].append(e)
+                if len(g["gbif"]) < 5:
+                    g["gbif"].append(gid)
+        cultivado = es_cultivado(row)
+        if cultivado:
+            motivos.append("cultivado")
+        unc = _float(row.get("coordinateUncertaintyInMeters"))
+        if unc is not None and unc > MAX_INCERTIDUMBRE_M:
+            motivos.append("incertidumbre")
+        u = franja(lat, lon)
+        elev = _float(row.get("elevation"))
+        if elev is not None and 0.0 <= elev <= TECHO_ALTITUD_M:
+            # Coordenada aproximada (B+D): la altitud de la etiqueta no cabe en ningún terreno del círculo
+            # de incertidumbre de la coordenada (sin SRTM en el punto, la franja de altura_estados.geojson)
+            rg = rango_dem(lat, lon, radio_coordenada_grados(row))
+            if rg is None and u is not None:
+                rg = (u[1], u[2])
+            if rg is not None and (elev < rg[0] - MAX_DIF_ALTITUD_DEM_M or elev > rg[1] + MAX_DIF_ALTITUD_DEM_M):
+                motivos.append("altitud_discordante")
+        if motivos:
+            registros[gid] = [motivos, grupo or ""]
 
-                limpio = not es_relleno and not ({"cultivado", "incertidumbre", "altitud_discordante"} & set(motivos))
-                if limpio and not grupo and ec:
-                    if especie:
-                        estados_especie[especie][ec] += 1
-                    if decl == ec and len(loc_n) > GEMELA_MIN_LETRAS and " " in loc_n:
-                        gemelas[loc_n][ec] += 1
-                if limpio and especie and ec and u is not None:
-                    elegibles.append((especie, round(lat, NICHO_DECIMALES), round(lon, NICHO_DECIMALES),
-                                      0.5 * (u[1] + u[2]), gid, grupo or ""))
+        limpio = not es_relleno and not ({"cultivado", "incertidumbre", "altitud_discordante"} & set(motivos))
+        if limpio and not grupo and ec:
+            if especie:
+                estados_especie[especie][ec] += 1
+            if decl == ec and len(loc_n) > GEMELA_MIN_LETRAS and " " in loc_n:
+                gemelas[loc_n][ec] += 1
+        if limpio and especie and ec and u is not None:
+            elegibles.append((especie, round(lat, NICHO_DECIMALES), round(lon, NICHO_DECIMALES),
+                              0.5 * (u[1] + u[2]), gid, grupo or ""))
 
     # --- Pistas y propuesta de cada grupo en conflicto ---------------------------------------
     def a_favor(especies, fn):
@@ -603,7 +692,32 @@ def _evaluar(ruta_zip, interno, ref, decisiones, decisiones_nicho):
                 info_r[0].append("altitud_fuera_de_nicho")
                 if len(info_r) < 3:
                     info_r.append(kn)
-    return {"registros": registros, "grupos": grupos_out, "nicho": nicho}
+    # --- Altitud de etiqueta atípica (B, 2026-12-12) ---------------------------------------------
+    atipicas = {}
+    for esp, vals in alts_etiqueta.items():
+        if len(vals) < NICHO_MIN_PUNTOS:
+            continue
+        ordenadas = sorted(v for v, _ in vals)
+        info = ref.get(_norm_nombre(esp))
+        cat_alt = info[1] if info else None
+        por_alt = collections.defaultdict(list)
+        for v, gid in vals:
+            por_alt[v].append(gid)
+        for v, gids in por_alt.items():
+            otros = [x for x in ordenadas if x != v]   # las demás altitudes (los duplicados no se apoyan)
+            if len(otros) < NICHO_MIN_PUNTOS:          # con pocos registros distintos no hay «resto» que comparar
+                continue
+            if not (v > otros[-1] + NICHO_SALTO_M or v < otros[0] - NICHO_SALTO_M):
+                continue
+            if cat_alt and cat_alt[0] - NICHO_MARGEN_CATALOGO_M <= v <= cat_alt[1] + NICHO_MARGEN_CATALOGO_M:
+                continue
+            ka = f"{esp}|{v}"
+            atipicas[ka] = {"especie": esp, "altitud": v, "otros_min": otros[0], "otros_max": otros[-1],
+                            "n_otros": len(otros), "catalogo": cat_alt, "registros": len(gids)}
+            for gid in gids:
+                registros.setdefault(gid, [[], ""])[0].append("altitud_etiqueta_atipica")
+    raster.close()
+    return {"registros": registros, "grupos": grupos_out, "nicho": nicho, "atipicas": atipicas}
 
 
 def _leer_decisiones(ruta=RUTA_AUDITORIA):
@@ -635,10 +749,12 @@ def _leer_decisiones_nicho(ruta=RUTA_AUDITORIA_NICHO):
 class Calidad:
     """Veredicto de cada registro de la descarga, con las decisiones (automáticas o del autor) aplicadas."""
 
-    def __init__(self, datos, decisiones, decisiones_nicho):
+    def __init__(self, datos, decisiones, decisiones_nicho, fuente="gbif"):
+        self.fuente = fuente
         self.registros = datos["registros"]
         self.grupos = datos["grupos"]
         self.nicho = datos["nicho"]
+        self.atipicas = datos.get("atipicas", {})
         self.decisiones = decisiones
         self.decisiones_nicho = decisiones_nicho
         self.cuenta = collections.Counter()
@@ -672,7 +788,7 @@ class Calidad:
 
     def motivo_no_gps(self, row):
         """Primer motivo por el que el registro no es punto GPS (ni da estado por coordenada), o None."""
-        m = self.motivos(row)
+        m = [x for x in self.motivos(row) if x not in MOTIVOS_SOLO_ALTITUD]
         if m:
             self.cuenta[m[0]] += 1
             return m[0]
@@ -681,27 +797,52 @@ class Calidad:
     def estado_herbario(self, row, sigla_coordenada):
         """Estado al que cuenta el ejemplar en «Herbario · GBIF», o None.
 
-        Conflicto pendiente o «excluir» -> ninguno; «estado_declarado» -> el declarado; fuera de nicho ->
-        el de la coordenada solo si la etiqueta declara ese mismo estado; si no, el de la coordenada
-        (salvo incertidumbre alta o altitud discordante)."""
+        Conflicto pendiente o «excluir» -> ninguno; «estado_declarado» -> el declarado; coordenada
+        aproximada (altitud_discordante) -> el que declara la etiqueta; fuera de nicho -> el de la
+        coordenada solo si la etiqueta declara ese mismo estado; si no, el de la coordenada (salvo
+        incertidumbre alta)."""
         m = self.motivos(row)
-        if "altitud_discordante" in m or "incertidumbre" in m:
+        if "incertidumbre" in m:
             return None
         if "conflicto_estado" in m:
             return estado_declarado(row) if self.decision(row) == "estado_declarado" else None
+        if "altitud_discordante" in m:
+            return estado_declarado(row)
         if "altitud_fuera_de_nicho" in m:
             return sigla_coordenada if sigla_coordenada and estado_declarado(row) == sigla_coordenada else None
         return sigla_coordenada
 
+    def estado_etiqueta(self, row, sigla_etiqueta):
+        """Estado de un ejemplar que cuenta por su etiqueta (PteridoPortal, «hp»), o None.
+
+        Sin conflicto, el de la etiqueta. En conflicto (coordenada a >= DISTANCIA_CONFLICTO_KM del estado
+        declarado), la decisión del grupo: «coordenada» -> el estado de la coordenada (la etiqueta está mal);
+        «estado_declarado» -> el de la etiqueta; «excluir» o pendiente -> ninguno."""
+        info = self._info(row)
+        if not info or "conflicto_estado" not in info[0]:
+            return sigla_etiqueta
+        dec = self.decision_grupo(info[1])
+        if dec == "coordenada":
+            return self.grupos.get(info[1], {}).get("estado_coordenada") or None
+        if dec == "estado_declarado":
+            return sigla_etiqueta
+        return None
+
     def altitud_etiqueta_valida(self, row):
-        """La altitud de la etiqueta vale para el rango de la especie silvestre (no si es cultivado, si
-        difiere del DEM, si el punto queda fuera del nicho o si hay un conflicto de estado no resuelto a
-        favor de la coordenada: como en procesar_gbif.py, ese registro no da altitud)."""
+        """La altitud de la etiqueta vale para el rango de la especie silvestre (B, 2026-12-12): es el dato
+        del colector, aunque la coordenada sea aproximada o quede fuera del nicho. No vale si el ejemplar
+        es cultivado, si la altitud es atípica para la especie o si hay un conflicto de estado pendiente o
+        resuelto como «excluir»."""
         m = self.motivos(row)
-        return not ({"cultivado", "altitud_discordante", "altitud_fuera_de_nicho", "conflicto_estado"} & set(m))
+        if "cultivado" in m or "altitud_etiqueta_atipica" in m:
+            return False
+        if "conflicto_estado" in m and self.decision(row) != "estado_declarado":
+            return False
+        return True
 
     def correcciones(self, row):
-        """Correcciones que se muestran en la ficha: [("conflicto", clave_grupo)] y/o [("nicho", clave)]."""
+        """Correcciones que se muestran en la ficha: [("conflicto", clave_grupo)], [("nicho", clave)] y/o
+        [("coord_aprox", "")] (coordenada aproximada). Las altitudes atípicas van aparte (self.atipicas)."""
         info = self._info(row)
         if not info:
             return []
@@ -710,25 +851,30 @@ class Calidad:
             out.append(("conflicto", info[1]))
         if "altitud_fuera_de_nicho" in info[0] and len(info) > 2:
             out.append(("nicho", info[2]))
+        if "altitud_discordante" in info[0]:
+            out.append(("coord_aprox", ""))
         return out
 
 
 _CACHE_MEM = {}
 
 
-def cargar(ruta_zip, interno=None):
-    """Calidad de la descarga (calculada una vez y guardada en data-fuentes/adicionales/)."""
+def cargar(ruta_zip, interno=None, fuente="gbif"):
+    """Calidad de la descarga de una fuente («gbif» o «pterido»; calculada una vez y guardada en
+    data-fuentes/adicionales/)."""
+    rutas = FUENTES[fuente]
     ruta_zip = str(ruta_zip)
     if interno is None:   # misma clave de caché con y sin el nombre interno (procesar_gbif no lo pasa)
         with zipfile.ZipFile(ruta_zip) as zf:
-            interno = next(n for n in zf.namelist() if n.lower().endswith((".csv", ".txt", ".tsv")))
-    clave = (os.path.abspath(ruta_zip), interno)
+            interno = (leer_gbif.interno_pteridoportal(zf) if fuente == "pterido" else
+                       next(n for n in zf.namelist() if n.lower().endswith((".csv", ".txt", ".tsv"))))
+    clave = (os.path.abspath(ruta_zip), interno, fuente)
     if clave in _CACHE_MEM:
         return _CACHE_MEM[clave]
-    decisiones = _leer_decisiones()
-    decisiones_nicho = _leer_decisiones_nicho()
+    decisiones = _leer_decisiones(rutas["auditoria"])
+    decisiones_nicho = _leer_decisiones_nicho(rutas["nicho"])
     try:
-        with open(RUTA_CACHE, encoding="utf-8") as f:
+        with open(rutas["cache"], encoding="utf-8") as f:
             guardado = json.load(f)
     except (OSError, ValueError):
         guardado = {}
@@ -741,41 +887,45 @@ def cargar(ruta_zip, interno=None):
             print("  [calidad_gbif] AVISO: flora.json y evidencia.json con distinto flora_hash y sin referencia "
                   "guardada: las pistas del Catálogo no se usan en esta pasada.")
             ref = {}
-    firma = _firma(ruta_zip, interno, ref, decisiones, decisiones_nicho)
+    firma = _firma(ruta_zip, interno, ref, decisiones, decisiones_nicho, fuente)
     datos = None
     if guardado.get("firma") == json.loads(json.dumps(firma)):
         datos = guardado.get("datos")
     if datos is None:
-        print("  [calidad_gbif] Evaluando los registros de GBIF (una vez; se guarda en caché)...")
-        datos = _evaluar(ruta_zip, interno, ref, decisiones, decisiones_nicho)
-        os.makedirs(os.path.dirname(RUTA_CACHE), exist_ok=True)
-        with open(RUTA_CACHE, "w", encoding="utf-8") as f:
+        print(f"  [calidad_gbif] Evaluando los registros de {rutas['nombre']} (una vez; se guarda en caché)...")
+        datos = _evaluar(ruta_zip, interno, ref, decisiones, decisiones_nicho, fuente)
+        os.makedirs(os.path.dirname(rutas["cache"]), exist_ok=True)
+        with open(rutas["cache"], "w", encoding="utf-8") as f:
             json.dump({"firma": firma, "ref": ref, "datos": datos}, f, ensure_ascii=False)
-    cal = Calidad(datos, decisiones, decisiones_nicho)
+    cal = Calidad(datos, decisiones, decisiones_nicho, fuente)
     _CACHE_MEM[clave] = cal
     return cal
 
 
-def escribir_auditoria(cal, ruta=RUTA_AUDITORIA, ruta_nicho=RUTA_AUDITORIA_NICHO):
+def escribir_auditoria(cal, ruta=None, ruta_nicho=None):
     """Escribe las dos auditorías; si un archivo está abierto en otro programa (p. ej. Excel en Windows),
     avisa y sigue: son salidas generadas y se reescriben en la próxima ejecución."""
     try:
-        _escribir_auditoria(cal, ruta, ruta_nicho)
+        _escribir_auditoria(cal, ruta or FUENTES[cal.fuente]["auditoria"], ruta_nicho or FUENTES[cal.fuente]["nicho"])
     except PermissionError as e:
         print(f"  [calidad_gbif] AVISO: no se pudo escribir la auditoría ({e.filename}: ¿abierta en Excel?). "
               "Ciérrala y ejecuta: python scripts/calidad_gbif.py")
 
 
-def _escribir_auditoria(cal, ruta=RUTA_AUDITORIA, ruta_nicho=RUTA_AUDITORIA_NICHO):
+def _escribir_auditoria(cal, ruta=None, ruta_nicho=None):
     """data-curacion/conflictos_estado_gbif.csv (un grupo por coordenada, institución y estado declarado)
     y data-curacion/altitud_fuera_de_nicho_gbif.csv (un punto por especie y coordenada).
 
-    Conservan `decision` y `nota_revision` del archivo anterior."""
+    Conservan `decision` y `nota_revision` del archivo anterior. PteridoPortal: conflictos_estado_pteridoportal.csv
+    y altitud_fuera_de_nicho_pteridoportal.csv (los «gbif_ids» son entonces «PP» + id de PteridoPortal)."""
+    ruta = ruta or FUENTES[cal.fuente]["auditoria"]
+    ruta_nicho = ruta_nicho or FUENTES[cal.fuente]["nicho"]
+    nombre_fuente = FUENTES[cal.fuente]["nombre"]
     previas = _leer_decisiones(ruta)
     por_motivo = collections.Counter(m for info in cal.registros.values() for m in info[0])
     aplicadas = collections.Counter(cal.decision_grupo(k) or "pendiente" for k in cal.grupos)
     with open(ruta, "w", encoding="utf-8", newline="") as f:
-        f.write("# Registros de GBIF cuyo estado declarado no es el de su coordenada (scripts/calidad_gbif.py). "
+        f.write(f"# Registros de {nombre_fuente} cuyo estado declarado no es el de su coordenada (scripts/calidad_gbif.py). "
                 "Generado: solo se editan «decision» y «nota_revision».\n")
         f.write(f"# Conflicto: la coordenada cae a >= {DISTANCIA_CONFLICTO_KM:g} km del estado declarado. "
                 "«propuesta» sale de las «pistas» (ver calidad_gbif.py); «decision_aplicada» = decision del autor si "
@@ -801,7 +951,7 @@ def _escribir_auditoria(cal, ruta=RUTA_AUDITORIA, ruta_nicho=RUTA_AUDITORIA_NICH
 
     previas_n = _leer_decisiones_nicho(ruta_nicho)
     with open(ruta_nicho, "w", encoding="utf-8", newline="") as f:
-        f.write("# Puntos de GBIF con una altitud incoherente con el resto de la especie (scripts/calidad_gbif.py, "
+        f.write(f"# Puntos de {nombre_fuente} con una altitud incoherente con el resto de la especie (scripts/calidad_gbif.py, "
                 "motivo altitud_fuera_de_nicho). Generado: solo se editan «decision» (mantener = el punto cuenta con "
                 "normalidad) y «nota_revision».\n")
         f.write(f"# Regla: especie con >= {NICHO_MIN_PUNTOS} puntos distintos; la franja DEM del punto queda a más de "
@@ -836,7 +986,12 @@ if __name__ == "__main__":
     import sys
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from procesar_gbif import localizar_zip_gbif
-    c = cargar(localizar_zip_gbif())
-    _escribir_auditoria(c)
-    print("Auditorías escritas:", os.path.relpath(RUTA_AUDITORIA, BASE_DIR), "y", os.path.relpath(RUTA_AUDITORIA_NICHO, BASE_DIR))
-    print("Motivos vigentes (registros):", resumen(c))
+    import glob
+    fuentes = [("gbif", localizar_zip_gbif())] + [
+        ("pterido", p) for p in sorted(glob.glob(os.path.join(BASE_DIR, "data-fuentes", "SymbOutput_*.zip")))[-1:]]
+    for fuente, ruta in fuentes:
+        c = cargar(ruta, fuente=fuente)
+        _escribir_auditoria(c)
+        print(f"{FUENTES[fuente]['nombre']}: auditorías escritas:", os.path.relpath(FUENTES[fuente]["auditoria"], BASE_DIR),
+              "y", os.path.relpath(FUENTES[fuente]["nicho"], BASE_DIR))
+        print("  Motivos vigentes (registros):", resumen(c))

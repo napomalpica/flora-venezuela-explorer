@@ -183,10 +183,11 @@ def match_species_id(row, exact_map, bino_map):
 
 
 def parse_dwc_stream(text_stream, delimiter: str, src_code: str, exact_map, bino_map, grid_counts, relleno=None, excluidas=None,
-                     calidad=None, correcciones=None, cultivadas=None):
+                     calidad=None, correcciones=None, cultivadas=None, filas=None):
     total_rows = 0
     matched_rows = 0
-    reader = leer_gbif.filas(text_stream, delimiter)   # TSV de GBIF sin comillas; sin ausencias ni fósiles
+    # TSV de GBIF sin comillas, o las filas ya normalizadas de PteridoPortal; sin ausencias ni fósiles
+    reader = filas if filas is not None else leer_gbif.filas(text_stream, delimiter)
 
     for row in reader:
         total_rows += 1
@@ -230,7 +231,7 @@ def parse_dwc_stream(text_stream, delimiter: str, src_code: str, exact_map, bino
             if cultivadas is not None and calidad.motivos(row) == ["cultivado"]:
                 sp_c = match_species_id(row, exact_map, bino_map)
                 if sp_c is not None:
-                    cultivadas[(sp_c, round(lat, 3), round(lon, 3))] += 1
+                    cultivadas[(sp_c, round(lat, 3), round(lon, 3), src_code)] += 1
             continue
 
         sp_id = match_species_id(row, exact_map, bino_map)
@@ -269,19 +270,24 @@ def process_source(file_path: Path, inner_name, src_code: str, exact_map, bino_m
                                         correcciones, cultivadas)
 
 
-def entradas_correcciones(cuenta, calidad):
+def entradas_correcciones(cuenta, calidad, fuente="G"):
     """Correcciones de una especie para la ficha: una entrada por grupo en conflicto o punto fuera del nicho.
 
     Tipos: estado_declarado | coordenada | excluir | pendiente (conflicto de estado, con la decisión
-    aplicada y si es automática o del autor) y nicho (altitud fuera del nicho de la especie)."""
+    aplicada y si es automática o del autor), nicho (altitud fuera del nicho de la especie) y
+    coord_aprox (coordenada aproximada: no cabe la altitud de la etiqueta en su círculo de incertidumbre;
+    una entrada por especie y fuente con el número de ejemplares)."""
     out = []
     for (tipo, k), n in sorted(cuenta.items(), key=lambda kv: (-kv[1], kv[0])):
+        if tipo == "coord_aprox":
+            out.append({"f": fuente, "t": "coord_aprox", "n": n})
+            continue
         if tipo == "conflicto":
             g = calidad.grupos.get(k)
             if g is None:
                 continue
             lat, lon, inst, decl = k.split("|")
-            e = {"t": calidad.decision_grupo(k) or "pendiente", "n": n, "decl": decl, "coord": g["estado_coordenada"],
+            e = {"f": fuente, "t": calidad.decision_grupo(k) or "pendiente", "n": n, "decl": decl, "coord": g["estado_coordenada"],
                  "inst": inst, "lat": float(lat), "lon": float(lon), "pistas": g["pistas"],
                  "origen": calidad.origen_decision(k)}
             if g.get("lugar_extranjero"):
@@ -291,11 +297,27 @@ def entradas_correcciones(cuenta, calidad):
             if x is None:
                 continue
             _, lat, lon = k.rsplit("|", 2)
-            e = {"t": "nicho", "n": n, "lat": float(lat), "lon": float(lon), "alt": x["altitud"],
+            e = {"f": fuente, "t": "nicho", "n": n, "lat": float(lat), "lon": float(lon), "alt": x["altitud"],
                  "min": x["otros_min"], "max": x["otros_max"], "puntos": x["puntos"]}
             if x.get("catalogo"):
                 e["cat"] = x["catalogo"]
         out.append(e)
+    return out
+
+
+def entradas_atipicas(calidad, exact_map, bino_map, fuente="G"):
+    """{id de especie: [entradas «alt_atipica»]}: altitudes de etiqueta atípicas para la especie
+    (calidad_gbif.py → atipicas), con las demás altitudes de la especie en la misma fuente."""
+    out = defaultdict(list)
+    for x in calidad.atipicas.values():
+        sp = match_species_id({"species": x["especie"]}, exact_map, bino_map)
+        if sp is None:
+            continue
+        e = {"f": fuente, "t": "alt_atipica", "n": x["registros"], "alt": x["altitud"],
+             "min": x["otros_min"], "max": x["otros_max"], "otros": x["n_otros"]}
+        if x.get("catalogo"):
+            e["cat"] = x["catalogo"]
+        out[sp].append(e)
     return out
 
 
@@ -318,6 +340,8 @@ def main():
     excluidas_calidad = defaultdict(int)
     correcciones_spp = defaultdict(list)
     cultivadas = defaultdict(int)
+    excluidas_calidad_p = defaultdict(int)
+    excluidas_relleno_p = defaultdict(int)
     for fp, inner in gbif_sources:
         print(f"   Procesando GBIF: {fp.name} ({inner or 'archivo directo'})...")
         relleno = coordenadas_relleno.detectar_coordenadas(fp, inner) if inner else {}
@@ -330,13 +354,30 @@ def main():
                 excluidas_calidad[k] += v
             for sp_id, cuenta in correcciones.items():
                 correcciones_spp[sp_id].extend(entradas_correcciones(cuenta, calidad))
+            for sp_id, lista in entradas_atipicas(calidad, exact_map, bino_map, "G").items():
+                correcciones_spp[sp_id].extend(lista)
         stats["gbif_rows"] += tot
         stats["gbif_matched"] += mat
         print(f"      Filas leídas: {tot:,} | Colectas GPS emparejadas: {mat:,}")
 
     for fp, inner in pterido_sources:
         print(f"   Procesando PteridoPortal: {fp.name} ({inner or 'archivo directo'})...")
-        tot, mat = process_source(fp, inner, "P", exact_map, bino_map, grid_counts)
+        # Misma regla de calidad y de relleno que GBIF, evaluada con los registros de PteridoPortal (decisión
+        # del autor, 2026-12-12); las filas llegan normalizadas (leer_gbif.filas_pteridoportal)
+        relleno_p = coordenadas_relleno.detectar_coordenadas(fp, inner, fuente="pterido")
+        calidad_p = calidad_gbif.cargar(fp, inner, fuente="pterido")
+        correcciones = defaultdict(lambda: defaultdict(int))
+        excluidas_p = defaultdict(int)
+        tot, mat = parse_dwc_stream(None, ",", "P", exact_map, bino_map, grid_counts, relleno_p, excluidas_p, calidad_p,
+                                    correcciones, cultivadas, filas=leer_gbif.filas_pteridoportal(fp, inner))
+        for k, v in calidad_p.cuenta.items():
+            excluidas_calidad_p[k] += v
+        for k, v in excluidas_p.items():
+            excluidas_relleno_p[k] += v
+        for sp_id, cuenta in correcciones.items():
+            correcciones_spp[sp_id].extend(entradas_correcciones(cuenta, calidad_p, "P"))
+        for sp_id, lista in entradas_atipicas(calidad_p, exact_map, bino_map, "P").items():
+            correcciones_spp[sp_id].extend(lista)
         stats["pterido_rows"] += tot
         stats["pterido_matched"] += mat
         print(f"      Filas leídas: {tot:,} | Colectas GPS emparejadas: {mat:,}")
@@ -355,6 +396,8 @@ def main():
             "precision_dec": 3,
             "gbif_coordenadas_relleno_excluidas": dict(excluidas),
             "gbif_calidad_excluidas": dict(sorted(excluidas_calidad.items())),
+            "pterido_coordenadas_relleno_excluidas": dict(excluidas_relleno_p),
+            "pterido_calidad_excluidas": dict(sorted(excluidas_calidad_p.items())),
             **stats
         },
         "points": points
@@ -373,14 +416,18 @@ def main():
             por_tipo[e["t"]][1] += e["n"]
     corr_payload = {
         "meta": {
-            "descripcion": "Correcciones automáticas de registros de GBIF por especie (scripts/calidad_gbif.py): "
-                           "conflicto entre el estado declarado y la coordenada, y altitud fuera del nicho de la especie.",
+            "descripcion": "Correcciones automáticas de registros de herbario de GBIF y de PteridoPortal por especie "
+                           "(scripts/calidad_gbif.py, cada fuente por separado; «f» = G o P): conflicto entre el estado "
+                           "declarado y la coordenada, altitud fuera del nicho de la especie, coordenada aproximada "
+                           "(la altitud de la etiqueta no cabe en su círculo de incertidumbre) y altitud de etiqueta "
+                           "atípica para la especie.",
             "especies": len(correcciones_spp),
             "por_tipo": {t: {"entradas": v[0], "registros": v[1]} for t, v in sorted(por_tipo.items())},
             "parametros": {"distancia_conflicto_km": calidad_gbif.DISTANCIA_CONFLICTO_KM,
                            "nicho_salto_m": calidad_gbif.NICHO_SALTO_M,
                            "nicho_min_puntos": calidad_gbif.NICHO_MIN_PUNTOS,
-                           "nicho_margen_catalogo_m": calidad_gbif.NICHO_MARGEN_CATALOGO_M},
+                           "nicho_margen_catalogo_m": calidad_gbif.NICHO_MARGEN_CATALOGO_M,
+                           "max_dif_altitud_dem_m": calidad_gbif.MAX_DIF_ALTITUD_DEM_M},
         },
         "species": {str(k): v for k, v in sorted(correcciones_spp.items())},
     }
@@ -390,14 +437,15 @@ def main():
     print(f"   Correcciones de GBIF por especie -> {OUT_CORRECCIONES.name}: {len(correcciones_spp):,} especies; "
           + "; ".join(f"{t} = {v[1]:,} registros" for t, v in sorted(por_tipo.items())))
 
-    # Ejemplares cultivados con coordenada (no son punto GPS): [id, lat, lon, nº de registros]
-    pts_c = [[sp_id, lat, lon, n] for (sp_id, lat, lon), n in sorted(cultivadas.items())]
+    # Ejemplares cultivados con coordenada (no son punto GPS): [id, lat, lon, nº de registros, fuente G/P]
+    pts_c = [[sp_id, lat, lon, n, src] for (sp_id, lat, lon, src), n in sorted(cultivadas.items())]
     cult_payload = {
         "meta": {
-            "descripcion": "Ejemplares cultivados de GBIF con coordenada (jardín botánico, vivero, arboreto, "
-                           "ejemplar vivo…; scripts/calidad_gbif.py → es_cultivado) que no tienen ningún otro "
-                           "motivo de la regla de calidad. No son puntos GPS de presencia silvestre ni dan altitud: "
-                           "evidencia «Cultivada (herbario)».",
+            "descripcion": "Ejemplares cultivados de GBIF (G) y de PteridoPortal (P) con coordenada (jardín botánico, "
+                           "vivero, arboreto, ejemplar vivo…; scripts/calidad_gbif.py → es_cultivado) que no tienen "
+                           "ningún otro motivo de la regla de calidad. No son puntos GPS de presencia silvestre ni dan "
+                           "altitud: evidencias «Cultivada · herbario GBIF» y «Cultivada · herbario PteridoPortal».",
+            "campos": ["id", "lat", "lon", "registros", "fuente"],
             "puntos": len(pts_c),
             "registros": sum(cultivadas.values()),
             "especies": len({p[0] for p in pts_c}),
@@ -417,6 +465,7 @@ def main():
     print(f"   Desglose: GBIF = {gbif_spp:,} spp. | PteridoPortal = {pter_spp:,} spp.")
     print(f"   Registros GBIF con coordenada de relleno (no son punto GPS): {dict(excluidas)}")
     print(f"   Registros GBIF que no son punto GPS por la regla de calidad (calidad_gbif.py): {dict(excluidas_calidad)}")
+    print(f"   PteridoPortal, misma regla: relleno {dict(excluidas_relleno_p)}; calidad {dict(excluidas_calidad_p)}")
     print(f"   Peso del archivo: {size_mb:.2f} MB")
 
 

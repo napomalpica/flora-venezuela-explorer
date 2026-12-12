@@ -402,8 +402,9 @@ function setOpacity(id, v) {
 const POINT_LAYERS = {
   gps: { load: async () => (await getGpsPoints()).points, color: ["match", ["get", "src"], "P", "#138a72", "#6c9a1f"] },
   cultivadas: {
-    load: async () => ((await getCultivadas())?.points || []).map(([sp, lat, lon, n]) => [sp, lat, lon, "C", n]),
-    color: EVIDENCE_BY_KEY.hgc?.color || "#b08d57",
+    // [id, lat, lon, n, fuente G/P] → «CG» / «CP»: cada fuente con el color de su evidencia (hgc, hpc)
+    load: async () => ((await getCultivadas())?.points || []).map(([sp, lat, lon, n, f]) => [sp, lat, lon, "C" + (f || "G"), n]),
+    color: ["match", ["get", "src"], "CP", EVIDENCE_BY_KEY.hpc?.color || "#c9a36b", EVIDENCE_BY_KEY.hgc?.color || "#b08d57"],
   },
 };
 S.ptsRaw = {};
@@ -1345,7 +1346,7 @@ function renderLegend() {
     } else if (id === "gps") {
       body = `<ul class="lg-items"><li><span class="dot" style="background:#6c9a1f"></span>GBIF</li><li><span class="dot" style="background:#138a72"></span>PteridoPortal</li></ul><p class="lg-note">${fmt(S.ptsCount.gps || 0)} coordenadas únicas visibles</p>`;
     } else if (id === "cultivadas") {
-      body = `<ul class="lg-items"><li><span class="dot" style="background:${POINT_LAYERS.cultivadas.color}"></span>Ejemplar cultivado (GBIF)</li></ul><p class="lg-note">${fmt(S.ptsCount.cultivadas || 0)} coordenadas únicas visibles. Planta cultivada: no cuenta como presencia silvestre.</p>`;
+      body = `<ul class="lg-items"><li><span class="dot" style="background:${EVIDENCE_BY_KEY.hgc?.color}"></span>Ejemplar cultivado (GBIF)</li><li><span class="dot" style="background:${EVIDENCE_BY_KEY.hpc?.color}"></span>Ejemplar cultivado (PteridoPortal)</li></ul><p class="lg-note">${fmt(S.ptsCount.cultivadas || 0)} coordenadas únicas visibles. Planta cultivada: no cuenta como presencia silvestre.</p>`;
     } else if (id === "ecosistemas") {
       const vis = S.ecoNames.filter((n) => !S.ecoOff.has(n));
       body = S.ecoColor === "formacion"

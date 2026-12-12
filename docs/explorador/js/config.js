@@ -132,6 +132,11 @@ export const REFS = {
     corta: "Rodríguez et al. (2010)",
     completa: "Rodríguez, J. P., F. Rojas-Suárez & D. Giraldo Hernández (eds.). 2010. Libro rojo de los ecosistemas terrestres de Venezuela. Provita, Shell Venezuela y Lenovo (Venezuela), Caracas. 324 pp. ISBN 978-980-6774-05-6.",
   },
+  georref: {
+    nombre: "Georeferencing Best Practices (GBIF)",
+    corta: "Chapman & Wieczorek (2020)",
+    completa: "Chapman, A. D. & J. R. Wieczorek. 2020. Georeferencing Best Practices. GBIF Secretariat, Copenhague. https://doi.org/10.15468/doc-gg7h-s853",
+  },
   srtm: {
     nombre: "Modelo digital de elevación SRTM (30 m)",
     corta: "USGS (2014)",
@@ -340,7 +345,7 @@ export const EVIDENCE = [
   {
     base: true, key: "hp", short: "Herbario · PteridoPortal", label: `Espécimen de herbario · PteridoPortal ${refParen("pterido")} · estado declarado`,
     color: "#a8661c", method: "Estado escrito en la etiqueta del espécimen",
-    desc: "El estado aparece declarado en especímenes de herbario de PteridoPortal. No implica coordenada validada.",
+    desc: "El estado aparece declarado en especímenes de herbario de PteridoPortal. Si el ejemplar tiene coordenada y esta cae en otro estado, se decide con las mismas pistas que en GBIF (calidad_gbif.py): se usa el estado de la etiqueta, el de la coordenada o ninguno si no hay pistas suficientes. Los ejemplares cultivados van aparte.",
     scopes: ["estado", "custom"], stateList: true, presence: "area",
   },
   {
@@ -387,6 +392,12 @@ export const EVIDENCE = [
     key: "hgc", short: "Cultivada · herbario GBIF", label: `Cultivada (herbario) · ejemplar de una planta cultivada · GBIF ${refParen("gbif")}`,
     color: "#b08d57", method: "Coordenada del ejemplar cultivado cruzada con los límites estatales",
     desc: "Ejemplar de GBIF de una planta cultivada (jardín botánico, vivero, invernadero, arboreto, huerto o ejemplar vivo de una colección; calidad_gbif.py) cuya coordenada cae en el estado, con las demás reglas de calidad de «Herbario · GBIF». Documenta que la especie se cultiva allí, no que crezca de forma silvestre: no cuenta como presencia, no da puntos GPS de presencia (sus coordenadas se ven aparte, en la capa «Ejemplares cultivados») ni altitud.",
+    scopes: ["estado", "custom"], stateList: true, cultivated: true,
+  },
+  {
+    key: "hpc", short: "Cultivada · herbario PteridoPortal", label: `Cultivada (herbario) · ejemplar de una planta cultivada · PteridoPortal ${refParen("pterido")}`,
+    color: "#c9a36b", method: "Estado de la etiqueta del ejemplar cultivado, con la regla de calidad de «Herbario · PteridoPortal»",
+    desc: "Ejemplar de PteridoPortal de una planta cultivada (jardín botánico, vivero o ejemplar vivo; calidad_gbif.py) en el estado. Documenta que la especie se cultiva allí, no que crezca de forma silvestre: no cuenta como presencia, no da puntos GPS de presencia (sus coordenadas se ven aparte, en la capa «Ejemplares cultivados») ni altitud.",
     scopes: ["estado", "custom"], stateList: true, cultivated: true,
   },
   {
@@ -572,9 +583,9 @@ export const LAYERS = [
   },
   {
     id: "cultivadas", group: "biodiversidad", type: "points", defaultOn: false,
-    label: "Ejemplares cultivados (GBIF)",
+    label: "Ejemplares cultivados (GBIF y PteridoPortal)",
     source: "cultivadas",
-    citation: "GBIF.org (2026), descarga 0007594-261118162104854. Ejemplares de plantas cultivadas (jardín botánico, vivero, arboreto, ejemplar vivo; scripts/calidad_gbif.py). Coordenadas redondeadas a 3 decimales (ocurrencias_cultivadas.json).",
+    citation: "GBIF.org (2026), descarga 0007594-261118162104854; PteridoPortal (2026). Ejemplares de plantas cultivadas (jardín botánico, vivero, arboreto, ejemplar vivo; scripts/calidad_gbif.py). Coordenadas redondeadas a 3 decimales (ocurrencias_cultivadas.json).",
     info: "Dónde se ha recolectado cada especie como planta cultivada. No es presencia silvestre: estos puntos no cuentan en los análisis de área ni dan altitud. Respeta los filtros taxonómicos.",
   },
   {
@@ -763,17 +774,21 @@ export const ESTATUS_CULTIVADA = {
 };
 
 // ---------------------------------------------------------------------------
-// Correcciones de registros de GBIF (scripts/calidad_gbif.py → data/correcciones_gbif.json). Única
-// declaración de los textos: tipos de corrección (`t` de cada entrada) y pistas (`pistas`). La ficha
-// de la especie las muestra como nota en «Distribución en Venezuela» (views/taxon.js → correccionesBlock).
+// Correcciones de registros de herbario de GBIF y de PteridoPortal (scripts/calidad_gbif.py, la misma regla
+// para cada fuente → data/correcciones_gbif.json). Única declaración de los textos: fuentes (`f` de cada
+// entrada), tipos de corrección (`t`) y pistas (`pistas`). La ficha de la especie las muestra como nota en
+// «Distribución en Venezuela» (views/taxon.js → correccionesBlock).
 // ---------------------------------------------------------------------------
 export const CORRECCIONES_GBIF = {
+  fuentes: { G: "GBIF", P: "PteridoPortal" },
   tipos: {
     estado_declarado: { label: "Se cuenta en el estado de la etiqueta", efecto: "La coordenada se da por errónea: el ejemplar cuenta en el estado que declara su etiqueta, sin punto en el mapa ni altitud." },
     coordenada: { label: "Se usa la coordenada", efecto: "El estado de la etiqueta se da por erróneo: el ejemplar cuenta en el estado de su coordenada." },
     pendiente: { label: "Sin decidir", efecto: "No hay pistas suficientes para saber qué dato está mal: el ejemplar no cuenta en ningún estado ni como punto en el mapa; sigue contando como ejemplar de la especie en Venezuela." },
     excluir: { label: "Fuera de Venezuela", efecto: "La localidad está fuera de Venezuela: el ejemplar no se cuenta." },
-    nicho: { label: "Altitud fuera del rango de la especie", efecto: "El punto no se usa en el mapa ni para la altitud; cuenta en su estado solo si la etiqueta declara ese mismo estado." },
+    nicho: { label: "Punto fuera del rango de altitud de la especie", efecto: "El punto no se usa en el mapa; cuenta en su estado solo si la etiqueta declara ese mismo estado. La altitud de la etiqueta sí se usa." },
+    coord_aprox: { label: "Coordenada aproximada", efecto: "La altitud anotada en la etiqueta no cabe en ningún terreno alrededor de la coordenada (dentro de su margen de imprecisión): la coordenada se asignó a partir de la localidad y no marca el lugar de colecta. El punto no se usa en el mapa; el ejemplar cuenta en el estado de su etiqueta y con la altitud de la etiqueta." },
+    alt_atipica: { label: "Altitud de etiqueta atípica", efecto: "Probable errata (por ejemplo, pies por metros): esa altitud no se usa para el rango de la especie. El ejemplar sigue contando como siempre." },
   },
   pistas: {
     extranjero: "la localidad nombra un lugar de otro país",
@@ -790,8 +805,8 @@ export const CORRECCIONES_GBIF = {
     gemela_en_coordenada: "otros ejemplares de la misma localidad están en el estado de la coordenada",
     catalogo_apoya_declarado: "el Nuevo Catálogo registra la especie en el estado de la etiqueta, no en el de la coordenada",
     catalogo_apoya_coordenada: "el Nuevo Catálogo registra la especie en el estado de la coordenada, no en el de la etiqueta",
-    ejemplares_apoyan_declarado: "los demás ejemplares de GBIF de la especie están en el estado de la etiqueta y ninguno en el de la coordenada",
-    ejemplares_apoyan_coordenada: "los demás ejemplares de GBIF de la especie están en el estado de la coordenada y ninguno en el de la etiqueta",
+    ejemplares_apoyan_declarado: "los demás ejemplares de la especie en la misma fuente están en el estado de la etiqueta y ninguno en el de la coordenada",
+    ejemplares_apoyan_coordenada: "los demás ejemplares de la especie en la misma fuente están en el estado de la coordenada y ninguno en el de la etiqueta",
     duplicado_decidido: "duplicados de la misma colecta en otros herbarios, con la misma coordenada y el mismo estado, se decidieron así",
   },
 };

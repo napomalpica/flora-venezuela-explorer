@@ -97,16 +97,17 @@ def clave(lat, lon):
     return (round(lat, DECIMALES_CLAVE), round(lon, DECIMALES_CLAVE))
 
 
-def detectar_coordenadas(ruta_zip, interno=None):
+def detectar_coordenadas(ruta_zip, interno=None, fuente="gbif"):
     """Coordenadas de relleno por la regla 3, con un resumen por coordenada para la auditoría.
 
     El resultado se guarda junto a la descarga (data-fuentes/adicionales/coordenadas_relleno.json)
     y se reutiliza mientras la descarga y los umbrales sean los mismos."""
     st = os.stat(ruta_zip)
-    firma = [os.path.basename(str(ruta_zip)), st.st_size, int(st.st_mtime), interno, MIN_REGISTROS, MIN_FRACCION,
+    firma = [fuente, os.path.basename(str(ruta_zip)), st.st_size, int(st.st_mtime), interno, MIN_REGISTROS, MIN_FRACCION,
              DECIMALES_CLAVE, sorted(PALABRAS_ADMIN)]
+    # Caché por fuente: GBIF y PteridoPortal (desde el 2026-12-12) se evalúan por separado
     cache = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data-fuentes", "adicionales",
-                         "coordenadas_relleno.json")
+                         "coordenadas_relleno.json" if fuente == "gbif" else f"coordenadas_relleno_{fuente}.json")
     try:
         with open(cache, encoding="utf-8") as f:
             guardado = json.load(f)
@@ -114,34 +115,30 @@ def detectar_coordenadas(ruta_zip, interno=None):
             return {tuple(json.loads(k)): v for k, v in guardado["relleno"].items()}
     except (OSError, ValueError, KeyError):
         pass
-    relleno = _detectar(ruta_zip, interno)
+    relleno = _detectar(ruta_zip, interno, fuente)
     os.makedirs(os.path.dirname(cache), exist_ok=True)
     with open(cache, "w", encoding="utf-8") as f:
         json.dump({"firma": firma, "relleno": {json.dumps(list(k)): v for k, v in relleno.items()}}, f, ensure_ascii=False)
     return relleno
 
 
-def _detectar(ruta_zip, interno):
+def _detectar(ruta_zip, interno, fuente="gbif"):
     total = collections.Counter()
     admin = collections.Counter()
     especies = collections.defaultdict(set)
     instituciones = collections.defaultdict(collections.Counter)
     localidades = collections.defaultdict(collections.Counter)
-    with zipfile.ZipFile(ruta_zip) as zf:
-        nombre = interno or next(n for n in zf.namelist() if n.lower().endswith((".csv", ".txt", ".tsv")))
-        with zf.open(nombre) as raw:
-            lector = leer_gbif.lector(io.TextIOWrapper(raw, encoding="utf-8", errors="ignore", newline=""), "\t")
-            for row in lector:
-                try:
-                    k = clave(float(row.get("decimalLatitude")), float(row.get("decimalLongitude")))
-                except (TypeError, ValueError):
-                    continue
-                total[k] += 1
-                if localidad_administrativa(row.get("locality")) is not None:
-                    admin[k] += 1
-                especies[k].add(row.get("species") or "")
-                instituciones[k][row.get("institutionCode") or "(sin código)"] += 1
-                localidades[k][(row.get("locality") or "(vacía)")[:40]] += 1
+    for row in leer_gbif.filas_zip(ruta_zip, interno, fuente, validar=False):
+        try:
+            k = clave(float(row.get("decimalLatitude")), float(row.get("decimalLongitude")))
+        except (TypeError, ValueError):
+            continue
+        total[k] += 1
+        if localidad_administrativa(row.get("locality")) is not None:
+            admin[k] += 1
+        especies[k].add(row.get("species") or "")
+        instituciones[k][row.get("institutionCode") or "(sin código)"] += 1
+        localidades[k][(row.get("locality") or "(vacía)")[:40]] += 1
     relleno = {}
     for k, n in total.items():
         if n >= MIN_REGISTROS and admin[k] / n >= MIN_FRACCION:

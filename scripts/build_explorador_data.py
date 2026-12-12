@@ -542,7 +542,7 @@ def build_evidence(states_full, flora, fichas, points):
     pid_to_id = {s[19]: s[0] for s in species}
     valid_states = set(states_full)
 
-    ev = defaultdict(lambda: {"cat": set(), "catQ": set(), "hg": set(), "hgc": set(), "hp": set(),
+    ev = defaultdict(lambda: {"cat": set(), "catQ": set(), "hg": set(), "hgc": set(), "hp": set(), "hpc": set(),
                               "lrf": set(), "arb": set(), "pro": set(), "proQ": set(), "proC": set(),
                               "gg": {}, "gp": {}, "reg": [], "res": set()})
 
@@ -567,6 +567,9 @@ def build_evidence(states_full, flora, fichas, points):
                 stats["gbif_herb"] += 1
             elif fuentes.startswith("PteridoPortal"):
                 ev[sp]["hp"] |= sts
+                # Ejemplares cultivados (procesar_pteridoportal.py → estados_cultivados): «Cultivada · herbario
+                # PteridoPortal», aparte de la de GBIF (decisión del autor, 2026-12-12)
+                ev[sp]["hpc"] |= {s for s in (row.get("estados_cultivados") or "").split() if s in valid_states}
                 stats["pterido_herb"] += 1
             else:
                 stats["otras(" + fuentes + ")"] += 1
@@ -611,7 +614,7 @@ def build_evidence(states_full, flora, fichas, points):
     for s in species:
         e = ev[s[0]]
         explained = e["cat"] | e["hg"] | e["hp"] | e["lrf"] | e["arb"] | e["pro"] | set(e["gg"]) | set(e["gp"])
-        # (las evidencias cultivadas, hgc y proC, no entran en el campo 15: no pueden explicar un residuo)
+        # (las evidencias cultivadas, hgc, hpc y proC, no entran en el campo 15: no pueden explicar un residuo)
         for _, sts in e["reg"]:
             explained |= set(sts)
         rest = {x for x in s[15] if x not in explained}
@@ -627,7 +630,7 @@ def build_evidence(states_full, flora, fichas, points):
         o = {}
         e["catQ"] -= e["cat"]  # si otra fila del Catálogo lo da como firme, prevalece la firme
         e["proQ"] -= e["pro"]  # idem con los protólogos
-        for k in ("cat", "catQ", "hg", "hgc", "hp", "lrf", "arb", "pro", "proQ", "proC", "res"):
+        for k in ("cat", "catQ", "hg", "hgc", "hp", "hpc", "lrf", "arb", "pro", "proQ", "proC", "res"):
             if e[k]:
                 o[k] = sorted(e[k])
         for k in ("gg", "gp"):
@@ -656,7 +659,10 @@ def build_evidence(states_full, flora, fichas, points):
             "hg": "data-curacion/auditoria_taxonomia.csv (GBIF Herbario, estado por coordenada)",
             "hgc": ("data-curacion/auditoria_taxonomia.csv, columna estados_cultivados (ejemplares cultivados de GBIF: "
                     "jardín, vivero, ejemplar vivo…; calidad_gbif.es_cultivado). No es presencia silvestre ni da altitud"),
-            "hp": "data-curacion/auditoria_taxonomia.csv (PteridoPortal, estado declarado)",
+            "hp": ("data-curacion/auditoria_taxonomia.csv (PteridoPortal, estado declarado; si la coordenada lo "
+                   "contradice, decide la regla de calidad de calidad_gbif.py)"),
+            "hpc": ("data-curacion/auditoria_taxonomia.csv, columna estados_cultivados de PteridoPortal (ejemplares "
+                    "cultivados; calidad_gbif.es_cultivado). No es presencia silvestre ni da altitud"),
             "gg": "docs/data/ocurrencias_gps.json (src G) × estados.geojson",
             "gp": "docs/data/ocurrencias_gps.json (src P) × estados.geojson",
             "reg": "docs/data/fichas_detalle.json → regionales",

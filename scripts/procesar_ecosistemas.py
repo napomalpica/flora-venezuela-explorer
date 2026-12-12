@@ -301,17 +301,10 @@ def collect_occurrence_points(by_norm):
             if not member:
                 continue
             print(f"  Leyendo PteridoPortal: {pzip.name} -> {member}")
-            raw_bytes = zf.read(member)
-            try:
-                raw_bytes[:4096].decode("utf-8")
-                enc = "utf-8"
-            except UnicodeDecodeError:
-                enc = "cp1252"
-            text = raw_bytes.decode(enc, errors="replace")
-            first_line = text.splitlines()[0] if text else ""
-            delim = "\t" if first_line.count("\t") > first_line.count(",") else ","
-            reader = csv.DictReader(io.StringIO(text), delimiter=delim)
-            for row in reader:
+            # Misma regla de calidad y de relleno que GBIF, con los registros de PteridoPortal (2026-12-12)
+            relleno_p = coordenadas_relleno.detectar_coordenadas(pzip, member, fuente="pterido")
+            calidad_p = calidad_gbif.cargar(pzip, member, fuente="pterido")
+            for row in leer_gbif.filas_pteridoportal(pzip, member):
                 stats["pterido_rows"] += 1
                 sp_col = row.get("scientificName") or row.get("sciname") or ""
                 add_point(
@@ -320,6 +313,9 @@ def collect_occurrence_points(by_norm):
                     row.get("decimalLatitude"),
                     row.get("coordinateUncertaintyInMeters"),
                     "pterido_pts",
+                    row,
+                    relleno_p,
+                    calidad_p,
                 )
 
     print(
