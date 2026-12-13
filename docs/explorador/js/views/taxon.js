@@ -208,7 +208,7 @@ export async function render(root, { args }) {
           const o = obras.get(r.id);
           return `<li><p>${o ? `${esc(o.cita_completa)}${safeUrl(o.url) ? ` <a href="${esc(safeUrl(o.url))}" target="_blank" rel="noopener">Enlace ↗</a>` : ""}` : esc(r.id)}</p>
             ${pdfRefs.has(r.id) ? `<p class="small">Localizada en ${pageRefs(pdfRefs.get(r.id), pdfc)}</p>` : ""}
-            <p class="muted">Citada como ${r.nombre_obra ? r.nombre_obra.split(/;\s*/).map((n) => sciName(n)).join("; ") : "—"}${r.states?.length ? ` · ${r.states.map((s) => esc(STATES[s] || s)).join(", ")}` : ""}${r.alt_min != null || r.alt_max != null ? ` · ${altText(r.alt_min, r.alt_max)}` : ""}${r.notas ? ` · ${esc(r.notas)}` : ""}</p></li>`;
+            <p class="muted">Citada como ${r.nombre_obra ? r.nombre_obra.split(/;\s*/).map((n) => sciName(n)).join("; ") : "—"}${r.states?.length ? ` · ${r.states.map((s) => esc(STATES[s] || s)).join(", ")}` : ""}${r.states_cult?.length ? ` · cultivada en ${r.states_cult.map((s) => esc(STATES[s] || s)).join(", ")} (no es presencia silvestre)` : r.cultivada ? " · cultivada según la obra (no es presencia silvestre)" : ""}${r.alt_min != null || r.alt_max != null ? ` · ${altText(r.alt_min, r.alt_max)}` : ""}${r.notas ? ` · ${esc(r.notas)}` : ""}</p></li>`;
         }).join("")}</ol>` : `<p class="muted">La especie no aparece en las ${fmt(obras.size)} obras regionales indexadas.</p>`}
       </section>
 
@@ -242,7 +242,7 @@ export async function render(root, { args }) {
           <div class="ramp sm">${EV_RAMP.slice(1).map((c, i) => `<span style="background:${c}" title="${i + 1}"></span>`).join("")}</div>
           <div class="ramp-l"><span>1</span><span>${EV_RAMP.length - 1}+</span></div>
           ${evKeys.some((k) => evidenceDef(k).doubtful) ? `<span class="muted small">Contorno azul discontinuo: registro dudoso («?») del Nuevo Catálogo de la Flora Vascular de Venezuela o de un protólogo; no se cuenta como evidencia.</span>` : ""}
-          ${evKeys.some((k) => evidenceDef(k).cultivated) ? `<span class="muted small">Contorno ocre punteado: planta cultivada (ejemplar de herbario o material de una revisión); documenta el cultivo, no la presencia silvestre.</span>` : ""}
+          ${evKeys.some((k) => evidenceDef(k).cultivated) ? `<span class="muted small">Contorno ocre punteado: planta cultivada (ejemplar de herbario, material de una revisión o planta cultivada según una obra regional); documenta el cultivo, no la presencia silvestre.</span>` : ""}
           <span id="gps-legend" class="muted small"></span>
         </div>
       </div>

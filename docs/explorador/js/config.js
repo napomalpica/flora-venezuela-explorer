@@ -408,6 +408,12 @@ export const EVIDENCE = [
     scopes: ["estado", "custom"], stateList: true, cultivated: true,
   },
   {
+    key: "regc", short: "Cultivada · bibliografía regional", label: "Cultivada · planta cultivada citada en una obra florística regional",
+    color: "#d9a066", method: "Fila de la lista de la obra que la da como cultivada, con su página",
+    desc: "Una obra regional (inventario o estudio etnobotánico) cita la especie como planta cultivada en el estado (conuco, huerto, jardín). Documenta que la especie se cultiva allí, no que crezca de forma silvestre: no cuenta como presencia ni da altitud (compilar_regionales.py; nota «cultivada según la obra»). Se listan las obras.",
+    scopes: ["estado", "custom"], stateList: true, cultivated: true, works: true,
+  },
+  {
     key: "res", short: "Sin desglose", label: "Estado consolidado sin fuente desagregada",
     color: "#8a8a8a", method: "Control de auditoría",
     desc: "El estado está en la distribución consolidada (flora.json) pero no se explica por ninguna de las fuentes anteriores en los archivos de auditoría. Se muestra para no ocultarlo; requiere revisión.",

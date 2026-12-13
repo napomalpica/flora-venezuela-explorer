@@ -187,6 +187,8 @@ export async function getEvidence() {
       byObra.get(obra).add(sp);
       for (const st of sts) addWork(touch(st, sp), "reg", obra);
     }
+    // Plantas cultivadas según una obra regional (clave «regc», lista de estados): qué obra lo dice
+    for (const [obra, sts] of e.regcO || []) for (const st of sts) addWork(touch(st, sp), "regc", obra);
   }
   // Especies con alguna ubicación subnacional (estado o coordenada) confirmada en alguna fuente: un
   // registro dudoso («?»), «Sin desglose» o de planta cultivada solo no cuenta como ubicación

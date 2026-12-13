@@ -27,6 +27,17 @@ OUT_DIR = ROOT / "data-fuentes" / "regionales" / "compilado"
 OUT_INDEX = OUT_DIR / "regionales_index.json"
 
 
+# Fila de una planta que la obra da como cultivada (marca que escriben lista_desde_transcripcion.py y
+# extraer_listas_regionales.py en la nota). Decisión del autor (2026-12-13): documenta el cultivo en el
+# estado, no la presencia silvestre; va aparte (evidencia «regc» de evidencia.json), no da altitud ni
+# cuenta en los estados de la especie en la obra (como hgc y proC).
+MARCA_CULTIVADA = re.compile(r"\bcultivada según la obra\b", re.I)
+
+
+def es_fila_cultivada(nota: str) -> bool:
+    return bool(MARCA_CULTIVADA.search(nota or ""))
+
+
 def norm_states(raw_val):
     if not raw_val:
         return []
@@ -186,6 +197,7 @@ def main():
         unmatched = []
         n_grafias = 0
         n_homonimos = 0
+        n_cultivadas = 0   # filas «cultivada según la obra»
 
         for r in rows:
             raw_name = (r.get("nombre_original") or "").strip()
@@ -281,15 +293,22 @@ def main():
                     ),
                     "orig_names": [],
                     "states": set(),
+                    "states_cult": set(),
+                    "silvestre": False,
                     "alts": [],
                     "notas": [],
                 }
             e = agrupadas[acc_id]
             if raw_name and raw_name not in e["orig_names"]:
                 e["orig_names"].append(raw_name)
-            e["states"].update(ests)
-            if amin is not None or amax is not None:
-                e["alts"].append((amin, amax))
+            if es_fila_cultivada(nota):
+                e["states_cult"].update(ests)
+                n_cultivadas += 1
+            else:
+                e["silvestre"] = True
+                e["states"].update(ests)
+                if amin is not None or amax is not None:
+                    e["alts"].append((amin, amax))
             if nota and nota not in e["notas"]:
                 e["notas"].append(nota)
 
@@ -333,6 +352,11 @@ def main():
                 "baseId": base_id,
                 "nuevosEstados": nuevos_est,
             })
+            if not e["silvestre"]:
+                species_list[-1]["cultivada"] = True
+            cult = sorted(e["states_cult"] - e["states"])
+            if cult:
+                species_list[-1]["statesCult"] = cult
 
         obra_meta = {
             "id_obra": id_obra,
@@ -356,6 +380,7 @@ def main():
             "n_aportan_estados": n_aportan_est,
             "n_sin_match": len(unmatched),
             "n_grafias_unidas": n_grafias,
+            "n_filas_cultivadas": n_cultivadas,
         }
 
         with open(OUT_DIR / f"{id_obra}.json", "w", encoding="utf-8") as f:
@@ -371,6 +396,7 @@ def main():
             f"  [OK] {id_obra:36s}: {len(species_list):4d} spp. POWO "
             f"(+{n_nuevas:2d} nuevas | {n_aportan_est:3d} aportan estado | {len(unmatched):2d} sin match"
             + (f" | {n_grafias} grafías unidas" if n_grafias else "")
+            + (f" | {n_cultivadas} filas cultivadas" if n_cultivadas else "")
             + (f" | {n_homonimos} homónimos por autor" if n_homonimos else "")
             + ((f" | {n_alt_copiada} altitudes por fila descartadas: "
                 + ("extractor genérico sin revisar" if sin_altitud_filas else "= rango de la obra")) if n_alt_copiada else "") + ")"

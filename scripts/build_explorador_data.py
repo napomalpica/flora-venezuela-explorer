@@ -544,7 +544,7 @@ def build_evidence(states_full, flora, fichas, points):
 
     ev = defaultdict(lambda: {"cat": set(), "catQ": set(), "hg": set(), "hgc": set(), "hp": set(), "hpc": set(),
                               "lrf": set(), "arb": set(), "pro": set(), "proQ": set(), "proC": set(),
-                              "gg": {}, "gp": {}, "reg": [], "res": set()})
+                              "gg": {}, "gp": {}, "reg": [], "regc": set(), "regcO": [], "res": set()})
 
     # 2a. Registros originales (auditoria_taxonomia.csv)
     stats = defaultdict(int)
@@ -604,7 +604,14 @@ def build_evidence(states_full, flora, fichas, points):
     for sid, d in fichas["species"].items():
         for r in d.get("regionales", []) or []:
             sts = sorted(s for s in (r.get("states") or []) if s in valid_states)
-            ev[int(sid)]["reg"].append([r["id"], sts])
+            # Planta que la obra da como cultivada: sus estados van a «regc» (no son presencia silvestre;
+            # decisión del autor, 2026-12-13); la obra solo entra en «reg» si también la da silvestre
+            if not r.get("cultivada"):
+                ev[int(sid)]["reg"].append([r["id"], sts])
+            cult = sorted(s for s in (r.get("states_cult") or []) if s in valid_states)
+            if cult:
+                ev[int(sid)]["regc"].update(cult)
+                ev[int(sid)]["regcO"].append([r["id"], cult])
 
     # 2c-bis. Altitud propia del Catálogo
     cat_alt = catalog_altitude(flora)
@@ -630,7 +637,7 @@ def build_evidence(states_full, flora, fichas, points):
         o = {}
         e["catQ"] -= e["cat"]  # si otra fila del Catálogo lo da como firme, prevalece la firme
         e["proQ"] -= e["pro"]  # idem con los protólogos
-        for k in ("cat", "catQ", "hg", "hgc", "hp", "hpc", "lrf", "arb", "pro", "proQ", "proC", "res"):
+        for k in ("cat", "catQ", "hg", "hgc", "hp", "hpc", "lrf", "arb", "pro", "proQ", "proC", "regc", "res"):
             if e[k]:
                 o[k] = sorted(e[k])
         for k in ("gg", "gp"):
@@ -638,6 +645,8 @@ def build_evidence(states_full, flora, fichas, points):
                 o[k] = dict(sorted(e[k].items()))
         if e["reg"]:
             o["reg"] = e["reg"]
+        if e["regcO"]:
+            o["regcO"] = e["regcO"]
         if sp in cat_alt:
             o["catAlt"] = cat_alt[sp]
         elif o.get("cat"):
@@ -666,6 +675,9 @@ def build_evidence(states_full, flora, fichas, points):
             "gg": "docs/data/ocurrencias_gps.json (src G) × estados.geojson",
             "gp": "docs/data/ocurrencias_gps.json (src P) × estados.geojson",
             "reg": "docs/data/fichas_detalle.json → regionales",
+            "regc": ("docs/data/fichas_detalle.json → regionales, filas «cultivada según la obra» (states_cult; "
+                     "compilar_regionales.es_fila_cultivada). No es presencia silvestre ni da altitud; «regcO» = "
+                     "[obra, estados]"),
             "lrf": "data-curacion/libro_rojo_2020_fichas_lara.csv (Huérfano et al. 2020, fichas)",
             "arb": "data-fuentes/listas_rojas/arboles_endemicos_provita_bgci_2022.csv (Provita & BGCI 2022, GBIF)",
             "pro": "data-curacion/protologos_ubicacion.csv (protólogo o literatura taxonómica, con página; detalle en protologos.json)",

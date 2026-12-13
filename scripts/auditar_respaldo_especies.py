@@ -97,7 +97,7 @@ MIN_GPS_HERBARIO = 1
 CLAVES_ALTITUD = frozenset({"catAlt", "altRef"})
 # catQ/proQ: dudosos («?»); res: auditoría; hgc/proC: plantas cultivadas (ejemplar de GBIF o material de una
 # revisión), que documentan el cultivo en ese estado, no la presencia silvestre (decisión del autor, 2026-12-08)
-CLAVES_NO_PRESENCIA_ESTADO = frozenset({"catQ", "proQ", "res", "hgc", "hpc", "proC"})
+CLAVES_NO_PRESENCIA_ESTADO = frozenset({"catQ", "proQ", "res", "hgc", "hpc", "proC", "regc"})
 FLAG_EXTINTO = 1
 MAX_GBIF_IDS_POR_FILA = 200
 
@@ -302,6 +302,8 @@ def detalle_biblio_venezolana(srcs: list[int], e: dict, lr_code: str, en_lre: bo
         hits.append("protólogo/revisión")
     elif e.get("proC"):
         hits.append("revisión (material cultivado)")
+    if not e.get("reg") and e.get("regcO"):
+        hits.append(f"reg cultivada({len(e['regcO'])})")
     if lr_code and lr_code != "NE":
         hits.append(f"LR2020({lr_code})")
     elif e.get("lrf"):
@@ -331,7 +333,7 @@ def respaldos_fechados(srcs, e, lr_code, en_lre, pro_por_pid, pid, anio_obra) ->
             out.append((etiqueta, ANIO_FUENTE[etiqueta], ["ref", ref]))
         elif etiqueta.startswith("LR2020("):
             out.append((etiqueta, 2020, ["ref", "libroRojo"]))
-    for oid, _est in e.get("reg") or []:
+    for oid, _est in (e.get("reg") or []) + (e.get("regcO") or []):
         a = anio_obra.get(oid)
         if a is None:
             sys.exit(f"[ERROR] obras.json: sin año para la obra {oid}")

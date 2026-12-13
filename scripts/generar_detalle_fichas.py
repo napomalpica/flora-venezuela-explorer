@@ -507,9 +507,19 @@ def extract_regional_row_fields(r, species_base, exact_map, bino_map, powo_map):
     else:
         notas = str(raw_notas).strip()
 
+    # Planta que la obra da como cultivada (compilar_regionales.py → es_fila_cultivada): sus estados van
+    # aparte (states_cult) y no son presencia silvestre (decisión del autor, 2026-12-13)
+    st_cult = sorted({
+        resolve_state(s) or str(s).strip().upper()
+        for s in (r.get("statesCult") or [])
+        if (resolve_state(s) or str(s).strip().upper()) in VALID_SIGLAS
+    })
+
     return {
         "sp_id": sp_id,
         "states": st_clean,
+        "states_cult": st_cult,
+        "cultivada": bool(r.get("cultivada")),
         "alt_min": alt_min,
         "alt_max": alt_max,
         "notas": notas,
@@ -735,14 +745,19 @@ def main():
                     continue
                 seen_in_obra.add(sp_id)
 
-                regionales_by_sp[sp_id].append({
+                fila = {
                     "id": oid,
                     "states": parsed["states"],
                     "alt_min": parsed["alt_min"],
                     "alt_max": parsed["alt_max"],
                     "notas": parsed["notas"],
                     "nombre_obra": parsed["nombre_obra"],
-                })
+                }
+                if parsed["cultivada"]:
+                    fila["cultivada"] = True
+                if parsed["states_cult"]:
+                    fila["states_cult"] = parsed["states_cult"]
+                regionales_by_sp[sp_id].append(fila)
                 total_reg_links += 1
 
         log(f"   Obras regionales indexadas: {len(obras_dict)} | Especies con citas regionales: {len(regionales_by_sp):,} ({total_reg_links:,} menciones)")
