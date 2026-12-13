@@ -190,8 +190,16 @@ def familias_transcripcion(id_obra: str) -> dict:
     out = {}
     for f in TRANS.glob(f"{id_obra}*.csv"):
         with f.open(encoding="utf-8") as fh:
+            ultimo_genero = ""
             for r in csv.DictReader(l for l in fh if not l.startswith("#")):
                 t = (r.get("taxon_impreso") or "").lstrip("*")
+                # género abreviado («H. moritziana»): el último género escrito con esa inicial, como
+                # en lista_desde_transcripcion.py (opción «abreviado»)
+                ma = re.match(r"^([A-Z][a-z]?)\.\s+(?=[a-z])", t)
+                if ma and ultimo_genero.startswith(ma.group(1)):
+                    t = ultimo_genero + " " + t[ma.end():]
+                elif re.match(r"^[A-Z][a-zë]+\b", t):
+                    ultimo_genero = re.match(r"^([A-Z][a-zë]+)\b", t).group(1)
                 m = re.search(r"\(([A-Z][a-z]+(?:aceae|ae))\)\s*$", t)
                 fam = (r.get("familia") or "").strip() or (m.group(1) if m else "")
                 if fam:

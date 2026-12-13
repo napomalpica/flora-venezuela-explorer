@@ -143,6 +143,90 @@ OBRAS = {
                       "de híbrido Hypericum juniperinum × cardonae. Los nombres «ined.» (no publicados) se escriben "
                       "tal como los imprime la obra y el cruce con la WCVP los deja sin unir.",
     },
+    "bosques_guaramacal_cuello_2009": {
+        "cita": "Cuello & Cleef 2009, Appendix 1",
+        "abreviado": True,
+        "especies": 486, "fuente_total": "Resultados (p. 114): 388 morfoespecies en las parcelas (309 determinadas "
+                                         "a especie, 55 a género, 9 a familia y 15 sin determinar) y «an additional "
+                                         "177 species» anotadas o colectadas para describir el bosque, fuera de las parcelas",
+        "diferencia": "El Appendix 1 (pp. 149-152) tiene 528 entradas: 460 con epíteto (459 especies; las de «*», "
+                      "anotadas fuera de las parcelas, se anotan) y 68 determinadas solo a género («sp.», «sp.1», "
+                      "«Pilea A») o indeterminadas, que no se escriben. La obra no suma sus dos cifras en un total: "
+                      "309 determinadas a especie en las parcelas + 177 adicionales = 486; la diferencia con 459 es "
+                      "de la propia obra (las 177 incluyen entradas solo a género).",
+    },
+    "la_montana_merida_kelly_1994": {
+        "cita": "Kelly et al. 1994, Tabla 2",
+        "no_cuentan": {
+            "Elaphoglossum muscosum": "Vasco (2011, Blumea 56(2): 186 y 189) restringe E. muscosum a México, "
+                "Centroamérica septentrional, las Antillas Mayores y el sur de Brasil, y dice que en el norte de "
+                "Sudamérica el nombre se aplica a E. lehmannianum; se trata como en Cuello et al. (2010)",
+        },
+        "especies": 219, "fuente_total": "Resultados (p. 433) y resumen: «219 taxa» en la parcela de 1,5 ha (Tabla 2)",
+        "diferencia": "La Tabla 2 numera los 219 taxones. Se escriben los que tienen epíteto; los determinados solo a "
+                      "género, a familia o sin determinar («indet», «Lauraceae (8 morphospecies)») no se escriben.",
+    },
+    "epifitas_la_montana_kelly_2004": {
+        "cita": "Kelly et al. 2004, Appendix 1",
+        "no_cuentan": {
+            "Elaphoglossum muscosum": "Vasco (2011, Blumea 56(2): 186 y 189) restringe E. muscosum a México, "
+                "Centroamérica septentrional, las Antillas Mayores y el sur de Brasil, y dice que en el norte de "
+                "Sudamérica el nombre se aplica a E. lehmannianum; se trata como en Cuello et al. (2010)",
+        },
+        "especies": 159, "fuente_total": "Tabla 2 (p. 646): especies vasculares dependientes de toda la parcela de 1,5 ha "
+                                         "(17 + 3 + 5 + 6 + 84 + 4 trepadoras, hemiepífitas, hemiparásitas y epífitas "
+                                         "angiospermas, y 4 + 36 pteridófitos = 159)",
+        "diferencia": "159 filas vasculares en el Appendix 1 = 159 de la Tabla 2. Se escriben las que tienen epíteto; las "
+                      "determinadas solo a género o a familia no se escriben. Briófitos y líquenes no se toman.",
+    },
+    "bajo_caura_rosales_2001": {
+        "cita": "Rosales et al. 2001, Tabla 2",
+        "especies": 90, "fuente_total": "Resultados (p. 106): «A list of 90 species with at least 10 individuals in the "
+                                        "51 sample plots» (Tabla 2); la riqueza total del corredor es de 258 especies (p. 106), "
+                                        "pero la obra no publica esa lista",
+        "diferencia": "La Tabla 2 (pp. 109-111) tiene 90 filas: 83 con epíteto, 4 solo a género («Licania sp.», «Trichilia sp.») "
+                      "y 3 solo a familia (no se escriben).",
+    },
+    "caatinga_la_esmeralda_coomes_1996": {
+        "cita": "Coomes & Grubb 1996, Tablas 6 y 7",
+        "abreviado": True,
+        "especies": 77, "fuente_total": "La obra no da un total de especies: se toman todas las filas de las Tablas 6 "
+                                        "(árboles y arbustos) y 7 (hierbas, trepadoras y epífitas)",
+        "diferencia": "77 filas con nombre (sin las «Unknown genus», «Undetermined», «unidentified» ni «Fern sp.»). Se "
+                      "escriben las que tienen epíteto; las determinadas solo a género no se escriben.",
+    },
+    "sabanas_parupa_ramirez_2007": {
+        "cita": "Ramírez et al. 2007, Tabla A1",
+        "especies": 106, "fuente_total": "Resultados (p. 319): «The number of species recorded in all studied savannas "
+                                         "was 106 (Appendix 1)»",
+        "diferencia": "106 filas en la Tabla A1: 105 con epíteto y «Axonopus sp.» (solo a género, no se escribe).",
+    },
+    "trepadoras_joti_zent_2016": {
+        "cita": "Zent & Zent 2016, Tabla 1",
+        "especies": 136, "fuente_total": "Resumen: «alrededor de 130 especies (en 50 familias)» determinadas; la Tabla 1 "
+                                         "tiene 136 filas con nombre latino",
+        "diferencia": "136 filas con nombre latino (algunos nombres se repiten en varias filas, una por nombre jotï). Se "
+                      "escriben las que tienen epíteto; las determinadas solo a género no se escriben. La obra no "
+                      "explica los códigos de localidad de cada fila: se usan los estados de la obra (AM BO).",
+    },
+    "agricultura_pume_saturno_2016": {
+        "cita": "Saturno & Zent 2016",
+        "especies": 14, "fuente_total": "La obra no da un total: se toman las 14 especies con nombre científico completo "
+                                        "del Cuadro 1, del texto (pp. 663-664) y del Cuadro 2",
+    },
+    "cultivos_jodi_zent_2012": {
+        "cita": "Zent & Zent 2012, Tabla 4",
+        "especies": 60, "fuente_total": "La obra no da un total: la Tabla 4 (pp. 313-315) tiene 60 filas con nombre "
+                                        "latino (y 7 con «?»)",
+        "diferencia": "60 filas con nombre latino. Se escriben las que tienen epíteto; las determinadas solo a género "
+                      "no se escriben. Toda fila es una planta cultivada según la obra (nota de cada fila).",
+    },
+    "embalse_pueblo_viejo_pietrangeli_2011": {
+        "cita": "Pietrangeli et al. 2011, Tabla 1",
+        "especies": 257, "fuente_total": "Resultados (p. 243) y resumen: «257 especies, agrupadas en 196 géneros y 66 familias»",
+        "diferencia": "257 filas numeradas en la Tabla 1: 27 «Desconocido MP-…» (no se transcriben) y 230 con nombre; "
+                      "se escriben las que tienen epíteto, no las determinadas solo a género.",
+    },
     "tercer_puente_orinoco_diaz_2009": {
         "cita": "Díaz-Pérez 2009, Anexo 1",
         "especies": 110, "fuente_total": "Resumen y Resultados (pp. 337 y 340): «110 especies pertenecientes a 92 géneros y 49 familias»",
@@ -258,9 +342,9 @@ def main():
             if t.startswith(m):
                 t = t[len(m):].strip()
                 notas.append(txt)
-        ma = re.match(r"^([A-Z])\.\s+(?=[a-z])", t)
+        ma = re.match(r"^([A-Z][a-z]?)\.\s+(?=[a-z])", t)   # «E. spicata»; «Ch. purdieana» (Chusquea)
         if cfg.get("abreviado") and ma:
-            if not ultimo_genero or ultimo_genero[0] != ma.group(1):
+            if not ultimo_genero or not ultimo_genero.startswith(ma.group(1)):
                 raise SystemExit(f"Género abreviado sin género previo con esa inicial: {t}")
             t_lista = t
             t = ultimo_genero + " " + t[ma.end():]
@@ -277,6 +361,10 @@ def main():
             solo_genero.append(t)
             continue
         if not mt or mt["ep"] in ("sp", "spp", "indeterminada", "indeterminado", "indet"):
+            mg = re.match(r"^([A-Z][a-zë]+)\b", t)
+            if mg and not ma:
+                # «Huperzia sp.», «Pilea A» seguidos de «H. mollicoma», «P. rhombea» (Cuello & Cleef 2009)
+                ultimo_genero = mg.group(1)
             solo_genero.append(t)
             continue
         nombre = f"{mt['gen']} {mt['ep']}"

@@ -1,0 +1,232 @@
+# Pietrangeli, Villarreal & Gil 2011, Tabla 1 (PDF pp. 9-28, impresas 245-264; la tabla es una imagen): 257 filas numeradas, leídas una a una en la imagen; se escribe la columna «Nombre Científico» (no la de sinónimos), con la «Familia» de la obra. Las 27 filas «Desconocido MP-…» (núms. 40-45, 80, 143-145, 154-158, 170, 173, 181, 186-189, 191, 205, 206, 225 y 226) no se escriben. Las marcas «*» (valor comercial), «**» (potencialmente amenazada) y «***» (especie de los bosques semisiempreverdes estacionales de las planicies inundables de los ríos Grande y Chiquito, p. 243) no se transcriben.
+pagina_pdf,taxon_impreso,familia,nota
+9,Anisacanthus secundus Leonard,Acanthaceae,n.º 1 de la Tabla 1
+9,Aphelandra scabra (Vahl) Sm.,Acanthaceae,n.º 2 de la Tabla 1
+9,Aphelandra sp. MP-4304,Acanthaceae,n.º 3 de la Tabla 1
+9,Bravaisia integerrima (Spreng.) Standl.,Acanthaceae,n.º 4 de la Tabla 1
+9,Ruellia macrophylla Vahl,Acanthaceae,n.º 5 de la Tabla 1
+9,Achatocarpus nigricans Triana,Achatocarpaceae,n.º 6 de la Tabla 1
+9,Pfaffia iresinoides (Kunth) Spreng.,Amaranthaceae,n.º 7 de la Tabla 1
+9,Anacardium excelsum (Bertero ex Kunth) Skeels,Anacardiaceae,n.º 8 de la Tabla 1
+9,Astronium graveolens Jacq.,Anacardiaceae,n.º 9 de la Tabla 1
+9,Spondias mombin L.,Anacardiaceae,n.º 10 de la Tabla 1
+9,Tapirira cf. guianensis Aubl.,Anacardiaceae,n.º 11 de la Tabla 1
+9,Guatteria schomburgkiana Mart.,Annonaceae,n.º 12 de la Tabla 1
+9,Allamanda cathartica L.,Apocynaceae,n.º 13 de la Tabla 1
+10,Aspidosperma cuspa (Kunth) S.F.Blake ex Pittier,Apocynaceae,n.º 14 de la Tabla 1
+10,Calotropis procera (Aiton) Dryand.,Apocynaceae,n.º 15 de la Tabla 1
+10,Fischeria stellata (Vell.) E. Fourn.,Apocynaceae,n.º 16 de la Tabla 1
+10,Mandevilla subsagittata (Ruiz & Pav.) Woodson,Apocynaceae,n.º 17 de la Tabla 1
+10,Sarcostemma clausum (Jacq.) Schult.,Apocynaceae,n.º 18 de la Tabla 1
+10,Tabernaemontana cymosa Jacq.,Apocynaceae,n.º 19 de la Tabla 1
+10,Thevetia ahouai (L.) A.DC.,Apocynaceae,n.º 20 de la Tabla 1
+10,Aralia excelsa (Griseb.) J.Wen,Araliaceae,n.º 21 de la Tabla 1
+10,Acrocomia aculeata (Jacq.) Lodd. ex Mart.,Arecaceae,n.º 22 de la Tabla 1
+10,Attalea butyracea (Mutis ex L.f.) Wess. Boer,Arecaceae,n.º 23 de la Tabla 1
+10,Bactris setulosa H. Karst.,Arecaceae,n.º 24 de la Tabla 1
+11,Desmoncus orthacanthos Mart.,Arecaceae,n.º 25 de la Tabla 1
+11,Sabal mauritiiformis (H.Karst.) Griseb. & H.Wendl.,Arecaceae,n.º 26 de la Tabla 1
+11,Asplenium laetum Sw.,Aspleniaceae,n.º 27 de la Tabla 1
+11,Adenocalymma patulum (Miers) L.G.Lohmann,Bignoniaceae,n.º 28 de la Tabla 1
+11,Anemopaegma chrysoleucum (Kunth) Sandwith,Bignoniaceae,n.º 29 de la Tabla 1
+11,Bignonia aequinoctialis L.,Bignoniaceae,n.º 30 de la Tabla 1
+11,Bignonia corymbosa (Vent.) L.G.Lohmann,Bignoniaceae,n.º 31 de la Tabla 1
+11,Bignonia hyacinthina (Standl.) L.G.Lohmann,Bignoniaceae,n.º 32 de la Tabla 1
+11,Dolichandra unguis-cati (L.) L.G.Lohmann,Bignoniaceae,n.º 33 de la Tabla 1
+12,Fridericia dichotoma (Jacq.) L.G.Lohmann,Bignoniaceae,n.º 34 de la Tabla 1
+12,Jacaranda copaia (Aubl.) D. Don,Bignoniaceae,n.º 35 de la Tabla 1
+12,Pleonotoma variabilis (Jacq.) Miers,Bignoniaceae,n.º 36 de la Tabla 1
+12,Tabebuia ochracea A.H. Gentry,Bignoniaceae,n.º 37 de la Tabla 1
+12,Tabebuia rosea (Bertol.) Bertero ex A.DC.,Bignoniaceae,n.º 38 de la Tabla 1
+12,Tanaecium tetragonolobum (Jacq.) L.G.Lohmann,Bignoniaceae,n.º 39 de la Tabla 1
+12,Bixa orellana L.,Bixaceae,n.º 46 de la Tabla 1
+12,Cochlospermum vitifolium (Willd.) Spreng.,Bixaceae,n.º 47 de la Tabla 1
+13,Cordia alba (Jacq.) Roem. & Schult.,Boraginaceae,n.º 48 de la Tabla 1
+13,Cordia alliodora (Ruiz & Pav.) Oken,Boraginaceae,n.º 49 de la Tabla 1
+13,Cordia thaisiana G.Agostini,Boraginaceae,n.º 50 de la Tabla 1
+13,Cordia toqueve Aubl.,Boraginaceae,n.º 51 de la Tabla 1
+13,Cordia sp. MP-4574,Boraginaceae,n.º 52 de la Tabla 1
+13,Cordia sp. MP-4589,Boraginaceae,n.º 53 de la Tabla 1
+13,Heliotropium indicum L.,Boraginaceae,n.º 54 de la Tabla 1
+13,Heliotropium procumbens Mill.,Boraginaceae,n.º 55 de la Tabla 1
+13,Bromelia pinguin L.,Bromeliaceae,n.º 56 de la Tabla 1
+13,Bursera simaruba (L.) Sarg.,Burseraceae,n.º 57 de la Tabla 1
+13,Acanthocereus tetragonus (L.) Hummelink,Cactaceae,n.º 58 de la Tabla 1
+13,Cereus hexagonus (L.) Miller,Cactaceae,n.º 59 de la Tabla 1
+13,Rhipsalis sp.,Cactaceae,n.º 60 de la Tabla 1
+13,Celtis iguanaea (Jacq.) Sarg.,Cannabaceae,n.º 61 de la Tabla 1
+14,Trema micrantha (L.) Blume,Cannabaceae,n.º 62 de la Tabla 1
+14,Belencita nemorosa (Jacq.) Dug.,Capparaceae,n.º 63 de la Tabla 1
+14,Capparis flexuosa subsp. polyantha (Tr. & Pl.) Iltis,Capparaceae,n.º 64 de la Tabla 1
+14,Capparis hastata Jacq.,Capparaceae,n.º 65 de la Tabla 1
+14,Capparis verrucosa Jacq.,Capparaceae,n.º 66 de la Tabla 1
+14,Crataeva tapia L.,Capparaceae,n.º 67 de la Tabla 1
+14,Vasconcellea microcarpa (Jacq.) A.DC.,Caricaceae,n.º 68 de la Tabla 1
+14,Hippocratea volubilis L.,Celastraceae,n.º 69 de la Tabla 1
+14,Prionostemma aspera (Lam.) Miers,Celastraceae,n.º 70 de la Tabla 1
+14,Hirtella triandra Sw.,Chrysobalanaceae,n.º 71 de la Tabla 1
+14,Parinari pachyphylla Rusby,Chrysobalanaceae,n.º 72 de la Tabla 1
+14,Combretum fruticosum (Loefl.) Stuntz,Combretaceae,n.º 73 de la Tabla 1
+14,Terminalia oblonga (Ruiz & Pav.) Steud.,Combretaceae,n.º 74 de la Tabla 1
+15,Delilia biflora (L.) Kuntze,Compositae,n.º 75 de la Tabla 1
+15,Verbesina sp. MP-4249,Compositae,n.º 76 de la Tabla 1
+15,Wedelia calycina Rich.,Compositae,n.º 77 de la Tabla 1
+15,Evolvulus cardiophyllus Schltdl.,Convolvulaceae,n.º 78 de la Tabla 1
+15,Ipomoea sp. MP-4240,Convolvulaceae,n.º 79 de la Tabla 1
+15,Gurania lobata (L.) Pruski,Cucurbitaceae,n.º 81 de la Tabla 1
+15,Oxycaryum cubense (Poepp. & Kunth) Palla,Cyperaceae,n.º 82 de la Tabla 1
+15,Erythroxylum rufum Cav.,Erythroxylaceae,n.º 83 de la Tabla 1
+15,Erythroxylum steyermarkii Plowman,Erythroxylaceae,n.º 84 de la Tabla 1
+15,Acalypha villosa Jacq.,Euphorbiaceae,n.º 85 de la Tabla 1
+15,Bernardia corensis (Jacq.) Müll.Arg.,Euphorbiaceae,n.º 86 de la Tabla 1
+15,Cnidoscolus urens (L.) Arthur,Euphorbiaceae,n.º 87 de la Tabla 1
+15,Croton argyrophylloides Müll.Arg.,Euphorbiaceae,n.º 88 de la Tabla 1
+15,Hura crepitans L.,Euphorbiaceae,n.º 89 de la Tabla 1
+16,Jatropha gossypiifolia L.,Euphorbiaceae,n.º 90 de la Tabla 1
+16,Mallotus rhamnifolius (Willd.) Müll.Arg.,Euphorbiaceae,n.º 91 de la Tabla 1
+16,Sapium glandulosum (L.) Morong,Euphorbiaceae,n.º 92 de la Tabla 1
+16,Heliconia sp. MP-4142,Heliconiaceae,n.º 93 de la Tabla 1
+16,Heliconia sp. MP-4269,Heliconiaceae,n.º 94 de la Tabla 1
+16,Gyrocarpus americanus Jacq.,Hernandiaceae,n.º 95 de la Tabla 1
+16,Elodea canadensis Michx.,Hydrocharitaceae,n.º 96 de la Tabla 1
+16,Vitex orinocensis Kunth,Lamiaceae,n.º 97 de la Tabla 1
+16,Couroupita guianensis Aubl.,Lecythidaceae,n.º 98 de la Tabla 1
+16,Acacia glomerosa Benth.,Leguminosae,n.º 99 de la Tabla 1
+16,Acacia macracantha Willd.,Leguminosae,n.º 100 de la Tabla 1
+16,Acacia riparia Kunth,Leguminosae,n.º 101 de la Tabla 1
+16,Acacia tenuifolia (L.) Willd.,Leguminosae,n.º 102 de la Tabla 1
+17,Albizia niopoides (Benth.) Burkart,Leguminosae,n.º 103 de la Tabla 1
+17,Albizia saman (Jacq.) Merr.,Leguminosae,n.º 104 de la Tabla 1
+17,Bauhinia aculeata L.,Leguminosae,n.º 105 de la Tabla 1
+17,Bauhinia glabra Jacq.,Leguminosae,n.º 106 de la Tabla 1
+17,Brownea coccinea Jacq.,Leguminosae,n.º 107 de la Tabla 1
+17,Caesalpinia coriaria (Jacq.) Willd.,Leguminosae,n.º 108 de la Tabla 1
+17,Calliandra riparia Pittier,Leguminosae,n.º 109 de la Tabla 1
+17,Calopogonium caeruleum (Benth.) Sauvalle,Leguminosae,n.º 110 de la Tabla 1
+17,Centrolobium paraense Tul.,Leguminosae,n.º 111 de la Tabla 1
+17,Clitoria sp. MP-4180,Leguminosae,n.º 112 de la Tabla 1
+17,Copaifera officinalis L.,Leguminosae,n.º 113 de la Tabla 1
+17,Coursetia ferruginea (Kunth) Lavin,Leguminosae,n.º 114 de la Tabla 1
+17,Dalbergia frutescens (Vell.) Britton,Leguminosae,n.º 115 de la Tabla 1
+18,Derris hedyosma (Miq.) J.F.Macbr.,Leguminosae,n.º 116 de la Tabla 1
+18,Entada gigas (L.) Fawc. & Rendle,Leguminosae,n.º 117 de la Tabla 1
+18,Entada polystachya (L.) DC.,Leguminosae,n.º 118 de la Tabla 1
+18,Enterolobium cyclocarpum (Jacq.) Griseb.,Leguminosae,n.º 119 de la Tabla 1
+18,Hymenaea courbaril L.,Leguminosae,n.º 120 de la Tabla 1
+18,Inga vera subsp. spuria (Willd.) J.Leon,Leguminosae,n.º 121 de la Tabla 1
+18,Leucaena trichodes (Jacq.) Benth.,Leguminosae,n.º 122 de la Tabla 1
+18,Lonchocarpus sp. MP-4148,Leguminosae,n.º 123 de la Tabla 1
+18,Lonchocarpus sp. MP-4496,Leguminosae,n.º 124 de la Tabla 1
+18,Lonchocarpus sp. MP-4544,Leguminosae,n.º 125 de la Tabla 1
+18,Machaerium arboreum (Jacq.) Vogel,Leguminosae,n.º 126 de la Tabla 1
+18,Machaerium biovulatum Micheli,Leguminosae,n.º 127 de la Tabla 1
+19,Machaerium moritzianum Benth.,Leguminosae,n.º 128 de la Tabla 1
+19,Mimosa sp. MP-4223,Leguminosae,n.º 129 de la Tabla 1
+19,Mucuna pruriens (L.) DC.,Leguminosae,n.º 130 de la Tabla 1
+19,Mucuna sloanei Fawc. & Rendle,Leguminosae,n.º 131 de la Tabla 1
+19,Myrospermum frutescens Jacq.,Leguminosae,n.º 132 de la Tabla 1
+19,Pithecellobium concinnum Pittier,Leguminosae,n.º 133 de la Tabla 1
+19,Pithecellobium dulce (Roxb.) Benth.,Leguminosae,n.º 134 de la Tabla 1
+19,Pithecellobium hymenaeafolium (Willd.) Benth.,Leguminosae,n.º 135 de la Tabla 1
+19,Platypodium elegans Vogel,Leguminosae,n.º 136 de la Tabla 1
+19,Prosopis juliflora (Sw.) D.C.,Leguminosae,n.º 137 de la Tabla 1
+19,Pseudopiptadenia pittieri (Harms) G.P.Lewis,Leguminosae,n.º 138 de la Tabla 1
+19,Pterocarpus acapulcensis Rose,Leguminosae,n.º 139 de la Tabla 1
+20,Pterocarpus officinalis Jacq.,Leguminosae,n.º 140 de la Tabla 1
+20,Senna bacillaris (L. f.) H.S. Irwin & Barneby,Leguminosae,n.º 141 de la Tabla 1
+20,Zapoteca formosa (Kunth) H.M.Hern.,Leguminosae,n.º 142 de la Tabla 1
+20,Strychnos panamensis Seem.,Loganiaceae,n.º 146 de la Tabla 1
+20,Oryctanthus sp. MP-4147,Loranthaceae,n.º 147 de la Tabla 1
+20,Hiraea sp. MP-4190,Malpighiaceae,n.º 148 de la Tabla 1
+20,Mascagnia divaricata (Kunth) Nied.,Malpighiaceae,n.º 149 de la Tabla 1
+20,Mascagnia ovatifolia (Kunth) Griseb.,Malpighiaceae,n.º 150 de la Tabla 1
+20,Malpighia sp. MP-s/n.,Malpighiaceae,n.º 151 de la Tabla 1
+20,Stigmaphyllon sinuatum (DC.) A.Juss.,Malpighiaceae,n.º 152 de la Tabla 1
+21,Tetrapterys crispa A.Juss.,Malpighiaceae,n.º 153 de la Tabla 1
+21,Ceiba pentandra (L.) Gaertn.,Malvaceae,n.º 159 de la Tabla 1
+21,Helicteres guazumifolia Kunth,Malvaceae,n.º 160 de la Tabla 1
+21,Hibiscus bifurcatus Cav.,Malvaceae,n.º 161 de la Tabla 1
+21,Guazuma ulmifolia Lam.,Malvaceae,n.º 162 de la Tabla 1
+21,Luehea candida (Moç. & Sessé ex DC.) Mart.,Malvaceae,n.º 163 de la Tabla 1
+21,Luehea cymulosa Spruce ex Benth.,Malvaceae,n.º 164 de la Tabla 1
+21,Melochia parvifolia Kunth,Malvaceae,n.º 165 de la Tabla 1
+21,Melochia tomentosa L.,Malvaceae,n.º 166 de la Tabla 1
+21,Pseudobombax septenatum (Jacq.) Dugand,Malvaceae,n.º 167 de la Tabla 1
+22,Sterculia abbreviata E.L.Taylor ex Mondragón,Malvaceae,n.º 168 de la Tabla 1
+22,Sterculia apetala (Jacq.) H.Karst.,Malvaceae,n.º 169 de la Tabla 1
+22,Trichilia sp. MP-4535,Meliaceae,n.º 171 de la Tabla 1
+22,Cissampelos sp. MP-4579,Menispermaceae,n.º 172 de la Tabla 1
+22,Brosimum alicastrum Sw.,Moraceae,n.º 174 de la Tabla 1
+22,Dorstenia contrajerva L.,Moraceae,n.º 175 de la Tabla 1
+22,Ficus maxima Mill.,Moraceae,n.º 176 de la Tabla 1
+22,Ficus sp. MP-4383,Moraceae,n.º 177 de la Tabla 1
+22,Maclura tinctoria (L.) D.Don ex Steud.,Moraceae,n.º 178 de la Tabla 1
+22,Sorocea sprucei (Baill.) J.F.Macbr.,Moraceae,n.º 179 de la Tabla 1
+22,Trophis racemosa (L.) Urb.,Moraceae,n.º 180 de la Tabla 1
+23,Muntingia calabura L.,Muntingiaceae,n.º 182 de la Tabla 1
+23,Myrcia cf. splendens (Sw.) DC.,Myrtaceae,n.º 183 de la Tabla 1
+23,Myrcia sp. MP-4492,Myrtaceae,n.º 184 de la Tabla 1
+23,Myrciaria sp. MP-4540,Myrtaceae,n.º 185 de la Tabla 1
+23,Guapira opposita (Vell.) Reitz,Nyctaginaceae,n.º 190 de la Tabla 1
+23,Ouratea polyantha (Triana & Planch.),Ochnaceae,n.º 192 de la Tabla 1
+23,Fuchsia gehrigeri Munz,Onagraceae,n.º 193 de la Tabla 1
+23,Agonandra brasiliensis Miers ex Benth.,Opiliaceae,n.º 194 de la Tabla 1
+24,Vanilla pompona Schiede,Orchidaceae,n.º 195 de la Tabla 1
+24,Passiflora foetida L.,Passifloraceae,n.º 196 de la Tabla 1
+24,Piper sp.,Piperaceae,n.º 197 de la Tabla 1
+24,Arthrostylidium sp. MP-4479,Poaceae,n.º 198 de la Tabla 1
+24,Guadua sp. MP-4196,Poaceae,n.º 199 de la Tabla 1
+24,Gynerium sagittatum (Aubl.) P.Beauv.,Poaceae,n.º 200 de la Tabla 1
+24,Hymenachne amplexicaulis (Rudge) Nees,Poaceae,n.º 201 de la Tabla 1
+24,Lasiacis ruscifolia (Kunth) Hitchc. ex Chase,Poaceae,n.º 202 de la Tabla 1
+24,Panicum sellowii Nees,Poaceae,n.º 203 de la Tabla 1
+24,Paspalum fasciculatum Willd. ex Flüggé,Poaceae,n.º 204 de la Tabla 1
+24,Bredemeyera floribunda Willd.,Polygalaceae,n.º 207 de la Tabla 1
+24,Securidaca diversifolia (L.) S.F.Blake,Polygalaceae,n.º 208 de la Tabla 1
+25,Coccoloba caracasana Meisn.,Polygonaceae,n.º 209 de la Tabla 1
+25,Coccoloba padiformis Meisn.,Polygonaceae,n.º 210 de la Tabla 1
+25,Coccoloba sp. MP-4572,Polygonaceae,n.º 211 de la Tabla 1
+25,Persicaria acuminata (Kunth) M.Gómez,Polygonaceae,n.º 212 de la Tabla 1
+25,Triplaris weigeltiana (Rchb.) Kuntze,Polygonaceae,n.º 213 de la Tabla 1
+25,Ardisia foetida Willd. ex Roem. & Schult.,Primulaceae,n.º 214 de la Tabla 1
+25,Clavija longifolia Ruiz & Pav.,Primulaceae,n.º 215 de la Tabla 1
+25,Gouania polygama (Jacq.) Urb.,Rhamnaceae,n.º 216 de la Tabla 1
+25,Alseis mutisii Moldenke,Rubiaceae,n.º 217 de la Tabla 1
+25,Calycophyllum candidissimum (Vahl) DC.,Rubiaceae,n.º 218 de la Tabla 1
+25,Coutarea hexandra (Jacq.) K.Schum.,Rubiaceae,n.º 219 de la Tabla 1
+25,Genipa americana L.,Rubiaceae,n.º 220 de la Tabla 1
+25,Palicourea sp. MP-4352,Rubiaceae,n.º 221 de la Tabla 1
+26,Psychotria sp. MP-4272,Rubiaceae,n.º 222 de la Tabla 1
+26,Randia armata (Sw.) DC.,Rubiaceae,n.º 223 de la Tabla 1
+26,Randia sp. MP-4582,Rubiaceae,n.º 224 de la Tabla 1
+26,Ertela trifolia (L.) Kuntze,Rutaceae,n.º 227 de la Tabla 1
+26,Esenbeckia pilocarpoides Kunth,Rutaceae,n.º 228 de la Tabla 1
+26,Casearia aculeata Jacq.,Salicaceae,n.º 229 de la Tabla 1
+26,Casearia arborea (Rich.) Urb.,Salicaceae,n.º 230 de la Tabla 1
+26,Casearia corymbosa Kunth,Salicaceae,n.º 231 de la Tabla 1
+26,Casearia decandra Jacq.,Salicaceae,n.º 232 de la Tabla 1
+26,Casearia praecox Griseb.,Salicaceae,n.º 233 de la Tabla 1
+26,Casearia zizyphoides Kunth,Salicaceae,n.º 234 de la Tabla 1
+26,Casearia sp.,Salicaceae,n.º 235 de la Tabla 1
+26,Ryania sp. MP-4192,Salicaceae,n.º 236 de la Tabla 1
+27,Allophylus sp. MP-4314,Sapindaceae,n.º 237 de la Tabla 1
+27,Cardiospermum grandiflorum Sw.,Sapindaceae,n.º 238 de la Tabla 1
+27,Cupania americana L.,Sapindaceae,n.º 239 de la Tabla 1
+27,Dilodendron bipinnatum Radlk.,Sapindaceae,n.º 240 de la Tabla 1
+27,Matayba elegans Radlk.,Sapindaceae,n.º 241 de la Tabla 1
+27,Melicoccus bijugatus Jacq.,Sapindaceae,n.º 242 de la Tabla 1
+27,Melicoccus oliviformis Kunth,Sapindaceae,n.º 243 de la Tabla 1
+27,Paullinia cururu L.,Sapindaceae,n.º 244 de la Tabla 1
+27,Paullinia fuscescens Kunth,Sapindaceae,n.º 245 de la Tabla 1
+27,Paullinia hispida Jacq.,Sapindaceae,n.º 246 de la Tabla 1
+27,Serjania columbiana Radlk.,Sapindaceae,n.º 247 de la Tabla 1
+27,Pradosia caracasana (Pittier) T.D.Penn.,Sapotaceae,n.º 248 de la Tabla 1
+28,Cestrum megalophyllum Dunal,Solanaceae,n.º 249 de la Tabla 1
+28,Solanum hirtum Vahl,Solanaceae,n.º 250 de la Tabla 1
+28,Solanum leucocarpon Dunal,Solanaceae,n.º 251 de la Tabla 1
+28,Ampelocera macphersonii Todzia,Ulmaceae,n.º 252 de la Tabla 1
+28,Phyllostylon brasiliense Capan. ex Benth. & Hook. f.,Ulmaceae,n.º 253 de la Tabla 1
+28,Urera caracasana (Jacq.) Gaudich. ex Griseb.,Urticaceae,n.º 254 de la Tabla 1
+28,Hybanthus calceolaria (L.) Oken,Violaceae,n.º 255 de la Tabla 1
+28,Cissus verticillata (L.) Nicolson & C.E.Jarvis,Vitaceae,n.º 256 de la Tabla 1
+28,Bulnesia arborea (Jacq.) Engl.,Zygophyllaceae,n.º 257 de la Tabla 1

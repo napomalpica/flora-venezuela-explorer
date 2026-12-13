@@ -1,5 +1,5 @@
 {
-  "total_obras": 85,
+  "total_obras": 93,
   "obras": [
     {
       "id_obra": "guaramacal_monocot_dorr_2014",
@@ -775,6 +775,34 @@
       "pdf_verificado": "OA_2016_Characterization of a Sphagnum L. peat bog associated to a montane forest in Mérida, .pdf"
     },
     {
+      "id_obra": "trepadoras_joti_zent_2016",
+      "titulo": "Ebojto: plantas trepadoras entre los jotï, Guayana venezolana",
+      "autores": "E. L. Zent & S. Zent",
+      "anio": "2016",
+      "categoria": "Inventario regional",
+      "estados": [
+        "AM",
+        "BO"
+      ],
+      "area_geografica": "Territorio jotï de la sierra de Maigualida y sus alrededores (Amazonas y Bolívar): trepadoras, bejucos y lianas colectados en las comunidades jotï (295 muestras en VEN y MYF)",
+      "alt_min": null,
+      "alt_max": null,
+      "alt_fuente": "sin_altitud",
+      "especies_reportadas": 136,
+      "cita_completa": "Zent, E. L. & S. Zent. 2016. Ebojto: plantas trepadoras entre los jotï, Guayana venezolana. Etnobiología 14(3): 5-38.",
+      "url": "",
+      "tiene_poligono": false,
+      "n_especies_powo": 78,
+      "n_en_base": 78,
+      "n_nuevas_para_portal": 0,
+      "n_aportan_estados": 7,
+      "n_sin_match": 2,
+      "n_grafias_unidas": 0,
+      "resumen_obra": "The present work explores the defining attributes (taxonomic status, nomenclature, identification), uses and socio-symbolic meanings of the ethnobiological category of ibuju (sg.)/ebojto (pl.) (‘vine, liana, creeper’) among the Jotï, an indigenous group of the Venezuelan Amazon (population ~1,300). Despite being a very conspicuous class of plants in tropical regions, the relationship between vines/lianas and people has barely been studied.",
+      "resumen_origen": "pdf_verificado",
+      "pdf_verificado": "Zent_2016_Ebojto_Plantas_trepadoras_Joti_Guayana_venezolana.pdf"
+    },
+    {
       "id_obra": "chaguaramales_aroa_colonnello_2015",
       "titulo": "Distribución, estructura y composición florística de los bosques de palmas (chaguaramales) del río Aroa",
       "autores": "G. Colonnello, J. R. Grande A. & M. A. Oliveira-Miranda",
@@ -1184,6 +1212,35 @@
       "pdf_verificado": "Catálogo de plantas vasculares del delta de Monagas.pdf"
     },
     {
+      "id_obra": "embalse_pueblo_viejo_pietrangeli_2011",
+      "titulo": "Florística de las comunidades forestales de zonas aledañas al embalse Pueblo Viejo (Burro Negro), estado Zulia, Venezuela",
+      "autores": "M. A. Pietrangeli, Á. Villarreal & B. Gil",
+      "anio": "2011",
+      "categoria": "Inventario regional",
+      "estados": [
+        "ZU"
+      ],
+      "area_geografica": "Bosques deciduos y semisiempreverdes de la cuenca media-baja del río Pueblo Viejo alrededor del embalse Pueblo Viejo (Burro Negro), unos 100 km al sureste de Maracaibo (Zulia); 14 parcelas de 500 m², 60-1.400 m",
+      "alt_min": 60,
+      "alt_max": 1400,
+      "alt_fuente": "articulo",
+      "alt_cita": "Pietrangeli et al. (2011)",
+      "alt_pagina": "240",
+      "especies_reportadas": 257,
+      "cita_completa": "Pietrangeli, M. A., Á. Villarreal & B. Gil. 2011. Florística de las comunidades forestales de zonas aledañas al embalse Pueblo Viejo (Burro Negro), estado Zulia, Venezuela. Bol. Centro Invest. Biol. Univ. Zulia 45(3): 237-286.",
+      "url": "",
+      "tiene_poligono": true,
+      "n_especies_powo": 198,
+      "n_en_base": 195,
+      "n_nuevas_para_portal": 3,
+      "n_aportan_estados": 15,
+      "n_sin_match": 0,
+      "n_grafias_unidas": 1,
+      "resumen_obra": ". Were floristically characterized the forests communities located in the lower middle section of the basin of the Pueblo Viejo river, surrounding the Pueblo Viejo (Burro Negro) dam, located roughly 100 km southeast of Maracaibo City, Zulia state. Through orthophotomaps and field recognition, different types of vegetation were differentiated, evaluating the better structured forests and contiguous areas, by means of 14 plots comprised of 500m2 each.",
+      "resumen_origen": "pdf_verificado",
+      "pdf_verificado": "Pietrangeli_sf_Floristica_comunidades_forestales_zonas_aledanas_embalse_Pueblo.pdf"
+    },
+    {
       "id_obra": "cienaga_la_palmita_vera_2010",
       "titulo": "Composición florística de cuatro ambientes en la ciénaga de La Palmita, estado Zulia",
       "autores": "A. Vera, Á. Villarreal & M. Martínez",
@@ -1350,6 +1407,35 @@
       "resumen_obra": "Se presentan los resultados preliminares del inventario florístico realizado en 24 parcelas de 0.10 ha, ubicadas en bosques cercanos a las comunidades de Coromoto del Cuao y Raudalito Picure, ambas en el Municipio Autana, Estado Amazonas, Venezuela. La lista incluye 240 especies, pertenecientes a 200 géneros en 80 familias.",
       "resumen_origen": "pdf_verificado",
       "pdf_verificado": "inventario floristico de Coromoto del Cuao.pdf"
+    },
+    {
+      "id_obra": "bosques_guaramacal_cuello_2009",
+      "titulo": "The forest vegetation of Ramal de Guaramacal in the Venezuelan Andes",
+      "autores": "N. L. Cuello & A. M. Cleef",
+      "anio": "2009",
+      "categoria": "Inventario regional",
+      "estados": [
+        "PO",
+        "TR"
+      ],
+      "area_geografica": "Bosques montanos del Ramal de Guaramacal (Trujillo y Portuguesa): 44 parcelas de las dos vertientes, 1.330-3.060 m (Appendix 2)",
+      "alt_min": 1330,
+      "alt_max": 3060,
+      "alt_fuente": "articulo",
+      "alt_cita": "Cuello & Cleef (2009)",
+      "alt_pagina": "153-154",
+      "especies_reportadas": 528,
+      "cita_completa": "Cuello, N. L. & A. M. Cleef. 2009. The forest vegetation of Ramal de Guaramacal in the Venezuelan Andes. Phytocoenologia 39(1): 109-156. https://doi.org/10.1127/0340-269X/2009/0039-0109",
+      "url": "https://doi.org/10.1127/0340-269X/2009/0039-0109",
+      "tiene_poligono": true,
+      "n_especies_powo": 454,
+      "n_en_base": 449,
+      "n_nuevas_para_portal": 5,
+      "n_aportan_estados": 225,
+      "n_sin_match": 3,
+      "n_grafias_unidas": 7,
+      "resumen_obra": "Inventario regional correspondiente a Bosques montanos del Ramal de Guaramacal (Trujillo y Portuguesa): 44 parcelas de las dos vertientes, 1.330-3.060 m (Appendix 2), abarcando un gradiente altitudinal de 1330–3060 m s.n.m.",
+      "resumen_origen": "metadatos"
     },
     {
       "id_obra": "bosques_riberenos_aroa_alvarado_2008",
@@ -1544,6 +1630,35 @@
       "resumen_obra": "A floristic and structural characterization of a part of the forests from Asentamientos campesinos Las Delicias, El Guamo and Lechozal, municipio Caroní, Bolívar State, Venezuela is presented. These forests were inventoried in 0,1 ha plots three in deciduous forests, and one in semideciduous forests. For each type of forest floristic composition and structure were analyzed and Shannon (H´) diversity index and evenness were calculated.",
       "resumen_origen": "pdf_verificado",
       "pdf_verificado": "OA_2007_Composición florística y estructura de bosques en los asentamientos campesi.pdf"
+    },
+    {
+      "id_obra": "sabanas_parupa_ramirez_2007",
+      "titulo": "Floristic composition, plant species abundance, and soil properties of montane savannas in the Gran Sabana, Venezuela",
+      "autores": "N. Ramírez, N. Dezzeo & N. Chacón",
+      "anio": "2007",
+      "categoria": "Inventario regional",
+      "estados": [
+        "BO"
+      ],
+      "area_geografica": "Cinco sabanas abiertas (llanas, de ladera y perturbada) alrededor de la Estación Científica de Parupa, norte de la Gran Sabana, PN Canaima (Bolívar), 1.200 m",
+      "alt_min": 1200,
+      "alt_max": 1200,
+      "alt_fuente": "articulo",
+      "alt_cita": "Ramírez et al. (2007)",
+      "alt_pagina": "317",
+      "especies_reportadas": 106,
+      "cita_completa": "Ramírez, N., N. Dezzeo & N. Chacón. 2007. Floristic composition, plant species abundance, and soil properties of montane savannas in the Gran Sabana, Venezuela. Flora, Morphol. Distrib. Funct. Ecol. Pl. 202(4): 316-327. https://doi.org/10.1016/j.flora.2006.07.005",
+      "url": "https://doi.org/10.1016/j.flora.2006.07.005",
+      "tiene_poligono": false,
+      "n_especies_powo": 105,
+      "n_en_base": 104,
+      "n_nuevas_para_portal": 1,
+      "n_aportan_estados": 2,
+      "n_sin_match": 0,
+      "n_grafias_unidas": 0,
+      "resumen_obra": "Floristic composition, species abundance, and soil properties were studied in slope, ﬂat and disturbed savannas in the northern part of the Gran Sabana, Venezuela. All savannas presented shallow soils (o30 cm depth) with high content of sand and low content of clay. In general, the soils were poor in nutrients and strongly acidiﬁed.",
+      "resumen_origen": "pdf_verificado",
+      "pdf_verificado": "10.1016@j.flora.2006.07.005.pdf"
     },
     {
       "id_obra": "varzeas_bajo_orinoco_diaz_2006",
@@ -1862,6 +1977,35 @@
       "pdf_verificado": "zent2004.pdf"
     },
     {
+      "id_obra": "epifitas_la_montana_kelly_2004",
+      "titulo": "The epiphyte communities of a montane rain forest in the Andes of Venezuela: patterns in the distribution of the flora",
+      "autores": "D. L. Kelly, G. O'Donovan, J. Feehan, S. Murphy, S. O. Drangeid & L. Marcano-Berti",
+      "anio": "2004",
+      "categoria": "Inventario regional",
+      "estados": [
+        "ME"
+      ],
+      "area_geografica": "Epífitas, trepadoras, hemiepífitas y hemiparásitas de la misma parcela de 1,5 ha de La Montaña (Mérida), 2.550-2.650 m",
+      "alt_min": 2550,
+      "alt_max": 2650,
+      "alt_fuente": "articulo",
+      "alt_cita": "Kelly et al. (2004)",
+      "alt_pagina": "644",
+      "especies_reportadas": 159,
+      "cita_completa": "Kelly, D. L., G. O'Donovan, J. Feehan, S. Murphy, S. O. Drangeid & L. Marcano-Berti. 2004. The epiphyte communities of a montane rain forest in the Andes of Venezuela: patterns in the distribution of the flora. J. Trop. Ecol. 20(6): 643-666. https://doi.org/10.1017/S0266467404001671",
+      "url": "https://doi.org/10.1017/S0266467404001671",
+      "tiene_poligono": true,
+      "n_especies_powo": 148,
+      "n_en_base": 147,
+      "n_nuevas_para_portal": 1,
+      "n_aportan_estados": 22,
+      "n_sin_match": 0,
+      "n_grafias_unidas": 0,
+      "resumen_obra": ". La flora arboricola se estudi6 sobre 20 arboles en 1.5 ha de un bosque lluvioso montafio en Venezuela. Las especies vasculares registradas en la localidad totalizaron 120 epifitas, 21 trepadoras, 3 hemiepifitas, 5 lianas n6madas y 6 muerdagos. Las especies no vasculares se registraron en 95 muestras y totalizaron 22 musgos, 66 hepaiticas y 46 macroliquenes. El rango geografico de las angiospermas estuvo restringido a los Neotr6picos; 22.1% endemicas.",
+      "resumen_origen": "pdf_verificado",
+      "pdf_verificado": "kelly2004.pdf"
+    },
+    {
       "id_obra": "sipapo_camaripano_2003",
       "titulo": "Catálogo de espermatófitas del bosque estacionalmente inundable del río Sipapo",
       "autores": "B. Camaripano-Venero & A. Castillo",
@@ -1949,6 +2093,32 @@
       "resumen_origen": "metadatos"
     },
     {
+      "id_obra": "bajo_caura_rosales_2001",
+      "titulo": "Ecological gradients within the riparian forests of the lower Caura River, Venezuela",
+      "autores": "J. Rosales, G. Petts & C. Knab-Vispo",
+      "anio": "2001",
+      "categoria": "Inventario regional",
+      "estados": [
+        "BO"
+      ],
+      "area_geografica": "Bosques ribereños del bajo Caura, desde su confluencia con el Orinoco hasta unos 260 km aguas arriba (Bolívar): 54 parcelas de 0,1 ha a ambos lados de los raudales de La Mura",
+      "alt_min": null,
+      "alt_max": null,
+      "alt_fuente": "sin_altitud",
+      "especies_reportadas": 90,
+      "cita_completa": "Rosales, J., G. Petts & C. Knab-Vispo. 2001. Ecological gradients within the riparian forests of the lower Caura River, Venezuela. Pl. Ecol. 152(1): 101-118. https://doi.org/10.1023/A:1011411020040",
+      "url": "https://doi.org/10.1023/A:1011411020040",
+      "tiene_poligono": false,
+      "n_especies_powo": 83,
+      "n_en_base": 83,
+      "n_nuevas_para_portal": 0,
+      "n_aportan_estados": 1,
+      "n_sin_match": 0,
+      "n_grafias_unidas": 0,
+      "resumen_obra": "Inventario regional correspondiente a Bosques ribereños del bajo Caura, desde su confluencia con el Orinoco hasta unos 260 km aguas arriba (Bolívar): 54 parcelas de 0,1 ha a ambos lados de los raudales de La Mura.",
+      "resumen_origen": "metadatos"
+    },
+    {
       "id_obra": "hato_pinero_delascio_2001",
       "titulo": "Nuevas adiciones para la flora del estado Cojedes, Venezuela, coleccionadas en el Hato Piñero, parte V",
       "autores": "F. Delascio-Chitty",
@@ -2004,6 +2174,61 @@
       "resumen_obra": ". The dwarf forest of the east slope of “Cerro Copey” on Margarita Island, Venezuela, is highly conditioned by strong winds that whip the area and persistent clouds that cover it. Three well differentiated habitats with distinct floristic composition are present: dwarf forest itself, the intermediate zone between the dwarf forest and the humid forest and areas disturbed by the wind action and by man activities.",
       "resumen_origen": "pdf_verificado",
       "pdf_verificado": "Bolmmf_s05A_1998_pp147-166.pdf"
+    },
+    {
+      "id_obra": "caatinga_la_esmeralda_coomes_1996",
+      "titulo": "Amazonian caatinga and related communities at La Esmeralda, Venezuela: forest structure, physiognomy and floristics, and control by soil factors",
+      "autores": "D. A. Coomes & P. J. Grubb",
+      "anio": "1996",
+      "categoria": "Inventario regional",
+      "estados": [
+        "AM"
+      ],
+      "area_geografica": "Caatinga amazónica alta y baja sobre arenas blancas en los alrededores de La Esmeralda (Amazonas)",
+      "alt_min": null,
+      "alt_max": null,
+      "alt_fuente": "sin_altitud",
+      "especies_reportadas": 77,
+      "cita_completa": "Coomes, D. A. & P. J. Grubb. 1996. Amazonian caatinga and related communities at La Esmeralda, Venezuela: forest structure, physiognomy and floristics, and control by soil factors. Vegetatio 122(2): 167-191. https://doi.org/10.1007/BF00044699",
+      "url": "https://doi.org/10.1007/BF00044699",
+      "tiene_poligono": true,
+      "n_especies_powo": 50,
+      "n_en_base": 50,
+      "n_nuevas_para_portal": 0,
+      "n_aportan_estados": 1,
+      "n_sin_match": 1,
+      "n_grafias_unidas": 0,
+      "resumen_obra": "Tall and short Amazonian caatinga at La Esmeralda (rainfall 2600 mm yr -1) are described and compared with those at San Carlos de Rfo Negro (3600 mm yr-1). The tall forests have much in common: thin-boled trees, many with scleromorphic mesophylls, lack of thick-stemmed climbers and of herbs, species paucity in all life-forms, domination by Eperua, and a high proportion of Bombacaceae, Clusiaceae and Euphorbiaceae.",
+      "resumen_origen": "pdf_verificado",
+      "pdf_verificado": "coomes1996.pdf"
+    },
+    {
+      "id_obra": "la_montana_merida_kelly_1994",
+      "titulo": "Floristics and biogeography of a rain forest in the Venezuelan Andes",
+      "autores": "D. L. Kelly, E. V. J. Tanner, E. M. Nic Lughadha & V. Kapos",
+      "anio": "1994",
+      "categoria": "Inventario regional",
+      "estados": [
+        "ME"
+      ],
+      "area_geografica": "Selva nublada de La Montaña, 0,5 km al sur de la estación del teleférico y 2 km al sur de Mérida (PN Sierra Nevada): parcela de 1,5 ha en una cresta, 2.550-2.650 m",
+      "alt_min": 2550,
+      "alt_max": 2650,
+      "alt_fuente": "articulo",
+      "alt_cita": "Kelly et al. (1994)",
+      "alt_pagina": "422",
+      "especies_reportadas": 219,
+      "cita_completa": "Kelly, D. L., E. V. J. Tanner, E. M. Nic Lughadha & V. Kapos. 1994. Floristics and biogeography of a rain forest in the Venezuelan Andes. J. Biogeogr. 21(4): 421-440. https://doi.org/10.2307/2845760",
+      "url": "https://doi.org/10.2307/2845760",
+      "tiene_poligono": true,
+      "n_especies_powo": 189,
+      "n_en_base": 186,
+      "n_nuevas_para_portal": 3,
+      "n_aportan_estados": 24,
+      "n_sin_match": 3,
+      "n_grafias_unidas": 0,
+      "resumen_obra": "Inventario regional correspondiente a Selva nublada de La Montaña, 0,5 km al sur de la estación del teleférico y 2 km al sur de Mérida (PN Sierra Nevada): parcela de 1,5 ha en una cresta, 2.550-2.650 m, abarcando un gradiente altitudinal de 2550–2650 m s.n.m.",
+      "resumen_origen": "metadatos"
     },
     {
       "id_obra": "psidium_rivero_2017",

@@ -1,0 +1,108 @@
+# Ramírez, Dezzeo & Chacón 2007, Tabla A1 (PDF pp. 8-11, impresas 323-326): 106 especies de cinco sabanas abiertas alrededor de la Estación Científica de Parupa, Gran Sabana (Bolívar). Generado por scripts/transcribir_ramirez_2007.py.
+pagina_pdf,taxon_impreso,familia
+8,Justicia guianensis (N.E.Br.) Wassh.,Acanthaceae
+8,Mandevilla benthamii (A. DC.) K. Schum.,Apocynaceae
+8,Mandevilla leptophylla (A. DC.) K. Schum.,Apocynaceae
+8,Blepharodon nitidus (Vell.) Macbr.,Asclepiadaceae
+8,Metastelma hirtella (Oliver) Leide,Asclepiadaceae
+8,Ditassa bolivarensis (R.W. Holm.) Morillo,Asclepiadaceae
+8,Austroeupatorium inulaefolium (Kunth) R.M. King,Asteraceae
+8,Ayapana amygdalina (Lam.) R.M. King & H. Rob.,Asteraceae
+8,Baccharis leptocephala DC.,Asteraceae
+8,Calea nana Maguire,Asteraceae
+8,Calea oliveri B.L. Rob. & Greenm.,Asteraceae
+9,Chromolaena laevigata (Lam.) R.M. King & H. Rob.,Asteraceae
+9,Chromolaena thurnii (B.L. Rob.) R.M. King & H.,Asteraceae
+9,Lepidaploa ehretifolia (Benth.) H. Rob.,Asteraceae
+9,Lepidaploa gracilis (Kunth) H. Rob.,Asteraceae
+9,Trichogonia campestris Gardner,Asteraceae
+9,Vernonia miersiana Gardner,Asteraceae
+9,Chamaecrista devauxii Killip,Caesalpiniaceae
+9,Lobelia fastigiata H.B.K.,Campanulaceae
+9,Vismia guianensis (Aubl.) Pers.,Clusiaceae
+9,Cyathea villosa Willd.,Cyatheaceae
+9,Bulbostylis conifera (Kunth) C. B. Clarke,Cyperaceae
+9,Bulbostylis lanata Kunth,Cyperaceae
+9,Bulbostylis paradoxa Nees in Mart.,Cyperaceae
+9,Hypolytrum pulchrum H. Pfeiffer,Cyperaceae
+9,Lagenocarpus rigidus Nees,Cyperaceae
+9,Rhynchospora caracasana (Kunth) Boeckl.,Cyperaceae
+9,Rhynchospora curvula Griseb.,Cyperaceae
+9,Rhynchospora globosa (Kunth) Roem. & Schult.,Cyperaceae
+9,Rhynchospora mexicana (Liebm.) Stend.,Cyperaceae
+9,Rhynchospora pilosa (Kunth) Boeckl.,Cyperaceae
+9,Rhynchospora rugosa (vahl) Gale.,Cyperaceae
+9,Rhynchospora velutina Nees,Cyperaceae
+9,Scleria cyperina Kunth,Cyperaceae
+9,Scleria distans Poir.,Cyperaceae
+9,Lindsaea stricta (Sw.) Dryand.,Dennstaedtiaceae
+9,Drosera felix Steyerm. & L.B. Sm.,Droseraceae
+9,Coutoubea reflexa Benth.,Gentianaceae
+9,Curtia tenuifolia (Aubl.) Knobl.,Gentianaceae
+9,Irlbachia alata (Aubl.) Mass,Gentianaceae
+9,Irlbachia caerulescens (Aubl.) griseb.,Gentianaceae
+9,Irlbachia purpuracens (Aubl.) Mass,Gentianaceae
+9,Dicranopteris flexuosa (Schrad.) L. Underw.,Gleicheniaceae
+9,Trichomanes cellulosum Klotzsch.,Hymenophyllaceae
+9,Utricularia amethystina St. Hil.,Lentibulariaceae
+9,Bonyunia minor N.E. Br.,Loganiaceae
+10,Lycopodiella camporum B. Ollg. & P. G. Windisch,Loganiaceae
+10,Lycopodiella cernua (L.) Pichi Serm.,Loganiaceae
+10,Lycopodium clavatum L.,Loganiaceae
+10,Byrsonima crassifolia (L.) Kunth,Malpighiaceae
+10,Byrsonima verbascifolia Rich. ex Juss.,Malpighiaceae
+10,Clidemia pustulata DC.,Melastomataceae
+10,Clidemia sericea D. Don,Melastomataceae
+10,Desmoscelis villosa (Aubl.) Naud.,Melastomataceae
+10,Macairea lasiophylla (Benth.) Wurdack,Melastomataceae
+10,Marcetia taxifolia (St. Hil.) DC.,Melastomataceae
+10,Miconia alata (Aubl.) DC.,Melastomataceae
+10,Miconia rufescens (Aubl.) DC.,Melastomataceae
+10,Microlicia benthamiana Triana ex Cogn.,Melastomataceae
+10,Siphanthera cordifolia (Benth.) Gleason,Melastomataceae
+10,Psidium larnotteanum Cambess. In A. St.-Hil.,Myrtaceae
+10,Sauvagesia amoena Ule,Ochnaceae
+10,Cleistes rosea Lindl.,Orchidaceae
+10,Cyrtopodium parviflorum Lindl.,Orchidaceae
+10,Epidendrum ibaguense Kunth,Orchidaceae
+10,Epidendrum secundum Sw.,Orchidaceae
+10,Habenaria mesodactyla Griseb.,Orchidaceae
+10,Habenaria schomburgkii Lindley es Benth.,Orchidaceae
+10,Andropogon selloanus (Hack.) Hack.,Poaceae
+10,Aristida recurvata Kunth,Poaceae
+10,Aristida torta (Nees) Kunth,Poaceae
+10,Axonopus anceps (mez) Hitchc.,Poaceae
+10,Axonopus canescens (Nees) Pilg.,Poaceae
+10,Axonopus fissifolius (Raddi) Kuhlm.,Poaceae
+10,Axonopus flabelliformis Sw.,Poaceae
+10,Axonopus sp.,Poaceae
+10,Echinolaena inflexa (Poir.) Chase,Poaceae
+10,Mesosetum rottboellioides (Kunth) Hitchc.,Poaceae
+10,Panicum cyanescens Nees es Trin.,Poaceae
+10,Panicum micranthum Kunth,Poaceae
+10,Panicum stenodes Griseb.,Poaceae
+10,Paspalum lanciflorum Trin.,Poaceae
+10,Panicum nervosum Lam.,Poaceae
+10,Raddiella esembeckii (Steud)Calderon & So¨ derstro¨ m,Poaceae
+10,Schizachyrium sanguineum (Retz.) Alston.,Poaceae
+10,Schizachyrium tenerum (Nees) Kunth,Poaceae
+10,Sporobolus cubensis Hitchc.,Poaceae
+10,Thrasya trinitensis Mez,Poaceae
+10,Trachypogon plumosum (H. & B.) Nees,Poaceae
+10,Polygala adenophora DC.,Polygalaceae
+11,Polygala appressa Benth.,Polygalaceae
+11,Polygala glochidiata Kunth,Polygalaceae
+11,Polygala hygrophila Kunth,Polygalaceae
+11,Polygala longicaulis Kunth,Polygalaceae
+11,Polygala paniculata L.,Polygalaceae
+11,Polygala timotou Aubl.,Polygalaceae
+11,Roupala minima Steyerm.,Proteaceae
+11,Borreria capitata (Ruiz & Pav.) DC.,Rubiaceae
+11,Declieuxia fruticosa (Willd. ex Roem. & Schult.),Rubiaceae
+11,Perama galioides (Kunth) Poir.,Rubiaceae
+11,Sabicea velutina Benth.,Rubiaceae
+11,Sipanea galioides Wernham,Rubiaceae
+11,Buchnera pallustris (Aublet) Sprengel,Scrophulariaceae
+11,Solanum campaniforme Roem. & Schult.,Solanaceae
+11,Vellozia tubiflora (A. Rich.) Kunth,Velloziaceae
+11,Xyris setigera F. Oliver,Xyridaceae

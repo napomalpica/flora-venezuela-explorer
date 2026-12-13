@@ -1,0 +1,89 @@
+# Rosales, Petts & Knab-Vispo 2001, Tabla 2 (PDF pp. 9-11, impresas 109-111): 90 especies con al menos 10 individuos en las 51 parcelas de 0,1 ha del bajo Caura (p. 106). Generado por scripts/transcribir_rosales_2001.py.
+pagina_pdf,taxon_impreso,nota
+9,Brownea longipedicellata Huber,
+9,Trichilia quadrijuga Kunth.,
+9,Micropholis melinoniana Pierre,
+9,Virola sebifera Aubl.,
+9,Sterculia pruriens (Aubl.) Schum.,
+9,Ecclinusa guianensis Eyma,
+9,Alexa confusa Pittier,
+9,Cordia bicolor A.DC.,
+9,Maquira coriacea (Karst) C.C.Berg,
+9,Protium aracouchini (Aubl.) Marchand,
+9,Catostemma commune Sandw.,
+9,Jacaranda copaia (Mart. ex DC.),
+9,Rinorea flavescens (Aubl.) Kuntze,
+9,Eugenia feijoi O.Berg,
+9,Phenakospermum guyannense (L.C.Rich.),
+9,Dipteryx odorata (Aubl.) Willd.,
+9,Peltogyne paniculata Benth.,
+9,Andira surinamensis (Bondt.) Splitg. ex Pulle,
+9,Protium heptaphyllum (Aubl.) Marchand,
+9,Cupania cinerea Poepp. & Endl.,
+9,Guarea trunciflora C.DC. in A.DC.,
+9,Attalea maripa (Aubl.) Mart.,
+9,Gustavia coriacea Mori,
+9,Sloanea latifolia (Rich.) Schumann,
+9,Euterpe precatoria Mart.,
+9,Dialium guianense (Aubl.) Sandw.,
+9,Amphirrhox latifolia Mart.,
+9,Licania sp.,
+9,Simaba cedron Planch.,
+9,Licania sp. 1,
+9,Micrandra minor Benth.,
+9,Clathrotropis brachypetala (Tul.) Kleinh.,
+9,Brownea coccinea Jacq.,
+9,Tabebuia capitata (Bur. & K.Schum.) Sandw.,
+10,Licania sp. 2,
+10,Caraipa densifolia Mart.,
+10,Gustavia poeppigiana Berg,
+10,Abarema adenophora (Willd.) Britton & Rose,
+10,Inga splendens Willd.,
+10,Calycolpus goetheanus (DC.) O.Berg,
+10,Protium unifoliolatum Engl.,
+10,Swartzia picta Benth.,
+10,Macrolobium angustifolium (Benth.) Cow.,"especie de igapó según la obra (Tabla 2, «∗∗»)"
+10,Virola surinamensis (Rol.) Warb.,"especie de várzea según la obra (Tabla 2, «∗»)"
+10,Eugenia florida DC.,
+10,Elvasia elvasioides (Planch.) Gilg.,
+10,Eschweilera subglandulosa,
+10,Croton cuneatus Kl.,
+10,Amanoa guianensis Aubl.,"especie de igapó según la obra (Tabla 2, «∗∗»)"
+10,Mouriri sagotiana Triana,
+10,Mouriri acutiflora Naudin,
+10,Ocotea cymbarum H.B.K.,"especie de igapó según la obra (Tabla 2, «∗∗»)"
+10,Macrolobium multijugum (DC.) Benth.,"especie de igapó según la obra (Tabla 2, «∗∗»)"
+10,Zygia latifolia (L.) Fawc. & Rendl.,
+10,Cathedra acuminata (Benth.) Miers,
+10,Panopsis rubescens (Pohl) Pittier,"especie de igapó según la obra (Tabla 2, «∗∗»)"
+10,Mabea taquari Aubl.,
+10,Hydrochorea corymbosa (Rich.) Barn. & Grim.,
+10,Swartzia leptopetala Benth.,
+10,Homalium guianense (Aubl.) Oken,
+10,Trichilia sp.,
+10,Pouteria reticulata (Engler) Eyma,"especie de igapó según la obra (Tabla 2, «∗∗»)"
+10,Vochysia venezuelana Stafleu,
+10,Vitex capitata Vahl,"especie de várzea según la obra (Tabla 2, «∗»)"
+10,Luehea seemanii Tr. et Planch.,
+10,Spondias mombin L.,"especie de várzea según la obra (Tabla 2, «∗»)"
+10,Mabea nitida Spruce ex Benth.,"especie de igapó según la obra (Tabla 2, «∗∗»)"
+10,Gustavia augusta L.,"especie de várzea según la obra (Tabla 2, «∗»)"
+10,Bixa urucurana Willd.,
+10,Trichilia mazanensis Macbride,"especie de igapó según la obra (Tabla 2, «∗∗»)"
+10,Byrsonima japurensis Adr. Juss.,"especie de igapó según la obra (Tabla 2, «∗∗»)"
+10,Nectandra aurea Rohwer,
+11,Brosimum guianense (Aubl.) Huber,
+11,Piranhea trifoliata Baill.,"especie de várzea según la obra (Tabla 2, «∗»)"
+11,Etaballia dubia (Benth.) Rudd.,"especie de várzea según la obra (Tabla 2, «∗»)"
+11,Pouteria orinocoensis (Aubr.) Penn.,
+11,Symmeria paniculata Bentham,
+11,Homalium racemosum Jacq.,"especie de várzea según la obra (Tabla 2, «∗»)"
+11,Sclerolobium guianense Benth.,"especie de várzea según la obra (Tabla 2, «∗»)"
+11,Acosmium nitens (Vog.) Yakovlev,"especie de igapó según la obra (Tabla 2, «∗∗»)"
+11,Alchornea schomburgkii Kl.,"especie de várzea según la obra (Tabla 2, «∗»)"
+11,Ruprechtia tenuiflora Benth. in Hooker,"especie de várzea según la obra (Tabla 2, «∗»)"
+11,Duroia micrantha (Ladbr.),"especie de igapó según la obra (Tabla 2, «∗∗»)"
+11,Ouratea steyermarkii Sastre,
+11,Campsiandra taphornii Sterg.,"especie de igapó según la obra (Tabla 2, «∗∗»)"
+11,Couepia paraensis (Mart. & Zucc.) Benth.,"especie de igapó según la obra (Tabla 2, «∗∗»)"
+11,Connarus venezuelanus Baill.,
