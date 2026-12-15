@@ -9,8 +9,15 @@ data-fuentes/gis/municipios/ (no se publica el original). Trae 408 polígonos: 3
 partes), la Guayana Esequiba y 69 zonas donde los límites se solapan o no tienen jurisdicción. Esas zonas no
 son de ningún municipio: un punto dentro de ellas queda sin municipio.
 
-Límites de la capa: no dibuja el municipio Andrés Mata (Sucre): su capital, San José de Areocuar, cae dentro
-de Bermúdez (NOTAS). Los nombres y los límites son los de la capa, no los de una ley posterior.
+Andrés Mata (Sucre, 1902) no está en la capa: su territorio va dentro de Bermúdez. Se separa con las parroquias
+del INE (2001), que coinciden con la capa: el 98,9 % del Andrés Mata del INE cae en ese polígono, y Andrés Mata +
+Bermúdez del INE son el mismo territorio (93,7 % de superficie común). El límite exterior es el del IGVSB; solo el
+que separa a los dos municipios es del INE (`separar_andres_mata`; decisión del autor, 2026-12-15).
+Los nombres y los límites son los de la capa, no los de una ley posterior.
+
+Distritos y departamentos anteriores a 1990: solo equivalen a un municipio si el territorio es el mismo
+(data-curacion/distritos_municipios.csv; decisión del autor, 2026-12-15). Criterio: ninguno de los municipios
+actuales salió de él: ni su capital ni sus parroquias eran parte del distrito en la división del censo de 1961.
 
 id de municipio = código de entidad + código de municipio de la capa (p. ej. 0207 = Río Negro, Amazonas).
 
@@ -39,9 +46,12 @@ from shapely.ops import unary_union
 ROOT = Path(__file__).resolve().parents[1]
 CAPA = (ROOT / "data-fuentes" / "gis" / "municipios" / "Limites_municipales_de_venezuela_IGVSB_WGS84"
         / "Limites_municipales_de_venezuela_IGVSB_WGS84.shp")
+CAPA_INE = ROOT / "data-fuentes" / "gis" / "municipios" / "INE_2001_parroquias_sucre" / "sucre_parroquias.shp"
+F_DISTRITOS = ROOT / "data-curacion" / "distritos_municipios.csv"
 SALIDA = ROOT / "docs" / "explorador" / "data" / "municipios.geojson"
 CITA = ("Instituto Geográfico de Venezuela Simón Bolívar (IGVSB). 2016. Límites municipales de Venezuela. "
-        "Capa vectorial (WGS84).")
+        "Capa vectorial (WGS84). Límite entre Andrés Mata y Bermúdez (Sucre): Instituto Nacional de Estadística "
+        "(INE). 2001. Límites de parroquias del estado Sucre. Capa vectorial.")
 TOL_SIMPLIFICAR = 0.004   # grados (~440 m): solo para dibujar; la asignación usa la capa original
 
 # dm_cent de la capa (código de entidad del INE) -> sigla del proyecto
@@ -63,7 +73,9 @@ NOMBRE_CORREGIDO = {"Paéz": "Páez", "José Antonio Paéz": "José Antonio Páe
 # Otros nombres con que las etiquetas y las obras llaman a un municipio de la capa (abreviados o anteriores)
 F_NOMBRES = ROOT / "data-curacion" / "municipios_nombres.csv"
 # Lo que hay que saber de un municipio de la capa (se publica con él)
-NOTAS = {"1905": "La capa del IGVSB incluye en Bermúdez el territorio del municipio Andrés Mata."}
+NOTAS = {i: "El límite entre Andrés Mata y Bermúdez es el de las parroquias del INE (2001): la capa del IGVSB los une."
+         for i in ("1902", "1905")}
+PASO_REPARTO = 0.0005     # grados (~55 m): avance del reparto de las franjas que el INE y el IGVSB trazan distinto
 
 
 def clave(t: str) -> str:
@@ -90,6 +102,23 @@ def _poligonos(g):
     return unary_union([x for x in g.geoms if x.geom_type in ("Polygon", "MultiPolygon")])
 
 
+def separar_andres_mata(bermudez):
+    """(Andrés Mata, Bermúdez) dentro del polígono «Bermúdez» del IGVSB, según las parroquias del INE. Las franjas
+    del borde que el INE no cubre van al municipio más cercano."""
+    import geopandas as gpd
+    if not CAPA_INE.exists():
+        raise SystemExit(f"Falta la capa de parroquias del INE: {CAPA_INE.relative_to(ROOT)}")
+    d = gpd.read_file(CAPA_INE)
+    a, b = (_poligonos(unary_union([shapely.make_valid(g) for g in d[d.COD_MUNIC == c].geometry])).intersection(bermudez)
+            for c in ("02", "05"))
+    b = b.difference(a)
+    while bermudez.difference(unary_union([a, b])).area > 1e-9:
+        na = a.buffer(PASO_REPARTO).intersection(bermudez).difference(b)
+        b = _poligonos(b.buffer(PASO_REPARTO).intersection(bermudez).difference(na))
+        a = _poligonos(na)
+    return a, _poligonos(bermudez.difference(a))
+
+
 class Municipios:
     def __init__(self):
         import geopandas as gpd
@@ -110,6 +139,10 @@ class Municipios:
             if nombres.setdefault(cod, nom) != nom:
                 raise SystemExit(f"municipios: el código {cod} tiene dos nombres («{nombres[cod]}» y «{nom}»)")
             partes[cod].append(g)
+        if "1902" in partes:
+            raise SystemExit("municipios: la capa ya trae Andrés Mata (1902): quitar separar_andres_mata")
+        a, b = separar_andres_mata(_poligonos(unary_union(partes["1905"])))
+        partes["1902"], partes["1905"], nombres["1902"] = [a], [b], "Andrés Mata"
         self.ids = sorted(partes)
         self.nombre = nombres
         self.estado = {i: ENTIDAD[i[:2]] for i in self.ids}
@@ -129,6 +162,14 @@ class Municipios:
                 if self.nombre.get(i) != r["municipio"] or self.estado[i] != r["estado"]:
                     raise SystemExit(f"municipios_nombres.csv: {i} no es «{r['municipio']}» ({r['estado']})")
                 self._por_nombre[(r["estado"], clave(r["nombre_impreso"]))].add(i)
+        self._distrito = {}
+        with F_DISTRITOS.open(encoding="utf-8-sig", newline="") as f:
+            for r in csv.DictReader(f):
+                i = r["municipio_id"]
+                if self.nombre.get(i) != r["municipio"] or self.estado[i] != r["estado"]:
+                    raise SystemExit(f"distritos_municipios.csv: {i} no es «{r['municipio']}» ({r['estado']})")
+                for n in r["distrito"].split(";"):
+                    self._distrito[(r["estado"], clave(n))] = i
         self._cache = {}
 
     def de_coordenada(self, lat: float, lon: float, radio: float, estado: str | None):
@@ -169,6 +210,20 @@ class Municipios:
                             out.append(i)
                         break
         return out
+
+    def de_distrito(self, texto: str, estado: str):
+        """id del municipio que hoy ocupa el mismo territorio que el distrito o departamento que nombra el texto
+        (distritos_municipios.csv). None si nombra varios, o alguno que no coincide con un solo municipio."""
+        hall = set()
+        for x in RX_DIVISION_ANTERIOR.finditer(texto):
+            if re.fullmatch(r"distritos|departamentos", x[1], re.I):
+                return None
+            w = clave(re.split(r"[,;:.()\[]", texto[x.end():].lstrip(" ."))[0]).split()
+            n = next((n for n in range(min(len(w), 5), 0, -1) if (estado, " ".join(w[:n])) in self._distrito), 0)
+            if not n or w[n:n + 1] in (["y"], ["e"], ["and"], ["o"]):
+                return None
+            hall.add(self._distrito[(estado, " ".join(w[:n]))])
+        return next(iter(hall)) if len(hall) == 1 else None
 
     def por_nombre(self, nombre: str, estado: str):
         """id del municipio con ese nombre en ese estado; None si no hay uno solo."""

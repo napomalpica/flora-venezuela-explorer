@@ -10,6 +10,8 @@ la especie falte en otro municipio. Cada vía se guarda y se cuenta por separado
          (calidad_gbif, coordenadas_relleno) y cuyo círculo de incertidumbre cabe en el municipio
   Ge/Pe  municipio impreso en la etiqueta («Municipio X»), en un ejemplar de 1990 o después (antes el
          municipio era una parte del distrito) que cuenta para ese estado, cuando la coordenada no basta
+  Gd/Pd  distrito o departamento impreso en la etiqueta (división anterior a 1990), solo si su territorio es el
+         mismo del municipio actual (data-curacion/distritos_municipios.csv)
   r      municipio que da la obra regional: el de cada especie en su lista (columna «municipios» de su CSV) o el
          único que nombra el título o el área de estudio de la obra
   z      la obra no nombra el municipio, pero toda su área de estudio (zonas_regionales.geojson, con coordenadas
@@ -40,7 +42,7 @@ import coordenadas_relleno  # noqa: E402
 import generar_ocurrencias_gps as ocu  # noqa: E402
 import leer_gbif  # noqa: E402
 from flora_hash import sellar  # noqa: E402
-from municipios import CITA, NOTAS, Municipios, clave  # noqa: E402
+from municipios import CITA, NOTAS, RX_DIVISION_ANTERIOR, Municipios, clave  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 COMPILADO = ROOT / "data-fuentes" / "regionales" / "compilado"
@@ -101,6 +103,9 @@ def de_herbario(M: Municipios, cuenta, st: Counter):
                     anio = (row.get("year") or row.get("eventDate") or "")[:4]
                     if anio.isdigit() and int(anio) >= ANIO_MUNICIPIO_ACTUAL:
                         por_etq = nombrados[0]
+                via_etq = "e"
+                if not por_etq and e_ej:
+                    por_etq, via_etq = M.de_distrito(row.get("locality") or "", e_ej), "d"
                 if por_coord and por_etq and por_coord != por_etq:
                     st[f"{src}_contradiccion"] += 1
                     continue
@@ -114,7 +119,7 @@ def de_herbario(M: Municipios, cuenta, st: Counter):
                 sp = ocu.match_species_id(row, exact, bino)
                 if sp is None:
                     continue
-                via = src if por_coord else src + "e"
+                via = src if por_coord else src + via_etq
                 cuenta[sp][mun][via] = cuenta[sp][mun].get(via, 0) + 1
                 st[via] += 1
 
@@ -187,13 +192,14 @@ def de_protologos(M: Municipios, cuenta, ids, st: Counter):
     citas, auditoria = [], []
     with PROTOLOGOS.open(encoding="utf-8-sig", newline="") as f:
         for r in csv.DictReader(f):
-            if not re.search(r"\b(municipios?|mpio|mun)\b", r["localidad"], re.I):
+            if not re.search(r"\b(municipios?|mpio|mun)\b", r["localidad"], re.I) and not RX_DIVISION_ANTERIOR.search(r["localidad"]):
                 continue
             hall = []
             if (r.get("cultivada") or "").strip() != "si":
                 for e in (r["estados"] or "").split():
                     if not e.endswith("?"):
-                        hall += [i for i in M.en_texto(r["localidad"], e) if i not in hall]
+                        hall += [i for i in [*M.en_texto(r["localidad"], e), M.de_distrito(r["localidad"], e)]
+                                 if i and i not in hall]
             auditoria.append({"nombre_aceptado": r["nombre_aceptado"], "estados": r["estados"], "localidad": r["localidad"],
                               "municipios": "; ".join(f"{M.nombre[i]} ({M.estado[i]}, {i})" for i in hall),
                               "cita": r["cita"], "pagina": r["pagina"]})
@@ -226,7 +232,8 @@ def main():
     citas = de_protologos(M, cuenta, ids, st)
     especies = {str(sp): {i: d[i] for i in sorted(d)} for sp, d in sorted(cuenta.items())}
     d = {"meta": {"cita": CITA,
-                  "campos": "species → id de municipio → {G, P: ejemplares por coordenada; Ge, Pe: por la etiqueta; "
+                  "campos": "species → id de municipio → {G, P: ejemplares por coordenada; Ge, Pe: por el municipio de la etiqueta; "
+                            "Gd, Pd: por el distrito de la etiqueta, del mismo territorio; "
                             "r: obras que imprimen el municipio; z: obras con toda su área en él; p: índices de citas}",
                   "especies": len(especies), "pares": sum(len(x) for x in especies.values()), "cuentas": dict(sorted(st.items()))},
          "municipios": {i: [M.nombre[i], M.estado[i], *([NOTAS[i]] if i in NOTAS else [])] for i in M.ids},

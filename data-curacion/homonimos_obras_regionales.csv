@@ -1,24 +1,53 @@
 # Homónimos de la WCVP en las obras regionales resueltos con el autor que imprime la obra (regla 8 de build_web_data.py). Generado por scripts/compilar_regionales.py.
-id_obra,nombre_impreso,especie_con_autor,especie_sin_autor
-adiciones_llanos_aymard_2017,Dalbergia foliosa (Benth.) A. M. Carvalho,Dalbergia atropurpurea,Dalbergia foliosa
-adiciones_llanos_aymard_2017,Najas microcarpa K. Schum.,Najas affinis,Najas major
-adiciones_llanos_aymard_2017,Nephradenia linearis Benth ex E. Fourn.,Nephradenia pendula,Blepharodon linearis
-avila_meier_2004,Phoradendron dichotomum Krug & Urb.,Phoradendron piperoides,Viscum articulatum
-catalogo_monagas_larez_2025,Cleome arborea Kunth,Cleome pruriens,Crateva tapia
-catalogo_monagas_larez_2025,Polypodium otites L.,Pecluma otites,Pecluma pectinata
-guiana_shield_venezuela_funk_2007,Bourreria cumanensis (Loefl.) O.E. Schulz,Bourreria exsucca,Heliotropium verdcourtii
-guiana_shield_venezuela_funk_2007,Dalbergia foliosa (Benth.) A.M. Carvalho,Dalbergia atropurpurea,Dalbergia foliosa
-guiana_shield_venezuela_funk_2007,Eleocharis mitrata (Griseb.) C.B. Clarke,Eleocharis tiarata,Eleocharis kamtschatica
-guiana_shield_venezuela_funk_2007,Eugenia macrocalyx (Rusby) McVaugh,Eugenia wentii,Eugenia speciosa
-guiana_shield_venezuela_funk_2007,"Ilex sulcata Edwin [?later homonym of Ilex sulcata Wall., nomen nudum]",Ilex edwinii,Ilex umbellulata
-guiana_shield_venezuela_funk_2007,"Najas microcarpa K. Schum. [expected in GU, SU; Mt Roraima]",Najas affinis,Najas major
-guiana_shield_venezuela_funk_2007,Nephradenia linearis Benth. ex E. Fourn.,Nephradenia pendula,Blepharodon linearis
-guiana_shield_venezuela_funk_2007,Ouratea angulata Tiegh.,Ouratea castaneifolia,Philomeda angulata
-guiana_shield_venezuela_funk_2007,Pilea involucrata (Sims) Urb.,Pilea pubescens,Pilea involucrata
-guiana_shield_venezuela_funk_2007,Rhamnus longipes Steyerm.,Frangula paruensis,Frangula longipes
-guiana_shield_venezuela_funk_2007,Rhynchospora capillifolia W.W. Thomas,Rhynchospora hollowellii,Rhynchospora capillifolia
-guiana_shield_venezuela_funk_2007,Rhynchospora pallida (Nees) Steud.,Rhynchospora patuligluma,Rhynchospora pallida
-guiana_shield_venezuela_funk_2007,Struthanthus vulgaris Eichler,Struthanthus martianus,Struthanthus marginatus
-guiana_shield_venezuela_funk_2007,Zygia ramiflora (Benth.) Barneby & J.W. Grimes,Zygia dinizii,Archidendron ramiflorum
-pn_mochima_cumana_2008,Blechnum unilaterale Willd.,Blechnum asplenioides,Blechnum polypodioides
-pn_mochima_cumana_2008,Bourreria cumanensis (Loefi.) O.E. Schulz,Bourreria exsucca,Heliotropium verdcourtii
+id_obra,nombre_impreso,especie_con_autor,especie_sin_autor,autor_de
+adiciones_llanos_aymard_2017,Dalbergia foliosa (Benth.) A. M. Carvalho,Dalbergia atropurpurea,Dalbergia foliosa,obra
+adiciones_llanos_aymard_2017,Najas microcarpa K. Schum.,Najas affinis,Najas major,obra
+adiciones_llanos_aymard_2017,Nephradenia linearis Benth ex E. Fourn.,Nephradenia pendula,Blepharodon linearis,obra
+araya_bello_2021,Bourreria cumanensis,Bourreria exsucca,Heliotropium verdcourtii,Catálogo 2008
+avila_meier_2004,Cleome arborea,Cleome pruriens,Crateva tapia,Catálogo 2008
+avila_meier_2004,Phoradendron dichotomum Krug & Urb.,Phoradendron piperoides,Viscum articulatum,obra
+bosques_guaramacal_cuello_2009,Persea ferruginea,Persea ruizii,Persea ferruginea,Catálogo 2008
+bosques_secos_fajardo_2005,Bourreria cumanensis,Bourreria exsucca,Heliotropium verdcourtii,Catálogo 2008
+bosques_secos_fajardo_2005,Bourreria cumanensis,Bourreria exsucca,Heliotropium verdcourtii,Catálogo 2008
+catalogo_monagas_larez_2025,Cleome arborea Kunth,Cleome pruriens,Crateva tapia,obra
+catalogo_monagas_larez_2025,Polypodium otites L.,Pecluma otites,Pecluma pectinata,obra
+caura_ven_rodriguez_2008,Dalbergia foliosa,Dalbergia atropurpurea,Dalbergia foliosa,Catálogo 2008
+ciudad_bolivar_diaz_2007,Bourreria cumanensis,Bourreria exsucca,Heliotropium verdcourtii,Catálogo 2008
+ciudad_bolivar_diaz_2007,Ouratea angulata,Ouratea castaneifolia,Philomeda angulata,Catálogo 2008
+cucurital_rodriguez_2018,Dalbergia foliosa,Dalbergia atropurpurea,Dalbergia foliosa,Catálogo 2008
+cucurital_rodriguez_2018,Nephradenia linearis,Nephradenia pendula,Blepharodon linearis,Catálogo 2008
+cuenca_alta_rio_aragua_calzadilla_2008,Bourreria cumanensis,Bourreria exsucca,Heliotropium verdcourtii,Catálogo 2008
+flora_llanos_duno_2007,Bourreria cumanensis,Bourreria exsucca,Heliotropium verdcourtii,Catálogo 2008
+flora_llanos_duno_2007,Dalbergia foliosa,Dalbergia atropurpurea,Dalbergia foliosa,Catálogo 2008
+flora_llanos_duno_2007,Eleocharis mitrata,Eleocharis tiarata,Eleocharis kamtschatica,Catálogo 2008
+flora_llanos_duno_2007,Nephradenia linearis,Nephradenia pendula,Blepharodon linearis,Catálogo 2008
+flora_llanos_duno_2007,Pleurothallis racemiflora,Pleurothallis quadrifida,Stelis multirostris,Catálogo 2008
+flora_llanos_duno_2007,Polygala exigua,Senega fendleri,Polygala chinensis,Catálogo 2008
+flora_llanos_duno_2007,Polygala exigua var. fendleri,Senega fendleri,Polygala chinensis,Catálogo 2008
+flora_llanos_duno_2007,Psychotria caerulea,Palicourea caerulea,Palicourea violacea,Catálogo 2008
+guiana_shield_venezuela_funk_2007,Bourreria cumanensis (Loefl.) O.E. Schulz,Bourreria exsucca,Heliotropium verdcourtii,obra
+guiana_shield_venezuela_funk_2007,Dalbergia foliosa (Benth.) A.M. Carvalho,Dalbergia atropurpurea,Dalbergia foliosa,obra
+guiana_shield_venezuela_funk_2007,Eleocharis mitrata (Griseb.) C.B. Clarke,Eleocharis tiarata,Eleocharis kamtschatica,obra
+guiana_shield_venezuela_funk_2007,Eugenia macrocalyx (Rusby) McVaugh,Eugenia wentii,Eugenia speciosa,obra
+guiana_shield_venezuela_funk_2007,"Ilex sulcata Edwin [?later homonym of Ilex sulcata Wall., nomen nudum]",Ilex edwinii,Ilex umbellulata,obra
+guiana_shield_venezuela_funk_2007,"Najas microcarpa K. Schum. [expected in GU, SU; Mt Roraima]",Najas affinis,Najas major,obra
+guiana_shield_venezuela_funk_2007,Nephradenia linearis Benth. ex E. Fourn.,Nephradenia pendula,Blepharodon linearis,obra
+guiana_shield_venezuela_funk_2007,Ouratea angulata Tiegh.,Ouratea castaneifolia,Philomeda angulata,obra
+guiana_shield_venezuela_funk_2007,Pilea involucrata (Sims) Urb.,Pilea pubescens,Pilea involucrata,obra
+guiana_shield_venezuela_funk_2007,Rhamnus longipes Steyerm.,Frangula paruensis,Frangula longipes,obra
+guiana_shield_venezuela_funk_2007,Rhynchospora capillifolia W.W. Thomas,Rhynchospora hollowellii,Rhynchospora capillifolia,obra
+guiana_shield_venezuela_funk_2007,Rhynchospora pallida (Nees) Steud.,Rhynchospora patuligluma,Rhynchospora pallida,obra
+guiana_shield_venezuela_funk_2007,Struthanthus vulgaris Eichler,Struthanthus martianus,Struthanthus marginatus,obra
+guiana_shield_venezuela_funk_2007,Zygia ramiflora (Benth.) Barneby & J.W. Grimes,Zygia dinizii,Archidendron ramiflorum,obra
+la_increible_el_callao_diaz_2017,Bourreria cumanensis,Bourreria exsucca,Heliotropium verdcourtii,Catálogo 2008
+mucubaji_vivas_2011,Conyza uliginosa,Erigeron uliginosus,Pluchea foetida,Catálogo 2008
+paraguana_costera_varela_2015,Bourreria cumanensis,Bourreria exsucca,Heliotropium verdcourtii,Catálogo 2008
+paramos_dicot_briceno_2002,Conyza uliginosa,Erigeron uliginosus,Pluchea foetida,Catálogo 2008
+paramos_dicot_briceno_2002,Persea ferruginea,Persea ruizii,Persea ferruginea,Catálogo 2008
+planicie_orinoco_monagas_larez_2017,Bourreria cumanensis,Bourreria exsucca,Heliotropium verdcourtii,Catálogo 2008
+pn_mochima_cumana_2008,Blechnum unilaterale Willd.,Blechnum asplenioides,Blechnum polypodioides,obra
+pn_mochima_cumana_2008,Bourreria cumanensis (Loefi.) O.E. Schulz,Bourreria exsucca,Heliotropium verdcourtii,obra
+puerto_ayacucho_nozawa_2019,Nephradenia linearis,Nephradenia pendula,Blepharodon linearis,Catálogo 2008
+sierra_baragua_mondragon_2015,Bourreria cumanensis,Bourreria exsucca,Heliotropium verdcourtii,Catálogo 2008
+sipapo_camaripano_2003,Dalbergia foliosa,Dalbergia atropurpurea,Dalbergia foliosa,Catálogo 2008
+tercer_puente_orinoco_diaz_2009,Dalbergia foliosa,Dalbergia atropurpurea,Dalbergia foliosa,Catálogo 2008

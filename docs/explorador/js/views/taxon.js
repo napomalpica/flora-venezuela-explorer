@@ -528,6 +528,7 @@ function municipiosBlock(D, sp, obras) {
   const vias = (x) => [
     x.G && `${ej(x.G)} de GBIF por su coordenada`, x.P && `${ej(x.P)} de PteridoPortal por su coordenada`,
     x.Ge && `${ej(x.Ge)} de GBIF por su etiqueta`, x.Pe && `${ej(x.Pe)} de PteridoPortal por su etiqueta`,
+    x.Gd && `${ej(x.Gd)} de GBIF por el distrito de su etiqueta, que ocupaba el mismo territorio`, x.Pd && `${ej(x.Pd)} de PteridoPortal por el distrito de su etiqueta, que ocupaba el mismo territorio`,
     ...(x.r || []).map(cita), ...(x.z || []).map((o) => `${cita(o)} (deducido: toda el área de la obra está en el municipio)`),
     ...(x.p || []).map((i) => esc(D.citas[i])),
   ].filter(Boolean).join("; ");

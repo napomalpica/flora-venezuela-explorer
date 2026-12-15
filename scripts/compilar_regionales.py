@@ -59,6 +59,9 @@ HOMONIMOS = []   # (obra, nombre impreso, especie elegida por el autor, especie 
 # Autores que la obra imprime por error (decisión del autor, con fuentes): data-curacion/autores_impresos_erratas.csv
 ERRATAS_AUTOR_CSV = ROOT / "data-curacion" / "autores_impresos_erratas.csv"
 
+# Autor del Nuevo Catálogo para los nombres que una obra imprime sin autor (decisión del autor, 2026-12-15)
+AUTORES_CATALOGO_CSV = ROOT / "data-curacion" / "catalogo_2008_autores.csv"
+
 
 def cargar_erratas_autor() -> dict:
     if not ERRATAS_AUTOR_CSV.exists():
@@ -67,6 +70,16 @@ def cargar_erratas_autor() -> dict:
         return {(r["id_obra"].strip(), r["nombre_impreso"].strip()): r for r in csv.DictReader(f)
                 if r.get("autor_correcto", "").strip()}
 _INFRA = {"var", "subsp", "ssp", "f", "forma", "subvar"}
+
+
+def cargar_autores_catalogo() -> dict:
+    """{binomio: autor} del Nuevo Catálogo, si el libro imprime uno solo para ese nombre."""
+    aut = {}
+    with open(AUTORES_CATALOGO_CSV, encoding="utf-8-sig", newline="") as f:
+        for r in csv.DictReader(l for l in f if not l.startswith("#")):
+            if len(r["nombre"].split()) == 2 and r["autor"].strip():
+                aut.setdefault(r["nombre"].strip().lower(), set()).add(r["autor"].strip())
+    return {n: a.pop() for n, a in aut.items() if len(a) == 1}
 
 
 def autor_impreso(raw: str, binom: str) -> str:
@@ -162,6 +175,7 @@ def main():
 
     GRAFIAS = grafias_obras_regionales.cargar_usables()
     ERRATAS_AUTOR = cargar_erratas_autor()
+    AUTORES_CATALOGO = cargar_autores_catalogo()
     erratas_usadas = set()
     nombres_obj.update(g["nombre_powo"].lower() for g in GRAFIAS.values())
     generos_obj.update(g["nombre_powo"].split()[0].lower() for g in GRAFIAS.values())
@@ -253,16 +267,22 @@ def main():
                                 f"«{errata['autor_correcto']}». {errata['motivo']} ({errata['fuentes']})")
                     nota = f"{nota}. {nota_err}" if nota else nota_err
                     autor = errata["autor_correcto"].strip()
+                # La obra no imprime el autor: si el nombre es ambiguo, decide el que imprime el Catálogo
+                del_catalogo = not autor and AUTORES_CATALOGO.get(binom.lower(), "")
+                autor = autor or del_catalogo or ""
                 res = backbone.resolver(binom, "", overrides=overrides, allow_fuzzy=True, autor=autor)
                 d = res.get("desempate")
                 if res["matched"] and d:
-                    nota_hom = (f"Homónimo: la obra imprime «{binom} {autor}», que en la WCVP es "
+                    impreso = (f"la obra imprime «{binom}» sin autor; se usa el del Nuevo Catálogo (Hokche et al. 2008), "
+                               f"«{autor}»" if del_catalogo else f"la obra imprime «{binom} {autor}»")
+                    nota_hom = (f"Homónimo: {impreso}, que en la WCVP es "
                                 f"{'el nombre aceptado' if d['estatus_wcvp_elegido'] == 'Accepted' else 'un nombre'} "
                                 f"de {d['autor_wcvp_elegido']} ({d['estatus_wcvp_elegido']}); sin el autor se habría "
                                 f"unido a «{d['especie_sin_desempate']}»")
                     nota = f"{nota}. {nota_hom}" if nota else nota_hom
                     n_homonimos += 1
-                    HOMONIMOS.append((id_obra, raw_name, res["acc"]["name"], d["especie_sin_desempate"]))
+                    HOMONIMOS.append((id_obra, raw_name, res["acc"]["name"], d["especie_sin_desempate"],
+                                      "Catálogo 2008" if del_catalogo else "obra"))
             if not res["matched"] or not res["acc"]:
                 unmatched.append({
                     "nombre_original": raw_name,
@@ -418,11 +438,11 @@ def main():
         fh.write("# Homónimos de la WCVP en las obras regionales resueltos con el autor que imprime la obra "
                  "(regla 8 de build_web_data.py). Generado por scripts/compilar_regionales.py.\n")
         w = csv.writer(fh)
-        w.writerow(["id_obra", "nombre_impreso", "especie_con_autor", "especie_sin_autor"])
+        w.writerow(["id_obra", "nombre_impreso", "especie_con_autor", "especie_sin_autor", "autor_de"])
         w.writerows(sorted(HOMONIMOS))
     if HOMONIMOS:
         print(f"\nHomónimos resueltos con el autor que imprime la obra (regla 8): {len(HOMONIMOS)}")
-        for o, n, con, sin in HOMONIMOS:
+        for o, n, con, sin, _ in HOMONIMOS:
             print(f"    {o}: «{n}» -> {con} (sin el autor: {sin or 'sin unir'})")
     print(f"\nÍndice regional generado: {OUT_INDEX} ({len(index_items)} obras compiladas)")
 

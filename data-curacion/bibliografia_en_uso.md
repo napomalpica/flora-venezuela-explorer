@@ -4,13 +4,13 @@
 
 | Grupo | Origen | Referencias |
 |---|---|---:|
-| 1. Fuentes principales, bases de datos y cartografía | `config.js → REFS` | 25 |
+| 1. Fuentes principales, bases de datos y cartografía | `config.js → REFS` | 26 |
 | 2. Obras regionales (inventarios, catálogos, listas) | `obras.json` | 102 |
 | 3. Protólogos y revisiones taxonómicas | `protologos.json` | 147 |
 | 4. Descripciones de especies (tratamientos vía GBIF) | `descripciones/` | 199 |
-| **Total** | | **473** |
+| **Total** | | **474** |
 
-## 1. Fuentes principales, bases de datos y cartografía (25)
+## 1. Fuentes principales, bases de datos y cartografía (26)
 
 - Bernal, R., S. R. Gradstein & M. Celis (eds.). 2020. Catálogo de plantas y líquenes de Colombia. Versión 1.1. Universidad Nacional de Colombia. Checklist dataset. https://doi.org/10.15472/7avdhn (copia en ChecklistBank; datos descargados: 8 de diciembre de 2026).  
   *Catálogo de Plantas y Líquenes de Colombia* · `REFS.paisCO`
@@ -18,6 +18,8 @@
   *World Geographical Scheme for Recording Plant Distributions (TDWG)* · `REFS.tdwg`
 - Chapman, A. D. & J. R. Wieczorek. 2020. Georeferencing Best Practices. GBIF Secretariat, Copenhague. https://doi.org/10.15468/doc-gg7h-s853  
   *Georeferencing Best Practices (GBIF)* · `REFS.georref`
+- Dirección General de Estadística y Censos Nacionales. 1961. Código de la división político-territorial de la República. Ministerio de Fomento, Caracas.  
+  *Código de la división político-territorial de la República* · `REFS.division1961`
 - Flora e Funga do Brasil. 2026. Flora e Funga do Brasil: Lista Oficial (versión del 1 de diciembre de 2026). Instituto de Pesquisas Jardim Botânico do Rio de Janeiro. Checklist dataset. https://doi.org/10.15468/1mtkaw (datos descargados: 8 de diciembre de 2026).  
   *Flora e Funga do Brasil: Lista Oficial* · `REFS.paisBR`
 - GBIF.org. 2026. GBIF Occurrence Download, 22 de noviembre de 2026 (especímenes de herbario de Venezuela). https://doi.org/10.15468/dl.ap459n  
@@ -34,7 +36,7 @@
   *Vegetación y flora de Pantepui, Región Guayana* · `REFS.huber1988`
 - Huérfano, A., I. Fedón & J. Mostacero (eds.). 2020. Libro rojo de la flora venezolana. Segunda edición. Instituto Experimental Jardín Botánico, Universidad Central de Venezuela, Caracas. Publicación electrónica. ISBN 978-980-18-1409-2.  
   *Libro Rojo de la Flora Venezolana, 2.ª edición* · `REFS.libroRojo`
-- Instituto Geográfico de Venezuela Simón Bolívar (IGVSB). 2016. Límites municipales de Venezuela. Capa vectorial (WGS84).  
+- Instituto Geográfico de Venezuela Simón Bolívar (IGVSB). 2016. Límites municipales de Venezuela. Capa vectorial (WGS84). Límite entre Andrés Mata y Bermúdez (Sucre): Instituto Nacional de Estadística (INE). 2001. Límites de parroquias del estado Sucre. Capa vectorial.  
   *Límites municipales* · `REFS.igvsbMunicipios`
 - IUCN. 2026. The IUCN Red List of Threatened Species. Version 2026-1. https://www.iucnredlist.org. https://doi.org/10.15468/0qnb58 (copia en GBIF.org; datos descargados: 28 de julio de 2026).  
   *Lista Roja de Especies Amenazadas de la UICN* · `REFS.iucn`
@@ -94,13 +96,13 @@ Estados de la obra y número de especies POWO que aporta al portal.
 - Benítez de Rojas, C. E. 2011. Especies venezolanas del género Critonia (Asteraceae). Acta Bot. Venez. 34(2): 407-416.  
   Monografía / Sinopsis · AP AR DF ME MI TA TR YA · 4 especies · `critonia_benitez_2011`
 - Briceño, B. & G. Morillo. 2002. Catálogo abreviado de las plantas con flores de los páramos de Venezuela. Parte I. Dicotiledóneas (Magnoliopsida). Acta Bot. Venez. 25(1): 1-46.  
-  Inventario regional · AP LA ME TA TR ZU · 860 especies · `paramos_dicot_briceno_2002`
+  Inventario regional · AP LA ME TA TR ZU · 859 especies · `paramos_dicot_briceno_2002`
 - Briceño, B. & G. Morillo. 2006. Catálogo de las plantas con flores de los páramos de Venezuela. Parte II. Monocotiledóneas (Liliopsida). Acta Bot. Venez. 29(1): 89-134.  
   Inventario regional · AP LA ME TA TR ZU · 498 especies · `paramos_monocot_briceno_2006`
 - Calles, T., R. Schultze-Kraft & O. Guenni. 2016. Biogeographical studies of Venezuelan species of Stylosanthes (Leguminosae). Acta Bot. Venez. 39(2): 180-202.  
   Monografía / Sinopsis · DF FA ME · 10 especies · `stylosanthes_calles_2016`
 - Calzadilla, J. J. & A. Lárez R. 2008. Flora y vegetación de la cuenca alta del río Aragua, municipio Piar, estado Monagas, Venezuela. Acta Bot. Venez. 31(1): 251-272.  
-  Inventario regional · MO · 507 especies · `cuenca_alta_rio_aragua_calzadilla_2008`
+  Inventario regional · MO · 508 especies · `cuenca_alta_rio_aragua_calzadilla_2008`
 - Camaripano-Venero, B. & A. Castillo. 2003. Catálogo de espermatófitas del bosque estacionalmente inundable del río Sipapo, estado Amazonas, Venezuela. Acta Bot. Venez. 26(2): 125-229.  
   Inventario regional · AM · 603 especies · `sipapo_camaripano_2003`
 - Colonnello, G., J. R. Grande A. & M. A. Oliveira-Miranda. 2014. Distribución, estructura y composición florística de los bosques de palmas (chaguaramales) de la cuenca del río Aroa, Venezuela. Acta Biol. Venez. 34(1): 35-60.  
@@ -130,7 +132,7 @@ Estados de la obra y número de especies POWO que aporta al portal.
 - Dezzeo, N., N. Chacón, E. Sanoja & G. Picón. 2004. Changes in soil properties and vegetation characteristics along a forest-savanna gradient in southern Venezuela. For. Ecol. Manage. 200(1-3): 183-193. https://doi.org/10.1016/j.foreco.2004.06.016  
   Inventario regional · BO · 13 especies · `gradiente_gran_sabana_dezzeo_2004`
 - Díaz P., W. A. & F. Delascio-Chitty. 2007. Catálogo de plantas vasculares de Ciudad Bolívar y sus alrededores, estado Bolívar, Venezuela. Acta Bot. Venez. 30(1): 99-161.  
-  Inventario regional · BO · 844 especies · `ciudad_bolivar_diaz_2007`
+  Inventario regional · BO · 843 especies · `ciudad_bolivar_diaz_2007`
 - Díaz P., W. A. 2007. Composición florística y estructura de bosques en los asentamientos campesinos Las Delicias, El Guamo y Lechozal, estado Bolívar, Venezuela. Ernstia 17(1): 1-24.  
   Inventario regional · BO · 74 especies · `las_delicias_bolivar_diaz_2007`
 - Díaz P., W. A., J. Rueda, O. Acosta, O. Martínez & H. Castellanos. 2010. Composición florística del bosque ribereño del río San José, Reserva Forestal de Imataca, estado Bolívar, Venezuela. Acta Bot. Venez. 33(1): 1-21.  
@@ -164,7 +166,7 @@ Estados de la obra y número de especies POWO que aporta al portal.
 - Duno de Stefano, R. 2012 [2013]. La familia Icacinaceae Miers en Venezuela. Acta Bot. Venez. 35(2): 123-202.  
   Monografía / Sinopsis · AM AR BO CA DA DF LA ME PO SU TA TR YA ZU · 18 especies · `icacinaceae_duno_2013`
 - Duno de Stefano, R., G. Aymard & O. Huber (eds.). 2007. Catálogo anotado e ilustrado de la flora vascular de los Llanos de Venezuela. FUDENA, Fundación Empresas Polar, FIBV, Caracas. 738 pp.  
-  Flora / Catálogo biorregional · AN AP AR BA CA CO GU ME MO NE PO TA · 3167 especies · `flora_llanos_duno_2007`
+  Flora / Catálogo biorregional · AN AP AR BA CA CO GU ME MO NE PO TA · 3169 especies · `flora_llanos_duno_2007`
 - Fajardo, L., V. González, J. M. Nassar, P. Lacabana, C. A. Portillo Q., F. Carrasquel & J. P. Rodríguez. 2005. Tropical Dry Forests of Venezuela: Characterization and Current Conservation Status. Biotropica 37(4): 531-546. https://doi.org/10.1111/j.1744-7429.2005.00071.x  
   Inventario regional · AR BO MI MO NE · 108 especies · `bosques_secos_fajardo_2005`
 - Fedón, I. C. & A. Castillo Suárez. 2005. Angiospermas trepadoras de los bosques ribereños de una sección de la cuenca baja de los ríos Cuao-Sipapo (Estado Amazonas, Venezuela). Acta Bot. Venez. 28(1): 7-38.  

@@ -373,7 +373,7 @@ await runCase("Mérida, solo páramo, 3.000–4.600 m (recorte por formación y 
 // --- R14: municipios ---------------------------------------------------------------
 {
   const D = JSON.parse(fs.readFileSync(path.join(EXP, "data", "municipios_especies.json"), "utf8"));
-  const solo = (ids, k) => new Set(Object.entries(D.species).filter(([, d]) => ids.some((m) => d[m] && (k === "mune" ? d[m].Ge || d[m].Pe : d[m].r || d[m].z || d[m].p))).map(([s]) => Number(s)));
+  const solo = (ids, k) => new Set(Object.entries(D.species).filter(([, d]) => ids.some((m) => d[m] && (k === "mune" ? d[m].Ge || d[m].Pe || d[m].Gd || d[m].Pd : d[m].r || d[m].z || d[m].p))).map(([s]) => Number(s)));
   for (const [nombre, id] of [["Municipio Río Negro (Amazonas)", "0207"], ["Municipio Caripe (Monagas)", "1604"]]) {
     const r = await runCase(nombre, [{ tipo: "municipio", id }], {}, { enableRev: true });
     for (const k of ["mune", "munb"]) {

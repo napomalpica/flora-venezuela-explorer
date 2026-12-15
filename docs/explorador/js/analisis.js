@@ -837,7 +837,7 @@ export async function evidenceFromReport(rep, { disabledWorks = new Set(), inclu
     for (const [sp, d] of Object.entries(M?.species || {})) {
       for (const [m, x] of Object.entries(d)) {
         if (!ids.has(m)) continue;
-        const n = (x.Ge || 0) + (x.Pe || 0);
+        const n = (x.Ge || 0) + (x.Pe || 0) + (x.Gd || 0) + (x.Pd || 0);
         if (n) { const r = rec(Number(sp)); r.keys.add("mune"); r.n.mune = (r.n.mune || 0) + n; }
         for (const o of [...(x.r || []), ...(x.z || [])]) if (!disabledWorks.has(o)) addWork(rec(Number(sp)), "munb", o);
         if (x.p) rec(Number(sp)).keys.add("munb");

@@ -394,6 +394,13 @@ def c10_municipios() -> None:
     malas = [r["nombre_impreso"] for r in filas
              if (capa.get(r["municipio_id"]) or {}).get("name") != r["municipio"] or capa[r["municipio_id"]]["estado"] != r["estado"]]
     check(bool(filas) and not malas, f"municipios_nombres.csv: {len(filas)} nombres, todos de un municipio de la capa" + (f"; mal: {malas}" if malas else ""))
+    with (ROOT / "data-curacion" / "distritos_municipios.csv").open(encoding="utf-8-sig", newline="") as f:
+        filas = list(csv.DictReader(f))
+    malas = [r["distrito"] for r in filas
+             if (capa.get(r["municipio_id"]) or {}).get("name") != r["municipio"] or capa[r["municipio_id"]]["estado"] != r["estado"]]
+    ids = [r["municipio_id"] for r in filas]
+    check(bool(filas) and not malas and len(ids) == len(set(ids)) and all(r["division_1961"] for r in filas),
+          f"distritos_municipios.csv: {len(filas)} distritos, cada uno con un municipio de la capa y su división de 1961" + (f"; mal: {malas}" if malas else ""))
     d = json.loads((datos / "municipios_especies.json").read_text(encoding="utf-8"))
     usados = {m for x in d["species"].values() for m in x}
     check(usados <= set(capa) and all(d["municipios"][i][:2] == [capa[i]["name"], capa[i]["estado"]] for i in capa),

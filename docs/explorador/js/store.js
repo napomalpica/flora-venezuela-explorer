@@ -259,7 +259,7 @@ export async function getCorreccionesGbif() {
   }
   return C;
 }
-// Municipios de cada especie (municipios_especies.py): species[id][municipio] = {G, P, Ge, Pe, r, z, p}
+// Municipios de cada especie (municipios_especies.py): species[id][municipio] = {G, P, Ge, Pe, Gd, Pd, r, z, p}
 export async function getMunicipios() {
   const C = await loadJSON("municipios").catch(() => null);
   if (C?.meta?.flora_hash && DB.meta?.flora_hash && C.meta.flora_hash !== DB.meta.flora_hash) {

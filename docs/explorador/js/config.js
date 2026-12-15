@@ -157,10 +157,15 @@ export const REFS = {
     corta: "Provita (s. f.)",
     completa: "Provita. s. f. Cuencas hidrográficas de Venezuela. Geoportal de Provita.",
   },
+  division1961: {
+    nombre: "Código de la división político-territorial de la República",
+    corta: "Dirección General de Estadística y Censos Nacionales (1961)",
+    completa: "Dirección General de Estadística y Censos Nacionales. 1961. Código de la división político-territorial de la República. Ministerio de Fomento, Caracas.",
+  },
   igvsbMunicipios: {
     nombre: "Límites municipales",
     corta: "IGVSB (2016)",
-    completa: "Instituto Geográfico de Venezuela Simón Bolívar (IGVSB). 2016. Límites municipales de Venezuela. Capa vectorial (WGS84).",
+    completa: "Instituto Geográfico de Venezuela Simón Bolívar (IGVSB). 2016. Límites municipales de Venezuela. Capa vectorial (WGS84). Límite entre Andrés Mata y Bermúdez (Sucre): Instituto Nacional de Estadística (INE). 2001. Límites de parroquias del estado Sucre. Capa vectorial.",
   },
 };
 
@@ -371,7 +376,7 @@ export const EVIDENCE = [
   {
     marcada: true, key: "mune", short: "Etiqueta con municipio", label: "Espécimen de herbario · municipio escrito en la etiqueta",
     color: "#b7791f", method: "Municipio escrito en la etiqueta del espécimen",
-    desc: "La etiqueta de un ejemplar de GBIF o PteridoPortal de 1990 o después nombra el municipio («Municipio Río Negro»), pero su coordenada no basta para situarlo en él. Antes de 1990 el municipio era una parte del distrito y no se usa. Solo se asigna cuando la zona analizada son municipios enteros.",
+    desc: "La etiqueta de un ejemplar de GBIF o PteridoPortal de 1990 o después nombra el municipio («Municipio Río Negro»), pero su coordenada no basta para situarlo en él. Antes de 1990 el municipio era una parte del distrito y no se usa; el distrito sí, cuando ocupaba el mismo territorio que el municipio actual (Dirección General de Estadística y Censos Nacionales 1961). Solo se asigna cuando la zona analizada son municipios enteros.",
     scopes: ["custom"], presence: "area",
   },
   {
@@ -606,7 +611,7 @@ export const LAYERS = [
     label: "Municipios",
     path: "data/municipios.geojson", nameProp: "name",
     citation: "Instituto Geográfico de Venezuela Simón Bolívar (IGVSB, 2016), límites municipales de Venezuela; líneas simplificadas para dibujarlas.",
-    info: "Haz clic en un municipio para ver las plantas registradas en él. La capa no dibuja el municipio Andrés Mata (Sucre), que queda dentro de Bermúdez, ni asigna municipio en las zonas donde los límites se solapan.",
+    info: "Haz clic en un municipio para ver las plantas registradas en él. Las zonas donde los límites se solapan no tienen municipio asignado. El límite entre Andrés Mata y Bermúdez (Sucre) es el del INE (2001).",
   },
   {
     id: "gps", group: "biodiversidad", type: "points", defaultOn: false,
