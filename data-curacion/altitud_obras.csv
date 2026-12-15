@@ -56,3 +56,6 @@ endemicas_carabobo_varela_2014,,,sin_altitud,,,,"La obra trata todo el estado; e
 endemicas_lara_alvarado_2015,,,sin_altitud,,,,La obra trata todo el estado y no da la altitud de estas especies.
 vegetacion_guayana_huber_1995,,,sin_altitud,,,,La obra abarca toda la Guayana; la altitud va lugar por lugar en lugares_obras.csv.
 pico_guacamaya_cardozo_2012,1700,1850,articulo,Cardozo López 2012,81,,Área de estudio: unas 100 ha entre El Refugio (1.700 m) y la cumbre (1.800-1.850 m).
+bosques_llanos_aymard_2007,5,300,articulo,"Schargel, en Duno de Stefano et al. (2007)",21,,Rango de los Llanos en la misma obra; el capítulo no da otro.
+morichales_llanos_fernandez_2007,30,240,articulo,Fernández (2007),92,,«los morichales llaneros están entre las cotas 30 y 240 m snm».
+acuaticas_apure_rial_2007,65,100,articulo,Rial (2007),100,,Llanos de Apure: «Situados entre los 65 m snm y 100 m snm».

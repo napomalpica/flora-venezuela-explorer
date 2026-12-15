@@ -351,6 +351,21 @@ OBRAS = {
         "especies": 0, "fuente_total": "la obra no declara un total: describe la vegetación lugar por lugar",
         "diferencia": "No es una lista de flora: solo las especies que el capítulo sitúa en cada lugar.",
     },
+    "bosques_llanos_aymard_2007": {
+        "cita": "Aymard & González 2007",
+        "especies": 0, "fuente_total": "la obra no declara un total: describe la vegetación lugar por lugar",
+        "diferencia": "No es una lista de flora: solo las especies que el capítulo sitúa en cada lugar.",
+    },
+    "morichales_llanos_fernandez_2007": {
+        "cita": "Fernández 2007",
+        "especies": 0, "fuente_total": "la obra no declara un total: describe la vegetación lugar por lugar",
+        "diferencia": "No es una lista de flora: solo las especies que el capítulo sitúa en cada lugar.",
+    },
+    "acuaticas_apure_rial_2007": {
+        "cita": "Rial 2007",
+        "especies": 0, "fuente_total": "la obra no declara un total: describe la vegetación lugar por lugar",
+        "diferencia": "No es una lista de flora: solo las especies que el capítulo sitúa en cada lugar.",
+    },
     "pico_guacamaya_cardozo_2012": {
         "cita": "Cardozo López 2012, Tabla I",
         "con_autor": True,

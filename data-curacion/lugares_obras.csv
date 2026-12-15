@@ -76,3 +76,50 @@ vegetacion_guayana_huber_1995,ptari_testigos,Ptari-tepui y macizo de Los Testigo
 vegetacion_guayana_huber_1995,lajas_noroeste,Lajas del noroeste de Amazonas y Bolívar,AM BO,,,,,244-245,
 vegetacion_guayana_huber_1995,lajas_este,Lajas del norte de Bolívar,BO,,,,,245,
 vegetacion_guayana_huber_1995,rios_aguas_negras_amazonas,Ríos de aguas negras del alto Orinoco y Río Negro,AM,,,,,248,
+bosques_llanos_aymard_2007,tucupido,Selva del río Tucupido,PO,,,,,14,
+bosques_llanos_aymard_2007,norte_guanare,Norte de Guanare,PO,,,,,15,
+bosques_llanos_aymard_2007,caimital,"Bosque El Caimital, río La Yuca",BA,punto:8.730278 -70.081389,,,,15,"Coordenada de los ejemplares IVIC y MO «3,3-6,3 km al S de Barrancas, vía río La Yuca y Lote Boscoso El Caimital» (GBIF); la obra lo sitúa a unos 7 km al SE de Barrancas."
+bosques_llanos_aymard_2007,la_yuca,Cuenca media-alta del río La Yuca,BA,,,,,15,
+bosques_llanos_aymard_2007,turen,Reserva Forestal de Turén,PO,anp:Selva de Turén,,,,16,"La obra dice que la reserva se deforestó casi por completo (p. 70 impresa): registro histórico (Veillon 1971, 1997)."
+bosques_llanos_aymard_2007,ticoporo,Reserva Forestal de Ticoporo,BA,anp:Ticoporo,,,,16,
+bosques_llanos_aymard_2007,caparo,Reserva Forestal Caparo,BA,anp:Caparo,,,,16,
+bosques_llanos_aymard_2007,san_camilo,Reserva Forestal de San Camilo,AP,anp:San Camilo,,,,16,
+bosques_llanos_aymard_2007,santa_barbara,Al ESE de Santa Bárbara de Barinas,BA,,,,,16,
+bosques_llanos_aymard_2007,las_caldas,"Quebrada Las Caldas, al norte de Guanare",PO,,,,,16-17,"Observación de L. Alvarado (1911), con los nombres actualizados por los autores."
+bosques_llanos_aymard_2007,rio_guanare,Planicie del río Guanare,BA PO,,,,,17,El río es límite entre Portuguesa y Barinas en parte de su curso y la obra no dice el estado.
+bosques_llanos_aymard_2007,rio_portuguesa,Cuenca media del río Portuguesa,PO,,,,,17,
+bosques_llanos_aymard_2007,cano_delgadito,Caño Delgadito,PO,punto:8.815278 -69.495833,,,,17,"Coordenada de los ejemplares INBIO y NY de la «parcela de estudio fitosociológico» del caño Cumarepo (Delgadito), municipio Papelón (GBIF)."
+bosques_llanos_aymard_2007,maporales,Maporales del sur de Portuguesa,PO,,,,,17,
+bosques_llanos_aymard_2007,dolores_arismendi,"Dolores, Libertad y Arismendi",BA,,,,,17,
+bosques_llanos_aymard_2007,saman_apure,Alrededores de Samán de Apure,AP,,,,,17,
+bosques_llanos_aymard_2007,hato_el_frio,Hato El Frío y caño Guaritico,AP,punto:7.81305 -68.90111,,,,17,"Coordenada de los ejemplares MO «Caño Mucuritas, Hato El Frío» (GBIF)."
+bosques_llanos_aymard_2007,cano_guaritico,Caño Guaritico,AP,anp:Caño Guaritico,,,,17,
+bosques_llanos_aymard_2007,rio_caicara,Río Caicara y caños Mavoncito y Caucagua,AP,,,,,17,
+bosques_llanos_aymard_2007,cunaviche,Río Cunaviche,AP,,,,,18,
+bosques_llanos_aymard_2007,capanaparo_cinaruco,Entre los ríos Capanaparo y Cinaruco-Riecito,AP,,,,,18,
+bosques_llanos_aymard_2007,la_pica_juriepe,Caño La Pica y ríos Juriepe y Cinaruco,AP,punto:6.893889 -67.513889; 6.316667 -68.4,,,,"18, 23","Coordenadas de los ejemplares IVIC «caño La Pica» y MO «Río Juriepe, tributary of the Río Cinaruco» (GBIF)."
+bosques_llanos_aymard_2007,apure_meridional,Planicies eólicas del Apure meridional,AP,,,,,21,
+bosques_llanos_aymard_2007,palmar_camaguan,De El Sombrero a los esteros de Camaguán,GU,,,,,19,
+bosques_llanos_aymard_2007,calabozo,"Estación Biológica de los Llanos, Calabozo",GU,punto:8.933333 -67.416667,,,,19,Coordenada de los ejemplares IVIC y MO de la estación (GBIF).
+bosques_llanos_aymard_2007,guarico_orituco,Entre los ríos Guárico y Orituco,GU,,,,,19,
+bosques_llanos_aymard_2007,el_sombrero,Sur de El Sombrero,GU,,,,,19,
+bosques_llanos_aymard_2007,morichal_calabozo,Alrededores de Calabozo y vía a Cazorla,GU,,,,,19,
+bosques_llanos_aymard_2007,el_baul,"Río Pao, al norte de El Baúl",CO,,,,,19,
+bosques_llanos_aymard_2007,caramacatales,"Margen izquierda del Orinoco, sur de Guárico",GU,,,,,20,
+bosques_llanos_aymard_2007,guariquito,Río Guariquito,GU,cuenca:Guariquito,,5,300,21,"Cotas de los Llanos: 5-300 m (Schargel, misma obra, p. 21)."
+bosques_llanos_aymard_2007,mesas_orientales,Vegas y terrazas de los Llanos Orientales,AN MO,,,,,21,
+bosques_llanos_aymard_2007,unare,Cuenca del río Unare,AN GU,cuenca:Unare,,5,300,21,"Cotas de los Llanos: 5-300 m (Schargel, misma obra, p. 21)."
+bosques_llanos_aymard_2007,secos_orientales,Bosques secos de los Llanos Orientales,AN MO,,,,,22,
+bosques_llanos_aymard_2007,noroeste_monagas,Noroeste de Monagas,MO,,,,,22,
+bosques_llanos_aymard_2007,norte_maturin,Norte-noroeste de Maturín,MO,,,,,22,
+bosques_llanos_aymard_2007,jusepin,Norte de Jusepín,MO,,,,,22,
+bosques_llanos_aymard_2007,guanipa,"Antiguo lecho del río Guanipa, sur-sureste de Maturín",MO,,,,,22,
+bosques_llanos_aymard_2007,guarapiche,Reserva Forestal Guarapiche,MO,anp:Selva de Guarapiche,,,,22-23,
+bosques_llanos_aymard_2007,orinoco_mesa,Contacto de la Mesa con el valle del Orinoco,AN MO,,,,,22,
+morichales_llanos_fernandez_2007,oritupano,Morichales del río Oritupano,MO,,,,,49,Datos no publicados de Fernández.
+morichales_llanos_fernandez_2007,tigre,Morichales del río Tigre,AN,,,,,49,Datos no publicados de Fernández.
+morichales_llanos_fernandez_2007,amana,Morichales del río Amana,MO,cuenca:Amana,,30,240,50,Cotas de los morichales llaneros (p. 92 impresa).
+morichales_llanos_fernandez_2007,morichal_largo,Morichales del río Morichal Largo,MO,cuenca:Morichal Largo,,30,240,50,Cotas de los morichales llaneros (p. 92 impresa).
+morichales_llanos_fernandez_2007,uracoa,Morichales del río Uracoa,MO,cuenca:Uracoa,,30,240,50,Datos de Bevilacqua (1988). Cotas de los morichales llaneros (p. 92 impresa).
+morichales_llanos_fernandez_2007,morichal_cojedes,Morichales antrópicos de Cojedes,CO,,,,,51,Datos de Delascio (1999). El moriche y el mango son plantados y no se toman.
+acuaticas_apure_rial_2007,hato_el_frio,Humedal del Hato El Frío,AP,punto:7.81305 -68.90111,,,,55-59,"Coordenada de los ejemplares MO «Caño Mucuritas, Hato El Frío» (GBIF); la obra ilustra ese caño (p. 102 impresa)."

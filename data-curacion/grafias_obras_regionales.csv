@@ -337,11 +337,12 @@ bosques_secos_fajardo_2005,Matalea hirsuta,Asclepiadaceae,transcripción,Matelea
 bosques_secos_fajardo_2005,Trchilia pallida,,sin PDF,,"Trichilia pallida (Meliaceae, 1)",,familia_no_hallada,,
 bosques_secos_fajardo_2005,Chimarris pittieri,,sin PDF,,"Chimarrhis pittieri (Rubiaceae, 1)",,familia_no_hallada,,
 ecotono_merida_llambi_2015,Orthosanthus chimborasensis,,sin PDF,,"Orthrosanthus chimboracensis (Iridaceae, 2)",,familia_no_hallada,,
-vegetacion_guayana_huber_1995,Dictyocaryum ptariense,Arecaceae,transcripción,,,,sin_candidato,,
+vegetacion_guayana_huber_1995,Dictyocaryum ptariense,Arecaceae,transcripción,Dictyocaryum ptarianum,,,sin_candidato,aceptar,"Es el mismo nombre con otra terminación: el ejemplar de GBIF del valle del Coro-Coro, al oeste de Yutajé, a 1.100 m (el mismo lugar que describe la obra, PDF p. 186), lleva impreso «Dictyocaryum ptariense (Steyerm.) H.E.Moore & Steyerm.» y GBIF lo asigna a D. ptarianum. La WCVP no tiene otro nombre parecido en el género. Verificado a petición del autor, 2026-12-15."
 vegetacion_guayana_huber_1995,Befaria sprucei,Ericaceae,transcripción,Bejaria sprucei,Ericaceae,1,asumida,,
-vegetacion_guayana_huber_1995,Tyleria breweri,Ochnaceae,transcripción,,,,sin_candidato,,
-pico_guacamaya_cardozo_2012,Philodendron subsagittatum,Araceae,transcripción,,,,sin_candidato,,
+vegetacion_guayana_huber_1995,Tyleria breweri,Ochnaceae,transcripción,Tyleria breweriana,,,sin_candidato,aceptar,"La obra la cita en el Cerro Jaua (PDF p. 205); Tyleria breweriana Steyerm. es endémica de Venezuela y sus dos ejemplares de GBIF son de la cumbre de la Meseta de Jaua, a 2.020 m. No hay otra Tyleria con un epíteto parecido en la WCVP. Verificado a petición del autor, 2026-12-15."
+pico_guacamaya_cardozo_2012,Philodendron subsagittatum,Araceae,transcripción,,,,sin_candidato,rechazar,"Ni la WCVP ni GBIF tienen ese nombre en Philodendron. Por el epíteto y los autores impresos, «(H.B.K.) Kunth», podría ser Anthurium subsagittatum (Kunth) Kunth con el género equivocado, pero la obra no lo aclara: no se une. Verificado a petición del autor, 2026-12-15."
 pico_guacamaya_cardozo_2012,Becquerellia cymosa,Cyperaceae,transcripción,Becquerelia cymosa,Cyperaceae,1,asumida,,
 pico_guacamaya_cardozo_2012,Cavensdishia bracteata,Ericaceae,transcripción,Cavendishia bracteata,Ericaceae,1,asumida,,
 pico_guacamaya_cardozo_2012,Psitacanthus lasserianus,Loranthaceae,transcripción,Psittacanthus lasserianus,Loranthaceae,1,asumida,,
-pico_guacamaya_cardozo_2012,Schoenobiblos daphnoides,Thymeleaceae,transcripción,,"Schoenobiblus daphnoides (Thymelaeaceae, 1)",,familia_distinta,,
+pico_guacamaya_cardozo_2012,Schoenobiblos daphnoides,Thymeleaceae,transcripción,,"Schoenobiblus daphnoides (Thymelaeaceae, 1)",,familia_distinta,rechazar,"La grafía corresponde a Schoenobiblus daphnoides Mart. & Zucc., pero no se une porque la determinación es dudosa: Meier (2004, p. 458) dice que las muestras de VEN con ese nombre suelen ser S. crassisepala o S. suffruticosa (descritas en 1987), y los ejemplares del PN Henri Pittier en GBIF son de esas dos. La obra no da ejemplar ni permite saber cuál es. Verificado a petición del autor, 2026-12-15."
+bosques_llanos_aymard_2007,Jaracanda obtusifolia,Bignoniaceae,transcripción,Jacaranda obtusifolia,Bignoniaceae,2,asumida,,

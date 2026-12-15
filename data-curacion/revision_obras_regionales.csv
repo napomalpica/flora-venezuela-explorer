@@ -104,3 +104,6 @@ endemicas_carabobo_varela_2014,transcripcion,16,0,0,16,sí,,verificada,Tabla III
 endemicas_lara_alvarado_2015,transcripcion,13,0,0,13,sí,,verificada,"Tabla 5 (p. 16) transcrita de la capa de texto: 13 de 13. Solo se toma Lara, el estado de los ejemplares revisados; los otros estados que imprime la tabla van en la nota. La lista de las 1.659 especies no se publica. (2026-12-15)"
 vegetacion_guayana_huber_1995,transcripcion,,,,,sí,,verificada,Capítulo leído completo; cada párrafo asignado a su lugar (scripts/transcribir_huber_1995_vegetacion.py). No es una lista de flora. (2026-12-15)
 pico_guacamaya_cardozo_2012,transcripcion,,,,,sí,,verificada,"Tabla I (PDF pp. 10-20) leída por la maqueta: 243 filas, 220 con epíteto. (2026-12-15)"
+bosques_llanos_aymard_2007,transcripcion,,,,,sí,,verificada,Capítulo leído completo; cada párrafo asignado a su lugar (scripts/transcribir_llanos_2007_vegetacion.py). No es una lista de flora. (2026-12-15)
+morichales_llanos_fernandez_2007,transcripcion,,,,,sí,,verificada,Capítulo leído completo; cada párrafo asignado a su lugar (scripts/transcribir_llanos_2007_vegetacion.py). No es una lista de flora. (2026-12-15)
+acuaticas_apure_rial_2007,transcripcion,,,,,sí,,verificada,Capítulo leído completo; cada párrafo asignado a su lugar (scripts/transcribir_llanos_2007_vegetacion.py). No es una lista de flora. (2026-12-15)

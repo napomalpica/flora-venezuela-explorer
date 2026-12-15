@@ -221,6 +221,15 @@ def _primera_frase(p: str) -> str:
     return p
 
 
+# Estados que la obra da solo por ejemplares que una obra posterior identifica como otra especie: se retiran,
+# con nota en la ficha. {taxón impreso: (estados, motivo)}. Decisión del autor, 2026-12-15.
+REIDENTIFICADAS = {
+    "Schoenobiblus daphnoides": ({"BA"}, "la obra la cita en Barinas por los ejemplares van der Werff & Ortíz 5820 y "
+                                 "5828, que Aymard (2017, p. 293) reidentifica como Schoenobiblus crassisepala: "
+                                 "no se cuenta en Barinas por esta obra"),
+}
+
+
 def campo3(pars: list[str]):
     """(párrafo impreso, frase del campo 3) o (None, None)."""
     for p in pars:
@@ -293,6 +302,12 @@ def estados_por_taxon():
             if fuera:
                 nota.append("estado no llanero en la distribución en los Llanos, tal como lo imprime la obra: "
                             + ", ".join(fuera))
+        if nm in REIDENTIFICADAS:
+            quita, motivo = REIDENTIFICADAS[nm]
+            if not quita <= set(ests):
+                raise SystemExit(f"REIDENTIFICADAS: {nm} no tiene {quita} en la obra ({ests})")
+            ests = [e for e in ests if e not in quita]
+            nota.append(motivo)
         res[nm] = (ests, "; ".join(nota), pag, p or "", vern)
     if malos:
         raise SystemExit("Campo 3 sin leer (revisar en el PDF):\n  " + "\n  ".join(malos))
