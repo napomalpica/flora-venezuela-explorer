@@ -65,7 +65,9 @@ const RESOLVERS = {
     const out = new Map();
     addGps(out, g.zonas?.[area.id]);
     const obra = area.props?.id_obra;
+    const lugar = area.props?.lugar;   // obra con lugares: solo las especies de este (lugares_obras.csv)
     for (const sp of ev.byObra.get(obra) || []) {
+      if (lugar && !(ev.raw.species[String(sp)].reg.find((r) => r[0] === obra)?.[2] || []).includes(lugar)) continue;
       if (!out.has(sp)) out.set(sp, rec());
       addWork(out.get(sp), "reg", obra);
     }

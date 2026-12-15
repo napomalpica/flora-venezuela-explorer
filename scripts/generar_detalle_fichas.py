@@ -520,6 +520,7 @@ def extract_regional_row_fields(r, species_base, exact_map, bino_map, powo_map):
         "states": st_clean,
         "states_cult": st_cult,
         "cultivada": bool(r.get("cultivada")),
+        "lugares": r.get("lugares") or [],
         "alt_min": alt_min,
         "alt_max": alt_max,
         "notas": notas,
@@ -753,6 +754,8 @@ def main():
                     "notas": parsed["notas"],
                     "nombre_obra": parsed["nombre_obra"],
                 }
+                if parsed["lugares"]:
+                    fila["lugares"] = parsed["lugares"]
                 if parsed["cultivada"]:
                     fila["cultivada"] = True
                 if parsed["states_cult"]:

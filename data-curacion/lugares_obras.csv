@@ -1,0 +1,78 @@
+# Lugares dentro de una obra regional que nombra las especies de cada sitio (scripts/lugares_obras.py).
+# poligono = capa:nombre exacto (anp | cuenca) solo si una capa oficial delimita ese lugar; vacío = sin polígono: cuenta el estado.
+# alt_min/alt_max = cotas que da la obra para el lugar, en las páginas citadas; vacío = no las da. pagina = página del PDF.
+# recorte = «lat lat; lon lon» dentro del polígono, cuando el parque incluye otros cerros.
+# estados = los del lugar. Con dos, la obra no dice en cuál vio la especie: solo es presencia si el área cubre ambos.
+id_obra,lugar,nombre,estados,poligono,recorte,alt_min,alt_max,pagina,nota
+vegetacion_guayana_huber_1995,delta_manglares,Manglares del litoral del Delta Amacuro,DA,,,,,155,
+vegetacion_guayana_huber_1995,delta_inferior,Delta Inferior del Orinoco,DA,,,,,"156, 228",
+vegetacion_guayana_huber_1995,delta_medio,Delta Medio del Orinoco,DA,,,,,"156, 158, 227",
+vegetacion_guayana_huber_1995,delta_superior,Delta Superior del Orinoco,DA,,,,,157,
+vegetacion_guayana_huber_1995,delta_sabanas,Sabanas del delta superior y medio del Orinoco,DA,,,,,214,
+vegetacion_guayana_huber_1995,amacuro,Planicies y colinas del Amacuro,DA,,,,,157,
+vegetacion_guayana_huber_1995,lema_piedemonte,Piedemonte norte de la Sierra de Lema,BO,,,,,159,
+vegetacion_guayana_huber_1995,tumeremo_guri,Tierras bajas de Tumeremo a los ríos Paragua y Aro (región de Guri),BO,,,,,159-160,
+vegetacion_guayana_huber_1995,orinoco_ribereno,Riberas del bajo Orinoco,BO DA,,,,,161,
+vegetacion_guayana_huber_1995,caroni_bajo,"Riberas del bajo Caroní, aguas abajo de Guri",BO,,,,,161,
+vegetacion_guayana_huber_1995,mapire,Riberas del Orinoco en Mapire,AN,,,,,161-162,
+vegetacion_guayana_huber_1995,caura_bajo,Tierras bajas del bajo y medio Caura,BO,cuenca:Caura,,0,500,"153, 162-163",
+vegetacion_guayana_huber_1995,piedemonte_no,Piedemonte noroccidental (ríos Cuchivero a Suapure),BO,,,,,164,
+vegetacion_guayana_huber_1995,amazonas_tierra_firme,Tierras bajas de Amazonas,AM,,,,,"166, 171",
+vegetacion_guayana_huber_1995,caatinga_rio_negro,"Caatinga del Río Negro (ríos Atabapo, Guainía y Negro)",AM,,,,,169-170,
+vegetacion_guayana_huber_1995,morichales_amazonas,Palmares inundados de Amazonas,AM,,,,,170,
+vegetacion_guayana_huber_1995,riberas_amazonas,"Riberas de los ríos Orinoco, Ventuari y Casiquiare",AM,,,,,171,
+vegetacion_guayana_huber_1995,imataca,Serranía de Imataca,BO DA,,,,,173,
+vegetacion_guayana_huber_1995,lema,Sierra de Lema,BO,,,,,174-175,
+vegetacion_guayana_huber_1995,amaruay,Amaruay-tepui,BO,,,,,175,
+vegetacion_guayana_huber_1995,gran_sabana_bosques,"La Escalera, norte de la Gran Sabana y laderas de sus tepuyes",BO,,,,,175,
+vegetacion_guayana_huber_1995,tepuyes_orientales,"Cadena de tepuyes orientales (Roraima, Kukenán, Yuruaní, Ilú-Tramen, Karaurín, Wadakapiapué y Uei)",BO,anp:Cadena de Tepuyes Orientales,,1600,2750,"176, 232-233",
+vegetacion_guayana_huber_1995,chimanta,Macizo del Chimantá,BO,,,,,"176, 203, 226, 234, 247",
+vegetacion_guayana_huber_1995,auyan,Auyán-tepui,BO,,,,,"176, 202, 226, 234",
+vegetacion_guayana_huber_1995,tepuyes_caroni,Tepuyes de la cuenca del Caroní,BO,,,,,176-177,
+vegetacion_guayana_huber_1995,sarisarinama,Cerro Sarisariñama,BO,,,,,"179-180, 204","El PN Jaua-Sarisariñama no está en la capa (hoy, dentro del PN Caura, mucho mayor): sin polígono."
+vegetacion_guayana_huber_1995,jaua,Cerro Jaua (macizo Jaua-Sarisariñama),BO,,,,,"180, 204-205, 236","El PN Jaua-Sarisariñama no está en la capa (hoy, dentro del PN Caura, mucho mayor): sin polígono."
+vegetacion_guayana_huber_1995,maigualida,Sierra de Maigualida,AM BO,anp:Sierra Maigualida,,1900,,"182, 205, 226-227, 237, 247",El monumento está en Amazonas y Bolívar y la obra no dice en qué estado vio cada especie: sin estado.
+vegetacion_guayana_huber_1995,maniapure,Río Maniapure,BO,,,,,184,
+vegetacion_guayana_huber_1995,parguaza,Cuenca media del río Parguaza,BO,,,,,184,
+vegetacion_guayana_huber_1995,pijiguaos,Los Pijiguaos (ríos Suapure y Parguaza),BO,,,,,184-185,
+vegetacion_guayana_huber_1995,yutaje,Serranía Yutajé-Coro Coro,AM,anp:Serranía Yutajé / Corocoro,,500,2000,"186, 205-206, 237",
+vegetacion_guayana_huber_1995,yavi,Cerro Yaví,AM,anp:Cerro Yavi,,1500,2200,"186, 237",
+vegetacion_guayana_huber_1995,guanay,Cerro Guanay,AM BO,anp:Cerro Guanay,,1600,2000,205,Cerro en el límite de Amazonas y Bolívar: sin estado.
+vegetacion_guayana_huber_1995,guanay_cuao_sabanas,Sabanas entre el Cerro Guanay y el macizo del Cuao,AM,,,,,223,
+vegetacion_guayana_huber_1995,cuao,Macizo Cuao-Sipapo,AM,anp:Macizo Cuao-Sipapo y Cerro Moriche,,1300,2000,"188, 206, 238",
+vegetacion_guayana_huber_1995,autana,Cerro Autana,AM,anp:Cerro Autana,,,,"188, 238",
+vegetacion_guayana_huber_1995,yapacana,Cerro Yapacana (meseta de la cumbre),AM,anp:Yapacana,3.67 3.70; -66.81 -66.765,,,189,"La obra trata la meseta de la cumbre (1.000-1.300 m). Se delimita con un recorte leído en el SRTM (terreno de más de 1.000 m) y no con las cotas, porque la capa de altitud por franjas no recoge este cerro y lo da entero a 0-200 m."
+vegetacion_guayana_huber_1995,paru,Macizo del Parú,AM,anp:Macizo Parú-Euaja,,800,2000,"190, 209, 238-239",
+vegetacion_guayana_huber_1995,duida,Cerro Duida,AM,anp:Duida Marahuaca,3.25 3.70; -65.85 -65.52,1100,2400,"192, 209, 239, 248","Recorte leído en el SRTM y en las localidades de los ejemplares de GBIF, para no incluir otro cerro del mismo parque."
+vegetacion_guayana_huber_1995,marahuaka,Cerro Marahuaka,AM,anp:Duida Marahuaca,3.55 3.90; -65.56 -65.30,2500,2750,"193, 226, 240","El cerro queda dentro del PN Duida-Marahuaca. Recorte leído en el SRTM y en las localidades de los ejemplares de GBIF, para no incluir otro cerro del mismo parque."
+vegetacion_guayana_huber_1995,huachamacari,Cerro Huachamacari,AM,anp:Duida Marahuaca,3.80 3.90; -65.82 -65.72,1600,1800,"210, 240","El cerro queda dentro del PN Duida-Marahuaca. Recorte leído en el SRTM y en las localidades de los ejemplares de GBIF, para no incluir otro cerro del mismo parque."
+vegetacion_guayana_huber_1995,parima_norte,"Sierra Parima, sector norte (Simarawochi, alto Matacuni)",AM,,,,,"194, 224",
+vegetacion_guayana_huber_1995,parima_sur,"Sierra Parima, sector sur (cabeceras del río Putaco)",AM,,,,,225,
+vegetacion_guayana_huber_1995,aracamuni,Cerro Aracamuni,AM,anp:Serranía La Neblina,1.26 1.72; -65.98 -65.70,1500,1500,"197, 241","La cumbre de Aracamuni queda dentro del PN Serranía La Neblina; el área se limita a la cota que da la obra (~1.500 m). Recorte leído en el SRTM y en las localidades de los ejemplares de GBIF, para no incluir otro cerro del mismo parque."
+vegetacion_guayana_huber_1995,neblina,Sierra de la Neblina,AM,anp:Serranía La Neblina,0.60 1.14; -66.40 -65.40,1600,2200,"197, 210","Recorte leído en el SRTM y en las localidades de los ejemplares de GBIF, para no incluir otro cerro del mismo parque."
+vegetacion_guayana_huber_1995,vinilla,Cerro Vinilla,AM,anp:Cerro Vinilla y Aratitiyope,,750,750,241,
+vegetacion_guayana_huber_1995,caroni_paragua,Ríos Caroní y Paragua medios (base del Auyán-tepui y del Guaiquinima),BO,,,,,200,
+vegetacion_guayana_huber_1995,gran_sabana_arbustales,Gran Sabana: arbustales,BO,,,,,201,
+vegetacion_guayana_huber_1995,gran_sabana_sabanas,Gran Sabana: sabanas abiertas,BO,,,,,221,
+vegetacion_guayana_huber_1995,gran_sabana_morichales,"Gran Sabana: sabanas con morichales (ríos Kukenán, Yuruaní, Aponguao y Caruay)",BO,,,,,221,
+vegetacion_guayana_huber_1995,gran_sabana_sur,Gran Sabana: sabanas arbustivas del sur,BO,,,,,222,
+vegetacion_guayana_huber_1995,gran_sabana_herbazales,Gran Sabana: herbazales de los ríos Aponguao y Kamoirán,BO,,,,,231,
+vegetacion_guayana_huber_1995,gran_sabana_rios,Ríos y lagunas del norte de la Gran Sabana,BO,,,,,248,
+vegetacion_guayana_huber_1995,guaiquinima,Cerro Guaiquinima,BO,anp:Cerro Guaiquinima,,800,1600,"202, 235",
+vegetacion_guayana_huber_1995,guaiquinima_piedemonte,Piedemonte oriental del Cerro Guaiquinima,BO,,,,,216-217,
+vegetacion_guayana_huber_1995,marutani,Serranía Marutaní,BO,anp:Sierra Marutaní,,1000,1400,202,
+vegetacion_guayana_huber_1995,arenas_atabapo,"Arenas blancas de los ríos Sipapo, Atabapo y Guainía",AM,,,,,207,
+vegetacion_guayana_huber_1995,boyales,Riberas de aguas negras del suroeste de Amazonas (boyales),AM,,,,,208,
+vegetacion_guayana_huber_1995,sabanas_ne_bolivar,Sabanas del noreste de Bolívar (Tumeremo al bajo Caura),BO,,,,,214-215,
+vegetacion_guayana_huber_1995,dorado_paragua,Sabanas de El Dorado al bajo Paragua,BO,,,,,215-216,
+vegetacion_guayana_huber_1995,caroni_medio,"Sabanas del Caroní medio, alrededor del Auyán-tepui",BO,,,,,216,
+vegetacion_guayana_huber_1995,sabanas_no_bolivar,Sabanas del noroeste de Bolívar,BO,,,,,217,
+vegetacion_guayana_huber_1995,orinoco_vegas,Vegas del sur del Orinoco,BO,,,,,218,
+vegetacion_guayana_huber_1995,puerto_ayacucho,Sabanas de Puerto Ayacucho,AM,,,,,218-219,
+vegetacion_guayana_huber_1995,manapiare_ventuari,"Sabanas del norte del Manapiare, alto Ventuari y bajo Ocamo",AM,,,,,219,
+vegetacion_guayana_huber_1995,manapiare,Sabanas inundables del río Manapiare,AM,,,,,220,
+vegetacion_guayana_huber_1995,herbazales_alto_orinoco,"Herbazales de arena blanca del alto Orinoco (Ventuari, Casiquiare, Atabapo y Guainía)",AM,,,,,229,
+vegetacion_guayana_huber_1995,ptari_testigos,Ptari-tepui y macizo de Los Testigos,BO,,,,,233-234,
+vegetacion_guayana_huber_1995,lajas_noroeste,Lajas del noroeste de Amazonas y Bolívar,AM BO,,,,,244-245,
+vegetacion_guayana_huber_1995,lajas_este,Lajas del norte de Bolívar,BO,,,,,245,
+vegetacion_guayana_huber_1995,rios_aguas_negras_amazonas,Ríos de aguas negras del alto Orinoco y Río Negro,AM,,,,,248,

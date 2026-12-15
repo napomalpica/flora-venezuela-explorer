@@ -144,7 +144,8 @@ def de_obras(M: Municipios, cuenta, ids, st: Counter):
     for f in json.loads(ZONAS.read_text(encoding="utf-8"))["features"]:
         pr = f["properties"]
         # «aproximado» a secas: polígono dibujado sin coordenadas de la obra
-        if not f.get("geometry") or pr.get("precision") == "aproximado" or pr["id_obra"] in OBRAS_SIN_DEDUCIR:
+        if not f.get("geometry") or pr.get("precision") == "aproximado" or pr["id_obra"] in OBRAS_SIN_DEDUCIR \
+                or pr.get("lugar"):   # obra con varios lugares: ninguno es toda su área
             continue
         g = shapely.make_valid(shape(f["geometry"]))
         if g.geom_type in ("Point", "MultiPoint"):

@@ -607,7 +607,8 @@ def build_evidence(states_full, flora, fichas, points):
             # Planta que la obra da como cultivada: sus estados van a «regc» (no son presencia silvestre;
             # decisión del autor, 2026-12-13); la obra solo entra en «reg» si también la da silvestre
             if not r.get("cultivada"):
-                ev[int(sid)]["reg"].append([r["id"], sts])
+                # tercer elemento: lugares de la obra donde nombra la especie (scripts/lugares_obras.py)
+                ev[int(sid)]["reg"].append([r["id"], sts] + ([r["lugares"]] if r.get("lugares") else []))
             cult = sorted(s for s in (r.get("states_cult") or []) if s in valid_states)
             if cult:
                 ev[int(sid)]["regc"].update(cult)
@@ -622,7 +623,7 @@ def build_evidence(states_full, flora, fichas, points):
         e = ev[s[0]]
         explained = e["cat"] | e["hg"] | e["hp"] | e["lrf"] | e["arb"] | e["pro"] | set(e["gg"]) | set(e["gp"])
         # (las evidencias cultivadas, hgc, hpc y proC, no entran en el campo 15: no pueden explicar un residuo)
-        for _, sts in e["reg"]:
+        for _, sts, *_ in e["reg"]:
             explained |= set(sts)
         rest = {x for x in s[15] if x not in explained}
         if rest:
@@ -786,7 +787,8 @@ def zonas_ids():
     celdas.json y areas_gps.json indexan las zonas por POSICIÓN; si la capa cambia (se quita o
     añade una obra) sin regenerarlos, las zonas apuntarían a obras equivocadas. El explorador y
     scripts/verificar_analisis_areas.mjs comparan este sello con la capa."""
-    return [(ft.get("properties") or {}).get("id_obra") for ft in load_json(DATA / "zonas_regionales.geojson")["features"]]
+    ps = [ft.get("properties") or {} for ft in load_json(DATA / "zonas_regionales.geojson")["features"]]
+    return [f"{p.get('id_obra')}#{p['lugar']}" if p.get("lugar") else p.get("id_obra") for p in ps]
 
 
 def build_area_gps(points):
@@ -1165,7 +1167,14 @@ def build_obras(states_full):
     if sin_cita:
         log("   ATENCIÓN obras sin cita verificada en citas_obras.csv: " + ", ".join(sin_cita))
     incompletos = []
+    import lugares_obras
     for o in obras:
+        lug = lugares_obras.meta(o.get("id_obra"))
+        if lug:   # se aplica lugar por lugar (analisis.js → applicableWorks), no por los estados de la obra
+            o["lugares"] = lug
+            o["tiene_poligono"] = any(x.get("poligono") for x in lug.values())
+            o.pop("estados_sin_poligono", None)
+            continue
         gs = geom_by_obra.get(o.get("id_obra"))
         if not gs:
             # Sin polígono en zonas_regionales.geojson: se analiza por estado y altitud.

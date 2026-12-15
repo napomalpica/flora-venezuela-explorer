@@ -209,7 +209,7 @@ export async function render(root, { args }) {
           const o = obras.get(r.id);
           return `<li><p>${o ? `${esc(o.cita_completa)}${safeUrl(o.url) ? ` <a href="${esc(safeUrl(o.url))}" target="_blank" rel="noopener">Enlace ↗</a>` : ""}` : esc(r.id)}</p>
             ${pdfRefs.has(r.id) ? `<p class="small">Localizada en ${pageRefs(pdfRefs.get(r.id), pdfc)}</p>` : ""}
-            <p class="muted">Citada como ${r.nombre_obra ? r.nombre_obra.split(/;\s*/).map((n) => sciName(n)).join("; ") : "—"}${r.states?.length ? ` · ${r.states.map((s) => esc(STATES[s] || s)).join(", ")}` : ""}${r.states_cult?.length ? ` · cultivada en ${r.states_cult.map((s) => esc(STATES[s] || s)).join(", ")} (no es presencia silvestre)` : r.cultivada ? " · cultivada según la obra (no es presencia silvestre)" : ""}${r.alt_min != null || r.alt_max != null ? ` · ${altText(r.alt_min, r.alt_max)}` : ""}${r.notas ? ` · ${esc(r.notas)}` : ""}</p></li>`;
+            <p class="muted">Citada como ${r.nombre_obra ? r.nombre_obra.split(/;\s*/).map((n) => sciName(n)).join("; ") : "—"}${r.states?.length ? ` · ${r.states.map((s) => esc(STATES[s] || s)).join(", ")}` : ""}${r.states_cult?.length ? ` · cultivada en ${r.states_cult.map((s) => esc(STATES[s] || s)).join(", ")} (no es presencia silvestre)` : r.cultivada ? " · cultivada según la obra (no es presencia silvestre)" : ""}${r.lugares?.length && o?.lugares ? ` · ${r.lugares.map((k) => esc(o.lugares[k]?.nombre || k)).join("; ")}` : ""}${r.alt_min != null || r.alt_max != null ? ` · ${altText(r.alt_min, r.alt_max)}` : ""}${r.notas ? ` · ${esc(r.notas)}` : ""}</p></li>`;
         }).join("")}</ol>` : `<p class="muted">La especie no aparece en las ${fmt(obras.size)} obras regionales indexadas.</p>`}
       </section>
 

@@ -406,7 +406,8 @@ export function createAnalyzer(ctx) {
     const works = rep.works;
     const dis = S.area.opts.disabledWorks;
     const tag = { rega: ["Área de estudio en la zona", "tag-rega"], regt: ["Sin localidad: por estado", "tag-regt"], rev: ["Revisión taxonómica (opcional)", "tag-rev"] };
-    const nSpp = (w) => w.type === "rega" ? `${fmt(w.ids.length)} spp.`
+    const nSpp = (w) => w.type === "rega" && !w.potIds.length ? `${fmt(w.ids.length)} spp.`
+      : w.type === "rega" ? `${fmt(w.ids.length)} spp. en el área · ${fmt(w.potIds.length)} spp. potenciales`
       : [w.ids.length ? `${fmt(w.ids.length)} spp. en estado completo (presencia)` : "", w.potIds.length ? `${fmt(w.potIds.length)} spp. potenciales (estado cubierto en parte)` : ""].filter(Boolean).join(" · ");
     html += widget(`Bibliografía regional aplicable (${works.length - [...dis].filter((d) => works.some((w) => w.id === d)).length} de ${works.length} activas)`, works.length ? `
       <div class="ana-bib-tools"><button type="button" class="link" data-bib="all">Activar todas</button> · <button type="button" class="link" data-bib="none">Desactivar todas</button></div>

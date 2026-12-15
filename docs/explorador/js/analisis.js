@@ -621,34 +621,43 @@ export async function analyzeSelection(sel, { onProgress = () => {} } = {}) {
   zones.features.forEach((z, zi) => {
     const oid = z.properties.id_obra;
     if (!oid) return;
+    // Obra con varios lugares (data-curacion/lugares_obras.csv): cada lugar se cruza por separado, con las
+    // cotas que la obra da para él
+    const lugar = z.properties.lugar, key = lugar ? claveLugar(oid, lugar) : oid;
     withGeom.add(oid);
     // celdas.json indexa las zonas por posición: si su sello no coincide con la capa, no se usa
     // (scripts/verificar_analisis_areas.mjs lo detecta; hay que regenerar celdas.json).
-    if (C.zonas_ids && C.zonas_ids[zi] !== oid) { console.warn(`celdas.json desfasado respecto a zonas_regionales.geojson (posición ${zi}: ${oid})`); return; }
+    if (C.zonas_ids && C.zonas_ids[zi] !== key) { console.warn(`celdas.json desfasado respecto a zonas_regionales.geojson (posición ${zi}: ${oid})`); return; }
     const Z = C.zonas[String(zi)];
     if (!Z) return;
     // El área de estudio de una obra es su polígono DENTRO de su rango de altitud declarado
     // (catalogo_obras.csv → alt_min/alt_max): solo cuentan las celdas cuya franja de 200 m lo
     // toca. Un inventario de bosque inundable a 80–150 m no documenta herbazales tepuyanos
     // aunque su polígono aproximado incluya una montaña (decisión del autor, 2026-12-02).
-    const meta = obras.get(oid) || {};
+    const meta = lugar ? z.properties : obras.get(oid) || {};
     const zMin = meta.alt_min != null && meta.alt_min !== "" && !isNaN(meta.alt_min) ? Number(meta.alt_min) : null;
     const zMax = meta.alt_max != null && meta.alt_max !== "" && !isNaN(meta.alt_max) ? Number(meta.alt_max) : null;
     // La franja [c[2], c[3]) toca el rango si empieza por debajo del techo (una obra con techo en 1.000 m no
     // incluye la franja 1.000–1.200 m); con una sola cota (mín. = máx.) cuenta la franja que la contiene.
     const enRango = (ci) => { const c = C.celdas[ci]; return (zMin === null || c[3] > zMin) && (zMax === null || c[2] < zMax || (zMin === zMax && c[2] === zMax)); };
     if (Z.puntos) {   // localidad puntual: dentro si su celda está y, en celda parcial, si el punto cae en el territorio
+      // El punto ya sitúa la obra: no se descarta porque la franja de su celda no toque la cota que da la obra
+      // (coordenada aproximada o relieve que la capa de franjas no recoge, p. ej. el Pico Guacamaya). Solo si
+      // el lector recorta por altitud se exige que la cota de la obra caiga en el recorte.
+      if (altR && zMin !== null && zMax !== null && (zMax < altR[0] || zMin > altR[1])) return;
       const pts = z.geometry.type === "Point" ? [z.geometry.coordinates] : z.geometry.coordinates;
       const hit = Z.puntos.some((ci) => {
         const c = cells.get(ci);
-        if (!c || !enRango(ci)) return false;
+        if (!c) return false;
         if (c.whole && !c.aprox) return true;
-        return pts.some((q) => enCelda(ci, q) && c.parts.some((k) => pg.get(k) && inside(pg.get(k), q[0], q[1])));
+        // con un solo punto no hace falta comprobar la celda (su geometría está simplificada y el punto
+        // puede quedar justo al otro lado del borde)
+        return pts.some((q) => (pts.length === 1 || enCelda(ci, q)) && c.parts.some((k) => pg.get(k) && inside(pg.get(k), q[0], q[1])));
       });
-      if (hit) { spatialHit.add(oid); fullCover.add(oid); }
+      if (hit) { spatialHit.add(key); fullCover.add(key); }
       return;
     }
-    zoneArea.set(oid, (zoneArea.get(oid) || 0) + Z.celdas.reduce((x, [ci, a]) => x + (enRango(ci) ? a : 0), 0));
+    zoneArea.set(key, (zoneArea.get(key) || 0) + Z.celdas.reduce((x, [ci, a]) => x + (enRango(ci) ? a : 0), 0));
     for (const [ci, a] of Z.celdas) {
       const c = cells.get(ci);
       if (!c || !enRango(ci)) continue;
@@ -657,7 +666,7 @@ export async function analyzeSelection(sel, { onProgress = () => {} } = {}) {
       let s = 0;
       if (c.whole && !c.aprox) s = a;
       else if (c.parts.some((k) => pg.get(k).some(({ p }) => safe(() => t.booleanIntersects(p, z), false)))) s = Math.min(a, c.area);
-      if (s > 1) { spatialHit.add(oid); hitArea.set(oid, (hitArea.get(oid) || 0) + s); }
+      if (s > 1) { spatialHit.add(key); hitArea.set(key, (hitArea.get(key) || 0) + s); }
     }
   });
   for (const [oid, a] of hitArea) if (zoneArea.get(oid) > 0 && a / zoneArea.get(oid) >= FULL_COVER_PCT / 100) fullCover.add(oid);
@@ -709,10 +718,52 @@ function confirmadaEnEstados(E, estados) {
   return false;
 }
 
+/** Clave de un lugar dentro de una obra (la misma que el sello zonas_ids de celdas.json). */
+const claveLugar = (oid, lugar) => `${oid}#${lugar}`;
+
+/**
+ * Obra que nombra las especies de varios lugares (obras.json → lugares). Se aplica lugar por lugar:
+ * presencia si el área toca el polígono del lugar o cubre por completo todos sus estados; potencial si el
+ * lugar no tiene polígono y el área cubre en parte alguno de sus estados, con altitud compatible.
+ */
+function obraConLugares(oid, meta, { ev, spatialHit, fullCover, stSet, fullSet, demMin, demMax }) {
+  const dentro = [], posibles = [];
+  for (const [k, L] of Object.entries(meta.lugares)) {
+    if (spatialHit.has(claveLugar(oid, k)) || L.estados.every((s) => fullSet.has(s))) dentro.push(k);
+    else if (!L.poligono && L.estados.some((s) => stSet.has(s))) posibles.push(k);
+  }
+  const ids = [], potIds = [];
+  let fueraAlt = 0;
+  for (const sp of ev.byObra.get(oid) || []) {
+    const E = ev.raw.species[String(sp)];
+    const lug = E.reg.find((r) => r[0] === oid)?.[2] || [];
+    if (lug.some((k) => dentro.includes(k))) { ids.push(sp); continue; }
+    if (!lug.some((k) => posibles.includes(k))) continue;
+    const alt = altitudPotencial(E);
+    const altOk = alt ? alt[1] >= demMin && alt[0] <= demMax : altCompatible(DB.byId.get(sp) || {}, demMin, demMax, true);
+    if (altOk) potIds.push(sp); else fueraAlt++;
+  }
+  if (!ids.length && !potIds.length) return null;
+  const nombres = (ks) => ks.map((k) => meta.lugares[k].nombre).join("; ");
+  const reason = [
+    "La obra nombra las especies de cada lugar que describe; solo se usan las de los lugares de esta área.",
+    ids.length ? `Dentro del área: ${nombres(dentro)}.` : "",
+    potIds.length ? `${potIds.length.toLocaleString("es-VE")} especies cuentan como potenciales: son de lugares sin polígono, en un estado que el área cubre solo en parte (${nombres(posibles)}).` : "",
+    fueraAlt ? `Se omiten ${fueraAlt.toLocaleString("es-VE")} cuya altitud (Catálogo o respaldo) no coincide con la del área.` : "",
+  ].filter(Boolean).join(" ");
+  return { id: oid, meta, type: ids.length ? "rega" : "regt", reason, ids, potIds, acotada: false, descartadas: 0, fueraAlt,
+    fullyCovered: dentro.length === Object.keys(meta.lugares).length && Object.entries(meta.lugares).every(([k, L]) => !L.poligono || fullCover.has(claveLugar(oid, k))) };
+}
+
 function applicableWorks({ obras, ev, withGeom, spatialHit, fullCover, stSet, fullSet = new Set(), demMin, demMax }) {
   const fmtAlt = (v) => (v >= 4600 ? "4.600+" : v.toLocaleString("es-VE"));
   const works = [];
   for (const [oid, meta] of obras) {
+    if (meta.lugares) {
+      const w = obraConLugares(oid, meta, { ev, spatialHit, fullCover, stSet, fullSet, demMin, demMax });
+      if (w) works.push(w);
+      continue;
+    }
     let type = null, reason = "";
     if (spatialHit.has(oid)) {
       type = "rega";

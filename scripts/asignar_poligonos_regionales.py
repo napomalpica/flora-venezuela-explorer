@@ -188,6 +188,7 @@ def ubicaciones_impresas() -> dict[str, dict]:
 
 
 def main():
+    import lugares_obras   # obras que nombran las especies de varios lugares (lugares_obras.csv)
     if not CATALOGO_CSV.exists():
         raise FileNotFoundError(f"No se encontró {CATALOGO_CSV}")
 
@@ -196,7 +197,7 @@ def main():
     # Las ubicaciones impresas (ubicacion_obras.csv) se rehacen en cada ejecución: así un cambio en el CSV
     # se aplica y una ejecución repetida no las duplica
     features = [ft for ft in zonas.get("features", [])
-                if not str((ft.get("properties") or {}).get("precision", "")).startswith("coordenadas_impresas_")]
+                if not str((ft.get("properties") or {}).get("precision", "")).startswith(("coordenadas_impresas_", lugares_obras.PRECISION))]
 
     # Detectar qué obras ya tienen polígono real (no solo Point)
     has_polygon = set()
@@ -214,6 +215,7 @@ def main():
     with CATALOGO_CSV.open("r", encoding="utf-8-sig", newline="") as f:
         obras = list(csv.DictReader(f))
 
+    con_lugares = set(lugares_obras.cargar())
     added = 0
     replaced_pts = 0
     to_remove_indices = set()
@@ -221,7 +223,7 @@ def main():
     propuestas = []
     for o in obras:
         oid = (o.get("id_obra") or "").strip()
-        if not oid or oid in has_polygon:
+        if not oid or oid in has_polygon or oid in con_lugares:
             continue
         if (o.get("activo") or "SI").strip().upper() != "SI":
             continue
@@ -315,6 +317,11 @@ def main():
         has_polygon.add(oid)
         added += 1
         print(f"  [UBICACIÓN] {oid:40s} -> {u['geometria']} ({u['pagina']})")
+
+    for ft in lugares_obras.features(estados_geo):
+        features.append(ft)
+        added += 1
+        print(f"  [LUGAR] {ft['properties']['id_obra']}: {ft['properties']['nombre']}")
 
     if propuestas:
         print("\nCoincidencias por nombre NO aplicadas (verificar con la obra antes de usarlas):")

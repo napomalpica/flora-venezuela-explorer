@@ -13,6 +13,7 @@ import altitud_obras
 ALTITUD_CURADA = altitud_obras.cargar()   # data-curacion/altitud_obras.csv
 import auditar_obras_regionales
 import grafias_obras_regionales
+import lugares_obras
 REVISION_OBRAS = auditar_obras_regionales.cargar_decisiones()   # data-curacion/revision_obras_regionales.csv
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -175,6 +176,7 @@ def main():
 
     GRAFIAS = grafias_obras_regionales.cargar_usables()
     ERRATAS_AUTOR = cargar_erratas_autor()
+    LUGARES = lugares_obras.cargar()   # obras que nombran las especies de varios lugares
     AUTORES_CATALOGO = cargar_autores_catalogo()
     erratas_usadas = set()
     nombres_obj.update(g["nombre_powo"].lower() for g in GRAFIAS.values())
@@ -315,6 +317,7 @@ def main():
                     "states": set(),
                     "states_cult": set(),
                     "silvestre": False,
+                    "lugares": [],
                     "alts": [],
                     "notas": [],
                 }
@@ -329,6 +332,12 @@ def main():
                 e["states"].update(ests)
                 if amin is not None or amax is not None:
                     e["alts"].append((amin, amax))
+            lugar = (r.get("lugares") or "").strip()   # obra con lugares (scripts/lugares_obras.py)
+            if lugar:
+                if lugar not in LUGARES.get(id_obra, {}):
+                    raise SystemExit(f"{id_obra}: el lugar «{lugar}» no está en lugares_obras.csv")
+                if lugar not in e["lugares"]:
+                    e["lugares"].append(lugar)
             if nota and nota not in e["notas"]:
                 e["notas"].append(nota)
 
@@ -372,6 +381,8 @@ def main():
                 "baseId": base_id,
                 "nuevosEstados": nuevos_est,
             })
+            if e["lugares"]:
+                species_list[-1]["lugares"] = e["lugares"]
             if not e["silvestre"]:
                 species_list[-1]["cultivada"] = True
             cult = sorted(e["states_cult"] - e["states"])

@@ -252,7 +252,7 @@ def formatear_evidencia_estado(val) -> str:
         return " ".join(f"{st}:{val[st]}" for st in sorted(val))
     if isinstance(val, list):
         if val and isinstance(val[0], list):
-            sts = {st for _, st_list in val for st in (st_list or [])}
+            sts = {st for _, st_list, *_ in val for st in (st_list or [])}
             return " ".join(sorted(sts))
         return " ".join(sorted(str(x) for x in val))
     return str(val)
@@ -333,7 +333,7 @@ def respaldos_fechados(srcs, e, lr_code, en_lre, pro_por_pid, pid, anio_obra) ->
             out.append((etiqueta, ANIO_FUENTE[etiqueta], ["ref", ref]))
         elif etiqueta.startswith("LR2020("):
             out.append((etiqueta, 2020, ["ref", "libroRojo"]))
-    for oid, _est in (e.get("reg") or []) + (e.get("regcO") or []):
+    for oid, _est, *_ in (e.get("reg") or []) + (e.get("regcO") or []):
         a = anio_obra.get(oid)
         if a is None:
             sys.exit(f"[ERROR] obras.json: sin año para la obra {oid}")

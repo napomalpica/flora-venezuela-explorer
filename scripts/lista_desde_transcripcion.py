@@ -342,6 +342,22 @@ OBRAS = {
         "con_autor": True,
         "especies": 16, "fuente_total": "Compendio (p. 111): «una lista con 16 especies endémicas»",
     },
+    "vegetacion_guayana_huber_1995": {
+        "cita": "Huber 1995, cap. 3",
+        "no_cuentan": {
+            "Cynometra parviflora": "no está en la WCVP, y el nombre más parecido (C. pauciflora) es un árbol africano, "
+                                    "Zenkerella citrina; puede ser una errata de C. parvifolia, pero la obra no lo aclara",
+        },
+        "especies": 0, "fuente_total": "la obra no declara un total: describe la vegetación lugar por lugar",
+        "diferencia": "No es una lista de flora: solo las especies que el capítulo sitúa en cada lugar.",
+    },
+    "pico_guacamaya_cardozo_2012": {
+        "cita": "Cardozo López 2012, Tabla I",
+        "con_autor": True,
+        "especies": 240, "fuente_total": "p. 82: 78 familias, 164 géneros y 240 especies",
+        "diferencia": "La Tabla I tiene 243 filas: 220 con epíteto (219 especies; Myrcia guianensis con dos variedades), "
+                      "22 determinadas solo a género y «Smilax af. Smilax cumanensis», que no se escriben.",
+    },
     "endemicas_lara_alvarado_2015": {
         "cita": "Alvarado & Mondragón 2015, Tabla 5",
         "con_autor": True,
@@ -397,7 +413,7 @@ def main():
             # fórmula de híbrido entre dos especies («H. juniperinum × cardonae»): no es una especie
             solo_genero.append(t)
             continue
-        if not mt or mt["ep"] in ("sp", "spp", "indeterminada", "indeterminado", "indet"):
+        if not mt or mt["ep"] in ("sp", "spp", "af", "indeterminada", "indeterminado", "indet"):
             mg = re.match(r"^([A-Z][a-zë]+)\b", t)
             if mg and not ma:
                 # «Huperzia sp.», «Pilea A» seguidos de «H. mollicoma», «P. rhombea» (Cuello & Cleef 2009)
@@ -423,6 +439,7 @@ def main():
         # con_autor: el nombre sale con el autor que imprime la obra (regla 8 de homónimos en compilar_regionales.py)
         filas.append({"nombre_original": t if cfg.get("con_autor") else nombre, "estados": (r.get("estados") or "").strip(), "alt_min": (r.get("alt_min") or "").strip(),
                       "alt_max": (r.get("alt_max") or "").strip(),
+                      "lugares": (r.get("lugar") or "").strip(),
                       "notas": "; ".join([f"{cfg['cita']} (PDF p. {r['pagina_pdf']}): {t_lista}"] + notas)})
     print(f"{a.id_obra}: {len(filas)} filas con epíteto, {len(especies)} especies; "
           f"{len(solo_genero)} solo a género (no se escriben). La obra declara {cfg['especies']} "
@@ -431,7 +448,9 @@ def main():
         raise SystemExit("Diferencia sin explicar: añadir OBRAS[...]['diferencia']")
     out = SALIDA / f"{a.id_obra}.csv"
     with out.open("w", encoding="utf-8", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=COLS_OUT, lineterminator="\n")
+        # lugares: solo en obras que nombran las especies de varios lugares (scripts/lugares_obras.py)
+        cols = COLS_OUT + (["lugares"] if any(f["lugares"] for f in filas) else [])
+        w = csv.DictWriter(fh, fieldnames=cols, lineterminator="\n", extrasaction="ignore")
         w.writeheader()
         w.writerows(filas)
     print(f"Escrito {out.relative_to(ROOT)}")

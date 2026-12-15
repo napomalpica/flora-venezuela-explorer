@@ -38,6 +38,8 @@
 //       dos polígonos iguales combinados miden lo mismo que uno solo (sin doble conteo).
 //   R14 Municipios enteros: «mune» y «munb» salen solo de municipios_especies.json y son exactamente las
 //       especies de ese municipio; fuera de los municipios (o con recorte) no aparecen.
+//   R15 Obras que nombran las especies de varios lugares (lugares_obras.csv): en el área de un lugar solo
+//       cuentan como presencia las especies que la obra nombra en un lugar que el área toca o cubre.
 //   R3  Fuentes separadas: cada clave bibliográfica sale solo de sus obras;
 //       los contadores de cada filtro (cualquiera / exclusivamente) coinciden
 //       con las especies que devuelve el filtro; la partición por clase de
@@ -135,7 +137,8 @@ async function runCase(name, items, recorte = {}, { enableRev = false } = {}) {
   // R3: potenciales de la bibliografía sin localidad (regp ← regt, revp ← rev): potIds de sus
   // obras activas sin ninguna evidencia de presencia; nunca junto a una presencia.
   for (const [k, t] of [["regp", "regt"], ["revp", "rev"]]) {
-    const exp = new Set(rep.works.filter((w) => w.type === t && !disabled.has(w.id)).flatMap((w) => w.potIds)
+    // una obra con lugares puede ser a la vez presencia (rega) y potencial (regp)
+    const exp = new Set(rep.works.filter((w) => (w.type === t || (t === "regt" && w.meta.lugares)) && !disabled.has(w.id)).flatMap((w) => w.potIds)
       .filter((id) => !(m.get(id) && [...m.get(id).keys].some((x) => presence.has(x)))));
     const got = new Set(ids.filter((id) => m.get(id).keys.has(k)));
     if (exp.size || got.size) check(eqSet(exp, got), `R3 ${k}: ${got.size} = potenciales de sus obras sin otra presencia (${exp.size})`);
@@ -155,7 +158,7 @@ async function runCase(name, items, recorte = {}, { enableRev = false } = {}) {
   }
   // R6: bibliografía regional sin localidad (regt, con desglose por especie): estado de la especie
   // en la obra ∩ estados del área permitidos, y altitud de la especie compatible con la del área.
-  for (const w of rep.works.filter((x) => x.type === "regt" && !x.acotada)) {
+  for (const w of rep.works.filter((x) => x.type === "regt" && !x.acotada && !x.meta.lugares)) {
     const permitidos = new Set(w.meta.tiene_poligono ? (w.meta.estados_sin_poligono || []) : (w.meta.estados || []));
     const est = new Set(rep.states.map((x) => x.s).filter((x) => permitidos.has(x)));
     const full = new Set(rep.fullStates);
@@ -242,7 +245,7 @@ async function runCase(name, items, recorte = {}, { enableRev = false } = {}) {
 // --- Orden de las zonas de obras: celdas.json y areas_gps.json las indexan por posición -----
 {
   console.log("\n== Orden de zonas_regionales.geojson (sello zonas_ids)");
-  const ids = JSON.stringify(ZONAS.features.map((f) => f.properties.id_obra));
+  const ids = JSON.stringify(ZONAS.features.map(({ properties: p }) => p.lugar ? `${p.id_obra}#${p.lugar}` : p.id_obra));
   for (const rel of ["docs/explorador/data/celdas.json", "docs/explorador/data/areas_gps.json"]) {
     const z = JSON.parse(fs.readFileSync(path.join(REPO, rel), "utf8")).zonas_ids;
     check(JSON.stringify(z) === ids, `${rel}: zonas_ids ${z ? (JSON.stringify(z) === ids ? "= capa" : "≠ capa → python scripts/build_explorador_data.py --pasos areas,celdas") : "(sin sello)"}`);
@@ -383,6 +386,45 @@ await runCase("Mérida, solo páramo, 3.000–4.600 m (recorte por formación y 
   }
   const c = await runCase("Municipio Río Negro sobre 1.000 m (recorte)", [{ tipo: "municipio", id: "0207" }], { alt: [1000, null] });
   check(![...c.m.values()].some((x) => x.keys.has("mune") || x.keys.has("munb")), "R14 con recorte de altitud no se usan la etiqueta ni la obra, que no dan el punto");
+}
+
+// --- R15: obras con lugares --------------------------------------------------------
+{
+  const OID = "vegetacion_guayana_huber_1995";
+  const L = (await store.getObras()).get(OID).lugares;
+  const deLugar = (ks) => new Set(Object.entries(RAW).filter(([, e]) => ((e.reg || []).find((r) => r[0] === OID)?.[2] || []).some((k) => ks.includes(k))).map(([s]) => Number(s)));
+  const sinCat = Object.entries(RAW).filter(([, e]) => ((e.reg || []).find((r) => r[0] === OID)?.[2] || []).some((k) => !L[k])).length;
+  check(sinCat === 0, `R15 todos los lugares de evidencia.json están en obras.json (${sinCat} sin catalogar)`);
+  // Cada polígono, en sus propias cotas: solo los lugares cuyo polígono se cruza con él en esas cotas
+  for (const k of ["duida", "guaiquinima", "yapacana", "neblina"]) {
+    const f = ZONAS.features.find((x) => x.properties.id_obra === OID && x.properties.lugar === k);
+    const r = await runCase(`Lugar de Huber (1995): ${f.properties.nombre}`, [{ tipo: "poligono", id: k, nombre: k, geom: { type: "Feature", properties: {}, geometry: f.geometry } }]);
+    const w = r.rep.works.find((x) => x.id === OID);
+    // más las de otro lugar cuyo polígono se solapa con este (la cuenca del Caura entra en el monumento Guaiquinima)
+    const otros = ZONAS.features.filter((x) => x.properties.id_obra === OID && ["Polygon", "MultiPolygon"].includes(x.geometry.type) && turf.booleanIntersects(x, f)).map((x) => x.properties.lugar);
+    const todos = deLugar(otros);
+    check(w && [...deLugar([k])].every((id) => w.ids.includes(id)) && w.ids.every((id) => todos.has(id)), `R15 ${k}: ${w?.ids.length} especies = las que la obra nombra allí (${deLugar([k]).size}) o en un lugar que se solapa (${otros.filter((x) => x !== k).join(", ") || "ninguno"})`);
+    check(w && w.potIds.every((id) => !deLugar([k]).has(id)), `R15 ${k}: ninguna de ellas figura además como potencial`);
+  }
+  const e = await runCase("Delta Amacuro completo", [{ tipo: "estado", id: "DA" }]);
+  const w = e.rep.works.find((x) => x.id === OID);
+  const ks = Object.keys(L).filter((k) => L[k].estados.every((s) => s === "DA"));
+  check(w && eqSet(new Set(w.ids), deLugar(ks)), `R15 Delta Amacuro: ${w?.ids.length} especies de sus ${ks.length} lugares (${deLugar(ks).size})`);
+}
+
+// --- R16: una obra situada por un punto cuenta en el área que contiene el punto, aunque la franja de altitud
+// de su celda no coincida con la cota de la obra ------------------------------------------------------------
+{
+  const obras = await store.getObras();
+  const malas = [];
+  for (const f of ZONAS.features.filter((x) => x.geometry.type === "Point")) {
+    const [x, y] = f.geometry.coordinates, d = 0.02, oid = f.properties.id_obra;
+    if (!obras.has(oid)) continue;
+    const geom = { type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [[[x - d, y - d], [x + d, y - d], [x + d, y + d], [x - d, y + d], [x - d, y - d]]] } };
+    const rep = await ana.analyzeSelection({ items: [{ tipo: "poligono", id: oid, nombre: oid, geom }], recorte: {} });
+    if (!rep.works.some((w) => w.id === oid && w.ids.length)) malas.push(`${oid}${f.properties.lugar ? `#${f.properties.lugar}` : ""}`);
+  }
+  check(!malas.length, `R16 cada obra de localidad puntual cuenta en su propio punto${malas.length ? `; no cuentan: ${malas.join(", ")}` : ""}`);
 }
 
 console.log(`\n${fails ? `${fails} comprobación(es) FALLIDA(S)` : "Todas las comprobaciones correctas"}.`);

@@ -54,3 +54,5 @@ inselbergs_guayana_groger_2007,50,600,articulo,Gröger & Huber (2007),600,,"«lo
 gradiente_gran_sabana_dezzeo_2004,1300,1300,articulo,Dezzeo et al. (2004),185,,«The study was carried out in a site located at 1300 m asl» (p. 185). La obra no imprime las coordenadas del sitio: sin ubicación en el mapa.
 endemicas_carabobo_varela_2014,,,sin_altitud,,,,"La obra trata todo el estado; el intervalo 0-1.800 m (p. 111) es el de las muestras de herbario, no el de estas especies."
 endemicas_lara_alvarado_2015,,,sin_altitud,,,,La obra trata todo el estado y no da la altitud de estas especies.
+vegetacion_guayana_huber_1995,,,sin_altitud,,,,La obra abarca toda la Guayana; la altitud va lugar por lugar en lugares_obras.csv.
+pico_guacamaya_cardozo_2012,1700,1850,articulo,Cardozo López 2012,81,,Área de estudio: unas 100 ha entre El Refugio (1.700 m) y la cumbre (1.800-1.850 m).
