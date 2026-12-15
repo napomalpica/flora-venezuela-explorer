@@ -383,6 +383,23 @@ def c9_claves_presencia() -> None:
     check(bool(cfg) and cfg == set(py), f"config.js {sorted(cfg)} = auditar_respaldo_especies.py {sorted(py)}")
 
 
+def c10_municipios() -> None:
+    print("\n== C10 municipios (scripts/municipios.py, scripts/municipios_especies.py)")
+    import json
+    datos = ROOT / "docs" / "explorador" / "data"
+    capa = {f["properties"]["id"]: f["properties"]
+            for f in json.loads((datos / "municipios.geojson").read_text(encoding="utf-8"))["features"]}
+    with (ROOT / "data-curacion" / "municipios_nombres.csv").open(encoding="utf-8-sig", newline="") as f:
+        filas = list(csv.DictReader(f))
+    malas = [r["nombre_impreso"] for r in filas
+             if (capa.get(r["municipio_id"]) or {}).get("name") != r["municipio"] or capa[r["municipio_id"]]["estado"] != r["estado"]]
+    check(bool(filas) and not malas, f"municipios_nombres.csv: {len(filas)} nombres, todos de un municipio de la capa" + (f"; mal: {malas}" if malas else ""))
+    d = json.loads((datos / "municipios_especies.json").read_text(encoding="utf-8"))
+    usados = {m for x in d["species"].values() for m in x}
+    check(usados <= set(capa) and all(d["municipios"][i][:2] == [capa[i]["name"], capa[i]["estado"]] for i in capa),
+          f"municipios_especies.json: {len(d['species'])} especies en {len(usados)} municipios de los {len(capa)} de la capa")
+
+
 def main() -> int:
     c1_estructura()
     c2_altitud_obras()
@@ -393,6 +410,7 @@ def main() -> int:
     c7_altitudes()
     c8_lectura_gbif()
     c9_claves_presencia()
+    c10_municipios()
     print()
     if fallos:
         print(f"{len(fallos)} comprobaciones fallidas.")

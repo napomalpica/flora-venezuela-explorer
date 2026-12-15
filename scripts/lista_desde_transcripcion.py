@@ -310,6 +310,43 @@ OBRAS = {
                       "288 especies distintas). Anexo 3: 32 filas, 30 con epíteto (Brosimum sp. y Moronobea sp. no se "
                       "escriben). 288 + 30 = 318 frente a las 321 que da la obra.",
     },
+    "bosques_secos_fajardo_2005": {
+        "cita": "Fajardo et al. 2005, Appendix 2 y Figura 5",
+        "con_autor": True,
+        "especies": 0, "fuente_total": "la obra no declara un total de especies distintas; Appendix 2: 45 + 27 + 36 + 26 + 31 lianas (con repeticiones entre bosques); la Figura 5 nombra 28 especies (30 filas al repetirse dos)",
+        "diferencia": "Las cinco listas de lianas coinciden con el total que imprime la obra; contando las especies repetidas una sola vez quedan menos.",
+    },
+    "recursos_hoti_zent_2002": {
+        "cita": "Zent & Zent 2002",
+        "especies": 0, "fuente_total": "la obra no declara un total; Tabla I: 28 árboles; Tabla III: 10 palmas",
+        "diferencia": "La obra no publica una lista de la flora: solo las especies de sus tablas.",
+    },
+    "ecotono_merida_llambi_2015": {
+        "cita": "Llambí 2015",
+        "especies": 0, "fuente_total": "revisión sin lista; la transecta de Yánez (1998) registró 287 especies que la obra no publica",
+        "diferencia": "La obra es una revisión: solo las especies que nombra en localidades concretas de Mérida.",
+    },
+    "inselbergs_guayana_groger_2007": {
+        "cita": "Gröger & Huber 2007",
+        "con_autor": True,
+        "especies": 614, "fuente_total": "p. 604: «614 species of vascular plants from 107 different families (Gröger 1995)»",
+        "diferencia": "La obra no publica la lista de 614 especies (Gröger 1995): solo las que nombra en el texto y en las figuras.",
+    },
+    "gradiente_gran_sabana_dezzeo_2004": {
+        "cita": "Dezzeo et al. 2004",
+        "especies": 17, "fuente_total": "Tabla 7: 17 taxones que suman cerca del 60 % del IVI de cada bosque",
+        "diferencia": "La Tabla 7 tiene 10 filas con epíteto y 7 solo a género; se añaden 3 especies que nombra el texto (pp. 190-191). La lista completa de las parcelas no se publica.",
+    },
+    "endemicas_carabobo_varela_2014": {
+        "cita": "Varela & Artigas 2014, Tabla III",
+        "con_autor": True,
+        "especies": 16, "fuente_total": "Compendio (p. 111): «una lista con 16 especies endémicas»",
+    },
+    "endemicas_lara_alvarado_2015": {
+        "cita": "Alvarado & Mondragón 2015, Tabla 5",
+        "con_autor": True,
+        "especies": 13, "fuente_total": "Tabla 5: 13 especies",
+    },
 }
 
 INFRA = r"(?:subsp|ssp|var|f)\."

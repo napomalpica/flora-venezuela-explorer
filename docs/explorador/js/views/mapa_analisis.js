@@ -5,7 +5,7 @@
 // =============================================================================
 import { STATES, CONS, CITAS, AREA_SUMMARY, COUNTED_KEYS, refFull, refName, refCite, refIn, consLabel } from "../config.js";
 import { DB } from "../store.js";
-import { analyzeSelection, selectionSummary, territoryCatalog, getCeldas, TERRITORY_TYPES, citaPagina, readUploadedFile, normalizeUpload, FULL_COVER_PCT, ALT_BAND_M, BORDE_FORMACION_PCT } from "../analisis.js";
+import { analyzeSelection, selectionSummary, territoryCatalog, municipioNombre, getCeldas, TERRITORY_TYPES, citaPagina, readUploadedFile, normalizeUpload, FULL_COVER_PCT, ALT_BAND_M, BORDE_FORMACION_PCT } from "../analisis.js";
 import { evidenceDef, presenceClass } from "../evidence.js";
 import { $, $$, esc, fmt, widget, toast, downloadCSV, slug, ICONS, articuloPlural } from "../ui.js";
 
@@ -184,7 +184,7 @@ export function createAnalyzer(ctx) {
       if (tok !== S.token) return;
       const revs = new Set(report.works.filter((w) => w.type === "rev").map((w) => w.id));
       const notes = [];
-      if (report.outsideM2 > 1e6) notes.push(`${fmt(Math.round(report.outsideM2 / 1e6))} km² de la zona quedan fuera de la capa de estados de referencia (mar, otro país o Guayana Esequiba, que la capa no incluye): allí solo se cuentan los GPS y las obras con polígono.`);
+      if (report.outsideM2 > 1e6) notes.push(`${fmt(Math.round(report.outsideM2 / 1e6))} km² de la zona quedan fuera de la capa de estados de referencia (mar, otro país, Guayana Esequiba o límites que no coinciden entre las dos capas): allí solo se cuentan los GPS y las obras con polígono.`);
       if (zona.items.some((x) => x.tipo === "anp" && x.envolvente)) notes.push("Incluye un polígono envolvente de la capa de áreas protegidas: puede abarcar terreno fuera del límite legal, que sigue una cota.");
       for (const b of report.crop?.bordes || []) notes.push(`Altitud de la formación: ${bordeCorto(b)}.`);
       if (report.overlap) notes.push("Algunos territorios elegidos se solapan entre sí: en esa parte la superficie se calcula sin contarla dos veces, de forma aproximada.");
@@ -219,6 +219,7 @@ export function createAnalyzer(ctx) {
     if (area.type === "estado") it = { tipo: "estado", id: area.id, nombre: STATES[area.id] || area.name };
     else if (area.type === "anp") it = { tipo: "anp", id: String(area.id), nombre: area.name, envolvente: area.props?.poligonal === "area envolvente" };
     else if (area.type === "cuencas") it = { tipo: "cuencas", id: String(area.id), nombre: `Cuenca ${area.name}` };
+    else if (area.type === "municipios") it = { tipo: "municipio", id: area.props.id, nombre: municipioNombre(area.props, STATES) };
     else if (area.type === "ecosistemas") { const k = C.formaciones.indexOf(area.name); if (k >= 0) it = { tipo: "formacion", id: String(k), nombre: area.name }; }
     else if (area.type === "paisajes") it = { tipo: "up", id: area.props?.unidad || area.name, nombre: (area.props?.unidad || area.name).replace(/\u00ad/g, "") };
     if (!it && area.geom) {
@@ -250,7 +251,7 @@ export function createAnalyzer(ctx) {
   }
 
   // ---------------------------------------------------------------- menú
-  const TIPO_ICON = { pais: "🇻🇪", estado: "🗺️", up: "⛰️", formacion: "🌿", anp: "🛡️", cuencas: "💧", poligono: "✏️" };
+  const TIPO_ICON = { pais: "🇻🇪", estado: "🗺️", municipio: "📍", up: "⛰️", formacion: "🌿", anp: "🛡️", cuencas: "💧", poligono: "✏️" };
   async function menuHTML() {
     catalog = catalog || await territoryCatalog(STATES);
     const z = draft();
@@ -260,7 +261,7 @@ export function createAnalyzer(ctx) {
       <div class="ana-menu">
         <section class="ana-step">
           <h4><span class="step-n">1</span> ¿Qué zona quieres analizar?</h4>
-          <div class="ter-search"><input type="search" id="ter-q" placeholder="Busca un estado, parque, cuenca, formación…" autocomplete="off" aria-label="Buscar territorio"/><div class="ter-sug" id="ter-sug" hidden></div></div>
+          <div class="ter-search"><input type="search" id="ter-q" placeholder="Busca un estado, municipio, parque, cuenca, formación…" autocomplete="off" aria-label="Buscar territorio"/><div class="ter-sug" id="ter-sug" hidden></div></div>
           ${z.items.length ? `<div class="ter-chips">${chips}</div><p class="small muted">Puedes añadir más: todo lo elegido se analiza junto, como una sola zona.</p>` : `<p class="small muted">Puedes elegir varios (por ejemplo, un estado y un parque nacional): se analizan juntos, como una sola zona.</p>`}
           <div class="ter-alt"><span class="small muted">o bien</span>
             <button type="button" class="btn-ghost" id="ana-draw">${ICONS.polygon} Dibujar en el mapa</button>
@@ -371,7 +372,7 @@ export function createAnalyzer(ctx) {
 
   function methodHTML() {
     return `<ol class="method-list">
-      <li><b>La zona.</b> Lo que elijas (estados, unidades de paisaje, formaciones vegetales, áreas protegidas, cuencas o polígonos propios) se une en una sola zona. Internamente se divide en celdas de estado × unidad de paisaje × banda de ${ALT_BAND_M} m de altitud × formación vegetal, con su superficie exacta.</li>
+      <li><b>La zona.</b> Lo que elijas (estados, municipios, unidades de paisaje, formaciones vegetales, áreas protegidas, cuencas o polígonos propios) se une en una sola zona. Internamente se divide en celdas de estado × unidad de paisaje × banda de ${ALT_BAND_M} m de altitud × formación vegetal, con su superficie exacta.</li>
       <li><b>Recortes (opcionales).</b> Altitud y formación vegetal reducen la zona a las celdas elegidas. Con un recorte, ningún estado cuenta como cubierto por completo.</li>
       <li><b>GPS dentro de la zona.</b> Ocurrencias de GBIF y PteridoPortal cuyas coordenadas caen dentro.</li>
       <li><b>Bibliografía regional.</b> Obras cuya área de estudio se cruza con la zona; obras sin polígono que cubren un estado de la zona con altitud compatible; y revisiones taxonómicas nacionales, desactivadas por defecto.</li>
@@ -577,6 +578,9 @@ export function createAnalyzer(ctx) {
       : "No hay ejemplares con coordenadas dentro del área en GBIF ni en PteridoPortal.");
     if (lre.length) conf.push(`Al describir ${S.area.zona?.items.length > 1 ? "estas formaciones" : "esta formación"}, el ${esc(refName("libroRojoEco"))} nombra ${especies(lre.length)} (${esc(refIn("ecosistemas"))}; ${esc(refIn("ecoFichas"))}).`);
     if (wLocal.length) conf.push(`${especies(bibLocal.length)} aparecen en ${wLocal.length === 1 ? "el inventario" : "los inventarios"} ${enumera(wLocal.map(cite))}, cuya zona de estudio se cruza con el área.`);
+    const munE = withKeys(["mune"]), munB = withKeys(["munb"]);
+    if (munE.length) conf.push(`En ${especies(munE.length)}, la etiqueta de un ejemplar nombra el municipio aunque su coordenada no baste para situarlo.`);
+    if (munB.length) conf.push(`La bibliografía sitúa ${especies(munB.length)} en el municipio.`);
     if (full.length) {
       const nCat = nKey("cat"), nHerb = withKeys(["hg", "hp"]).length, nQ = nKey("catQ"), nRes = nKey("res");
       conf.push(`Como el área cubre todo ${full.join(", ")}, cuentan sus registros estatales: ${fmt(nCat)} especies según el ${esc(CITAS.catalogoCorta)} y ${fmt(nHerb)} con ejemplares de herbario en ese estado (GBIF, PteridoPortal)${bibTerr.length ? `; ${fmt(bibTerr.length)} citadas para ese estado en la bibliografía regional sin localidad (${wTerr.map(citeIn).join("; ")})` : ""}${nQ ? `; además, ${fmt(nQ)} con registro dudoso («?») en el Catálogo, que no cuenta como presencia` : ""}${nRes ? `; y ${fmt(nRes)} con el estado en la distribución consolidada sin fuente desagregada (auditoría)` : ""}.`);

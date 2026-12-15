@@ -28,6 +28,7 @@ PIPELINES = {
         "generar_detalle_fichas.py",
         "indexar_pdfs_regionales.py",
         "build_explorador_data.py",
+        "municipios_especies.py",         # municipio de cada ejemplar y obra (capa: scripts/municipios.py)
         "auditar_respaldo_especies.py",   # respaldo.json: lee evidencia.json y wcvp.json
     ],
     "gis": [
@@ -35,6 +36,7 @@ PIPELINES = {
         "generar_detalle_fichas.py",
         "procesar_ecosistemas.py",
         "build_explorador_data.py",
+        "municipios_especies.py",         # municipio de cada ejemplar y obra (capa: scripts/municipios.py)
         "auditar_respaldo_especies.py",   # respaldo.json: lee evidencia.json y wcvp.json
     ],
     "base": [
@@ -48,6 +50,7 @@ PIPELINES = {
         "procesar_ecosistemas.py",
         "indexar_pdfs_regionales.py",
         "build_explorador_data.py",
+        "municipios_especies.py",         # municipio de cada ejemplar y obra (capa: scripts/municipios.py)
         "auditar_respaldo_especies.py",   # respaldo.json: lee evidencia.json y wcvp.json
         "auditar_griis_venezuela.py",     # solo lectura: meta.griis de flora.json y wcvp.json
     ],

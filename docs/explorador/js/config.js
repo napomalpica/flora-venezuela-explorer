@@ -157,6 +157,11 @@ export const REFS = {
     corta: "Provita (s. f.)",
     completa: "Provita. s. f. Cuencas hidrográficas de Venezuela. Geoportal de Provita.",
   },
+  igvsbMunicipios: {
+    nombre: "Límites municipales",
+    corta: "IGVSB (2016)",
+    completa: "Instituto Geográfico de Venezuela Simón Bolívar (IGVSB). 2016. Límites municipales de Venezuela. Capa vectorial (WGS84).",
+  },
 };
 
 // Valores de las citas que solo se conocen al cargar los datos (flora.json → meta).
@@ -292,6 +297,8 @@ export const PATHS = {
   correccionesGbif: "data/correcciones_gbif.json",
   // Ejemplares cultivados de GBIF con coordenada (generar_ocurrencias_gps.py): evidencia «Cultivada (herbario)»
   cultivadas: "data/ocurrencias_cultivadas.json",
+  // Municipios donde está registrada cada especie, cada vía por separado (scripts/municipios_especies.py)
+  municipios: "data/municipios_especies.json",
   // Opcional: generado por scripts/descargar_descripciones_gbif.py
   descripciones: "data/descripciones/indice.json",
 };
@@ -360,6 +367,18 @@ export const EVIDENCE = [
     color: "#8e5ea2", method: "Especie nombrada en la descripción o la ficha de la formación vegetal",
     desc: `El ${refName("libroRojoEco")} nombra la especie al describir la formación vegetal (descripción general de ${refCite("ecosistemas")} o ficha de ${refCite("ecoFichas")}). Solo se asigna cuando la zona analizada es una o varias formaciones vegetales.`,
     scopes: ["ecosistemas", "custom"], presence: "area",
+  },
+  {
+    marcada: true, key: "mune", short: "Etiqueta con municipio", label: "Espécimen de herbario · municipio escrito en la etiqueta",
+    color: "#b7791f", method: "Municipio escrito en la etiqueta del espécimen",
+    desc: "La etiqueta de un ejemplar de GBIF o PteridoPortal de 1990 o después nombra el municipio («Municipio Río Negro»), pero su coordenada no basta para situarlo en él. Antes de 1990 el municipio era una parte del distrito y no se usa. Solo se asigna cuando la zona analizada son municipios enteros.",
+    scopes: ["custom"], presence: "area",
+  },
+  {
+    marcada: true, key: "munb", short: "Bibliografía con municipio", label: "Bibliografía que sitúa la especie en el municipio",
+    color: "#a8452f", method: "Municipio que da la obra, o único municipio donde cae toda su área de estudio",
+    desc: "Una obra regional, un protólogo o una revisión da el municipio de la especie, o toda el área de estudio de la obra cae en un solo municipio. Solo se asigna cuando la zona analizada son municipios enteros.",
+    scopes: ["custom"], presence: "area", works: true,
   },
   {
     key: "lrf", short: refCite("libroRojo"), label: `Ficha del ${refName("libroRojo")}`,
@@ -514,6 +533,7 @@ export const AREA_SUMMARY = [
   { id: "gps", keys: ["gg", "gp"], color: "#6c9a1f", label: "Especies con registro GPS dentro del área" },
   { id: "biblio", keys: ["rega", "regt", "rev"], color: "#c8553d", label: "Especies citadas en bibliografía regional aplicable" },
   { id: "libroRojoEco", keys: ["lre"], color: "#8e5ea2", label: `Especies nombradas por el ${refName("libroRojoEco")} al describir la formación` },
+  { id: "municipio", keys: ["mune", "munb"], color: "#b7791f", label: "Especies situadas en el municipio por la etiqueta del ejemplar o por la bibliografía" },
   { id: "catalogo", keys: ["cat"], color: "#2f6fb5", label: `Especies del ${refName("catalogo")} en estados cubiertos por completo` },
   { id: "herbario", keys: ["hg", "hp"], color: "#d9a21b", label: "Especies con especímenes de herbario (GBIF, PteridoPortal) en estados cubiertos por completo" },
   { id: "protologo", keys: ["pro"], color: "#7a5195", label: "Especies con la localidad de su protólogo o de una revisión taxonómica en estados cubiertos por completo" },
@@ -580,6 +600,13 @@ export const LAYERS = [
     source: "estados", path: "data/estados.geojson", idProp: "id", nameProp: "name",
     citation: "Provita (s. f.), límites estatales; USGS (2014), modelo de elevación SRTM.",
     info: "Número de especies con al menos una de las evidencias activas en cada estado, tras aplicar los filtros taxonómicos.",
+  },
+  {
+    id: "municipios", group: "biodiversidad", areaType: "municipios", selectable: true, defaultOn: false,
+    label: "Municipios",
+    path: "data/municipios.geojson", nameProp: "name",
+    citation: "Instituto Geográfico de Venezuela Simón Bolívar (IGVSB, 2016), límites municipales de Venezuela; líneas simplificadas para dibujarlas.",
+    info: "Haz clic en un municipio para ver las plantas registradas en él. La capa no dibuja el municipio Andrés Mata (Sucre), que queda dentro de Bermúdez, ni asigna municipio en las zonas donde los límites se solapan.",
   },
   {
     id: "gps", group: "biodiversidad", type: "points", defaultOn: false,

@@ -36,6 +36,8 @@
 //       cultivadas nunca son presencia (config.cuentaComoPresencia, clase de evidence.presenceClass);
 //       «Con ubicación» (store DB.locatedIds) = especies con alguna presencia firme en un estado;
 //       dos polígonos iguales combinados miden lo mismo que uno solo (sin doble conteo).
+//   R14 Municipios enteros: «mune» y «munb» salen solo de municipios_especies.json y son exactamente las
+//       especies de ese municipio; fuera de los municipios (o con recorte) no aparecen.
 //   R3  Fuentes separadas: cada clave bibliográfica sale solo de sus obras;
 //       los contadores de cada filtro (cualquiera / exclusivamente) coinciden
 //       con las especies que devuelve el filtro; la partición por clase de
@@ -161,7 +163,7 @@ async function runCase(name, items, recorte = {}, { enableRev = false } = {}) {
     for (const [sid, e] of Object.entries(RAW)) {
       const rr = (e.reg || []).find((r) => r[0] === w.id);
       if (!rr) continue;
-      const sts = rr[1].length ? rr[1] : (w.meta.estados || []);
+      const sts = rr[1];   // vacío = la obra no da el estado de esta especie
       if (!sts.some((x) => est.has(x))) continue;
       const alt = e.catAlt || (e.altRef ? e.altRef.slice(0, 2) : null);
       const f = FLORA.get(Number(sid));
@@ -366,6 +368,21 @@ await runCase("Mérida, solo páramo, 3.000–4.600 m (recorte por formación y 
   const a = await ana.analyzeSelection({ items: [box(-71.3, 8.5, -71.0, 8.7)], recorte: {} });
   const b = await ana.analyzeSelection({ items: [box(-71.3, 8.5, -71.0, 8.7), { ...box(-71.3, 8.5, -71.0, 8.7), id: "caja2" }], recorte: {} });
   check(Math.abs(a.areaM2 - b.areaM2) < 1e6, `dos polígonos iguales combinados: ${(b.areaM2 / 1e6).toFixed(1)} km² = uno solo (${(a.areaM2 / 1e6).toFixed(1)} km²)`);
+}
+
+// --- R14: municipios ---------------------------------------------------------------
+{
+  const D = JSON.parse(fs.readFileSync(path.join(EXP, "data", "municipios_especies.json"), "utf8"));
+  const solo = (ids, k) => new Set(Object.entries(D.species).filter(([, d]) => ids.some((m) => d[m] && (k === "mune" ? d[m].Ge || d[m].Pe : d[m].r || d[m].z || d[m].p))).map(([s]) => Number(s)));
+  for (const [nombre, id] of [["Municipio Río Negro (Amazonas)", "0207"], ["Municipio Caripe (Monagas)", "1604"]]) {
+    const r = await runCase(nombre, [{ tipo: "municipio", id }], {}, { enableRev: true });
+    for (const k of ["mune", "munb"]) {
+      const got = new Set([...r.m].filter(([, x]) => x.keys.has(k)).map(([s]) => s));
+      check(eqSet(got, solo([id], k)), `R14 ${k}: ${got.size} = municipios_especies.json (${solo([id], k).size})`);
+    }
+  }
+  const c = await runCase("Municipio Río Negro sobre 1.000 m (recorte)", [{ tipo: "municipio", id: "0207" }], { alt: [1000, null] });
+  check(![...c.m.values()].some((x) => x.keys.has("mune") || x.keys.has("munb")), "R14 con recorte de altitud no se usan la etiqueta ni la obra, que no dan el punto");
 }
 
 console.log(`\n${fails ? `${fails} comprobación(es) FALLIDA(S)` : "Todas las comprobaciones correctas"}.`);

@@ -775,6 +775,7 @@ LAYERS = {
     # clave: (archivo, función que devuelve la clave legible del feature)
     "anp": ("parques_nacionales.geojson", lambda p, i: i),
     "cuencas": ("cuencas_hidrograficas.geojson", lambda p, i: i),
+    "municipio": ("../explorador/data/municipios.geojson", lambda p, i: p["id"]),   # scripts/municipios.py
     "ecosistemas": ("Altura_ecosistemas_estados_web.geojson", lambda p, i: i),
     "zonas": ("zonas_regionales.geojson", lambda p, i: i),
 }
@@ -998,7 +999,7 @@ def build_celdas(points):
     """Base del analizador de áreas. Cada celda = banda altitudinal (estado, unidad de
     paisaje, 200 m) ∩ formación vegetal (Huber & Oliveira-Miranda 2010). Superficies
     geodésicas (WGS84) calculadas con la geometría completa. Escribe:
-      celdas.json      índice ligero: celdas, superficies, piezas de ANP/cuencas/zonas
+      celdas.json      índice ligero: celdas, superficies, piezas de ANP/cuencas/municipios/zonas
                        por celda y celda de cada punto GPS (alineada con ocurrencias_gps.json)
       celdas_geo.json  geometría simplificada de las celdas (solo para polígonos dibujados
                        o subidos y para dibujar un recorte en el mapa)
@@ -1074,9 +1075,10 @@ def build_celdas(points):
         return out
 
     capas = {}
-    for key, fname in (("anp", "parques_nacionales.geojson"), ("cuencas", "cuencas_hidrograficas.geojson")):
+    for key in ("anp", "cuencas", "municipio"):
+        fname, keyf = LAYERS[key]
         gj = load_json(DATA / fname)
-        capas[key] = {str(i): pieces(fix(ft["geometry"])) for i, ft in enumerate(gj["features"]) if ft.get("geometry")}
+        capas[key] = {str(keyf(ft["properties"], i)): pieces(fix(ft["geometry"])) for i, ft in enumerate(gj["features"]) if ft.get("geometry")}
         log(f"   {key}: {len(capas[key])} polígonos repartidos en celdas")
     zonas = {}
     for i, ft in enumerate(load_json(DATA / "zonas_regionales.geojson")["features"]):
@@ -1101,7 +1103,7 @@ def build_celdas(points):
         "meta": {"generado": time.strftime("%Y-%m-%d %H:%M"), "n_puntos_gps": len(points),
                  "campos_celda": ["estado", "unidad_paisaje", "alt_min", "alt_max", "formacion (índice; -1 = sin formación)", "superficie_m2"],
                  "fuentes": "Altura_UP_estados.geojson × Altura_ecosistemas_estados_web.geojson (Geoportal de Provita; Huber & Oliveira-Miranda 2010)"},
-        "formaciones": names, "celdas": cells, "anp": capas["anp"], "cuencas": capas["cuencas"],
+        "formaciones": names, "celdas": cells, "anp": capas["anp"], "cuencas": capas["cuencas"], "municipio": capas["municipio"],
         "zonas": zonas, "zonas_ids": zonas_ids(), "gps_celda": pcell,
     }, OUT / "celdas.json")
     feats = [{"type": "Feature", "properties": {"c": i}, "geometry": round_coords(mapping(g.simplify(CELL_SIMPLIFY_TOL, preserve_topology=True)), nd=3)}

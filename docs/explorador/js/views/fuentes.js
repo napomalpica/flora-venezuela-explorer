@@ -50,7 +50,7 @@ const GRUPOS_REF = [
   ["Endemismo: listas nacionales de los países vecinos", ["paisCO", "paisBR"]],
   ["Especies exóticas e invasoras", ["griis"]],
   ["Ecosistemas y paisaje", ["libroRojoEco", "ecosistemas", "ecoFichas", "huber1988"]],
-  ["Cartografía", ["provitaEstados", "srtm", "provitaANP", "provitaCuencas"]],
+  ["Cartografía", ["provitaEstados", "igvsbMunicipios", "srtm", "provitaANP", "provitaCuencas"]],
 ];
 
 export async function render(root) {

@@ -16,7 +16,7 @@ let AN = null;
 let REL = null;
 
 const RAMP = ["#eef5dc", "#cfe39a", "#a9cf5e", "#7fb135", "#57891d", "#36600f", "#1f3d07"];
-const AREA_PRIORITY = ["zonas", "anp", "cuencas", "ecosistemas", "paisajes", "estados"];
+const AREA_PRIORITY = ["zonas", "anp", "cuencas", "municipios", "ecosistemas", "paisajes", "estados"];
 const ECO_EXTRA_COLOR = "#cfcfc6";
 // Colores para «colorear por formación» (paleta cualitativa; se asignan por orden alfabético de
 // los nombres de la capa). Agua e intervenidas llevan colores fijos para no confundirse.
@@ -325,6 +325,9 @@ async function enableLayer(id, persist = true) {
     } else if (id === "cuencas") {
       m.addLayer({ id: "cuencas-fill", type: "fill", source: "src-cuencas", paint: { "fill-color": "#4a90c2", "fill-opacity": 0.12 * op } }, before);
       m.addLayer({ id: "cuencas-line", type: "line", source: "src-cuencas", paint: { "line-color": "#2b6f9e", "line-width": 0.9 } }, before);
+    } else if (id === "municipios") {
+      m.addLayer({ id: "municipios-fill", type: "fill", source: "src-municipios", paint: { "fill-color": "#b7791f", "fill-opacity": 0.06 * op } }, before);
+      m.addLayer({ id: "municipios-line", type: "line", source: "src-municipios", paint: { "line-color": "#e0a030", "line-width": 1 } }, before);
     } else if (id === "zonas") {
       m.addLayer({ id: "zonas-fill", type: "fill", source: "src-zonas", filter: ["==", ["geometry-type"], "Polygon"], paint: { "fill-color": "#c8553d", "fill-opacity": 0.18 * op } }, before);
       m.addLayer({ id: "zonas-line", type: "line", source: "src-zonas", filter: ["==", ["geometry-type"], "Polygon"], paint: { "line-color": "#a33f2a", "line-width": 1.3, "line-dasharray": [2, 1.5] } }, before);
@@ -362,7 +365,7 @@ function applyEcoStyle() {
 }
 
 function sublayers(id) {
-  const ids = { estados: ["estados-fill", "estados-line", "estados-hl"], ecosistemas: ["ecosistemas-fill", "ecosistemas-line", "ecosistemas-hl"], paisajes: ["paisajes-fill", "paisajes-line", "paisajes-hl"], anp: ["anp-fill", "anp-line", "anp-hl"], cuencas: ["cuencas-fill", "cuencas-line", "cuencas-hl"], zonas: ["zonas-fill", "zonas-line", "zonas-pt", "zonas-hl"], gps: ["gps-pts"], cultivadas: ["cultivadas-pts"] }[id] || [];
+  const ids = { estados: ["estados-fill", "estados-line", "estados-hl"], ecosistemas: ["ecosistemas-fill", "ecosistemas-line", "ecosistemas-hl"], paisajes: ["paisajes-fill", "paisajes-line", "paisajes-hl"], anp: ["anp-fill", "anp-line", "anp-hl"], cuencas: ["cuencas-fill", "cuencas-line", "cuencas-hl"], municipios: ["municipios-fill", "municipios-line", "municipios-hl"], zonas: ["zonas-fill", "zonas-line", "zonas-pt", "zonas-hl"], gps: ["gps-pts"], cultivadas: ["cultivadas-pts"] }[id] || [];
   return ids.filter((l) => S.map && S.map.getLayer(l));
 }
 
@@ -378,7 +381,7 @@ function disableLayer(id) {
 
 function orderLayers() {
   // Orden de dibujo: estados < ecosistemas < cuencas < anp < zonas < gps < resaltes
-  const order = ["estados", "paisajes", "ecosistemas", "cuencas", "anp", "zonas"];
+  const order = ["estados", "paisajes", "ecosistemas", "municipios", "cuencas", "anp", "zonas"];
   for (const id of order) for (const l of sublayers(id)) if (!l.endsWith("-hl")) S.map.moveLayer(l);
   for (const id of Object.keys(POINT_LAYERS)) for (const l of sublayers(id)) S.map.moveLayer(l);
   for (const id of order) if (S.map.getLayer(`${id}-hl`)) S.map.moveLayer(`${id}-hl`);
@@ -389,7 +392,7 @@ function orderLayers() {
 
 function setOpacity(id, v) {
   S.opacity[id] = v;
-  const base = { "estados-fill": 0.78, "ecosistemas-fill": 0.55, "paisajes-fill": 0.55, "anp-fill": 0.28, "cuencas-fill": 0.12, "zonas-fill": 0.18 };
+  const base = { "estados-fill": 0.78, "ecosistemas-fill": 0.55, "paisajes-fill": 0.55, "anp-fill": 0.28, "cuencas-fill": 0.12, "municipios-fill": 0.06, "zonas-fill": 0.18 };
   for (const l of sublayers(id)) {
     if (base[l] != null) S.map.setPaintProperty(l, "fill-opacity", base[l] * v);
     if (l.endsWith("-pts")) S.map.setPaintProperty(l, "circle-opacity", 0.75 * v);
@@ -552,6 +555,7 @@ function onMapHover(e) {
   const a = areaFromFeature(hit.id, hit.f);
   let extra = "";
   if (hit.id === "estados" && S.chor) extra = `<b>${fmt(S.chor.vals[a.id])}</b> especies`;
+  if (hit.id === "municipios") extra = esc([STATES[a.props.estado] || a.props.estado, a.props.nota].filter(Boolean).join(". "));
   if (hit.id === "anp") extra = esc(a.props.categoria || "");
   if (hit.id === "paisajes") extra = `Región: ${esc(REGIONES_PAISAJE.find((r) => r[0] === a.props.region)?.[1] || a.props.region || "")}`;
   if (hit.id === "ecosistemas") { const e2 = ecoInfo(a.name); extra = e2 ? `Riesgo: ${esc(consLabel(e2.cat))}` : "Sin categoría de riesgo"; }
@@ -600,7 +604,7 @@ async function selectArea(area, { fly = true, fromUrl = false, keepSel = false }
   // informe completo, como «Analizar en detalle»: GPS, Catálogo por estado y altitud, herbario,
   // bibliografía regional y Libro Rojo, con los mismos criterios en toda consulta (petición del
   // autor, 2026-12-03). El panel rápido solo con GPS ya no se usa para estos polígonos.
-  if (["ecosistemas", "paisajes", "anp", "cuencas"].includes(area.type)) { await AN.runFromLayerArea(area); return; }
+  if (["ecosistemas", "paisajes", "anp", "cuencas", "municipios"].includes(area.type)) { await AN.runFromLayerArea(area); return; }
   S.area = area;
   await vistaFormacion(area);
   if (!fromUrl && !keepSel) { S.evSel = null; S.page = 1; S.listQ = ""; S.altLo = ""; S.altHi = ""; S.ecoSel = new Set(); S.chartScope = "all"; }
@@ -628,7 +632,7 @@ async function selectArea(area, { fly = true, fromUrl = false, keepSel = false }
 // Al analizar una formación vegetal se ve solo esa formación: las demás quedan ocultas (mismo
 // filtro que el selector de formaciones) y se apagan las capas de áreas que la tapan. Al salir de
 // la formación se restaura lo que había antes (S.vistaPrev). Petición del autor, 2026-12-03.
-const CAPAS_QUE_TAPAN = ["estados", "anp", "cuencas", "zonas"];
+const CAPAS_QUE_TAPAN = ["estados", "municipios", "anp", "cuencas", "zonas"];
 // Unidad de paisaje analizada sola (clic en la capa o selector): su id en celdas.json
 const upDeZona = (a) => (a.type === "custom" && a.zona?.items.length === 1 && a.zona.items[0].tipo === "up" && !a.zona.alt && !a.zona.formaciones ? a.zona.items[0].id : null);
 async function vistaFormacion(area) {
@@ -1356,6 +1360,7 @@ function renderLegend() {
     } else if (id === "paisajes") body = `<ul class="lg-items">${REGIONES_PAISAJE.map(([, l, c]) => `<li><span class="sq" style="background:${c}"></span>${esc(l)}</li>`).join("")}</ul>`;
     else if (id === "anp") body = `<ul class="lg-items"><li><span class="sq" style="background:#3f7d20;opacity:.6"></span>Área protegida</li></ul>`;
     else if (id === "cuencas") body = `<ul class="lg-items"><li><span class="sq line" style="border-color:#2b6f9e"></span>Límite de cuenca</li></ul>`;
+    else if (id === "municipios") body = `<ul class="lg-items"><li><span class="sq line" style="border-color:#e0a030"></span>Límite de municipio</li></ul>`;
     else if (id === "zonas") body = `<ul class="lg-items"><li><span class="sq line dash" style="border-color:#a33f2a"></span>Área de estudio</li></ul>`;
     cards.push(`<article class="lg-card" data-id="${id}">
       <header><h4>${esc(L.label)}</h4>

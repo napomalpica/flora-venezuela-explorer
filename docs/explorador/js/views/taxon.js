@@ -1,6 +1,6 @@
 // Ficha de especie (inspirada en POWO): nomenclatura, distribución por fuente,
 // distribución global WCVP, conservación, ecología, bibliografía y sinónimos.
-import { DB, loadJSON, taxonHref, speciesFromArg, getEvidence, getWcvp, getCatalogoNombres, getNombresComunes, getFichas, getObras, getEcoFlora, getGpsPointsOf, getCultivadasOf, getPdfCitas, getConservacion, getProtologos, getRespaldo, getCorreccionesGbif } from "../store.js";
+import { DB, loadJSON, taxonHref, speciesFromArg, getEvidence, getWcvp, getCatalogoNombres, getNombresComunes, getMunicipios, getFichas, getObras, getEcoFlora, getGpsPointsOf, getCultivadasOf, getPdfCitas, getConservacion, getProtologos, getRespaldo, getCorreccionesGbif } from "../store.js";
 import { evidenceDef, orderedKeys } from "../evidence.js";
 import { STATES, CONS, BASEMAPS, EVIDENCE, REFS, refFull, STATE_LIST_KEYS, COUNTED_KEYS, AUDIT_KEYS, EVIDENCE_BY_KEY, cuentaComoPresencia, refName, refIn, refCite, synStatus, RESPALDO_NIVELES, NOMBRES_CUESTIONADOS, CUESTIONADA_POWO, REGISTRO_DUDOSO, citaFicha, CORRECCIONES_GBIF, ESTATUS_CULTIVADA } from "../config.js";
 import { $, $$, esc, safeUrl, fmt, sciName, sciAuth, consBadge, evBadge, toast, ICONS, loadVendor, mapTouchOptions } from "../ui.js";
@@ -28,10 +28,10 @@ export async function render(root, { args }) {
     <div class="page taxon-body taxon-skel" aria-busy="true"><div class="taxon-main"><div class="t-sec panel-loading"><div class="spinner"></div><p>Cargando la ficha…</p></div></div><aside class="taxon-side"><div class="side-card skel-map"></div></aside></div>`;
   loadVendor("maplibre").catch(() => null);   // el minimapa se descarga a la vez que los datos
 
-  const [ev, wcvp, fichas, obras, eco, pdfc, desc, consDB, catNom, protoDB, respaldoDB, corrDB, vernDB] = await Promise.all([
+  const [ev, wcvp, fichas, obras, eco, pdfc, desc, consDB, catNom, protoDB, respaldoDB, corrDB, vernDB, munDB] = await Promise.all([
     getEvidence(), getWcvp().catch(() => null), getFichas().catch(() => null), getObras(), getEcoFlora().catch(() => null),
     getPdfCitas(), getDescriptions(sp.id), getConservacion(), getCatalogoNombres(), getProtologos(), getRespaldo(),
-    getCorreccionesGbif(), getNombresComunes(),
+    getCorreccionesGbif(), getNombresComunes(), getMunicipios(),
   ]);
   if (tok !== renderTok) return;
   const C = consDB?.species[String(sp.id)] || {};
@@ -162,6 +162,7 @@ export async function render(root, { args }) {
             return `<td class="yes">✓</td>`;
           }).join("")}</tr>`).join("")}</tbody></table></div>` : ""}
         ${AUDIT_KEYS.filter((k) => evKeys.includes(k)).map((k) => `<p class="note">«${esc(evidenceDef(k).short)}»: ${esc(evidenceDef(k).desc)}</p>`).join("")}
+        ${municipiosBlock(munDB, sp, obras)}
         ${correccionesBlock(corrDB?.species[String(sp.id)] || [], corrDB?.meta)}
         ${protologoBlock(P)}
         ${altitudeBySource(F, E, obras, P)}
@@ -515,6 +516,31 @@ function correccionesBlock(L, meta) {
   const fts = [...new Set(L.map((e) => CORRECCIONES_GBIF.fuentes[e.f || "G"] || e.f))];
   return `<div class="note correcciones-gbif"><p><strong>Datos de herbario corregidos.</strong> ${ej(n)} de esta especie (${esc(fts.join(" y "))}) tenían la coordenada en desacuerdo con el estado o la altitud de su etiqueta, o una altitud atípica para la especie, y se corrigieron automáticamente con reglas fijas (<a href="#/fuentes">Fuentes y método</a>).</p>
     <details><summary>Ver las correcciones (${fmt(L.length)})</summary><ul class="small">${L.map(item).join("")}</ul></details></div>`;
+}
+
+// Municipios donde está registrada la especie (municipios_especies.json): dato aparte del estado, con la vía
+// de cada uno (coordenada, etiqueta, obra). Nunca reparte una cita estatal entre municipios.
+function municipiosBlock(D, sp, obras) {
+  const L = Object.entries(D?.species[String(sp.id)] || {});
+  if (!L.length) return "";
+  const ej = (n) => `${fmt(n)} ejemplar${n === 1 ? "" : "es"}`;
+  const cita = (o) => esc(obraCite(obras, o));
+  const vias = (x) => [
+    x.G && `${ej(x.G)} de GBIF por su coordenada`, x.P && `${ej(x.P)} de PteridoPortal por su coordenada`,
+    x.Ge && `${ej(x.Ge)} de GBIF por su etiqueta`, x.Pe && `${ej(x.Pe)} de PteridoPortal por su etiqueta`,
+    ...(x.r || []).map(cita), ...(x.z || []).map((o) => `${cita(o)} (deducido: toda el área de la obra está en el municipio)`),
+    ...(x.p || []).map((i) => esc(D.citas[i])),
+  ].filter(Boolean).join("; ");
+  const porEstado = new Map();
+  for (const [id, x] of L) { const [nom, st, nota] = D.municipios[id]; if (!porEstado.has(st)) porEstado.set(st, []); porEstado.get(st).push({ id, nom, nota, x }); }
+  const grupos = [...porEstado].sort((a, b) => (STATES[a[0]] || a[0]).localeCompare(STATES[b[0]] || b[0], "es"));
+  const nombre = (m) => `<a href="#/mapa?zona=${encodeURIComponent(`municipio:${m.id}`)}">${esc(m.nom)}</a>`;
+  for (const [, l] of grupos) l.sort((a, b) => a.nom.localeCompare(b.nom, "es"));
+  return `<h3>Municipios con registro</h3>
+    <p>Registrada en <strong>${fmt(L.length)}</strong> municipio${L.length === 1 ? "" : "s"}:</p>
+    <ul class="mun-list">${grupos.map(([st, l]) => `<li><strong>${esc(STATES[st] || st)}:</strong> ${l.map(nombre).join(", ")}.</li>`).join("")}</ul>
+    <details><summary>Ver la fuente de cada municipio</summary><ul class="small">${grupos.flatMap(([st, l]) => l.map((m) => `<li>${esc(m.nom)} (${esc(STATES[st] || st)}): ${vias(m.x)}.${m.nota ? ` <span class="muted">${esc(m.nota)}</span>` : ""}</li>`)).join("")}</ul></details>
+    <p class="muted small">Solo los ejemplares y las obras que permiten saber el municipio; la especie puede vivir también en otros. El ${esc(refName("catalogo"))} da el estado, no el municipio. Límites: ${esc(refIn("igvsbMunicipios"))}.</p>`;
 }
 
 function protologoBlock(P) {

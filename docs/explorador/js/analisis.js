@@ -21,7 +21,7 @@
 //
 // Requiere turf (vendor/turf.min.js, cargado bajo demanda: ui.js → loadVendor).
 // =============================================================================
-import { DB, loadJSON, getEvidence, getGpsPoints, getObras, getEcoFlora, newRecord, addWork } from "./store.js";
+import { DB, loadJSON, getEvidence, getGpsPoints, getObras, getEcoFlora, getMunicipios, newRecord, addWork } from "./store.js";
 import { PORTAL, STATE_LIST_KEYS, PRESENCE_KEYS, STATE_CONFIRM_KEYS } from "./config.js";
 import { loadVendor } from "./ui.js";
 
@@ -250,7 +250,7 @@ async function getCeldasGeo() {   // solo para polígonos dibujados o subidos, y
 const layerCache = new Map();
 async function layerGeo(tipo) {
   if (layerCache.has(tipo)) return layerCache.get(tipo);
-  const path = { anp: PORTAL + "parques_nacionales.geojson", cuencas: PORTAL + "cuencas_hidrograficas.geojson", formacion: PORTAL + "Altura_ecosistemas_estados_web.geojson", estado: "data/estados.geojson" }[tipo];
+  const path = { anp: PORTAL + "parques_nacionales.geojson", cuencas: PORTAL + "cuencas_hidrograficas.geojson", formacion: PORTAL + "Altura_ecosistemas_estados_web.geojson", estado: "data/estados.geojson", municipio: "data/municipios.geojson" }[tipo];
   const gj = await loadJSON(`layer_${tipo}`, path);
   layerCache.set(tipo, gj);
   return gj;
@@ -260,6 +260,7 @@ async function layerGeo(tipo) {
 export const TERRITORY_TYPES = {
   pais: { label: "País", plural: "País" },
   estado: { label: "Estado", plural: "Estados" },
+  municipio: { label: "Municipio", plural: "Municipios" },
   up: { label: "Unidad de paisaje", plural: "Unidades de paisaje" },
   formacion: { label: "Formación vegetal", plural: "Formaciones vegetales" },
   anp: { label: "Área protegida", plural: "Áreas protegidas" },
@@ -267,14 +268,18 @@ export const TERRITORY_TYPES = {
   poligono: { label: "Polígono", plural: "Polígonos" },
 };
 
+export const municipioNombre = (p, STATES) => `Municipio ${p.name} (${STATES[p.estado] || p.estado})`;
+
 /** Catálogo buscable: [{tipo, id, nombre, sub}] (sin polígonos dibujados). */
 export async function territoryCatalog(STATES) {
   const { C, byUp } = await getCeldas();
-  const [anp, cu] = await Promise.all([layerGeo("anp"), layerGeo("cuencas")]);
+  const [anp, cu, mu] = await Promise.all([layerGeo("anp"), layerGeo("cuencas"), layerGeo("municipio")]);
   const km2 = (ids) => ids.reduce((a, i) => a + C.celdas[i][5], 0) / 1e6;
   const out = [];
   out.push({ tipo: "pais", id: "VE", nombre: "Venezuela (todo el país)", sub: "útil con un recorte de altitud o de formación" });
   for (const [s, nm] of Object.entries(STATES)) out.push({ tipo: "estado", id: s, nombre: nm });
+  // Nombres repetidos entre estados (Sucre, Libertador…): el nombre lleva siempre el estado
+  for (const { properties: p } of mu.features) if (C.municipio?.[p.id]) out.push({ tipo: "municipio", id: p.id, nombre: municipioNombre(p, STATES) });
   for (const [u, ids] of byUp) if (u) out.push({ tipo: "up", id: u, nombre: u, sub: `${Math.round(km2(ids)).toLocaleString("es-VE")} km²` });
   C.formaciones.forEach((n, i) => out.push({ tipo: "formacion", id: String(i), nombre: n }));
   anp.features.forEach((f, i) => { if (C.anp[String(i)]) out.push({ tipo: "anp", id: String(i), nombre: f.properties.nombre, sub: [f.properties.categoria, f.properties.poligonal === "area envolvente" ? "envolvente" : ""].filter(Boolean).join(" · ") }); });
@@ -367,10 +372,11 @@ async function collectCells(items, onProgress = () => {}) {
       const gj = await layerGeo("formacion");
       const m = toMultiPolygon(gj.features.filter((f) => (f.properties.ecosistema || f.properties.FV_VE) === C.formaciones[Number(it.id)]));
       if (m) display.push(m);
-    } else if (it.tipo === "anp" || it.tipo === "cuencas") {
-      const f = (await layerGeo(it.tipo)).features[Number(it.id)];
+    } else if (it.tipo === "anp" || it.tipo === "cuencas" || it.tipo === "municipio") {
+      const fs = (await layerGeo(it.tipo)).features;   // el municipio se identifica por su código, no por la posición
+      const f = it.tipo === "municipio" ? fs.find((x) => x.properties.id === it.id) : fs[Number(it.id)];
       let inCells = 0;
-      for (const [i, a] of C[it.tipo][String(it.id)] || []) { addPiece(i, a, k); inCells += a; }
+      for (const [i, a] of C[it.tipo]?.[String(it.id)] || []) { addPiece(i, a, k); inCells += a; }
       if (f) {
         const feat = { type: "Feature", properties: {}, geometry: f.geometry };
         display.push(feat); partialGeoms.push({ idx: k, parts: polysOf(feat), bb: t.bbox(feat) });
@@ -753,7 +759,8 @@ function applicableWorks({ obras, ev, withGeom, spatialHit, fullCover, stSet, fu
         continue;
       }
       const regRec = (ev.raw.species[String(sp)]?.reg || []).find((r) => r[0] === oid);
-      const spStates = regRec && regRec[1].length ? regRec[1] : (meta.estados || []);
+      // Registro sin estados = la obra da el estado de cada especie y el de esta no («-» en su lista)
+      const spStates = regRec ? regRec[1] : (meta.estados || []);
       const allowedSt = withGeom.has(oid) ? new Set(meta.estados_sin_poligono || []) : null;
       const enArea = spStates.filter((s) => stSet.has(s) && (!allowedSt || allowedSt.has(s)));
       if (!enArea.length) continue;
@@ -820,6 +827,21 @@ export async function evidenceFromReport(rep, { disabledWorks = new Set(), inclu
     for (const it of items) {
       const canon = eco.meta.alias?.[it.nombre] || it.nombre;
       for (const sp of eco.libroRojo?.[canon] || []) rec(sp).keys.add("lre");
+    }
+  }
+  // Nivel 2c: si la zona son municipios enteros, los ejemplares cuya etiqueta nombra el municipio y la
+  // bibliografía que sitúa la especie en él (config.js → «mune», «munb»; municipios_especies.json).
+  if (items.length && items.every((it) => it.tipo === "municipio") && !rep.crop) {
+    const M = await getMunicipios();
+    const ids = new Set(items.map((it) => it.id));
+    for (const [sp, d] of Object.entries(M?.species || {})) {
+      for (const [m, x] of Object.entries(d)) {
+        if (!ids.has(m)) continue;
+        const n = (x.Ge || 0) + (x.Pe || 0);
+        if (n) { const r = rec(Number(sp)); r.keys.add("mune"); r.n.mune = (r.n.mune || 0) + n; }
+        for (const o of [...(x.r || []), ...(x.z || [])]) if (!disabledWorks.has(o)) addWork(rec(Number(sp)), "munb", o);
+        if (x.p) rec(Number(sp)).keys.add("munb");
+      }
     }
   }
   // Nivel 3: estados cubiertos ≥ 98 % (sin recorte altitudinal)

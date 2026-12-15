@@ -259,6 +259,15 @@ export async function getCorreccionesGbif() {
   }
   return C;
 }
+// Municipios de cada especie (municipios_especies.py): species[id][municipio] = {G, P, Ge, Pe, r, z, p}
+export async function getMunicipios() {
+  const C = await loadJSON("municipios").catch(() => null);
+  if (C?.meta?.flora_hash && DB.meta?.flora_hash && C.meta.flora_hash !== DB.meta.flora_hash) {
+    console.warn("municipios_especies.json no corresponde a flora.json (flora_hash distinto): no se usa.");
+    return null;
+  }
+  return C;
+}
 // Ejemplares cultivados de GBIF con coordenada (generar_ocurrencias_gps.py → ocurrencias_cultivadas.json):
 // evidencia «Cultivada (herbario)», nunca presencia. Puntos [id, lat, lon, n]; índice por especie, una vez.
 export async function getCultivadas() {

@@ -1,21 +1,23 @@
 # Bibliografía en uso · Flora Vascular de Venezuela
 
-> Generado con `node scripts/bibliografia_en_uso.mjs` el 2026-12-12, desde los datos que publica el portal. No editar a mano.
+> Generado con `node scripts/bibliografia_en_uso.mjs` el 2026-12-15, desde los datos que publica el portal. No editar a mano.
 
 | Grupo | Origen | Referencias |
 |---|---|---:|
-| 1. Fuentes principales, bases de datos y cartografía | `config.js → REFS` | 23 |
-| 2. Obras regionales (inventarios, catálogos, listas) | `obras.json` | 82 |
-| 3. Protólogos y revisiones taxonómicas | `protologos.json` | 144 |
-| 4. Descripciones de especies (tratamientos vía GBIF) | `descripciones/` | 198 |
-| **Total** | | **447** |
+| 1. Fuentes principales, bases de datos y cartografía | `config.js → REFS` | 25 |
+| 2. Obras regionales (inventarios, catálogos, listas) | `obras.json` | 102 |
+| 3. Protólogos y revisiones taxonómicas | `protologos.json` | 147 |
+| 4. Descripciones de especies (tratamientos vía GBIF) | `descripciones/` | 199 |
+| **Total** | | **473** |
 
-## 1. Fuentes principales, bases de datos y cartografía (23)
+## 1. Fuentes principales, bases de datos y cartografía (25)
 
 - Bernal, R., S. R. Gradstein & M. Celis (eds.). 2020. Catálogo de plantas y líquenes de Colombia. Versión 1.1. Universidad Nacional de Colombia. Checklist dataset. https://doi.org/10.15472/7avdhn (copia en ChecklistBank; datos descargados: 8 de diciembre de 2026).  
   *Catálogo de Plantas y Líquenes de Colombia* · `REFS.paisCO`
 - Brummitt, R. K. 2001. World geographical scheme for recording plant distributions. 2.ª ed. Hunt Institute for Botanical Documentation, Pittsburgh.  
   *World Geographical Scheme for Recording Plant Distributions (TDWG)* · `REFS.tdwg`
+- Chapman, A. D. & J. R. Wieczorek. 2020. Georeferencing Best Practices. GBIF Secretariat, Copenhague. https://doi.org/10.15468/doc-gg7h-s853  
+  *Georeferencing Best Practices (GBIF)* · `REFS.georref`
 - Flora e Funga do Brasil. 2026. Flora e Funga do Brasil: Lista Oficial (versión del 1 de diciembre de 2026). Instituto de Pesquisas Jardim Botânico do Rio de Janeiro. Checklist dataset. https://doi.org/10.15468/1mtkaw (datos descargados: 8 de diciembre de 2026).  
   *Flora e Funga do Brasil: Lista Oficial* · `REFS.paisBR`
 - GBIF.org. 2026. GBIF Occurrence Download, 22 de noviembre de 2026 (especímenes de herbario de Venezuela). https://doi.org/10.15468/dl.ap459n  
@@ -32,6 +34,8 @@
   *Vegetación y flora de Pantepui, Región Guayana* · `REFS.huber1988`
 - Huérfano, A., I. Fedón & J. Mostacero (eds.). 2020. Libro rojo de la flora venezolana. Segunda edición. Instituto Experimental Jardín Botánico, Universidad Central de Venezuela, Caracas. Publicación electrónica. ISBN 978-980-18-1409-2.  
   *Libro Rojo de la Flora Venezolana, 2.ª edición* · `REFS.libroRojo`
+- Instituto Geográfico de Venezuela Simón Bolívar (IGVSB). 2016. Límites municipales de Venezuela. Capa vectorial (WGS84).  
+  *Límites municipales* · `REFS.igvsbMunicipios`
 - IUCN. 2026. The IUCN Red List of Threatened Species. Version 2026-1. https://www.iucnredlist.org. https://doi.org/10.15468/0qnb58 (copia en GBIF.org; datos descargados: 28 de julio de 2026).  
   *Lista Roja de Especies Amenazadas de la UICN* · `REFS.iucn`
 - Llamozas, S., R. Duno de Stefano, W. Meier, R. Riina, F. Stauffer, G. Aymard, O. Huber & R. Ortiz. 2003. Libro rojo de la flora venezolana. Provita, Fundación Polar y Fundación Instituto Botánico de Venezuela Dr. Tobías Lasser, Caracas. ISBN 980-6355-03-2.  
@@ -46,25 +50,27 @@
   *Lista roja de los árboles endémicos de Venezuela* · `REFS.arbolesEndemicos`
 - Provita. 2017. Áreas naturales protegidas de Venezuela (capa ANP). Geoportal de Provita.  
   *Áreas naturales protegidas* · `REFS.provitaANP`
-- Provita. s. f. Cuencas hidrográficas de Venezuela (capa 241115_Cuencas_hidrograficas_WGS84). Geoportal de Provita. Año de publicación no indicado en los metadatos disponibles.  
+- Provita. s. f. Cuencas hidrográficas de Venezuela. Geoportal de Provita.  
   *Cuencas hidrográficas* · `REFS.provitaCuencas`
-- Provita. s. f. Geoportal de Provita: límites estatales de Venezuela y modelo digital de elevación (capa combinada Altura_UP_estados). Año de publicación no indicado en los metadatos disponibles.  
-  *Límites estatales y modelo digital de elevación* · `REFS.provitaEstados`
+- Provita. s. f. Límites estatales de Venezuela. Geoportal de Provita.  
+  *Límites estatales* · `REFS.provitaEstados`
 - PteridoPortal. 2026. Pteridological Collections Consortium: occurrence dataset for Venezuela. Symbiota. https://pteridoportal.org/portal (consultado: 23 de noviembre de 2026).  
   *PteridoPortal* · `REFS.pterido`
 - Rodríguez, J. P., F. Rojas-Suárez & D. Giraldo Hernández (eds.). 2010. Libro rojo de los ecosistemas terrestres de Venezuela. Provita, Shell Venezuela y Lenovo (Venezuela), Caracas. 324 pp. ISBN 978-980-6774-05-6.  
   *Libro Rojo de los Ecosistemas Terrestres de Venezuela* · `REFS.libroRojoEco`
 - Rothfels, C. J., J. Lee, M. A. Sundue et al. 2025. The PteridoPortal: a publicly accessible collection of over three million records of extant and extinct pteridophytes. Appl. Plant Sci. 13(2): e70003. https://doi.org/10.1002/aps3.70003  
   *The PteridoPortal (artículo descriptivo del portal)* · `REFS.pteridoArticulo`
-- U.S. Geological Survey (USGS). 2014. Modelo digital de elevación de Venezuela de la misión de topografía por radar del transbordador espacial (Shuttle Radar Topography Mission, SRTM), febrero de 2000, resolución de 1 arcosegundo (≈30 m). Centro de Observación y Ciencia de los Recursos Terrestres (EROS), USGS: https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-shuttle-radar-topography-mission-srtm-1-arc. Distribuido por el Geoportal de Provita (capa ModelodeElevacion_SRTM_interp_WGS84), con las áreas sin dato del radar rellenadas por interpolación (gdal_fillnodata.py -md 200).  
-  *Modelo digital de elevación SRTM (1″)* · `REFS.srtm`
+- U.S. Geological Survey (USGS). 2014. Modelo digital de elevación de la misión de topografía por radar del transbordador espacial (SRTM), febrero de 2000, resolución de 1 arcosegundo (30 m). Centro de Observación y Ciencia de los Recursos Terrestres (EROS). https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-shuttle-radar-topography-mission-srtm-1-arc  
+  *Modelo digital de elevación SRTM (30 m)* · `REFS.srtm`
 
-## 2. Obras regionales (82)
+## 2. Obras regionales (102)
 
 Estados de la obra y número de especies POWO que aporta al portal.
 
 - Acero-Rodríguez, M. & Y. León Vargas. 2016. Caracterización de una turbera de Sphagnum L. asociada al bosque montano en Mérida, Venezuela. Acta Bot. Venez. 39(2): 204-230.  
   Inventario regional · ME · 46 especies · `turbera_sphagnum_merida_acero_2016`
+- Alvarado-Álvarez, H. & A. A. Mondragón-Izquierdo. 2015. Riqueza florística de Angiospermas del estado Lara depositadas en el Herbario «José Antonio Casadiego» (UCOB), Venezuela. Biota Colomb. 16(1): 11-19.  
+  Inventario regional · LA · 13 especies · `endemicas_lara_alvarado_2015`
 - Alvarado, H. & M. Ponce. 2002. Composición florística preliminar de una selva estacional de los alrededores de Cuyagua, Parque Nacional Henri Pittier, estado Aragua, Venezuela. Ernstia 12(1-2): 43-72.  
   Inventario regional · AR · 90 especies · `cuyagua_pittier_alvarado_2017`
 - Alvarado, H. 2008. Aspectos estructurales y florísticos de cuatro bosques ribereños de la cuenca del río Aroa, estado Yaracuy, Venezuela. Acta Bot. Venez. 31(1): 273-290.  
@@ -101,16 +107,28 @@ Estados de la obra y número de especies POWO que aporta al portal.
   Inventario regional · FA YA · 96 especies · `chaguaramales_aroa_colonnello_2015`
 - Colonnello, G., L. Rodríguez & R. Guinaglia. 2012. Caracterización estructural y florística de un bosque con palmas anegado (Chaguaramal), península de Paria, estado Sucre, Venezuela. Acta Bot. Venez. 35(1): 1-26.  
   Inventario regional · SU · 63 especies · `chaguaramal_paria_colonnello_2012`
+- Coomes, D. A. & P. J. Grubb. 1996. Amazonian caatinga and related communities at La Esmeralda, Venezuela: forest structure, physiognomy and floristics, and control by soil factors. Vegetatio 122(2): 167-191. https://doi.org/10.1007/BF00044699  
+  Inventario regional · AM · 50 especies · `caatinga_la_esmeralda_coomes_1996`
+- Cuello, N. L. & A. M. Cleef. 2009. The forest vegetation of Ramal de Guaramacal in the Venezuelan Andes. Phytocoenologia 39(1): 109-156. https://doi.org/10.1127/0340-269X/2009/0039-0109  
+  Inventario regional · PO TR · 454 especies · `bosques_guaramacal_cuello_2009`
 - Cuello, N. L., A. M. Cleef & G. Aymard. 2010. Phytogeography of the vascular páramo flora of Ramal de Guaramacal (Andes, Venezuela) and its ties to other páramo floras. Anales Jard. Bot. Madrid 67(2): 177-193. https://doi.org/10.3989/ajbm.2253  
   Inventario regional · TR · 227 especies · `paramo_guaramacal_cuello_2010`
 - Cumana C., L., M. E. Sanabria Ch., C. Leopardi V. & Y. Guevara de Franco. 2010. Plantas vasculares de los manglares del estado Sucre, Venezuela. Acta Bot. Venez. 33(2): 273-298.  
   Temático / Ecosistema · SU · 28 especies · `manglares_sucre_cumana_2010`
+- Cumana Campos, L. J. 2008. Plantas vasculares del Parque Nacional Mochima, estados Anzoátegui y Sucre, Venezuela. Ernstia 18(2): 107-164.  
+  Inventario regional · AN SU · 1098 especies · `pn_mochima_cumana_2008`
+- Cumana Campos, L. J. 2010. Composición florística del Parque Litoral Laguna de Los Patos (Cumaná, estado Sucre, Venezuela). Saber 22(2): 127-140.  
+  Inventario regional · SU · 59 especies · `laguna_los_patos_cumana_2010`
+- Delascio-Chitty, F. & C. Brewer-Carías. 2023. Aspectos generales de la vegetación, flora y plantas útiles del valle del río Kanarakuni, alto río Caura, estado Bolívar, Venezuela. Mem. Fund. La Salle Ci. Nat. 81(190): 109-147.  
+  Inventario regional · BO · 317 especies · `kanarakuni_delascio_2023`
 - Delascio-Chitty, F. 2001. Nuevas adiciones para la flora del estado Cojedes, Venezuela, coleccionadas en el Hato Piñero, parte V. Acta Bot. Venez. 24(2). **[cita incompleta]**  
   Inventario regional · CO · 28 especies · `hato_pinero_delascio_2001`
 - Delascio-Chitty, F. 2006. El género Passiflora L. en el Hato Piñero, estado Cojedes, Venezuela. Acta Bot. Venez. 29(1): 27-38.  
   Inventario regional · CO · 7 especies · `passiflora_hato_pinero_delascio_2006`
 - Delgado, J. F. & Y. León-Vargas. 2023 [2025]. Diversidad florística en fragmentos de bosques de Polylepis sericea Wedd. (Rosaceae) en los Andes de Mérida, Venezuela. Acta Bot. Venez. 46(1-2): 43-66.  
   Inventario regional · ME · 130 especies · `polylepis_merida_delgado_2025`
+- Dezzeo, N., N. Chacón, E. Sanoja & G. Picón. 2004. Changes in soil properties and vegetation characteristics along a forest-savanna gradient in southern Venezuela. For. Ecol. Manage. 200(1-3): 183-193. https://doi.org/10.1016/j.foreco.2004.06.016  
+  Inventario regional · BO · 13 especies · `gradiente_gran_sabana_dezzeo_2004`
 - Díaz P., W. A. & F. Delascio-Chitty. 2007. Catálogo de plantas vasculares de Ciudad Bolívar y sus alrededores, estado Bolívar, Venezuela. Acta Bot. Venez. 30(1): 99-161.  
   Inventario regional · BO · 844 especies · `ciudad_bolivar_diaz_2007`
 - Díaz P., W. A. 2007. Composición florística y estructura de bosques en los asentamientos campesinos Las Delicias, El Guamo y Lechozal, estado Bolívar, Venezuela. Ernstia 17(1): 1-24.  
@@ -146,13 +164,17 @@ Estados de la obra y número de especies POWO que aporta al portal.
 - Duno de Stefano, R. 2012 [2013]. La familia Icacinaceae Miers en Venezuela. Acta Bot. Venez. 35(2): 123-202.  
   Monografía / Sinopsis · AM AR BO CA DA DF LA ME PO SU TA TR YA ZU · 18 especies · `icacinaceae_duno_2013`
 - Duno de Stefano, R., G. Aymard & O. Huber (eds.). 2007. Catálogo anotado e ilustrado de la flora vascular de los Llanos de Venezuela. FUDENA, Fundación Empresas Polar, FIBV, Caracas. 738 pp.  
-  Flora / Catálogo biorregional · AN AP BA CO GU MO PO · 3165 especies · `flora_llanos_duno_2007`
+  Flora / Catálogo biorregional · AN AP AR BA CA CO GU ME MO NE PO TA · 3167 especies · `flora_llanos_duno_2007`
+- Fajardo, L., V. González, J. M. Nassar, P. Lacabana, C. A. Portillo Q., F. Carrasquel & J. P. Rodríguez. 2005. Tropical Dry Forests of Venezuela: Characterization and Current Conservation Status. Biotropica 37(4): 531-546. https://doi.org/10.1111/j.1744-7429.2005.00071.x  
+  Inventario regional · AR BO MI MO NE · 108 especies · `bosques_secos_fajardo_2005`
 - Fedón, I. C. & A. Castillo Suárez. 2005. Angiospermas trepadoras de los bosques ribereños de una sección de la cuenca baja de los ríos Cuao-Sipapo (Estado Amazonas, Venezuela). Acta Bot. Venez. 28(1): 7-38.  
   Inventario regional · AM · 108 especies · `trepadoras_cuao_sipapo_fedon_2005`
 - Funk, V., T. Hollowell, P. Berry, C. Kelloff & S. N. Alexander. 2007. Checklist of the plants of the Guiana Shield (Venezuela: Amazonas, Bolívar, Delta Amacuro; Guyana, Surinam, French Guiana). Contr. U.S. Natl. Herb. 55: 1-584.  
   Catálogo regional mayor · AM BO DA · 9473 especies · `guiana_shield_venezuela_funk_2007`
 - González, V., J. Delgado, L. Rodríguez & C. Reyes. 2023. Florística y fisonomía de bosques de la subregión natural Planicie Deltáica al sur de Río Grande (Delta del Orinoco). Acta Biol. Venez. 43(1): 49-58. [Resumen en extenso, V Simposio Humedales].  
   Inventario regional · DA · 32 especies · `planicie_deltaica_gonzalez_2023`
+- Gröger, A. & O. Huber. 2007. Rock outcrop habitats in the Venezuelan Guayana lowlands: their main vegetation types and floristic components. Revista Brasil. Bot. 30(4): 599-609. https://doi.org/10.1590/S0100-84042007000400006  
+  Inventario regional · AM BO · 62 especies · `inselbergs_guayana_groger_2007`
 - Guevara G., J. R., O. E. Carrero A., F. Molina, A. M. Torres, D. Balza & M. Muñoz†. 2009. Inventario florístico de las comunidades vegetales cercanas a Coromoto de Cuao y Raudalito Picure, cuenca baja del río Cuao, Municipio Autana, estado Amazonas, Venezuela. BioLlania, Ed. Espec. 9: 276-293.  
   Inventario regional · AM · 171 especies · `coromoto_cuao_guevara_2009`
 - Hernández Rincón, J. & C. Varela Romero†. 2017. Inventario florístico del Cerro El Café, Municipio Naguanagua, estado Carabobo, Venezuela. Ernstia 27(2): 145-178.  
@@ -163,6 +185,10 @@ Estados de la obra y número de especies POWO que aporta al portal.
   Monografía / Sinopsis · ME · 8 especies · `pitcairnia_merida_hornung_2013`
 - Jiménez, E., V. Acosta & R. Velásquez. 2017. Aspectos florísticos, fenológicos y etnobotánicos en el sector suroccidental de la península de Araya, Venezuela. Acta Bot. Venez. 40(2): 211-237.  
   Inventario regional · SU · 90 especies · `araya_suroccidental_jimenez_2017`
+- Kelly, D. L., E. V. J. Tanner, E. M. Nic Lughadha & V. Kapos. 1994. Floristics and biogeography of a rain forest in the Venezuelan Andes. J. Biogeogr. 21(4): 421-440. https://doi.org/10.2307/2845760  
+  Inventario regional · ME · 189 especies · `la_montana_merida_kelly_1994`
+- Kelly, D. L., G. O'Donovan, J. Feehan, S. Murphy, S. O. Drangeid & L. Marcano-Berti. 2004. The epiphyte communities of a montane rain forest in the Andes of Venezuela: patterns in the distribution of the flora. J. Trop. Ecol. 20(6): 643-666. https://doi.org/10.1017/S0266467404001671  
+  Inventario regional · ME · 148 especies · `epifitas_la_montana_kelly_2004`
 - Lárez Rivas, A., Á. Fernández, E. Prada Andrade & R. Gonto. 2025. Catálogo de las plantas vasculares del estado Monagas, Venezuela. Saber 37: 100-131. https://doi.org/10.5281/zenodo.18764088  
   Flora / Catálogo regional · MO · 2590 especies · `catalogo_monagas_larez_2025`
 - Lárez, A., E. Prada & C. Lárez. 2011. Catálogo de plantas vasculares del complejo orillar en la planicie cenagosa deltaica del río Orinoco, estado Monagas, Venezuela. Acta Bot. Venez. 34(2): 289-319.  
@@ -173,6 +199,8 @@ Estados de la obra y número de especies POWO que aporta al portal.
   Temático / Ecosistema · BA · 68 especies · `caparo_lenosas_leon_2014`
 - Leython, S. & T. Ruiz Zapata. 2006. Caracterización florística y estructural de un bosque estacional en el sector La Trilla, Parque Nacional Henri Pittier, estado Aragua, Venezuela. Acta Bot. Venez. 29(2): 303-314.  
   Inventario regional · AR · 88 especies · `la_trilla_pittier_leython_2006`
+- Llambí, L. D. 2015. Estructura, diversidad y dinámica de la vegetación en el ecotono bosque-páramo: revisión de la evidencia en la Cordillera de Mérida. Acta Biol. Colomb. 20(3): 5-19. https://doi.org/10.15446/abc.v20n3.46721  
+  Inventario regional · ME · 23 especies · `ecotono_merida_llambi_2015`
 - López, M. J. & N. Ramírez. 2004. Composición florística y abundancia de las especies en un remanente de bosque deciduo secundario. Acta Biol. Venez. 24(2): 29-71.  
   Inventario regional · DF MI · 300 especies · `bosque_deciduo_lopez_ramirez_2004`
 - Márquez, L., D. Marín, O. Rojas & C. Ruíz. 2012. Inventario florístico de bambusoideas que crecen naturalmente o son cultivadas en cinco municipios del estado Yaracuy (Venezuela). Ernstia 22(2): 101-116.  
@@ -195,6 +223,10 @@ Estados de la obra y número de especies POWO que aporta al portal.
   Inventario regional · TA · 87 especies · `ruderales_san_antonio_tachira_nozawa_2008`
 - Pacheco, D., O. Zambrano, G. Sthormes, A. Sánchez & W. Gutiérrez. 2007. Inventario florístico de especies asociadas al cultivo de la yuca (Manihot esculenta) en tres municipios del estado Zulia, Venezuela. Bol. Centro Invest. Biol. Univ. Zulia 41(1): 96-106.  
   Temático / Ecosistema · ZU · 81 especies · `yuca_zulia_pacheco_2007`
+- Pietrangeli, M. A., Á. Villarreal & B. Gil. 2011. Florística de las comunidades forestales de zonas aledañas al embalse Pueblo Viejo (Burro Negro), estado Zulia, Venezuela. Bol. Centro Invest. Biol. Univ. Zulia 45(3): 237-286.  
+  Inventario regional · ZU · 198 especies · `embalse_pueblo_viejo_pietrangeli_2011`
+- Ramírez, N., N. Dezzeo & N. Chacón. 2007. Floristic composition, plant species abundance, and soil properties of montane savannas in the Gran Sabana, Venezuela. Flora, Morphol. Distrib. Funct. Ecol. Pl. 202(4): 316-327. https://doi.org/10.1016/j.flora.2006.07.005  
+  Inventario regional · BO · 105 especies · `sabanas_parupa_ramirez_2007`
 - Ramírez, N., O. Hokche & H. Briceño. 2012. Florística y grupos funcionales de plantas en comunidades herbáceo-arbustivas del sector Gran Sabana, estado Bolívar, Venezuela. Acta Bot. Venez. 35(2): 247-302.  
   Inventario regional · BO · 348 especies · `gran_sabana_ramirez_2012`
 - Rivero-Maldonado, G., D. Pacheco-Rivera, A. B. Sánchez-Urdaneta, M. Quirós de González & G. Sthormes-Méndez. 2017. Contribuciones al estudio sistemático de especies de Psidium (Myrtaceae) de Venezuela. Acta Bot. Venez. 40(1): 53-96.  
@@ -203,6 +235,10 @@ Estados de la obra y número de especies POWO que aporta al portal.
   Inventario regional · BO · 1871 especies · `caura_ven_rodriguez_2008`
 - Rodríguez, L., O. Hokche, G. Colonnello & C. Varela†. 2018. Catálogo florístico y aspectos fitogeográficos de la cuenca del río Cucurital, Parque Nacional Canaima, estado Bolívar, Venezuela. Acta Bot. Venez. 40(1): 1-107.  
   Inventario regional · BO · 962 especies · `cucurital_rodriguez_2018`
+- Rosales, J., G. Petts & C. Knab-Vispo. 2001. Ecological gradients within the riparian forests of the lower Caura River, Venezuela. Pl. Ecol. 152(1): 101-118. https://doi.org/10.1023/A:1011411020040  
+  Inventario regional · BO · 83 especies · `bajo_caura_rosales_2001`
+- Saturno, S. & S. Zent. 2016. Aspectos etnoecológicos de la agricultura entre los Pumé. Bol. Mus. Para. Emílio Goeldi, Cienc. Hum. 11(3): 653-676. https://doi.org/10.1590/1981.81222016000300007  
+  Inventario regional · AP · 13 especies · `agricultura_pume_saturno_2016`
 - Soto, J., D. Pacheco, O. Zambrano & J. Ortega. 2012. Revisión florística del género Inga Miller (Leguminosae-Mimosoideae) en el estado Zulia, Venezuela. Acta Bot. Venez. 35(1): 27-52.  
   Monografía / Sinopsis · ZU · 13 especies · `inga_zulia_soto_2012`
 - Soto, J., J. Díaz & M. Ramírez. 2014. Diagnóstico florístico y fitosanitario de las especies arbóreas presentes en la parroquia Francisco Eugenio Bustamante, Maracaibo, estado Zulia, Venezuela. Revista Fac. Agron. Univ. Zulia 31: 341-361.  
@@ -211,6 +247,8 @@ Estados de la obra y número de especies POWO que aporta al portal.
   Novedad taxonómica · TR · 1 especies · `puya_guaramacalana_stergios_2015`
 - Valerio González, L., Y. García González, S. Levy & P. Lacabana. 2013. Inventario florístico de plantas vasculares litorales de la laguna El Morro, isla de Margarita, estado Nueva Esparta, Venezuela. Saber 25(2): 151-159.  
   Inventario regional · NE · 86 especies · `laguna_el_morro_valerio_2013`
+- Varela, C. & M. D. Artigas. 2014. Estado actual del conocimiento de la flora vascular del estado Carabobo, Venezuela. Ernstia 24(2): 111-127.  
+  Inventario regional · CA · 16 especies · `endemicas_carabobo_varela_2014`
 - Varela, C. 2015. Espermatofitas de la franja costera de la península de Paraguaná y nuevas adiciones a la flora vascular del estado Falcón, Venezuela. Multiciencias 15(3): 249-255.  
   Inventario regional · FA · 76 especies · `paraguana_costera_varela_2015`
 - Varela, C., C. Contreras & F. Vera. 2015. Inventario florístico de la finca La Cumaca y nuevas adiciones a la flora vascular del estado Carabobo, Venezuela. Faraute Cienc. Tecnol. 10(1): 3-11.  
@@ -225,10 +263,16 @@ Estados de la obra y número de especies POWO que aporta al portal.
   Inventario regional · ME · 88 especies · `mucubaji_vivas_2011`
 - Xena de Enrech, N., M. Escala & R. Madriz. 1998. Characterization of the dwarf forest of "Cerro Copey" (Margarita Island, Venezuela). Bol. Mus. Munic. Funchal, Supl. 5: 147-166.  
   Inventario regional · NE · 116 especies · `cerro_copey_xena_1998`
+- Zent, E. L. & S. Zent. 2002. Impactos ambientales generadores de biodiversidad: conductas ecológicas de los Hotï de la Sierra Maigualida, Amazonas venezolano. Interciencia (Caracas) 27(1): 9-20.  
+  Inventario regional · AM BO · 42 especies · `recursos_hoti_zent_2002`
 - Zent, E. L. & S. Zent. 2004. Floristic composition, structure, and diversity of four forest plots in the Sierra Maigualida, Venezuelan Guayana. Biodivers. & Conservation 13(13): 2453-2484. https://doi.org/10.1023/b:bioc.0000048447.40238.f2  
   Inventario regional · AM BO · 65 especies · `maigualida_zent_2004`
+- Zent, E. L. & S. Zent. 2016. Ebojto: plantas trepadoras entre los jotï, Guayana venezolana. Etnobiología 14(3): 5-38.  
+  Inventario regional · AM BO · 78 especies · `trepadoras_joti_zent_2016`
+- Zent, S. & E. Zent. 2012. Jodï horticultural belief, knowledge and practice: incipient or integral cultivation? Bol. Mus. Para. Emílio Goeldi, Cienc. Hum. 7(2): 293-338. https://doi.org/10.1590/S1981-81222012000200003  
+  Inventario regional · AM BO · 47 especies · `cultivos_jodi_zent_2012`
 
-## 3. Protólogos y revisiones taxonómicas (144)
+## 3. Protólogos y revisiones taxonómicas (147)
 
 Número de especies del portal que cita cada obra y estados que documenta (sin estado = la obra no da estado o la especie está fuera de Venezuela).
 
@@ -244,6 +288,8 @@ Número de especies del portal que cita cada obra y estados que documenta (sin e
   8 especie(s) · DF FA LA MI PO TR YA ZU
 - Avendaño, N. 2011. Revisión taxonómica del género Crotalaria L. (Faboideae-Crotalarieae) en Venezuela. Acta Bot. Venez. 34(1): 13-78.  
   159 especie(s) · AM AN AP AR BA BO CA CO DA DF FA GU LA ME MI MO NE PO SU TA TR YA ZU
+- Aymard C., G. A. & L. M. Campbell. 2008. Caraipa andina (Clusiaceae), a new species from the Venezuelan Andes, and its biogeographical implications. Rodriguésia 59(2): 393-398. https://doi.org/10.1590/2175-7860200859211  
+  1 especie(s) · TA
 - Aymard-Corredor, G. A. 2022. Two new species of Guapira (Nyctaginaceae) from montane humid forests in northwestern Venezuela. Harvard Pap. Bot. 27(1): 15-24. https://doi.org/10.3100/hpib.v27iss1.2022.n2  
   2 especie(s) · TA ZU
 - Baker, J. G. 1879. A synopsis of the genus Aechmea, R. & P. [continuación]. J. Bot. 17: 161-168.  
@@ -424,6 +470,8 @@ Número de especies del portal que cita cada obra y estados que documenta (sin e
   210 especie(s) · AM AN AP AR BA BO CA CO DA DF FA GU LA ME MI MO NE PO SU TA TR YA ZU
 - Moldenke, H. N. 1979. Notes on new and noteworthy plants. CXXV. Phytologia 43(3): 294-296.  
   1 especie(s) · ZU
+- Mondragón, A. 2005. Tres nuevas especies de Sterculia L. (Sterculiaceae) de Venezuela. Acta Bot. Venez. 28(1): 135-144.  
+  10 especie(s) · AM AR BO DA FA ME MI
 - Morillo, G. & S. Dalström. 2012. Two new small flowered Cyrtochilum species (Orchidaceae: Oncidiinae) from Venezuela. Lankesteriana 12(2): 101-105.  
   2 especie(s) · ME TA
 - Morillo, G. 2016. Nuevas especies y nuevas combinaciones en las Gonolobinae (Apocynaceae, Asclepiadoideae, Asclepiadeae) de Centro y Sudamérica. Lilloa 53(1): 89-106.  
@@ -512,6 +560,8 @@ Número de especies del portal que cita cada obra y estados que documenta (sin e
   7 especie(s) · ME TR ZU
 - Tepe, E. J. & L. Bohs. 2011. A revision of Solanum section Herpystichum. Syst. Bot. 36(4): 1068-1087. https://doi.org/10.1600/036364411x605074  
   1 especie(s) · ME
+- Tillett, S. S. 1978. Contributions to the flora of the Sierra de Perijá, Venezuela. I. Phytologia 41(2): 85-87.  
+  10 especie(s) · ZU
 - Valdespino, I. A. 2017. Novel fern- and centipede-like Selaginella (Selaginellaceae) species and a new combination from South America. PhytoKeys 91: 13-38. https://doi.org/10.3897/phytokeys.91.21417  
   1 especie(s) · sin estado
 - van der Werff, H. 2003. New taxa of Lauraceae from South America. Novon 13(3): 337-357. https://doi.org/10.2307/3393271  
@@ -521,7 +571,7 @@ Número de especies del portal que cita cada obra y estados que documenta (sin e
 - Zeferino, L. C., G. P. Lewis, F. F. Pezzini & A. P. Fortuna-Perez. 2025. A taxonomic synopsis of the genus Zornia J.F.Gmel. (Leguminosae: Papilionoideae) for the Neotropics. Acta Bot. Brasil. 39: e20240197. https://doi.org/10.1590/1677-941x-abb-2024-0197  
   3 especie(s) · AP TA
 
-## 4. Descripciones de especies: tratamientos taxonómicos publicados en GBIF (198)
+## 4. Descripciones de especies: tratamientos taxonómicos publicados en GBIF (199)
 
 Obra (y conjunto de datos de GBIF si es distinto), licencia y número de especies con descripción.
 
@@ -639,6 +689,7 @@ Obra (y conjunto de datos de GBIF si es distinto), licencia y número de especie
 - Pavonia sepioides (Malvavisceae: Malvaceae), a new record for Asia · CC0 1.0 · 1 especie(s)
 - Preliminary notes on Justicia (Acanthaceae) in Peru · CC0 1.0 · 1 especie(s)
 - Prodromus of a fern flora for Bolivia. XIX. Plagiogyriaceae · CC0 1.0 · 1 especie(s)
+- Prodromus of a fern flora for Bolivia. XXXIV. Didymochlaenaceae · CC0 1.0 · 1 especie(s)
 - Prodromus of a fern flora of Bolivia. XLII. Update I. · CC0 1.0 · 5 especie(s)
 - Production of bioactive cyclotides in somatic embryos of Viola odorata · CC0 1.0 · 1 especie(s)
 - Psidium schenckianum (Myrtaceae): lectotypification, a new synonym and notes on a typical Caatinga species · CC0 1.0 · 1 especie(s)

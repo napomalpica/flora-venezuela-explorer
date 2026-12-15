@@ -176,7 +176,7 @@ class TextoObra:
             if f:
                 fams.add(f)
         if len({self.alternativos.get(f, f) for f in fams}) == 1 and len(fams) > 1:
-            fams = {self.alternativos.get(fams.pop(), "")}   # «Gramineae» y «Poaceae»: la misma
+            fams = {self.alternativos.get(f, f) for f in fams}   # «Gramineae» y «Poaceae»: la misma
         if len(fams) == 1:
             p = ocur[0][0] + 1
             return fams.pop(), f"PDF p. {p}" + (f" (impresa {p + self.desfase})" if self.desfase is not None else "")
@@ -290,7 +290,7 @@ def main():
             else:
                 estado = "familia_distinta"
             if estado != "asumida" and destinos:
-                todos = sorted({(c[0], c[1], ", ".join(c[2])) for v in destinos.values() for c in v}, key=lambda x: x[1])
+                todos = sorted({(c[0], c[1], ", ".join(c[2])) for v in destinos.values() for c in v}, key=lambda x: (x[1], x[0]))
                 fam_wcvp = "; ".join(f"{c} ({f}, {d})" for c, d, f in todos[:4])
             prev = previas.get((oid, b), {})
             dec = (prev.get("decision") or "").strip()

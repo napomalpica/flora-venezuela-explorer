@@ -23,6 +23,7 @@ Las fuentes de terceros no están en GitHub (pesan mucho y tienen sus propias li
 | PteridoPortal | cualquier `.zip` con `occurrences.csv` en `data-fuentes/` | Descarga Darwin Core de PteridoPortal |
 | Excel base (transcripción del *Nuevo Catálogo*) | `data-fuentes/Base de datos, Plantas vasculares VE.xlsx` | Trabajo del autor (2015–2020) |
 | Capas GIS (formaciones, estados, áreas protegidas, cuencas) | `data-fuentes/gis/` | Geoportal de Provita |
+| Municipios | `data-fuentes/gis/municipios/` | IGVSB (2016) |
 | Modelo de elevación (solo para el relieve) | `data-fuentes/gis/dem/` | SRTM de 1″ (Geoportal de Provita) |
 
 **Reemplaza el archivo con el mismo nombre; no cambies el archivo viejo por dentro.** Guarda en algún sitio la fecha de la descarga: se cita en la web.
@@ -38,6 +39,7 @@ Cada caso ejecuta solo lo necesario. Si dudas, ejecuta `base`: rehace casi todo 
 | Una obra regional nueva, su lista de especies (`data-fuentes/regionales/csv/`), su ficha en `catalogo_obras.csv` o su polígono | `python actualizar_portal.py regionales` |
 | Solo citas de obras, `altitud_formaciones.csv` o `obras_complemento.csv` | `python scripts/build_explorador_data.py --pasos obras` |
 | Solo los polígonos de `docs/data/zonas_regionales.geojson` | `python scripts/build_explorador_data.py --pasos areas,celdas` |
+| La capa de municipios o `municipios_nombres.csv` | `python scripts/municipios.py`, `python scripts/municipios_especies.py` y `python scripts/build_explorador_data.py --pasos areas,celdas` |
 | Solo los nombres en español de WCVP (`tdwg_es.csv`) | `python scripts/build_explorador_data.py --pasos wcvp` |
 | El modelo de elevación (relieve del mapa) | `python scripts/build_relieve.py` |
 | Descripciones morfológicas de GBIF (opcional, tarda) | `python scripts/descargar_descripciones_gbif.py` (prueba antes con `--limite 50`) |

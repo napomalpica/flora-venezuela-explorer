@@ -1,0 +1,197 @@
+# Fajardo et al. 2005, Appendix 2 (lianas de cinco bosques secos; PDF pp. 15-16, impresas 545-546) y Figura 5 (perfiles; PDF p. 9, impresa 539). Generado por scripts/transcribir_fajardo_2005.py.
+pagina_pdf,taxon_impreso,familia,estados,nota
+15,Chamissoa altissima (Jacq.) HBK,Amaranthaceae,MI,"liana; bosque deciduo cerca de Charallave, Miranda (Tugues 1983)"
+15,Prestonia exserta (A. DC.) Standl.,Apocynaceae,MI,"liana; bosque deciduo cerca de Charallave, Miranda (Tugues 1983)"
+15,Matelea maritima (Jacq.) Woodson,Asclepiadaceae,MI,"liana; bosque deciduo cerca de Charallave, Miranda (Tugues 1983)"
+15,Matelea planiflora (Jacq.) Dugand,Asclepiadaceae,MI,"liana; bosque deciduo cerca de Charallave, Miranda (Tugues 1983)"
+15,Matelea urceolata (H. Karst.) L.O. Williams,Asclepiadaceae,MI,"liana; bosque deciduo cerca de Charallave, Miranda (Tugues 1983)"
+15,Marsdenia condensiflora S.F. Blake,Asclepiadaceae,MI,"liana; bosque deciduo cerca de Charallave, Miranda (Tugues 1983)"
+15,Marsdenia xerohylica Dugand,Asclepiadaceae,MI,"liana; bosque deciduo cerca de Charallave, Miranda (Tugues 1983)"
+15,Cydista aequinoctialis (L.) Miers,Bignoniaceae,MI,"liana; bosque deciduo cerca de Charallave, Miranda (Tugues 1983)"
+15,Cydista diversifolia (Kunth) Miers,Bignoniaceae,MI,"liana; bosque deciduo cerca de Charallave, Miranda (Tugues 1983)"
+15,Lundia erionema DC.,Bignoniaceae,MI,"liana; bosque deciduo cerca de Charallave, Miranda (Tugues 1983)"
+15,Macfadyena unguis-cati (L.) A.H. Gentry,Bignoniaceae,MI,"liana; bosque deciduo cerca de Charallave, Miranda (Tugues 1983)"
+15,Mansoa verrucifera (Schltdl.) A.H. Gentry,Bignoniaceae,MI,"liana; bosque deciduo cerca de Charallave, Miranda (Tugues 1983)"
+15,Memora cladotricha Sandwith,Bignoniaceae,MI,"liana; bosque deciduo cerca de Charallave, Miranda (Tugues 1983)"
+15,Memora patula Miers,Bignoniaceae,MI,"liana; bosque deciduo cerca de Charallave, Miranda (Tugues 1983)"
+15,Phryganocidia corymbosa (Vent.) Bureau ex K. Schum.,Bignoniaceae,MI,"liana; bosque deciduo cerca de Charallave, Miranda (Tugues 1983)"
+15,Pithecoctenium crucigerum (L.) A.H. Gentry,Bignoniaceae,MI,"liana; bosque deciduo cerca de Charallave, Miranda (Tugues 1983)"
+15,Pleonotoma dendrotricha Sandwith,Bignoniaceae,MI,"liana; bosque deciduo cerca de Charallave, Miranda (Tugues 1983)"
+15,Tournefortia syringifolia Vahl,Boraginaceae,MI,"liana; bosque deciduo cerca de Charallave, Miranda (Tugues 1983)"
+15,Acanthocereus tetragonus (L.) Hummelinck,Cactaceae,MI,"liana; bosque deciduo cerca de Charallave, Miranda (Tugues 1983)"
+15,Bauhinia guianensis Aubl.,Caesalpiniaceae,MI,"liana; bosque deciduo cerca de Charallave, Miranda (Tugues 1983)"
+15,Combretum fruticosum (Loefl.) Stuntz,Combretaceae,MI,"liana; bosque deciduo cerca de Charallave, Miranda (Tugues 1983)"
+15,Combretum scandens Liben,Combretaceae,MI,"liana; bosque deciduo cerca de Charallave, Miranda (Tugues 1983)"
+15,Machaerium humboldtianum Vogel,Fabaceae,MI,"liana; bosque deciduo cerca de Charallave, Miranda (Tugues 1983)"
+15,Machaerium moritzianum Benth.,Fabaceae,MI,"liana; bosque deciduo cerca de Charallave, Miranda (Tugues 1983)"
+15,Nissolia fruticosa Vell.,Fabaceae,MI,"liana; bosque deciduo cerca de Charallave, Miranda (Tugues 1983)"
+15,Banisteriopsis cristata (Griseb.) Cuatrec.,Malpighiaceae,MI,"liana; bosque deciduo cerca de Charallave, Miranda (Tugues 1983)"
+15,Heteropteris purpurea (L.) Kunth,Malpighiaceae,MI,"liana; bosque deciduo cerca de Charallave, Miranda (Tugues 1983)"
+15,Cissampelos pareira L.,Menispermaceae,MI,"liana; bosque deciduo cerca de Charallave, Miranda (Tugues 1983)"
+15,Acacia paniculata Willd.,Mimosaceae,MI,"liana; bosque deciduo cerca de Charallave, Miranda (Tugues 1983)"
+15,Pisonia aculeata L,Nyctaginaceae,MI,"liana; bosque deciduo cerca de Charallave, Miranda (Tugues 1983)"
+15,Pisonia macranthocarpa (Donn. Sm.) Donn. Sm.,Nyctaginaceae,MI,"liana; bosque deciduo cerca de Charallave, Miranda (Tugues 1983)"
+15,Passiflora foetida L.,Passifloraceae,MI,"liana; bosque deciduo cerca de Charallave, Miranda (Tugues 1983)"
+15,Securidaca diversifolia (L.) S.F. Blake,Polygalaceae,MI,"liana; bosque deciduo cerca de Charallave, Miranda (Tugues 1983)"
+15,Securidaca scandens Jacq.,Polygalaceae,MI,"liana; bosque deciduo cerca de Charallave, Miranda (Tugues 1983)"
+15,Bredemeyera floribunda Willd.,Polygalaceae,MI,"liana; bosque deciduo cerca de Charallave, Miranda (Tugues 1983)"
+15,Gouania polygama (Jacq.) Urb.,Rhamnaceae,MI,"liana; bosque deciduo cerca de Charallave, Miranda (Tugues 1983)"
+15,Serjania atrolineata C. Wright,Sapindaceae,MI,"liana; bosque deciduo cerca de Charallave, Miranda (Tugues 1983)"
+15,Serjania caracasana (Jacq.) Willd.,Sapindaceae,MI,"liana; bosque deciduo cerca de Charallave, Miranda (Tugues 1983)"
+15,Serjania mexicana (L.) Willd.,Sapindaceae,MI,"liana; bosque deciduo cerca de Charallave, Miranda (Tugues 1983)"
+15,Paullinia cururu L.,Sapindaceae,MI,"liana; bosque deciduo cerca de Charallave, Miranda (Tugues 1983)"
+15,Smilax mexicana Griseb. ex Kunth,Smilacaceae,MI,"liana; bosque deciduo cerca de Charallave, Miranda (Tugues 1983)"
+15,Solanum seaforthianum Andrews,Solanaceae,MI,"liana; bosque deciduo cerca de Charallave, Miranda (Tugues 1983)"
+15,Byttneria catalpaefolia Jacq.,Sterculiaceae,MI,"liana; bosque deciduo cerca de Charallave, Miranda (Tugues 1983)"
+15,Celtis iguanaea (Jacq.) Sarg.,Ulmaceae,MI,"liana; bosque deciduo cerca de Charallave, Miranda (Tugues 1983)"
+15,Cissus sicyoides L.,Vitaceae,MI,"liana; bosque deciduo cerca de Charallave, Miranda (Tugues 1983)"
+15,Blepharodon mucronatum (Schltdl.) Decne.,Asclepiadaceae,AR,"liana; bosque deciduo cerca de Camatagua, Aragua (Aristeguieta 1968; el texto, p. 538, lo sitúa en Guárico)"
+15,Macroscepis longiflora (Jacq.) Spreng.,Asclepiadaceae,AR,"liana; bosque deciduo cerca de Camatagua, Aragua (Aristeguieta 1968; el texto, p. 538, lo sitúa en Guárico)"
+15,Marsdenia condensiflora S.F. Blake,Asclepiadaceae,AR,"liana; bosque deciduo cerca de Camatagua, Aragua (Aristeguieta 1968; el texto, p. 538, lo sitúa en Guárico)"
+15,Marsdenia macrophylla (Humb. & Bonpl. ex Schult.) E. Fourn.,Asclepiadaceae,AR,"liana; bosque deciduo cerca de Camatagua, Aragua (Aristeguieta 1968; el texto, p. 538, lo sitúa en Guárico)"
+15,Matelea maritima (Jacq.) Woodson,Asclepiadaceae,AR,"liana; bosque deciduo cerca de Camatagua, Aragua (Aristeguieta 1968; el texto, p. 538, lo sitúa en Guárico)"
+15,Sarcostemma clausum (Jacq.) Schult.,Asclepiadaceae,AR,"liana; bosque deciduo cerca de Camatagua, Aragua (Aristeguieta 1968; el texto, p. 538, lo sitúa en Guárico)"
+15,Amphilophium paniculatum (L.) Kunth,Bignoniaceae,AR,"liana; bosque deciduo cerca de Camatagua, Aragua (Aristeguieta 1968; el texto, p. 538, lo sitúa en Guárico)"
+15,Anemopaegma grandifolium (Jacq.) Merr. & Sandwith,Bignoniaceae,AR,"liana; bosque deciduo cerca de Camatagua, Aragua (Aristeguieta 1968; el texto, p. 538, lo sitúa en Guárico)"
+15,Arrabidaea chica (Humb. & Bonpl.) B. Verl.,Bignoniaceae,AR,"liana; bosque deciduo cerca de Camatagua, Aragua (Aristeguieta 1968; el texto, p. 538, lo sitúa en Guárico)"
+15,Callichlamys latifolia (Rich.) K. Schum.,Bignoniaceae,AR,"liana; bosque deciduo cerca de Camatagua, Aragua (Aristeguieta 1968; el texto, p. 538, lo sitúa en Guárico)"
+15,Ceratophytum brachycarpum Pittier,Bignoniaceae,AR,"liana; bosque deciduo cerca de Camatagua, Aragua (Aristeguieta 1968; el texto, p. 538, lo sitúa en Guárico)"
+15,Macfadyena unguis-cati (L.) A.H. Gentry,Bignoniaceae,AR,"liana; bosque deciduo cerca de Camatagua, Aragua (Aristeguieta 1968; el texto, p. 538, lo sitúa en Guárico)"
+15,Memora cladotricha Sandwith,Bignoniaceae,AR,"liana; bosque deciduo cerca de Camatagua, Aragua (Aristeguieta 1968; el texto, p. 538, lo sitúa en Guárico)"
+15,Pithecoctenium echinatum (Jacq.) Baill.,Bignoniaceae,AR,"liana; bosque deciduo cerca de Camatagua, Aragua (Aristeguieta 1968; el texto, p. 538, lo sitúa en Guárico)"
+15,Phryganocidia corymbosa (Vent.) Bureau ex K. Schum.,Bignoniaceae,AR,"liana; bosque deciduo cerca de Camatagua, Aragua (Aristeguieta 1968; el texto, p. 538, lo sitúa en Guárico)"
+15,Tournefortia volubilis L.,Boraginaceae,AR,"liana; bosque deciduo cerca de Camatagua, Aragua (Aristeguieta 1968; el texto, p. 538, lo sitúa en Guárico)"
+15,Acanthocereus pentagonus (L.) Britton & Rose,Cactaceae,AR,"liana; bosque deciduo cerca de Camatagua, Aragua (Aristeguieta 1968; el texto, p. 538, lo sitúa en Guárico)"
+15,Bauhinia guianensis Aubl.,Caesalpiniaceae,AR,"liana; bosque deciduo cerca de Camatagua, Aragua (Aristeguieta 1968; el texto, p. 538, lo sitúa en Guárico)"
+15,Combretum fruticosum (Loefl.) Stuntz,Combretaceae,AR,"liana; bosque deciduo cerca de Camatagua, Aragua (Aristeguieta 1968; el texto, p. 538, lo sitúa en Guárico)"
+15,Mucuna aterrima (Piper & Tracy) Holland,Fabaceae,AR,"liana; bosque deciduo cerca de Camatagua, Aragua (Aristeguieta 1968; el texto, p. 538, lo sitúa en Guárico)"
+15,Banisteriopsis cornifolia (Kunth) C.B. Rob.,Malpighiaceae,AR,"liana; bosque deciduo cerca de Camatagua, Aragua (Aristeguieta 1968; el texto, p. 538, lo sitúa en Guárico)"
+15,Banisteriopsis muricata (Cav.) Cuatrec.,Malpighiaceae,AR,"liana; bosque deciduo cerca de Camatagua, Aragua (Aristeguieta 1968; el texto, p. 538, lo sitúa en Guárico)"
+15,Tetrapteris styloptera A. Juss.,Malpighiaceae,AR,"liana; bosque deciduo cerca de Camatagua, Aragua (Aristeguieta 1968; el texto, p. 538, lo sitúa en Guárico)"
+15,Pisonia macranthocarpa (Donn. Sm.) Donn. Sm.,Nyctaginaceae,AR,"liana; bosque deciduo cerca de Camatagua, Aragua (Aristeguieta 1968; el texto, p. 538, lo sitúa en Guárico)"
+15,Securidaca diversifolia (L.) S.F. Blake,Polygalaceae,AR,"liana; bosque deciduo cerca de Camatagua, Aragua (Aristeguieta 1968; el texto, p. 538, lo sitúa en Guárico)"
+15,Bredemeyera floribunda Willd.,Polygalaceae,AR,"liana; bosque deciduo cerca de Camatagua, Aragua (Aristeguieta 1968; el texto, p. 538, lo sitúa en Guárico)"
+15,Cissus sicyoides L.,Vitaceae,AR,"liana; bosque deciduo cerca de Camatagua, Aragua (Aristeguieta 1968; el texto, p. 538, lo sitúa en Guárico)"
+15,Cynanchum albiflorum (Franch. & Sav.) Koidz.,Asclepiadaceae,-,liana; bosque deciduo de los Llanos orientales (González 1988); la obra no da el estado
+15,Marsdenia macrophylla (Humb. & Bonpl. ex Schult.) E. Fourn.,Asclepiadaceae,-,liana; bosque deciduo de los Llanos orientales (González 1988); la obra no da el estado
+15,Matelea maritima (Jacq.) Woodson,Asclepiadaceae,-,liana; bosque deciduo de los Llanos orientales (González 1988); la obra no da el estado
+15,Sarcostemma clausum (Jacq.) Schult.,Asclepiadaceae,-,liana; bosque deciduo de los Llanos orientales (González 1988); la obra no da el estado
+15,Arrabidaea mollissima (Kunth) Bureau & K. Schum.,Bignoniaceae,-,liana; bosque deciduo de los Llanos orientales (González 1988); la obra no da el estado
+15,Arrabidaea carichanensis (Kunth) Bureau & K. Schum.,Bignoniaceae,-,liana; bosque deciduo de los Llanos orientales (González 1988); la obra no da el estado
+15,Clytostoma binatum (Thunb.) Sandwith,Bignoniaceae,-,liana; bosque deciduo de los Llanos orientales (González 1988); la obra no da el estado
+15,Cydista aequinoctialis (L.) Miers,Bignoniaceae,-,liana; bosque deciduo de los Llanos orientales (González 1988); la obra no da el estado
+15,Macfadyena unguis-cati (L.) A.H. Gentry,Bignoniaceae,-,liana; bosque deciduo de los Llanos orientales (González 1988); la obra no da el estado
+15,Memora patula Miers,Bignoniaceae,-,liana; bosque deciduo de los Llanos orientales (González 1988); la obra no da el estado
+15,Paragonia pyramidata (Rich.) Bureau,Bignoniaceae,-,liana; bosque deciduo de los Llanos orientales (González 1988); la obra no da el estado
+15,Pleonotoma variabilis (Jacq.) Miers,Bignoniaceae,-,liana; bosque deciduo de los Llanos orientales (González 1988); la obra no da el estado
+15,Phryganocydia corymbosa (Vent.) Bureau ex K. Schum.,Bignoniaceae,-,liana; bosque deciduo de los Llanos orientales (González 1988); la obra no da el estado
+15,Xylophragma seemannianum (Kuntze) Sandwith,Bignoniaceae,-,liana; bosque deciduo de los Llanos orientales (González 1988); la obra no da el estado
+16,Tournefortia gracilipes I.M. Johnst.,Boraginaceae,-,liana; bosque deciduo de los Llanos orientales (González 1988); la obra no da el estado
+16,Acanthocereus tetragonus (L.) Hummelinck,Cactaceae,-,liana; bosque deciduo de los Llanos orientales (González 1988); la obra no da el estado
+16,Bauhinia guianensis Aubl.,Caesalpiniaceae,-,liana; bosque deciduo de los Llanos orientales (González 1988); la obra no da el estado
+16,Capparis amplissima Lam.,Capparaceae,-,liana; bosque deciduo de los Llanos orientales (González 1988); la obra no da el estado
+16,Combretum fruticosum (Loefl.) Stuntz,Combretaceae,-,liana; bosque deciduo de los Llanos orientales (González 1988); la obra no da el estado
+16,Abrus precatorius L.,Fabaceae,-,liana; bosque deciduo de los Llanos orientales (González 1988); la obra no da el estado
+16,Machaerium humboldtianum Vogel,Fabaceae,-,liana; bosque deciduo de los Llanos orientales (González 1988); la obra no da el estado
+16,Nissolia fruticosa Vell.,Fabaceae,-,liana; bosque deciduo de los Llanos orientales (González 1988); la obra no da el estado
+16,Banisteriopsis cornifolia (Kunth) C.B. Rob.,Malpighiaceae,-,liana; bosque deciduo de los Llanos orientales (González 1988); la obra no da el estado
+16,Heteropteris purpurea (L.) Kunth,Malpighiaceae,-,liana; bosque deciduo de los Llanos orientales (González 1988); la obra no da el estado
+16,Passiflora suberosa L.,Passifloraceae,-,liana; bosque deciduo de los Llanos orientales (González 1988); la obra no da el estado
+16,Securidaca scandens Jacq.,Polygalaceae,-,liana; bosque deciduo de los Llanos orientales (González 1988); la obra no da el estado
+16,Bredemeyera floribunda Willd.,Polygalaceae,-,liana; bosque deciduo de los Llanos orientales (González 1988); la obra no da el estado
+16,Gouania polygama (Jacq.) Urb.,Rhamnaceae,-,liana; bosque deciduo de los Llanos orientales (González 1988); la obra no da el estado
+16,Pisonia aculeata L.,Nyctaginaceae,-,liana; bosque deciduo de los Llanos orientales (González 1988); la obra no da el estado
+16,Pisonia macranthocarpa (Donn. Sm.) Donn. Sm.,Nyctaginaceae,-,liana; bosque deciduo de los Llanos orientales (González 1988); la obra no da el estado
+16,Paullinia cururu L.,Sapindaceae,-,liana; bosque deciduo de los Llanos orientales (González 1988); la obra no da el estado
+16,Paullinia leiocarpa Griseb.,Sapindaceae,-,liana; bosque deciduo de los Llanos orientales (González 1988); la obra no da el estado
+16,Serjania caracasana (Jacq.) Willd.,Sapindaceae,-,liana; bosque deciduo de los Llanos orientales (González 1988); la obra no da el estado
+16,Acacia paniculata Willd.,Mimosaceae,-,liana; bosque deciduo de los Llanos orientales (González 1988); la obra no da el estado
+16,Smilax cumanensis Humb. & Bonpl. ex Willd.,Smilacaceae,-,liana; bosque deciduo de los Llanos orientales (González 1988); la obra no da el estado
+16,Celtis iguanaea (Jacq.) Sarg.,Ulmaceae,-,liana; bosque deciduo de los Llanos orientales (González 1988); la obra no da el estado
+16,Marsdenia condensiflora S.F. Blake,Asclepiadaceae,MI,"liana; bosque semisiempreverde cerca de Cúa, Miranda (Pietrangeli & Brandin 1984)"
+16,Arrabidaea chica (Humb. & Bonpl.) B. Verl.,Bignoniaceae,MI,"liana; bosque semisiempreverde cerca de Cúa, Miranda (Pietrangeli & Brandin 1984)"
+16,Cydista aequinoctialis (L.) Miers,Bignoniaceae,MI,"liana; bosque semisiempreverde cerca de Cúa, Miranda (Pietrangeli & Brandin 1984)"
+16,Lundia corymbifera (Vahl) Sandwith,Bignoniaceae,MI,"liana; bosque semisiempreverde cerca de Cúa, Miranda (Pietrangeli & Brandin 1984)"
+16,Lundia erionema DC.,Bignoniaceae,MI,"liana; bosque semisiempreverde cerca de Cúa, Miranda (Pietrangeli & Brandin 1984)"
+16,Macfadyena unguis-cati (L.) A.H. Gentry,Bignoniaceae,MI,"liana; bosque semisiempreverde cerca de Cúa, Miranda (Pietrangeli & Brandin 1984)"
+16,Mansoa verrucifera (Schltdl.) A.H. Gentry,Bignoniaceae,MI,"liana; bosque semisiempreverde cerca de Cúa, Miranda (Pietrangeli & Brandin 1984)"
+16,Memora cladotricha Sandwith,Bignoniaceae,MI,"liana; bosque semisiempreverde cerca de Cúa, Miranda (Pietrangeli & Brandin 1984)"
+16,Memora patula Miers,Bignoniaceae,MI,"liana; bosque semisiempreverde cerca de Cúa, Miranda (Pietrangeli & Brandin 1984)"
+16,Phryganocidia corymbosa (Vent.) Bureau ex K. Schum.,Bignoniaceae,MI,"liana; bosque semisiempreverde cerca de Cúa, Miranda (Pietrangeli & Brandin 1984)"
+16,Pleonotoma dendrotricha Sandwith,Bignoniaceae,MI,"liana; bosque semisiempreverde cerca de Cúa, Miranda (Pietrangeli & Brandin 1984)"
+16,Acanthocereus tetragonus (L.) Hummelinck,Cactaceae,MI,"liana; bosque semisiempreverde cerca de Cúa, Miranda (Pietrangeli & Brandin 1984)"
+16,Machaerium humboldtianum Vogel,Fabaceae,MI,"liana; bosque semisiempreverde cerca de Cúa, Miranda (Pietrangeli & Brandin 1984)"
+16,Banisteriopsis cornifolia (Kunth) C.B. Rob.,Malpighiaceae,MI,"liana; bosque semisiempreverde cerca de Cúa, Miranda (Pietrangeli & Brandin 1984)"
+16,Banisteriopsis cristata (Griseb.) Cuatrec.,Malpighiaceae,MI,"liana; bosque semisiempreverde cerca de Cúa, Miranda (Pietrangeli & Brandin 1984)"
+16,Cissampelos pareira L.,Menispermaceae,MI,"liana; bosque semisiempreverde cerca de Cúa, Miranda (Pietrangeli & Brandin 1984)"
+16,Acacia paniculata Willd.,Mimosaceae,MI,"liana; bosque semisiempreverde cerca de Cúa, Miranda (Pietrangeli & Brandin 1984)"
+16,Acacia striata Humb. & Bonpl. ex Willd.,Mimosaceae,MI,"liana; bosque semisiempreverde cerca de Cúa, Miranda (Pietrangeli & Brandin 1984)"
+16,Securidaca diversifolia (L.) S.F. Blake,Polygalaceae,MI,"liana; bosque semisiempreverde cerca de Cúa, Miranda (Pietrangeli & Brandin 1984)"
+16,Securidaca scandens Jacq.,Polygalaceae,MI,"liana; bosque semisiempreverde cerca de Cúa, Miranda (Pietrangeli & Brandin 1984)"
+16,Gouania polygama (Jacq.) Urb.,Rhamnaceae,MI,"liana; bosque semisiempreverde cerca de Cúa, Miranda (Pietrangeli & Brandin 1984)"
+16,Paullinia hispida Jacq.,Sapindaceae,MI,"liana; bosque semisiempreverde cerca de Cúa, Miranda (Pietrangeli & Brandin 1984)"
+16,Paullinia leiocarpa Griseb.,Sapindaceae,MI,"liana; bosque semisiempreverde cerca de Cúa, Miranda (Pietrangeli & Brandin 1984)"
+16,Serjania atrolineata C. Wright,Sapindaceae,MI,"liana; bosque semisiempreverde cerca de Cúa, Miranda (Pietrangeli & Brandin 1984)"
+16,Serjania caracasana (Jacq.) Willd.,Sapindaceae,MI,"liana; bosque semisiempreverde cerca de Cúa, Miranda (Pietrangeli & Brandin 1984)"
+16,Byttneria catalpaefolia Jacq.,Sterculiaceae,MI,"liana; bosque semisiempreverde cerca de Cúa, Miranda (Pietrangeli & Brandin 1984)"
+16,Marsdenia macrophylla H. B. K.,Asclepiadaceae,BO,liana; bosque semisiempreverde del noreste de Bolívar (González 2003)
+16,Matalea hirsuta (Vahl) Woodson,Asclepiadaceae,BO,liana; bosque semisiempreverde del noreste de Bolívar (González 2003)
+16,Anemopaegma chrysoleucum (Kunth) Sandwith,Bignoniaceae,BO,liana; bosque semisiempreverde del noreste de Bolívar (González 2003)
+16,Anemopaegma karstenii Bureau & K. Schum.,Bignoniaceae,BO,liana; bosque semisiempreverde del noreste de Bolívar (González 2003)
+16,Arrabidaea corallina (Jacq.) Sandwith,Bignoniaceae,BO,liana; bosque semisiempreverde del noreste de Bolívar (González 2003)
+16,Cydista aequinoctialis (L.) Miers,Bignoniaceae,BO,liana; bosque semisiempreverde del noreste de Bolívar (González 2003)
+16,Ceratophytum tetragonolobum (Jacq.) Sprague & Sandwith,Bignoniaceae,BO,liana; bosque semisiempreverde del noreste de Bolívar (González 2003)
+16,Macfadyena unguis-cati (L.) A.H. Gentry,Bignoniaceae,BO,liana; bosque semisiempreverde del noreste de Bolívar (González 2003)
+16,Memora patula Miers,Bignoniaceae,BO,liana; bosque semisiempreverde del noreste de Bolívar (González 2003)
+16,Phryganocidia corymbosa (Vent.) Bureau ex K. Schum.,Bignoniaceae,BO,liana; bosque semisiempreverde del noreste de Bolívar (González 2003)
+16,Pleonotoma clematis (Kunth) Miers,Bignoniaceae,BO,liana; bosque semisiempreverde del noreste de Bolívar (González 2003)
+16,Tournefortia volubilis L.,Boraginaceae,BO,liana; bosque semisiempreverde del noreste de Bolívar (González 2003)
+16,Acanthocereus pentagonus (L.) Britton & Rose,Cactaceae,BO,liana; bosque semisiempreverde del noreste de Bolívar (González 2003)
+16,Bauhinia guianensis Aubl.,Caesalpiniaceae,BO,liana; bosque semisiempreverde del noreste de Bolívar (González 2003)
+16,Combretum fruticosum (Loefl.) Stuntz,Combretaceae,BO,liana; bosque semisiempreverde del noreste de Bolívar (González 2003)
+16,Dalbergia amazonica (Radlk. Ex Köpff) Ducke,Fabaceae,BO,liana; bosque semisiempreverde del noreste de Bolívar (González 2003)
+16,Dalbergia frutescens (Vell.) Britton,Fabaceae,BO,liana; bosque semisiempreverde del noreste de Bolívar (González 2003)
+16,Dioclea guianensis Benth.,Fabaceae,BO,liana; bosque semisiempreverde del noreste de Bolívar (González 2003)
+16,Strychnos bredemeyeri (Schult. & Schult. f.) Sprague & Sandwith,Loganiaceae,BO,liana; bosque semisiempreverde del noreste de Bolívar (González 2003)
+16,Cissampelos pareira L.,Menispermaceae,BO,liana; bosque semisiempreverde del noreste de Bolívar (González 2003)
+16,Acacia paniculata Willd.,Mimosaceae,BO,liana; bosque semisiempreverde del noreste de Bolívar (González 2003)
+16,Pisonia aculeata L.,Nyctaginaceae,BO,liana; bosque semisiempreverde del noreste de Bolívar (González 2003)
+16,Passiflora auriculata L.,Passifloraceae,BO,liana; bosque semisiempreverde del noreste de Bolívar (González 2003)
+16,Bredemeyera floribunda Willd.,Polygalaceae,BO,liana; bosque semisiempreverde del noreste de Bolívar (González 2003)
+16,Bredemeyera lucida (Benth.) Benn.,Polygalaceae,BO,liana; bosque semisiempreverde del noreste de Bolívar (González 2003)
+16,Securidaca diversifolia (L.) S.F. Blake,Polygalaceae,BO,liana; bosque semisiempreverde del noreste de Bolívar (González 2003)
+16,Paullinia cururu L.,Sapindaceae,BO,liana; bosque semisiempreverde del noreste de Bolívar (González 2003)
+16,Paullinia leiocarpa Griseb.,Sapindaceae,BO,liana; bosque semisiempreverde del noreste de Bolívar (González 2003)
+16,Serjania atrolineata C. Wright,Sapindaceae,BO,liana; bosque semisiempreverde del noreste de Bolívar (González 2003)
+16,Smilax cumanensis Humb. & Bonpl. ex Willd.,Smilacaceae,BO,liana; bosque semisiempreverde del noreste de Bolívar (González 2003)
+16,Byttneria catalpaefolia Jacq.,Sterculiaceae,BO,liana; bosque semisiempreverde del noreste de Bolívar (González 2003)
+9,Ritterocereus griseus,Cactaceae,NE,"perfil de vegetación de la Figura 5 (a, noreste de la península de Macanao, Margarita)"
+9,Bourreria cumanensis,Boraginaceae,NE,"perfil de vegetación de la Figura 5 (a, noreste de la península de Macanao, Margarita)"
+9,Capparis odoratissima,Capparaceae,NE,"perfil de vegetación de la Figura 5 (a, noreste de la península de Macanao, Margarita)"
+9,Guaiacum officinale,Zygophyllaceae,NE,"perfil de vegetación de la Figura 5 (a, noreste de la península de Macanao, Margarita)"
+9,Prosopis juliflora,Fabaceae,NE,"perfil de vegetación de la Figura 5 (a, noreste de la península de Macanao, Margarita)"
+9,Croton rhamnifolius,Euphorbiaceae,NE,"perfil de vegetación de la Figura 5 (a, noreste de la península de Macanao, Margarita)"
+9,Opuntia wentiana,Cactaceae,NE,"perfil de vegetación de la Figura 5 (a, noreste de la península de Macanao, Margarita)"
+9,Cercidium praecox,Fabaceae,NE,"perfil de vegetación de la Figura 5 (a, noreste de la península de Macanao, Margarita)"
+9,Subpilocereus repandus,Cactaceae,NE,"perfil de vegetación de la Figura 5 (a, noreste de la península de Macanao, Margarita)"
+9,Acanthocereus tetragonus,Cactaceae,NE,"perfil de vegetación de la Figura 5 (a, noreste de la península de Macanao, Margarita)"
+9,Bourreria cumanensis,Boraginaceae,MO,"perfil de vegetación de la Figura 5 (b, Las Cuibas, noreste de Monagas)"
+9,Capparis odoratissima,Capparaceae,MO,"perfil de vegetación de la Figura 5 (b, Las Cuibas, noreste de Monagas)"
+9,Lonchocarpus violaceus,Fabaceae,MO,"perfil de vegetación de la Figura 5 (b, Las Cuibas, noreste de Monagas)"
+9,Acacia glomerosa,Fabaceae,MO,"perfil de vegetación de la Figura 5 (b, Las Cuibas, noreste de Monagas)"
+9,Tabebuia chrysantha,Bignoniaceae,MO,"perfil de vegetación de la Figura 5 (b, Las Cuibas, noreste de Monagas)"
+9,Capparis flexuosa,Capparaceae,MO,"perfil de vegetación de la Figura 5 (b, Las Cuibas, noreste de Monagas)"
+9,Pithecellobium oblongum,Fabaceae,MO,"perfil de vegetación de la Figura 5 (b, Las Cuibas, noreste de Monagas)"
+9,Bromelia pinguin,Bromeliaceae,MO,"perfil de vegetación de la Figura 5 (b, Las Cuibas, noreste de Monagas)"
+9,Bauhinia guianensis,Fabaceae,MO,"perfil de vegetación de la Figura 5 (b, Las Cuibas, noreste de Monagas)"
+9,Platymiscium pinnatum,Fabaceae,MO,"perfil de vegetación de la Figura 5 (b, Las Cuibas, noreste de Monagas)"
+9,Erythroxylum havanense,Erythroxylaceae,MO,"perfil de vegetación de la Figura 5 (b, Las Cuibas, noreste de Monagas)"
+9,Trchilia pallida,,MI,"perfil de vegetación de la Figura 5 (c, Miranda («north-western section»))"
+9,Coursetia ferruginia,,MI,"perfil de vegetación de la Figura 5 (c, Miranda («north-western section»))"
+9,Chimarris pittieri,,MI,"perfil de vegetación de la Figura 5 (c, Miranda («north-western section»))"
+9,Bursera simaruba,Burseraceae,MI,"perfil de vegetación de la Figura 5 (c, Miranda («north-western section»))"
+9,Pterocarpus acapulcensis,Fabaceae,MI,"perfil de vegetación de la Figura 5 (c, Miranda («north-western section»))"
+9,Talisia intermedia,Sapindaceae,MI,"perfil de vegetación de la Figura 5 (c, Miranda («north-western section»))"
+9,Talisia oliviformis,Sapindaceae,MI,"perfil de vegetación de la Figura 5 (c, Miranda («north-western section»))"
+9,Machaerium robiniifolium,Fabaceae,MI,"perfil de vegetación de la Figura 5 (c, Miranda («north-western section»))"
+9,Lonchocarpus dipteroneurus,Fabaceae,MI,"perfil de vegetación de la Figura 5 (c, Miranda («north-western section»))"

@@ -30,7 +30,8 @@ Lee `docs/data/*`, `data-curacion/auditoria_taxonomia.csv` y `data-wcvp/wcvp*.zi
 |---|---|
 | `estados.geojson` | Límites estatales (disolución de `Altura_UP_estados.geojson`). |
 | `evidencia.json` | Evidencia por especie y estado, separada por fuente: `cat`, `catQ`, `hg`, `hp`, `lrf`, `arb`, `gg`, `gp`, `reg`, `res` (y `catAlt`). |
-| `areas_gps.json` | Especies con GPS dentro de cada polígono (ANP, cuencas, formaciones, zonas de obras). |
+| `areas_gps.json` | Especies con GPS dentro de cada polígono (ANP, cuencas, municipios, formaciones, zonas de obras). |
+| `municipios.geojson`, `municipios_especies.json` | Límites municipales (IGVSB 2016) y municipios donde está registrada cada especie, con la vía de cada uno (`scripts/municipios.py`, `scripts/municipios_especies.py`). |
 | `wcvp.json` | Autoría, publicación, forma de vida, clima y distribución TDWG del WCVP. |
 | `altitud_up.geojson` | Bandas de 200 m del DEM × estado × unidad de paisaje (dibujo de unidades de paisaje). |
 | `celdas.json` | Base del analizador: celdas estado × unidad de paisaje × banda de 200 m × formación vegetal con superficie geodésica exacta; piezas de cada área protegida, cuenca y zona de obra por celda; y celda de cada punto de `ocurrencias_gps.json` (misma posición). |
@@ -82,7 +83,7 @@ Insignias, barras, filtros, leyendas, matriz de la ficha y exportación CSV se g
 
 - **Estado completo** (selección directa o polígono que cubre ≥ 98 % del estado, sin recorte altitudinal): se incorporan las evidencias estatales de `evidencia.json` (`cat`, `catQ`, `hg`, `hp`, `res`), cada una por separado; ese estado no aporta «Potencial».
 - **Polígono parcial o recorte altitudinal**: «Potencial (Catálogo)» = especies con `cat` en el estado y `catAlt` solapado con el rango DEM del área, excluidas las cultivadas y cualquier especie con una evidencia con `presence` (GPS, bibliografía regional aplicable —incluidas las obras sin polígono—, registros de un estado completo).
-- **Zona**: uno o varios territorios combinables (estados, unidades de paisaje, formaciones vegetales, áreas protegidas, cuencas, polígonos dibujados o subidos), expresados en celdas de `celdas.json`. Las zonas sin polígonos propios se guardan en el enlace (`#/mapa?zona=estado:LA|anp:62&alt=1000-3600&fv=5,10`).
+- **Zona**: uno o varios territorios combinables (estados, municipios, unidades de paisaje, formaciones vegetales, áreas protegidas, cuencas, polígonos dibujados o subidos), expresados en celdas de `celdas.json`. Las zonas sin polígonos propios se guardan en el enlace (`#/mapa?zona=estado:LA|anp:62&alt=1000-3600&fv=5,10`).
 - **Recortes** (opcionales): por altitud (bandas de 200 m) y por formación vegetal; GPS, obras y formaciones se recalculan sobre las celdas que quedan. Con recorte, ningún estado cuenta como completo.
 
 Comprobación reproducible con los datos reales (Node ≥ 22, sin dependencias):
