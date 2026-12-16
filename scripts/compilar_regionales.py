@@ -56,6 +56,7 @@ def parse_int_or_none(v):
         return None
 
 
+REUBICADOS = []   # (id_obra, nombre impreso, especie de la WCVP, especie del binomio)
 HOMONIMOS = []   # (obra, nombre impreso, especie elegida por el autor, especie sin el autor)
 # Autores que la obra imprime por error (decisión del autor, con fuentes): data-curacion/autores_impresos_erratas.csv
 ERRATAS_AUTOR_CSV = ROOT / "data-curacion" / "autores_impresos_erratas.csv"
@@ -99,6 +100,16 @@ def autor_impreso(raw: str, binom: str) -> str:
     a = " ".join(resto)
     a = re.split(r",| in | —|\s[!*]|;", " " + a, maxsplit=1)[0].strip().rstrip("!*").strip()
     return a if a[:1].isupper() or a.startswith("(") else ""
+
+
+def nombre_infraespecifico(raw: str, binom: str) -> str:
+    """Variedad o subespecie que imprime la obra, como la escribe la WCVP («Lindsaea lancea var. remota»), sin
+    autores; vacío si no es un infraespecífico o si es el autónimo (var. lancea es la propia especie)."""
+    partes = binom.split()
+    m = re.search(r"\s(subsp|ssp|var)\.?\s+([a-zë][a-zë\-]+)", raw)
+    if len(partes) < 2 or not m or m.group(2) == partes[1]:
+        return ""
+    return f"{partes[0]} {partes[1]} {'subsp.' if m.group(1) != 'var' else 'var.'} {m.group(2)}"
 
 
 def main():
@@ -160,6 +171,9 @@ def main():
             bn = bwd.extraer_binomio_limpio(r.get("nombre_original", ""))
             if bn:
                 nombres_obj.add(bn.lower())
+                inf = nombre_infraespecifico(r.get("nombre_original", ""), bn)
+                if inf:
+                    nombres_obj.add(inf.lower())
                 if " " in bn:
                     generos_obj.add(bn.split()[0].lower())
         activas.append((o, rows))
@@ -285,6 +299,16 @@ def main():
                     n_homonimos += 1
                     HOMONIMOS.append((id_obra, raw_name, res["acc"]["name"], d["especie_sin_desempate"],
                                       "Catálogo 2008" if del_catalogo else "obra"))
+                # Variedad o subespecie que la WCVP, por su nombre exacto, lleva a otra especie aceptada: se une a
+                # esa especie (POWO manda; la misma regla que el Catálogo, calcular_reubicados_escaneo)
+                inf = nombre_infraespecifico(raw_name, binom)
+                res_i = backbone.resolver(inf, "", overrides=overrides, allow_fuzzy=False) if inf else {"matched": False}
+                if res_i["matched"] and res_i["acc"] and not (res["matched"] and res["acc_id"] == res_i["acc_id"]):
+                    nota_inf = (f"La obra la trata como «{inf}»; la WCVP la lleva a «{res_i['acc']['name']}»"
+                                + (f", no a «{res['acc']['name']}»" if res["matched"] and res["acc"] else ""))
+                    nota = f"{nota}. {nota_inf}" if nota else nota_inf
+                    REUBICADOS.append((id_obra, inf, res_i["acc"]["name"], res["acc"]["name"] if res["matched"] and res["acc"] else ""))
+                    res = res_i
             if not res["matched"] or not res["acc"]:
                 unmatched.append({
                     "nombre_original": raw_name,
@@ -455,6 +479,14 @@ def main():
         print(f"\nHomónimos resueltos con el autor que imprime la obra (regla 8): {len(HOMONIMOS)}")
         for o, n, con, sin, _ in HOMONIMOS:
             print(f"    {o}: «{n}» -> {con} (sin el autor: {sin or 'sin unir'})")
+    ruta_inf = ROOT / "data-curacion" / "infraespecificos_obras_regionales.csv"
+    with open(ruta_inf, "w", encoding="utf-8", newline="") as fh:
+        fh.write("# Variedades y subespecies de las obras regionales que la WCVP, por su nombre exacto, lleva a una "
+                 "especie aceptada distinta de la de su binomio (POWO manda). Generado por scripts/compilar_regionales.py.\n")
+        w = csv.writer(fh)
+        w.writerow(["id_obra", "nombre_impreso", "especie_wcvp", "especie_del_binomio"])
+        w.writerows(sorted(set(REUBICADOS)))
+    print(f"Variedades o subespecies que la WCVP lleva a otra especie: {len(set(REUBICADOS))}")
     print(f"\nÍndice regional generado: {OUT_INDEX} ({len(index_items)} obras compiladas)")
 
 

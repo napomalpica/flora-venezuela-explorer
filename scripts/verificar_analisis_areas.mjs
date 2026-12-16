@@ -407,6 +407,7 @@ await runCase("Mérida, solo páramo, 3.000–4.600 m (recorte por formación y 
 for (const [OID, CORTA, LUGARES] of [
   ["vegetacion_guayana_huber_1995", "Huber (1995)", ["duida", "guaiquinima", "yapacana", "neblina", "auyan", "chimanta", "jaua", "sarisarinama", "aracamuni", "huachamacari", "yavi", "guanay", "marahuaka", "paru", "yutaje"]],
   ["pantepui_huber_rull_2019", "Huber & Rull (2019)", ["marahuaka", "aracamuni", "huachamacari", "yavi", "guanay", "chimanta"]],
+  ["flora_guayana_vol2_1995", "Berry et al. (1995)", ["auyan_tepui", "macizo_del_chimanta", "cerro_duida", "cerro_yapacana", "cerro_guaiquinima", "cerro_autana", "rio_caura"]],
 ]) {
   const L = (await store.getObras()).get(OID).lugares;
   const deLugar = (ks) => new Set(Object.entries(RAW).filter(([, e]) => ((e.reg || []).find((r) => r[0] === OID)?.[2] || []).some((k) => ks.includes(k))).map(([s]) => Number(s)));
@@ -418,7 +419,7 @@ for (const [OID, CORTA, LUGARES] of [
     const r = await runCase(`Lugar de ${CORTA}: ${f.properties.nombre}`, [{ tipo: "poligono", id: k, nombre: k, geom: { type: "Feature", properties: {}, geometry: f.geometry } }]);
     const w = r.rep.works.find((x) => x.id === OID);
     // más las de otro lugar cuyo polígono se solapa con este (la cuenca del Caura entra en el monumento Guaiquinima)
-    const otros = ZONAS.features.filter((x) => x.properties.id_obra === OID && ["Polygon", "MultiPolygon"].includes(x.geometry.type) && turf.booleanIntersects(x, f)).map((x) => x.properties.lugar);
+    const otros = ZONAS.features.filter((x) => x.properties.id_obra === OID && turf.booleanIntersects(x, f)).map((x) => x.properties.lugar);
     const todos = deLugar(otros);
     check(w && [...deLugar([k])].every((id) => w.ids.includes(id)) && w.ids.every((id) => todos.has(id)), `R15 ${k}: ${w?.ids.length} especies = las que la obra nombra allí (${deLugar([k]).size}) o en un lugar que se solapa (${otros.filter((x) => x !== k).join(", ") || "ninguno"})`);
     check(w && w.potIds.every((id) => !deLugar([k]).has(id)), `R15 ${k}: ninguna de ellas figura además como potencial`);
@@ -426,8 +427,22 @@ for (const [OID, CORTA, LUGARES] of [
   if (!Object.values(L).some((x) => x.estados.includes("DA"))) continue;
   const e = await runCase("Delta Amacuro completo", [{ tipo: "estado", id: "DA" }]);
   const w = e.rep.works.find((x) => x.id === OID);
+  // estado completo: las especies de sus lugares y las que la obra da para el estado sin nombrar un lugar
   const ks = Object.keys(L).filter((k) => L[k].estados.every((s) => s === "DA"));
-  check(w && eqSet(new Set(w.ids), deLugar(ks)), `R15 Delta Amacuro: ${w?.ids.length} especies de sus ${ks.length} lugares (${deLugar(ks).size})`);
+  const esp = deLugar(ks);
+  for (const [s, x] of Object.entries(RAW)) if ((x.reg || []).find((r) => r[0] === OID)?.[1]?.includes("DA")) esp.add(Number(s));
+  check(w && eqSet(new Set(w.ids), esp), `R15 Delta Amacuro: ${w?.ids.length} especies de sus ${ks.length} lugares o del estado (${esp.size})`);
+}
+// Lugar «extenso» (la cuenca de un río entero) que el área solo toca: sus especies son potenciales, no presencia
+{
+  const OID = "flora_guayana_vol2_1995", L = (await store.getObras()).get(OID).lugares;
+  const reg = (id) => (RAW[String(id)]?.reg || []).find((r) => r[0] === OID);
+  const r = await runCase("Recuadro dentro de la cuenca del Caura", [box(-64.9, 6.9, -64.6, 7.2)]);
+  const w = r.rep.works.find((x) => x.id === OID);
+  const ext = (id) => (reg(id)?.[2] || []).some((k) => L[k].extenso && L[k].estados.includes("BO"));
+  check(L.rio_caura?.extenso && w && w.potIds.some(ext), `R15 cuenca del Caura en parte: ${w?.potIds.filter(ext).length} especies de un río extenso, como potenciales`);
+  check(w && w.ids.every((id) => (reg(id)[2] || []).some((k) => !L[k].extenso)), `R15 cuenca del Caura en parte: ninguna especie citada solo en el río cuenta como presencia (${w?.ids.length} por otro lugar)`);
+  check(w && w.potIds.every((id) => { const E = RAW[String(id)], a = ana.altitudPotencial(E); return !a || (a[1] >= r.rep.demMin && a[0] <= r.rep.demMax); }), "R15 cuenca del Caura en parte: toda potencial tiene altitud compatible con el área");
 }
 
 // --- R16: una obra situada por un punto cuenta en el área que contiene el punto, aunque la franja de altitud

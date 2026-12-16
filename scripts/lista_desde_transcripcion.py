@@ -356,6 +356,15 @@ OBRAS = {
         "especies": 0, "fuente_total": "la obra no declara un total: describe 40 tipos de vegetación",
         "diferencia": "No es una lista de flora: solo las especies que el capítulo sitúa en cada tepuy o lugar.",
     },
+    "flora_guayana_vol2_1995": {
+        "cita": "Berry et al. 1995",
+        "con_autor": True,   # solo en los homónimos de la WCVP
+        "pagina": "p.",   # escaneo en varias partes: se cita la página impresa del libro
+        "especies": 1285, "fuente_total": "p. xi: 671 de helechos y afines y 614 de plantas con semilla",
+        "diferencia": "La p. xi cuenta además las entradas sin nombre («sp. A», «aff.»), que no se usan. Cotejo familia por "
+                      "familia: coinciden todas salvo una especie de más o de menos en Amaranthaceae, Annonaceae, Apocynaceae y Araceae, "
+                      "y un Blechnum híbrido que el libro no suma.",
+    },
     "bosques_llanos_aymard_2007": {
         "cita": "Aymard & González 2007",
         "especies": 0, "fuente_total": "la obra no declara un total: describe la vegetación lugar por lugar",
@@ -460,7 +469,7 @@ def main():
         filas.append({"nombre_original": t if cfg.get("con_autor") else nombre, "estados": (r.get("estados") or "").strip(), "alt_min": (r.get("alt_min") or "").strip(),
                       "alt_max": (r.get("alt_max") or "").strip(),
                       "lugares": (r.get("lugar") or "").strip(),
-                      "notas": "; ".join([f"{cfg['cita']} (PDF p. {r['pagina_pdf']}): {t_lista}"] + notas)})
+                      "notas": "; ".join([f"{cfg['cita']} ({cfg.get('pagina', 'PDF p.')} {r['pagina_pdf']}): {t_lista}"] + notas)})
     print(f"{a.id_obra}: {len(filas)} filas con epíteto, {len(especies)} especies; "
           f"{len(solo_genero)} solo a género (no se escriben). La obra declara {cfg['especies']} "
           f"({cfg['fuente_total']}).")

@@ -7,8 +7,12 @@ Una obra con lugares sigue siendo UNA obra. Cada especie lleva los lugares donde
 (columna `lugares` de su CSV → compilar_regionales → fichas_detalle → evidencia.json, tercer elemento de «reg»)
 y el analizador (analisis.js → applicableWorks) la aplica lugar por lugar:
   - el área toca el polígono del lugar, en las cotas que da la obra, o cubre por completo sus estados → presencia;
+  - lugar `extenso` (la cuenca de un río entero: la obra no dice en qué punto vio la especie) que el área no
+    cubre por completo → potencial, aunque toque su polígono;
   - lugar sin polígono, en un estado que el área cubre en parte → potencial, como el resto de la bibliografía
     sin localidad;
+  - especie con estado pero sin lugar en él («widespread in Bolívar») → como el resto de la bibliografía por estado;
+  - si la obra no da cotas del lugar, la altitud de la especie debe ser compatible con la del área;
   - lugar con polígono que el área no toca → la obra no dice nada de la especie en esa área.
 """
 import csv
@@ -19,6 +23,9 @@ ROOT = Path(__file__).resolve().parents[1]
 RUTA = ROOT / "data-curacion" / "lugares_obras.csv"
 CAPAS = {"anp": ("parques_nacionales.geojson", "nombre"), "cuenca": ("cuencas_hidrograficas.geojson", "Nombre")}
 PRECISION = "lugar_de_la_obra"
+# Las coordenadas de localidad van con dos decimales (~1 km): un pueblo o una isla a orillas de un río que es el
+# límite del estado puede caer justo al otro lado. Hasta esta distancia se lleva al borde del estado de la obra.
+TOLERANCIA_PUNTO_KM = 1.0
 
 
 def cargar() -> dict[str, dict[str, dict]]:
@@ -35,13 +42,17 @@ def cargar() -> dict[str, dict[str, dict]]:
             r["estados"] = r["estados"].split()
             for k in ("alt_min", "alt_max"):
                 r[k] = int(r[k]) if r[k] else None
+            if r.get("extenso") not in (None, "", "si"):
+                raise SystemExit(f"lugares_obras.csv: {r['lugar']}: extenso debe ser «si» o vacío")
             obra[r["lugar"]] = r
     return out
 
 
 def meta(id_obra: str) -> dict:
     """Lo que publica obras.json de cada lugar."""
-    return {k: {"nombre": r["nombre"], "estados": r["estados"], **({"poligono": True} if r["poligono"] else {})}
+    return {k: {"nombre": r["nombre"], "estados": r["estados"], **({"poligono": True} if r["poligono"] else {}),
+                **({"cotas": True} if r["alt_min"] is not None or r["alt_max"] is not None else {}),
+                **({"extenso": True} if r.get("extenso") else {})}
             for k, r in cargar().get(id_obra, {}).items()}
 
 
@@ -52,9 +63,24 @@ def _feature(oid: str, slug: str, r: dict, fuente: str, geom: dict) -> dict:
         "fuente_poligono": fuente}, "geometry": geom}
 
 
+def _punto_en_estado(p: list, estados: list, estados_geo: dict):
+    """[lon, lat] dentro de alguno de los estados del lugar (o llevado a su borde si está a menos de 1 km); None si no."""
+    from shapely.geometry import Point
+    from shapely.ops import nearest_points
+    q = Point(p)
+    gs = [estados_geo[e] for e in estados]
+    if any(g.covers(q) for g in gs):
+        return p
+    g = min(gs, key=q.distance)
+    if q.distance(g) * 111 > TOLERANCIA_PUNTO_KM:
+        return None
+    dentro = nearest_points(g.buffer(-0.004), q)[0]   # ~400 m hacia adentro, para que caiga en una celda del estado
+    return [round(dentro.x, 4), round(dentro.y, 4)]
+
+
 def features(estados_geo: dict) -> list[dict]:
     """Un polígono por lugar que una capa oficial delimita, recortado a los cerros de la obra si hace falta."""
-    from shapely.geometry import Point, box, mapping, shape
+    from shapely.geometry import box, mapping, shape
     from shapely.ops import unary_union
     capas, out = {}, []
     for oid, lugares in cargar().items():
@@ -64,7 +90,8 @@ def features(estados_geo: dict) -> list[dict]:
             capa, nombre = r["poligono"].split(":", 1)
             if capa == "punto":   # «punto:lat lon; lat lon»: sitio concreto, con la fuente de la coordenada en `nota`
                 pts = [[float(x) for x in p.split()][::-1] for p in nombre.split(";")]
-                if not r["nota"] or not all(any(estados_geo[e].covers(Point(p)) for e in r["estados"]) for p in pts):
+                pts = [_punto_en_estado(p, r["estados"], estados_geo) for p in pts]
+                if not r["nota"] or not all(pts):
                     raise SystemExit(f"lugares_obras.csv: {slug}: punto sin fuente o fuera de {r['estados']}")
                 out.append(_feature(oid, slug, r, "coordenada de localidad",
                                     {"type": "Point", "coordinates": pts[0]} if len(pts) == 1 else
@@ -82,6 +109,8 @@ def features(estados_geo: dict) -> list[dict]:
                 g = g.intersection(box(lo0, la0, lo1, la1))
             if g.is_empty or not all(estados_geo[e].intersects(g) for e in r["estados"]):
                 raise SystemExit(f"lugares_obras.csv: {slug}: el polígono no cae en {r['estados']}")
+            if r.get("extenso"):   # cuenca entera: ~200 m de detalle bastan y la capa pesa la mitad
+                g = g.simplify(0.002).buffer(0)
             g = unary_union([p for p in getattr(g, "geoms", [g]) if p.geom_type in ("Polygon", "MultiPolygon")])
             out.append(_feature(oid, slug, r, f"{nombre} ({archivo})", mapping(g)))
     return out

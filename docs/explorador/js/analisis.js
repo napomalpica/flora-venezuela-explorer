@@ -690,9 +690,10 @@ export async function analyzeSelection(sel, { onProgress = () => {} } = {}) {
       if (s > 1) { spatialHit.add(key); hitArea.set(key, (hitArea.get(key) || 0) + s); }
     }
   });
+  const casiTodo = new Set([...hitArea].filter(([k, a]) => a / zoneArea.get(k) >= LUGAR_CASI_TODO_PCT / 100).map(([k]) => k));
   for (const [oid, a] of hitArea) if (zoneArea.get(oid) > 0 && a / zoneArea.get(oid) >= FULL_COVER_PCT / 100) fullCover.add(oid);
   const altitud = await altitudReal(sel.items, [demMin, demMax], cropped);
-  const works = applicableWorks({ obras, ev, withGeom, spatialHit, fullCover, stSet: new Set(states.map((s) => s.s)), fullSet: new Set(fullStates), demMin, demMax, altitud });
+  const works = applicableWorks({ obras, ev, withGeom, spatialHit, fullCover, casiTodo, stSet: new Set(states.map((s) => s.s)), fullSet: new Set(fullStates), demMin, demMax, altitud });
 
   // 6. Geometría para el mapa: territorios elegidos (y, con recorte, celdas que quedan)
   let feature = toMultiPolygon(display);
@@ -740,49 +741,69 @@ function confirmadaEnEstados(E, estados) {
   return false;
 }
 
+// Desde esta parte del lugar dentro del área no se comprueba la altitud de sus especies: el área incluye el cerro,
+// no solo su base (y el SRTM no tiene datos en algunas cimas de paredes verticales, p. ej. el Autana).
+const LUGAR_CASI_TODO_PCT = 50;
+
 /** Clave de un lugar dentro de una obra (la misma que el sello zonas_ids de celdas.json). */
 const claveLugar = (oid, lugar) => `${oid}#${lugar}`;
 
 /**
  * Obra que nombra las especies de varios lugares (obras.json → lugares). Se aplica lugar por lugar:
- * presencia si el área toca el polígono del lugar o cubre por completo todos sus estados; potencial si el
- * lugar no tiene polígono y el área cubre en parte alguno de sus estados, con altitud compatible.
+ *  - presencia: el área toca el polígono del lugar, o cubre por completo los estados del lugar o un estado que
+ *    la obra da para la especie;
+ *  - potencial: el lugar no tiene polígono (o es `extenso`, la cuenca de un río entero que el área no cubre) y el
+ *    área cubre en parte su estado; o la obra da el estado de la especie sin ningún lugar en él.
+ * Si el área tiene menos de la mitad del lugar y la obra no da sus cotas, y en todo potencial, la altitud de la especie debe ser
+ * compatible con la del área (una planta de la cumbre de un tepuy no está en un área que solo toca su base).
  */
-function obraConLugares(oid, meta, { ev, spatialHit, fullCover, stSet, fullSet, demMin, demMax }) {
-  const dentro = [], posibles = [];
+function obraConLugares(oid, meta, { ev, spatialHit, fullCover, casiTodo, stSet, fullSet, demMin, demMax }) {
+  const clase = new Map();   // lugar → "todo" (sin mirar la altitud) | "toca" | "posible"
   for (const [k, L] of Object.entries(meta.lugares)) {
-    if (spatialHit.has(claveLugar(oid, k)) || L.estados.every((s) => fullSet.has(s))) dentro.push(k);
-    else if (!L.poligono && L.estados.some((s) => stSet.has(s))) posibles.push(k);
+    const key = claveLugar(oid, k);
+    if (L.estados.every((s) => fullSet.has(s))) clase.set(k, "todo");
+    else if (spatialHit.has(key) && (!L.extenso || fullCover.has(key))) clase.set(k, L.cotas || fullCover.has(key) || casiTodo.has(key) ? "todo" : "toca");
+    else if (L.poligono ? L.extenso && spatialHit.has(key) : L.estados.some((s) => stSet.has(s))) clase.set(k, "posible");
   }
-  const ids = [], potIds = [];
-  let fueraAlt = 0;
+  const ids = [], potIds = [], usados = new Set(), posibles = new Set();
+  let fueraAlt = 0, sinLugar = 0;
   for (const sp of ev.byObra.get(oid) || []) {
     const E = ev.raw.species[String(sp)];
-    const lug = E.reg.find((r) => r[0] === oid)?.[2] || [];
-    if (lug.some((k) => dentro.includes(k))) { ids.push(sp); continue; }
-    if (!lug.some((k) => posibles.includes(k))) continue;
+    const [, sts = [], lug = []] = E.reg.find((r) => r[0] === oid) || [];
+    // estados del lugar que la obra da para esta especie (sin estados propios, los del lugar)
+    const suyos = (k) => meta.lugares[k] ? (sts.length ? meta.lugares[k].estados.filter((s) => sts.includes(s)) : meta.lugares[k].estados) : [];
+    const todo = lug.filter((k) => clase.get(k) === "todo");
+    if (todo.length || sts.some((s) => fullSet.has(s))) { ids.push(sp); todo.forEach((k) => usados.add(k)); continue; }
+    const toca = lug.filter((k) => clase.get(k) === "toca");
+    const pos = lug.filter((k) => clase.get(k) === "posible" && suyos(k).some((s) => stSet.has(s)));
+    const soloEstado = sts.some((s) => stSet.has(s) && !lug.some((k) => suyos(k).includes(s)));
+    if (!toca.length && !pos.length && !soloEstado) continue;
     const alt = altitudPotencial(E);
     const altOk = alt ? alt[1] >= demMin && alt[0] <= demMax : altCompatible(DB.byId.get(sp) || {}, demMin, demMax, true);
-    if (altOk) potIds.push(sp); else fueraAlt++;
+    if (!altOk) { fueraAlt++; continue; }
+    if (toca.length) { ids.push(sp); toca.forEach((k) => usados.add(k)); continue; }
+    potIds.push(sp);
+    if (pos.length) pos.forEach((k) => posibles.add(k)); else sinLugar++;
   }
   if (!ids.length && !potIds.length) return null;
-  const nombres = (ks) => ks.map((k) => meta.lugares[k].nombre).join("; ");
+  const MAX = 12;
+  const nombres = (ks) => { const n = [...ks].map((k) => meta.lugares[k].nombre); return n.length > MAX ? `${n.slice(0, MAX).join("; ")} y ${n.length - MAX} más` : n.join("; "); };
   const reason = [
     "La obra nombra las especies de cada lugar que describe; solo se usan las de los lugares de esta área.",
-    ids.length ? `Dentro del área: ${nombres(dentro)}.` : "",
-    potIds.length ? `${potIds.length.toLocaleString("es-VE")} especies cuentan como potenciales: son de lugares sin polígono, en un estado que el área cubre solo en parte (${nombres(posibles)}).` : "",
-    fueraAlt ? `Se omiten ${fueraAlt.toLocaleString("es-VE")} cuya altitud (Catálogo o respaldo) no coincide con la del área.` : "",
+    usados.size ? `Dentro del área: ${nombres(usados)}.` : "",
+    potIds.length ? `${potIds.length.toLocaleString("es-VE")} especies cuentan como potenciales${posibles.size ? `: son de lugares sin límite preciso (${nombres(posibles)})` : ""}${sinLugar ? `${posibles.size ? "; en" : ": en"} ${sinLugar.toLocaleString("es-VE")} la obra solo da el estado` : ""}.` : "",
+    fueraAlt ? `Se omiten ${fueraAlt.toLocaleString("es-VE")} cuya altitud no coincide con la del área.` : "",
   ].filter(Boolean).join(" ");
   return { id: oid, meta, type: ids.length ? "rega" : "regt", reason, ids, potIds, acotada: false, descartadas: 0, fueraAlt,
-    fullyCovered: dentro.length === Object.keys(meta.lugares).length && Object.entries(meta.lugares).every(([k, L]) => !L.poligono || fullCover.has(claveLugar(oid, k))) };
+    fullyCovered: Object.entries(meta.lugares).every(([k, L]) => clase.get(k) === "todo" && (!L.poligono || fullCover.has(claveLugar(oid, k)))) };
 }
 
-function applicableWorks({ obras, ev, withGeom, spatialHit, fullCover, stSet, fullSet = new Set(), demMin, demMax, altitud }) {
+function applicableWorks({ obras, ev, withGeom, spatialHit, fullCover, casiTodo = fullCover, stSet, fullSet = new Set(), demMin, demMax, altitud }) {
   const fmtAlt = (v) => v.toLocaleString("es-VE");
   const works = [];
   for (const [oid, meta] of obras) {
     if (meta.lugares) {
-      const w = obraConLugares(oid, meta, { ev, spatialHit, fullCover, stSet, fullSet, demMin, demMax });
+      const w = obraConLugares(oid, meta, { ev, spatialHit, fullCover, casiTodo, stSet, fullSet, demMin, demMax });
       if (w) works.push(w);
       continue;
     }
