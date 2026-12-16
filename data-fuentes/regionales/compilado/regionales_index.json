@@ -1,5 +1,5 @@
 {
-  "total_obras": 107,
+  "total_obras": 108,
   "obras": [
     {
       "id_obra": "guaramacal_monocot_dorr_2014",
@@ -575,6 +575,34 @@
       "resumen_obra": "Se presenta el inventario florístico de los paisajes sabaneros del sector Puerto Ayacucho, que a pesar de ser una de las zonas mejor recolectadas en Venezuela, carecía de un catálogo florístico. El presente catálogo se basó en listados florísticos parciales y bases de datos, exsicatas depositadas en herbarios y trabajos de campo.",
       "resumen_origen": "pdf_verificado",
       "pdf_verificado": "Check actabotanica,+Gestor_a+de+la+revista,+2.+Florística_Puerto_Ayacucho (1).pdf"
+    },
+    {
+      "id_obra": "pantepui_huber_rull_2019",
+      "titulo": "Plant communities (Biodiversity of Pantepui)",
+      "autores": "O. Huber & V. Rull",
+      "anio": "2019",
+      "categoria": "Inventario regional",
+      "estados": [
+        "AM",
+        "BO"
+      ],
+      "area_geografica": "Tepuyes de la Guayana venezolana (Amazonas y Bolívar), por tipo de vegetación",
+      "alt_min": null,
+      "alt_max": null,
+      "alt_fuente": "sin_altitud",
+      "especies_reportadas": null,
+      "cita_completa": "Huber, O. & V. Rull. 2019. Plant communities. In: V. Rull, T. Vegas-Vilarrúbia, O. Huber & C. Señaris (eds.), Biodiversity of Pantepui, pp. 149-164. Academic Press, London. https://doi.org/10.1016/B978-0-12-815591-2.00007-0",
+      "url": "https://doi.org/10.1016/B978-0-12-815591-2.00007-0",
+      "tiene_poligono": true,
+      "n_especies_powo": 123,
+      "n_en_base": 123,
+      "n_nuevas_para_portal": 0,
+      "n_aportan_estados": 1,
+      "n_sin_match": 0,
+      "n_grafias_unidas": 5,
+      "n_filas_cultivadas": 0,
+      "resumen_obra": "Inventario regional correspondiente a Tepuyes de la Guayana venezolana (Amazonas y Bolívar), por tipo de vegetación.",
+      "resumen_origen": "metadatos"
     },
     {
       "id_obra": "cucurital_rodriguez_2018",

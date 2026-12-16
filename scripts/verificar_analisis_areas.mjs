@@ -389,16 +389,18 @@ await runCase("Mérida, solo páramo, 3.000–4.600 m (recorte por formación y 
 }
 
 // --- R15: obras con lugares --------------------------------------------------------
-{
-  const OID = "vegetacion_guayana_huber_1995";
+for (const [OID, CORTA, LUGARES] of [
+  ["vegetacion_guayana_huber_1995", "Huber (1995)", ["duida", "guaiquinima", "yapacana", "neblina", "auyan", "chimanta", "jaua", "sarisarinama", "aracamuni", "huachamacari", "yavi", "guanay", "marahuaka", "paru", "yutaje"]],
+  ["pantepui_huber_rull_2019", "Huber & Rull (2019)", ["marahuaka", "aracamuni", "huachamacari", "yavi", "guanay", "chimanta"]],
+]) {
   const L = (await store.getObras()).get(OID).lugares;
   const deLugar = (ks) => new Set(Object.entries(RAW).filter(([, e]) => ((e.reg || []).find((r) => r[0] === OID)?.[2] || []).some((k) => ks.includes(k))).map(([s]) => Number(s)));
   const sinCat = Object.entries(RAW).filter(([, e]) => ((e.reg || []).find((r) => r[0] === OID)?.[2] || []).some((k) => !L[k])).length;
   check(sinCat === 0, `R15 todos los lugares de evidencia.json están en obras.json (${sinCat} sin catalogar)`);
   // Cada polígono, en sus propias cotas: solo los lugares cuyo polígono se cruza con él en esas cotas
-  for (const k of ["duida", "guaiquinima", "yapacana", "neblina"]) {
+  for (const k of LUGARES) {
     const f = ZONAS.features.find((x) => x.properties.id_obra === OID && x.properties.lugar === k);
-    const r = await runCase(`Lugar de Huber (1995): ${f.properties.nombre}`, [{ tipo: "poligono", id: k, nombre: k, geom: { type: "Feature", properties: {}, geometry: f.geometry } }]);
+    const r = await runCase(`Lugar de ${CORTA}: ${f.properties.nombre}`, [{ tipo: "poligono", id: k, nombre: k, geom: { type: "Feature", properties: {}, geometry: f.geometry } }]);
     const w = r.rep.works.find((x) => x.id === OID);
     // más las de otro lugar cuyo polígono se solapa con este (la cuenca del Caura entra en el monumento Guaiquinima)
     const otros = ZONAS.features.filter((x) => x.properties.id_obra === OID && ["Polygon", "MultiPolygon"].includes(x.geometry.type) && turf.booleanIntersects(x, f)).map((x) => x.properties.lugar);
@@ -406,6 +408,7 @@ await runCase("Mérida, solo páramo, 3.000–4.600 m (recorte por formación y 
     check(w && [...deLugar([k])].every((id) => w.ids.includes(id)) && w.ids.every((id) => todos.has(id)), `R15 ${k}: ${w?.ids.length} especies = las que la obra nombra allí (${deLugar([k]).size}) o en un lugar que se solapa (${otros.filter((x) => x !== k).join(", ") || "ninguno"})`);
     check(w && w.potIds.every((id) => !deLugar([k]).has(id)), `R15 ${k}: ninguna de ellas figura además como potencial`);
   }
+  if (!Object.values(L).some((x) => x.estados.includes("DA"))) continue;
   const e = await runCase("Delta Amacuro completo", [{ tipo: "estado", id: "DA" }]);
   const w = e.rep.works.find((x) => x.id === OID);
   const ks = Object.keys(L).filter((k) => L[k].estados.every((s) => s === "DA"));

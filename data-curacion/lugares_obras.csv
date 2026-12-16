@@ -26,11 +26,11 @@ vegetacion_guayana_huber_1995,lema,Sierra de Lema,BO,,,,,174-175,
 vegetacion_guayana_huber_1995,amaruay,Amaruay-tepui,BO,,,,,175,
 vegetacion_guayana_huber_1995,gran_sabana_bosques,"La Escalera, norte de la Gran Sabana y laderas de sus tepuyes",BO,,,,,175,
 vegetacion_guayana_huber_1995,tepuyes_orientales,"Cadena de tepuyes orientales (Roraima, Kukenán, Yuruaní, Ilú-Tramen, Karaurín, Wadakapiapué y Uei)",BO,anp:Cadena de Tepuyes Orientales,,1600,2750,"176, 232-233",
-vegetacion_guayana_huber_1995,chimanta,Macizo del Chimantá,BO,,,,,"176, 203, 226, 234, 247",
-vegetacion_guayana_huber_1995,auyan,Auyán-tepui,BO,,,,,"176, 202, 226, 234",
+vegetacion_guayana_huber_1995,chimanta,Macizo del Chimantá,BO,anp:Canaima,5.10 5.52; -62.36 -61.92,1600,2600,"176, 203, 226, 234, 247","Recorte leído en el SRTM, para no incluir otro cerro del mismo parque."
+vegetacion_guayana_huber_1995,auyan,Auyán-tepui,BO,anp:Canaima,5.70 6.06; -62.72 -62.36,1600,2400,"176, 202, 226, 234","Recorte leído en el SRTM, para no incluir otro cerro del mismo parque."
 vegetacion_guayana_huber_1995,tepuyes_caroni,Tepuyes de la cuenca del Caroní,BO,,,,,176-177,
-vegetacion_guayana_huber_1995,sarisarinama,Cerro Sarisariñama,BO,,,,,"179-180, 204","El PN Jaua-Sarisariñama no está en la capa (hoy, dentro del PN Caura, mucho mayor): sin polígono."
-vegetacion_guayana_huber_1995,jaua,Cerro Jaua (macizo Jaua-Sarisariñama),BO,,,,,"180, 204-205, 236","El PN Jaua-Sarisariñama no está en la capa (hoy, dentro del PN Caura, mucho mayor): sin polígono."
+vegetacion_guayana_huber_1995,sarisarinama,Cerro Sarisariñama,BO,anp:Caura,4.44 4.74; -64.40 -64.25,1300,1400,"179-180, 204","Recorte leído en el SRTM, para no incluir otro cerro del mismo parque."
+vegetacion_guayana_huber_1995,jaua,Cerro Jaua (macizo Jaua-Sarisariñama),BO,anp:Caura,4.60 4.92; -64.66 -64.42,1800,2400,"180, 204-205, 236","Recorte leído en el SRTM, para no incluir otro cerro del mismo parque."
 vegetacion_guayana_huber_1995,maigualida,Sierra de Maigualida,AM BO,anp:Sierra Maigualida,,1900,,"182, 205, 226-227, 237, 247",El monumento está en Amazonas y Bolívar y la obra no dice en qué estado vio cada especie: sin estado.
 vegetacion_guayana_huber_1995,maniapure,Río Maniapure,BO,,,,,184,
 vegetacion_guayana_huber_1995,parguaza,Cuenca media del río Parguaza,BO,,,,,184,
@@ -123,3 +123,31 @@ morichales_llanos_fernandez_2007,morichal_largo,Morichales del río Morichal Lar
 morichales_llanos_fernandez_2007,uracoa,Morichales del río Uracoa,MO,cuenca:Uracoa,,30,240,50,Datos de Bevilacqua (1988). Cotas de los morichales llaneros (p. 92 impresa).
 morichales_llanos_fernandez_2007,morichal_cojedes,Morichales antrópicos de Cojedes,CO,,,,,51,Datos de Delascio (1999). El moriche y el mango son plantados y no se toman.
 acuaticas_apure_rial_2007,hato_el_frio,Humedal del Hato El Frío,AP,punto:7.81305 -68.90111,,,,55-59,"Coordenada de los ejemplares MO «Caño Mucuritas, Hato El Frío» (GBIF); la obra ilustra ese caño (p. 102 impresa)."
+pantepui_huber_rull_2019,lema_ptari,Laderas de la Sierra de Lema (Cerro Venamo) al Ptari-tepui y Aparamán-tepui,BO,,,,,171,El tipo de vegetación abarca varios tepuyes y la obra no dice en cuál vio cada especie: sin polígono.
+pantepui_huber_rull_2019,gran_sabana_nublados,"Bosques nublados del norte de la Gran Sabana (Carrao-tepui, Chimantá y Auyán-tepui)",BO,,,,,171,El tipo de vegetación abarca varios tepuyes y la obra no dice en cuál vio cada especie: sin polígono.
+pantepui_huber_rull_2019,auyan_chimanta,Mesetas del Auyán-tepui y del Chimantá,BO,,,,,171,El tipo de vegetación abarca varios tepuyes y la obra no dice en cuál vio cada especie: sin polígono.
+pantepui_huber_rull_2019,jaua_sarisarinama,Macizo Jaua-Sarisariñama,BO,anp:Caura,4.44 4.92; -64.66 -64.25,1800,2250,"171, 177","Recorte leído en el SRTM, para no incluir otro cerro del mismo parque."
+pantepui_huber_rull_2019,maigualida,Sierra de Maigualida,AM BO,anp:Sierra Maigualida,,1800,,"173, 177",El monumento está en Amazonas y Bolívar y la obra no dice en qué estado vio cada especie: sin estado.
+pantepui_huber_rull_2019,yavi_yutaje,Laderas altas del Cerro Yaví y de la Serranía Yutajé,AM,,,,,173,El tipo de vegetación abarca varios tepuyes y la obra no dice en cuál vio cada especie: sin polígono.
+pantepui_huber_rull_2019,cuao,Macizo Cuao-Sipapo,AM,anp:Macizo Cuao-Sipapo y Cerro Moriche,,1300,2000,"173, 177, 181",
+pantepui_huber_rull_2019,autana,Cerro Autana,AM,anp:Cerro Autana,,,,181,
+pantepui_huber_rull_2019,paru,Macizo Parú-Euaja,AM,anp:Macizo Parú-Euaja,,1000,2000,"173, 177",
+pantepui_huber_rull_2019,duida_marahuaka,Macizo Duida-Marahuaka,AM,anp:Duida Marahuaca,3.25 3.80; -65.85 -65.30,1500,2200,173,"Recorte leído en el SRTM, para no incluir otro cerro del mismo parque."
+pantepui_huber_rull_2019,duida,Cerro Duida,AM,anp:Duida Marahuaca,3.25 3.70; -65.85 -65.52,1500,2400,"174, 177, 180","Recorte leído en el SRTM, para no incluir otro cerro del mismo parque."
+pantepui_huber_rull_2019,marahuaka,Cerro Marahuaka,AM,anp:Duida Marahuaca,3.55 3.90; -65.56 -65.30,2500,2750,"173, 177, 181","Recorte leído en el SRTM, para no incluir otro cerro del mismo parque."
+pantepui_huber_rull_2019,huachamacari,Cerro Huachamacari,AM,anp:Duida Marahuaca,3.80 3.90; -65.82 -65.72,1600,1800,174,"Recorte leído en el SRTM, para no incluir otro cerro del mismo parque. La obra da «aproximadamente 1.800 m»; la cumbre llega a 1.772 m en el SRTM: se toma desde 1.600 m."
+pantepui_huber_rull_2019,aracamuni,Cerro Aracamuni,AM,anp:Serranía La Neblina,1.26 1.72; -65.98 -65.70,1500,1500,173,"Recorte leído en el SRTM, para no incluir otro cerro del mismo parque."
+pantepui_huber_rull_2019,neblina,Sierra de la Neblina,AM,anp:Serranía La Neblina,0.60 1.14; -66.40 -65.40,1700,2200,"173, 179","Recorte leído en el SRTM, para no incluir otro cerro del mismo parque."
+pantepui_huber_rull_2019,neblina_avispa_aracamuni,"Cerros de la Neblina, Avispa y Aracamuni",AM,anp:Serranía La Neblina,,1600,2500,174,
+pantepui_huber_rull_2019,auyan,Auyán-tepui,BO,anp:Canaima,5.70 6.06; -62.72 -62.36,1600,2400,"173, 175","Recorte leído en el SRTM, para no incluir otro cerro del mismo parque."
+pantepui_huber_rull_2019,chimanta,Macizo del Chimantá,BO,anp:Canaima,5.10 5.52; -62.36 -61.92,1600,2600,"174, 175, 177, 180","Recorte leído en el SRTM, para no incluir otro cerro del mismo parque."
+pantepui_huber_rull_2019,jaua,Cerro Jaua,BO,anp:Caura,4.60 4.92; -64.66 -64.42,1800,2400,174,"Recorte leído en el SRTM, para no incluir otro cerro del mismo parque."
+pantepui_huber_rull_2019,guanay,Cerro Guanay,AM BO,anp:Cerro Guanay,,1600,2500,174,Cerro en el límite de Amazonas y Bolívar: sin estado.
+pantepui_huber_rull_2019,yutaje,Serranía Yutajé-Coro Coro,AM,anp:Serranía Yutajé / Corocoro,,1850,2400,"174, 177",
+pantepui_huber_rull_2019,yavi,Cerro Yaví,AM,anp:Cerro Yavi,,2000,2400,177,"La obra da «aproximadamente 2.400 m», la meseta de la cumbre, que en el SRTM llega a 2.267 m: se toma desde 2.000 m."
+pantepui_huber_rull_2019,gran_sabana,Gran Sabana,BO,,,,,175,
+pantepui_huber_rull_2019,pastizales_altotepuyanos,"Pastizales altotepuyanos (Auyán-tepui, Chimantá, Maigualida y Marahuaka)",AM BO,,,,,175,El tipo de vegetación abarca varios tepuyes y la obra no dice en cuál vio cada especie: sin polígono.
+pantepui_huber_rull_2019,tepuyes_orientales,"Cadena de tepuyes orientales, del Ilú al Roraima",BO,anp:Cadena de Tepuyes Orientales,,2400,2750,175,
+pantepui_huber_rull_2019,lema_testigos_ptari,"Sierra de Lema, Los Testigos y grupo del Ptari-tepui",BO,,,,,175,El tipo de vegetación abarca varios tepuyes y la obra no dice en cuál vio cada especie: sin polígono.
+pantepui_huber_rull_2019,guaiquinima,Cerro Guaiquinima,BO,anp:Cerro Guaiquinima,,1200,1600,177,
+pantepui_huber_rull_2019,roraima,Cumbre del Roraima-tepui,BO,,,,,181,El capítulo no dice si las parcelas de Safont et al. (2016) están en el lado venezolano: sin estado ni polígono.

@@ -346,3 +346,7 @@ pico_guacamaya_cardozo_2012,Cavensdishia bracteata,Ericaceae,transcripción,Cave
 pico_guacamaya_cardozo_2012,Psitacanthus lasserianus,Loranthaceae,transcripción,Psittacanthus lasserianus,Loranthaceae,1,asumida,,
 pico_guacamaya_cardozo_2012,Schoenobiblos daphnoides,Thymeleaceae,transcripción,,"Schoenobiblus daphnoides (Thymelaeaceae, 1)",,familia_distinta,rechazar,"La grafía corresponde a Schoenobiblus daphnoides Mart. & Zucc., pero no se une porque la determinación es dudosa: Meier (2004, p. 458) dice que las muestras de VEN con ese nombre suelen ser S. crassisepala o S. suffruticosa (descritas en 1987), y los ejemplares del PN Henri Pittier en GBIF son de esas dos. La obra no da ejemplar ni permite saber cuál es. Verificado a petición del autor, 2026-12-15."
 bosques_llanos_aymard_2007,Jaracanda obtusifolia,Bignoniaceae,transcripción,Jacaranda obtusifolia,Bignoniaceae,2,asumida,,
+pantepui_huber_rull_2019,Befaria sprucei,Ericaceae,transcripción,Bejaria sprucei,Ericaceae,1,asumida,,
+pantepui_huber_rull_2019,Tyleria breweri,Ochnaceae,transcripción,Tyleria breweriana,,,sin_candidato,aceptar,"Misma grafía y mismo lugar (Cerro Jaua) que en Huber (1995), ya unida. Verificado a petición del autor, 2026-12-15."
+pantepui_huber_rull_2019,Lindmannia subsimplex,Bromeliaceae,transcripción,Lindmania subsimplex,Bromeliaceae,1,asumida,,
+pantepui_huber_rull_2019,Kundhardtia rhodantha,Rapateaceae,transcripción,Kunhardtia rhodantha,Rapateaceae,1,asumida,,

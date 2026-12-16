@@ -639,7 +639,7 @@ export async function analyzeSelection(sel, { onProgress = () => {} } = {}) {
     const zMax = meta.alt_max != null && meta.alt_max !== "" && !isNaN(meta.alt_max) ? Number(meta.alt_max) : null;
     // La franja [c[2], c[3]) toca el rango si empieza por debajo del techo (una obra con techo en 1.000 m no
     // incluye la franja 1.000–1.200 m); con una sola cota (mín. = máx.) cuenta la franja que la contiene.
-    const enRango = (ci) => { const c = C.celdas[ci]; return (zMin === null || c[3] > zMin) && (zMax === null || c[2] < zMax || (zMin === zMax && c[2] === zMax)); };
+    let enRango = (ci) => { const c = C.celdas[ci]; return (zMin === null || c[3] > zMin) && (zMax === null || c[2] < zMax || (zMin === zMax && c[2] === zMax)); };
     if (Z.puntos) {   // localidad puntual: dentro si su celda está y, en celda parcial, si el punto cae en el territorio
       // El punto ya sitúa la obra: no se descarta porque la franja de su celda no toque la cota que da la obra
       // (coordenada aproximada o relieve que la capa de franjas no recoge, p. ej. el Pico Guacamaya). Solo si
@@ -656,6 +656,13 @@ export async function analyzeSelection(sel, { onProgress = () => {} } = {}) {
       });
       if (hit) { spatialHit.add(key); fullCover.add(key); }
       return;
+    }
+    // Cumbre pequeña que la capa de franjas no recoge (p. ej. Aracamuni, Huachamacari): si todas las franjas del
+    // lugar quedan por debajo de la cota de la obra, vale la más alta que haya dentro de su polígono.
+    if (lugar && zMin !== null && Z.celdas.length && Z.celdas.every(([ci]) => C.celdas[ci][3] <= zMin)) {
+      if (altR && ((zMax ?? Infinity) < altR[0] || zMin > altR[1])) return;
+      const techo = Math.max(...Z.celdas.map(([ci]) => C.celdas[ci][2]));
+      enRango = (ci) => C.celdas[ci][2] === techo;
     }
     zoneArea.set(key, (zoneArea.get(key) || 0) + Z.celdas.reduce((x, [ci, a]) => x + (enRango(ci) ? a : 0), 0));
     for (const [ci, a] of Z.celdas) {

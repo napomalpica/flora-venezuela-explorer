@@ -351,6 +351,11 @@ OBRAS = {
         "especies": 0, "fuente_total": "la obra no declara un total: describe la vegetación lugar por lugar",
         "diferencia": "No es una lista de flora: solo las especies que el capítulo sitúa en cada lugar.",
     },
+    "pantepui_huber_rull_2019": {
+        "cita": "Huber & Rull 2019, cap. 7",
+        "especies": 0, "fuente_total": "la obra no declara un total: describe 40 tipos de vegetación",
+        "diferencia": "No es una lista de flora: solo las especies que el capítulo sitúa en cada tepuy o lugar.",
+    },
     "bosques_llanos_aymard_2007": {
         "cita": "Aymard & González 2007",
         "especies": 0, "fuente_total": "la obra no declara un total: describe la vegetación lugar por lugar",
