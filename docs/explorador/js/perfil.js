@@ -16,6 +16,13 @@ const pc = (p) => (p >= 0.5 ? `${fmt(Math.round(p))} %` : "menos del 1 %");
 const lista = (arr, conj = "y") => (arr.length < 2 ? arr.join("") : `${arr.slice(0, -1).join(", ")} ${conj} ${arr[arr.length - 1]}`);
 const minus = (s) => s.charAt(0).toLowerCase() + s.slice(1);
 
+/** Extremos de la altitud de un área, en metros (analisis.js → altitudReal). Una cumbre medida se da con su
+ *  cifra exacta; la cota del radar, redondeada a la decena. */
+export function altitudExtremos(a) {
+  const dec = (v) => Math.round(v / 10) * 10;
+  return { lo: fmt(a.exacta ? dec(a.lo) : a.lo), hi: fmt(a.exacta && !a.cumbre ? dec(a.hi) : a.hi) };
+}
+
 /** Altitud por debajo de la cual queda la mitad de la superficie (límite superior de la franja). */
 function mediana(bandas) {
   let acc = 0;
@@ -24,7 +31,7 @@ function mediana(bandas) {
 }
 
 /**
- * @param perfil   {areaM2, alt, regiones, ups, formaciones, bandas, outsideM2}
+ * @param perfil   {areaM2, alt (franjas), altitud (real), regiones, ups, formaciones, bandas, outsideM2}
  * @param nombre   nombre del área
  * @param ecoInfo  (nombre de formación) → entrada de ecosistemas_flora.json o null
  * @param especies especies del área con las fuentes marcadas (objetos de DB)
@@ -52,10 +59,11 @@ export function perfilHTML(perfil, { nombre, ecoInfo, especies = null, formacion
   }
   p1 += ".";
   if (ups.length) p1 += ` ${ups.length === 1 ? "Unidad de paisaje" : "Unidades de paisaje"}: ${lista(ups.map((u) => `${esc(limpio(u.name))} (${pc(u.pct)})`))} <span class="muted">${esc(paisaje)}</span>.`;
-  if (perfil.alt) {
-    const med = mediana(perfil.bandas);
-    const hi = perfil.alt[1] >= 5000 ? "más de 4.600" : fmt(perfil.alt[1]);
-    p1 += ` La altitud va de ${fmt(perfil.alt[0])} a ${hi} m${med != null && med < perfil.alt[1] ? `; la mitad del territorio está por debajo de ${fmt(med)} m` : ""} <span class="muted">(${esc(CITAS.dem)})</span>.`;
+  if (perfil.altitud) {
+    const a = perfil.altitud, { lo, hi } = altitudExtremos(a);
+    const med = a.med != null ? Math.round(a.med / 10) * 10 : mediana(perfil.bandas);
+    const cumbre = a.cumbre ? ` (${esc(a.cumbre.nombre)}; <span title="${esc(a.cumbre.referencia)}">${esc(a.cumbre.cita)}</span>)` : "";
+    p1 += ` La altitud va de ${lo} a ${a.exacta && !a.cumbre ? "unos " : ""}${hi} m${cumbre}${med != null && med > a.lo && med < a.hi ? `; la mitad del territorio está por debajo de ${fmt(med)} m` : ""} <span class="muted">(${esc(CITAS.dem)})</span>.`;
   }
   P.push(p1);
 

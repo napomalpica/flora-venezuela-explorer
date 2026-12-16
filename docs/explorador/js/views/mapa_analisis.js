@@ -7,6 +7,7 @@ import { STATES, CONS, CITAS, AREA_SUMMARY, COUNTED_KEYS, refFull, refName, refC
 import { DB } from "../store.js";
 import { analyzeSelection, selectionSummary, territoryCatalog, municipioNombre, getCeldas, TERRITORY_TYPES, citaPagina, readUploadedFile, normalizeUpload, FULL_COVER_PCT, ALT_BAND_M, BORDE_FORMACION_PCT } from "../analisis.js";
 import { evidenceDef, presenceClass } from "../evidence.js";
+import { altitudExtremos } from "../perfil.js";
 import { $, $$, esc, fmt, widget, toast, downloadCSV, slug, ICONS, articuloPlural } from "../ui.js";
 
 export function createAnalyzer(ctx) {
@@ -282,22 +283,23 @@ export function createAnalyzer(ctx) {
   // Paso 2: recortes opcionales, adaptados a la zona elegida
   function refineHTML(z, sum) {
     const [d0, d1] = sum.alt || [0, 5000];
-    const top = d1 >= 5000, maxV = top ? 4800 : d1;   // 4.800 = «4.600 o más»
+    const top = d1 >= 5000, maxV = top ? 4800 : d1;   // 4.800 = última franja: hasta la cumbre de la zona
+    const real = altitudExtremos(sum.altitud);
     const lo = z.alt?.[0] ?? d0, hi = z.alt ? (z.alt[1] == null ? maxV : z.alt[1]) : maxV;
-    const lab = (v) => (top && v >= 4800 ? "4.600 m o más" : `${fmt(v)} m`);
+    const lab = (v) => (top && v >= 4800 ? `${real.hi} m` : `${fmt(v)} m`);
     const sel = z.formaciones ? new Set(z.formaciones) : null;
     const forms = sum.formaciones;
     return `<section class="ana-step">
       <h4><span class="step-n">2</span> Afinar <span class="muted small">(opcional)</span></h4>
-      <p class="small">Zona elegida: <b>${fmt(Math.round(sum.areaM2 / 1e6))} km²</b>, de ${fmt(d0)} a ${top ? "más de 4.600" : fmt(d1)} m de altitud.</p>
-      <div class="alt-range" data-min="${d0}" data-max="${maxV}">
+      <p class="small">Zona elegida: <b>${fmt(Math.round(sum.areaM2 / 1e6))} km²</b>, de ${real.lo} a ${real.hi} m de altitud.</p>
+      <div class="alt-range" data-min="${d0}" data-max="${maxV}" data-cumbre="${real.hi}">
         <p class="alt-range-val"><b>Altitud:</b> <span id="alt-txt">${lo <= d0 && hi >= maxV ? "toda la zona" : `de ${lab(lo)} a ${lab(hi)}`}</span></p>
         <div class="dual">
           <div class="dual-track"><div class="dual-fill" style="left:${((lo - d0) / (maxV - d0 || 1)) * 100}%;right:${100 - ((hi - d0) / (maxV - d0 || 1)) * 100}%"></div></div>
           <input type="range" id="alt-lo" min="${d0}" max="${maxV}" step="${ALT_BAND_M}" value="${lo}" aria-label="Altitud mínima"/>
           <input type="range" id="alt-hi" min="${d0}" max="${maxV}" step="${ALT_BAND_M}" value="${hi}" aria-label="Altitud máxima"/>
         </div>
-        <div class="dual-ends"><span>${fmt(d0)} m</span><span>${top ? "4.600+ m" : `${fmt(d1)} m`}</span></div>
+        <div class="dual-ends"><span>${fmt(d0)} m</span><span>${top ? real.hi : fmt(d1)} m</span></div>
       </div>
       ${forms.length > 1 ? `<div class="form-pick">
         <p class="small"><b>Formaciones vegetales</b> de la zona <span class="muted">(desmarca las que no quieras incluir)</span> · <button type="button" class="link" data-fv="all">todas</button> · <button type="button" class="link" data-fv="none">ninguna</button></p>
@@ -351,7 +353,7 @@ export function createAnalyzer(ctx) {
     const ar = $(".alt-range", menu);
     if (ar) {
       const d0 = Number(ar.dataset.min), maxV = Number(ar.dataset.max), lo = $("#alt-lo", menu), hi = $("#alt-hi", menu);
-      const lab = (v) => (maxV === 4800 && v >= 4800 ? "4.600 m o más" : `${fmt(v)} m`);
+      const lab = (v) => (maxV === 4800 && v >= 4800 ? `${ar.dataset.cumbre} m` : `${fmt(v)} m`);
       const upd = (e) => {
         let a = Number(lo.value), b = Number(hi.value);
         if (a >= b) { if (e?.target === lo) a = b - ALT_BAND_M; else b = a + ALT_BAND_M; lo.value = a; hi.value = b; }
@@ -386,7 +388,7 @@ export function createAnalyzer(ctx) {
   function reportWidgets() {
     const rep = S.area.report;
     const ha = rep.areaM2 / 1e4, km2 = rep.areaM2 / 1e6;
-    const altTxt = `${fmt(rep.demMin)}–${rep.demMax >= 4600 ? "4.600+" : fmt(rep.demMax)} m`;
+    const altTxt = `${altitudExtremos(rep.altitud).lo}–${altitudExtremos(rep.altitud).hi} m`;
     const ecoCat = new Map((S.ecoFlora?.ecosistemas || []).map((e) => [e.name, e]));
     for (const [alias, canon] of Object.entries(S.ecoFlora?.meta.alias || {})) if (ecoCat.has(canon)) ecoCat.set(alias, ecoCat.get(canon));
     let html = zoneWidget();
@@ -424,7 +426,7 @@ export function createAnalyzer(ctx) {
     const c = rep.crop;
     if (!c) return "";
     const C = [];
-    if (c.lo != null || c.hi != null) C.push(`altitud de ${fmt(c.lo ?? 0)} a ${c.hi == null || !isFinite(c.hi) ? "más de 4.600" : fmt(c.hi)} m`);
+    if (c.lo != null || c.hi != null) C.push(`altitud de ${fmt(c.lo ?? 0)} a ${c.hi == null || !isFinite(c.hi) ? altitudExtremos(rep.altitud).hi : fmt(c.hi)} m`);
     if (c.formaciones) {
       const dentro = S.area.report.ecos.list.map((e) => e.name), fuera = S.area.formFuera || [];
       C.push(fuera.length && fuera.length <= dentro.length
@@ -506,7 +508,7 @@ export function createAnalyzer(ctx) {
     const cite = (w) => esc(w.meta.cita_corta);
     const stName = (s) => esc(STATES[s] || s);
     const full = rep.fullStates.map(stName);
-    const altTxt = `entre ${fmt(rep.demMin)} y ${rep.demMax >= 4600 ? "más de 4.600" : fmt(rep.demMax)} m`;
+    const altTxt = `entre ${altitudExtremos(rep.altitud).lo} y ${altitudExtremos(rep.altitud).hi} m`;
     const stL = rep.states.map((s) => `${stName(s.s)} (${fmt(Math.round(s.pct))} %)`);
     const statesTxt = stL.length > 1 ? `${stL.slice(0, -1).join(", ")} y ${stL[stL.length - 1]}` : stL[0] || "";
     const sup = (m2) => m2 >= 1e6 ? `${fmt(Math.round(m2 / 1e6))} km²` : `${fmt(Math.round(m2 / 1e4))} ha`;

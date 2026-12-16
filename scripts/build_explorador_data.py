@@ -53,10 +53,9 @@ Salidas
    (data-wcvp/wcvp*.zip), unido por powo_id: autores, lugar y año de publicación,
    forma de vida, clima, área geográfica, y áreas TDWG nivel 3 nativas/introducidas.
 
-5. altitud_up.geojson
-   Bandas altitudinales de 200 m (DEM, Geoportal de Provita) cruzadas con estados y
-   unidades de paisaje; base del analizador de áreas (misma convención de bandas que
-   el portal original).
+5. paisajes.geojson
+   Unidades de paisaje (Huber & Oliveira-Miranda 2010) con su región, para dibujarlas y elegirlas.
+   Las franjas de 200 m del analizador (celdas.json) salen del SRTM: scripts/franjas_srtm.py.
 
 7. conservacion.json
    Historia y fuentes de la categoría de amenaza por especie, cada fuente por separado:
@@ -932,10 +931,13 @@ def short_up(s: str) -> str:
     return re.sub(r"^(Subregi[oó]n|Regi[oó]n)\s+[A-Z](\.\d+)*\.?\s*", "", str(s or "")).strip()
 
 
-def altitude_bands():
-    """Bandas de Altura_UP_estados.geojson como [(propiedades, geometría a resolución completa)].
+def altitude_bands(capa=None):
+    """Franjas de 200 m del SRTM por estado y unidad de paisaje (scripts/franjas_srtm.py; decisión del autor,
+    2026-12-16) como [(propiedades, geometría a resolución completa)].
     Propiedades: s (sigla), a0/a1 (m), u (unidad de paisaje), r (región)."""
-    gj = load_json(ALTURA_UP)
+    import franjas_srtm
+    # con capa=ALTURA_UP, las franjas de la capa nacional (solo para los límites de las unidades de paisaje)
+    gj = load_json(capa or franjas_srtm.asegurar())
     has_zero = any((f["properties"].get("DN") == 0) for f in gj["features"])
     out = []
     for ft in gj["features"]:
@@ -979,22 +981,28 @@ def build_paisajes(bandas):
 
 
 def build_altitude_layer():
-    log("5) Capa de bandas altitudinales por estado y unidad de paisaje...")
-    feats = []
-    bandas = list(altitude_bands())
-    build_paisajes(bandas)
-    for props, g in bandas:
-        g = g.simplify(ALT_SIMPLIFY_TOL, preserve_topology=True)
-        if g.is_empty:
-            continue
-        feats.append({"type": "Feature", "properties": props, "geometry": round_coords(mapping(g))})
-    dump_json({"type": "FeatureCollection", "features": feats}, OUT / "altitud_up.geojson")
+    log("5) Unidades de paisaje (límites de la capa nacional)...")
+    build_paisajes(altitude_bands(ALTURA_UP))
 
 
 # ---------------------------------------------------------------------------
 # 5-bis. Celdas de análisis: estado × unidad de paisaje × banda de 200 m × formación
 # ---------------------------------------------------------------------------
-CELL_SIMPLIFY_TOL = 0.003   # grados (~330 m), solo para dibujar y cruzar polígonos dibujados
+CELL_SIMPLIFY_TOL = 0.004   # grados (~440 m), solo para dibujar y cruzar polígonos dibujados
+CELL_MANCHA_MIN = 0.2       # km²: en celdas_geo.json se quitan manchas y huecos menores (nunca la mancha mayor)
+
+
+def _geometria_ligera(g):
+    """Celda para celdas_geo.json: sin manchas ni huecos diminutos y simplificada. Las superficies que
+    muestra la web salen de celdas.json, calculadas con la geometría completa."""
+    from shapely.geometry import MultiPolygon, Polygon
+    km2 = lambda p: p.area * 111.32 * 110.57 * 0.99   # aproximada: solo decide qué mancha es diminuta
+    ps = [p for p in getattr(g, "geoms", [g]) if p.geom_type == "Polygon"]
+    if not ps:
+        return g
+    mayor = max(ps, key=lambda p: p.area)
+    return MultiPolygon([Polygon(p.exterior, [h for h in p.interiors if km2(Polygon(h)) >= CELL_MANCHA_MIN])
+                         for p in ps if p is mayor or km2(p) >= CELL_MANCHA_MIN]).simplify(CELL_SIMPLIFY_TOL, preserve_topology=True)
 
 
 def build_celdas(points):
@@ -1104,11 +1112,11 @@ def build_celdas(points):
     dump_json({
         "meta": {"generado": time.strftime("%Y-%m-%d %H:%M"), "n_puntos_gps": len(points),
                  "campos_celda": ["estado", "unidad_paisaje", "alt_min", "alt_max", "formacion (índice; -1 = sin formación)", "superficie_m2"],
-                 "fuentes": "Altura_UP_estados.geojson × Altura_ecosistemas_estados_web.geojson (Geoportal de Provita; Huber & Oliveira-Miranda 2010)"},
+                 "fuentes": "Franjas de 200 m del SRTM de 1″ (USGS 2014; scripts/franjas_srtm.py) × unidades de paisaje y formaciones vegetales (Huber & Oliveira-Miranda 2010)"},
         "formaciones": names, "celdas": cells, "anp": capas["anp"], "cuencas": capas["cuencas"], "municipio": capas["municipio"],
         "zonas": zonas, "zonas_ids": zonas_ids(), "gps_celda": pcell,
     }, OUT / "celdas.json")
-    feats = [{"type": "Feature", "properties": {"c": i}, "geometry": round_coords(mapping(g.simplify(CELL_SIMPLIFY_TOL, preserve_topology=True)), nd=3)}
+    feats = [{"type": "Feature", "properties": {"c": i}, "geometry": round_coords(mapping(_geometria_ligera(g)), nd=3)}
              for i, g in enumerate(geoms)]
     dump_json({"type": "FeatureCollection", "features": feats}, OUT / "celdas_geo.json")
 
@@ -1319,6 +1327,8 @@ def main():
         build_altitude_layer()
     if "celdas" in pasos:
         build_celdas(points)
+        import altitud_zonas         # mínimo, mediana y máximo reales de cada zona (SRTM y cumbres medidas)
+        altitud_zonas.generar(log)
     if "obras" in pasos:
         build_obras(states_full)
         import altitud_formaciones   # rangos de altitud de las formaciones según la bibliografía

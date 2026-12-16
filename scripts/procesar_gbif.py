@@ -37,6 +37,7 @@ import coordenadas_relleno   # centro del país o de un estado: no es un lugar d
 from territorio import TECHO_ALTITUD_M   # techo único de altitud de Venezuela
 import leer_gbif             # lectura única de GBIF (TSV sin comillas)
 import calidad_gbif          # regla única de calidad de GBIF: conflicto de estado, cultivo, incertidumbre, altitud
+import franjas_srtm
 
 try:
     csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
@@ -123,7 +124,9 @@ def contar_decimales(raw_str):
 
 
 class IndiceEspacialDEM:
-    """Índice espacial rápido en cuadrícula sobre `altura_estados.geojson`."""
+    """Estado y franja de 200 m de una coordenada. El estado sale de `altura_estados.geojson` (índice en
+    cuadrícula); la franja, del píxel del SRTM (franjas_srtm.franja_punto; decisión del autor, 2026-12-16),
+    y solo si el SRTM no tiene dato, de esa capa."""
 
     def __init__(self, ruta_geojson):
         t0 = time.time()
@@ -217,6 +220,9 @@ class IndiceEspacialDEM:
                         en_hueco = True
                         break
                 if not en_hueco:
+                    fr = franjas_srtm.franja_punto(lon, lat)
+                    if fr:
+                        amin, amax = fr[0], 5000 if fr[0] >= franjas_srtm.TECHO_M else fr[1]
                     return (sig, amin, amax)
         return None
 

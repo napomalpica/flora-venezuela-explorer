@@ -33,7 +33,7 @@ export const FULL_COVER_PCT = 98;
 // 2026-12-02). Si el usuario fija la altitud en «Afinar», manda la suya.
 export const BORDE_FORMACION_PCT = 2;
 export const BUFFER_KM = 1;
-// Ancho de las bandas altitudinales de data/altitud_up.geojson (propiedades a0/a1).
+// Ancho de las bandas altitudinales de data/celdas.json (alt_min/alt_max).
 export const ALT_BAND_M = 200;
 
 const T = () => window.turf;
@@ -198,20 +198,10 @@ export function normalizeUpload(gj) {
 
 // ---------------------------------------------------------------------------
 // Capas de referencia (perezosas)
-let altCache = null;
-export async function getAltitudeLayer() {
-  if (altCache) return altCache;
-  await loadVendor("turf");
-  const gj = await loadJSON("altitud", "data/altitud_up.geojson");
-  const stateArea = new Map();
-  for (const f of gj.features) {
-    f._bbox = T().bbox(f);
-    f._area = safe(() => T().area(f), 0);
-    stateArea.set(f.properties.s, (stateArea.get(f.properties.s) || 0) + f._area);
-  }
-  const ups = [...new Set(gj.features.map((f) => f.properties.u).filter(Boolean))].sort((a, b) => a.localeCompare(b, "es"));
-  altCache = { gj, stateArea, ups };
-  return altCache;
+let paisajesCache = null;
+async function getPaisajes() {   // unidades de paisaje: un polígono por unidad, con su región
+  if (!paisajesCache) paisajesCache = (await loadJSON("layer_paisajes", "data/paisajes.geojson")).features;
+  return paisajesCache;
 }
 
 let zonesCache = null;
@@ -364,9 +354,8 @@ async function collectCells(items, onProgress = () => {}) {
       if (f) display.push(f);
     } else if (it.tipo === "up") {
       (byUp.get(it.id) || []).forEach(addWhole);
-      const alt = await getAltitudeLayer();
-      const m = toMultiPolygon(alt.gj.features.filter((f) => f.properties.u === it.id));
-      if (m) display.push(m);
+      const f = (await getPaisajes()).find((x) => x.properties.unidad === it.id);
+      if (f) display.push(f);
     } else if (it.tipo === "formacion") {
       (byForm.get(Number(it.id)) || []).forEach(addWhole);
       const gj = await layerGeo("formacion");
@@ -429,6 +418,27 @@ async function collectCells(items, onProgress = () => {}) {
   return { cells, partialGeoms, display, perimKm, outsideM2 };
 }
 
+/** Altitud real de los territorios elegidos (altitud_zonas.json: SRTM píxel a píxel y cumbres medidas,
+ *  scripts/altitud_zonas.py). Las franjas de 200 m de las celdas reparten superficies y deciden qué especies
+ *  son compatibles; lo que la web DICE de la altitud de una zona sale de aquí.
+ *   franjas   [mín, máx] de las celdas del área (máx = 5.000 en la última franja, sin techo)
+ *   recortada el área no es la zona entera: el rango se acota a sus franjas y no hay mediana
+ *  Un polígono dibujado no está precalculado: se devuelve el rango de sus franjas (exacta = false). */
+async function altitudReal(items, franjas, recortada = false) {
+  if (!franjas) return null;
+  const { C } = await getCeldas();
+  const Z = await loadJSON("altitud_zonas", "data/altitud_zonas.json").catch(() => null);
+  const rs = items.map((it) => Z?.[it.tipo]?.[it.tipo === "formacion" ? C.formaciones[Number(it.id)] : String(it.id)]);
+  if (!rs.length || rs.some((r) => !r)) return { lo: franjas[0], hi: franjas[1], exacta: false };
+  const alto = rs.reduce((x, r) => (r[2] > x[2] ? r : x));
+  let lo = Math.min(...rs.map((r) => r[0])), hi = alto[2], cumbre = alto[3] == null ? null : Z.meta.cumbres[alto[3]];
+  if (recortada) {
+    lo = Math.max(lo, franjas[0]);
+    if (franjas[1] < 5000 && franjas[1] < hi) { hi = franjas[1]; cumbre = null; }
+  }
+  return { lo, hi, cumbre, med: rs.length === 1 && !recortada ? rs[0][1] : null, exacta: true };
+}
+
 /** Resumen rápido de una selección, sin analizar: superficie, rango de altitud y
  *  formaciones vegetales presentes (para el paso «Afinar» del menú). */
 export async function selectionSummary(items) {
@@ -443,6 +453,7 @@ export async function selectionSummary(items) {
   }
   return {
     areaM2: a, outsideM2, alt: isFinite(lo) ? [lo, hi] : null,
+    altitud: await altitudReal(items, isFinite(lo) ? [lo, hi] : null),
     formaciones: [...fo].map(([e, m2]) => ({ idx: e, name: e >= 0 ? C.formaciones[e] : "Sin formación asignada", areaM2: m2, pct: a ? (m2 / a) * 100 : 0 })).sort((x, y) => y.areaM2 - x.areaM2),
   };
 }
@@ -453,7 +464,7 @@ export async function selectionSummary(items) {
  *  informe de las zonas analizadas (rep.perfil). Mismo cálculo en ambos: R11 lo comprueba. */
 async function perfilDeCeldas(cells, C) {
   const upRegion = new Map();
-  (await getAltitudeLayer()).gj.features.forEach((f) => upRegion.set(f.properties.u, f.properties.r));
+  (await getPaisajes()).forEach((f) => upRegion.set(f.properties.unidad, f.properties.region));
   const up = new Map(), reg = new Map(), fo = new Map(), ban = new Map();
   let a = 0, lo = Infinity, hi = -Infinity;
   for (const [i, c] of cells) {
@@ -482,7 +493,8 @@ async function perfilDeCeldas(cells, C) {
 export async function perfilTerritorio(items) {
   const { C } = await getCeldas();
   const { cells, outsideM2 } = await collectCells(items);
-  return { ...(await perfilDeCeldas(cells, C)), outsideM2 };
+  const p = await perfilDeCeldas(cells, C);
+  return { ...p, altitud: await altitudReal(items, p.alt), outsideM2 };
 }
 
 /** «Huber (1988, p. 45)», «Oliveira-Miranda et al. (2010, pp. 131–132)»: cita con su página. */
@@ -572,7 +584,7 @@ export async function analyzeSelection(sel, { onProgress = () => {} } = {}) {
   }
   if (!isFinite(demMin)) { demMin = 0; demMax = 5000; }
   const pct = (a) => (areaM2 ? Math.min(100, (a / areaM2) * 100) : 0);
-  const upRegion = new Map(); (await getAltitudeLayer()).gj.features.forEach((f) => upRegion.set(f.properties.u, f.properties.r));
+  const upRegion = new Map(); (await getPaisajes()).forEach((f) => upRegion.set(f.properties.unidad, f.properties.region));
   const states = [...stA].map(([s, a]) => ({ s, areaM2: a, pct: pct(a), cov: Math.min(100, (a / stateArea.get(s)) * 100) })).sort((a, b) => b.areaM2 - a.areaM2);
   // Un recorte nunca da un estado «completo»: el estado ya no está entero en el análisis.
   const fullStates = cropped ? [] : states.filter((s) => s.cov >= FULL_COVER_PCT).map((s) => s.s);
@@ -589,11 +601,13 @@ export async function analyzeSelection(sel, { onProgress = () => {} } = {}) {
   let localities = 0;
   // Puntos fuera de toda celda (mar, frontera): solo cuentan si caen dentro de un
   // territorio parcial (área protegida, cuenca, polígono) y no hay recorte, como antes.
-  const outside = !anyCrop ? partialGeoms : [];
+  // Lo mismo vale para un punto cuya celda solo toca el territorio en una mancha que el dibujo ligero de las
+  // celdas no conserva (celdas_geo.json): cuenta si cae dentro y su celda pasa los recortes.
+  const enParcial = (lon, lat) => partialGeoms.some((x) => lon >= x.bb[0] && lon <= x.bb[2] && lat >= x.bb[1] && lat <= x.bb[3] && inside(x.parts, lon, lat));
   for (let n = 0; n < g.points.length; n++) {
     const ci = C.gps_celda[n];
     const [sp, lat, lon, src, cnt] = g.points[n];
-    const c = ci >= 0 ? cells.get(ci) : outside.some((x) => lon >= x.bb[0] && lon <= x.bb[2] && lat >= x.bb[1] && lat <= x.bb[3] && inside(x.parts, lon, lat)) ? { whole: true } : null;
+    const c = (ci >= 0 && cells.get(ci)) || ((ci >= 0 ? keep(ci) : !anyCrop) && enParcial(lon, lat) ? { whole: true } : null);
     if (!c) continue;
     if (!c.whole || c.aprox) {
       const key = `${lat}|${lon}|${c.parts.join(",")}`;
@@ -677,7 +691,8 @@ export async function analyzeSelection(sel, { onProgress = () => {} } = {}) {
     }
   });
   for (const [oid, a] of hitArea) if (zoneArea.get(oid) > 0 && a / zoneArea.get(oid) >= FULL_COVER_PCT / 100) fullCover.add(oid);
-  const works = applicableWorks({ obras, ev, withGeom, spatialHit, fullCover, stSet: new Set(states.map((s) => s.s)), fullSet: new Set(fullStates), demMin, demMax });
+  const altitud = await altitudReal(sel.items, [demMin, demMax], cropped);
+  const works = applicableWorks({ obras, ev, withGeom, spatialHit, fullCover, stSet: new Set(states.map((s) => s.s)), fullSet: new Set(fullStates), demMin, demMax, altitud });
 
   // 6. Geometría para el mapa: territorios elegidos (y, con recorte, celdas que quedan)
   let feature = toMultiPolygon(display);
@@ -693,8 +708,8 @@ export async function analyzeSelection(sel, { onProgress = () => {} } = {}) {
     feature = toMultiPolygon(kept) || feature;
   }
   const bbox = t.bbox(feature);
-  const perfil = { ...(await perfilDeCeldas(cells, C)), outsideM2: anyCrop ? 0 : outsideM2 };
-  return { sel, feature, bbox, perfil, areaM2, outsideM2: anyCrop ? 0 : outsideM2, perimKm, demMin, demMax, states, ups, ecos, fullStates, gps, gpsLocalities: localities, hitFeatures, works, crop, overlap, nCells: cells.size };
+  const perfil = { ...(await perfilDeCeldas(cells, C)), altitud, outsideM2: anyCrop ? 0 : outsideM2 };
+  return { sel, feature, bbox, perfil, areaM2, outsideM2: anyCrop ? 0 : outsideM2, perimKm, demMin, demMax, altitud, states, ups, ecos, fullStates, gps, gpsLocalities: localities, hitFeatures, works, crop, overlap, nCells: cells.size };
 }
 
 // Obras de varios estados que NO desglosan por especie (todas sus especies llevan los mismos
@@ -762,8 +777,8 @@ function obraConLugares(oid, meta, { ev, spatialHit, fullCover, stSet, fullSet, 
     fullyCovered: dentro.length === Object.keys(meta.lugares).length && Object.entries(meta.lugares).every(([k, L]) => !L.poligono || fullCover.has(claveLugar(oid, k))) };
 }
 
-function applicableWorks({ obras, ev, withGeom, spatialHit, fullCover, stSet, fullSet = new Set(), demMin, demMax }) {
-  const fmtAlt = (v) => (v >= 4600 ? "4.600+" : v.toLocaleString("es-VE"));
+function applicableWorks({ obras, ev, withGeom, spatialHit, fullCover, stSet, fullSet = new Set(), demMin, demMax, altitud }) {
+  const fmtAlt = (v) => v.toLocaleString("es-VE");
   const works = [];
   for (const [oid, meta] of obras) {
     if (meta.lugares) {
@@ -790,7 +805,7 @@ function applicableWorks({ obras, ev, withGeom, spatialHit, fullCover, stSet, fu
           ? `Revisión taxonómica de alcance nacional que cita especímenes en ${shared.join(", ")}. Desactivada por defecto para no inflar el listado local.`
           : partialGeom
             ? `La obra declara ${shared.join(", ")}, pero su polígono en zonas_regionales.geojson no cubre ese estado; se aplica el criterio por estado y altitud (estado + altitud compatible, ${fmtAlt(demMin)}–${fmtAlt(demMax)} m).`
-            : `Obra sin polígono delimitado que cubre ${shared.join(", ")} en un rango altitudinal compatible con el área (${fmtAlt(demMin)}–${fmtAlt(demMax)} m).`;
+            : `Obra sin polígono delimitado que cubre ${shared.join(", ")} en un rango altitudinal compatible con el área (${fmtAlt(altitud.lo)}–${fmtAlt(altitud.hi)} m).`;
         if (type === "rev" && partialGeom) reason = `Revisión taxonómica que declara ${shared.join(", ")} (no cubierto por su polígono). Desactivada por defecto para no inflar el listado local.`;
       }
     }

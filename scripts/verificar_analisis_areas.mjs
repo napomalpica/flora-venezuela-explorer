@@ -295,6 +295,21 @@ await runCase("Nueva Esparta por polígono dibujado (≥ 98 %)", [box(-64.5, 10.
     const exp = C.celdas.filter((c) => c[2] >= 2000 && c[2] < 3000).reduce((x, c) => x + c[5], 0);
     check(Math.abs(r.rep.areaM2 - exp) < 1e6 && r.rep.demMin >= 2000 && r.rep.demMax <= 3000,
       `R12 Venezuela 2.000–3.000 m: ${(r.rep.areaM2 / 1e6).toFixed(0)} km² = celdas en esas franjas (${(exp / 1e6).toFixed(0)} km²), DEM ${r.rep.demMin}–${r.rep.demMax} m`); }
+  // R17: la altitud que se muestra es la real de la zona (altitud_zonas.json), no la de sus franjas de 200 m, y
+  // concuerda con ellas: el máximo cae en la franja más alta con terreno o por encima (cumbre medida o estrecha)
+  { const Z = JSON.parse(fs.readFileSync(path.join(EXP, "data", "altitud_zonas.json"), "utf8"));
+    const me = await ana.perfilTerritorio([{ tipo: "estado", id: "ME" }]);
+    check(me.altitud.exacta && me.altitud.hi === 4978 && me.altitud.cumbre?.nombre === "Pico Bolívar", `R17 Mérida: ${me.altitud.lo}–${me.altitud.hi} m (${me.altitud.cumbre?.nombre})`);
+    const r = await ana.analyzeSelection({ items: [{ tipo: "estado", id: "ME", nombre: "Mérida" }], recorte: { alt: [2000, 3000] } });
+    check(r.altitud.lo === 2000 && r.altitud.hi === 3000 && !r.altitud.cumbre, `R17 Mérida 2.000–3.000 m: el recorte acota la altitud mostrada (${r.altitud.lo}–${r.altitud.hi} m)`);
+    const malas = [];
+    for (const tipo of ["estado", "municipio", "anp", "cuencas", "up"]) for (const [id, z] of Object.entries(Z[tipo])) {
+      const pz = tipo === "estado" ? C.celdas.filter((c) => c[0] === id) : tipo === "up" ? C.celdas.filter((c) => c[1] === id) : (C[tipo][id] || []).map(([i]) => C.celdas[i]);
+      if (!pz.length) continue;
+      const lo = Math.min(...pz.map((c) => c[2])), hi = Math.max(...pz.map((c) => (c[3] >= 9999 ? 4800 : c[3])));
+      if (z[0] > z[1] || z[1] > z[2] || z[1] < lo - 200 || z[1] > hi + 200 || z[2] < hi - 400) malas.push(`${tipo}:${id} ${z.slice(0, 3)} / franjas ${lo}–${hi}`);
+    }
+    check(!malas.length, `R17 altitud real de cada zona coherente con sus franjas${malas.length ? `: ${malas.length} no → ${malas.slice(0, 6).join("; ")}` : ""}`); }
   // R11: perfil del área = recálculo directo sobre celdas.json (estado entero: todas sus celdas)
   for (const st of ["GU", "ME"]) {
     const pf = await ana.perfilTerritorio([{ tipo: "estado", id: st }]);

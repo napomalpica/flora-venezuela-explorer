@@ -204,7 +204,7 @@ FUENTES = {
                 "nicho": os.path.join(BASE_DIR, "data-curacion", "altitud_fuera_de_nicho_pteridoportal.csv")},
 }
 RUTA_EXTRANJERAS = os.path.join(BASE_DIR, "data-curacion", "localidades_fuera_de_venezuela.csv")
-VERSION_REGLA = 3   # 3: coordenada aproximada y altitud de etiqueta atípica (B+D, 2026-12-12)
+VERSION_REGLA = 4   # 4: franja del punto leída del SRTM (franjas_srtm.py, 2026-12-16); 3: coordenada aproximada y altitud de etiqueta atípica (B+D, 2026-12-12)
 
 
 def _norm(texto):
@@ -405,10 +405,9 @@ def _evaluar(ruta_zip, interno, ref, decisiones, decisiones_nicho, fuente="gbif"
     arbol = STRtree([geoms[s] for s in siglas])
     prep_geoms = {s: prep(g) for s, g in geoms.items()}
     dem = IndiceEspacialDEM(RUTA_DEM_ESTADOS)
-    rango_estado = {}
-    for sig, amin, amax, *_ in dem.polys:
-        r = rango_estado.setdefault(sig, [amin, amax])
-        r[0], r[1] = min(r[0], amin), max(r[1], amax)
+    # Altitud mínima y máxima de cada estado según el SRTM (scripts/build_relieve.py)
+    with open(os.path.join(BASE_DIR, "docs", "explorador", "data", "relieve_estados.json"), encoding="utf-8") as f:
+        rango_estado = {sig: [e["min"], e["max"]] for sig, e in json.load(f)["estados"].items()}
     relleno = coordenadas_relleno.detectar_coordenadas(ruta_zip, interno, fuente=fuente)
     extranjeras = _extranjeras()
     import numpy as np
