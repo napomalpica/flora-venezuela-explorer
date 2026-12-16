@@ -1,0 +1,48 @@
+# Ríos, caños y sierras que las obras citan y ninguna capa delimita, leídos en el mapa topográfico «Guayana Venezolana» (Huber & Berry 1995, 1:2.000.000). scripts/trazar_rios.py los traza con el SRTM. tipo cuenca: un punto del río y su boca (lat lon; lat lon); linea: curso o eje, con una franja de `valor` km a cada lado; sierra: rectángulo (sur oeste; norte este) por encima de `valor` metros.
+nombre,tipo,estados,coordenadas,valor
+Río Paragua,cuenca,BO,6.30 -63.60; 6.94 -62.95,
+Río Siapa,cuenca,AM,1.80 -65.80; 2.09 -66.45,
+Río Pasimoni,cuenca,AM,1.70 -66.52; 1.90 -66.62,
+Río Yatúa,cuenca,AM,1.50 -66.20; 1.50 -66.46,
+Río Baría,cuenca,AM,1.20 -66.42; 1.40 -66.46,
+Río Parguaza,cuenca,BO,6.17 -67.05; 6.37 -67.18,
+Río Erebato,cuenca,BO,5.63 -64.60; 5.93 -64.47,
+Río Nichare,cuenca,BO,6.30 -64.97; 6.57 -64.82,
+Río Cusimí,cuenca,BO,5.83 -64.70; 5.70 -64.55,
+Río Temi,cuenca,AM,2.90 -67.42; 3.10 -67.39,
+Río Atacavi,cuenca,AM,3.18 -67.15; 3.15 -67.37,
+Río Cuao,cuenca,AM,5.36 -67.25; 5.02 -67.72,
+Río Autana,cuenca,AM,4.82 -67.30; 4.78 -67.68,
+Río Guayapo,linea,AM,4.40 -67.00; 4.37 -67.10; 4.30 -67.46; 4.54 -67.62,8
+Canal Maturacá,linea,AM,0.76 -66.31; 0.92 -66.35; 1.02 -66.37,5
+Río Manapiare,cuenca,AM,5.30 -66.08; 5.01 -66.38,
+Río Parucito,cuenca,AM,5.50 -65.90; 5.32 -66.04,
+Río Yureba,cuenca,AM,4.12 -66.22; 4.22 -66.41,
+Río Padamo,cuenca,AM,3.20 -65.25; 2.89 -65.29,
+Río Ugueto,linea,AM,2.13 -63.65; 2.13 -63.85; 2.12 -64.00,5
+Río Vasiva,cuenca,AM,2.42 -66.00; 2.36 -66.40,
+Caño San Miguel,cuenca,AM,2.68 -67.00; 2.70 -67.48,
+Río Parhueña (AM),linea,AM,5.75 -67.22; 5.85 -67.33; 5.90 -67.42,5
+Río Venamo,cuenca,BO,6.50 -61.17; 6.72 -61.13,
+Río Botanamo,cuenca,BO,7.02 -61.10; 6.82 -60.87,
+Río Acarabisi,cuenca,BO,7.05 -60.30; 6.97 -60.40,
+Río Tirica,cuenca,BO,5.05 -62.35; 5.20 -62.47,
+Río Aponguao,cuenca,BO,5.07 -61.52; 4.82 -61.62,
+Río Caruay,cuenca,BO,5.35 -61.87; 4.93 -61.75,
+Río Yuruaní,cuenca,BO,5.03 -61.12; 4.97 -61.25,
+Río Carrao,cuenca,BO,6.10 -62.50; 6.17 -62.89,
+Río Cuyubini (DA),cuenca,DA,8.10 -60.45; 8.37 -60.23,
+Río Grande (DA),cuenca,DA,8.25 -61.70; 8.54 -61.58,
+Río Grande (BO),cuenca,BO,8.25 -61.70; 8.54 -61.58,
+Caño Mánamo,linea,DA,8.87 -62.00; 9.08 -62.05; 9.13 -62.27; 9.35 -62.37; 9.65 -62.37; 9.93 -62.25,5
+Caño Manamito,linea,DA,9.10 -62.08; 9.20 -62.17; 9.33 -62.30,5
+Río Orinoco entre los ríos Parhueña y Horeda,linea,BO,5.90 -67.42; 6.10 -67.43; 6.25 -67.35,5
+Serranía de Imataca (DA),linea,DA,8.35 -62.40; 8.20 -62.10; 8.07 -61.78; 7.90 -61.50; 7.80 -61.00; 7.45 -60.65; 7.25 -60.50; 7.12 -60.25,30
+Serranía de Imataca (BO),linea,BO,8.35 -62.40; 8.20 -62.10; 8.07 -61.78; 7.90 -61.50; 7.80 -61.00; 7.45 -60.65; 7.25 -60.50; 7.12 -60.25,30
+Altiplanicie de Nuria,sierra,BO,7.45 -61.75; 8.00 -61.00,200
+Sierra de Lema,sierra,BO,5.75 -61.95; 6.25 -61.15,500
+Sierra Parima,sierra,AM,2.20 -64.70; 4.10 -63.90,500
+Sierra Pakaraima,sierra,BO,3.60 -63.45; 4.45 -61.25,500
+Sierra Imeri,sierra,AM,0.66 -65.95; 1.15 -65.30,300
+Serranía Cerbatana,sierra,BO,6.30 -66.60; 7.00 -66.00,300
+Serranía de Imataca,linea,BO DA,8.35 -62.40; 8.20 -62.10; 8.07 -61.78; 7.90 -61.50; 7.80 -61.00; 7.45 -60.65; 7.25 -60.50; 7.12 -60.25,30

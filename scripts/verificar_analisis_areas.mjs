@@ -445,6 +445,23 @@ for (const [OID, CORTA, LUGARES] of [
   check(w && w.potIds.every((id) => { const E = RAW[String(id)], a = ana.altitudPotencial(E); return !a || (a[1] >= r.rep.demMin && a[0] <= r.rep.demMax); }), "R15 cuenca del Caura en parte: toda potencial tiene altitud compatible con el área");
 }
 
+// «Gran Sabana» = municipio entero: presencia en el municipio completo y solo potencial en una parte de él
+{
+  const OID = "flora_guayana_vol2_1995";
+  const solo = new Set(Object.entries(RAW).filter(([, e]) => { const r = (e.reg || []).find((x) => x[0] === OID); return r?.[2]?.length === 1 && r[2][0] === "gran_sabana"; }).map(([s]) => Number(s)));
+  const m = await runCase("Municipio Gran Sabana completo", [{ tipo: "municipio", id: "0704" }]);
+  const w = m.rep.works.find((x) => x.id === OID);
+  check(solo.size && [...solo].every((id) => w.ids.includes(id)), `R15 municipio Gran Sabana: sus ${solo.size} especies citadas solo en «Gran Sabana» cuentan como presencia`);
+  const p = await runCase("Recuadro al sur de Luepa, Gran Sabana", [box(-61.6, 5.4, -61.3, 5.7)]);
+  const v = p.rep.works.find((x) => x.id === OID);
+  check(v && ![...solo].some((id) => v.ids.includes(id)) && [...solo].some((id) => v.potIds.includes(id)), `R15 parte de la Gran Sabana: ${[...solo].filter((id) => v?.potIds.includes(id)).length} de ellas, como potenciales`);
+  // un río trazado: lejos de su franja no da nada
+  const q = await runCase("Recuadro del cerro Yaví, lejos del Orinoco", [box(-66.0, 5.5, -65.7, 5.8)]);
+  const u = q.rep.works.find((x) => x.id === OID);
+  const rio = new Set(Object.entries(RAW).filter(([, e]) => { const r = (e.reg || []).find((x) => x[0] === OID); return r?.[2]?.length === 1 && r[2][0] === "rio_orinoco_amazonas" && r[1].length === 1; }).map(([s]) => Number(s)));
+  check(rio.size && ![...rio].some((id) => u?.ids.includes(id) || u?.potIds.includes(id)), `R15 lejos del Orinoco: ninguna de las ${rio.size} especies citadas solo en el río (Amazonas) sale en el área`);
+}
+
 // --- R16: una obra situada por un punto cuenta en el área que contiene el punto, aunque la franja de altitud
 // de su celda no coincida con la cota de la obra ------------------------------------------------------------
 {

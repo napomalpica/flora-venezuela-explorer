@@ -7,7 +7,7 @@ Una obra con lugares sigue siendo UNA obra. Cada especie lleva los lugares donde
 (columna `lugares` de su CSV → compilar_regionales → fichas_detalle → evidencia.json, tercer elemento de «reg»)
 y el analizador (analisis.js → applicableWorks) la aplica lugar por lugar:
   - el área toca el polígono del lugar, en las cotas que da la obra, o cubre por completo sus estados → presencia;
-  - lugar `extenso` (la cuenca de un río entero: la obra no dice en qué punto vio la especie) que el área no
+  - lugar `extenso` (un río o su cuenca, un municipio entero: la obra no dice en qué punto vio la especie) que el área no
     cubre por completo → potencial, aunque toque su polígono;
   - lugar sin polígono, en un estado que el área cubre en parte → potencial, como el resto de la bibliografía
     sin localidad;
@@ -21,7 +21,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RUTA = ROOT / "data-curacion" / "lugares_obras.csv"
-CAPAS = {"anp": ("parques_nacionales.geojson", "nombre"), "cuenca": ("cuencas_hidrograficas.geojson", "Nombre")}
+CAPAS = {"anp": ("parques_nacionales.geojson", "nombre"), "cuenca": ("cuencas_hidrograficas.geojson", "Nombre"),
+         "municipio": ("../explorador/data/municipios.geojson", "id"),         # por código: hay nombres repetidos
+         "trazado": ("../../data-curacion/lugares_trazados.geojson", "nombre")}   # ríos y cuencas: trazar_rios.py
 PRECISION = "lugar_de_la_obra"
 # Las coordenadas de localidad van con dos decimales (~1 km): un pueblo o una isla a orillas de un río que es el
 # límite del estado puede caer justo al otro lado. Hasta esta distancia se lleva al borde del estado de la obra.
@@ -112,5 +114,5 @@ def features(estados_geo: dict) -> list[dict]:
             if r.get("extenso"):   # cuenca entera: ~200 m de detalle bastan y la capa pesa la mitad
                 g = g.simplify(0.002).buffer(0)
             g = unary_union([p for p in getattr(g, "geoms", [g]) if p.geom_type in ("Polygon", "MultiPolygon")])
-            out.append(_feature(oid, slug, r, f"{nombre} ({archivo})", mapping(g)))
+            out.append(_feature(oid, slug, r, f"{nombre} ({Path(archivo).name})", mapping(g)))
     return out

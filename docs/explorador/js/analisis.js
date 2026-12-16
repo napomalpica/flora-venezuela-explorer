@@ -760,6 +760,8 @@ const claveLugar = (oid, lugar) => `${oid}#${lugar}`;
 function obraConLugares(oid, meta, { ev, spatialHit, fullCover, casiTodo, stSet, fullSet, demMin, demMax }) {
   const clase = new Map();   // lugar → "todo" (sin mirar la altitud) | "toca" | "posible"
   for (const [k, L] of Object.entries(meta.lugares)) {
+    // un lugar de otro estado cuyo polígono solo comparte el límite con el área no cuenta en ella
+    if (L.estados.length && !L.estados.some((s) => stSet.has(s))) continue;
     const key = claveLugar(oid, k);
     if (L.estados.every((s) => fullSet.has(s))) clase.set(k, "todo");
     else if (spatialHit.has(key) && (!L.extenso || fullCover.has(key))) clase.set(k, L.cotas || fullCover.has(key) || casiTodo.has(key) ? "todo" : "toca");
