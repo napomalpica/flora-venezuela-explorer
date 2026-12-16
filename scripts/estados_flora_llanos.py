@@ -227,6 +227,14 @@ REIDENTIFICADAS = {
     "Schoenobiblus daphnoides": ({"BA"}, "la obra la cita en Barinas por los ejemplares van der Werff & Ortíz 5820 y "
                                  "5828, que Aymard (2017, p. 293) reidentifica como Schoenobiblus crassisepala: "
                                  "no se cuenta en Barinas por esta obra"),
+    "Galeandra macroplectra": ({"AP"}, "la obra la cita en Apure por el ejemplar Davidse & González 15706a, que Aymard "
+        "(2017, p. 95) reidentifica como Galeandra blattiodora: no se cuenta en Apure por esta obra"),
+    "Micrandra siphonioides": ({"AP"}, "la obra la cita en Apure por el ejemplar Davidse & González 14242, que Aymard "
+        "(2017, p. 168) reidentifica como Micrandra rossiana: no se cuenta en Apure por esta obra"),
+    "Gaya gaudichaudiana": ({"GU"}, "la obra la cita en Guárico por el ejemplar Lasser 10349, que Aymard "
+        "(2017, p. 234) reidentifica como Gaya domingensis: no se cuenta en Guárico por esta obra"),
+    "Lacunaria jenmanii": ({"AP"}, "la obra la cita en Apure por el ejemplar Steyermark et al. 101366, que Aymard "
+        "(2017, p. 253) reidentifica como Lacunaria crenata: no se cuenta en Apure por esta obra"),
 }
 
 
