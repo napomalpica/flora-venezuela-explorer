@@ -506,6 +506,65 @@ OBRAS = {
         "con_autor": True,
         "especies": 13, "fuente_total": "Tabla 5: 13 especies",
     },
+    # --- Lote 27 (2026-12-17) ---
+    "terepaima_lara_diaz_2009": {
+        "cita": "Díaz et al. 2009, Tabla I",
+        "pagina": "p.",
+        "con_autor": True,
+        "especies": 462, "fuente_total": "Compendio y Resultados (pp. 1 y 3): «93 familias, 322 géneros y 462 especies» más 25 sin determinar",
+        "diferencia": "La Tabla I imprime 493 filas (4 duplicadas con el mismo número UCOB: Tovomitopsis membranacea 3692, "
+                      "Sloanea brevispina 4185, Mimosa albida 7130 y Mimosa arenosa 7127 → 489 filas únicas: 463 con "
+                      "epíteto y 26 solo a género, que no se escriben). Diferencia de 1 especie frente a las 462 del texto "
+                      "(de la propia obra).",
+    },
+    "los_roques_bello_2026": {
+        "cita": "Bello Pulido et al. 2026, Tabla 1",
+        "pagina": "p.",
+        "con_autor": True,
+        "especies": 95, "fuente_total": "Resumen y Tabla 2 (pp. 183 y 190): «95 especies de angiospermas» (p. 186 dice 94; p. 190 dice 92)",
+        "diferencia": "La Tabla 1 (pp. 187-189) tiene 97 filas: 96 con epíteto y «Spartina sp.» (solo a género, no se escribe). "
+                      "La diferencia frente a 95/94/92 del texto es de la propia obra.",
+    },
+    "bosques_caracas_pedraza_2023": {
+        "cita": "Pedraza et al. 2023 [2025], Tabla 3 y Fig. 3",
+        "pagina": "p.",
+        "con_autor": True,
+        "especies": 0, "fuente_total": "Tabla 3 (pp. 80-81): 46 especies de helechos en El Laurel y 35 en Sartenejas (58 distintas); "
+                                       "Fig. 3 y p. 77: especies leñosas con IVI de El Laurel (este estudio) y Sartenejas (Baruch & Nozawa 2014)",
+        "diferencia": "La obra no da un total unificado de helechos + árboles; se toman todas las especies con epíteto "
+                      "de la Tabla 3, de la Fig. 3 (paneles a-d) y del texto (pp. 75 y 77), separadas por parche (el_laurel y sartenejas).",
+    },
+    "rio_tocuyo_falcon_alvarado_2025": {
+        "cita": "Alvarado-Álvarez et al. 2025, Tablas 2-6 y texto",
+        "pagina": "p.",
+        "con_autor": True,
+        "especies": 0, "fuente_total": "la obra no declara un total de especies: publica 5 tablas fitosociológicas (Tablas 2-6) y 3 inventarios/descripciones en texto",
+        "diferencia": "Se toman todas las especies con epíteto de las localidades venezolanas estudiadas (Boca Tocuyo, "
+                      "Boca de Aroa, Morrocoy y Caño del Cerrito); se omiten las determinadas solo a género y las dos "
+                      "especies citadas de Kolbek & Alves (1993) para el sureste de Brasil (p. 55).",
+    },
+    "el_caimital_barinas_rangel_2021": {
+        "cita": "Rangel et al. 2021, Tabla 1",
+        "pagina": "p.",
+        "con_autor": True,
+        "especies": 63, "fuente_total": "Resumen y Resultados (pp. 55 y 57): «27 familias y 63 especies» (Tabla 1, p. 58)",
+        "diferencia": "La Tabla 1 tiene 63 filas: 58 con epíteto y 5 determinadas solo a género (Cinchona, Guapira, Gustavia, "
+                      "Protium, Trichilia sp.), que no se escriben.",
+    },
+    "malezas_chivacoa_yaracuy_perez_2014": {
+        "cita": "Pérez et al. 2014, Tabla I",
+        "pagina": "p.",
+        "con_autor": True,
+        "especies": 24, "fuente_total": "Compendio y Resultados (pp. 25 y 30): «24 especies de malezas agrupadas en 14 familias» (Tabla I)",
+    },
+    "el_polaco_bolivar_diaz_2023": {
+        "cita": "Díaz-Pérez et al. 2023, Anexo 1",
+        "pagina": "p.",
+        "con_autor": True,
+        "especies": 228, "fuente_total": "Discusión (pp. 97-98): «228 especies de plantas vasculares (Anexo 1)», con 195 hasta especie",
+        "diferencia": "El Anexo 1 (pp. 101-107) tiene exactamente 228 filas: 197 con epíteto (29 solo a género y 2 «Indet. sp.», "
+                      "que no se escriben; la obra cuenta 195 hasta especie en p. 98).",
+    },
 }
 
 INFRA = r"(?:subsp|ssp|var|f)\."

@@ -69,6 +69,9 @@ MAPEO_MANUAL = {
     "aguaro_guariquito_montes_2013": ("anp", "Aguaro-Guariquito"),
     # Cumana Campos 2008: colecciones de «diferentes áreas que actualmente forman parte del Parque Nacional Mochima»
     "pn_mochima_cumana_2008": ("anp", "Mochima"),
+    # Lote 27 (2026-12-17): inventarios completos de parques nacionales con polígono oficial en ANP_GJ
+    "terepaima_lara_diaz_2009": ("anp", "Terepaima"),
+    "los_roques_bello_2026": ("anp", "Archipiélago de Los Roques"),
     # Los Llanos (decisión del autor, 2026-12-06): unidad de paisaje «Llanos», en los estados de la
     # obra y por debajo de su cota máxima (Duno de Stefano et al. 2007: 300 m, Schargel p. 21;
     # Aymard 2017: 500 m, p. 6). Ver el docstring (tipo «paisaje»).
