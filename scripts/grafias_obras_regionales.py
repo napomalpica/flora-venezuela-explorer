@@ -23,7 +23,8 @@ compilar_regionales.py):
      declarada en data-curacion/familias_equivalentes.csv (Compositae = Asteraceae,
      Sterculiaceae -> Malvaceae…), y lleva a una especie aceptada;
   4. estado: asumida (un único destino), varios_destinos, familia_distinta, familia_no_hallada,
-     sin_candidato.
+     sin_candidato; otro_autor (a mano: el nombre impreso existe en la WCVP, pero el autor impreso es el
+     de otro nombre, p. ej. «Crotalaria stipulacea Desv.» = C. stipularia Desv.).
 
 Salida: data-curacion/grafias_obras_regionales.csv. Columna de decisión del autor, que se
 conserva al regenerar (clave id_obra + nombre_impreso): `decision` = rechazar (no se usa aunque
@@ -255,7 +256,15 @@ def main():
         for r in rows:
             bn = bwd.extraer_binomio_limpio(r.get("nombre_original", ""))
             b = " ".join(binomio_impreso(bn)) if bn else ""
-            if b not in pendientes or b in vistos:
+            if b in vistos:
+                continue
+            if b not in pendientes:
+                # Nombre que sí está en la WCVP, pero con otro autor que el impreso: errata del epíteto que
+                # solo el autor del proyecto decide (fila «otro_autor» añadida a mano; nunca se propone)
+                prev = previas.get((oid, b), {})
+                if prev.get("estado") == "otro_autor" and prev.get("decision") == "aceptar":
+                    vistos.add(b)
+                    filas.append({c: prev[c] for c in COLS})
                 continue
             vistos.add(b)
             if backbone.resolver(bn, "", overrides=overrides, allow_fuzzy=True)["matched"]:

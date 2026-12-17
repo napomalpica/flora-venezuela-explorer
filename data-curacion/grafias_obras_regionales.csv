@@ -353,9 +353,9 @@ pantepui_huber_rull_2019,Kundhardtia rhodantha,Rapateaceae,transcripción,Kunhar
 flora_guayana_vol2_1995,Pecluma ptilodon,Polypodiaceae,transcripción,Pecluma ptilotos,Polypodiaceae,2,asumida,,
 isla_larga_mochima_bello_2014,Cyathillum cinereum,Asteraceae,transcripción,Cyanthillium cinereum,Asteraceae,2,asumida,,
 isla_larga_mochima_bello_2014,Solanun agrarium,Solanaceae,transcripción,Solanum agrarium,Solanaceae,1,asumida,,
-margarita_gonzalez_2007,Cocothrinax barbadensis,,sin PDF,,"Coccothrinax barbadensis (Arecaceae, 1)",,familia_no_hallada,,
+margarita_gonzalez_2007,Cocothrinax barbadensis,,sin PDF,Coccothrinax barbadensis,"Coccothrinax barbadensis (Arecaceae, 1)",,familia_no_hallada,aceptar,"La obra (p. 160) no imprime autor ni familia; candidato único de la WCVP, a 1 letra, nativo del NE. de Venezuela. Decisión del autor, 2026-12-17."
 margarita_gonzalez_2007,Erythroxilum densum,,sin PDF,Erythroxylum densum,"Erythroxylum densum (Erythroxylaceae, 1)",,familia_no_hallada,aceptar,"Anexo 1: a 1 letra de Erythroxylum densum Rusby, candidato único; es la misma unión que el autor aceptó para el Cerro Copey, también en Margarita (decisión del autor, 2026-12-04)."
-margarita_gonzalez_2007,Humbolthiella arborea,,sin PDF,,"Humboldtiella arborea (Fabaceae, 2)",,familia_no_hallada,,
+margarita_gonzalez_2007,Humbolthiella arborea,,sin PDF,Humboldtiella arborea,"Humboldtiella arborea (Fabaceae, 2)",,familia_no_hallada,aceptar,"La obra (p. 159) no imprime autor ni familia; candidato único de la WCVP, a 2 letras. Decisión del autor, 2026-12-17."
 margarita_gonzalez_2007,Opuntia curvespinus,,sin PDF,,,,sin_candidato,,
 margarita_gonzalez_2007,Pithocarpa milleri,,sin PDF,,,,sin_candidato,,
 bocaripo_chacopata_bello_2016,Zizyphus mauritiana,Rhamnaceae,transcripción,Ziziphus mauritiana,Rhamnaceae,1,asumida,,
@@ -367,22 +367,23 @@ isleta_hicacal_vera_2019,Sporobulus virginicus,Poaceae,transcripción,Sporobolus
 el_dorado_tumeremo_rangel_2023,Zanthoxylym martinicense,Rutaceae,transcripción,Zanthoxylum martinicense,Rutaceae,1,asumida,,
 san_eusebio_rangel_2024,Citharexylun subflavescens,Verbenaceae,transcripción,Citharexylum subflavescens,Verbenaceae,1,asumida,,
 islas_guri_aymard_1997,Justicia deppeana,Acanthaceae,transcripción,Justicia kempeana,Acanthaceae,2,asumida,rechazar,"La obra imprime Justicia deppeana Schltdl. & Cham., nombre que la WCVP no tiene; Justicia kempeana es otra especie, con otro autor."
-islas_guri_aymard_1997,Forsteronia ocouei,Apocynaceae,transcripción,,,,sin_candidato,,
+islas_guri_aymard_1997,Forsteronia ocouei,Apocynaceae,transcripción,Forsteronia acouci,,,sin_candidato,aceptar,"Errata de imprenta: la obra (p. 210) imprime el autor «(Aubl.) DC.», que en la WCVP es el de Forsteronia acouci (Aubl.) A.DC.. Decisión del autor, 2026-12-17."
 islas_guri_aymard_1997,Scianodendron excelsum,Araliaceae,transcripción,Sciadodendron excelsum,Araliaceae,1,asumida,,
 islas_guri_aymard_1997,Tanaecium joroba,Bignoniaceae,transcripción,Tanaecium jaroba,Bignoniaceae,1,asumida,,
 islas_guri_aymard_1997,Trattinichia rhoifolia,Burseraceae,transcripción,Trattinnickia rhoifolia,Burseraceae,2,asumida,,
 islas_guri_aymard_1997,Steriphoma duplica,Capparaceae,transcripción,,,,sin_candidato,,
-islas_guri_aymard_1997,Strychhnos dariensis,Loganiaceae,transcripción,,,,sin_candidato,,
+islas_guri_aymard_1997,Strychhnos dariensis,Loganiaceae,transcripción,Strychnos darienensis,,,sin_candidato,aceptar,"Errata de imprenta: la obra (p. 218) imprime el autor «Seem.», que en la WCVP es el de Strychnos darienensis Seem.. Decisión del autor, 2026-12-17."
 islas_guri_aymard_1997,Stychnos panurensis,Loganiaceae,transcripción,Strychnos panurensis,Loganiaceae,1,asumida,,
 islas_guri_aymard_1997,Dendrophthora ottonis,Loranthaceae,transcripción,,,,sin_candidato,,
 islas_guri_aymard_1997,Orycanthus alveolatus,Loranthaceae,transcripción,Oryctanthus alveolatus,Loranthaceae,1,asumida,,
 islas_guri_aymard_1997,Heteropteris macrostachya,Malpighiaceae,transcripción,Heteropterys macrostachya,Malpighiaceae,1,asumida,,
 islas_guri_aymard_1997,Henrietella patrisiana,Melastomataceae,transcripción,Henriettella patrisiana,Melastomataceae,1,asumida,,
-islas_guri_aymard_1997,Rhynchanthera grandifolia,Melastomataceae,transcripción,,,,sin_candidato,,
-islas_guri_aymard_1997,Abuta grandiflora,Menispermaceae,transcripción,,"Ajuga grandiflora (Lamiaceae, 2); Albuca grandiflora (Asparagaceae, 2)",,familia_distinta,,
+islas_guri_aymard_1997,Rhynchanthera grandifolia,Melastomataceae,transcripción,Rhynchanthera grandiflora,,,sin_candidato,aceptar,"Errata de imprenta: la obra (p. 220) imprime el autor «(Aubl.) DC.», que en la WCVP es el de Rhynchanthera grandiflora (Aubl.) DC.. Decisión del autor, 2026-12-17."
+islas_guri_aymard_1997,Abuta grandiflora,Menispermaceae,transcripción,Abuta grandifolia,"Ajuga grandiflora (Lamiaceae, 2); Albuca grandiflora (Asparagaceae, 2)",,familia_distinta,aceptar,"Errata de imprenta: la obra (p. 220) imprime el autor «(Mart.) Sandwith», que en la WCVP es el de Abuta grandifolia (Mart.) Sandwith. Decisión del autor, 2026-12-17."
 islas_guri_aymard_1997,Adenanthera peregrina,Mimosaceae,transcripción,Anadenanthera peregrina,Fabaceae,2,asumida,,
-islas_guri_aymard_1997,Mimosa plumiaefolia,Mimosaceae,transcripción,,,,sin_candidato,,
+islas_guri_aymard_1997,Mimosa plumiaefolia,Mimosaceae,transcripción,Mimosa plumeifolia,,,sin_candidato,aceptar,"Errata de imprenta: la obra (p. 220) imprime el autor «Kleinh.», que en la WCVP es el de Mimosa plumeifolia Kleinhoonte. Decisión del autor, 2026-12-17."
 islas_guri_aymard_1997,Brosimun guianense,Moraceae,transcripción,Brosimum guianense,Moraceae,1,asumida,,
+islas_guri_aymard_1997,Crotalaria stipulacea,Papilionaceae,transcripción,Crotalaria stipularia,Fabaceae,2,otro_autor,aceptar,"Errata de imprenta: la obra (p. 223) imprime el autor «Desv.», que en la WCVP es el de Crotalaria stipularia Desv.. Crotalaria stipulacea Roxb. es otra especie, de Asia. Decisión del autor, 2026-12-17."
 islas_guri_aymard_1997,Dioclea deflexa,Papilionaceae,transcripción,Dioclea reflexa,Fabaceae,1,asumida,,
 islas_guri_aymard_1997,Platymicium pinnatum,Papilionaceae,transcripción,Platymiscium pinnatum,Fabaceae,1,asumida,,
 islas_guri_aymard_1997,Allophyllus racemosus,Sapindaceae,transcripción,Allophylus racemosus,Sapindaceae,1,asumida,,
