@@ -2650,7 +2650,7 @@ Thelypteris interrupta,BO,200,300,Berry et al. 1995 (p. 320): Thelypteris interr
 Thelypteris leprieurii var. leprieurii,BO,500,1400,Berry et al. 1995 (p. 320): Thelypteris leprieurii var. leprieurii,gran_sabana
 Thelypteris leprieurii var. leprieurii,BO,500,1400,Berry et al. 1995 (p. 320): Thelypteris leprieurii var. leprieurii,perai_tepui
 Thelypteris leprieurii var. leprieurii,BO,500,1400,Berry et al. 1995 (p. 320): Thelypteris leprieurii var. leprieurii,cerro_venamo
-Thelypteris leprieurii var. leprieurii,BO,500,1400,Berry et al. 1995 (p. 320): Thelypteris leprieurii var. leprieurii,cerro_jaua
+Thelypteris leprieurii var. leprieurii,BO,500,1400,Berry et al. 1995 (p. 320): Thelypteris leprieurii var. leprieurii,rio_caura
 Thelypteris leprieurii var. leprieurii,BO,500,1400,Berry et al. 1995 (p. 320): Thelypteris leprieurii var. leprieurii,sierra_de_maigualida
 Thelypteris leprieurii var. leprieurii,AM,500,1400,Berry et al. 1995 (p. 320): Thelypteris leprieurii var. leprieurii,rio_matacuni
 Thelypteris leprieurii var. leprieurii,AM,500,1400,Berry et al. 1995 (p. 320): Thelypteris leprieurii var. leprieurii,sierra_parima
@@ -2756,7 +2756,7 @@ Aphelandra scabra,AM,50,500,Berry et al. 1995 (p. 340): Aphelandra scabra,
 Asystasia gangetica,DA,50,200,Berry et al. 1995 (p. 341): Asystasia gangetica,sacupana
 Asystasia gangetica,AM,50,200,Berry et al. 1995 (p. 341): Asystasia gangetica,san_carlos_de_rio_negro
 Barleria cristata,DA,50,100,Berry et al. 1995 (p. 342): Barleria cristata,los_castillos
-Barleria lupulina,DA,50,500,Berry et al. 1995 (p. 342): Barleria lupulina,cano_manamito
+Barleria lupulina,DA,50,500,Berry et al. 1995 (p. 342): Barleria lupulina,cano_manamo
 Barleria lupulina,DA,50,500,Berry et al. 1995 (p. 342): Barleria lupulina,serrania_de_imataca_delta_amacuro
 Blechum pyramidatum,DA,0,300,Berry et al. 1995 (p. 344): Blechum pyramidatum,cano_capure
 Blechum pyramidatum,BO,0,300,Berry et al. 1995 (p. 344): Blechum pyramidatum,la_paragua
@@ -2766,7 +2766,7 @@ Bravaisia integerrima,BO,100,300,Berry et al. 1995 (p. 345): Bravaisia integerri
 Bravaisia integerrima,BO,100,300,Berry et al. 1995 (p. 345): Bravaisia integerrima,el_palmar
 Elytraria imbricata,BO,50,100,Berry et al. 1995 (p. 348): Elytraria imbricata,
 Hygrophila costata,BO,500,1000,Berry et al. 1995 (p. 349): Hygrophila costata,raudales_de_maijia
-Hygrophila costata,BO,500,1000,Berry et al. 1995 (p. 349): Hygrophila costata,rio_karun
+Hygrophila costata,BO,500,1000,Berry et al. 1995 (p. 349): Hygrophila costata,rio_karaurin
 Hygrophila surinamensis,BO,,,Berry et al. 1995 (p. 349): Hygrophila surinamensis,rio_caura
 Hygrophila surinamensis,AM,,,Berry et al. 1995 (p. 349): Hygrophila surinamensis,rio_cunucunuma
 Justicia breteleri,AM,50,200,Berry et al. 1995 (p. 352): Justicia breteleri,puerto_ayacucho
@@ -2953,7 +2953,7 @@ Tapirira guianensis,DA,0,1200,Berry et al. 1995 (p. 411): Tapirira guianensis,
 Tapirira guianensis,BO,0,1200,Berry et al. 1995 (p. 411): Tapirira guianensis,
 Tapirira guianensis,AM,0,1200,Berry et al. 1995 (p. 411): Tapirira guianensis,
 Thyrsodium spruceanum,DA,50,1200,Berry et al. 1995 (p. 412): Thyrsodium spruceanum,serrania_de_imataca_delta_amacuro
-Thyrsodium spruceanum,BO,50,1200,Berry et al. 1995 (p. 412): Thyrsodium spruceanum,altiplanicie_de_nuria
+Thyrsodium spruceanum,BO,50,1200,Berry et al. 1995 (p. 412): Thyrsodium spruceanum,altiplanicie_de_la_mina
 Thyrsodium spruceanum,BO,50,1200,Berry et al. 1995 (p. 412): Thyrsodium spruceanum,gran_sabana
 Thyrsodium spruceanum,BO,50,1200,Berry et al. 1995 (p. 412): Thyrsodium spruceanum,rio_paragua
 Thyrsodium spruceanum,BO,50,1200,Berry et al. 1995 (p. 412): Thyrsodium spruceanum,serrania_cerbatana
@@ -3274,7 +3274,7 @@ Allamanda doniana,AM,50,200,Berry et al. 1995 (p. 480): Allamanda doniana,rio_ne
 Allamanda doniana,AM,50,200,Berry et al. 1995 (p. 480): Allamanda doniana,rio_siapa
 Allamanda oenotherifolia,AM,100,100,Berry et al. 1995 (p. 480): Allamanda oenotherifolia,santa_barbara
 Allamanda thevetifolia,AM,50,200,Berry et al. 1995 (p. 480): Allamanda thevetifolia,coromoto
-Allamanda thevetifolia,AM,50,200,Berry et al. 1995 (p. 480): Allamanda thevetifolia,raudal_de_atures
+Allamanda thevetifolia,AM,50,200,Berry et al. 1995 (p. 480): Allamanda thevetifolia,raudal_de_maipures
 Ambelania acida,BO,800,900,Berry et al. 1995 (p. 481): Ambelania acida,el_pauji
 Aspidosperma album,DA,100,300,Berry et al. 1995 (p. 486): Aspidosperma album,serrania_de_imataca_delta_amacuro
 Aspidosperma album,BO,100,300,Berry et al. 1995 (p. 486): Aspidosperma album,rio_asa
@@ -3542,6 +3542,7 @@ Odontadenia puncticulosa,BO,100,1000,Berry et al. 1995 (p. 538): Odontadenia pun
 Odontadenia puncticulosa,BO,100,1000,Berry et al. 1995 (p. 538): Odontadenia puncticulosa,cerro_guaiquinima
 Odontadenia puncticulosa,BO,100,1000,Berry et al. 1995 (p. 538): Odontadenia puncticulosa,el_dorado
 Odontadenia puncticulosa,BO,100,1000,Berry et al. 1995 (p. 538): Odontadenia puncticulosa,icabaru
+Odontadenia puncticulosa,AM,100,1000,Berry et al. 1995 (p. 538): Odontadenia puncticulosa,san_antonio
 Odontadenia puncticulosa,AM,100,1000,Berry et al. 1995 (p. 538): Odontadenia puncticulosa,san_carlos_de_rio_negro
 Odontadenia puncticulosa,AM,100,1000,Berry et al. 1995 (p. 538): Odontadenia puncticulosa,san_juan_de_manapiare
 Odontadenia verrucosa,AM,100,500,Berry et al. 1995 (p. 539): Odontadenia verrucosa,cerro_yutaje
@@ -3613,7 +3614,7 @@ Rhabdadenia biflora,DA,0,100,"Berry et al. 1995 (p. 555): Rhabdadenia biflora; l
 Rhabdadenia biflora,BO,0,100,"Berry et al. 1995 (p. 555): Rhabdadenia biflora; la obra imprime «Delta Amacuro (Río Cuyuní)», pero ese río no pasa por Delta Amacuro: el lugar no se usa",rio_caroni
 Rhigospira quadrangularis,BO,100,1000,Berry et al. 1995 (p. 556): Rhigospira quadrangularis,macizo_del_chimanta
 Rhigospira quadrangularis,BO,100,1000,Berry et al. 1995 (p. 556): Rhigospira quadrangularis,rio_paragua
-Rhigospira quadrangularis,AM,100,1000,Berry et al. 1995 (p. 556): Rhigospira quadrangularis,rio_sipapo
+Rhigospira quadrangularis,AM,100,1000,Berry et al. 1995 (p. 556): Rhigospira quadrangularis,reserva_forestal_sipapo
 Rhigospira quadrangularis,AM,100,1000,Berry et al. 1995 (p. 556): Rhigospira quadrangularis,san_carlos_de_rio_negro
 Salpinctes kalmiifolius,AM,1000,1400,Berry et al. 1995 (p. 557): Salpinctes kalmiifolius,cerro_duida
 Secondatia densiflora,BO,100,900,Berry et al. 1995 (p. 558): Secondatia densiflora,cerro_marimarota

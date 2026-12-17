@@ -365,6 +365,22 @@ OBRAS = {
                       "familia: coinciden todas salvo una especie de más o de menos en Amaranthaceae, Annonaceae, Apocynaceae y Araceae, "
                       "y un Blechnum híbrido que el libro no suma.",
     },
+    "flora_guayana_vol3_1997": {
+        "cita": "Berry et al. 1997",
+        "con_autor": True,   # solo en los homónimos de la WCVP
+        "pagina": "p.",   # página impresa del libro
+        "especies": 0, "fuente_total": "solo están leídas las pp. 1-271 (Araliaceae-Asteraceae, hasta Emilia) y Bignoniaceae, en línea",
+        "diferencia": "Cotejado con el número de especies que da el libro: Arecaceae 68 = 68, Aristolochiaceae 12 = 12, "
+                      "Asclepiadaceae 91 = 91; Araliaceae 64 = 57 + 5 que la obra solo espera encontrar + 2 sin nombre, que no "
+                      "se usan; Asteraceae, género por género; Bignoniaceae 132 = 132 (apéndice A de la web de la obra).",
+    },
+    "flora_guayana_vol4_1998": {
+        "cita": "Berry et al. 1998",
+        "con_autor": True,   # solo en los homónimos de la WCVP
+        "pagina": "p.",
+        "especies": 142, "fuente_total": "Clusiaceae, única familia leída (apéndice A de la web de la obra)",
+        "diferencia": "142 = 129 con nombre + 13 que la obra deja sin nombre («sp. A», «aff.»), que no se usan.",
+    },
     "bosques_llanos_aymard_2007": {
         "cita": "Aymard & González 2007",
         "especies": 0, "fuente_total": "la obra no declara un total: describe la vegetación lugar por lugar",
@@ -386,6 +402,104 @@ OBRAS = {
         "especies": 240, "fuente_total": "p. 82: 78 familias, 164 géneros y 240 especies",
         "diferencia": "La Tabla I tiene 243 filas: 220 con epíteto (219 especies; Myrcia guianensis con dos variedades), "
                       "22 determinadas solo a género y «Smilax af. Smilax cumanensis», que no se escriben.",
+    },
+    "isla_larga_mochima_bello_2014": {
+        "cita": "Bello Pulido et al. 2014, Tabla 1",
+        "pagina": "p.",
+        "con_autor": True,
+        "especies": 59, "fuente_total": "Resumen (p. 249): 59 especies de angiospermas",
+        "diferencia": "La Tabla 1 incluye tres filas sin epíteto (Axonopus sp., Oxalis sp., Poaceae sp1.), que no se escriben.",
+    },
+    "margarita_gonzalez_2007": {
+        "cita": "González 2007, anexo 1",
+        "pagina": "p.",
+        "especies": 0, "fuente_total": "la obra declara 102 comunidades, no un total de especies",
+        "diferencia": "El anexo 1 imprime 101 filas legibles; solo da las especies dominantes y acompañantes de cada comunidad.",
+    },
+    "punta_piedras_vera_2009": {
+        "cita": "Vera et al. 2009, Cuadro 1",
+        "pagina": "p.",
+        "con_autor": True,
+        "especies": 45, "fuente_total": "Cuadro 1 (p. 275): 45 especies",
+        "diferencia": "Seis filas solo llevan el género (Ipomoea, Stylosanthes, Sida, Mimosa, Coccoloba, Phoradendron sp.) y no se escriben.",
+    },
+    "bocaripo_chacopata_bello_2016": {
+        "cita": "Bello Pulido et al. 2016, Tabla 1",
+        "pagina": "p.",
+        "con_autor": True,
+        "especies": 180, "fuente_total": "Resumen (p. 523): 180 especies y tres taxones infraespecíficos",
+        "diferencia": "Zornia sp. y Capsicum sp. no se escriben.",
+    },
+    "isleta_hicacal_vera_2019": {
+        "cita": "Vera et al. 2019, Tabla 1",
+        "pagina": "p.",
+        "con_autor": True,
+        "especies": 140, "fuente_total": "Tabla 1 y p. 61: 140 especies",
+        "diferencia": "139 filas con su nombre: Melinis repens está impresa además, por error de composición, en la línea de Lasiacis cf. anomala. Las determinadas solo a género no se escriben.",
+    },
+    "cerro_la_cerbatana_cortez_2001": {
+        "cita": "Cortez 2001",
+        "pagina": "p.",
+        "con_autor": True,
+        "especies": 41, "fuente_total": "42 taxones tratados (pp. 10-28)",
+        "diferencia": "41 especies y el híbrido Blechnum occidentale × polypodioides (p. 11), que no se escribe.",
+    },
+    "el_dorado_tumeremo_rangel_2023": {
+        "cita": "Rangel et al. 2023, Tabla 1",
+        "pagina": "p.",
+        "con_autor": True,
+        "no_cuentan": {
+            "Fagara schinifolia f. macrocarpa": "nombre de una especie de Zanthoxylum de Asia oriental; no puede ser el «mapurite blanco» de las parcelas",
+            "Chimarrhis cubensis": "la propia obra le da dos nombres: Chimarrhis cubensis en la Tabla 2A y C. macrocarpa o C. microcarpa en la Fig. 3",
+        },
+        "especies": 95, "fuente_total": "Resumen: 95 especies",
+        "diferencia": "La Tabla 1 publicada solo imprime 40 de las 95 filas (faltan de la A a la C y de la J a la S). Se toman esas y las de la Tabla 2A.",
+    },
+    "san_eusebio_rangel_2024": {
+        "cita": "Rangel et al. 2024, Tabla 1",
+        "pagina": "p.",
+        "con_autor": True,
+        "no_cuentan": {
+            "Beilschmiedia sulcata": "Ferrer-Pereira (2009, p. 247) excluye la especie de la flora de Venezuela: el nombre está mal aplicado",
+            "Eschweilera monosperma": "combinación que no existe: el autor impreso (Gagnon & G.P.Lewis) y la familia (Fabaceae) son de Libidibia monosperma, de La Española y Puerto Rico (WCVP)",
+        },
+        "especies": 22, "fuente_total": "Resumen: 22 especies",
+        "diferencia": "Inga sp. no se escribe; Beilschmiedia sulcata y Eschweilera monosperma no cuentan (ver no_cuentan).",
+    },
+    "cumbres_gloria_gamez_2020": {
+        "cita": "Gámez et al. 2020, Cuadro 2",
+        "pagina": "p.",
+        "con_autor": True,
+        "especies": 127, "fuente_total": "Cuadro 2: 127 especies, con dos subespecies y dos híbridos",
+        "diferencia": "Los dos híbridos de Espeletia no se escriben, ni las determinadas solo a género; las dos subespecies de Draba pulvinata son una especie.",
+    },
+    "islas_guri_aymard_1997": {
+        "cita": "Aymard et al. 1997, Anexo 1",
+        "pagina": "p.",
+        "con_autor": True,
+        "especies": 604, "fuente_total": "Resumen y p. 209: 604 especies",
+        "diferencia": "El Anexo 1 tiene 606 filas; las determinadas solo a género no se escriben.",
+    },
+    "rancho_grande_seres_1993": {
+        "cita": "Seres & Ramírez 1993, Cuadro 1",
+        "pagina": "p.",
+        "con_autor": True,
+        "especies": 28, "fuente_total": "Cuadro 1: 28 especies",
+        "diferencia": "El Cuadro 1 imprime 29 filas; tres solo llevan el género y no se escriben.",
+    },
+    "bosques_gradiente_guayana_hernandez_2012": {
+        "cita": "Hernández et al. 2012, Tabla 7",
+        "pagina": "p.",
+        "con_autor": True,
+        "especies": 0, "fuente_total": "la obra no publica la lista completa",
+        "diferencia": "La Tabla 7 solo da los árboles de mayor valor de importancia de cada tipo de bosque.",
+    },
+    "cayo_tortuguillo_mendoza_2014": {
+        "cita": "Mendoza Gamboa 2014, Tabla 1",
+        "pagina": "p.",
+        "con_autor": True,
+        "especies": 16, "fuente_total": "Tabla 1: 16 filas",
+        "diferencia": "Alternanthera sp. y Ditaxis sp. no se escriben.",
     },
     "endemicas_lara_alvarado_2015": {
         "cita": "Alvarado & Mondragón 2015, Tabla 5",
@@ -465,11 +579,13 @@ def main():
         # material examinado en el área (Delascio-Chitty 2006), nunca la de la especie en el país
         if (r.get("nota") or "").strip():
             notas.append(r["nota"].strip())
+        # «versión en línea, …»: la obra se leyó en la web y no da página
+        donde = r["pagina_pdf"] if r["pagina_pdf"].startswith("versión") else f"{cfg.get('pagina', 'PDF p.')} {r['pagina_pdf']}"
         # con_autor: el nombre sale con el autor que imprime la obra (regla 8 de homónimos en compilar_regionales.py)
         filas.append({"nombre_original": t if cfg.get("con_autor") else nombre, "estados": (r.get("estados") or "").strip(), "alt_min": (r.get("alt_min") or "").strip(),
                       "alt_max": (r.get("alt_max") or "").strip(),
                       "lugares": (r.get("lugar") or "").strip(),
-                      "notas": "; ".join([f"{cfg['cita']} ({cfg.get('pagina', 'PDF p.')} {r['pagina_pdf']}): {t_lista}"] + notas)})
+                      "notas": "; ".join([f"{cfg['cita']} ({donde}): {t_lista}"] + notas)})
     print(f"{a.id_obra}: {len(filas)} filas con epíteto, {len(especies)} especies; "
           f"{len(solo_genero)} solo a género (no se escriben). La obra declara {cfg['especies']} "
           f"({cfg['fuente_total']}).")

@@ -25,10 +25,18 @@ def _plano(t: str) -> str:
     return t.lower()
 
 
+# «H.B.K.» / «HBK» (Humboldt, Bonpland & Kunth, Nov. Gen. Sp.): el autor de esos nombres es Kunth (WCVP)
+_HBK = re.compile(r"\bH\.?\s*B\.?\s*(?:&\s*)?K\b\.?")
+
+
+def _sin_hbk(a: str) -> str:
+    return _HBK.sub("Kunth", a or "")
+
+
 def norm_autor(a: str) -> str:
     """Forma comparable: sin «in …» (lugar de publicación, no autoría), sin grafías entre
     corchetes, sin espacios, acentos ni mayúsculas."""
-    a = re.sub(r"\[[^\]]*\]", "", a or "")
+    a = re.sub(r"\[[^\]]*\]", "", _sin_hbk(a))
     a = re.sub(r"\s+in\s+.*$", "", a.strip())
     a = a.replace("–", "-")
     return re.sub(r"\s+", "", _plano(a))
@@ -36,7 +44,7 @@ def norm_autor(a: str) -> str:
 
 def partes(a: str):
     """(autores del basiónimo, autores principales), cada uno como lista de apellidos."""
-    a = re.sub(r"\[[^\]]*\]", "", a or "")
+    a = re.sub(r"\[[^\]]*\]", "", _sin_hbk(a))
     a = re.sub(r"\s+in\s+.*$", "", a.strip())
     m = re.match(r"^\((.*?)\)\s*(.*)$", a)
     bas, pri = (m.group(1), m.group(2)) if m else ("", a)

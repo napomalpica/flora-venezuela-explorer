@@ -668,7 +668,11 @@ export async function analyzeSelection(sel, { onProgress = () => {} } = {}) {
         // puede quedar justo al otro lado del borde)
         return pts.some((q) => (pts.length === 1 || enCelda(ci, q)) && c.parts.some((k) => pg.get(k) && inside(pg.get(k), q[0], q[1])));
       });
-      if (hit) { spatialHit.add(key); fullCover.add(key); }
+      // Como los puntos GPS: fuera de toda celda (isla o costa que la capa de estados no dibuja) o en una celda que
+      // el dibujo ligero no conserva, cuenta si el punto cae dentro del territorio y pasa los recortes.
+      const suelto = !hit && (Z.puntos.length ? !Z.puntos.some((ci) => cells.has(ci)) && Z.puntos.some(keep) : !anyCrop)
+        && pts.some((q) => enParcial(q[0], q[1]));
+      if (hit || suelto) { spatialHit.add(key); fullCover.add(key); }
       return;
     }
     // Cumbre pequeña que la capa de franjas no recoge (p. ej. Aracamuni, Huachamacari): si todas las franjas del

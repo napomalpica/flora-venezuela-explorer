@@ -2,8 +2,8 @@ tipo,nombre_lista,categoria_lista,pagina,cruce,id,nombre_aceptado,categoria_exce
 entrada_lista,Paspalum standleyi,ER,81,aceptado,15252,Paspalum standleyi,NE
 entrada_lista,Marsdenia smithii,EX,81,sinonimo,1019,Ruehssia smithii,NE
 entrada_lista,Desmanthodium blepharopodum,EX,81,aceptado,2390,Desmanthodium blepharopodum,NE
-entrada_lista,Hunzikeria steyermarkiana,EX,81,aceptado,18644,Hunzikeria steyermarkiana,NE
-entrada_lista,Selaginella gigantea,CR,82,aceptado,18448,Selaginella gigantea,NE
+entrada_lista,Hunzikeria steyermarkiana,EX,81,aceptado,18645,Hunzikeria steyermarkiana,NE
+entrada_lista,Selaginella gigantea,CR,82,aceptado,18449,Selaginella gigantea,NE
 entrada_lista,Trianthema hecatandra,CR,82,sinonimo,242,Trianthema hecatandrum,NE
 entrada_lista,Atriplex oestophora,CR,82,aceptado,323,Atriplex oestophora,NE
 entrada_lista,Cynanchum ventensis,CR,82,sinonimo,1032,Scyphostelma ventense,NE
@@ -63,13 +63,13 @@ entrada_lista,Peperomia chapensis,CR,82,aceptado,14192,Peperomia chapensis,CR
 entrada_lista,Piper tamayoanum,CR,82,aceptado,14485,Piper tamayoanum,CR
 entrada_lista,Piper sabanaense,CR,82,aceptado,14473,Piper sabanaense,CR
 entrada_lista,Coccoloba yaracuyensis,CR,82,aceptado,15629,Coccoloba yaracuyensis,CR
-entrada_lista,Sterigmapetalum heterodoxum,CR,82,aceptado,16690,Sterigmapetalum heterodoxum,CR
-entrada_lista,Ladenbergia buntingii,CR,82,aceptado,17080,Ladenbergia buntingii,CR
-entrada_lista,Rudgea buntingii,CR,82,aceptado,17557,Rudgea buntingii,CR
-entrada_lista,Phoradendron longiarticulatum,CR,82,aceptado,17986,Phoradendron longiarticulatum,CR
-entrada_lista,Paullinia carrenoi,CR,82,aceptado,18098,Paullinia carrenoi,CR
-entrada_lista,Pentamerista neotropica,CR,82,aceptado,18906,Pentamerista neotropica,CR
-entrada_lista,Tepuianthus yapacanensis,CR,82,aceptado,18931,Tepuianthus yapacanensis,CR
+entrada_lista,Sterigmapetalum heterodoxum,CR,82,aceptado,16691,Sterigmapetalum heterodoxum,CR
+entrada_lista,Ladenbergia buntingii,CR,82,aceptado,17081,Ladenbergia buntingii,CR
+entrada_lista,Rudgea buntingii,CR,82,aceptado,17558,Rudgea buntingii,CR
+entrada_lista,Phoradendron longiarticulatum,CR,82,aceptado,17987,Phoradendron longiarticulatum,CR
+entrada_lista,Paullinia carrenoi,CR,82,aceptado,18099,Paullinia carrenoi,CR
+entrada_lista,Pentamerista neotropica,CR,82,aceptado,18907,Pentamerista neotropica,CR
+entrada_lista,Tepuianthus yapacanensis,CR,82,aceptado,18932,Tepuianthus yapacanensis,CR
 entrada_lista,Philodendron dunstervilleorum,CR,83,aceptado,1372,Philodendron dunstervilleorum,CR
 entrada_lista,Anthurium longissimum subsp. nirguense,CR,83,infraespecifico,1246,Anthurium longissimum,CR
 entrada_lista,Rhodospatha falconensis,CR,83,aceptado,1481,Rhodospatha falconensis,CR
@@ -102,8 +102,8 @@ entrada_lista,Chusquea tessellata,CR,83,aceptado,14786,Chusquea tessellata,CR
 entrada_lista,Cyathea consimilis,EN,83,aceptado,5224,Cyathea consimilis,NE
 entrada_lista,Cyathea parianensis,EN,83,aceptado,5271,Cyathea parianensis,NE
 entrada_lista,Cyathea karsteniana,EN,83,aceptado,5251,Cyathea karsteniana,NE
-entrada_lista,Selaginella hartii,EN,83,aceptado,18451,Selaginella hartii,NE
-entrada_lista,Tectaria amphiblestra,EN,83,aceptado,16162,Tectaria amphiblestra,NE
+entrada_lista,Selaginella hartii,EN,83,aceptado,18452,Selaginella hartii,NE
+entrada_lista,Tectaria amphiblestra,EN,83,aceptado,16163,Tectaria amphiblestra,NE
 entrada_lista,Decussocarpus rospigliosii,EN,83,sinonimo,15454,Retrophyllum rospigliosii,NE
 entrada_lista,Podocarpus pendulifolius,EN,83,aceptado,15448,Podocarpus pendulifolius,NE
 entrada_lista,Ruellia exostemma,EN,83,aceptado,163,Ruellia exostemma,EN
@@ -153,15 +153,15 @@ entrada_lista,Tococa broadwayi,EN,84,sinonimo,10565,Miconia broadwayi,EN
 entrada_lista,Miconia breteleri,EN,84,aceptado,10563,Miconia breteleri,EN
 entrada_lista,Eugenia mcvaughii,EN,84,aceptado,11358,Eugenia mcvaughii,EN
 entrada_lista,Condalia buxifolia,EN,84,sin_cruce,,,
-entrada_lista,Condalia henriquezii,EN,84,aceptado,16652,Condalia henriquezii,EN
-entrada_lista,Sterigmapetalum tachirense,EN,84,aceptado,16692,Sterigmapetalum tachirense,EN
-entrada_lista,Malanea fendleri,EN,84,aceptado,17097,Malanea fendleri,EN
-entrada_lista,Psychotria yaracuyensis,EN,84,aceptado,17483,Psychotria yaracuyensis,EN
-entrada_lista,Ecclinusa parviflora,EN,84,aceptado,18221,Ecclinusa parviflora,EN
-entrada_lista,Cestrum pariense,EN,84,aceptado,18616,Cestrum pariense,EN
-entrada_lista,Trigonia bracteata,EN,84,aceptado,18941,Trigonia bracteata,EN
-entrada_lista,Trigonia costanensis,EN,84,aceptado,18943,Trigonia costanensis,EN
-entrada_lista,Ampelocera macphersonii,EN,84,aceptado,18977,Ampelocera macphersonii,EN
+entrada_lista,Condalia henriquezii,EN,84,aceptado,16653,Condalia henriquezii,EN
+entrada_lista,Sterigmapetalum tachirense,EN,84,aceptado,16693,Sterigmapetalum tachirense,EN
+entrada_lista,Malanea fendleri,EN,84,aceptado,17098,Malanea fendleri,EN
+entrada_lista,Psychotria yaracuyensis,EN,84,aceptado,17484,Psychotria yaracuyensis,EN
+entrada_lista,Ecclinusa parviflora,EN,84,aceptado,18222,Ecclinusa parviflora,EN
+entrada_lista,Cestrum pariense,EN,84,aceptado,18617,Cestrum pariense,EN
+entrada_lista,Trigonia bracteata,EN,84,aceptado,18942,Trigonia bracteata,EN
+entrada_lista,Trigonia costanensis,EN,84,aceptado,18944,Trigonia costanensis,EN
+entrada_lista,Ampelocera macphersonii,EN,84,aceptado,18978,Ampelocera macphersonii,EN
 entrada_lista,Hymenocallis guianensis,EN,84,powo_wcvp_sinonimo,380,Hymenocallis tubiflora,EN
 entrada_lista,Hymenocallis tubiflora,EN,84,aceptado,380,Hymenocallis tubiflora,EN
 entrada_lista,Hymenocallis lobata,EN,84,aceptado,379,Hymenocallis lobata,EN
@@ -224,13 +224,13 @@ entrada_lista,Cyathea venezuelensis,VU,85,aceptado,5308,Cyathea venezuelensis,NE
 entrada_lista,Cyathea dissimilis,VU,85,aceptado,5235,Cyathea dissimilis,NE
 entrada_lista,Dicksonia sellowiana,VU,85,aceptado,5312,Dicksonia sellowiana,NE
 entrada_lista,Equisetum giganteum,VU,85,aceptado,6103,Equisetum giganteum,NE
-entrada_lista,Selaginella cruciformis,VU,85,aceptado,18434,Selaginella cruciformis,NE
+entrada_lista,Selaginella cruciformis,VU,85,aceptado,18435,Selaginella cruciformis,NE
 entrada_lista,Campyloneurum wurdackii,VU,86,aceptado,15697,Campyloneurum wurdackii,NE
-entrada_lista,Polypodium ursipes,VU,86,sinonimo,16064,Pecluma ursipes,NE
+entrada_lista,Polypodium ursipes,VU,86,sinonimo,16065,Pecluma ursipes,NE
 entrada_lista,Thelypteris straminea,VU,86,aceptado,2127,Thelypteris straminea,NE
 entrada_lista,Podocarpus acuminatus,VU,86,aceptado,15440,Podocarpus acuminatus,NE
-entrada_lista,Zamia lecointei,VU,86,aceptado,19457,Zamia lecointei,NE
-entrada_lista,Zamia muricata,VU,86,aceptado,19459,Zamia muricata,NE
+entrada_lista,Zamia lecointei,VU,86,aceptado,19458,Zamia lecointei,NE
+entrada_lista,Zamia muricata,VU,86,aceptado,19460,Zamia muricata,NE
 entrada_lista,Aphelandra micans,VU,86,aceptado,12,Aphelandra micans,VU
 entrada_lista,Ruellia pulverulenta,VU,86,aceptado,176,Ruellia pulverulenta,VU
 entrada_lista,Saurauia oroquensis,VU,86,aceptado,233,Saurauia oroquensis,VU
@@ -367,9 +367,9 @@ entrada_lista,Ouratea chaffanjonii,VU,87,aceptado,11671,Ouratea chaffanjonii,NE
 entrada_lista,Turnera longipes,VU,87,aceptado,13971,Turnera longipes,VU
 entrada_lista,Peperomia maypurensis,VU,87,aceptado,14245,Peperomia maypurensis,VU
 entrada_lista,Coccoloba llewelynii,VU,87,aceptado,15614,Coccoloba llewelynii,VU
-entrada_lista,Simaba orinocensis,VU,87,aceptado,18536,Simaba orinocensis,VU
-entrada_lista,Erisma uncinatum,VU,87,aceptado,19279,Erisma uncinatum,VU
-entrada_lista,Guaiacum officinale,VU,87,aceptado,19487,Guaiacum officinale,VU
+entrada_lista,Simaba orinocensis,VU,87,aceptado,18537,Simaba orinocensis,VU
+entrada_lista,Erisma uncinatum,VU,87,aceptado,19280,Erisma uncinatum,VU
+entrada_lista,Guaiacum officinale,VU,87,aceptado,19488,Guaiacum officinale,VU
 entrada_lista,Sagittaria subulata,VU,87,aceptado,270,Sagittaria subulata,VU
 entrada_lista,Hippeastrum elegans,VU,87,aceptado,373,Hippeastrum elegans,VU
 entrada_lista,Hymenocallis littoralis,VU,87,aceptado,378,Hymenocallis littoralis,NE
@@ -470,7 +470,7 @@ entrada_lista,Chusquea guirigayensis,VU,88,aceptado,14773,Chusquea guirigayensis
 entrada_lista,Aulonemia ximenae,VU,88,aceptado,14670,Aulonemia ximenae,NE
 entrada_lista,Chusquea spencei,VU,88,aceptado,14785,Chusquea spencei,VU
 entrada_lista,Chusquea fendleri,VU,88,aceptado,14770,Chusquea fendleri,VU
-entrada_lista,Renealmia nicolaioides,VU,88,aceptado,19481,Renealmia nicolaioides,VU
+entrada_lista,Renealmia nicolaioides,VU,88,aceptado,19482,Renealmia nicolaioides,VU
 entrada_lista,Cyathea aterrima,NT,88,aceptado,5210,Cyathea aterrima,NE
 entrada_lista,Cyathea meridensis,NT,88,aceptado,5262,Cyathea meridensis,NE
 entrada_lista,Cyathea chiricana,NT,88,aceptado,5221,Cyathea chiricana,NE
@@ -492,15 +492,15 @@ entrada_lista,Cyathea tenera,NT,88,aceptado,5297,Cyathea tenera,NE
 entrada_lista,Cyathea lindeniana,NT,88,aceptado,5256,Cyathea lindeniana,NE
 entrada_lista,Cyathea trichiata,NT,88,aceptado,5302,Cyathea trichiata,NE
 entrada_lista,Cyathea lockwoodiana,NT,88,aceptado,5257,Cyathea lockwoodiana,NE
-entrada_lista,Alansmia concinna,NT,88,sinonimo,15889,Grammitis concinna,NE
-entrada_lista,Cochlidium attenuatum,NT,88,sinonimo,15970,Grammitis tatei,NE
-entrada_lista,Ceradenia fendleri,NT,88,sinonimo,15900,Grammitis fendleri,NE
-entrada_lista,Pleopeltis aturensis,NT,88,aceptado,16070,Pleopeltis aturensis,NE
-entrada_lista,Ceradenia fragillima,NT,88,sinonimo,15903,Grammitis fragillima,NE
-entrada_lista,Polypodium moritzianum,NT,88,aceptado,16105,Polypodium moritzianum,NE
-entrada_lista,Jamesonia auriculata,NT,88,aceptado,16471,Jamesonia auriculata,NE
-entrada_lista,Pteris venezuelensis,NT,88,aceptado,16541,Pteris venezuelensis,NE
-entrada_lista,Jamesonia laxa,NT,88,aceptado,16483,Jamesonia laxa,NE
+entrada_lista,Alansmia concinna,NT,88,sinonimo,15890,Grammitis concinna,NE
+entrada_lista,Cochlidium attenuatum,NT,88,sinonimo,15971,Grammitis tatei,NE
+entrada_lista,Ceradenia fendleri,NT,88,sinonimo,15901,Grammitis fendleri,NE
+entrada_lista,Pleopeltis aturensis,NT,88,aceptado,16071,Pleopeltis aturensis,NE
+entrada_lista,Ceradenia fragillima,NT,88,sinonimo,15904,Grammitis fragillima,NE
+entrada_lista,Polypodium moritzianum,NT,88,aceptado,16106,Polypodium moritzianum,NE
+entrada_lista,Jamesonia auriculata,NT,88,aceptado,16472,Jamesonia auriculata,NE
+entrada_lista,Pteris venezuelensis,NT,88,aceptado,16542,Pteris venezuelensis,NE
+entrada_lista,Jamesonia laxa,NT,88,aceptado,16484,Jamesonia laxa,NE
 entrada_lista,Podocarpus coriaceus,NT,89,aceptado,15444,Podocarpus coriaceus,NE
 entrada_lista,Prumnopitys harmsiana,NT,89,sinonimo,15439,Pectinopitys harmsiana,NE
 entrada_lista,Podocarpus guatemalensis,NT,89,aceptado,15445,Podocarpus guatemalensis,NE
@@ -652,75 +652,75 @@ entrada_lista,Piper multiplinervium,NT,90,aceptado,14425,Piper multiplinervium,N
 entrada_lista,Piper veraguense var. venezuelense,NT,90,infraespecifico,14497,Piper veraguense,NE
 entrada_lista,Coccoloba striata,NT,90,aceptado,15624,Coccoloba striata,NE
 entrada_lista,Triplaris weigeltiana,NT,90,aceptado,15665,Triplaris weigeltiana,NE
-entrada_lista,Panopsis parimensis,NT,90,aceptado,16346,Panopsis parimensis,NE
-entrada_lista,Panopsis rubescens,NT,90,aceptado,16351,Panopsis rubescens,NE
-entrada_lista,Rhamnus goudotiana,NT,90,sinonimo,16654,Frangula goudotiana,NE
-entrada_lista,Rhamnus ulei,NT,90,sinonimo,16661,Frangula ulei,NE
-entrada_lista,Rhamnus lindeniana,NT,90,sinonimo,16655,Frangula lindeniana,NE
-entrada_lista,Ziziphus cinnamomum,NT,90,powo_wcvp_sinonimo,16674,Sarcomphalus cinnamomum,NE
-entrada_lista,Rhizophora mangle,NT,90,aceptado,16683,Rhizophora mangle,NE
-entrada_lista,Polylepis sericea,NT,90,aceptado,16721,Polylepis sericea,NE
-entrada_lista,Alseis microcarpa,NT,90,aceptado,16771,Alseis microcarpa,NE
-entrada_lista,Platycarpum rhododactylum,NT,90,aceptado,17423,Platycarpum rhododactylum,NE
-entrada_lista,Arcytophyllum nitidum,NT,90,aceptado,16790,Arcytophyllum nitidum,NE
-entrada_lista,Platycarpum rugosum,NT,90,aceptado,17424,Platycarpum rugosum,NE
-entrada_lista,Arcytophyllum venezuelanum,NT,90,aceptado,16791,Arcytophyllum venezuelanum,NE
-entrada_lista,Platycarpum schultesii var. zarucchii,NT,90,infraespecifico,17425,Platycarpum schultesii,NE
-entrada_lista,Bathysa perijaensis,NT,90,aceptado,16793,Bathysa perijaensis,NE
-entrada_lista,Psychotria aristeguietae,NT,90,aceptado,17437,Psychotria aristeguietae,NE
-entrada_lista,Borojoa venezuelensis,NT,90,sinonimo,16768,Alibertia venezuelensis,NE
-entrada_lista,Psychotria aroensis,NT,90,aceptado,17438,Psychotria aroensis,NE
-entrada_lista,Cinchona pubescens,NT,90,aceptado,16841,Cinchona pubescens,NE
-entrada_lista,Psychotria calciphila,NT,90,aceptado,17445,Psychotria calciphila,NE
-entrada_lista,Gleasonia duidana var. duidana,NT,90,infraespecifico,16993,Gleasonia duidana,NE
-entrada_lista,Psychotria manaraeana,NT,90,powo_wcvp_sinonimo,17329,Palicourea manaraeana,NE
-entrada_lista,Gleasonia duidana var. latifolia,NT,90,infraespecifico,16993,Gleasonia duidana,NE
-entrada_lista,Psychotria perijaensis,NT,90,aceptado,17470,Psychotria perijaensis,NE
-entrada_lista,Hoffmannia larensis,NT,90,aceptado,17041,Hoffmannia larensis,NE
-entrada_lista,Psychotria sanluisensis,NT,90,aceptado,17475,Psychotria sanluisensis,NE
-entrada_lista,Holstianthus barbigularis,NT,90,aceptado,17047,Holstianthus barbigularis,NE
-entrada_lista,Remijia delascioi,NT,90,aceptado,17505,Remijia delascioi,NE
-entrada_lista,Limnosipanea spruceana,NT,90,aceptado,17089,Limnosipanea spruceana,NE
-entrada_lista,Remijia morilloi,NT,90,aceptado,17515,Remijia morilloi,NE
-entrada_lista,Notopleura agostinii,NT,90,aceptado,17154,Notopleura agostinii,NE
-entrada_lista,Rustia condamineoides,NT,90,aceptado,17587,Rustia condamineoides,NE
-entrada_lista,Notopleura terepaimensis,NT,90,aceptado,17181,Notopleura terepaimensis,NE
-entrada_lista,Rustia venezuelensis,NT,90,aceptado,17589,Rustia venezuelensis,NE
-entrada_lista,Platycarpum decipiens,NT,90,aceptado,17418,Platycarpum decipiens,NE
-entrada_lista,Simira lezamae,NT,90,aceptado,17630,Simira lezamae,NE
-entrada_lista,Platycarpum maguirei,NT,90,aceptado,17420,Platycarpum maguirei,NE
-entrada_lista,Simira rubescens,NT,90,aceptado,17633,Simira rubescens,NE
-entrada_lista,Platycarpum negrense,NT,90,aceptado,17421,Platycarpum negrense,NE
-entrada_lista,Spermacoce perijaensis,NT,90,sinonimo,17694,Tobagoa perijaensis,NE
-entrada_lista,Platycarpum orinocense var. grandiflorum,NT,90,infraespecifico,17422,Platycarpum orinocense,NE
-entrada_lista,Spathelia ulei,NT,90,sinonimo,17785,Sohnreyia ulei,NE
-entrada_lista,Dilodendron costaricense,NT,90,aceptado,18064,Dilodendron costaricense,NE
+entrada_lista,Panopsis parimensis,NT,90,aceptado,16347,Panopsis parimensis,NE
+entrada_lista,Panopsis rubescens,NT,90,aceptado,16352,Panopsis rubescens,NE
+entrada_lista,Rhamnus goudotiana,NT,90,sinonimo,16655,Frangula goudotiana,NE
+entrada_lista,Rhamnus ulei,NT,90,sinonimo,16662,Frangula ulei,NE
+entrada_lista,Rhamnus lindeniana,NT,90,sinonimo,16656,Frangula lindeniana,NE
+entrada_lista,Ziziphus cinnamomum,NT,90,powo_wcvp_sinonimo,16675,Sarcomphalus cinnamomum,NE
+entrada_lista,Rhizophora mangle,NT,90,aceptado,16684,Rhizophora mangle,NE
+entrada_lista,Polylepis sericea,NT,90,aceptado,16722,Polylepis sericea,NE
+entrada_lista,Alseis microcarpa,NT,90,aceptado,16772,Alseis microcarpa,NE
+entrada_lista,Platycarpum rhododactylum,NT,90,aceptado,17424,Platycarpum rhododactylum,NE
+entrada_lista,Arcytophyllum nitidum,NT,90,aceptado,16791,Arcytophyllum nitidum,NE
+entrada_lista,Platycarpum rugosum,NT,90,aceptado,17425,Platycarpum rugosum,NE
+entrada_lista,Arcytophyllum venezuelanum,NT,90,aceptado,16792,Arcytophyllum venezuelanum,NE
+entrada_lista,Platycarpum schultesii var. zarucchii,NT,90,infraespecifico,17426,Platycarpum schultesii,NE
+entrada_lista,Bathysa perijaensis,NT,90,aceptado,16794,Bathysa perijaensis,NE
+entrada_lista,Psychotria aristeguietae,NT,90,aceptado,17438,Psychotria aristeguietae,NE
+entrada_lista,Borojoa venezuelensis,NT,90,sinonimo,16769,Alibertia venezuelensis,NE
+entrada_lista,Psychotria aroensis,NT,90,aceptado,17439,Psychotria aroensis,NE
+entrada_lista,Cinchona pubescens,NT,90,aceptado,16842,Cinchona pubescens,NE
+entrada_lista,Psychotria calciphila,NT,90,aceptado,17446,Psychotria calciphila,NE
+entrada_lista,Gleasonia duidana var. duidana,NT,90,infraespecifico,16994,Gleasonia duidana,NE
+entrada_lista,Psychotria manaraeana,NT,90,powo_wcvp_sinonimo,17330,Palicourea manaraeana,NE
+entrada_lista,Gleasonia duidana var. latifolia,NT,90,infraespecifico,16994,Gleasonia duidana,NE
+entrada_lista,Psychotria perijaensis,NT,90,aceptado,17471,Psychotria perijaensis,NE
+entrada_lista,Hoffmannia larensis,NT,90,aceptado,17042,Hoffmannia larensis,NE
+entrada_lista,Psychotria sanluisensis,NT,90,aceptado,17476,Psychotria sanluisensis,NE
+entrada_lista,Holstianthus barbigularis,NT,90,aceptado,17048,Holstianthus barbigularis,NE
+entrada_lista,Remijia delascioi,NT,90,aceptado,17506,Remijia delascioi,NE
+entrada_lista,Limnosipanea spruceana,NT,90,aceptado,17090,Limnosipanea spruceana,NE
+entrada_lista,Remijia morilloi,NT,90,aceptado,17516,Remijia morilloi,NE
+entrada_lista,Notopleura agostinii,NT,90,aceptado,17155,Notopleura agostinii,NE
+entrada_lista,Rustia condamineoides,NT,90,aceptado,17588,Rustia condamineoides,NE
+entrada_lista,Notopleura terepaimensis,NT,90,aceptado,17182,Notopleura terepaimensis,NE
+entrada_lista,Rustia venezuelensis,NT,90,aceptado,17590,Rustia venezuelensis,NE
+entrada_lista,Platycarpum decipiens,NT,90,aceptado,17419,Platycarpum decipiens,NE
+entrada_lista,Simira lezamae,NT,90,aceptado,17631,Simira lezamae,NE
+entrada_lista,Platycarpum maguirei,NT,90,aceptado,17421,Platycarpum maguirei,NE
+entrada_lista,Simira rubescens,NT,90,aceptado,17634,Simira rubescens,NE
+entrada_lista,Platycarpum negrense,NT,90,aceptado,17422,Platycarpum negrense,NE
+entrada_lista,Spermacoce perijaensis,NT,90,sinonimo,17695,Tobagoa perijaensis,NE
+entrada_lista,Platycarpum orinocense var. grandiflorum,NT,90,infraespecifico,17423,Platycarpum orinocense,NE
+entrada_lista,Spathelia ulei,NT,90,sinonimo,17786,Sohnreyia ulei,NE
+entrada_lista,Dilodendron costaricense,NT,90,aceptado,18065,Dilodendron costaricense,NE
 entrada_lista,Paullinia carpopoda,NT,90,sin_cruce,,,
-entrada_lista,Dilodendron elegans,NT,90,aceptado,18065,Dilodendron elegans,NE
-entrada_lista,Sapindus saponaria,NT,90,aceptado,18149,Sapindus saponaria,NE
-entrada_lista,Melicoccus bijugatus,NT,90,aceptado,18087,Melicoccus bijugatus,NE
-entrada_lista,Micropholis humboldtiana,NT,90,aceptado,18246,Micropholis humboldtiana,NE
-entrada_lista,Pouteria gabrielensis,NT,90,aceptado,18280,Pouteria gabrielensis,NE
-entrada_lista,Pouteria canaimaensis,NT,90,aceptado,18270,Pouteria canaimaensis,NE
-entrada_lista,Pouteria sipapoensis,NT,90,aceptado,18306,Pouteria sipapoensis,NE
-entrada_lista,Heliamphora heterodoxa,NT,90,aceptado,18340,Heliamphora heterodoxa,NE
-entrada_lista,Heliamphora nutans,NT,90,aceptado,18345,Heliamphora nutans,NE
-entrada_lista,Alonsoa meridionalis,NT,90,aceptado,18400,Alonsoa meridionalis,NE
-entrada_lista,Simarouba amara,NT,90,aceptado,18537,Simarouba amara,NE
-entrada_lista,Turpinia occidentalis,NT,90,aceptado,18849,Turpinia occidentalis,NE
-entrada_lista,Styrax glaber,NT,90,aceptado,18859,Styrax glaber,NE
-entrada_lista,Styrax guyanensis,NT,90,aceptado,18863,Styrax guyanensis,NE
-entrada_lista,Symplocos yapacanensis,NT,90,aceptado,18899,Symplocos yapacanensis,NE
-entrada_lista,Phyla linearis,NT,90,aceptado,19171,Phyla linearis,NE
-entrada_lista,Leonia triandra,NT,91,aceptado,19209,Leonia triandra,NE
-entrada_lista,Rinorea endotricha,NT,91,aceptado,19229,Rinorea endotricha,NE
-entrada_lista,Qualea acuminata,NT,91,aceptado,19280,Qualea acuminata,NE
-entrada_lista,Vochysia lehmannii,NT,91,aceptado,19325,Vochysia lehmannii,NE
-entrada_lista,Qualea dinizii,NT,91,aceptado,19283,Qualea dinizii,NE
-entrada_lista,Vochysia tetraphylla,NT,91,aceptado,19341,Vochysia tetraphylla,NE
-entrada_lista,Vochysia ferruginea,NT,91,aceptado,19317,Vochysia ferruginea,NE
-entrada_lista,Vochysia vismiifolia,NT,91,aceptado,19345,Vochysia vismiifolia,NE
-entrada_lista,Bulnesia arborea,NT,91,sinonimo,19490,Plectrocarpa arborea,NE
+entrada_lista,Dilodendron elegans,NT,90,aceptado,18066,Dilodendron elegans,NE
+entrada_lista,Sapindus saponaria,NT,90,aceptado,18150,Sapindus saponaria,NE
+entrada_lista,Melicoccus bijugatus,NT,90,aceptado,18088,Melicoccus bijugatus,NE
+entrada_lista,Micropholis humboldtiana,NT,90,aceptado,18247,Micropholis humboldtiana,NE
+entrada_lista,Pouteria gabrielensis,NT,90,aceptado,18281,Pouteria gabrielensis,NE
+entrada_lista,Pouteria canaimaensis,NT,90,aceptado,18271,Pouteria canaimaensis,NE
+entrada_lista,Pouteria sipapoensis,NT,90,aceptado,18307,Pouteria sipapoensis,NE
+entrada_lista,Heliamphora heterodoxa,NT,90,aceptado,18341,Heliamphora heterodoxa,NE
+entrada_lista,Heliamphora nutans,NT,90,aceptado,18346,Heliamphora nutans,NE
+entrada_lista,Alonsoa meridionalis,NT,90,aceptado,18401,Alonsoa meridionalis,NE
+entrada_lista,Simarouba amara,NT,90,aceptado,18538,Simarouba amara,NE
+entrada_lista,Turpinia occidentalis,NT,90,aceptado,18850,Turpinia occidentalis,NE
+entrada_lista,Styrax glaber,NT,90,aceptado,18860,Styrax glaber,NE
+entrada_lista,Styrax guyanensis,NT,90,aceptado,18864,Styrax guyanensis,NE
+entrada_lista,Symplocos yapacanensis,NT,90,aceptado,18900,Symplocos yapacanensis,NE
+entrada_lista,Phyla linearis,NT,90,aceptado,19172,Phyla linearis,NE
+entrada_lista,Leonia triandra,NT,91,aceptado,19210,Leonia triandra,NE
+entrada_lista,Rinorea endotricha,NT,91,aceptado,19230,Rinorea endotricha,NE
+entrada_lista,Qualea acuminata,NT,91,aceptado,19281,Qualea acuminata,NE
+entrada_lista,Vochysia lehmannii,NT,91,aceptado,19326,Vochysia lehmannii,NE
+entrada_lista,Qualea dinizii,NT,91,aceptado,19284,Qualea dinizii,NE
+entrada_lista,Vochysia tetraphylla,NT,91,aceptado,19342,Vochysia tetraphylla,NE
+entrada_lista,Vochysia ferruginea,NT,91,aceptado,19318,Vochysia ferruginea,NE
+entrada_lista,Vochysia vismiifolia,NT,91,aceptado,19346,Vochysia vismiifolia,NE
+entrada_lista,Bulnesia arborea,NT,91,sinonimo,19491,Plectrocarpa arborea,NE
 entrada_lista,Philodendron inaequilaterum,NT,91,aceptado,1393,Philodendron inaequilaterum,NE
 entrada_lista,Rhodospatha perezii,NT,91,aceptado,1489,Rhodospatha perezii,NE
 entrada_lista,Philodendron mesae,NT,91,aceptado,1416,Philodendron mesae,NE
@@ -807,15 +807,15 @@ entrada_lista,Stelis sanluisensis,NT,91,aceptado,13645,Stelis sanluisensis,NE
 entrada_lista,Lepanthes aquila-borussiae,NT,91,aceptado,12768,Lepanthes aquila-borussiae,NE
 entrada_lista,Zygosepalum tatei,NT,91,aceptado,13764,Zygosepalum tatei,NE
 entrada_lista,Ichnanthus tectus,NT,91,aceptado,14983,Ichnanthus tectus,NE
-entrada_lista,Schoenocephalium cucullatum,NT,91,aceptado,16612,Schoenocephalium cucullatum,NE
-entrada_lista,Vellozia tubiflora,NT,91,aceptado,19104,Vellozia tubiflora,NE
-entrada_lista,Xyris columbiana,NT,91,aceptado,19387,Xyris columbiana,NE
-entrada_lista,Xyris oxylepis,NT,91,aceptado,19423,Xyris oxylepis,NE
-entrada_lista,Xyris contracta,NT,91,aceptado,19390,Xyris contracta,NE
-entrada_lista,Xyris paraensis var. paraensis,NT,91,infraespecifico,19424,Xyris paraensis,NE
-entrada_lista,Xyris cyperoides,NT,91,aceptado,19393,Xyris cyperoides,NE
-entrada_lista,Xyris subulata var. acutifolia,NT,91,infraespecifico,19440,Xyris subulata,NE
-entrada_lista,Xyris neblinae,NT,91,aceptado,19421,Xyris neblinae,NE
+entrada_lista,Schoenocephalium cucullatum,NT,91,aceptado,16613,Schoenocephalium cucullatum,NE
+entrada_lista,Vellozia tubiflora,NT,91,aceptado,19105,Vellozia tubiflora,NE
+entrada_lista,Xyris columbiana,NT,91,aceptado,19388,Xyris columbiana,NE
+entrada_lista,Xyris oxylepis,NT,91,aceptado,19424,Xyris oxylepis,NE
+entrada_lista,Xyris contracta,NT,91,aceptado,19391,Xyris contracta,NE
+entrada_lista,Xyris paraensis var. paraensis,NT,91,infraespecifico,19425,Xyris paraensis,NE
+entrada_lista,Xyris cyperoides,NT,91,aceptado,19394,Xyris cyperoides,NE
+entrada_lista,Xyris subulata var. acutifolia,NT,91,infraespecifico,19441,Xyris subulata,NE
+entrada_lista,Xyris neblinae,NT,91,aceptado,19422,Xyris neblinae,NE
 entrada_lista,Asplenium chimantae,LC,96,aceptado,1870,Asplenium chimantae,NE
 entrada_lista,Asplenium cowanii,LC,96,aceptado,1874,Asplenium cowanii,NE
 entrada_lista,Athyrium dombeyi,LC,96,aceptado,1937,Athyrium dombeyi,NE
@@ -868,28 +868,28 @@ entrada_lista,Cyathea steyermarkii,LC,97,aceptado,5292,Cyathea steyermarkii,NE
 entrada_lista,Cyathea williamsii,LC,97,aceptado,5310,Cyathea williamsii,NE
 entrada_lista,Culcita coniifolia,LC,97,aceptado,5201,Culcita coniifolia,NE
 entrada_lista,Elaphoglossum appressum,LC,97,aceptado,15730,Elaphoglossum appressum,NE
-entrada_lista,Stigmatopteris lechleri,LC,97,aceptado,16155,Stigmatopteris lechleri,NE
+entrada_lista,Stigmatopteris lechleri,LC,97,aceptado,16156,Stigmatopteris lechleri,NE
 entrada_lista,Elaphoglossum deorsum,LC,97,aceptado,15752,Elaphoglossum deorsum,NE
-entrada_lista,Stigmatopteris nephrodioides,LC,97,aceptado,16157,Stigmatopteris nephrodioides,NE
-entrada_lista,Polybotrya sorbifolia,LC,97,aceptado,16101,Polybotrya sorbifolia,NE
+entrada_lista,Stigmatopteris nephrodioides,LC,97,aceptado,16158,Stigmatopteris nephrodioides,NE
+entrada_lista,Polybotrya sorbifolia,LC,97,aceptado,16102,Polybotrya sorbifolia,NE
 entrada_lista,Lophosoria quadripinnata,LC,97,aceptado,5313,Lophosoria quadripinnata,NE
 entrada_lista,Metaxya rostrata,LC,97,aceptado,5318,Metaxya rostrata,NE
 entrada_lista,Plagiogyria semicordata,LC,97,sinonimo,5320,Plagiogyria pectinata,NE
-entrada_lista,Ceradenia arthrothrix,LC,97,sinonimo,15877,Grammitis arthrothrix,NE
+entrada_lista,Ceradenia arthrothrix,LC,97,sinonimo,15878,Grammitis arthrothrix,NE
 entrada_lista,Cochlidium pumilum,LC,97,sin_cruce,,,
-entrada_lista,Ceradenia jungermannioides,LC,97,sinonimo,15909,Grammitis jungermannioides,NE
-entrada_lista,Serpocaulon lasiopus,LC,97,aceptado,16137,Serpocaulon lasiopus,NE
-entrada_lista,Adiantopsis crinoidea,LC,97,sinonimo,16432,Hemionitis crinoidea,NE
-entrada_lista,Pterozonium scopulinum,LC,97,aceptado,16552,Pterozonium scopulinum,NE
-entrada_lista,Adiantopsis ternata,LC,97,powo_wcvp_sinonimo,16458,Hemionitis radiata,NE
-entrada_lista,Pterozonium spectabile,LC,97,aceptado,16553,Pterozonium spectabile,NE
-entrada_lista,Pterozonium cyclosorum,LC,97,aceptado,16545,Pterozonium cyclosorum,NE
-entrada_lista,Pterozonium steyermarkii,LC,97,aceptado,16554,Pterozonium steyermarkii,NE
-entrada_lista,Pterozonium elaphoglossoides,LC,97,aceptado,16546,Pterozonium elaphoglossoides,NE
-entrada_lista,Pterozonium tatei,LC,97,aceptado,16555,Pterozonium tatei,NE
-entrada_lista,Pterozonium lineare,LC,97,aceptado,16547,Pterozonium lineare,NE
-entrada_lista,Pterozonium terrestre,LC,97,aceptado,16556,Pterozonium terrestre,NE
-entrada_lista,Pterozonium retroflexum,LC,97,aceptado,16551,Pterozonium retroflexum,NE
+entrada_lista,Ceradenia jungermannioides,LC,97,sinonimo,15910,Grammitis jungermannioides,NE
+entrada_lista,Serpocaulon lasiopus,LC,97,aceptado,16138,Serpocaulon lasiopus,NE
+entrada_lista,Adiantopsis crinoidea,LC,97,sinonimo,16433,Hemionitis crinoidea,NE
+entrada_lista,Pterozonium scopulinum,LC,97,aceptado,16553,Pterozonium scopulinum,NE
+entrada_lista,Adiantopsis ternata,LC,97,powo_wcvp_sinonimo,16459,Hemionitis radiata,NE
+entrada_lista,Pterozonium spectabile,LC,97,aceptado,16554,Pterozonium spectabile,NE
+entrada_lista,Pterozonium cyclosorum,LC,97,aceptado,16546,Pterozonium cyclosorum,NE
+entrada_lista,Pterozonium steyermarkii,LC,97,aceptado,16555,Pterozonium steyermarkii,NE
+entrada_lista,Pterozonium elaphoglossoides,LC,97,aceptado,16547,Pterozonium elaphoglossoides,NE
+entrada_lista,Pterozonium tatei,LC,97,aceptado,16556,Pterozonium tatei,NE
+entrada_lista,Pterozonium lineare,LC,97,aceptado,16548,Pterozonium lineare,NE
+entrada_lista,Pterozonium terrestre,LC,97,aceptado,16557,Pterozonium terrestre,NE
+entrada_lista,Pterozonium retroflexum,LC,97,aceptado,16552,Pterozonium retroflexum,NE
 entrada_lista,Thelypteris arenosa,LC,97,aceptado,2042,Thelypteris arenosa,NE
 entrada_lista,Thelypteris paucijuga,LC,97,aceptado,2100,Thelypteris paucijuga,NE
 entrada_lista,Thelypteris frigida,LC,97,aceptado,2070,Thelypteris frigida,NE
@@ -1360,59 +1360,59 @@ entrada_lista,Peperomia croizatiana,LC,100,aceptado,14198,Peperomia croizatiana,
 entrada_lista,Coccoloba portuguesana,LC,100,aceptado,15623,Coccoloba portuguesana,NE
 entrada_lista,Triplaris caracasana,LC,100,aceptado,15662,Triplaris caracasana,NE
 entrada_lista,Ruprechtia howardiana,LC,100,aceptado,15657,Ruprechtia howardiana,NE
-entrada_lista,Ardisia foetida,LC,100,aceptado,16220,Ardisia foetida,NE
-entrada_lista,Cybianthus marginatus,LC,100,aceptado,16270,Cybianthus marginatus,NE
-entrada_lista,Cybianthus breweri,LC,100,aceptado,16239,Cybianthus breweri,NE
-entrada_lista,Cybianthus perseoides,LC,100,aceptado,16277,Cybianthus perseoides,NE
-entrada_lista,Cybianthus magnus subsp. magnus,LC,100,infraespecifico,16268,Cybianthus magnus,NE
-entrada_lista,Cybianthus stapfii,LC,100,aceptado,16294,Cybianthus stapfii,NE
-entrada_lista,Chalepophyllum guyanense,LC,100,aceptado,16812,Chalepophyllum guyanense,NE
-entrada_lista,Spermacoce aristeguietiana,LC,100,powo_variante_asumida,17650,Spermacoce aristeguietana,NE
-entrada_lista,Ryania speciosa,LC,100,aceptado,17892,Ryania speciosa,NE
-entrada_lista,Xylosma intermedia,LC,100,aceptado,17900,Xylosma intermedia,NE
-entrada_lista,Ryania speciosa var. stipularis,LC,100,infraespecifico,17892,Ryania speciosa,NE
-entrada_lista,Xylosma paucinervosa,LC,100,aceptado,17902,Xylosma paucinervosa,NE
-entrada_lista,Xylosma avilae,LC,100,aceptado,17895,Xylosma avilae,NE
-entrada_lista,Chromolucuma rubriflora,LC,100,aceptado,18204,Chromolucuma rubriflora,NE
-entrada_lista,Elaeoluma crispa,LC,100,aceptado,18224,Elaeoluma crispa,NE
-entrada_lista,Chrysophyllum scalare,LC,100,sinonimo,18326,Ragala scalaris,NE
-entrada_lista,Manilkara bidentata,LC,100,aceptado,18237,Manilkara bidentata,NE
-entrada_lista,Chrysophyllum venezuelanense,LC,100,sinonimo,18213,Cornuella venezuelanensis,NE
-entrada_lista,Manilkara bolivarensis,LC,100,aceptado,18238,Manilkara bolivarensis,NE
-entrada_lista,Ecclinusa bullata,LC,100,aceptado,18216,Ecclinusa bullata,NE
-entrada_lista,Micropholis casiquiarensis,LC,100,aceptado,18241,Micropholis casiquiarensis,NE
-entrada_lista,Ecclinusa orinocoensis,LC,100,aceptado,18220,Ecclinusa orinocoensis,NE
-entrada_lista,Micropholis maguirei,LC,100,aceptado,18248,Micropholis maguirei,NE
-entrada_lista,Ecclinusa ulei,LC,100,aceptado,18223,Ecclinusa ulei,NE
-entrada_lista,Micropholis spectabilis,LC,100,aceptado,18253,Micropholis spectabilis,NE
-entrada_lista,Micropholis splendens,LC,101,aceptado,18254,Micropholis splendens,NE
-entrada_lista,Pouteria maguirei,LC,101,aceptado,18287,Pouteria maguirei,NE
-entrada_lista,Micropholis suborbicularis,LC,101,aceptado,18255,Micropholis suborbicularis,NE
-entrada_lista,Pouteria orinocoensis,LC,101,aceptado,18291,Pouteria orinocoensis,NE
-entrada_lista,Pouteria anteridata,LC,101,aceptado,18263,Pouteria anteridata,NE
-entrada_lista,Pouteria pimichinensis,LC,101,aceptado,18294,Pouteria pimichinensis,NE
-entrada_lista,Pouteria arcuata,LC,101,aceptado,18264,Pouteria arcuata,NE
-entrada_lista,Pouteria puberula,LC,101,aceptado,18297,Pouteria puberula,NE
-entrada_lista,Pouteria atabapoensis,LC,101,aceptado,18265,Pouteria atabapoensis,NE
-entrada_lista,Pouteria reticulata,LC,101,aceptado,18298,Pouteria reticulata,NE
-entrada_lista,Pouteria caimito,LC,101,aceptado,18269,Pouteria caimito,NE
-entrada_lista,Pouteria rigida subsp. rigida,LC,101,infraespecifico,18299,Pouteria rigida,NE
-entrada_lista,Pouteria cayennensis,LC,101,aceptado,18271,Pouteria cayennensis,NE
-entrada_lista,Pouteria rigidopsis,LC,101,aceptado,18300,Pouteria rigidopsis,NE
-entrada_lista,Pouteria egregia,LC,101,aceptado,18277,Pouteria egregia,NE
-entrada_lista,Pouteria scrobiculata,LC,101,aceptado,18304,Pouteria scrobiculata,NE
-entrada_lista,Pouteria eugeniifolia,LC,101,aceptado,18279,Pouteria eugeniifolia,NE
-entrada_lista,Sideroxylon obtusifolium subsp. obtusifolium,LC,101,infraespecifico,18330,Sideroxylon obtusifolium,NE
-entrada_lista,Pouteria hispida,LC,101,sinonimo,18284,Pouteria guianensis,NE
-entrada_lista,Schoepfia clarkii,LC,101,aceptado,18395,Schoepfia clarkii,NE
-entrada_lista,Schoepfia tepuiensis,LC,101,aceptado,18398,Schoepfia tepuiensis,NE
-entrada_lista,Schwenckia huberi,LC,101,aceptado,18698,Schwenckia huberi,NE
-entrada_lista,Cecropia sciadophylla,LC,101,aceptado,19000,Cecropia sciadophylla,NE
-entrada_lista,Pourouma bolivarensis,LC,101,aceptado,19075,Pourouma bolivarensis,NE
-entrada_lista,Coussapoa argentea,LC,101,aceptado,19003,Coussapoa argentea,NE
-entrada_lista,Pourouma guianensis subsp. venezuelensis,LC,101,infraespecifico,19079,Pourouma guianensis,NE
-entrada_lista,Coussapoa asperifolia subsp. magnifolia,LC,101,infraespecifico,19004,Coussapoa asperifolia,NE
-entrada_lista,Rinorea oraria,LC,101,sinonimo,19197,Bribria oraria,NE
+entrada_lista,Ardisia foetida,LC,100,aceptado,16221,Ardisia foetida,NE
+entrada_lista,Cybianthus marginatus,LC,100,aceptado,16271,Cybianthus marginatus,NE
+entrada_lista,Cybianthus breweri,LC,100,aceptado,16240,Cybianthus breweri,NE
+entrada_lista,Cybianthus perseoides,LC,100,aceptado,16278,Cybianthus perseoides,NE
+entrada_lista,Cybianthus magnus subsp. magnus,LC,100,infraespecifico,16269,Cybianthus magnus,NE
+entrada_lista,Cybianthus stapfii,LC,100,aceptado,16295,Cybianthus stapfii,NE
+entrada_lista,Chalepophyllum guyanense,LC,100,aceptado,16813,Chalepophyllum guyanense,NE
+entrada_lista,Spermacoce aristeguietiana,LC,100,powo_variante_asumida,17651,Spermacoce aristeguietana,NE
+entrada_lista,Ryania speciosa,LC,100,aceptado,17893,Ryania speciosa,NE
+entrada_lista,Xylosma intermedia,LC,100,aceptado,17901,Xylosma intermedia,NE
+entrada_lista,Ryania speciosa var. stipularis,LC,100,infraespecifico,17893,Ryania speciosa,NE
+entrada_lista,Xylosma paucinervosa,LC,100,aceptado,17903,Xylosma paucinervosa,NE
+entrada_lista,Xylosma avilae,LC,100,aceptado,17896,Xylosma avilae,NE
+entrada_lista,Chromolucuma rubriflora,LC,100,aceptado,18205,Chromolucuma rubriflora,NE
+entrada_lista,Elaeoluma crispa,LC,100,aceptado,18225,Elaeoluma crispa,NE
+entrada_lista,Chrysophyllum scalare,LC,100,sinonimo,18327,Ragala scalaris,NE
+entrada_lista,Manilkara bidentata,LC,100,aceptado,18238,Manilkara bidentata,NE
+entrada_lista,Chrysophyllum venezuelanense,LC,100,sinonimo,18214,Cornuella venezuelanensis,NE
+entrada_lista,Manilkara bolivarensis,LC,100,aceptado,18239,Manilkara bolivarensis,NE
+entrada_lista,Ecclinusa bullata,LC,100,aceptado,18217,Ecclinusa bullata,NE
+entrada_lista,Micropholis casiquiarensis,LC,100,aceptado,18242,Micropholis casiquiarensis,NE
+entrada_lista,Ecclinusa orinocoensis,LC,100,aceptado,18221,Ecclinusa orinocoensis,NE
+entrada_lista,Micropholis maguirei,LC,100,aceptado,18249,Micropholis maguirei,NE
+entrada_lista,Ecclinusa ulei,LC,100,aceptado,18224,Ecclinusa ulei,NE
+entrada_lista,Micropholis spectabilis,LC,100,aceptado,18254,Micropholis spectabilis,NE
+entrada_lista,Micropholis splendens,LC,101,aceptado,18255,Micropholis splendens,NE
+entrada_lista,Pouteria maguirei,LC,101,aceptado,18288,Pouteria maguirei,NE
+entrada_lista,Micropholis suborbicularis,LC,101,aceptado,18256,Micropholis suborbicularis,NE
+entrada_lista,Pouteria orinocoensis,LC,101,aceptado,18292,Pouteria orinocoensis,NE
+entrada_lista,Pouteria anteridata,LC,101,aceptado,18264,Pouteria anteridata,NE
+entrada_lista,Pouteria pimichinensis,LC,101,aceptado,18295,Pouteria pimichinensis,NE
+entrada_lista,Pouteria arcuata,LC,101,aceptado,18265,Pouteria arcuata,NE
+entrada_lista,Pouteria puberula,LC,101,aceptado,18298,Pouteria puberula,NE
+entrada_lista,Pouteria atabapoensis,LC,101,aceptado,18266,Pouteria atabapoensis,NE
+entrada_lista,Pouteria reticulata,LC,101,aceptado,18299,Pouteria reticulata,NE
+entrada_lista,Pouteria caimito,LC,101,aceptado,18270,Pouteria caimito,NE
+entrada_lista,Pouteria rigida subsp. rigida,LC,101,infraespecifico,18300,Pouteria rigida,NE
+entrada_lista,Pouteria cayennensis,LC,101,aceptado,18272,Pouteria cayennensis,NE
+entrada_lista,Pouteria rigidopsis,LC,101,aceptado,18301,Pouteria rigidopsis,NE
+entrada_lista,Pouteria egregia,LC,101,aceptado,18278,Pouteria egregia,NE
+entrada_lista,Pouteria scrobiculata,LC,101,aceptado,18305,Pouteria scrobiculata,NE
+entrada_lista,Pouteria eugeniifolia,LC,101,aceptado,18280,Pouteria eugeniifolia,NE
+entrada_lista,Sideroxylon obtusifolium subsp. obtusifolium,LC,101,infraespecifico,18331,Sideroxylon obtusifolium,NE
+entrada_lista,Pouteria hispida,LC,101,sinonimo,18285,Pouteria guianensis,NE
+entrada_lista,Schoepfia clarkii,LC,101,aceptado,18396,Schoepfia clarkii,NE
+entrada_lista,Schoepfia tepuiensis,LC,101,aceptado,18399,Schoepfia tepuiensis,NE
+entrada_lista,Schwenckia huberi,LC,101,aceptado,18699,Schwenckia huberi,NE
+entrada_lista,Cecropia sciadophylla,LC,101,aceptado,19001,Cecropia sciadophylla,NE
+entrada_lista,Pourouma bolivarensis,LC,101,aceptado,19076,Pourouma bolivarensis,NE
+entrada_lista,Coussapoa argentea,LC,101,aceptado,19004,Coussapoa argentea,NE
+entrada_lista,Pourouma guianensis subsp. venezuelensis,LC,101,infraespecifico,19080,Pourouma guianensis,NE
+entrada_lista,Coussapoa asperifolia subsp. magnifolia,LC,101,infraespecifico,19005,Coussapoa asperifolia,NE
+entrada_lista,Rinorea oraria,LC,101,sinonimo,19198,Bribria oraria,NE
 entrada_lista,Philodendron aristeguietae,LC,101,aceptado,1347,Philodendron aristeguietae,NE
 entrada_lista,Philodendron effusilobum,LC,101,aceptado,1374,Philodendron effusilobum,NE
 entrada_lista,Astrocaryum acaule,LC,101,aceptado,1689,Astrocaryum acaule,NE
@@ -1509,17 +1509,17 @@ entrada_lista,Axonopus casiquiarensis,LC,101,aceptado,14678,Axonopus casiquiaren
 entrada_lista,Ocellochloa irregularis,LC,101,aceptado,15080,Ocellochloa irregularis,NE
 entrada_lista,Axonopus chimantensis,LC,101,aceptado,14681,Axonopus chimantensis,NE
 entrada_lista,Panicum pyrularium,LC,101,sinonimo,15406,Trichanthecium pyrularium,NE
-entrada_lista,Duckea squarrosa,LC,101,aceptado,16583,Duckea squarrosa,NE
-entrada_lista,Stegolepis jauaensis,LC,101,aceptado,16628,Stegolepis jauaensis,NE
-entrada_lista,Kunhardtia radiata,LC,101,aceptado,16586,Kunhardtia radiata,NE
-entrada_lista,Stegolepis microcephala,LC,101,aceptado,16633,Stegolepis microcephala,NE
-entrada_lista,Kunhardtia rhodantha,LC,101,aceptado,16587,Kunhardtia rhodantha,NE
-entrada_lista,Stegolepis perligulata,LC,101,aceptado,16638,Stegolepis perligulata,NE
-entrada_lista,Monotrema bracteatum,LC,101,aceptado,16590,Monotrema bracteatum,NE
-entrada_lista,Stegolepis pulchella,LC,101,aceptado,16640,Stegolepis pulchella,NE
-entrada_lista,Saxo-fridericia grandis,LC,101,powo_variante_asumida,16607,Saxofridericia grandis,NE
-entrada_lista,Stegolepis squarrosa,LC,101,aceptado,16642,Stegolepis squarrosa,NE
-entrada_lista,Abolboda bella,LC,101,aceptado,19353,Abolboda bella,NE
+entrada_lista,Duckea squarrosa,LC,101,aceptado,16584,Duckea squarrosa,NE
+entrada_lista,Stegolepis jauaensis,LC,101,aceptado,16629,Stegolepis jauaensis,NE
+entrada_lista,Kunhardtia radiata,LC,101,aceptado,16587,Kunhardtia radiata,NE
+entrada_lista,Stegolepis microcephala,LC,101,aceptado,16634,Stegolepis microcephala,NE
+entrada_lista,Kunhardtia rhodantha,LC,101,aceptado,16588,Kunhardtia rhodantha,NE
+entrada_lista,Stegolepis perligulata,LC,101,aceptado,16639,Stegolepis perligulata,NE
+entrada_lista,Monotrema bracteatum,LC,101,aceptado,16591,Monotrema bracteatum,NE
+entrada_lista,Stegolepis pulchella,LC,101,aceptado,16641,Stegolepis pulchella,NE
+entrada_lista,Saxo-fridericia grandis,LC,101,powo_variante_asumida,16608,Saxofridericia grandis,NE
+entrada_lista,Stegolepis squarrosa,LC,101,aceptado,16643,Stegolepis squarrosa,NE
+entrada_lista,Abolboda bella,LC,101,aceptado,19354,Abolboda bella,NE
 entrada_lista,Diplazium striatum,DD,105,aceptado,2015,Diplazium striatum,NE
 entrada_lista,Blechnum obtusum,DD,105,aceptado,1965,Blechnum obtusum,NE
 entrada_lista,Alsophila imrayana var. Imrayana,DD,105,infraespecifico,5200,Alsophila imrayana,NE
@@ -1537,7 +1537,7 @@ entrada_lista,Elaphoglossum anceps,DD,105,aceptado,15726,Elaphoglossum anceps,NE
 entrada_lista,Elaphoglossum ortegae,DD,105,aceptado,15817,Elaphoglossum ortegae,NE
 entrada_lista,Elaphoglossum atrorubens,DD,105,sinonimo,15758,Elaphoglossum engelii,NE
 entrada_lista,Elaphoglossum parvulum,DD,105,aceptado,15824,Elaphoglossum parvulum,NE
-entrada_lista,Elaphoglossum atrosquamatum,DD,105,sinonimo,15861,Elaphoglossum unduaviense,NE
+entrada_lista,Elaphoglossum atrosquamatum,DD,105,sinonimo,15862,Elaphoglossum unduaviense,NE
 entrada_lista,Elaphoglossum polyblepharum,DD,105,aceptado,15830,Elaphoglossum polyblepharum,NE
 entrada_lista,Elaphoglossum crispatum,DD,105,aceptado,15746,Elaphoglossum crispatum,NE
 entrada_lista,Elaphoglossum praetermissum,DD,105,aceptado,15831,Elaphoglossum praetermissum,NE
@@ -1548,29 +1548,29 @@ entrada_lista,Elaphoglossum stergiosii,DD,105,aceptado,15850,Elaphoglossum sterg
 entrada_lista,Elaphoglossum drewianum,DD,105,sinonimo,15731,Elaphoglossum aschersonii,NE
 entrada_lista,Elaphoglossum steyermarkii,DD,105,aceptado,15851,Elaphoglossum steyermarkii,NE
 entrada_lista,Elaphoglossum eriopus,DD,105,aceptado,15760,Elaphoglossum eriopus,NE
-entrada_lista,Elaphoglossum tachirense,DD,105,aceptado,15855,Elaphoglossum tachirense,NE
+entrada_lista,Elaphoglossum tachirense,DD,105,aceptado,15856,Elaphoglossum tachirense,NE
 entrada_lista,Elaphoglossum foldatsii,DD,105,aceptado,15766,Elaphoglossum foldatsii,NE
-entrada_lista,Elaphoglossum tantalinum,DD,105,aceptado,15857,Elaphoglossum tantalinum,NE
+entrada_lista,Elaphoglossum tantalinum,DD,105,aceptado,15858,Elaphoglossum tantalinum,NE
 entrada_lista,Elaphoglossum grallator,DD,105,aceptado,15770,Elaphoglossum grallator,NE
-entrada_lista,Elaphoglossum urophyllum,DD,105,aceptado,15862,Elaphoglossum urophyllum,NE
+entrada_lista,Elaphoglossum urophyllum,DD,105,aceptado,15863,Elaphoglossum urophyllum,NE
 entrada_lista,Elaphoglossum heteroglossum,DD,105,sinonimo,15815,Elaphoglossum ornatum,NE
-entrada_lista,Elaphoglossum vanderwerffii,DD,105,aceptado,15863,Elaphoglossum vanderwerffii,NE
+entrada_lista,Elaphoglossum vanderwerffii,DD,105,aceptado,15864,Elaphoglossum vanderwerffii,NE
 entrada_lista,Elaphoglossum hieracioides,DD,105,aceptado,15775,Elaphoglossum hieracioides,NE
-entrada_lista,Elaphoglossum vareschianum,DD,105,aceptado,15864,Elaphoglossum vareschianum,NE
+entrada_lista,Elaphoglossum vareschianum,DD,105,aceptado,15865,Elaphoglossum vareschianum,NE
 entrada_lista,Elaphoglossum incubus,DD,105,aceptado,15781,Elaphoglossum incubus,NE
-entrada_lista,Elaphoglossum wurdackii,DD,105,aceptado,15866,Elaphoglossum wurdackii,NE
+entrada_lista,Elaphoglossum wurdackii,DD,105,aceptado,15867,Elaphoglossum wurdackii,NE
 entrada_lista,Elaphoglossum longicaudatum,DD,105,aceptado,15796,Elaphoglossum longicaudatum,NE
-entrada_lista,Elaphoglossum zettleri,DD,105,aceptado,15869,Elaphoglossum zettleri,NE
+entrada_lista,Elaphoglossum zettleri,DD,105,aceptado,15870,Elaphoglossum zettleri,NE
 entrada_lista,Elaphoglossum luteynii,DD,105,aceptado,15799,Elaphoglossum luteynii,NE
-entrada_lista,Elaphoglossum zosteriformis,DD,105,aceptado,15870,Elaphoglossum zosteriformis,NE
+entrada_lista,Elaphoglossum zosteriformis,DD,105,aceptado,15871,Elaphoglossum zosteriformis,NE
 entrada_lista,Elaphoglossum maguirei,DD,105,aceptado,15801,Elaphoglossum maguirei,NE
-entrada_lista,Megalastrum tepuiense,DD,105,aceptado,16005,Megalastrum tepuiense,NE
+entrada_lista,Megalastrum tepuiense,DD,105,aceptado,16006,Megalastrum tepuiense,NE
 entrada_lista,Elaphoglossum moritzianum,DD,105,aceptado,15806,Elaphoglossum moritzianum,NE
-entrada_lista,Polybotrya canaliculata,DD,105,aceptado,16092,Polybotrya canaliculata,NE
+entrada_lista,Polybotrya canaliculata,DD,105,aceptado,16093,Polybotrya canaliculata,NE
 entrada_lista,Elaphoglossum nanoglossum,DD,105,aceptado,15808,Elaphoglossum nanoglossum,NE
-entrada_lista,Polystichum orbiculatum,DD,105,aceptado,16121,Polystichum orbiculatum,NE
+entrada_lista,Polystichum orbiculatum,DD,105,aceptado,16122,Polystichum orbiculatum,NE
 entrada_lista,Elaphoglossum nigrocostatum,DD,105,aceptado,15810,Elaphoglossum nigrocostatum,NE
-entrada_lista,Polystichum stuebelii,DD,105,aceptado,16127,Polystichum stuebelii,NE
+entrada_lista,Polystichum stuebelii,DD,105,aceptado,16128,Polystichum stuebelii,NE
 entrada_lista,Dicranopteris schomburgkiana,DD,105,aceptado,8278,Dicranopteris schomburgkiana,NE
 entrada_lista,Sticherus tepuiensis,DD,105,aceptado,8304,Sticherus tepuiensis,NE
 entrada_lista,Hymenophyllum nanostellatum,DD,105,aceptado,8450,Hymenophyllum nanostellatum,NE
@@ -1585,43 +1585,43 @@ entrada_lista,Phlegmariurus beitelii,DD,105,sinonimo,9462,Huperzia beitelii,NE
 entrada_lista,Phlegmariurus huberi,DD,105,sinonimo,9484,Huperzia huberi,NE
 entrada_lista,Phlegmariurus robustus,DD,106,sinonimo,9498,Huperzia robusta,NE
 entrada_lista,Phlegmariurus venezuelanicus,DD,106,sinonimo,9504,Huperzia venezuelanica,NE
-entrada_lista,Ceradenia gameriana,DD,106,powo_wcvp_sinonimo,15905,Grammitis gameriana,NE
-entrada_lista,Grammitis tegetiformis,DD,106,aceptado,15972,Grammitis tegetiformis,NE
-entrada_lista,Cochlidium wurdackii,DD,106,sinonimo,15983,Grammitis wurdackii,NE
-entrada_lista,Lellingeria pendulina,DD,106,sinonimo,15899,Grammitis fayae,NE
-entrada_lista,Galactodenia pumila,DD,106,sinonimo,15883,Grammitis callichore,NE
-entrada_lista,Moranopteris liesneri,DD,106,sinonimo,15918,Grammitis liesneri,NE
-entrada_lista,Galactodenia vareschii,DD,106,powo_wcvp_sinonimo,15979,Grammitis vareschii,NE
-entrada_lista,Moranopteris simplex,DD,106,sinonimo,15956,Grammitis simplex,NE
-entrada_lista,Grammitis peritimundi,DD,106,aceptado,15937,Grammitis peritimundi,NE
-entrada_lista,Cheilanthes cuneata,DD,106,sinonimo,16433,Hemionitis cuneata,NE
-entrada_lista,Doryopteris davidsei,DD,106,sinonimo,16435,Hemionitis davidsei,NE
-entrada_lista,Doryopteris cyclophylla,DD,106,sinonimo,16434,Hemionitis cyclophylla,NE
-entrada_lista,Anemia porrecta,DD,106,aceptado,18367,Anemia porrecta,NE
-entrada_lista,Selaginella albolineata,DD,106,aceptado,18410,Selaginella albolineata,NE
-entrada_lista,Selaginella microdonta,DD,106,aceptado,18469,Selaginella microdonta,NE
-entrada_lista,Selaginella anaclasta,DD,106,aceptado,18413,Selaginella anaclasta,NE
-entrada_lista,Selaginella neblinae,DD,106,aceptado,18474,Selaginella neblinae,NE
-entrada_lista,Selaginella arrecta,DD,106,aceptado,18416,Selaginella arrecta,NE
-entrada_lista,Selaginella pruskiana,DD,106,aceptado,18490,Selaginella pruskiana,NE
-entrada_lista,Selaginella beitelii,DD,106,aceptado,18420,Selaginella beitelii,NE
-entrada_lista,Selaginella pubens,DD,106,aceptado,18492,Selaginella pubens,NE
-entrada_lista,Selaginella breweriana,DD,106,aceptado,18423,Selaginella breweriana,NE
-entrada_lista,Selaginella scalariformis,DD,106,aceptado,18500,Selaginella scalariformis,NE
-entrada_lista,Selaginella cardiophylla,DD,106,aceptado,18428,Selaginella cardiophylla,NE
-entrada_lista,Selaginella smithiorum,DD,106,aceptado,18505,Selaginella smithiorum,NE
-entrada_lista,Selaginella cyclophylla,DD,106,aceptado,18435,Selaginella cyclophylla,NE
-entrada_lista,Selaginella sobolifera,DD,106,aceptado,18506,Selaginella sobolifera,NE
-entrada_lista,Selaginella flabellata var. latifrons,DD,106,infraespecifico,18442,Selaginella flabellata,NE
-entrada_lista,Selaginella thysanophylla,DD,106,aceptado,18514,Selaginella thysanophylla,NE
-entrada_lista,Selaginella hemicardia,DD,106,aceptado,18453,Selaginella hemicardia,NE
-entrada_lista,Selaginella tyleri,DD,106,aceptado,18517,Selaginella tyleri,NE
-entrada_lista,Selaginella hirsuta,DD,106,aceptado,18454,Selaginella hirsuta,NE
-entrada_lista,Selaginella vernicosa,DD,106,aceptado,18520,Selaginella vernicosa,NE
-entrada_lista,Selaginella imbricans,DD,106,aceptado,18458,Selaginella imbricans,NE
-entrada_lista,Selaginella versatilis,DD,106,aceptado,18521,Selaginella versatilis,NE
-entrada_lista,Selaginella marahuacae,DD,106,aceptado,18465,Selaginella marahuacae,NE
-entrada_lista,Selaginella wurdackii,DD,106,aceptado,18524,Selaginella wurdackii,NE
+entrada_lista,Ceradenia gameriana,DD,106,powo_wcvp_sinonimo,15906,Grammitis gameriana,NE
+entrada_lista,Grammitis tegetiformis,DD,106,aceptado,15973,Grammitis tegetiformis,NE
+entrada_lista,Cochlidium wurdackii,DD,106,sinonimo,15984,Grammitis wurdackii,NE
+entrada_lista,Lellingeria pendulina,DD,106,sinonimo,15900,Grammitis fayae,NE
+entrada_lista,Galactodenia pumila,DD,106,sinonimo,15884,Grammitis callichore,NE
+entrada_lista,Moranopteris liesneri,DD,106,sinonimo,15919,Grammitis liesneri,NE
+entrada_lista,Galactodenia vareschii,DD,106,powo_wcvp_sinonimo,15980,Grammitis vareschii,NE
+entrada_lista,Moranopteris simplex,DD,106,sinonimo,15957,Grammitis simplex,NE
+entrada_lista,Grammitis peritimundi,DD,106,aceptado,15938,Grammitis peritimundi,NE
+entrada_lista,Cheilanthes cuneata,DD,106,sinonimo,16434,Hemionitis cuneata,NE
+entrada_lista,Doryopteris davidsei,DD,106,sinonimo,16436,Hemionitis davidsei,NE
+entrada_lista,Doryopteris cyclophylla,DD,106,sinonimo,16435,Hemionitis cyclophylla,NE
+entrada_lista,Anemia porrecta,DD,106,aceptado,18368,Anemia porrecta,NE
+entrada_lista,Selaginella albolineata,DD,106,aceptado,18411,Selaginella albolineata,NE
+entrada_lista,Selaginella microdonta,DD,106,aceptado,18470,Selaginella microdonta,NE
+entrada_lista,Selaginella anaclasta,DD,106,aceptado,18414,Selaginella anaclasta,NE
+entrada_lista,Selaginella neblinae,DD,106,aceptado,18475,Selaginella neblinae,NE
+entrada_lista,Selaginella arrecta,DD,106,aceptado,18417,Selaginella arrecta,NE
+entrada_lista,Selaginella pruskiana,DD,106,aceptado,18491,Selaginella pruskiana,NE
+entrada_lista,Selaginella beitelii,DD,106,aceptado,18421,Selaginella beitelii,NE
+entrada_lista,Selaginella pubens,DD,106,aceptado,18493,Selaginella pubens,NE
+entrada_lista,Selaginella breweriana,DD,106,aceptado,18424,Selaginella breweriana,NE
+entrada_lista,Selaginella scalariformis,DD,106,aceptado,18501,Selaginella scalariformis,NE
+entrada_lista,Selaginella cardiophylla,DD,106,aceptado,18429,Selaginella cardiophylla,NE
+entrada_lista,Selaginella smithiorum,DD,106,aceptado,18506,Selaginella smithiorum,NE
+entrada_lista,Selaginella cyclophylla,DD,106,aceptado,18436,Selaginella cyclophylla,NE
+entrada_lista,Selaginella sobolifera,DD,106,aceptado,18507,Selaginella sobolifera,NE
+entrada_lista,Selaginella flabellata var. latifrons,DD,106,infraespecifico,18443,Selaginella flabellata,NE
+entrada_lista,Selaginella thysanophylla,DD,106,aceptado,18515,Selaginella thysanophylla,NE
+entrada_lista,Selaginella hemicardia,DD,106,aceptado,18454,Selaginella hemicardia,NE
+entrada_lista,Selaginella tyleri,DD,106,aceptado,18518,Selaginella tyleri,NE
+entrada_lista,Selaginella hirsuta,DD,106,aceptado,18455,Selaginella hirsuta,NE
+entrada_lista,Selaginella vernicosa,DD,106,aceptado,18521,Selaginella vernicosa,NE
+entrada_lista,Selaginella imbricans,DD,106,aceptado,18459,Selaginella imbricans,NE
+entrada_lista,Selaginella versatilis,DD,106,aceptado,18522,Selaginella versatilis,NE
+entrada_lista,Selaginella marahuacae,DD,106,aceptado,18466,Selaginella marahuacae,NE
+entrada_lista,Selaginella wurdackii,DD,106,aceptado,18525,Selaginella wurdackii,NE
 entrada_lista,Thelypteris binervata,DD,106,aceptado,2047,Thelypteris binervata,NE
 entrada_lista,Thelypteris pilosissima,DD,106,aceptado,2104,Thelypteris pilosissima,NE
 entrada_lista,Thelypteris leprieurii var. costalis,DD,106,infraespecifico,2087,Thelypteris leprieurii,NE
@@ -3805,256 +3805,256 @@ entrada_lista,Muehlenbeckia platycladum,DD,120,powo_variante_asumida,15635,Muehl
 entrada_lista,Rumex crispus,DD,120,aceptado,15651,Rumex crispus,NE
 entrada_lista,Muehlenbeckia tamnifolia,DD,120,aceptado,15636,Muehlenbeckia tamnifolia,NE
 entrada_lista,Rumex obtusifolius,DD,120,aceptado,15652,Rumex obtusifolius,NE
-entrada_lista,Portulaca brevifolia,DD,120,aceptado,16197,Portulaca brevifolia,NE
-entrada_lista,Portulaca colombiana,DD,120,aceptado,16198,Portulaca colombiana,NE
-entrada_lista,Cybianthus agostinianus,DD,120,aceptado,16235,Cybianthus agostinianus,NE
-entrada_lista,Cybianthus peruvianus,DD,120,aceptado,16278,Cybianthus peruvianus,NE
-entrada_lista,Cybianthus amplus,DD,120,aceptado,16236,Cybianthus amplus,NE
-entrada_lista,Cybianthus piresii,DD,120,aceptado,16279,Cybianthus piresii,NE
-entrada_lista,Cybianthus apiculatus,DD,120,aceptado,16238,Cybianthus apiculatus,NE
-entrada_lista,Cybianthus plowmanii,DD,120,aceptado,16281,Cybianthus plowmanii,NE
-entrada_lista,Cybianthus cardonae,DD,120,aceptado,16241,Cybianthus cardonae,NE
-entrada_lista,Cybianthus ptariensis,DD,120,aceptado,16284,Cybianthus ptariensis,NE
-entrada_lista,Cybianthus crotonoides,DD,120,aceptado,16242,Cybianthus crotonoides,NE
-entrada_lista,Cybianthus quelchii,DD,120,aceptado,16286,Cybianthus quelchii,NE
-entrada_lista,Cybianthus deltatus,DD,120,aceptado,16244,Cybianthus deltatus,NE
-entrada_lista,Cybianthus roraimae,DD,120,aceptado,16289,Cybianthus roraimae,NE
-entrada_lista,Cybianthus duidae,DD,120,aceptado,16245,Cybianthus duidae,NE
-entrada_lista,Cybianthus sipapoensis,DD,120,aceptado,16291,Cybianthus sipapoensis,NE
-entrada_lista,Cybianthus frigidicola,DD,120,aceptado,16247,Cybianthus frigidicola,NE
-entrada_lista,Cybianthus steyermarkianus,DD,120,aceptado,16295,Cybianthus steyermarkianus,NE
-entrada_lista,Cybianthus fulvopulverulentus subsp. fulvopulverulentus,DD,120,infraespecifico,16248,Cybianthus fulvopulverulentus,NE
-entrada_lista,Cybianthus tamanus,DD,120,aceptado,16298,Cybianthus tamanus,NE
-entrada_lista,Cybianthus wurdackii,DD,120,aceptado,16300,Cybianthus wurdackii,NE
-entrada_lista,Cybianthus grandifolius,DD,120,aceptado,16252,Cybianthus grandifolius,NE
-entrada_lista,Geissanthus andinus,DD,120,aceptado,16301,Geissanthus andinus,NE
-entrada_lista,Cybianthus holstii,DD,120,aceptado,16254,Cybianthus holstii,NE
-entrada_lista,Geissanthus floribundus,DD,120,aceptado,16302,Geissanthus floribundus,NE
-entrada_lista,Cybianthus jajiensis,DD,120,aceptado,16258,Cybianthus jajiensis,NE
-entrada_lista,Myrsine andina,DD,120,aceptado,16310,Myrsine andina,NE
-entrada_lista,Cybianthus julianii,DD,120,aceptado,16259,Cybianthus julianii,NE
-entrada_lista,Myrsine coriacea subsp. reticulata,DD,120,infraespecifico,16311,Myrsine coriacea,NE
-entrada_lista,Cybianthus klotzschii,DD,120,aceptado,16260,Cybianthus klotzschii,NE
-entrada_lista,Cybianthus lepidotus,DD,120,aceptado,16263,Cybianthus lepidotus,NE
-entrada_lista,Myrsine macrocarpa,DD,120,aceptado,16315,Myrsine macrocarpa,NE
-entrada_lista,Cybianthus liesneri,DD,120,aceptado,16264,Cybianthus liesneri,NE
-entrada_lista,Myrsine maguireana,DD,120,aceptado,16316,Myrsine maguireana,NE
-entrada_lista,Cybianthus lineatus,DD,120,aceptado,16265,Cybianthus lineatus,NE
-entrada_lista,Myrsine nitida,DD,120,aceptado,16318,Myrsine nitida,NE
-entrada_lista,Cybianthus maguirei,DD,120,aceptado,16269,Cybianthus maguirei,NE
+entrada_lista,Portulaca brevifolia,DD,120,aceptado,16198,Portulaca brevifolia,NE
+entrada_lista,Portulaca colombiana,DD,120,aceptado,16199,Portulaca colombiana,NE
+entrada_lista,Cybianthus agostinianus,DD,120,aceptado,16236,Cybianthus agostinianus,NE
+entrada_lista,Cybianthus peruvianus,DD,120,aceptado,16279,Cybianthus peruvianus,NE
+entrada_lista,Cybianthus amplus,DD,120,aceptado,16237,Cybianthus amplus,NE
+entrada_lista,Cybianthus piresii,DD,120,aceptado,16280,Cybianthus piresii,NE
+entrada_lista,Cybianthus apiculatus,DD,120,aceptado,16239,Cybianthus apiculatus,NE
+entrada_lista,Cybianthus plowmanii,DD,120,aceptado,16282,Cybianthus plowmanii,NE
+entrada_lista,Cybianthus cardonae,DD,120,aceptado,16242,Cybianthus cardonae,NE
+entrada_lista,Cybianthus ptariensis,DD,120,aceptado,16285,Cybianthus ptariensis,NE
+entrada_lista,Cybianthus crotonoides,DD,120,aceptado,16243,Cybianthus crotonoides,NE
+entrada_lista,Cybianthus quelchii,DD,120,aceptado,16287,Cybianthus quelchii,NE
+entrada_lista,Cybianthus deltatus,DD,120,aceptado,16245,Cybianthus deltatus,NE
+entrada_lista,Cybianthus roraimae,DD,120,aceptado,16290,Cybianthus roraimae,NE
+entrada_lista,Cybianthus duidae,DD,120,aceptado,16246,Cybianthus duidae,NE
+entrada_lista,Cybianthus sipapoensis,DD,120,aceptado,16292,Cybianthus sipapoensis,NE
+entrada_lista,Cybianthus frigidicola,DD,120,aceptado,16248,Cybianthus frigidicola,NE
+entrada_lista,Cybianthus steyermarkianus,DD,120,aceptado,16296,Cybianthus steyermarkianus,NE
+entrada_lista,Cybianthus fulvopulverulentus subsp. fulvopulverulentus,DD,120,infraespecifico,16249,Cybianthus fulvopulverulentus,NE
+entrada_lista,Cybianthus tamanus,DD,120,aceptado,16299,Cybianthus tamanus,NE
+entrada_lista,Cybianthus wurdackii,DD,120,aceptado,16301,Cybianthus wurdackii,NE
+entrada_lista,Cybianthus grandifolius,DD,120,aceptado,16253,Cybianthus grandifolius,NE
+entrada_lista,Geissanthus andinus,DD,120,aceptado,16302,Geissanthus andinus,NE
+entrada_lista,Cybianthus holstii,DD,120,aceptado,16255,Cybianthus holstii,NE
+entrada_lista,Geissanthus floribundus,DD,120,aceptado,16303,Geissanthus floribundus,NE
+entrada_lista,Cybianthus jajiensis,DD,120,aceptado,16259,Cybianthus jajiensis,NE
+entrada_lista,Myrsine andina,DD,120,aceptado,16311,Myrsine andina,NE
+entrada_lista,Cybianthus julianii,DD,120,aceptado,16260,Cybianthus julianii,NE
+entrada_lista,Myrsine coriacea subsp. reticulata,DD,120,infraespecifico,16312,Myrsine coriacea,NE
+entrada_lista,Cybianthus klotzschii,DD,120,aceptado,16261,Cybianthus klotzschii,NE
+entrada_lista,Cybianthus lepidotus,DD,120,aceptado,16264,Cybianthus lepidotus,NE
+entrada_lista,Myrsine macrocarpa,DD,120,aceptado,16316,Myrsine macrocarpa,NE
+entrada_lista,Cybianthus liesneri,DD,120,aceptado,16265,Cybianthus liesneri,NE
+entrada_lista,Myrsine maguireana,DD,120,aceptado,16317,Myrsine maguireana,NE
+entrada_lista,Cybianthus lineatus,DD,120,aceptado,16266,Cybianthus lineatus,NE
+entrada_lista,Myrsine nitida,DD,120,aceptado,16319,Myrsine nitida,NE
+entrada_lista,Cybianthus maguirei,DD,120,aceptado,16270,Cybianthus maguirei,NE
 entrada_lista,Myrsine perpauciflora,DD,120,sin_cruce,,,
-entrada_lista,Cybianthus microbotrys,DD,120,aceptado,16271,Cybianthus microbotrys,NE
-entrada_lista,Myrsine picturata,DD,120,aceptado,16321,Myrsine picturata,NE
-entrada_lista,Cybianthus nemophilus,DD,120,aceptado,16273,Cybianthus nemophilus,NE
-entrada_lista,Stylogyne turbacensis,DD,120,aceptado,16339,Stylogyne turbacensis,NE
-entrada_lista,Cybianthus parvifolius,DD,120,aceptado,16275,Cybianthus parvifolius,NE
-entrada_lista,Stylogyne viridis,DD,120,sinonimo,16336,Stylogyne nigricans,NE
-entrada_lista,Euplassa chimantensis,DD,120,aceptado,16340,Euplassa chimantensis,NE
-entrada_lista,Panopsis ptariana,DD,120,aceptado,16349,Panopsis ptariana,NE
-entrada_lista,Panopsis mucronata,DD,120,aceptado,16345,Panopsis mucronata,NE
-entrada_lista,Panopsis tepuiana,DD,120,aceptado,16354,Panopsis tepuiana,NE
-entrada_lista,Roupala barnettiae,DD,120,aceptado,16355,Roupala barnettiae,NE
-entrada_lista,Roupala minima,DD,120,aceptado,16358,Roupala minima,NE
-entrada_lista,Roupala ferruginea,DD,120,sinonimo,16359,Roupala monosperma,NE
-entrada_lista,Roupala sororopana,DD,120,aceptado,16363,Roupala sororopana,NE
-entrada_lista,Drypetes standleyi,DD,120,aceptado,16563,Drypetes standleyi,NE
-entrada_lista,Ranunculus flagelliformis,DD,120,aceptado,16569,Ranunculus flagelliformis,NE
-entrada_lista,Ranunculus pilosus,DD,120,sinonimo,16574,Ranunculus praemorsus,NE
-entrada_lista,Ranunculus limoselloides var. mandonianus,DD,120,infraespecifico,16570,Ranunculus limoselloides,NE
-entrada_lista,Ranunculus praemorsus,DD,120,aceptado,16574,Ranunculus praemorsus,NE
-entrada_lista,Ranunculus spaniophyllus,DD,120,aceptado,16575,Ranunculus spaniophyllus,NE
-entrada_lista,Frangula marahuacensis,DD,120,aceptado,16656,Frangula marahuacensis,NE
-entrada_lista,Rhamnus psilocarpa,DD,120,sinonimo,16657,Frangula neblinensis,NE
-entrada_lista,Rhamnus humboldtiana,DD,120,sinonimo,16671,Karwinskia humboldtiana,NE
-entrada_lista,Rhamnus sipapoensis,DD,120,powo_wcvp_sinonimo,16656,Frangula marahuacensis,NE
-entrada_lista,Rhamnus longipes,DD,120,sinonimo,16658,Frangula paruensis,NE
-entrada_lista,Sageretia elegans,DD,120,aceptado,16673,Sageretia elegans,NE
-entrada_lista,Rhamnus neblinensis,DD,120,sinonimo,16657,Frangula neblinensis,NE
-entrada_lista,Sterigmapetalum exappendiculatum,DD,120,aceptado,16688,Sterigmapetalum exappendiculatum,NE
-entrada_lista,Acaena argentea,DD,120,aceptado,16693,Acaena argentea,NE
-entrada_lista,Lachemilla nivalis,DD,120,sinonimo,16705,Alchemilla nivalis,NE
-entrada_lista,Acaena elongata,DD,120,aceptado,16695,Acaena elongata,NE
-entrada_lista,Lachemilla orbiculata,DD,120,sinonimo,16706,Alchemilla orbiculata,NE
-entrada_lista,Hesperomeles ferruginea,DD,120,aceptado,16714,Hesperomeles ferruginea,NE
+entrada_lista,Cybianthus microbotrys,DD,120,aceptado,16272,Cybianthus microbotrys,NE
+entrada_lista,Myrsine picturata,DD,120,aceptado,16322,Myrsine picturata,NE
+entrada_lista,Cybianthus nemophilus,DD,120,aceptado,16274,Cybianthus nemophilus,NE
+entrada_lista,Stylogyne turbacensis,DD,120,aceptado,16340,Stylogyne turbacensis,NE
+entrada_lista,Cybianthus parvifolius,DD,120,aceptado,16276,Cybianthus parvifolius,NE
+entrada_lista,Stylogyne viridis,DD,120,sinonimo,16337,Stylogyne nigricans,NE
+entrada_lista,Euplassa chimantensis,DD,120,aceptado,16341,Euplassa chimantensis,NE
+entrada_lista,Panopsis ptariana,DD,120,aceptado,16350,Panopsis ptariana,NE
+entrada_lista,Panopsis mucronata,DD,120,aceptado,16346,Panopsis mucronata,NE
+entrada_lista,Panopsis tepuiana,DD,120,aceptado,16355,Panopsis tepuiana,NE
+entrada_lista,Roupala barnettiae,DD,120,aceptado,16356,Roupala barnettiae,NE
+entrada_lista,Roupala minima,DD,120,aceptado,16359,Roupala minima,NE
+entrada_lista,Roupala ferruginea,DD,120,sinonimo,16360,Roupala monosperma,NE
+entrada_lista,Roupala sororopana,DD,120,aceptado,16364,Roupala sororopana,NE
+entrada_lista,Drypetes standleyi,DD,120,aceptado,16564,Drypetes standleyi,NE
+entrada_lista,Ranunculus flagelliformis,DD,120,aceptado,16570,Ranunculus flagelliformis,NE
+entrada_lista,Ranunculus pilosus,DD,120,sinonimo,16575,Ranunculus praemorsus,NE
+entrada_lista,Ranunculus limoselloides var. mandonianus,DD,120,infraespecifico,16571,Ranunculus limoselloides,NE
+entrada_lista,Ranunculus praemorsus,DD,120,aceptado,16575,Ranunculus praemorsus,NE
+entrada_lista,Ranunculus spaniophyllus,DD,120,aceptado,16576,Ranunculus spaniophyllus,NE
+entrada_lista,Frangula marahuacensis,DD,120,aceptado,16657,Frangula marahuacensis,NE
+entrada_lista,Rhamnus psilocarpa,DD,120,sinonimo,16658,Frangula neblinensis,NE
+entrada_lista,Rhamnus humboldtiana,DD,120,sinonimo,16672,Karwinskia humboldtiana,NE
+entrada_lista,Rhamnus sipapoensis,DD,120,powo_wcvp_sinonimo,16657,Frangula marahuacensis,NE
+entrada_lista,Rhamnus longipes,DD,120,sinonimo,16659,Frangula paruensis,NE
+entrada_lista,Sageretia elegans,DD,120,aceptado,16674,Sageretia elegans,NE
+entrada_lista,Rhamnus neblinensis,DD,120,sinonimo,16658,Frangula neblinensis,NE
+entrada_lista,Sterigmapetalum exappendiculatum,DD,120,aceptado,16689,Sterigmapetalum exappendiculatum,NE
+entrada_lista,Acaena argentea,DD,120,aceptado,16694,Acaena argentea,NE
+entrada_lista,Lachemilla nivalis,DD,120,sinonimo,16706,Alchemilla nivalis,NE
+entrada_lista,Acaena elongata,DD,120,aceptado,16696,Acaena elongata,NE
+entrada_lista,Lachemilla orbiculata,DD,120,sinonimo,16707,Alchemilla orbiculata,NE
+entrada_lista,Hesperomeles ferruginea,DD,120,aceptado,16715,Hesperomeles ferruginea,NE
 entrada_lista,Lachemilla pelusae,DD,120,sin_cruce,,,
-entrada_lista,Hesperomeles incerta,DD,120,aceptado,16716,Hesperomeles incerta,NE
-entrada_lista,Lachemilla polylepis,DD,120,sinonimo,16708,Alchemilla polylepis,NE
-entrada_lista,Hesperomeles obtusifolia var. microphylla,DD,120,infraespecifico,16717,Hesperomeles obtusifolia,NE
-entrada_lista,Lachemilla ramosissima,DD,120,sinonimo,16709,Alchemilla ramosissima,NE
+entrada_lista,Hesperomeles incerta,DD,120,aceptado,16717,Hesperomeles incerta,NE
+entrada_lista,Lachemilla polylepis,DD,120,sinonimo,16709,Alchemilla polylepis,NE
+entrada_lista,Hesperomeles obtusifolia var. microphylla,DD,120,infraespecifico,16718,Hesperomeles obtusifolia,NE
+entrada_lista,Lachemilla ramosissima,DD,120,sinonimo,16710,Alchemilla ramosissima,NE
 entrada_lista,Lachemilla tanacetifolia,DD,120,sin_cruce,,,
-entrada_lista,Hesperomeles obtusifolia var. obtusifolia,DD,120,infraespecifico,16717,Hesperomeles obtusifolia,NE
-entrada_lista,Lachemilla trevirani,DD,120,sinonimo,16702,Alchemilla lycopodioides,NE
-entrada_lista,Lachemilla tripartita,DD,120,sinonimo,16697,Alchemilla aphanoides,NE
+entrada_lista,Hesperomeles obtusifolia var. obtusifolia,DD,120,infraespecifico,16718,Hesperomeles obtusifolia,NE
+entrada_lista,Lachemilla trevirani,DD,120,sinonimo,16703,Alchemilla lycopodioides,NE
+entrada_lista,Lachemilla tripartita,DD,120,sinonimo,16698,Alchemilla aphanoides,NE
 entrada_lista,Hesperomeles personii,DD,120,sin_cruce,,,
-entrada_lista,Lachemilla verticillata,DD,120,sinonimo,16710,Alchemilla verticillata,NE
-entrada_lista,Hesperomeles resinoso-punctata,DD,120,sinonimo,16718,Hesperomeles resinosopunctata,NE
-entrada_lista,Potentilla norvegica,DD,120,aceptado,16723,Potentilla norvegica,NE
-entrada_lista,Hesperomeles weberbaueri,DD,120,aceptado,16719,Hesperomeles weberbaueri,NE
-entrada_lista,Prunus espinozana,DD,120,aceptado,16729,Prunus espinozana,NE
-entrada_lista,Lachemilla aphanoides,DD,120,sinonimo,16697,Alchemilla aphanoides,NE
-entrada_lista,Prunus salicifolia,DD,120,sinonimo,16739,Prunus serotina,NE
-entrada_lista,Lachemilla equisetiformis,DD,120,sinonimo,16698,Alchemilla equisetiformis,NE
-entrada_lista,Prunus skutchii,DD,120,sinonimo,16727,Prunus cortapico,NE
-entrada_lista,Lachemilla fulvescens,DD,120,sinonimo,16700,Alchemilla fulvescens,NE
-entrada_lista,Prunus wurdackii,DD,120,aceptado,16743,Prunus wurdackii,NE
-entrada_lista,Lachemilla hirta,DD,120,sinonimo,16701,Alchemilla hirta,NE
-entrada_lista,Rubus betonicifolius,DD,120,aceptado,16749,Rubus betonicifolius,NE
+entrada_lista,Lachemilla verticillata,DD,120,sinonimo,16711,Alchemilla verticillata,NE
+entrada_lista,Hesperomeles resinoso-punctata,DD,120,sinonimo,16719,Hesperomeles resinosopunctata,NE
+entrada_lista,Potentilla norvegica,DD,120,aceptado,16724,Potentilla norvegica,NE
+entrada_lista,Hesperomeles weberbaueri,DD,120,aceptado,16720,Hesperomeles weberbaueri,NE
+entrada_lista,Prunus espinozana,DD,120,aceptado,16730,Prunus espinozana,NE
+entrada_lista,Lachemilla aphanoides,DD,120,sinonimo,16698,Alchemilla aphanoides,NE
+entrada_lista,Prunus salicifolia,DD,120,sinonimo,16740,Prunus serotina,NE
+entrada_lista,Lachemilla equisetiformis,DD,120,sinonimo,16699,Alchemilla equisetiformis,NE
+entrada_lista,Prunus skutchii,DD,120,sinonimo,16728,Prunus cortapico,NE
+entrada_lista,Lachemilla fulvescens,DD,120,sinonimo,16701,Alchemilla fulvescens,NE
+entrada_lista,Prunus wurdackii,DD,120,aceptado,16744,Prunus wurdackii,NE
+entrada_lista,Lachemilla hirta,DD,120,sinonimo,16702,Alchemilla hirta,NE
+entrada_lista,Rubus betonicifolius,DD,120,aceptado,16750,Rubus betonicifolius,NE
 entrada_lista,Lachemilla involucrata,DD,120,sin_cruce,,,
-entrada_lista,Rubus glaucus,DD,120,aceptado,16755,Rubus glaucus,NE
+entrada_lista,Rubus glaucus,DD,120,aceptado,16756,Rubus glaucus,NE
 entrada_lista,Lachemilla loki-schmidtii,DD,120,sin_cruce,,,
-entrada_lista,Rubus imperialis,DD,120,aceptado,16758,Rubus imperialis,NE
-entrada_lista,Lachemilla mandoniana,DD,120,sinonimo,16703,Alchemilla mandoniana,NE
-entrada_lista,Rubus nubigenus,DD,120,aceptado,16761,Rubus nubigenus,NE
-entrada_lista,Lachemilla moritziana,DD,120,sinonimo,16704,Alchemilla moritziana,NE
-entrada_lista,Rubus rosifolius,DD,120,aceptado,16762,Rubus rosifolius,NE
+entrada_lista,Rubus imperialis,DD,120,aceptado,16759,Rubus imperialis,NE
+entrada_lista,Lachemilla mandoniana,DD,120,sinonimo,16704,Alchemilla mandoniana,NE
+entrada_lista,Rubus nubigenus,DD,120,aceptado,16762,Rubus nubigenus,NE
+entrada_lista,Lachemilla moritziana,DD,120,sinonimo,16705,Alchemilla moritziana,NE
+entrada_lista,Rubus rosifolius,DD,120,aceptado,16763,Rubus rosifolius,NE
 entrada_lista,Lachemilla mutellina,DD,120,sin_cruce,,,
-entrada_lista,Aphanocarpus steyermarkii,DD,120,aceptado,16779,Aphanocarpus steyermarkii,NE
-entrada_lista,Arachnothryx venezuelensis,DD,120,aceptado,16788,Arachnothryx venezuelensis,NE
-entrada_lista,Appunia peduncularis,DD,120,aceptado,16781,Appunia peduncularis,NE
-entrada_lista,Arcytophyllum muticum,DD,120,aceptado,16789,Arcytophyllum muticum,NE
-entrada_lista,Appunia venezuelensis,DD,120,aceptado,16783,Appunia venezuelensis,NE
-entrada_lista,Calycophyllum candidissimum,DD,120,aceptado,16801,Calycophyllum candidissimum,NE
-entrada_lista,Arachnothryx calycophylla,DD,120,aceptado,16784,Arachnothryx calycophylla,NE
-entrada_lista,Chimarrhis speciosa,DD,120,aceptado,16816,Chimarrhis speciosa,NE
-entrada_lista,Arachnothryx costanensis,DD,120,aceptado,16785,Arachnothryx costanensis,NE
-entrada_lista,Chiococca auyantepuiensis,DD,120,aceptado,16818,Chiococca auyantepuiensis,NE
-entrada_lista,Arachnothryx reflexa var. breviloba,DD,120,infraespecifico,16786,Arachnothryx reflexa,NE
-entrada_lista,Chiococca lucens,DD,120,aceptado,16819,Chiococca lucens,NE
-entrada_lista,Arachnothryx rugulosa var. tachirensis,DD,120,infraespecifico,16787,Arachnothryx rugulosa,NE
-entrada_lista,Chiococca naiguatensis,DD,120,sinonimo,17611,Salzmannia naiguatensis,NE
-entrada_lista,Coccochondra laevis subsp. laevis,DD,120,infraespecifico,16845,Coccochondra laevis,NE
-entrada_lista,Coccochondra laevis subsp. maigualidae,DD,121,infraespecifico,16845,Coccochondra laevis,NE
-entrada_lista,Kutchubaea neblinensis,DD,121,aceptado,17076,Kutchubaea neblinensis,NE
-entrada_lista,Ladenbergia macrocarpa,DD,121,aceptado,17082,Ladenbergia macrocarpa,NE
-entrada_lista,Condaminea corymbosa,DD,121,aceptado,16857,Condaminea corymbosa,NE
-entrada_lista,Ladenbergia undata,DD,121,aceptado,17087,Ladenbergia undata,NE
-entrada_lista,Cordiera triflora,DD,121,aceptado,16859,Cordiera triflora,NE
-entrada_lista,Maguireocharis neblinae,DD,121,aceptado,17092,Maguireocharis neblinae,NE
-entrada_lista,Coryphothamnus auyantepuiensis,DD,121,aceptado,16860,Coryphothamnus auyantepuiensis,NE
-entrada_lista,Maguireothamnus speciosus subsp. speciosus,DD,121,infraespecifico,17093,Maguireothamnus speciosus,NE
-entrada_lista,Coussarea pittieri,DD,121,aceptado,16877,Coussarea pittieri,NE
-entrada_lista,Coussarea terepaimensis,DD,121,aceptado,16880,Coussarea terepaimensis,NE
-entrada_lista,Maguireothamnus tatei var. tatei,DD,121,infraespecifico,17094,Maguireothamnus tatei,NE
-entrada_lista,Declieuxia tenuiflora,DD,121,aceptado,16885,Declieuxia tenuiflora,NE
-entrada_lista,Malanea auyantepuiensis,DD,121,aceptado,17095,Malanea auyantepuiensis,NE
-entrada_lista,Dioicodendron dioicum,DD,121,aceptado,16890,Dioicodendron dioicum,NE
-entrada_lista,Malanea chimantensis,DD,121,aceptado,17096,Malanea chimantensis,NE
-entrada_lista,Dolichodelphys chlorocrater,DD,121,aceptado,16891,Dolichodelphys chlorocrater,NE
-entrada_lista,Malanea guaiquinimensis,DD,121,aceptado,17100,Malanea guaiquinimensis,NE
-entrada_lista,Duidania montana,DD,121,aceptado,16892,Duidania montana,NE
-entrada_lista,Malanea hirsuta,DD,121,aceptado,17101,Malanea hirsuta,NE
-entrada_lista,Duroia bolivarensis,DD,121,aceptado,16894,Duroia bolivarensis,NE
-entrada_lista,Malanea jauaensis,DD,121,aceptado,17103,Malanea jauaensis,NE
-entrada_lista,Elaeagia magniflora,DD,121,aceptado,16913,Elaeagia magniflora,NE
-entrada_lista,Malanea microphylla,DD,121,aceptado,17106,Malanea microphylla,NE
-entrada_lista,Elaeagia maguirei var. maguirei,DD,121,infraespecifico,16914,Elaeagia maguirei,NE
-entrada_lista,Malanea pariensis,DD,121,aceptado,17109,Malanea pariensis,NE
-entrada_lista,Elaeagia ruiz-teranii,DD,121,sinonimo,16916,Elaeagia ruizteranii,NE
-entrada_lista,Malanea ptariensis,DD,121,aceptado,17110,Malanea ptariensis,NE
-entrada_lista,Eumachia pallidinervia,DD,121,aceptado,16931,Eumachia pallidinervia,NE
-entrada_lista,Malanea sanluisensis,DD,121,aceptado,17111,Malanea sanluisensis,NE
-entrada_lista,Eumarchia paupertina,DD,121,powo_variante_asumida,16932,Eumachia paupertina,NE
-entrada_lista,Malanea setulosa,DD,121,aceptado,17113,Malanea setulosa,NE
-entrada_lista,Faramea cazaderensis,DD,121,aceptado,16941,Faramea cazaderensis,NE
-entrada_lista,Malanea sipapoensis,DD,121,aceptado,17114,Malanea sipapoensis,NE
-entrada_lista,Faramea garciae,DD,121,aceptado,16945,Faramea garciae,NE
-entrada_lista,Malanea ueiensis,DD,121,aceptado,17115,Malanea ueiensis,NE
-entrada_lista,Faramea larensis,DD,121,aceptado,16948,Faramea larensis,NE
-entrada_lista,Manettia badilloi,DD,121,aceptado,17118,Manettia badilloi,NE
-entrada_lista,Faramea yutajensis,DD,121,aceptado,16964,Faramea yutajensis,NE
-entrada_lista,Manettia bernardii,DD,121,aceptado,17120,Manettia bernardii,NE
-entrada_lista,Ferdinandusa goudotiana var. goudotiana,DD,121,infraespecifico,16967,Ferdinandusa goudotiana,NE
-entrada_lista,Manettia honigii,DD,121,aceptado,17126,Manettia honigii,NE
-entrada_lista,Manettia lindenii,DD,121,aceptado,17127,Manettia lindenii,NE
-entrada_lista,Galium pseudotriflorum,DD,121,aceptado,16984,Galium pseudotriflorum,NE
-entrada_lista,Manettia meridensis,DD,121,aceptado,17129,Manettia meridensis,NE
-entrada_lista,Gonzalagunia ciliata,DD,121,aceptado,16995,Gonzalagunia ciliata,NE
-entrada_lista,Manettia mollis,DD,121,aceptado,17130,Manettia mollis,NE
-entrada_lista,Guettarda bernardii,DD,121,sinonimo,17704,Tournefortiopsis crispiflora,NE
-entrada_lista,Manettia paramorum,DD,121,aceptado,17132,Manettia paramorum,NE
-entrada_lista,Guettarda frondosa,DD,121,aceptado,17007,Guettarda frondosa,NE
-entrada_lista,Manettia sonderiana,DD,121,aceptado,17135,Manettia sonderiana,NE
-entrada_lista,Guettarda tournefortiopsis var. crassifolia,DD,121,infraespecifico_sinonimo,17707,Tournefortiopsis reticulata,NE
-entrada_lista,Manettia tachirensis,DD,121,aceptado,17137,Manettia tachirensis,NE
-entrada_lista,Manettia tamaensis,DD,121,aceptado,17138,Manettia tamaensis,NE
-entrada_lista,Hillia bonoi,DD,121,aceptado,17026,Hillia bonoi,NE
-entrada_lista,Manettia tillettii,DD,121,aceptado,17139,Manettia tillettii,NE
-entrada_lista,Hillia macrophylla,DD,121,aceptado,17030,Hillia macrophylla,NE
-entrada_lista,Merumea coccocypseloides,DD,121,aceptado,17140,Merumea coccocypseloides,NE
-entrada_lista,Hippotis lasseri,DD,121,aceptado,17036,Hippotis lasseri,NE
-entrada_lista,Mitracarpus frigidus var. orinocensis,DD,121,infraespecifico,17141,Mitracarpus frigidus,NE
-entrada_lista,Hoffmannia aroensis,DD,121,aceptado,17038,Hoffmannia aroensis,NE
-entrada_lista,Hoffmannia bernardii,DD,121,aceptado,17039,Hoffmannia bernardii,NE
-entrada_lista,Morinda hoffmannioides,DD,121,aceptado,17146,Morinda hoffmannioides,NE
-entrada_lista,Hoffmannia bernardii var. aracalensis,DD,121,infraespecifico,17039,Hoffmannia bernardii,NE
-entrada_lista,Neblinathamnus argyreus,DD,121,aceptado,17149,Neblinathamnus argyreus,NE
-entrada_lista,Neblinathamnus brasiliensis,DD,121,aceptado,17150,Neblinathamnus brasiliensis,NE
-entrada_lista,Hoffmannia caripensis,DD,121,aceptado,17040,Hoffmannia caripensis,NE
-entrada_lista,Neoblakea venezuelensis,DD,121,aceptado,17152,Neoblakea venezuelensis,NE
-entrada_lista,Hoffmannia pauciflora var. pauciflora,DD,121,infraespecifico,17043,Hoffmannia pauciflora,NE
-entrada_lista,Notopleura aligera,DD,121,aceptado,17156,Notopleura aligera,NE
-entrada_lista,Notopleura aneurophylla,DD,121,aceptado,17157,Notopleura aneurophylla,NE
-entrada_lista,Hoffmannia stenocarpa,DD,121,aceptado,17044,Hoffmannia stenocarpa,NE
-entrada_lista,Notopleura aneurophylloides,DD,121,aceptado,17158,Notopleura aneurophylloides,NE
-entrada_lista,Hoffmannia terepaimensis,DD,121,aceptado,17045,Hoffmannia terepaimensis,NE
-entrada_lista,Notopleura araguensis,DD,121,aceptado,17160,Notopleura araguensis,NE
-entrada_lista,Hoffmannia triosteoides,DD,121,aceptado,17046,Hoffmannia triosteoides,NE
-entrada_lista,Notopleura chapensis,DD,121,aceptado,17161,Notopleura chapensis,NE
-entrada_lista,Ixora intropilosa,DD,121,aceptado,17064,Ixora intropilosa,NE
-entrada_lista,Notopleura crassa,DD,121,aceptado,17163,Notopleura crassa,NE
-entrada_lista,Kutchubaea longiloba,DD,121,aceptado,17073,Kutchubaea longiloba,NE
-entrada_lista,Notopleura decurrens,DD,121,aceptado,17164,Notopleura decurrens,NE
-entrada_lista,Kutchubaea morilloi,DD,121,aceptado,17075,Kutchubaea morilloi,NE
-entrada_lista,Notopleura fernandezii,DD,121,aceptado,17165,Notopleura fernandezii,NE
-entrada_lista,Notopleura guadalupensis subsp. venezuelica,DD,121,infraespecifico_sinonimo,17172,Notopleura parasitica,NE
-entrada_lista,Pagamea duidana,DD,121,aceptado,17193,Pagamea duidana,NE
-entrada_lista,Pagamea jauaensis,DD,121,aceptado,17196,Pagamea jauaensis,NE
-entrada_lista,Notopleura humensis,DD,121,aceptado,17166,Notopleura humensis,NE
-entrada_lista,Pagamea magniflora,DD,121,aceptado,17197,Pagamea magniflora,NE
-entrada_lista,Notopleura montana,DD,121,aceptado,17170,Notopleura montana,NE
-entrada_lista,Pagamea montana,DD,121,aceptado,17198,Pagamea montana,NE
-entrada_lista,Notopleura multiramosa,DD,121,aceptado,17171,Notopleura multiramosa,NE
-entrada_lista,Pagamea pauciflora,DD,121,aceptado,17199,Pagamea pauciflora,NE
-entrada_lista,Notopleura sandwithiana,DD,121,sinonimo,16810,Carapichea sandwithiana,NE
-entrada_lista,Pagamea plicatiformis,DD,121,aceptado,17201,Pagamea plicatiformis,NE
-entrada_lista,Notopleura standleyana,DD,121,aceptado,17176,Notopleura standleyana,NE
-entrada_lista,Pagamea sessiliflora,DD,121,aceptado,17202,Pagamea sessiliflora,NE
-entrada_lista,Notopleura steyermarkiana,DD,121,aceptado,17177,Notopleura steyermarkiana,NE
-entrada_lista,Pagamea standleyana,DD,121,aceptado,17203,Pagamea standleyana,NE
-entrada_lista,Notopleura subimbricata,DD,121,aceptado,17178,Notopleura subimbricata,NE
-entrada_lista,Pagamea velutina,DD,121,aceptado,17205,Pagamea velutina,NE
-entrada_lista,Notopleura sucrensis,DD,121,aceptado,17179,Notopleura sucrensis,NE
-entrada_lista,Pagameopsis garryoides,DD,121,aceptado,17206,Pagameopsis garryoides,NE
-entrada_lista,Notopleura tapajozensis,DD,121,aceptado,17180,Notopleura tapajozensis,NE
-entrada_lista,Pagameopsis maguirei,DD,121,aceptado,17207,Pagameopsis maguirei,NE
-entrada_lista,Notopleura uberta,DD,121,aceptado,17184,Notopleura uberta,NE
-entrada_lista,Palicourea acetosoides,DD,121,aceptado,17208,Palicourea acetosoides,NE
-entrada_lista,Pagamea anisophylla,DD,121,aceptado,17189,Pagamea anisophylla,NE
-entrada_lista,Palicourea albert-smithii,DD,121,aceptado,17213,Palicourea albert-smithii,NE
-entrada_lista,Pagamea capitata,DD,121,aceptado,17190,Pagamea capitata,NE
-entrada_lista,Palicourea aschersonianoides,DD,121,aceptado,17225,Palicourea aschersonianoides,NE
-entrada_lista,Pagamea diceras,DD,121,aceptado,17192,Pagamea diceras,NE
-entrada_lista,Spermacoce cataractarum,DD,121,aceptado,17654,Spermacoce cataractarum,NE
-entrada_lista,Banara larensis,DD,121,aceptado,17832,Banara larensis,NE
-entrada_lista,Hasseltia floribunda,DD,121,aceptado,17876,Hasseltia floribunda,NE
-entrada_lista,Casearia lopeziana,DD,121,aceptado,17855,Casearia lopeziana,NE
-entrada_lista,Laetia cupulata,DD,121,sinonimo,17881,Irenodendron cupulatum,NE
-entrada_lista,Casearia mollis,DD,121,aceptado,17857,Casearia mollis,NE
-entrada_lista,Ryania dentata var. dentata,DD,121,infraespecifico,17891,Ryania dentata,NE
-entrada_lista,Casearia neblinae,DD,121,aceptado,17858,Casearia neblinae,NE
-entrada_lista,Xylosma ciliatifolia,DD,121,aceptado,17897,Xylosma ciliatifolia,NE
-entrada_lista,Euceraea nitida,DD,121,sinonimo,17848,Casearia euceraea,NE
-entrada_lista,Xylosma nitida,DD,121,aceptado,17901,Xylosma nitida,NE
-entrada_lista,Euceraea rheophytica,DD,121,sinonimo,17863,Casearia rheophytica,NE
-entrada_lista,Xylosma tessmannii,DD,121,aceptado,17905,Xylosma tessmannii,NE
-entrada_lista,Euceraea sleumeriana,DD,121,sinonimo,17866,Casearia sleumeriana,NE
-entrada_lista,Antidaphne antidaphneoides,DD,121,aceptado,17911,Antidaphne antidaphneoides,NE
-entrada_lista,Chrysophyllum parvulum,DD,121,aceptado,18211,Chrysophyllum parvulum,NE
-entrada_lista,Chrysophyllum pomiferum,DD,121,sinonimo,18202,Achrouteria pomifera,NE
-entrada_lista,Buddleja crotonoides,DD,121,aceptado,18405,Buddleja crotonoides,NE
-entrada_lista,Picrasma excelsa,DD,121,aceptado,18530,Picrasma excelsa,NE
-entrada_lista,Quassia amara,DD,121,aceptado,18532,Quassia amara,NE
-entrada_lista,Deprea orinocensis,DD,121,aceptado,18639,Deprea orinocensis,NE
+entrada_lista,Aphanocarpus steyermarkii,DD,120,aceptado,16780,Aphanocarpus steyermarkii,NE
+entrada_lista,Arachnothryx venezuelensis,DD,120,aceptado,16789,Arachnothryx venezuelensis,NE
+entrada_lista,Appunia peduncularis,DD,120,aceptado,16782,Appunia peduncularis,NE
+entrada_lista,Arcytophyllum muticum,DD,120,aceptado,16790,Arcytophyllum muticum,NE
+entrada_lista,Appunia venezuelensis,DD,120,aceptado,16784,Appunia venezuelensis,NE
+entrada_lista,Calycophyllum candidissimum,DD,120,aceptado,16802,Calycophyllum candidissimum,NE
+entrada_lista,Arachnothryx calycophylla,DD,120,aceptado,16785,Arachnothryx calycophylla,NE
+entrada_lista,Chimarrhis speciosa,DD,120,aceptado,16817,Chimarrhis speciosa,NE
+entrada_lista,Arachnothryx costanensis,DD,120,aceptado,16786,Arachnothryx costanensis,NE
+entrada_lista,Chiococca auyantepuiensis,DD,120,aceptado,16819,Chiococca auyantepuiensis,NE
+entrada_lista,Arachnothryx reflexa var. breviloba,DD,120,infraespecifico,16787,Arachnothryx reflexa,NE
+entrada_lista,Chiococca lucens,DD,120,aceptado,16820,Chiococca lucens,NE
+entrada_lista,Arachnothryx rugulosa var. tachirensis,DD,120,infraespecifico,16788,Arachnothryx rugulosa,NE
+entrada_lista,Chiococca naiguatensis,DD,120,sinonimo,17612,Salzmannia naiguatensis,NE
+entrada_lista,Coccochondra laevis subsp. laevis,DD,120,infraespecifico,16846,Coccochondra laevis,NE
+entrada_lista,Coccochondra laevis subsp. maigualidae,DD,121,infraespecifico,16846,Coccochondra laevis,NE
+entrada_lista,Kutchubaea neblinensis,DD,121,aceptado,17077,Kutchubaea neblinensis,NE
+entrada_lista,Ladenbergia macrocarpa,DD,121,aceptado,17083,Ladenbergia macrocarpa,NE
+entrada_lista,Condaminea corymbosa,DD,121,aceptado,16858,Condaminea corymbosa,NE
+entrada_lista,Ladenbergia undata,DD,121,aceptado,17088,Ladenbergia undata,NE
+entrada_lista,Cordiera triflora,DD,121,aceptado,16860,Cordiera triflora,NE
+entrada_lista,Maguireocharis neblinae,DD,121,aceptado,17093,Maguireocharis neblinae,NE
+entrada_lista,Coryphothamnus auyantepuiensis,DD,121,aceptado,16861,Coryphothamnus auyantepuiensis,NE
+entrada_lista,Maguireothamnus speciosus subsp. speciosus,DD,121,infraespecifico,17094,Maguireothamnus speciosus,NE
+entrada_lista,Coussarea pittieri,DD,121,aceptado,16878,Coussarea pittieri,NE
+entrada_lista,Coussarea terepaimensis,DD,121,aceptado,16881,Coussarea terepaimensis,NE
+entrada_lista,Maguireothamnus tatei var. tatei,DD,121,infraespecifico,17095,Maguireothamnus tatei,NE
+entrada_lista,Declieuxia tenuiflora,DD,121,aceptado,16886,Declieuxia tenuiflora,NE
+entrada_lista,Malanea auyantepuiensis,DD,121,aceptado,17096,Malanea auyantepuiensis,NE
+entrada_lista,Dioicodendron dioicum,DD,121,aceptado,16891,Dioicodendron dioicum,NE
+entrada_lista,Malanea chimantensis,DD,121,aceptado,17097,Malanea chimantensis,NE
+entrada_lista,Dolichodelphys chlorocrater,DD,121,aceptado,16892,Dolichodelphys chlorocrater,NE
+entrada_lista,Malanea guaiquinimensis,DD,121,aceptado,17101,Malanea guaiquinimensis,NE
+entrada_lista,Duidania montana,DD,121,aceptado,16893,Duidania montana,NE
+entrada_lista,Malanea hirsuta,DD,121,aceptado,17102,Malanea hirsuta,NE
+entrada_lista,Duroia bolivarensis,DD,121,aceptado,16895,Duroia bolivarensis,NE
+entrada_lista,Malanea jauaensis,DD,121,aceptado,17104,Malanea jauaensis,NE
+entrada_lista,Elaeagia magniflora,DD,121,aceptado,16914,Elaeagia magniflora,NE
+entrada_lista,Malanea microphylla,DD,121,aceptado,17107,Malanea microphylla,NE
+entrada_lista,Elaeagia maguirei var. maguirei,DD,121,infraespecifico,16915,Elaeagia maguirei,NE
+entrada_lista,Malanea pariensis,DD,121,aceptado,17110,Malanea pariensis,NE
+entrada_lista,Elaeagia ruiz-teranii,DD,121,sinonimo,16917,Elaeagia ruizteranii,NE
+entrada_lista,Malanea ptariensis,DD,121,aceptado,17111,Malanea ptariensis,NE
+entrada_lista,Eumachia pallidinervia,DD,121,aceptado,16932,Eumachia pallidinervia,NE
+entrada_lista,Malanea sanluisensis,DD,121,aceptado,17112,Malanea sanluisensis,NE
+entrada_lista,Eumarchia paupertina,DD,121,powo_variante_asumida,16933,Eumachia paupertina,NE
+entrada_lista,Malanea setulosa,DD,121,aceptado,17114,Malanea setulosa,NE
+entrada_lista,Faramea cazaderensis,DD,121,aceptado,16942,Faramea cazaderensis,NE
+entrada_lista,Malanea sipapoensis,DD,121,aceptado,17115,Malanea sipapoensis,NE
+entrada_lista,Faramea garciae,DD,121,aceptado,16946,Faramea garciae,NE
+entrada_lista,Malanea ueiensis,DD,121,aceptado,17116,Malanea ueiensis,NE
+entrada_lista,Faramea larensis,DD,121,aceptado,16949,Faramea larensis,NE
+entrada_lista,Manettia badilloi,DD,121,aceptado,17119,Manettia badilloi,NE
+entrada_lista,Faramea yutajensis,DD,121,aceptado,16965,Faramea yutajensis,NE
+entrada_lista,Manettia bernardii,DD,121,aceptado,17121,Manettia bernardii,NE
+entrada_lista,Ferdinandusa goudotiana var. goudotiana,DD,121,infraespecifico,16968,Ferdinandusa goudotiana,NE
+entrada_lista,Manettia honigii,DD,121,aceptado,17127,Manettia honigii,NE
+entrada_lista,Manettia lindenii,DD,121,aceptado,17128,Manettia lindenii,NE
+entrada_lista,Galium pseudotriflorum,DD,121,aceptado,16985,Galium pseudotriflorum,NE
+entrada_lista,Manettia meridensis,DD,121,aceptado,17130,Manettia meridensis,NE
+entrada_lista,Gonzalagunia ciliata,DD,121,aceptado,16996,Gonzalagunia ciliata,NE
+entrada_lista,Manettia mollis,DD,121,aceptado,17131,Manettia mollis,NE
+entrada_lista,Guettarda bernardii,DD,121,sinonimo,17705,Tournefortiopsis crispiflora,NE
+entrada_lista,Manettia paramorum,DD,121,aceptado,17133,Manettia paramorum,NE
+entrada_lista,Guettarda frondosa,DD,121,aceptado,17008,Guettarda frondosa,NE
+entrada_lista,Manettia sonderiana,DD,121,aceptado,17136,Manettia sonderiana,NE
+entrada_lista,Guettarda tournefortiopsis var. crassifolia,DD,121,infraespecifico_sinonimo,17708,Tournefortiopsis reticulata,NE
+entrada_lista,Manettia tachirensis,DD,121,aceptado,17138,Manettia tachirensis,NE
+entrada_lista,Manettia tamaensis,DD,121,aceptado,17139,Manettia tamaensis,NE
+entrada_lista,Hillia bonoi,DD,121,aceptado,17027,Hillia bonoi,NE
+entrada_lista,Manettia tillettii,DD,121,aceptado,17140,Manettia tillettii,NE
+entrada_lista,Hillia macrophylla,DD,121,aceptado,17031,Hillia macrophylla,NE
+entrada_lista,Merumea coccocypseloides,DD,121,aceptado,17141,Merumea coccocypseloides,NE
+entrada_lista,Hippotis lasseri,DD,121,aceptado,17037,Hippotis lasseri,NE
+entrada_lista,Mitracarpus frigidus var. orinocensis,DD,121,infraespecifico,17142,Mitracarpus frigidus,NE
+entrada_lista,Hoffmannia aroensis,DD,121,aceptado,17039,Hoffmannia aroensis,NE
+entrada_lista,Hoffmannia bernardii,DD,121,aceptado,17040,Hoffmannia bernardii,NE
+entrada_lista,Morinda hoffmannioides,DD,121,aceptado,17147,Morinda hoffmannioides,NE
+entrada_lista,Hoffmannia bernardii var. aracalensis,DD,121,infraespecifico,17040,Hoffmannia bernardii,NE
+entrada_lista,Neblinathamnus argyreus,DD,121,aceptado,17150,Neblinathamnus argyreus,NE
+entrada_lista,Neblinathamnus brasiliensis,DD,121,aceptado,17151,Neblinathamnus brasiliensis,NE
+entrada_lista,Hoffmannia caripensis,DD,121,aceptado,17041,Hoffmannia caripensis,NE
+entrada_lista,Neoblakea venezuelensis,DD,121,aceptado,17153,Neoblakea venezuelensis,NE
+entrada_lista,Hoffmannia pauciflora var. pauciflora,DD,121,infraespecifico,17044,Hoffmannia pauciflora,NE
+entrada_lista,Notopleura aligera,DD,121,aceptado,17157,Notopleura aligera,NE
+entrada_lista,Notopleura aneurophylla,DD,121,aceptado,17158,Notopleura aneurophylla,NE
+entrada_lista,Hoffmannia stenocarpa,DD,121,aceptado,17045,Hoffmannia stenocarpa,NE
+entrada_lista,Notopleura aneurophylloides,DD,121,aceptado,17159,Notopleura aneurophylloides,NE
+entrada_lista,Hoffmannia terepaimensis,DD,121,aceptado,17046,Hoffmannia terepaimensis,NE
+entrada_lista,Notopleura araguensis,DD,121,aceptado,17161,Notopleura araguensis,NE
+entrada_lista,Hoffmannia triosteoides,DD,121,aceptado,17047,Hoffmannia triosteoides,NE
+entrada_lista,Notopleura chapensis,DD,121,aceptado,17162,Notopleura chapensis,NE
+entrada_lista,Ixora intropilosa,DD,121,aceptado,17065,Ixora intropilosa,NE
+entrada_lista,Notopleura crassa,DD,121,aceptado,17164,Notopleura crassa,NE
+entrada_lista,Kutchubaea longiloba,DD,121,aceptado,17074,Kutchubaea longiloba,NE
+entrada_lista,Notopleura decurrens,DD,121,aceptado,17165,Notopleura decurrens,NE
+entrada_lista,Kutchubaea morilloi,DD,121,aceptado,17076,Kutchubaea morilloi,NE
+entrada_lista,Notopleura fernandezii,DD,121,aceptado,17166,Notopleura fernandezii,NE
+entrada_lista,Notopleura guadalupensis subsp. venezuelica,DD,121,infraespecifico_sinonimo,17173,Notopleura parasitica,NE
+entrada_lista,Pagamea duidana,DD,121,aceptado,17194,Pagamea duidana,NE
+entrada_lista,Pagamea jauaensis,DD,121,aceptado,17197,Pagamea jauaensis,NE
+entrada_lista,Notopleura humensis,DD,121,aceptado,17167,Notopleura humensis,NE
+entrada_lista,Pagamea magniflora,DD,121,aceptado,17198,Pagamea magniflora,NE
+entrada_lista,Notopleura montana,DD,121,aceptado,17171,Notopleura montana,NE
+entrada_lista,Pagamea montana,DD,121,aceptado,17199,Pagamea montana,NE
+entrada_lista,Notopleura multiramosa,DD,121,aceptado,17172,Notopleura multiramosa,NE
+entrada_lista,Pagamea pauciflora,DD,121,aceptado,17200,Pagamea pauciflora,NE
+entrada_lista,Notopleura sandwithiana,DD,121,sinonimo,16811,Carapichea sandwithiana,NE
+entrada_lista,Pagamea plicatiformis,DD,121,aceptado,17202,Pagamea plicatiformis,NE
+entrada_lista,Notopleura standleyana,DD,121,aceptado,17177,Notopleura standleyana,NE
+entrada_lista,Pagamea sessiliflora,DD,121,aceptado,17203,Pagamea sessiliflora,NE
+entrada_lista,Notopleura steyermarkiana,DD,121,aceptado,17178,Notopleura steyermarkiana,NE
+entrada_lista,Pagamea standleyana,DD,121,aceptado,17204,Pagamea standleyana,NE
+entrada_lista,Notopleura subimbricata,DD,121,aceptado,17179,Notopleura subimbricata,NE
+entrada_lista,Pagamea velutina,DD,121,aceptado,17206,Pagamea velutina,NE
+entrada_lista,Notopleura sucrensis,DD,121,aceptado,17180,Notopleura sucrensis,NE
+entrada_lista,Pagameopsis garryoides,DD,121,aceptado,17207,Pagameopsis garryoides,NE
+entrada_lista,Notopleura tapajozensis,DD,121,aceptado,17181,Notopleura tapajozensis,NE
+entrada_lista,Pagameopsis maguirei,DD,121,aceptado,17208,Pagameopsis maguirei,NE
+entrada_lista,Notopleura uberta,DD,121,aceptado,17185,Notopleura uberta,NE
+entrada_lista,Palicourea acetosoides,DD,121,aceptado,17209,Palicourea acetosoides,NE
+entrada_lista,Pagamea anisophylla,DD,121,aceptado,17190,Pagamea anisophylla,NE
+entrada_lista,Palicourea albert-smithii,DD,121,aceptado,17214,Palicourea albert-smithii,NE
+entrada_lista,Pagamea capitata,DD,121,aceptado,17191,Pagamea capitata,NE
+entrada_lista,Palicourea aschersonianoides,DD,121,aceptado,17226,Palicourea aschersonianoides,NE
+entrada_lista,Pagamea diceras,DD,121,aceptado,17193,Pagamea diceras,NE
+entrada_lista,Spermacoce cataractarum,DD,121,aceptado,17655,Spermacoce cataractarum,NE
+entrada_lista,Banara larensis,DD,121,aceptado,17833,Banara larensis,NE
+entrada_lista,Hasseltia floribunda,DD,121,aceptado,17877,Hasseltia floribunda,NE
+entrada_lista,Casearia lopeziana,DD,121,aceptado,17856,Casearia lopeziana,NE
+entrada_lista,Laetia cupulata,DD,121,sinonimo,17882,Irenodendron cupulatum,NE
+entrada_lista,Casearia mollis,DD,121,aceptado,17858,Casearia mollis,NE
+entrada_lista,Ryania dentata var. dentata,DD,121,infraespecifico,17892,Ryania dentata,NE
+entrada_lista,Casearia neblinae,DD,121,aceptado,17859,Casearia neblinae,NE
+entrada_lista,Xylosma ciliatifolia,DD,121,aceptado,17898,Xylosma ciliatifolia,NE
+entrada_lista,Euceraea nitida,DD,121,sinonimo,17849,Casearia euceraea,NE
+entrada_lista,Xylosma nitida,DD,121,aceptado,17902,Xylosma nitida,NE
+entrada_lista,Euceraea rheophytica,DD,121,sinonimo,17864,Casearia rheophytica,NE
+entrada_lista,Xylosma tessmannii,DD,121,aceptado,17906,Xylosma tessmannii,NE
+entrada_lista,Euceraea sleumeriana,DD,121,sinonimo,17867,Casearia sleumeriana,NE
+entrada_lista,Antidaphne antidaphneoides,DD,121,aceptado,17912,Antidaphne antidaphneoides,NE
+entrada_lista,Chrysophyllum parvulum,DD,121,aceptado,18212,Chrysophyllum parvulum,NE
+entrada_lista,Chrysophyllum pomiferum,DD,121,sinonimo,18203,Achrouteria pomifera,NE
+entrada_lista,Buddleja crotonoides,DD,121,aceptado,18406,Buddleja crotonoides,NE
+entrada_lista,Picrasma excelsa,DD,121,aceptado,18531,Picrasma excelsa,NE
+entrada_lista,Quassia amara,DD,121,aceptado,18533,Quassia amara,NE
+entrada_lista,Deprea orinocensis,DD,121,aceptado,18640,Deprea orinocensis,NE
 entrada_lista,Hydrocleys parviflora,DD,121,aceptado,259,Hydrocleys parviflora,NE
 entrada_lista,Bomarea amilcariana,DD,121,aceptado,273,Bomarea amilcariana,NE
 entrada_lista,Bomarea truxillensis,DD,121,aceptado,289,Bomarea truxillensis,NE
@@ -4987,34 +4987,34 @@ entrada_lista,Trisetum foliosum,DD,127,sinonimo,15268,Peyritschia foliosa,NE
 entrada_lista,Sporobolus pilifer,DD,127,powo_variante_asumida,15370,Sporobolus piliferus,NE
 entrada_lista,Trisetum spicatum,DD,127,sin_cruce,,,
 entrada_lista,Streptochaeta sodiroana,DD,127,aceptado,15386,Streptochaeta sodiroana,NE
-entrada_lista,Heteranthera seubertiana,DD,127,aceptado,16183,Heteranthera seubertiana,NE
-entrada_lista,Stuckenia pectinata,DD,127,aceptado,16215,Stuckenia pectinata,NE
-entrada_lista,Rapatea angustifolia,DD,127,aceptado,16594,Rapatea angustifolia,NE
-entrada_lista,Rapatea yapacana,DD,127,aceptado,16604,Rapatea yapacana,NE
-entrada_lista,Rapatea aracamuniana,DD,127,aceptado,16595,Rapatea aracamuniana,NE
-entrada_lista,Saxo-fridericia petiolata,DD,127,powo_variante_asumida,16609,Saxofridericia petiolata,NE
-entrada_lista,Rapatea chimantensis,DD,127,aceptado,16596,Rapatea chimantensis,NE
-entrada_lista,Stegolepis breweri,DD,127,aceptado,16618,Stegolepis breweri,NE
-entrada_lista,Rapatea scabra,DD,127,aceptado,16601,Rapatea scabra,NE
-entrada_lista,Stegolepis minor,DD,127,aceptado,16634,Stegolepis minor,NE
-entrada_lista,Smilax guianensis,DD,127,aceptado,18557,Smilax guianensis,NE
-entrada_lista,Smilax tomentosa,DD,127,aceptado,18574,Smilax tomentosa,NE
-entrada_lista,Smilax irrorata,DD,127,aceptado,18559,Smilax irrorata,NE
-entrada_lista,Smilax triplinervia,DD,127,sinonimo,18565,Smilax mollis,NE
-entrada_lista,Smilax longifolia,DD,127,aceptado,18561,Smilax longifolia,NE
-entrada_lista,Isidrogalvia falcata,DD,127,sinonimo,18933,Harperocallis falcata,NE
-entrada_lista,Isidrogalvia robustior,DD,127,sinonimo,18936,Harperocallis robustior,NE
-entrada_lista,Sciaphila picta,DD,127,aceptado,18954,Sciaphila picta,NE
-entrada_lista,Barbacenia celiae,DD,127,aceptado,19103,Barbacenia celiae,NE
-entrada_lista,Abolboda ebracteata var. brevifolia,DD,127,infraespecifico,19356,Abolboda ebracteata,NE
-entrada_lista,Xyris oblata,DD,127,aceptado,19422,Xyris oblata,NE
-entrada_lista,Xyris arachnoidea,DD,127,aceptado,19379,Xyris arachnoidea,NE
-entrada_lista,Xyris prolificans,DD,127,aceptado,19426,Xyris prolificans,NE
-entrada_lista,Xyris frequens,DD,127,aceptado,19398,Xyris frequens,NE
-entrada_lista,Xyris rubrolimbata,DD,127,aceptado,19430,Xyris rubrolimbata,NE
-entrada_lista,Xyris graniticola,DD,127,aceptado,19403,Xyris graniticola,NE
-entrada_lista,Xyris wurdackii subsp. wurdackii,DD,127,infraespecifico,19454,Xyris wurdackii,NE
-entrada_lista,Xyris huberi,DD,127,aceptado,19405,Xyris huberi,NE
+entrada_lista,Heteranthera seubertiana,DD,127,aceptado,16184,Heteranthera seubertiana,NE
+entrada_lista,Stuckenia pectinata,DD,127,aceptado,16216,Stuckenia pectinata,NE
+entrada_lista,Rapatea angustifolia,DD,127,aceptado,16595,Rapatea angustifolia,NE
+entrada_lista,Rapatea yapacana,DD,127,aceptado,16605,Rapatea yapacana,NE
+entrada_lista,Rapatea aracamuniana,DD,127,aceptado,16596,Rapatea aracamuniana,NE
+entrada_lista,Saxo-fridericia petiolata,DD,127,powo_variante_asumida,16610,Saxofridericia petiolata,NE
+entrada_lista,Rapatea chimantensis,DD,127,aceptado,16597,Rapatea chimantensis,NE
+entrada_lista,Stegolepis breweri,DD,127,aceptado,16619,Stegolepis breweri,NE
+entrada_lista,Rapatea scabra,DD,127,aceptado,16602,Rapatea scabra,NE
+entrada_lista,Stegolepis minor,DD,127,aceptado,16635,Stegolepis minor,NE
+entrada_lista,Smilax guianensis,DD,127,aceptado,18558,Smilax guianensis,NE
+entrada_lista,Smilax tomentosa,DD,127,aceptado,18575,Smilax tomentosa,NE
+entrada_lista,Smilax irrorata,DD,127,aceptado,18560,Smilax irrorata,NE
+entrada_lista,Smilax triplinervia,DD,127,sinonimo,18566,Smilax mollis,NE
+entrada_lista,Smilax longifolia,DD,127,aceptado,18562,Smilax longifolia,NE
+entrada_lista,Isidrogalvia falcata,DD,127,sinonimo,18934,Harperocallis falcata,NE
+entrada_lista,Isidrogalvia robustior,DD,127,sinonimo,18937,Harperocallis robustior,NE
+entrada_lista,Sciaphila picta,DD,127,aceptado,18955,Sciaphila picta,NE
+entrada_lista,Barbacenia celiae,DD,127,aceptado,19104,Barbacenia celiae,NE
+entrada_lista,Abolboda ebracteata var. brevifolia,DD,127,infraespecifico,19357,Abolboda ebracteata,NE
+entrada_lista,Xyris oblata,DD,127,aceptado,19423,Xyris oblata,NE
+entrada_lista,Xyris arachnoidea,DD,127,aceptado,19380,Xyris arachnoidea,NE
+entrada_lista,Xyris prolificans,DD,127,aceptado,19427,Xyris prolificans,NE
+entrada_lista,Xyris frequens,DD,127,aceptado,19399,Xyris frequens,NE
+entrada_lista,Xyris rubrolimbata,DD,127,aceptado,19431,Xyris rubrolimbata,NE
+entrada_lista,Xyris graniticola,DD,127,aceptado,19404,Xyris graniticola,NE
+entrada_lista,Xyris wurdackii subsp. wurdackii,DD,127,infraespecifico,19455,Xyris wurdackii,NE
+entrada_lista,Xyris huberi,DD,127,aceptado,19406,Xyris huberi,NE
 excel_descartado,,,,,240,Sesuvium portulacastrum,CR
 excel_descartado,,,,,1018,Ruehssia rubrofusca,EX
 excel_descartado,,,,,2142,Achyrocline flaccida,CR
@@ -5031,7 +5031,7 @@ excel_descartado,,,,,4574,Cleome stenophylla,CR
 excel_descartado,,,,,6012,Drosera cayennensis,CR
 excel_descartado,,,,,7257,Inga lomatophylla,CR
 excel_descartado,,,,,15249,Paspalum serpentinum,ER
-excel_descartado,,,,,18643,Hawkesiophyton ulei,EX
+excel_descartado,,,,,18644,Hawkesiophyton ulei,EX
 endemica_solo_infra,Ottoa oenanthoides var. major; Ottoa oenanthoides var. oenanthoides,,,,607,Ottoa oenanthoides,
 endemica_solo_infra,Galactophora schomburgkiana var. megaphylla,,,,759,Galactophora schomburgkiana,
 endemica_solo_infra,Lacmellea pygmaea var. latifolia; Lacmellea pygmaea var. pygmaea,,,,807,Lacmellea pygmaea,
@@ -5137,15 +5137,15 @@ endemica_solo_infra,Piper politii subsp. politii; Piper politii subsp. sipapoens
 endemica_solo_infra,Piper vitaceum var. venezuelense,,,,14500,Piper vitaceum,
 endemica_solo_infra,Digitaria venezuelae var. fendleri,,,,14857,Digitaria venezuelae,
 endemica_solo_infra,Festuca tolucensis subsp. culata; Festuca tolucensis subsp. perijae,,,,14934,Festuca tolucensis,
-endemica_solo_infra,Myrsine coriacea subsp. reticulata,,,,16311,Myrsine coriacea,
-endemica_solo_infra,Coccochondra laevis subsp. laevis; Coccochondra laevis subsp. maigualidae,,,,16845,Coccochondra laevis,
-endemica_solo_infra,Gleasonia duidana var. duidana; Gleasonia duidana var. latifolia,,,,16993,Gleasonia duidana,
-endemica_solo_infra,Maguireothamnus speciosus subsp. speciosus,,,,17093,Maguireothamnus speciosus,
-endemica_solo_infra,Maguireothamnus tatei var. tatei,,,,17094,Maguireothamnus tatei,
-endemica_solo_infra,Mitracarpus frigidus var. orinocensis,,,,17141,Mitracarpus frigidus,
-endemica_solo_infra,Notopleura guadalupensis subsp. venezuelica,,,,17172,Notopleura parasitica,
-endemica_solo_infra,Platycarpum orinocense var. grandiflorum,,,,17422,Platycarpum orinocense,
-endemica_solo_infra,Platycarpum schultesii var. zarucchii,,,,17425,Platycarpum schultesii,
-endemica_solo_infra,Selaginella flabellata var. latifrons,,,,18442,Selaginella flabellata,
-endemica_solo_infra,Abolboda ebracteata var. brevifolia,,,,19356,Abolboda ebracteata,
-endemica_solo_infra,Xyris wurdackii subsp. wurdackii,,,,19454,Xyris wurdackii,
+endemica_solo_infra,Myrsine coriacea subsp. reticulata,,,,16312,Myrsine coriacea,
+endemica_solo_infra,Coccochondra laevis subsp. laevis; Coccochondra laevis subsp. maigualidae,,,,16846,Coccochondra laevis,
+endemica_solo_infra,Gleasonia duidana var. duidana; Gleasonia duidana var. latifolia,,,,16994,Gleasonia duidana,
+endemica_solo_infra,Maguireothamnus speciosus subsp. speciosus,,,,17094,Maguireothamnus speciosus,
+endemica_solo_infra,Maguireothamnus tatei var. tatei,,,,17095,Maguireothamnus tatei,
+endemica_solo_infra,Mitracarpus frigidus var. orinocensis,,,,17142,Mitracarpus frigidus,
+endemica_solo_infra,Notopleura guadalupensis subsp. venezuelica,,,,17173,Notopleura parasitica,
+endemica_solo_infra,Platycarpum orinocense var. grandiflorum,,,,17423,Platycarpum orinocense,
+endemica_solo_infra,Platycarpum schultesii var. zarucchii,,,,17426,Platycarpum schultesii,
+endemica_solo_infra,Selaginella flabellata var. latifrons,,,,18443,Selaginella flabellata,
+endemica_solo_infra,Abolboda ebracteata var. brevifolia,,,,19357,Abolboda ebracteata,
+endemica_solo_infra,Xyris wurdackii subsp. wurdackii,,,,19455,Xyris wurdackii,
