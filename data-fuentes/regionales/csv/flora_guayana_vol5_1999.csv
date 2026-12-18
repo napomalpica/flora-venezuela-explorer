@@ -785,7 +785,7 @@ Hevea pauciflora var. coriacea,AM,50,400,Berry et al. 1999 (p. 153): Hevea pauci
 Hevea pauciflora var. coriacea,AM,50,400,Berry et al. 1999 (p. 153): Hevea pauciflora var. coriacea,sierra_de_la_neblina
 Hevea pauciflora var. coriacea,AM,50,400,Berry et al. 1999 (p. 153): Hevea pauciflora var. coriacea,yavita
 Hevea pauciflora var. coriacea,AM,50,400,Berry et al. 1999 (p. 153): Hevea pauciflora var. coriacea,macuruco
-Hura crepitans,BO,100,100,Berry et al. 1999 (p. 158): Hura crepitans,rio_caura
+Hura crepitans,BO,100,100,Berry et al. 1999 (p. 158): Hura crepitans,
 Hyeronima oblonga,BO,300,2300,Berry et al. 1999 (p. 159): Hyeronima oblonga,cerro_jaua
 Hyeronima oblonga,BO,300,2300,Berry et al. 1999 (p. 159): Hyeronima oblonga,serrania_de_los_pijiguaos
 Hyeronima oblonga,BO,300,2300,Berry et al. 1999 (p. 159): Hyeronima oblonga,rio_paragua
@@ -2091,7 +2091,6 @@ Platymiscium polystachyum,BO,100,500,Berry et al. 1999 (p. 377): Platymiscium po
 Platymiscium polystachyum,BO,100,500,Berry et al. 1999 (p. 377): Platymiscium polystachyum,guri
 Platymiscium polystachyum,BO,100,500,Berry et al. 1999 (p. 377): Platymiscium polystachyum,el_manteco
 Platymiscium trinitatis,BO,100,500,Berry et al. 1999 (p. 377): Platymiscium trinitatis,la_paragua
-Platymiscium trinitatis,BO,100,500,Berry et al. 1999 (p. 377): Platymiscium trinitatis,rio_caura
 Platymiscium trinitatis,BO,100,500,Berry et al. 1999 (p. 377): Platymiscium trinitatis,tumeremo
 Platypodium elegans subsp. maxonianum,BO,100,300,Berry et al. 1999 (p. 377): Platypodium elegans subsp. maxonianum,turiba
 Poecilanthe hostmannii,AM,100,200,Berry et al. 1999 (p. 379): Poecilanthe hostmannii,cerro_yapacana
@@ -3425,3 +3424,939 @@ Salacia multiflora subsp. multiflora,AM,100,1300,Berry et al. 1999 (p. 615): Sal
 Salacia multiflora subsp. multiflora,AM,100,1300,Berry et al. 1999 (p. 615): Salacia multiflora subsp. multiflora,rio_yureba
 Salacia multiflora subsp. multiflora,AM,100,1300,Berry et al. 1999 (p. 615): Salacia multiflora subsp. multiflora,san_carlos_de_rio_negro
 Salacia opacifolia,AM,100,200,Berry et al. 1999 (p. 615): Salacia opacifolia,la_esmeralda
+Tontelea attenuata,AM,50,300,Berry et al. 1999 (p. 617): Tontelea attenuata,rio_casiquiare
+Tontelea attenuata,AM,50,300,Berry et al. 1999 (p. 617): Tontelea attenuata,rio_guainia
+Tontelea attenuata,AM,50,300,Berry et al. 1999 (p. 617): Tontelea attenuata,rio_negro
+Tontelea attenuata,AM,50,300,Berry et al. 1999 (p. 617): Tontelea attenuata,rio_siapa
+Tontelea coriacea,BO,200,500,Berry et al. 1999 (p. 617): Tontelea coriacea,serrania_de_imataca_bolivar
+Tontelea coriacea,BO,200,500,Berry et al. 1999 (p. 617): Tontelea coriacea,salto_para
+Tontelea cylindrocarpa,AM,100,500,Berry et al. 1999 (p. 617): Tontelea cylindrocarpa,sierra_de_la_neblina
+Tontelea laxiflora,BO,100,1000,Berry et al. 1999 (p. 617): Tontelea laxiflora,icabaru
+Tontelea laxiflora,BO,100,1000,Berry et al. 1999 (p. 617): Tontelea laxiflora,rio_caruay
+Tontelea laxiflora,BO,100,1000,Berry et al. 1999 (p. 617): Tontelea laxiflora,rio_hacha
+Tontelea laxiflora,AM,100,1000,Berry et al. 1999 (p. 617): Tontelea laxiflora,rio_atabapo
+Tontelea laxiflora,AM,100,1000,Berry et al. 1999 (p. 617): Tontelea laxiflora,san_carlos_de_rio_negro
+Tontelea laxiflora,AM,100,1000,Berry et al. 1999 (p. 617): Tontelea laxiflora,simarawochi
+Tontelea mauritioides,BO,500,500,Berry et al. 1999 (p. 617): Tontelea mauritioides,cerro_ichun
+Tontelea ovalifolia subsp. ovalifolia,DA,0,800,Berry et al. 1999 (p. 617): Tontelea ovalifolia subsp. ovalifolia,
+Tontelea ovalifolia subsp. ovalifolia,BO,0,800,Berry et al. 1999 (p. 617): Tontelea ovalifolia subsp. ovalifolia,salto_para
+Tontelea ovalifolia subsp. ovalifolia,AM,0,800,Berry et al. 1999 (p. 617): Tontelea ovalifolia subsp. ovalifolia,rio_cataniapo
+Tontelea ovalifolia subsp. ovalifolia,AM,0,800,Berry et al. 1999 (p. 617): Tontelea ovalifolia subsp. ovalifolia,sierra_de_la_neblina
+Hebepetalum humiriifolium,DA,100,600,Berry et al. 1999 (p. 619): Hebepetalum humiriifolium,
+Hebepetalum humiriifolium,BO,100,600,Berry et al. 1999 (p. 619): Hebepetalum humiriifolium,rio_toro_bolivar
+Hebepetalum humiriifolium,BO,100,600,Berry et al. 1999 (p. 619): Hebepetalum humiriifolium,cerro_abismo
+Hebepetalum humiriifolium,AM,100,600,Berry et al. 1999 (p. 619): Hebepetalum humiriifolium,la_esmeralda
+Hebepetalum humiriifolium,AM,100,600,Berry et al. 1999 (p. 619): Hebepetalum humiriifolium,rio_puruname
+Hebepetalum humiriifolium,AM,100,600,Berry et al. 1999 (p. 619): Hebepetalum humiriifolium,yavita
+Hebepetalum roraimense,AM,100,200,Berry et al. 1999 (p. 619): Hebepetalum roraimense,rio_mawarinuma
+Roucheria calophylla,AM,50,200,Berry et al. 1999 (p. 620): Roucheria calophylla,
+Roucheria columbiana,AM,100,1100,Berry et al. 1999 (p. 620): Roucheria columbiana,cerro_yutaje
+Roucheria columbiana,AM,100,1100,Berry et al. 1999 (p. 620): Roucheria columbiana,san_carlos_de_rio_negro
+Roucheria columbiana,AM,100,1100,Berry et al. 1999 (p. 620): Roucheria columbiana,sierra_de_la_neblina
+Roucheria columbiana,AM,100,1100,Berry et al. 1999 (p. 620): Roucheria columbiana,yavita
+Roucheria laxiflora,BO,1000,1700,Berry et al. 1999 (p. 623): Roucheria laxiflora,la_escalera
+Roucheria laxiflora,BO,1000,1700,Berry et al. 1999 (p. 623): Roucheria laxiflora,macizo_del_chimanta
+Roucheria laxiflora,BO,1000,1700,Berry et al. 1999 (p. 623): Roucheria laxiflora,rio_aponguao
+Roucheria laxiflora,BO,1000,1700,Berry et al. 1999 (p. 623): Roucheria laxiflora,rio_cuyuni
+Roucheria laxiflora,AM,1000,1700,Berry et al. 1999 (p. 623): Roucheria laxiflora,cerro_duida
+Roucheria laxiflora,AM,1000,1700,Berry et al. 1999 (p. 623): Roucheria laxiflora,cerro_marahuaka
+Roucheria laxiflora,AM,1000,1700,Berry et al. 1999 (p. 623): Roucheria laxiflora,sierra_de_la_neblina
+Roucheria schomburgkii,BO,300,400,Berry et al. 1999 (p. 623): Roucheria schomburgkii,rio_caura
+Roucheria schomburgkii,BO,300,400,Berry et al. 1999 (p. 623): Roucheria schomburgkii,rio_paragua
+Humiria balsamifera var. balsamifera,BO,100,300,Berry et al. 1999 (p. 628): Humiria balsamifera var. balsamifera,
+Humiria balsamifera var. balsamifera,AM,100,300,Berry et al. 1999 (p. 628): Humiria balsamifera var. balsamifera,
+Humiria balsamifera var. coriacea,BO,400,2100,Berry et al. 1999 (p. 628): Humiria balsamifera var. coriacea; altitud impresa: (400-)600-1700(- 2100) m,gran_sabana
+Humiria balsamifera var. coriacea,BO,400,2100,Berry et al. 1999 (p. 628): Humiria balsamifera var. coriacea; altitud impresa: (400-)600-1700(- 2100) m,rio_caroni
+Humiria balsamifera var. coriacea,BO,400,2100,Berry et al. 1999 (p. 628): Humiria balsamifera var. coriacea; altitud impresa: (400-)600-1700(- 2100) m,rio_paragua
+Humiria balsamifera var. coriacea,AM,400,2100,Berry et al. 1999 (p. 628): Humiria balsamifera var. coriacea; altitud impresa: (400-)600-1700(- 2100) m,cerro_mahedi
+Humiria balsamifera var. floribunda,BO,50,1300,Berry et al. 1999 (p. 628): Humiria balsamifera var. floribunda; altitud impresa: 50-1000(-1300) m,canaima
+Humiria balsamifera var. floribunda,BO,50,1300,Berry et al. 1999 (p. 628): Humiria balsamifera var. floribunda; altitud impresa: 50-1000(-1300) m,cerro_guaiquinima
+Humiria balsamifera var. floribunda,BO,50,1300,Berry et al. 1999 (p. 628): Humiria balsamifera var. floribunda; altitud impresa: 50-1000(-1300) m,gran_sabana
+Humiria balsamifera var. floribunda,BO,50,1300,Berry et al. 1999 (p. 628): Humiria balsamifera var. floribunda; altitud impresa: 50-1000(-1300) m,sierra_de_lema
+Humiria balsamifera var. floribunda,AM,50,1300,Berry et al. 1999 (p. 628): Humiria balsamifera var. floribunda; altitud impresa: 50-1000(-1300) m,cerro_moriche
+Humiria balsamifera var. floribunda,AM,50,1300,Berry et al. 1999 (p. 628): Humiria balsamifera var. floribunda; altitud impresa: 50-1000(-1300) m,cerro_sipapo
+Humiria balsamifera var. floribunda,AM,50,1300,Berry et al. 1999 (p. 628): Humiria balsamifera var. floribunda; altitud impresa: 50-1000(-1300) m,san_carlos_de_rio_negro
+Humiria balsamifera var. guaiquinimana,BO,300,1600,Berry et al. 1999 (p. 628): Humiria balsamifera var. guaiquinimana,cerro_guaiquinima
+Humiria balsamifera var. guaiquinimana,BO,300,1600,Berry et al. 1999 (p. 628): Humiria balsamifera var. guaiquinimana,rio_trueno
+Humiria balsamifera var. guianensis,AM,50,200,Berry et al. 1999 (p. 628): Humiria balsamifera var. guianensis,cerro_sipapo
+Humiria balsamifera var. iluana,BO,900,1600,Berry et al. 1999 (p. 628): Humiria balsamifera var. iluana,cerro_guaiquinima
+Humiria balsamifera var. iluana,BO,900,1600,Berry et al. 1999 (p. 628): Humiria balsamifera var. iluana,gran_sabana
+Humiria balsamifera var. iluana,BO,900,1600,Berry et al. 1999 (p. 628): Humiria balsamifera var. iluana,ilu_tepui
+Humiria balsamifera var. imbaimadaiensis,BO,500,1400,Berry et al. 1999 (p. 628): Humiria balsamifera var. imbaimadaiensis,gran_sabana
+Humiria balsamifera var. laurina,BO,50,300,Berry et al. 1999 (p. 629): Humiria balsamifera var. laurina,
+Humiria balsamifera var. laurina,AM,50,300,Berry et al. 1999 (p. 629): Humiria balsamifera var. laurina,
+Humiria balsamifera var. pilosa,BO,1100,1600,Berry et al. 1999 (p. 629): Humiria balsamifera var. pilosa,ptari_tepui
+Humiria balsamifera var. pilosa,BO,1100,1600,Berry et al. 1999 (p. 629): Humiria balsamifera var. pilosa,ilu_tepui
+Humiria balsamifera var. savannarum,BO,100,300,Berry et al. 1999 (p. 629): Humiria balsamifera var. savannarum,cerro_marimarota
+Humiria balsamifera var. savannarum,AM,100,300,Berry et al. 1999 (p. 629): Humiria balsamifera var. savannarum,canaripo
+Humiria balsamifera var. savannarum,AM,100,300,Berry et al. 1999 (p. 629): Humiria balsamifera var. savannarum,cerro_camani
+Humiria balsamifera var. savannarum,AM,100,300,Berry et al. 1999 (p. 629): Humiria balsamifera var. savannarum,cerro_moriche
+Humiria balsamifera var. savannarum,AM,100,300,Berry et al. 1999 (p. 629): Humiria balsamifera var. savannarum,la_esmeralda
+Humiria balsamifera var. savannarum,AM,100,300,Berry et al. 1999 (p. 629): Humiria balsamifera var. savannarum,santa_barbara
+Humiria balsamifera var. stenocarpa,BO,400,1200,Berry et al. 1999 (p. 629): Humiria balsamifera var. stenocarpa; altitud impresa: 400–800(–1200) m,cerro_altamira
+Humiria balsamifera var. stenocarpa,BO,400,1200,Berry et al. 1999 (p. 629): Humiria balsamifera var. stenocarpa; altitud impresa: 400–800(–1200) m,rio_asa
+Humiria balsamifera var. stenocarpa,BO,400,1200,Berry et al. 1999 (p. 629): Humiria balsamifera var. stenocarpa; altitud impresa: 400–800(–1200) m,rio_hacha
+Humiria balsamifera var. subsessilis,BO,50,400,Berry et al. 1999 (p. 629): Humiria balsamifera var. subsessilis; otro lugar de Bolívar no se lee en el escaneo,los_pijiguaos
+Humiria balsamifera var. subsessilis,AM,50,400,Berry et al. 1999 (p. 629): Humiria balsamifera var. subsessilis; otro lugar de Bolívar no se lee en el escaneo,
+Humiria crassifolia,BO,300,1600,Berry et al. 1999 (p. 629): Humiria crassifolia,cerro_chirikayen
+Humiria crassifolia,BO,300,1600,Berry et al. 1999 (p. 629): Humiria crassifolia,rio_uaiparu
+Humiria crassifolia,AM,300,1600,Berry et al. 1999 (p. 629): Humiria crassifolia,cerro_autana
+Humiria crassifolia,AM,300,1600,Berry et al. 1999 (p. 629): Humiria crassifolia,cerro_aracamuni
+Humiria crassifolia,AM,300,1600,Berry et al. 1999 (p. 629): Humiria crassifolia,cerro_cuao
+Humiria crassifolia,AM,300,1600,Berry et al. 1999 (p. 629): Humiria crassifolia,sierra_de_la_neblina
+Humiria fruticosa,AM,100,200,Berry et al. 1999 (p. 629): Humiria fruticosa,cerro_yapacana
+Humiria wurdackii,AM,100,200,Berry et al. 1999 (p. 629): Humiria wurdackii,cano_pimichin
+Humiria wurdackii,AM,100,200,Berry et al. 1999 (p. 629): Humiria wurdackii,cano_yagua
+Humiria wurdackii,AM,100,200,Berry et al. 1999 (p. 629): Humiria wurdackii,rio_atabapo
+Humiria wurdackii,AM,100,200,Berry et al. 1999 (p. 629): Humiria wurdackii,rio_autana
+Humiria wurdackii,AM,100,200,Berry et al. 1999 (p. 629): Humiria wurdackii,rio_guainia
+Humiria wurdackii,AM,100,200,Berry et al. 1999 (p. 629): Humiria wurdackii,rio_guayapo
+Humiriastrum colombianum,AM,100,200,Berry et al. 1999 (p. 632): Humiriastrum colombianum,rio_negro
+Humiriastrum colombianum,AM,100,200,Berry et al. 1999 (p. 632): Humiriastrum colombianum,sierra_de_la_neblina
+Humiriastrum colombianum,AM,100,200,Berry et al. 1999 (p. 632): Humiriastrum colombianum,rio_guainia
+Humiriastrum cuspidatum,BO,100,200,Berry et al. 1999 (p. 632): Humiriastrum cuspidatum,rio_orinoco_bolivar
+Humiriastrum cuspidatum,AM,100,200,Berry et al. 1999 (p. 632): Humiriastrum cuspidatum,rio_baria
+Humiriastrum cuspidatum,AM,100,200,Berry et al. 1999 (p. 632): Humiriastrum cuspidatum,san_carlos_de_rio_negro
+Humiriastrum liesneri,AM,1400,1400,Berry et al. 1999 (p. 632): Humiriastrum liesneri,cerro_aracamuni
+Humiriastrum obovatum,BO,400,900,Berry et al. 1999 (p. 632): Humiriastrum obovatum,rio_caura
+Humiriastrum obovatum,BO,400,900,Berry et al. 1999 (p. 632): Humiriastrum obovatum,rio_icabaru
+Humiriastrum obovatum,BO,400,900,Berry et al. 1999 (p. 632): Humiriastrum obovatum,amaruay_tepui
+Humiriastrum ottohuberi,AM,50,200,Berry et al. 1999 (p. 632): Humiriastrum ottohuberi,cano_san_miguel
+Humiriastrum ottohuberi,AM,50,200,Berry et al. 1999 (p. 632): Humiriastrum ottohuberi,rio_casiquiare
+Humiriastrum ottohuberi,AM,50,200,Berry et al. 1999 (p. 632): Humiriastrum ottohuberi,rio_pasimoni
+Humiriastrum piraparanense,AM,100,200,Berry et al. 1999 (p. 632): Humiriastrum piraparanense,cano_yagua
+Humiriastrum piraparanense,AM,100,200,Berry et al. 1999 (p. 632): Humiriastrum piraparanense,rio_sipapo
+Humiriastrum piraparanense,AM,100,200,Berry et al. 1999 (p. 632): Humiriastrum piraparanense,rio_guainia
+Sacoglottis amazonica,DA,0,50,Berry et al. 1999 (p. 634): Sacoglottis amazonica,cano_araguabisi
+Sacoglottis amazonica,DA,0,50,Berry et al. 1999 (p. 634): Sacoglottis amazonica,cano_joba_suburu
+Sacoglottis amazonica,DA,0,50,Berry et al. 1999 (p. 634): Sacoglottis amazonica,cano_jobure
+Sacoglottis ceratocarpa,BO,100,500,Berry et al. 1999 (p. 636): Sacoglottis ceratocarpa,rio_caura
+Sacoglottis ceratocarpa,BO,100,500,Berry et al. 1999 (p. 636): Sacoglottis ceratocarpa,rio_paragua
+Sacoglottis ceratocarpa,AM,100,500,Berry et al. 1999 (p. 636): Sacoglottis ceratocarpa,sierra_de_la_neblina
+Sacoglottis cydonioides,DA,200,600,Berry et al. 1999 (p. 636): Sacoglottis cydonioides,rio_toro
+Sacoglottis cydonioides,BO,200,600,Berry et al. 1999 (p. 636): Sacoglottis cydonioides,rio_paragua
+Sacoglottis cydonioides,BO,200,600,Berry et al. 1999 (p. 636): Sacoglottis cydonioides,serrania_de_imataca_bolivar
+Sacoglottis guianensis,BO,5,1300,Berry et al. 1999 (p. 636): Sacoglottis guianensis,
+Sacoglottis guianensis,AM,5,1300,Berry et al. 1999 (p. 636): Sacoglottis guianensis,
+Sacoglottis maguirei,AM,1200,1200,Berry et al. 1999 (p. 636): Sacoglottis maguirei,cerro_yapacana
+Sacoglottis mattogrossensis,BO,50,200,Berry et al. 1999 (p. 636): Sacoglottis mattogrossensis,rio_caroni
+Sacoglottis mattogrossensis,BO,50,200,Berry et al. 1999 (p. 636): Sacoglottis mattogrossensis,guri
+Sacoglottis mattogrossensis,AM,50,200,Berry et al. 1999 (p. 636): Sacoglottis mattogrossensis,isla_raton
+Sacoglottis mattogrossensis,AM,50,200,Berry et al. 1999 (p. 636): Sacoglottis mattogrossensis,rio_baria
+Sacoglottis mattogrossensis,AM,50,200,Berry et al. 1999 (p. 636): Sacoglottis mattogrossensis,rio_cunucunuma
+Sacoglottis mattogrossensis,AM,50,200,Berry et al. 1999 (p. 636): Sacoglottis mattogrossensis,rio_manapiare_amazonas
+Schistostemon auyantepuiensis,BO,900,1100,Berry et al. 1999 (p. 637): Schistostemon auyantepuiensis,auyan_tepui
+Schistostemon fernandezii,BO,400,1000,Berry et al. 1999 (p. 637): Schistostemon fernandezii,guayaraca
+Schistostemon fernandezii,BO,400,1000,Berry et al. 1999 (p. 637): Schistostemon fernandezii,uriman
+Schistostemon oblongifolius,AM,50,200,Berry et al. 1999 (p. 637): Schistostemon oblongifolius,rio_atabapo
+Schistostemon oblongifolius,AM,50,200,Berry et al. 1999 (p. 637): Schistostemon oblongifolius,rio_casiquiare
+Schistostemon oblongifolius,AM,50,200,Berry et al. 1999 (p. 637): Schistostemon oblongifolius,samariapo
+Schistostemon oblongifolius,AM,50,200,Berry et al. 1999 (p. 637): Schistostemon oblongifolius,santa_barbara
+Schistostemon oblongifolius,AM,50,200,Berry et al. 1999 (p. 637): Schistostemon oblongifolius,san_carlos_de_rio_negro
+Schistostemon oblongifolius,AM,50,200,Berry et al. 1999 (p. 637): Schistostemon oblongifolius,tamatama
+Schistostemon oblongifolius,AM,50,200,Berry et al. 1999 (p. 637): Schistostemon oblongifolius,rio_negro
+Schistostemon oblongifolius,AM,50,200,Berry et al. 1999 (p. 637): Schistostemon oblongifolius,rio_sipapo
+Schistostemon retusus,AM,100,200,Berry et al. 1999 (p. 638): Schistostemon retusus,cano_san_miguel
+Schistostemon retusus,AM,100,200,Berry et al. 1999 (p. 638): Schistostemon retusus,rio_pasimoni
+Schistostemon retusus,AM,100,200,Berry et al. 1999 (p. 638): Schistostemon retusus,san_carlos_de_rio_negro
+Vantanea guianensis,AM,100,200,Berry et al. 1999 (p. 640): Vantanea guianensis,rio_yatua
+Vantanea guianensis,AM,100,200,Berry et al. 1999 (p. 640): Vantanea guianensis,sierra_de_la_neblina
+Vantanea parviflora,AM,,,Berry et al. 1999 (p. 641): Vantanea parviflora,rio_baria
+Vantanea parviflora,AM,,,Berry et al. 1999 (p. 641): Vantanea parviflora,rio_negro
+Elodea granatensis,BO,100,300,Berry et al. 1999 (p. 642): Elodea granatensis,la_paragua
+Elodea granatensis,AM,100,300,Berry et al. 1999 (p. 642): Elodea granatensis,rio_negro
+Limnobium laevigatum,DA,0,100,Berry et al. 1999 (p. 644): Limnobium laevigatum,
+Hydrolea elatior,DA,0,200,Berry et al. 1999 (p. 646): Hydrolea elatior,cano_manamo
+Hydrolea elatior,BO,0,200,Berry et al. 1999 (p. 646): Hydrolea elatior,rio_orinoco_bolivar
+Hydrolea elatior,BO,0,200,Berry et al. 1999 (p. 646): Hydrolea elatior,rio_horeda
+Hydrolea elatior,AM,0,200,Berry et al. 1999 (p. 646): Hydrolea elatior,san_carlos_de_rio_negro
+Hydrolea spinosa,DA,0,500,Berry et al. 1999 (p. 646): Hydrolea spinosa,
+Hydrolea spinosa,BO,0,500,Berry et al. 1999 (p. 646): Hydrolea spinosa,ciudad_bolivar
+Hydrolea spinosa,BO,0,500,Berry et al. 1999 (p. 646): Hydrolea spinosa,ciudad_piar
+Hydrolea spinosa,BO,0,500,Berry et al. 1999 (p. 646): Hydrolea spinosa,el_dorado
+Hydrolea spinosa,BO,0,500,Berry et al. 1999 (p. 646): Hydrolea spinosa,el_manteco
+Hydrolea spinosa,BO,0,500,Berry et al. 1999 (p. 646): Hydrolea spinosa,el_palmar
+Hydrolea spinosa,BO,0,500,Berry et al. 1999 (p. 646): Hydrolea spinosa,rio_cuyuni
+Hydrolea spinosa,BO,0,500,Berry et al. 1999 (p. 646): Hydrolea spinosa,guri
+Hydrolea spinosa,BO,0,500,Berry et al. 1999 (p. 646): Hydrolea spinosa,upata
+Hydrolea spinosa,BO,0,500,Berry et al. 1999 (p. 646): Hydrolea spinosa,rio_paragua
+Hydrolea spinosa,AM,0,500,Berry et al. 1999 (p. 646): Hydrolea spinosa,
+Casimirella ampla,AM,50,100,Berry et al. 1999 (p. 649): Casimirella ampla,isla_raton
+Casimirella ampla,AM,50,100,Berry et al. 1999 (p. 649): Casimirella ampla,puerto_ayacucho
+Casimirella ampla,AM,50,100,Berry et al. 1999 (p. 649): Casimirella ampla,san_carlos_de_rio_negro
+Dendrobangia boliviana,BO,100,200,Berry et al. 1999 (p. 649): Dendrobangia boliviana,rio_cuyuni
+Dendrobangia boliviana,AM,100,200,Berry et al. 1999 (p. 649): Dendrobangia boliviana,cerro_cuao
+Dendrobangia boliviana,AM,100,200,Berry et al. 1999 (p. 649): Dendrobangia boliviana,cerro_huachamacari
+Dendrobangia boliviana,AM,100,200,Berry et al. 1999 (p. 649): Dendrobangia boliviana,rio_cunucunuma
+Dendrobangia boliviana,AM,100,200,Berry et al. 1999 (p. 649): Dendrobangia boliviana,rio_ventuari
+Discophora froesii,AM,100,100,Berry et al. 1999 (p. 651): Discophora froesii,san_carlos_de_rio_negro
+Discophora guianensis,BO,100,1700,Berry et al. 1999 (p. 651): Discophora guianensis,gran_sabana
+Discophora guianensis,BO,100,1700,Berry et al. 1999 (p. 651): Discophora guianensis,macizo_del_chimanta
+Discophora guianensis,BO,100,1700,Berry et al. 1999 (p. 651): Discophora guianensis,jaiparu
+Discophora guianensis,AM,100,1700,Berry et al. 1999 (p. 651): Discophora guianensis,rio_casiquiare
+Discophora guianensis,AM,100,1700,Berry et al. 1999 (p. 651): Discophora guianensis,rio_negro
+Emmotum acuminatum,AM,100,200,Berry et al. 1999 (p. 652): Emmotum acuminatum,rio_atabapo
+Emmotum acuminatum,AM,100,200,Berry et al. 1999 (p. 652): Emmotum acuminatum,rio_casiquiare
+Emmotum acuminatum,AM,100,200,Berry et al. 1999 (p. 652): Emmotum acuminatum,rio_negro
+Emmotum acuminatum,AM,100,200,Berry et al. 1999 (p. 652): Emmotum acuminatum,rio_sipapo
+Emmotum acuminatum,AM,100,200,Berry et al. 1999 (p. 652): Emmotum acuminatum,santa_barbara
+Emmotum celiae,AM,500,1800,Berry et al. 1999 (p. 652): Emmotum celiae,cerro_coro_coro
+Emmotum celiae,AM,500,1800,Berry et al. 1999 (p. 652): Emmotum celiae,cerro_paru
+Emmotum celiae,AM,500,1800,Berry et al. 1999 (p. 652): Emmotum celiae,cerro_yutaje
+Emmotum conjunctum,BO,300,1100,Berry et al. 1999 (p. 654): Emmotum conjunctum,
+Emmotum floribundum,AM,100,200,Berry et al. 1999 (p. 654): Emmotum floribundum,cano_san_miguel
+Emmotum floribundum,AM,100,200,Berry et al. 1999 (p. 654): Emmotum floribundum,pimichin
+Emmotum floribundum,AM,100,200,Berry et al. 1999 (p. 654): Emmotum floribundum,rio_atabapo
+Emmotum floribundum,AM,100,200,Berry et al. 1999 (p. 654): Emmotum floribundum,rio_baria
+Emmotum floribundum,AM,100,200,Berry et al. 1999 (p. 654): Emmotum floribundum,rio_guainia
+Emmotum floribundum,AM,100,200,Berry et al. 1999 (p. 654): Emmotum floribundum,san_carlos_de_rio_negro
+Emmotum floribundum,AM,100,200,Berry et al. 1999 (p. 654): Emmotum floribundum,santa_barbara
+Emmotum floribundum,AM,100,200,Berry et al. 1999 (p. 654): Emmotum floribundum,santa_rosa_de_ucata
+Emmotum fulvum,BO,800,1700,Berry et al. 1999 (p. 654): Emmotum fulvum,cerro_venamo
+Emmotum fulvum,BO,800,1700,Berry et al. 1999 (p. 654): Emmotum fulvum,macizo_del_chimanta
+Emmotum fulvum,BO,800,1700,Berry et al. 1999 (p. 654): Emmotum fulvum,ptari_tepui
+Emmotum fulvum,BO,800,1700,Berry et al. 1999 (p. 654): Emmotum fulvum,roraima_tepui
+Emmotum fulvum,BO,800,1700,Berry et al. 1999 (p. 654): Emmotum fulvum,san_ignacio
+Emmotum glabrum,BO,100,1800,Berry et al. 1999 (p. 654): Emmotum glabrum,
+Emmotum glabrum,AM,100,1800,Berry et al. 1999 (p. 654): Emmotum glabrum,
+Emmotum yapacanum,AM,800,1000,Berry et al. 1999 (p. 654): Emmotum yapacanum,cerro_yapacana
+Leretia cordata,DA,50,100,Berry et al. 1999 (p. 655): Leretia cordata; el resto de la distribución no se lee en el escaneo,rio_cuyubini_delta_amacuro
+Pleurisanthes emarginata,AM,500,500,Berry et al. 1999 (p. 655): Pleurisanthes emarginata; el lugar no se lee en el escaneo,
+Poraqueiba sericea,AM,300,300,Berry et al. 1999 (p. 658): Poraqueiba sericea; la obra la da también cultivada o escapada cerca de las viviendas,rio_atabapo
+Poraqueiba sericea,AM,300,300,Berry et al. 1999 (p. 658): Poraqueiba sericea; la obra la da también cultivada o escapada cerca de las viviendas,rio_casiquiare
+Poraqueiba sericea,AM,300,300,Berry et al. 1999 (p. 658): Poraqueiba sericea; la obra la da también cultivada o escapada cerca de las viviendas,rio_guainia
+Cipura paludosa,BO,50,400,Berry et al. 1999 (p. 659): Cipura paludosa,caicara
+Cipura paludosa,BO,50,400,Berry et al. 1999 (p. 659): Cipura paludosa,rio_paragua
+Cipura paludosa,BO,50,400,Berry et al. 1999 (p. 659): Cipura paludosa,el_manteco
+Cipura paludosa,BO,50,400,Berry et al. 1999 (p. 659): Cipura paludosa,maripa
+Cipura paludosa,AM,50,400,Berry et al. 1999 (p. 659): Cipura paludosa,puerto_ayacucho
+Cipura rupicola,AM,100,100,Berry et al. 1999 (p. 659): Cipura rupicola,puerto_ayacucho
+Cypella linearis,BO,50,400,Berry et al. 1999 (p. 661): Cypella linearis; el lugar de Amazonas no se lee en el escaneo,agua_amena
+Cypella linearis,BO,50,400,Berry et al. 1999 (p. 661): Cypella linearis; el lugar de Amazonas no se lee en el escaneo,maripa
+Cypella linearis,BO,50,400,Berry et al. 1999 (p. 661): Cypella linearis; el lugar de Amazonas no se lee en el escaneo,rio_paragua
+Cypella linearis,BO,50,400,Berry et al. 1999 (p. 661): Cypella linearis; el lugar de Amazonas no se lee en el escaneo,el_tigre
+Cypella linearis,BO,50,400,Berry et al. 1999 (p. 661): Cypella linearis; el lugar de Amazonas no se lee en el escaneo,los_pijiguaos
+Cypella linearis,AM,50,400,Berry et al. 1999 (p. 661): Cypella linearis; el lugar de Amazonas no se lee en el escaneo,
+Sisyrinchium tinctorium,AM,100,100,Berry et al. 1999 (p. 662): Sisyrinchium tinctorium,la_esmeralda
+Sisyrinchium vaginatum,BO,50,1400,Berry et al. 1999 (p. 662): Sisyrinchium vaginatum,rio_paragua
+Sisyrinchium vaginatum,AM,50,1400,Berry et al. 1999 (p. 662): Sisyrinchium vaginatum,cano_iguana
+Trimezia chimantensis,BO,2000,2000,Berry et al. 1999 (p. 664): Trimezia chimantensis,macizo_del_chimanta
+Trimezia fosteriana,BO,1300,2100,Berry et al. 1999 (p. 664): Trimezia fosteriana,gran_sabana
+Trimezia martinicensis,BO,200,800,Berry et al. 1999 (p. 664): Trimezia martinicensis,
+Cyrillopsis micrantha,BO,1000,1150,Berry et al. 1999 (p. 667): Cyrillopsis micrantha,rio_yuruani
+Cyrillopsis micrantha,BO,1000,1150,Berry et al. 1999 (p. 667): Cyrillopsis micrantha,rio_karaurin
+Cyrillopsis paraensis,AM,100,200,Berry et al. 1999 (p. 667): Cyrillopsis paraensis,piedra_arauicaua
+Ochthocosmus attenuatus,BO,1000,1100,Berry et al. 1999 (p. 668): Ochthocosmus attenuatus,gran_sabana
+Ochthocosmus berryi,AM,900,1100,Berry et al. 1999 (p. 668): Ochthocosmus berryi,cerro_aratitiyope
+Ochthocosmus berryi,AM,900,1100,Berry et al. 1999 (p. 668): Ochthocosmus berryi,cerro_paru
+Ochthocosmus berryi,AM,900,1100,Berry et al. 1999 (p. 668): Ochthocosmus berryi,sierra_parima
+Ochthocosmus floribundus,BO,,,Berry et al. 1999 (p. 668): Ochthocosmus floribundus,auyan_tepui
+Ochthocosmus floribundus,BO,,,Berry et al. 1999 (p. 668): Ochthocosmus floribundus,cerro_guaiquinima
+Ochthocosmus floribundus,BO,,,Berry et al. 1999 (p. 668): Ochthocosmus floribundus,cerro_venado
+Ochthocosmus floribundus,BO,,,Berry et al. 1999 (p. 668): Ochthocosmus floribundus,rio_asa
+Ochthocosmus longipedicellatus,BO,1000,1400,Berry et al. 1999 (p. 668): Ochthocosmus longipedicellatus,el_dorado
+Ochthocosmus longipedicellatus,BO,1000,1400,Berry et al. 1999 (p. 668): Ochthocosmus longipedicellatus,ilu_tepui
+Ochthocosmus multiflorus,AM,0,200,Berry et al. 1999 (p. 668): Ochthocosmus multiflorus,
+Ochthocosmus multiflorus var. angustifolius,AM,100,200,Berry et al. 1999 (p. 669): Ochthocosmus multiflorus var. angustifolius,canaripo
+Ochthocosmus multiflorus var. angustifolius,AM,100,200,Berry et al. 1999 (p. 669): Ochthocosmus multiflorus var. angustifolius,cerro_yapacana
+Ochthocosmus multiflorus var. canaripoensis,AM,100,200,Berry et al. 1999 (p. 669): Ochthocosmus multiflorus var. canaripoensis,canaripo
+Ochthocosmus multiflorus var. canaripoensis,AM,100,200,Berry et al. 1999 (p. 669): Ochthocosmus multiflorus var. canaripoensis,rio_ventuari
+Ochthocosmus multiflorus var. multiflorus,AM,100,200,Berry et al. 1999 (p. 669): Ochthocosmus multiflorus var. multiflorus,
+Ochthocosmus roraimae var. grandifolius,BO,900,1200,Berry et al. 1999 (p. 669): Ochthocosmus roraimae var. grandifolius,cerro_venamo
+Ochthocosmus roraimae var. roraimae,BO,800,1300,Berry et al. 1999 (p. 669): Ochthocosmus roraimae var. roraimae,kavanayen
+Ochthocosmus roraimae var. roraimae,BO,800,1300,Berry et al. 1999 (p. 669): Ochthocosmus roraimae var. roraimae,gran_sabana
+Ochthocosmus roraimae var. roraimae,BO,800,1300,Berry et al. 1999 (p. 669): Ochthocosmus roraimae var. roraimae,el_pauji
+Ochthocosmus roraimae var. roraimae,BO,800,1300,Berry et al. 1999 (p. 669): Ochthocosmus roraimae var. roraimae,roraima_tepui
+Juncus densiflorus,BO,1200,2200,Berry et al. 1999 (p. 674): Juncus densiflorus,gran_sabana
+Juncus densiflorus,BO,1200,2200,Berry et al. 1999 (p. 674): Juncus densiflorus,apacara_tepui
+Krameria ixine,BO,50,400,Berry et al. 1999 (p. 676): Krameria ixine,el_miamo
+Krameria ixine,BO,50,400,Berry et al. 1999 (p. 676): Krameria ixine,san_felix
+Krameria ixine,BO,50,400,Berry et al. 1999 (p. 676): Krameria ixine,upata
+Krameria spartioides,BO,50,900,Berry et al. 1999 (p. 676): Krameria spartioides,caicara
+Krameria spartioides,BO,50,900,Berry et al. 1999 (p. 676): Krameria spartioides,roraima_tepui
+Lacistema aggregatum,DA,0,1200,Berry et al. 1999 (p. 676): Lacistema aggregatum,
+Lacistema aggregatum,BO,0,1200,Berry et al. 1999 (p. 676): Lacistema aggregatum,
+Lacistema aggregatum,AM,0,1200,Berry et al. 1999 (p. 676): Lacistema aggregatum,
+Eriope crassipes subsp. crassipes,AM,50,200,Berry et al. 1999 (p. 679): Eriope crassipes subsp. crassipes,samariapo
+Hypenia salzmannii,BO,50,400,Berry et al. 1999 (p. 681): Hypenia salzmannii,ciudad_bolivar
+Hypenia salzmannii,BO,50,400,Berry et al. 1999 (p. 681): Hypenia salzmannii,ciudad_piar
+Hypenia salzmannii,BO,50,400,Berry et al. 1999 (p. 681): Hypenia salzmannii,puerto_ordaz
+Hyptidendron arboreum,BO,600,1300,Berry et al. 1999 (p. 681): Hyptidendron arboreum,
+Hyptis atrorubens,BO,50,1300,Berry et al. 1999 (p. 685): Hyptis atrorubens,
+Hyptis atrorubens,AM,50,1300,Berry et al. 1999 (p. 685): Hyptis atrorubens,puerto_ayacucho
+Hyptis atrorubens,AM,50,1300,Berry et al. 1999 (p. 685): Hyptis atrorubens,rio_ventuari
+Hyptis brachiata,BO,50,200,Berry et al. 1999 (p. 685): Hyptis brachiata,caicara
+Hyptis brachiata,BO,50,200,Berry et al. 1999 (p. 685): Hyptis brachiata,rio_parhuena_bolivar
+Hyptis brachiata,AM,50,200,Berry et al. 1999 (p. 685): Hyptis brachiata,rio_parucito
+Hyptis brevipes,DA,0,200,Berry et al. 1999 (p. 685): Hyptis brevipes,sacupana
+Hyptis brevipes,DA,0,200,Berry et al. 1999 (p. 685): Hyptis brevipes,tucupita
+Hyptis brevipes,BO,0,200,Berry et al. 1999 (p. 685): Hyptis brevipes,serrania_de_imataca_bolivar
+Hyptis capitata,BO,0,300,Berry et al. 1999 (p. 685): Hyptis capitata,rio_paragua
+Hyptis capitata,BO,0,300,Berry et al. 1999 (p. 685): Hyptis capitata,rio_caura
+Hyptis colubrimontis,AM,1100,1600,Berry et al. 1999 (p. 686): Hyptis colubrimontis,cerro_duida
+Hyptis colubrimontis,AM,1100,1600,Berry et al. 1999 (p. 686): Hyptis colubrimontis,cerro_paru
+Hyptis conferta var. angustata,BO,50,500,Berry et al. 1999 (p. 686): Hyptis conferta var. angustata,auyan_tepui
+Hyptis conferta var. angustata,AM,50,500,Berry et al. 1999 (p. 686): Hyptis conferta var. angustata,
+Hyptis dilatata,BO,50,500,Berry et al. 1999 (p. 686): Hyptis dilatata,
+Hyptis dilatata,AM,50,500,Berry et al. 1999 (p. 686): Hyptis dilatata,puerto_ayacucho
+Hyptis dilatata,AM,50,500,Berry et al. 1999 (p. 686): Hyptis dilatata,rio_ventuari
+Hyptis guanchezii,AM,100,200,Berry et al. 1999 (p. 686): Hyptis guanchezii,puerto_ayacucho
+Hyptis hirsuta,BO,200,900,Berry et al. 1999 (p. 686): Hyptis hirsuta,gran_sabana
+Hyptis hirsuta,BO,200,900,Berry et al. 1999 (p. 686): Hyptis hirsuta,rio_caroni
+Hyptis huberi,AM,200,400,Berry et al. 1999 (p. 687): Hyptis huberi,rio_manapiare_amazonas
+Hyptis laciniata,BO,50,200,Berry et al. 1999 (p. 687): Hyptis laciniata,rio_orinoco_bolivar
+Hyptis laciniata,AM,50,200,Berry et al. 1999 (p. 687): Hyptis laciniata,puerto_ayacucho
+Hyptis laciniata,AM,50,200,Berry et al. 1999 (p. 687): Hyptis laciniata,rio_orinoco_amazonas
+Hyptis laciniata,AM,50,200,Berry et al. 1999 (p. 687): Hyptis laciniata,rio_parguaza
+Hyptis lacustris,BO,50,200,Berry et al. 1999 (p. 687): Hyptis lacustris,rio_caura
+Hyptis lacustris,AM,50,200,Berry et al. 1999 (p. 687): Hyptis lacustris,rio_casiquiare
+Hyptis lacustris,AM,50,200,Berry et al. 1999 (p. 687): Hyptis lacustris,rio_padamo
+Hyptis lanceolata,DA,100,1400,Berry et al. 1999 (p. 687): Hyptis lanceolata,rio_amacuro
+Hyptis lanceolata,BO,100,1400,Berry et al. 1999 (p. 687): Hyptis lanceolata,
+Hyptis lanceolata,AM,100,1400,Berry et al. 1999 (p. 687): Hyptis lanceolata,sierra_parima
+Hyptis lantanifolia,BO,100,1200,Berry et al. 1999 (p. 687): Hyptis lantanifolia,cerro_jaua
+Hyptis lantanifolia,BO,100,1200,Berry et al. 1999 (p. 687): Hyptis lantanifolia,gran_sabana
+Hyptis lantanifolia,AM,100,1200,Berry et al. 1999 (p. 687): Hyptis lantanifolia,puerto_ayacucho
+Hyptis luticola,AM,50,200,Berry et al. 1999 (p. 687): Hyptis luticola,san_juan_de_manapiare
+Hyptis microphylla,BO,50,300,Berry et al. 1999 (p. 687): Hyptis microphylla,ciudad_piar
+Hyptis microphylla,BO,50,300,Berry et al. 1999 (p. 687): Hyptis microphylla,tumeremo
+Hyptis mutabilis,BO,50,400,Berry et al. 1999 (p. 687): Hyptis mutabilis,
+Hyptis mutabilis,AM,50,400,Berry et al. 1999 (p. 687): Hyptis mutabilis,puerto_ayacucho
+Hyptis parkeri,BO,100,900,Berry et al. 1999 (p. 688): Hyptis parkeri,cerro_guaiquinima
+Hyptis parkeri,AM,100,900,Berry et al. 1999 (p. 688): Hyptis parkeri,san_carlos_de_rio_negro
+Hyptis pectinata,DA,0,800,Berry et al. 1999 (p. 688): Hyptis pectinata,pedernales
+Hyptis pectinata,DA,0,800,Berry et al. 1999 (p. 688): Hyptis pectinata,sacupana
+Hyptis pyriformis var. pyriformis,BO,1700,1800,Berry et al. 1999 (p. 688): Hyptis pyriformis var. pyriformis,cerro_guanay
+Hyptis pyriformis var. pyriformis,AM,1700,1800,Berry et al. 1999 (p. 688): Hyptis pyriformis var. pyriformis,rio_manapiare_amazonas
+Hyptis pyriformis var. yutajeensis,AM,1100,2100,Berry et al. 1999 (p. 688): Hyptis pyriformis var. yutajeensis,cerro_yutaje
+Hyptis recurvata,BO,50,800,Berry et al. 1999 (p. 688): Hyptis recurvata,ciudad_piar
+Hyptis suaveolens,BO,50,1000,Berry et al. 1999 (p. 689): Hyptis suaveolens,
+Hyptis suaveolens,AM,50,1000,Berry et al. 1999 (p. 689): Hyptis suaveolens,
+Leonotis nepetifolia,DA,0,200,Berry et al. 1999 (p. 696): Leonotis nepetifolia,tucupita
+Leonurus japonicus,DA,0,200,Berry et al. 1999 (p. 696): Leonurus japonicus,sacupana
+Marsypianthes chamaedrys,DA,0,200,Berry et al. 1999 (p. 698): Marsypianthes chamaedrys,santa_catalina
+Marsypianthes chamaedrys,BO,0,200,Berry et al. 1999 (p. 698): Marsypianthes chamaedrys,
+Ocimum campechianum,DA,,,Berry et al. 1999 (p. 699): Ocimum campechianum,
+Ocimum campechianum,BO,,,Berry et al. 1999 (p. 699): Ocimum campechianum,
+Ocimum campechianum,AM,,,Berry et al. 1999 (p. 699): Ocimum campechianum,
+Scutellaria purpurascens,BO,50,200,Berry et al. 1999 (p. 700): Scutellaria purpurascens,ciudad_bolivar
+Aiouea benthamiana,BO,,,Berry et al. 1999 (p. 703): Aiouea benthamiana,rio_suapure
+Aiouea benthamiana,AM,,,Berry et al. 1999 (p. 703): Aiouea benthamiana,rio_casiquiare
+Aiouea benthamiana,AM,,,Berry et al. 1999 (p. 703): Aiouea benthamiana,rio_negro
+Aiouea guianensis,BO,1000,1000,Berry et al. 1999 (p. 703): Aiouea guianensis,sierra_pakaraima
+Aiouea laevis,BO,100,100,Berry et al. 1999 (p. 703): Aiouea laevis,
+Aiouea maguireana,AM,100,1100,Berry et al. 1999 (p. 703): Aiouea maguireana,rio_yatua
+Aiouea maguireana,AM,100,1100,Berry et al. 1999 (p. 703): Aiouea maguireana,sierra_de_la_neblina
+Aiouea myristicoides,BO,400,500,Berry et al. 1999 (p. 703): Aiouea myristicoides,rio_icabaru
+Aniba affinis,AM,100,200,Berry et al. 1999 (p. 706): Aniba affinis,tamatama
+Aniba burchellii,AM,100,200,Berry et al. 1999 (p. 706): Aniba burchellii,rio_mawarinuma
+Aniba canelilla,BO,100,400,Berry et al. 1999 (p. 706): Aniba canelilla,uriman
+Aniba canelilla,AM,100,400,Berry et al. 1999 (p. 706): Aniba canelilla,la_esmeralda
+Aniba cinnamomiflora,AM,1500,1800,Berry et al. 1999 (p. 706): Aniba cinnamomiflora,cerro_aracamuni
+Aniba cinnamomiflora,AM,1500,1800,Berry et al. 1999 (p. 706): Aniba cinnamomiflora,cerro_sipapo
+Aniba citrifolia,DA,100,900,Berry et al. 1999 (p. 706): Aniba citrifolia,
+Aniba citrifolia,BO,100,900,Berry et al. 1999 (p. 706): Aniba citrifolia,rio_caroni
+Aniba citrifolia,BO,100,900,Berry et al. 1999 (p. 706): Aniba citrifolia,santa_elena_de_uairen
+Aniba excelsa,DA,100,300,Berry et al. 1999 (p. 706): Aniba excelsa,
+Aniba excelsa,BO,100,300,Berry et al. 1999 (p. 706): Aniba excelsa,upata
+Aniba excelsa,BO,100,300,Berry et al. 1999 (p. 706): Aniba excelsa,san_felix
+Aniba ferruginea,AM,100,100,Berry et al. 1999 (p. 706): Aniba ferruginea,san_carlos_de_rio_negro
+Aniba guianensis,AM,50,100,Berry et al. 1999 (p. 706): Aniba guianensis,puerto_ayacucho
+Aniba hostmanniana,AM,100,200,Berry et al. 1999 (p. 709): Aniba hostmanniana,rio_baria
+Aniba kappleri,DA,100,200,Berry et al. 1999 (p. 709): Aniba kappleri,rio_cuyubini_delta_amacuro
+Aniba megaphylla,AM,100,500,Berry et al. 1999 (p. 709): Aniba megaphylla,cerro_duida
+Aniba megaphylla,BO,100,500,Berry et al. 1999 (p. 709): Aniba megaphylla,sierra_de_maigualida
+Aniba panurensis,BO,100,400,Berry et al. 1999 (p. 709): Aniba panurensis,rio_caroni
+Aniba panurensis,BO,100,400,Berry et al. 1999 (p. 709): Aniba panurensis,rio_parguaza
+Aniba panurensis,BO,100,400,Berry et al. 1999 (p. 709): Aniba panurensis,rio_suapure
+Aniba panurensis,AM,100,400,Berry et al. 1999 (p. 709): Aniba panurensis,isla_raton
+Aniba panurensis,AM,100,400,Berry et al. 1999 (p. 709): Aniba panurensis,rio_pasimoni
+Aniba panurensis,AM,100,400,Berry et al. 1999 (p. 709): Aniba panurensis,san_carlos_de_rio_negro
+Aniba panurensis,AM,100,400,Berry et al. 1999 (p. 709): Aniba panurensis,sierra_de_la_neblina
+Aniba rosodora,AM,100,400,Berry et al. 1999 (p. 709): Aniba rosodora,san_carlos_de_rio_negro
+Aniba rosodora,AM,100,400,Berry et al. 1999 (p. 709): Aniba rosodora,sierra_de_la_neblina
+Aniba rosodora,AM,100,400,Berry et al. 1999 (p. 709): Aniba rosodora,rio_mawarinuma
+Aniba taubertiana,BO,100,1200,Berry et al. 1999 (p. 709): Aniba taubertiana,kavanayen
+Aniba taubertiana,BO,100,1200,Berry et al. 1999 (p. 709): Aniba taubertiana,la_escalera
+Aniba taubertiana,BO,100,1200,Berry et al. 1999 (p. 709): Aniba taubertiana,ptari_tepui
+Aniba taubertiana,BO,100,1200,Berry et al. 1999 (p. 709): Aniba taubertiana,el_pauji
+Aniba taubertiana,AM,100,1200,Berry et al. 1999 (p. 709): Aniba taubertiana,sierra_de_la_neblina
+Aniba taubertiana,AM,100,1200,Berry et al. 1999 (p. 709): Aniba taubertiana,yavita
+Aniba williamsii,AM,,,Berry et al. 1999 (p. 709): Aniba williamsii,san_carlos_de_rio_negro
+Beilschmiedia curviramea,DA,100,600,Berry et al. 1999 (p. 710): Beilschmiedia curviramea,
+Beilschmiedia curviramea,BO,100,600,Berry et al. 1999 (p. 710): Beilschmiedia curviramea,el_tigre
+Beilschmiedia curviramea,BO,100,600,Berry et al. 1999 (p. 710): Beilschmiedia curviramea,soledad
+Cassytha filiformis,DA,0,1300,Berry et al. 1999 (p. 710): Cassytha filiformis,pedernales
+Cassytha filiformis,BO,0,1300,Berry et al. 1999 (p. 710): Cassytha filiformis,
+Cassytha filiformis,AM,0,1300,Berry et al. 1999 (p. 710): Cassytha filiformis,rio_atabapo
+Cassytha filiformis,AM,0,1300,Berry et al. 1999 (p. 710): Cassytha filiformis,rio_negro
+Cinnamomum semecarpifolium,AM,100,200,Berry et al. 1999 (p. 712): Cinnamomum semecarpifolium,rio_casiquiare
+Cinnamomum semecarpifolium,AM,100,200,Berry et al. 1999 (p. 712): Cinnamomum semecarpifolium,rio_pasimoni
+Cinnamomum semecarpifolium,AM,100,200,Berry et al. 1999 (p. 712): Cinnamomum semecarpifolium,sierra_de_la_neblina
+Cinnamomum triplinerve,DA,100,200,Berry et al. 1999 (p. 712): Cinnamomum triplinerve,serrania_de_imataca_delta_amacuro
+Endlicheria anomala,BO,100,100,Berry et al. 1999 (p. 713): Endlicheria anomala,rio_parguaza
+Endlicheria anomala,AM,100,100,Berry et al. 1999 (p. 713): Endlicheria anomala,puerto_ayacucho
+Endlicheria anomala,AM,100,100,Berry et al. 1999 (p. 713): Endlicheria anomala,rio_casiquiare
+Endlicheria anomala,AM,100,100,Berry et al. 1999 (p. 713): Endlicheria anomala,rio_cataniapo
+Endlicheria anomala,AM,100,100,Berry et al. 1999 (p. 713): Endlicheria anomala,rio_siapa
+Endlicheria anomala,AM,100,100,Berry et al. 1999 (p. 713): Endlicheria anomala,rio_sipapo
+Endlicheria anomala,AM,100,100,Berry et al. 1999 (p. 713): Endlicheria anomala,san_carlos_de_rio_negro
+Endlicheria arunciflora,AM,100,200,Berry et al. 1999 (p. 714): Endlicheria arunciflora,rio_orinoco_amazonas
+Endlicheria arunciflora,AM,100,200,Berry et al. 1999 (p. 714): Endlicheria arunciflora,rio_negro
+Endlicheria bracteolata,BO,800,800,Berry et al. 1999 (p. 714): Endlicheria bracteolata,chimanta_tepui
+Endlicheria bracteolata,BO,800,800,Berry et al. 1999 (p. 714): Endlicheria bracteolata,rio_caura
+Endlicheria bracteolata,AM,800,800,Berry et al. 1999 (p. 714): Endlicheria bracteolata,
+Endlicheria canescens,BO,1200,1200,Berry et al. 1999 (p. 714): Endlicheria canescens,san_ignacio
+Endlicheria chalisea,AM,100,200,Berry et al. 1999 (p. 714): Endlicheria chalisea,rio_atacavi
+Endlicheria chalisea,AM,100,200,Berry et al. 1999 (p. 714): Endlicheria chalisea,rio_casiquiare
+Endlicheria chalisea,AM,100,200,Berry et al. 1999 (p. 714): Endlicheria chalisea,san_carlos_de_rio_negro
+Endlicheria dictifarinosa,BO,100,300,Berry et al. 1999 (p. 714): Endlicheria dictifarinosa,rio_caura
+Endlicheria dictifarinosa,AM,100,300,Berry et al. 1999 (p. 714): Endlicheria dictifarinosa,rio_cunucunuma
+Endlicheria directonervia,AM,100,200,Berry et al. 1999 (p. 714): Endlicheria directonervia,cerro_sipapo
+Endlicheria directonervia,AM,100,200,Berry et al. 1999 (p. 714): Endlicheria directonervia,yavita
+Endlicheria gracilis,BO,100,1100,Berry et al. 1999 (p. 714): Endlicheria gracilis,kavanayen
+Endlicheria gracilis,AM,100,1100,Berry et al. 1999 (p. 714): Endlicheria gracilis,culebra
+Endlicheria macrophylla,AM,100,200,Berry et al. 1999 (p. 714): Endlicheria macrophylla,cerro_cucurito
+Endlicheria macrophylla,AM,100,200,Berry et al. 1999 (p. 714): Endlicheria macrophylla,cerro_yapacana
+Endlicheria multiflora,BO,100,200,Berry et al. 1999 (p. 714): Endlicheria multiflora,
+Endlicheria multiflora,AM,100,200,Berry et al. 1999 (p. 714): Endlicheria multiflora,
+Endlicheria nilssonii,BO,1200,1200,Berry et al. 1999 (p. 714): Endlicheria nilssonii,luepa
+Endlicheria nilssonii,BO,1200,1200,Berry et al. 1999 (p. 714): Endlicheria nilssonii,cerro_venamo
+Endlicheria reflectens,BO,100,300,Berry et al. 1999 (p. 716): Endlicheria reflectens,caicara
+Endlicheria rubriflora,AM,100,200,Berry et al. 1999 (p. 716): Endlicheria rubriflora,rio_siapa
+Endlicheria vinotincta,AM,500,1600,Berry et al. 1999 (p. 716): Endlicheria vinotincta,cerro_aracamuni
+Endlicheria vinotincta,AM,500,1600,Berry et al. 1999 (p. 716): Endlicheria vinotincta,sierra_de_la_neblina
+Kubitzkia macrantha,BO,800,900,Berry et al. 1999 (p. 717): Kubitzkia macrantha,el_pauji
+Licaria armeniaca,AM,100,200,Berry et al. 1999 (p. 718): Licaria armeniaca,rio_casiquiare
+Licaria armeniaca,AM,100,200,Berry et al. 1999 (p. 718): Licaria armeniaca,san_carlos_de_rio_negro
+Licaria brasiliensis,BO,100,200,Berry et al. 1999 (p. 718): Licaria brasiliensis,rio_tabaro
+Licaria brasiliensis,AM,100,200,Berry et al. 1999 (p. 718): Licaria brasiliensis,yutaje
+Licaria cannella,DA,100,500,Berry et al. 1999 (p. 718): Licaria cannella,serrania_de_imataca_delta_amacuro
+Licaria cannella,AM,100,500,Berry et al. 1999 (p. 718): Licaria cannella,rio_baria
+Licaria cannella,AM,100,500,Berry et al. 1999 (p. 718): Licaria cannella,rio_guainia
+Licaria cannella,AM,100,500,Berry et al. 1999 (p. 718): Licaria cannella,rio_negro
+Licaria chrysophylla,BO,100,400,Berry et al. 1999 (p. 719): Licaria chrysophylla,rio_caroni
+Licaria chrysophylla,BO,100,400,Berry et al. 1999 (p. 719): Licaria chrysophylla,rio_nichare
+Licaria chrysophylla,BO,100,400,Berry et al. 1999 (p. 719): Licaria chrysophylla,upata
+Licaria debilis,DA,0,200,Berry et al. 1999 (p. 719): Licaria debilis,rio_amacuro
+Licaria debilis,DA,0,200,Berry et al. 1999 (p. 719): Licaria debilis,serrania_de_imataca_delta_amacuro
+Licaria dolichantha,AM,50,100,Berry et al. 1999 (p. 719): Licaria dolichantha,isla_raton
+Licaria macrophylla,AM,600,600,Berry et al. 1999 (p. 719): Licaria macrophylla,cerro_huachamacari
+Licaria oppositifolia,BO,100,300,Berry et al. 1999 (p. 719): Licaria oppositifolia,el_dorado
+Licaria oppositifolia,BO,100,300,Berry et al. 1999 (p. 719): Licaria oppositifolia,el_palmar
+Licaria oppositifolia,BO,100,300,Berry et al. 1999 (p. 719): Licaria oppositifolia,rio_toro_bolivar
+Licaria polyphylla,AM,100,100,Berry et al. 1999 (p. 719): Licaria polyphylla,rio_negro
+Licaria tomentosa,BO,1100,1700,Berry et al. 1999 (p. 719): Licaria tomentosa,torono_tepui
+Licaria trinervis,AM,1400,1600,Berry et al. 1999 (p. 719): Licaria trinervis,cerro_aracamuni
+Licaria vernicosa,BO,100,200,Berry et al. 1999 (p. 719): Licaria vernicosa,kilometro_88
+Mezilaurus ita-uba,AM,100,200,Berry et al. 1999 (p. 722): Mezilaurus ita-uba,rio_casiquiare
+Mezilaurus ita-uba,AM,100,200,Berry et al. 1999 (p. 722): Mezilaurus ita-uba,rio_negro
+Mezilaurus ita-uba,AM,100,200,Berry et al. 1999 (p. 722): Mezilaurus ita-uba,san_carlos_de_rio_negro
+Mezilaurus ita-uba,AM,100,200,Berry et al. 1999 (p. 722): Mezilaurus ita-uba,san_fernando_de_atabapo
+Mezilaurus lindaviana,BO,100,200,Berry et al. 1999 (p. 722): Mezilaurus lindaviana,la_vergarena
+Mezilaurus sprucei,AM,100,200,Berry et al. 1999 (p. 722): Mezilaurus sprucei,rio_casiquiare
+Mezilaurus sprucei,AM,100,200,Berry et al. 1999 (p. 722): Mezilaurus sprucei,rio_guainia
+Mezilaurus sprucei,AM,100,200,Berry et al. 1999 (p. 722): Mezilaurus sprucei,rio_mawarinuma
+Mezilaurus sprucei,AM,100,200,Berry et al. 1999 (p. 722): Mezilaurus sprucei,rio_negro
+Mezilaurus sprucei,AM,100,200,Berry et al. 1999 (p. 722): Mezilaurus sprucei,rio_orinoco_amazonas
+Nectandra aurea,BO,50,300,Berry et al. 1999 (p. 724): Nectandra aurea,las_trincheras
+Nectandra aurea,BO,50,300,Berry et al. 1999 (p. 724): Nectandra aurea,rio_orinoco_bolivar
+Nectandra aurea,BO,50,300,Berry et al. 1999 (p. 724): Nectandra aurea,turiba
+Nectandra cuspidata,DA,0,2000,Berry et al. 1999 (p. 724): Nectandra cuspidata,rio_amacuro
+Nectandra cuspidata,DA,0,2000,Berry et al. 1999 (p. 724): Nectandra cuspidata,rio_toro
+Nectandra cuspidata,BO,0,2000,Berry et al. 1999 (p. 724): Nectandra cuspidata,serrania_marutani
+Nectandra cuspidata,BO,0,2000,Berry et al. 1999 (p. 724): Nectandra cuspidata,perai_tepui
+Nectandra cuspidata,BO,0,2000,Berry et al. 1999 (p. 724): Nectandra cuspidata,rio_nichare
+Nectandra cuspidata,BO,0,2000,Berry et al. 1999 (p. 724): Nectandra cuspidata,sierra_de_lema
+Nectandra cuspidata,AM,0,2000,Berry et al. 1999 (p. 724): Nectandra cuspidata,isla_raton
+Nectandra cuspidata,AM,0,2000,Berry et al. 1999 (p. 724): Nectandra cuspidata,san_carlos_de_rio_negro
+Nectandra cuspidata,AM,0,2000,Berry et al. 1999 (p. 724): Nectandra cuspidata,san_fernando_de_atabapo
+Nectandra cuspidata,AM,0,2000,Berry et al. 1999 (p. 724): Nectandra cuspidata,rio_mavaca
+Nectandra fulva,AM,100,200,Berry et al. 1999 (p. 724): Nectandra fulva,sierra_de_la_neblina
+Nectandra globosa,DA,0,800,Berry et al. 1999 (p. 724): Nectandra globosa,cano_araguao
+Nectandra globosa,DA,0,800,Berry et al. 1999 (p. 724): Nectandra globosa,rio_amacuro
+Nectandra globosa,BO,0,800,Berry et al. 1999 (p. 724): Nectandra globosa,rio_venamo
+Nectandra globosa,AM,0,800,Berry et al. 1999 (p. 724): Nectandra globosa,rio_coro_coro
+Nectandra globosa,AM,0,800,Berry et al. 1999 (p. 724): Nectandra globosa,san_carlos_de_rio_negro
+Nectandra hihua,AM,50,200,Berry et al. 1999 (p. 724): Nectandra hihua,rio_orinoco_amazonas
+Nectandra lineata,AM,50,100,Berry et al. 1999 (p. 725): Nectandra lineata; la obra duda de la localidad del tipo,san_fernando_de_atabapo
+Nectandra martinicensis,BO,200,300,Berry et al. 1999 (p. 725): Nectandra martinicensis,el_callao
+Nectandra martinicensis,BO,200,300,Berry et al. 1999 (p. 725): Nectandra martinicensis,la_camilera
+Nectandra pearcei,BO,100,800,Berry et al. 1999 (p. 725): Nectandra pearcei,rio_caura
+Nectandra pearcei,BO,100,800,Berry et al. 1999 (p. 725): Nectandra pearcei,rio_tabaro
+Nectandra pearcei,BO,100,800,Berry et al. 1999 (p. 725): Nectandra pearcei,santa_elena_de_uairen
+Nectandra pearcei,BO,100,800,Berry et al. 1999 (p. 725): Nectandra pearcei,upata
+Nectandra pichurim,DA,300,300,Berry et al. 1999 (p. 725): Nectandra pichurim,boca_de_macareo
+Nectandra pichurim,DA,300,300,Berry et al. 1999 (p. 725): Nectandra pichurim,rio_grande_delta_amacuro
+Nectandra pichurim,BO,300,300,Berry et al. 1999 (p. 725): Nectandra pichurim,rio_nichare
+Nectandra pichurim,BO,300,300,Berry et al. 1999 (p. 725): Nectandra pichurim,rio_tonoro
+Nectandra pichurim,AM,300,300,Berry et al. 1999 (p. 725): Nectandra pichurim,rio_casiquiare
+Nectandra reticulata,BO,100,1800,Berry et al. 1999 (p. 725): Nectandra reticulata; en Amazonas solo del lado brasileño de la Neblina,rio_nichare
+Nectandra ruforamula,AM,100,200,Berry et al. 1999 (p. 725): Nectandra ruforamula,cerro_sipapo
+Nectandra ruforamula,AM,100,200,Berry et al. 1999 (p. 725): Nectandra ruforamula,san_carlos_de_rio_negro
+Nectandra ruforamula,AM,100,200,Berry et al. 1999 (p. 725): Nectandra ruforamula,san_fernando_de_atabapo
+Nectandra ruforamula,AM,100,200,Berry et al. 1999 (p. 725): Nectandra ruforamula,yavita
+Nectandra ruforamula,AM,100,200,Berry et al. 1999 (p. 725): Nectandra ruforamula,cano_caname
+Nectandra sanguinea,BO,100,800,Berry et al. 1999 (p. 725): Nectandra sanguinea,rio_caroni
+Nectandra sanguinea,BO,100,800,Berry et al. 1999 (p. 725): Nectandra sanguinea,rio_suapure
+Nectandra sanguinea,BO,100,800,Berry et al. 1999 (p. 725): Nectandra sanguinea,roraima_tepui
+Nectandra sanguinea,BO,100,800,Berry et al. 1999 (p. 725): Nectandra sanguinea,turiba
+Ocotea aciphylla,BO,100,1700,Berry et al. 1999 (p. 732): Ocotea aciphylla,
+Ocotea aciphylla,AM,100,1700,Berry et al. 1999 (p. 732): Ocotea aciphylla,cerro_marahuaka
+Ocotea aciphylla,AM,100,1700,Berry et al. 1999 (p. 732): Ocotea aciphylla,cerro_yapacana
+Ocotea aciphylla,AM,100,1700,Berry et al. 1999 (p. 732): Ocotea aciphylla,san_carlos_de_rio_negro
+Ocotea aciphylla,AM,100,1700,Berry et al. 1999 (p. 732): Ocotea aciphylla,sierra_de_la_neblina
+Ocotea aciphylla,AM,100,1700,Berry et al. 1999 (p. 732): Ocotea aciphylla,sierra_parima
+Ocotea adenotrachelium,AM,100,100,Berry et al. 1999 (p. 732): Ocotea adenotrachelium,san_carlos_de_rio_negro
+Ocotea atrata,AM,1700,2100,Berry et al. 1999 (p. 733): Ocotea atrata,cerro_asisa
+Ocotea atrata,AM,1700,2100,Berry et al. 1999 (p. 733): Ocotea atrata,cerro_sipapo
+Ocotea basirecurva,AM,1000,1300,Berry et al. 1999 (p. 733): Ocotea basirecurva,cerro_yutaje
+Ocotea basirecurva,AM,1000,1300,Berry et al. 1999 (p. 733): Ocotea basirecurva,rio_coro_coro
+Ocotea bofo,BO,50,200,Berry et al. 1999 (p. 733): Ocotea bofo,rio_orinoco_bolivar
+Ocotea bofo,BO,50,200,Berry et al. 1999 (p. 733): Ocotea bofo,rio_tabaro
+Ocotea bofo,AM,50,200,Berry et al. 1999 (p. 733): Ocotea bofo,puerto_ayacucho
+Ocotea bracteosa,BO,100,500,Berry et al. 1999 (p. 733): Ocotea bracteosa,rio_carrao
+Ocotea bracteosa,AM,100,500,Berry et al. 1999 (p. 733): Ocotea bracteosa,la_esmeralda
+Ocotea canaliculata,DA,100,500,Berry et al. 1999 (p. 733): Ocotea canaliculata,
+Ocotea canaliculata,BO,100,500,Berry et al. 1999 (p. 733): Ocotea canaliculata,
+Ocotea canaliculata,AM,100,500,Berry et al. 1999 (p. 733): Ocotea canaliculata,rio_pasimoni
+Ocotea ceanothifolia,BO,100,300,Berry et al. 1999 (p. 733): Ocotea ceanothifolia,upata
+Ocotea cernua,DA,100,900,Berry et al. 1999 (p. 733): Ocotea cernua,
+Ocotea cernua,BO,100,900,Berry et al. 1999 (p. 733): Ocotea cernua,
+Ocotea cernua,AM,100,900,Berry et al. 1999 (p. 733): Ocotea cernua,
+Ocotea cowaniana,AM,2000,2000,Berry et al. 1999 (p. 733): Ocotea cowaniana,cerro_paru
+Ocotea crassifolia,BO,1400,1400,Berry et al. 1999 (p. 733): Ocotea crassifolia,sarven_tepui
+Ocotea cujumary,BO,400,900,Berry et al. 1999 (p. 734): Ocotea cujumary,rio_icabaru
+Ocotea cymbarum,DA,50,300,Berry et al. 1999 (p. 734): Ocotea cymbarum,
+Ocotea cymbarum,BO,50,300,Berry et al. 1999 (p. 734): Ocotea cymbarum,
+Ocotea cymbarum,AM,50,300,Berry et al. 1999 (p. 734): Ocotea cymbarum,
+Ocotea debilis,AM,100,200,Berry et al. 1999 (p. 734): Ocotea debilis,cano_san_miguel
+Ocotea debilis,AM,100,200,Berry et al. 1999 (p. 734): Ocotea debilis,rio_guainia
+Ocotea depauperata,BO,400,600,Berry et al. 1999 (p. 734): Ocotea depauperata,rio_ichun
+Ocotea depauperata,BO,400,600,Berry et al. 1999 (p. 734): Ocotea depauperata,rio_canaracuni
+Ocotea duidensis,BO,500,2100,Berry et al. 1999 (p. 734): Ocotea duidensis,gran_sabana
+Ocotea duidensis,AM,500,2100,Berry et al. 1999 (p. 734): Ocotea duidensis,cerro_duida
+Ocotea duidensis,AM,500,2100,Berry et al. 1999 (p. 734): Ocotea duidensis,cerro_sipapo
+Ocotea erectifolia,BO,1400,2200,Berry et al. 1999 (p. 734): Ocotea erectifolia,cerro_jaua
+Ocotea esmeraldana,AM,100,600,Berry et al. 1999 (p. 734): Ocotea esmeraldana,
+Ocotea fasciculata,BO,50,600,Berry et al. 1999 (p. 734): Ocotea fasciculata,altiplanicie_de_nuria
+Ocotea fasciculata,BO,50,600,Berry et al. 1999 (p. 734): Ocotea fasciculata,rio_caura
+Ocotea fendleri,BO,1000,1700,Berry et al. 1999 (p. 734): Ocotea fendleri,torono_tepui
+Ocotea flavantha,AM,1100,1100,Berry et al. 1999 (p. 735): Ocotea flavantha,rio_coro_coro
+Ocotea flavantha,AM,1100,1100,Berry et al. 1999 (p. 735): Ocotea flavantha,cerro_yutaje
+Ocotea floribunda,DA,0,1200,Berry et al. 1999 (p. 735): Ocotea floribunda,cano_guiniquina
+Ocotea floribunda,BO,0,1200,Berry et al. 1999 (p. 735): Ocotea floribunda,
+Ocotea floribunda,AM,0,1200,Berry et al. 1999 (p. 735): Ocotea floribunda,cerro_yutaje
+Ocotea glabra,BO,2000,2500,Berry et al. 1999 (p. 735): Ocotea glabra,carrao_tepui
+Ocotea glaucophylla,BO,1100,2000,Berry et al. 1999 (p. 735): Ocotea glaucophylla; altitud impresa: 1100- 1200(-2000) m,torono_tepui
+Ocotea glaucophylla,AM,1100,2000,Berry et al. 1999 (p. 735): Ocotea glaucophylla; altitud impresa: 1100- 1200(-2000) m,cerro_duida
+Ocotea glomerata,DA,0,700,Berry et al. 1999 (p. 735): Ocotea glomerata,tucupita
+Ocotea glomerata,BO,0,700,Berry et al. 1999 (p. 735): Ocotea glomerata,
+Ocotea glomerata,AM,0,700,Berry et al. 1999 (p. 735): Ocotea glomerata,san_carlos_de_rio_negro
+Ocotea gracilis,AM,100,200,Berry et al. 1999 (p. 735): Ocotea gracilis,san_carlos_de_rio_negro
+Ocotea guianensis,BO,100,2200,Berry et al. 1999 (p. 735): Ocotea guianensis,ptari_tepui
+Ocotea guianensis,AM,100,2200,Berry et al. 1999 (p. 735): Ocotea guianensis,rio_atabapo
+Ocotea guianensis,AM,100,2200,Berry et al. 1999 (p. 735): Ocotea guianensis,san_carlos_de_rio_negro
+Ocotea huberi,BO,1700,2200,Berry et al. 1999 (p. 735): Ocotea huberi,cerro_guanay
+Ocotea huberi,AM,1700,2200,Berry et al. 1999 (p. 735): Ocotea huberi,cerro_coro_coro
+Ocotea javitensis,AM,100,200,Berry et al. 1999 (p. 735): Ocotea javitensis,tamatama
+Ocotea javitensis,AM,100,200,Berry et al. 1999 (p. 735): Ocotea javitensis,yavita
+Ocotea julianii,BO,1900,2400,Berry et al. 1999 (p. 735): Ocotea julianii,chimanta_tepui
+Ocotea laticostata,AM,1100,1300,Berry et al. 1999 (p. 735): Ocotea laticostata,cerro_duida
+Ocotea laticostata,AM,1100,1300,Berry et al. 1999 (p. 735): Ocotea laticostata,cerro_marahuaka
+Ocotea leucoxylon,DA,100,1300,Berry et al. 1999 (p. 736): Ocotea leucoxylon,
+Ocotea leucoxylon,BO,100,1300,Berry et al. 1999 (p. 736): Ocotea leucoxylon,
+Ocotea leucoxylon,AM,100,1300,Berry et al. 1999 (p. 736): Ocotea leucoxylon,
+Ocotea liesneri,AM,800,800,Berry et al. 1999 (p. 736): Ocotea liesneri,sierra_de_la_neblina
+Ocotea longifolia,AM,100,200,Berry et al. 1999 (p. 736): Ocotea longifolia,puerto_ayacucho
+Ocotea longifolia,AM,100,200,Berry et al. 1999 (p. 736): Ocotea longifolia,sierra_de_la_neblina
+Ocotea megacarpa,AM,1100,1300,Berry et al. 1999 (p. 736): Ocotea megacarpa,cerro_marahuaka
+Ocotea myriantha,AM,100,500,Berry et al. 1999 (p. 736): Ocotea myriantha,rio_casiquiare
+Ocotea myriantha,AM,100,500,Berry et al. 1999 (p. 736): Ocotea myriantha,rio_negro
+Ocotea myriantha,AM,100,500,Berry et al. 1999 (p. 736): Ocotea myriantha,san_carlos_de_rio_negro
+Ocotea myriantha,AM,100,500,Berry et al. 1999 (p. 736): Ocotea myriantha,sierra_de_la_neblina
+Ocotea neblinae,AM,200,700,Berry et al. 1999 (p. 736): Ocotea neblinae,cerro_yapacana
+Ocotea neblinae,AM,200,700,Berry et al. 1999 (p. 736): Ocotea neblinae,sierra_de_la_neblina
+Ocotea neesiana,AM,100,400,Berry et al. 1999 (p. 736): Ocotea neesiana,rio_negro
+Ocotea neesiana,AM,100,400,Berry et al. 1999 (p. 736): Ocotea neesiana,rio_pasimoni
+Ocotea neesiana,AM,100,400,Berry et al. 1999 (p. 736): Ocotea neesiana,rio_yatua
+Ocotea neesiana,AM,100,400,Berry et al. 1999 (p. 736): Ocotea neesiana,san_carlos_de_rio_negro
+Ocotea nilssonii,BO,900,1700,Berry et al. 1999 (p. 737): Ocotea nilssonii,auyan_tepui
+Ocotea nilssonii,BO,900,1700,Berry et al. 1999 (p. 737): Ocotea nilssonii,cerro_guaiquinima
+Ocotea nilssonii,BO,900,1700,Berry et al. 1999 (p. 737): Ocotea nilssonii,cerro_jaua
+Ocotea nilssonii,BO,900,1700,Berry et al. 1999 (p. 737): Ocotea nilssonii,kukenan_tepui
+Ocotea nilssonii,BO,900,1700,Berry et al. 1999 (p. 737): Ocotea nilssonii,chimanta_tepui
+Ocotea nilssonii,BO,900,1700,Berry et al. 1999 (p. 737): Ocotea nilssonii,uei_tepui
+Ocotea nilssonii,BO,900,1700,Berry et al. 1999 (p. 737): Ocotea nilssonii,kavanayen
+Ocotea oblonga,BO,100,1100,Berry et al. 1999 (p. 737): Ocotea oblonga,rio_icabaru
+Ocotea oblonga,BO,100,1100,Berry et al. 1999 (p. 737): Ocotea oblonga,rio_paramichi
+Ocotea oblonga,AM,100,1100,Berry et al. 1999 (p. 737): Ocotea oblonga,cerro_yutaje
+Ocotea oblonga,AM,100,1100,Berry et al. 1999 (p. 737): Ocotea oblonga,rio_coro_coro
+Ocotea oblonga,AM,100,1100,Berry et al. 1999 (p. 737): Ocotea oblonga,san_carlos_de_rio_negro
+Ocotea pauciflora,AM,100,100,Berry et al. 1999 (p. 737): Ocotea pauciflora,san_carlos_de_rio_negro
+Ocotea perrobusta,BO,1600,1900,Berry et al. 1999 (p. 737): Ocotea perrobusta,auyan_tepui
+Ocotea puberula,BO,100,500,Berry et al. 1999 (p. 737): Ocotea puberula,el_palmar
+Ocotea puberula,BO,100,500,Berry et al. 1999 (p. 737): Ocotea puberula,el_pauji
+Ocotea puberula,AM,100,500,Berry et al. 1999 (p. 737): Ocotea puberula,la_esmeralda
+Ocotea puberula,AM,100,500,Berry et al. 1999 (p. 737): Ocotea puberula,san_carlos_de_rio_negro
+Ocotea puberula,AM,100,500,Berry et al. 1999 (p. 737): Ocotea puberula,sierra_de_la_neblina
+Ocotea revoluta,AM,800,1600,Berry et al. 1999 (p. 737): Ocotea revoluta,cerro_duida
+Ocotea roseopedunculata,BO,2000,2000,Berry et al. 1999 (p. 737): Ocotea roseopedunculata,acopan_tepui
+Ocotea sanariapensis,BO,50,300,Berry et al. 1999 (p. 737): Ocotea sanariapensis,rio_parguaza
+Ocotea sanariapensis,AM,50,300,Berry et al. 1999 (p. 737): Ocotea sanariapensis,rio_atabapo
+Ocotea sanariapensis,AM,50,300,Berry et al. 1999 (p. 737): Ocotea sanariapensis,san_fernando_de_atabapo
+Ocotea sanariapensis,AM,50,300,Berry et al. 1999 (p. 737): Ocotea sanariapensis,san_juan_de_ucata
+Ocotea splendens,AM,100,200,Berry et al. 1999 (p. 737): Ocotea splendens,san_carlos_de_rio_negro
+Ocotea subalveolata,DA,100,1000,Berry et al. 1999 (p. 737): Ocotea subalveolata,rio_toro
+Ocotea subalveolata,BO,100,1000,Berry et al. 1999 (p. 737): Ocotea subalveolata,gran_sabana
+Ocotea subalveolata,BO,100,1000,Berry et al. 1999 (p. 737): Ocotea subalveolata,rio_acanan
+Ocotea subalveolata,BO,100,1000,Berry et al. 1999 (p. 737): Ocotea subalveolata,rio_caroni
+Ocotea subalveolata,BO,100,1000,Berry et al. 1999 (p. 737): Ocotea subalveolata,rio_caura
+Ocotea tillettsiana,BO,1600,1700,Berry et al. 1999 (p. 742): Ocotea tillettsiana,torono_tepui
+Ocotea tomentella,DA,100,300,Berry et al. 1999 (p. 742): Ocotea tomentella,
+Ocotea tomentosa,AM,24,100,Berry et al. 1999 (p. 742): Ocotea tomentosa,rio_guainia
+Ocotea tomentosa,AM,24,100,Berry et al. 1999 (p. 742): Ocotea tomentosa,rio_negro
+Ocotea venosa,AM,2200,2200,Berry et al. 1999 (p. 742): Ocotea venosa,cerro_duida
+Ocotea wurdackiana,BO,1200,2100,Berry et al. 1999 (p. 742): Ocotea wurdackiana; altitud impresa: (1200-) 1700–2100 m,auyan_tepui
+Ocotea wurdackiana,BO,1200,2100,Berry et al. 1999 (p. 742): Ocotea wurdackiana; altitud impresa: (1200-) 1700–2100 m,acopan_tepui
+Ocotea wurdackiana,BO,1200,2100,Berry et al. 1999 (p. 742): Ocotea wurdackiana; altitud impresa: (1200-) 1700–2100 m,chimanta_tepui
+Ocotea yutajensis,AM,500,1200,Berry et al. 1999 (p. 742): Ocotea yutajensis,cerro_yutaje
+Persea areolatocostae,AM,600,700,Berry et al. 1999 (p. 744): Persea areolatocostae,sierra_de_la_neblina
+Persea caerulea,BO,1300,1500,Berry et al. 1999 (p. 744): Persea caerulea; la obra no vio el único ejemplar (Cerro Uananapán) y la considera probable,
+Persea croatii,AM,1800,1800,Berry et al. 1999 (p. 744): Persea croatii,sierra_de_la_neblina
+Persea croizatii,AM,,,Berry et al. 1999 (p. 744): Persea croizatii,rio_orinoco_amazonas
+Persea fastigiata,BO,800,2400,Berry et al. 1999 (p. 744): Persea fastigiata,auyan_tepui
+Persea fastigiata,BO,800,2400,Berry et al. 1999 (p. 744): Persea fastigiata,cerro_jaua
+Persea fastigiata,BO,800,2400,Berry et al. 1999 (p. 744): Persea fastigiata,chimanta_tepui
+Persea fastigiata,BO,800,2400,Berry et al. 1999 (p. 744): Persea fastigiata,ptari_tepui
+Persea fastigiata,AM,800,2400,Berry et al. 1999 (p. 744): Persea fastigiata,cerro_huachamacari
+Persea fastigiata,AM,800,2400,Berry et al. 1999 (p. 744): Persea fastigiata,cerro_marahuaka
+Persea fastigiata,AM,800,2400,Berry et al. 1999 (p. 744): Persea fastigiata,sierra_de_la_neblina
+Persea fluviatilis,AM,,,Berry et al. 1999 (p. 745): Persea fluviatilis; lugares y altitud ilegibles en el escaneo,
+Persea grandiflora,AM,700,1300,Berry et al. 1999 (p. 745): Persea grandiflora,cerro_marahuaka
+Persea grandiflora,AM,700,1300,Berry et al. 1999 (p. 745): Persea grandiflora,sierra_de_la_neblina
+Persea jenmanii,BO,900,1800,Berry et al. 1999 (p. 745): Persea jenmanii; la obra duda de los ejemplares del Cerro Duida,auyan_tepui
+Persea jenmanii,BO,900,1800,Berry et al. 1999 (p. 745): Persea jenmanii; la obra duda de los ejemplares del Cerro Duida,cerro_jaua
+Persea jenmanii,BO,900,1800,Berry et al. 1999 (p. 745): Persea jenmanii; la obra duda de los ejemplares del Cerro Duida,cerro_venamo
+Persea jenmanii,BO,900,1800,Berry et al. 1999 (p. 745): Persea jenmanii; la obra duda de los ejemplares del Cerro Duida,santa_elena_de_uairen
+Persea jenmanii,AM,900,1800,Berry et al. 1999 (p. 745): Persea jenmanii; la obra duda de los ejemplares del Cerro Duida,cerro_duida
+Persea maguirei,AM,1400,1400,Berry et al. 1999 (p. 745): Persea maguirei,cerro_duida
+Persea perseiphylla,AM,600,1500,Berry et al. 1999 (p. 745): Persea perseiphylla,cerro_aracamuni
+Persea perseiphylla,AM,600,1500,Berry et al. 1999 (p. 745): Persea perseiphylla,sierra_unturan
+Persea pseudofasciculata,AM,100,1100,Berry et al. 1999 (p. 745): Persea pseudofasciculata,cerro_yutaje
+Persea pseudofasciculata,AM,100,1100,Berry et al. 1999 (p. 745): Persea pseudofasciculata,sierra_de_la_neblina
+Persea steyermarkii,AM,100,100,Berry et al. 1999 (p. 745): Persea steyermarkii; la obra considera dudosa la determinación,rio_temi
+Pleurothyrium amapaense,AM,100,100,Berry et al. 1999 (p. 748): Pleurothyrium amapaense,rio_baria
+Rhodostemonodaphne celiana,AM,1200,2000,Berry et al. 1999 (p. 749): Rhodostemonodaphne celiana,cerro_yutaje
+Rhodostemonodaphne grandis,DA,50,1200,Berry et al. 1999 (p. 749): Rhodostemonodaphne grandis,rio_amacuro
+Rhodostemonodaphne grandis,BO,50,1200,Berry et al. 1999 (p. 749): Rhodostemonodaphne grandis,san_ignacio
+Rhodostemonodaphne grandis,BO,50,1200,Berry et al. 1999 (p. 749): Rhodostemonodaphne grandis,serrania_de_imataca_bolivar
+Rhodostemonodaphne grandis,AM,50,1200,Berry et al. 1999 (p. 749): Rhodostemonodaphne grandis,rio_manapiare_amazonas
+Rhodostemonodaphne kunthiana,BO,100,1300,Berry et al. 1999 (p. 749): Rhodostemonodaphne kunthiana,cerro_venamo
+Rhodostemonodaphne kunthiana,BO,100,1300,Berry et al. 1999 (p. 749): Rhodostemonodaphne kunthiana,rio_nichare
+Rhodostemonodaphne kunthiana,AM,100,1300,Berry et al. 1999 (p. 749): Rhodostemonodaphne kunthiana,rio_yureba
+Rhodostemonodaphne kunthiana,AM,100,1300,Berry et al. 1999 (p. 749): Rhodostemonodaphne kunthiana,cerro_huachamacari
+Rhodostemonodaphne kunthiana,AM,100,1300,Berry et al. 1999 (p. 749): Rhodostemonodaphne kunthiana,rio_mawarinuma
+Rhodostemonodaphne steyermarkiana,BO,1400,2300,Berry et al. 1999 (p. 749): Rhodostemonodaphne steyermarkiana,auyan_tepui
+Rhodostemonodaphne steyermarkiana,BO,1400,2300,Berry et al. 1999 (p. 749): Rhodostemonodaphne steyermarkiana,cerro_sarisarinama
+Sextonia rubra,BO,900,1600,Berry et al. 1999 (p. 750): Sextonia rubra,cerro_venamo
+Sextonia rubra,BO,900,1600,Berry et al. 1999 (p. 750): Sextonia rubra,kavanayen
+Sextonia rubra,BO,900,1600,Berry et al. 1999 (p. 750): Sextonia rubra,ptari_tepui
+Sextonia rubra,BO,900,1600,Berry et al. 1999 (p. 750): Sextonia rubra,rio_cuyuni
+Allantoma lineata,AM,100,200,Berry et al. 1999 (p. 752): Allantoma lineata,san_fernando_de_atabapo
+Allantoma lineata,AM,100,200,Berry et al. 1999 (p. 752): Allantoma lineata,rio_baria
+Allantoma lineata,AM,100,200,Berry et al. 1999 (p. 752): Allantoma lineata,san_carlos_de_rio_negro
+Allantoma lineata,AM,100,200,Berry et al. 1999 (p. 752): Allantoma lineata,solano
+Asteranthos brasiliensis,AM,100,200,Berry et al. 1999 (p. 754): Asteranthos brasiliensis,rio_guainia
+Asteranthos brasiliensis,AM,100,200,Berry et al. 1999 (p. 754): Asteranthos brasiliensis,san_carlos_de_rio_negro
+Asteranthos brasiliensis,AM,100,200,Berry et al. 1999 (p. 754): Asteranthos brasiliensis,yavita
+Bertholletia excelsa,AM,100,200,Berry et al. 1999 (p. 756): Bertholletia excelsa,rio_negro
+Couratari guianensis,DA,500,500,Berry et al. 1999 (p. 757): Couratari guianensis,
+Couratari guianensis,BO,500,500,Berry et al. 1999 (p. 757): Couratari guianensis,altiplanicie_de_nuria
+Couratari guianensis,BO,500,500,Berry et al. 1999 (p. 757): Couratari guianensis,amaruay_tepui
+Couratari guianensis,BO,500,500,Berry et al. 1999 (p. 757): Couratari guianensis,el_palmar
+Couratari guianensis,BO,500,500,Berry et al. 1999 (p. 757): Couratari guianensis,kilometro_88
+Couratari guianensis,BO,500,500,Berry et al. 1999 (p. 757): Couratari guianensis,la_paragua
+Couratari guianensis,BO,500,500,Berry et al. 1999 (p. 757): Couratari guianensis,rio_tabaro
+Couratari guianensis,BO,500,500,Berry et al. 1999 (p. 757): Couratari guianensis,el_manteco
+Couratari guianensis,AM,500,500,Berry et al. 1999 (p. 757): Couratari guianensis,rio_mawarinuma
+Couratari multiflora,DA,400,400,Berry et al. 1999 (p. 757): Couratari multiflora,serrania_de_imataca_delta_amacuro
+Couratari multiflora,BO,400,400,Berry et al. 1999 (p. 757): Couratari multiflora,rio_caroni
+Couratari multiflora,BO,400,400,Berry et al. 1999 (p. 757): Couratari multiflora,serrania_de_imataca_bolivar
+Couratari multiflora,BO,400,400,Berry et al. 1999 (p. 757): Couratari multiflora,upata
+Couratari oligantha,AM,100,200,Berry et al. 1999 (p. 757): Couratari oligantha,maroa
+Couratari oligantha,AM,100,200,Berry et al. 1999 (p. 757): Couratari oligantha,rio_yatua
+Couratari sandwithii,BO,100,100,Berry et al. 1999 (p. 757): Couratari sandwithii,rio_parguaza
+Couratari stellata,AM,50,100,Berry et al. 1999 (p. 757): Couratari stellata,rio_cataniapo
+Couroupita guianensis,DA,50,300,Berry et al. 1999 (p. 761): Couroupita guianensis,cano_guiniquina
+Couroupita guianensis,DA,50,300,Berry et al. 1999 (p. 761): Couroupita guianensis,tucupita
+Couroupita guianensis,BO,50,300,Berry et al. 1999 (p. 761): Couroupita guianensis,puerto_ordaz
+Couroupita guianensis,BO,50,300,Berry et al. 1999 (p. 761): Couroupita guianensis,guri
+Eschweilera alata,BO,300,300,Berry et al. 1999 (p. 763): Eschweilera alata,
+Eschweilera bracteosa,AM,100,100,Berry et al. 1999 (p. 763): Eschweilera bracteosa,san_carlos_de_rio_negro
+Eschweilera bracteosa,AM,100,100,Berry et al. 1999 (p. 763): Eschweilera bracteosa,yavita
+Eschweilera collina,DA,100,300,Berry et al. 1999 (p. 763): Eschweilera collina,
+Eschweilera collina,BO,100,300,Berry et al. 1999 (p. 763): Eschweilera collina,altiplanicie_de_nuria
+Eschweilera collina,BO,100,300,Berry et al. 1999 (p. 763): Eschweilera collina,san_felix
+Eschweilera collina,BO,100,300,Berry et al. 1999 (p. 763): Eschweilera collina,soledad
+Eschweilera collina,AM,100,300,Berry et al. 1999 (p. 763): Eschweilera collina,cano_yagua
+Eschweilera collina,AM,100,300,Berry et al. 1999 (p. 763): Eschweilera collina,culebra
+Eschweilera collina,AM,100,300,Berry et al. 1999 (p. 763): Eschweilera collina,rio_casiquiare
+Eschweilera collina,AM,100,300,Berry et al. 1999 (p. 763): Eschweilera collina,rio_mawarinuma
+Eschweilera collina,AM,100,300,Berry et al. 1999 (p. 763): Eschweilera collina,rio_yureba
+Eschweilera collina,AM,100,300,Berry et al. 1999 (p. 763): Eschweilera collina,san_carlos_de_rio_negro
+Eschweilera coriacea,DA,100,500,Berry et al. 1999 (p. 764): Eschweilera coriacea,
+Eschweilera coriacea,BO,100,500,Berry et al. 1999 (p. 764): Eschweilera coriacea,amaruay_tepui
+Eschweilera coriacea,BO,100,500,Berry et al. 1999 (p. 764): Eschweilera coriacea,kilometro_88
+Eschweilera coriacea,BO,100,500,Berry et al. 1999 (p. 764): Eschweilera coriacea,rio_acanan
+Eschweilera coriacea,BO,100,500,Berry et al. 1999 (p. 764): Eschweilera coriacea,rio_erebato
+Eschweilera coriacea,AM,100,500,Berry et al. 1999 (p. 764): Eschweilera coriacea,rio_coro_coro
+Eschweilera coriacea,AM,100,500,Berry et al. 1999 (p. 764): Eschweilera coriacea,rio_matacuni
+Eschweilera coriacea,AM,100,500,Berry et al. 1999 (p. 764): Eschweilera coriacea,rio_putaco
+Eschweilera coriacea,AM,100,500,Berry et al. 1999 (p. 764): Eschweilera coriacea,yavita
+Eschweilera decolorans,DA,100,500,Berry et al. 1999 (p. 764): Eschweilera decolorans,rio_cuyubini_delta_amacuro
+Eschweilera decolorans,BO,100,500,Berry et al. 1999 (p. 764): Eschweilera decolorans,rio_tirica
+Eschweilera decolorans,BO,100,500,Berry et al. 1999 (p. 764): Eschweilera decolorans,san_felix
+Eschweilera decolorans,AM,100,500,Berry et al. 1999 (p. 764): Eschweilera decolorans,rio_cataniapo
+Eschweilera laevicarpa,BO,50,600,Berry et al. 1999 (p. 764): Eschweilera laevicarpa,rio_nichare
+Eschweilera laevicarpa,AM,50,600,Berry et al. 1999 (p. 764): Eschweilera laevicarpa,rio_paru
+Eschweilera laevicarpa,AM,50,600,Berry et al. 1999 (p. 764): Eschweilera laevicarpa,serrania_batata
+Eschweilera micrantha,AM,100,500,Berry et al. 1999 (p. 764): Eschweilera micrantha,rio_casiquiare
+Eschweilera micrantha,AM,100,500,Berry et al. 1999 (p. 764): Eschweilera micrantha,rio_coro_coro
+Eschweilera micrantha,AM,100,500,Berry et al. 1999 (p. 764): Eschweilera micrantha,rio_padamo
+Eschweilera micrantha,AM,100,500,Berry et al. 1999 (p. 764): Eschweilera micrantha,san_carlos_de_rio_negro
+Eschweilera micrantha,AM,100,500,Berry et al. 1999 (p. 764): Eschweilera micrantha,yavita
+Eschweilera neblinensis,AM,100,200,Berry et al. 1999 (p. 765): Eschweilera neblinensis,sierra_de_la_neblina
+Eschweilera paniculata,AM,100,200,Berry et al. 1999 (p. 765): Eschweilera paniculata,rio_siapa
+Eschweilera parviflora,DA,100,600,Berry et al. 1999 (p. 765): Eschweilera parviflora,rio_amacuro
+Eschweilera parviflora,DA,100,600,Berry et al. 1999 (p. 765): Eschweilera parviflora,serrania_de_imataca_delta_amacuro
+Eschweilera parviflora,BO,100,600,Berry et al. 1999 (p. 765): Eschweilera parviflora,el_dorado
+Eschweilera parviflora,BO,100,600,Berry et al. 1999 (p. 765): Eschweilera parviflora,san_felix
+Eschweilera parviflora,AM,100,600,Berry et al. 1999 (p. 765): Eschweilera parviflora,capibara
+Eschweilera parviflora,AM,100,600,Berry et al. 1999 (p. 765): Eschweilera parviflora,la_esmeralda
+Eschweilera parviflora,AM,100,600,Berry et al. 1999 (p. 765): Eschweilera parviflora,tamatama
+Eschweilera parvifolia,BO,50,200,Berry et al. 1999 (p. 765): Eschweilera parvifolia,rio_parguaza
+Eschweilera parvifolia,AM,50,200,Berry et al. 1999 (p. 765): Eschweilera parvifolia,
+Eschweilera pedicellata,BO,100,400,Berry et al. 1999 (p. 766): Eschweilera pedicellata,kilometro_88
+Eschweilera pedicellata,BO,100,400,Berry et al. 1999 (p. 766): Eschweilera pedicellata,rio_caura
+Eschweilera pedicellata,BO,100,400,Berry et al. 1999 (p. 766): Eschweilera pedicellata,rio_samay
+Eschweilera pedicellata,AM,100,400,Berry et al. 1999 (p. 766): Eschweilera pedicellata,cerro_huachamacari
+Eschweilera pedicellata,AM,100,400,Berry et al. 1999 (p. 766): Eschweilera pedicellata,culebra
+Eschweilera pedicellata,AM,100,400,Berry et al. 1999 (p. 766): Eschweilera pedicellata,rio_orinoco_amazonas
+Eschweilera pedicellata,AM,100,400,Berry et al. 1999 (p. 766): Eschweilera pedicellata,rio_padamo
+Eschweilera pedicellata,AM,100,400,Berry et al. 1999 (p. 766): Eschweilera pedicellata,rio_siapa
+Eschweilera pedicellata,AM,100,400,Berry et al. 1999 (p. 766): Eschweilera pedicellata,rio_yureba
+Eschweilera pedicellata,AM,100,400,Berry et al. 1999 (p. 766): Eschweilera pedicellata,yavita
+Eschweilera revoluta,AM,100,200,Berry et al. 1999 (p. 766): Eschweilera revoluta,rio_mawarinuma
+Eschweilera rionegrense,AM,,,Berry et al. 1999 (p. 766): Eschweilera rionegrense,rio_mawarinuma
+Eschweilera roraimensis,AM,700,1100,Berry et al. 1999 (p. 766): Eschweilera roraimensis,simarawochi
+Eschweilera subglandulosa,DA,100,500,Berry et al. 1999 (p. 766): Eschweilera subglandulosa,serrania_de_imataca_delta_amacuro
+Eschweilera subglandulosa,BO,100,500,Berry et al. 1999 (p. 766): Eschweilera subglandulosa,
+Eschweilera subglandulosa,AM,100,500,Berry et al. 1999 (p. 766): Eschweilera subglandulosa,boca_mavaca
+Eschweilera subglandulosa,AM,100,500,Berry et al. 1999 (p. 766): Eschweilera subglandulosa,cano_caname
+Eschweilera subglandulosa,AM,100,500,Berry et al. 1999 (p. 766): Eschweilera subglandulosa,culebra
+Eschweilera subglandulosa,AM,100,500,Berry et al. 1999 (p. 766): Eschweilera subglandulosa,puerto_ayacucho
+Eschweilera tenuifolia,BO,0,50,Berry et al. 1999 (p. 770): Eschweilera tenuifolia,ciudad_bolivar
+Eschweilera tenuifolia,BO,0,50,Berry et al. 1999 (p. 770): Eschweilera tenuifolia,rio_caura
+Eschweilera tenuifolia,BO,0,50,Berry et al. 1999 (p. 770): Eschweilera tenuifolia,rio_cuchivero
+Eschweilera tenuifolia,BO,0,50,Berry et al. 1999 (p. 770): Eschweilera tenuifolia,rio_orinoco_bolivar
+Eschweilera tenuifolia,AM,0,50,Berry et al. 1999 (p. 770): Eschweilera tenuifolia,rio_casiquiare
+Eschweilera tenuifolia,AM,0,50,Berry et al. 1999 (p. 770): Eschweilera tenuifolia,rio_guainia
+Eschweilera tenuifolia,AM,0,50,Berry et al. 1999 (p. 770): Eschweilera tenuifolia,rio_yatua
+Eschweilera tenuifolia,AM,0,50,Berry et al. 1999 (p. 770): Eschweilera tenuifolia,samariapo
+Eschweilera tenuifolia,AM,0,50,Berry et al. 1999 (p. 770): Eschweilera tenuifolia,san_carlos_de_rio_negro
+Eschweilera tenuifolia,AM,0,50,Berry et al. 1999 (p. 770): Eschweilera tenuifolia,yavita
+Gustavia acuminata,AM,100,200,Berry et al. 1999 (p. 771): Gustavia acuminata,rio_casiquiare
+Gustavia acuminata,AM,100,200,Berry et al. 1999 (p. 771): Gustavia acuminata,san_carlos_de_rio_negro
+Gustavia augusta,DA,400,1000,Berry et al. 1999 (p. 771): Gustavia augusta; altitud impresa: 400(-1000) m,cano_guiniquina
+Gustavia augusta,DA,400,1000,Berry et al. 1999 (p. 771): Gustavia augusta; altitud impresa: 400(-1000) m,los_castillos
+Gustavia augusta,DA,400,1000,Berry et al. 1999 (p. 771): Gustavia augusta; altitud impresa: 400(-1000) m,cano_arature
+Gustavia augusta,BO,400,1000,Berry et al. 1999 (p. 771): Gustavia augusta; altitud impresa: 400(-1000) m,
+Gustavia augusta,AM,400,1000,Berry et al. 1999 (p. 771): Gustavia augusta; altitud impresa: 400(-1000) m,rio_casiquiare
+Gustavia augusta,AM,400,1000,Berry et al. 1999 (p. 771): Gustavia augusta; altitud impresa: 400(-1000) m,rio_cuao
+Gustavia coriacea,AM,100,200,Berry et al. 1999 (p. 772): Gustavia coriacea,rio_casiquiare
+Gustavia coriacea,AM,100,200,Berry et al. 1999 (p. 772): Gustavia coriacea,rio_pasimoni
+Gustavia coriacea,AM,100,200,Berry et al. 1999 (p. 772): Gustavia coriacea,rio_yatua
+Gustavia hexapetala,BO,,,Berry et al. 1999 (p. 772): Gustavia hexapetala; altitud ilegible en el escaneo,rio_parguaza
+Gustavia hexapetala,AM,,,Berry et al. 1999 (p. 772): Gustavia hexapetala; altitud ilegible en el escaneo,rio_atabapo
+Gustavia hexapetala,AM,,,Berry et al. 1999 (p. 772): Gustavia hexapetala; altitud ilegible en el escaneo,isla_raton
+Gustavia hexapetala,AM,,,Berry et al. 1999 (p. 772): Gustavia hexapetala; altitud ilegible en el escaneo,rio_cuao
+Gustavia hexapetala,AM,,,Berry et al. 1999 (p. 772): Gustavia hexapetala; altitud ilegible en el escaneo,tamatama
+Gustavia poeppigiana,DA,300,1000,Berry et al. 1999 (p. 772): Gustavia poeppigiana; altitud impresa: 300(-1000) m,rio_cuyubini_delta_amacuro
+Gustavia poeppigiana,DA,300,1000,Berry et al. 1999 (p. 772): Gustavia poeppigiana; altitud impresa: 300(-1000) m,curiapo
+Gustavia poeppigiana,DA,300,1000,Berry et al. 1999 (p. 772): Gustavia poeppigiana; altitud impresa: 300(-1000) m,serrania_de_imataca_delta_amacuro
+Gustavia poeppigiana,DA,300,1000,Berry et al. 1999 (p. 772): Gustavia poeppigiana; altitud impresa: 300(-1000) m,sacupana
+Gustavia poeppigiana,BO,300,1000,Berry et al. 1999 (p. 772): Gustavia poeppigiana; altitud impresa: 300(-1000) m,altiplanicie_de_nuria
+Gustavia poeppigiana,BO,300,1000,Berry et al. 1999 (p. 772): Gustavia poeppigiana; altitud impresa: 300(-1000) m,rio_caura
+Gustavia poeppigiana,BO,300,1000,Berry et al. 1999 (p. 772): Gustavia poeppigiana; altitud impresa: 300(-1000) m,rio_paragua
+Gustavia poeppigiana,AM,300,1000,Berry et al. 1999 (p. 772): Gustavia poeppigiana; altitud impresa: 300(-1000) m,boca_mavaca
+Gustavia pulchra,AM,50,300,Berry et al. 1999 (p. 772): Gustavia pulchra,la_esmeralda
+Gustavia pulchra,AM,50,300,Berry et al. 1999 (p. 772): Gustavia pulchra,puerto_ayacucho
+Gustavia pulchra,AM,50,300,Berry et al. 1999 (p. 772): Gustavia pulchra,rio_casiquiare
+Gustavia pulchra,AM,50,300,Berry et al. 1999 (p. 772): Gustavia pulchra,rio_negro
+Gustavia pulchra,AM,50,300,Berry et al. 1999 (p. 772): Gustavia pulchra,rio_ventuari
+Gustavia pulchra,AM,50,300,Berry et al. 1999 (p. 772): Gustavia pulchra,tamatama
+Gustavia pulchra,AM,50,300,Berry et al. 1999 (p. 772): Gustavia pulchra,cano_cupueni
+Lecythis alutacea,BO,200,700,Berry et al. 1999 (p. 775): Lecythis alutacea,rio_caruay
+Lecythis alutacea,AM,200,700,Berry et al. 1999 (p. 775): Lecythis alutacea,cerro_huachamacari
+Lecythis chartacea,DA,100,300,Berry et al. 1999 (p. 775): Lecythis chartacea,
+Lecythis chartacea,BO,100,300,Berry et al. 1999 (p. 775): Lecythis chartacea,altiplanicie_de_nuria
+Lecythis chartacea,AM,100,300,Berry et al. 1999 (p. 775): Lecythis chartacea,rio_sipapo
+Lecythis chartacea,AM,100,300,Berry et al. 1999 (p. 775): Lecythis chartacea,san_carlos_de_rio_negro
+Lecythis chartacea,AM,100,300,Berry et al. 1999 (p. 775): Lecythis chartacea,santa_barbara
+Lecythis chartacea,AM,100,300,Berry et al. 1999 (p. 775): Lecythis chartacea,solano
+Lecythis corrugata subsp. corrugata,DA,50,500,Berry et al. 1999 (p. 776): Lecythis corrugata subsp. corrugata,serrania_de_imataca_delta_amacuro
+Lecythis corrugata subsp. rosea,BO,50,400,Berry et al. 1999 (p. 776): Lecythis corrugata subsp. rosea,aparuren
+Lecythis corrugata subsp. rosea,BO,50,400,Berry et al. 1999 (p. 776): Lecythis corrugata subsp. rosea,rio_asa
+Lecythis corrugata subsp. rosea,BO,50,400,Berry et al. 1999 (p. 776): Lecythis corrugata subsp. rosea,rio_nichare
+Lecythis corrugata subsp. rosea,BO,50,400,Berry et al. 1999 (p. 776): Lecythis corrugata subsp. rosea,rio_parguaza
+Lecythis corrugata subsp. rosea,AM,50,400,Berry et al. 1999 (p. 776): Lecythis corrugata subsp. rosea,culebra
+Lecythis corrugata subsp. rosea,AM,50,400,Berry et al. 1999 (p. 776): Lecythis corrugata subsp. rosea,puerto_ayacucho
+Lecythis zabucajo,DA,100,700,Berry et al. 1999 (p. 776): Lecythis zabucajo,serrania_de_imataca_delta_amacuro
+Lecythis zabucajo,BO,100,700,Berry et al. 1999 (p. 776): Lecythis zabucajo,altiplanicie_de_nuria
+Lecythis zabucajo,BO,100,700,Berry et al. 1999 (p. 776): Lecythis zabucajo,rio_cuyuni
+Lecythis zabucajo,BO,100,700,Berry et al. 1999 (p. 776): Lecythis zabucajo,el_manteco
+Lecythis zabucajo,BO,100,700,Berry et al. 1999 (p. 776): Lecythis zabucajo,sierra_de_lema
+Lecythis zabucajo,AM,100,700,Berry et al. 1999 (p. 776): Lecythis zabucajo,san_carlos_de_rio_negro
+Lemna aequinoctialis,DA,0,50,Berry et al. 1999 (p. 780): Lemna aequinoctialis,tucupita
+Spirodela intermedia,DA,0,50,Berry et al. 1999 (p. 780): Spirodela intermedia,tucupita
+Spirodela intermedia,DA,0,50,Berry et al. 1999 (p. 780): Spirodela intermedia,la_florida
+Wolffia brasiliensis,BO,50,300,Berry et al. 1999 (p. 781): Wolffia brasiliensis,tumeremo
+Wolffiella welwitschii,DA,0,600,Berry et al. 1999 (p. 781): Wolffiella welwitschii,tucupita
+Wolffiella welwitschii,BO,0,600,Berry et al. 1999 (p. 781): Wolffiella welwitschii,altiplanicie_de_nuria
+Genlisea filiformis,BO,100,900,Berry et al. 1999 (p. 783): Genlisea filiformis,santa_elena_de_uairen
+Genlisea filiformis,AM,100,900,Berry et al. 1999 (p. 783): Genlisea filiformis,puerto_ayacucho
+Genlisea filiformis,AM,100,900,Berry et al. 1999 (p. 783): Genlisea filiformis,rio_ventuari
+Genlisea glabra,BO,2100,2500,Berry et al. 1999 (p. 783): Genlisea glabra,aprada_tepui
+Genlisea glabra,BO,2100,2500,Berry et al. 1999 (p. 783): Genlisea glabra,macizo_del_chimanta
+Genlisea guianensis,BO,100,1100,Berry et al. 1999 (p. 783): Genlisea guianensis; altitud impresa: (100-)400-1100 m,caicara
+Genlisea guianensis,BO,100,1100,Berry et al. 1999 (p. 783): Genlisea guianensis; altitud impresa: (100-)400-1100 m,gran_sabana
+Genlisea guianensis,AM,100,1100,Berry et al. 1999 (p. 783): Genlisea guianensis; altitud impresa: (100-)400-1100 m,cerro_aracamuni
+Genlisea pygmaea,AM,,,Berry et al. 1999 (p. 783): Genlisea pygmaea,cerro_aracamuni
+Genlisea pygmaea,AM,,,Berry et al. 1999 (p. 783): Genlisea pygmaea,cerro_duida
+Genlisea pygmaea,AM,,,Berry et al. 1999 (p. 783): Genlisea pygmaea,san_juan_de_manapiare
+Genlisea repens,BO,100,2500,Berry et al. 1999 (p. 783): Genlisea repens; altitud impresa: (100-)1900-2500 m,
+Genlisea repens,AM,100,2500,Berry et al. 1999 (p. 783): Genlisea repens; altitud impresa: (100-)1900-2500 m,cerro_aracamuni
+Genlisea repens,AM,100,2500,Berry et al. 1999 (p. 783): Genlisea repens; altitud impresa: (100-)1900-2500 m,cerro_autana
+Genlisea repens,AM,100,2500,Berry et al. 1999 (p. 783): Genlisea repens; altitud impresa: (100-)1900-2500 m,cerro_paru
+Genlisea repens,AM,100,2500,Berry et al. 1999 (p. 783): Genlisea repens; altitud impresa: (100-)1900-2500 m,sierra_de_la_neblina
+Genlisea roraimensis,BO,1300,2800,Berry et al. 1999 (p. 783): Genlisea roraimensis,cerro_jaua
+Genlisea roraimensis,BO,1300,2800,Berry et al. 1999 (p. 783): Genlisea roraimensis,ilu_tepui
+Genlisea roraimensis,BO,1300,2800,Berry et al. 1999 (p. 783): Genlisea roraimensis,kukenan_tepui
+Genlisea roraimensis,BO,1300,2800,Berry et al. 1999 (p. 783): Genlisea roraimensis,roraima_tepui
+Genlisea roraimensis,AM,1300,2800,Berry et al. 1999 (p. 783): Genlisea roraimensis,cerro_autana
+Genlisea roraimensis,AM,1300,2800,Berry et al. 1999 (p. 783): Genlisea roraimensis,cerro_duida
+Genlisea roraimensis,AM,1300,2800,Berry et al. 1999 (p. 783): Genlisea roraimensis,cerro_huachamacari
+Genlisea roraimensis,AM,1300,2800,Berry et al. 1999 (p. 783): Genlisea roraimensis,cerro_marahuaka
+Genlisea roraimensis,AM,1300,2800,Berry et al. 1999 (p. 783): Genlisea roraimensis,cerro_sipapo
+Genlisea roraimensis,AM,1300,2800,Berry et al. 1999 (p. 783): Genlisea roraimensis,sierra_de_la_neblina
+Genlisea sanariapoana,AM,100,600,Berry et al. 1999 (p. 783): Genlisea sanariapoana,gavilan
+Genlisea sanariapoana,AM,100,600,Berry et al. 1999 (p. 783): Genlisea sanariapoana,rio_orinoco_amazonas
+Genlisea sanariapoana,AM,100,600,Berry et al. 1999 (p. 783): Genlisea sanariapoana,rio_samariapo
+Genlisea sanariapoana,AM,100,600,Berry et al. 1999 (p. 783): Genlisea sanariapoana,san_juan_de_manapiare
+Utricularia adpressa,BO,1100,1300,Berry et al. 1999 (p. 789): Utricularia adpressa,gran_sabana
+Utricularia alpina,BO,600,1600,Berry et al. 1999 (p. 789): Utricularia alpina,
+Utricularia alpina,AM,600,1600,Berry et al. 1999 (p. 789): Utricularia alpina,cerro_coro_coro
+Utricularia alpina,AM,600,1600,Berry et al. 1999 (p. 789): Utricularia alpina,cerro_marahuaka
+Utricularia alpina,AM,600,1600,Berry et al. 1999 (p. 789): Utricularia alpina,sierra_parima
+Utricularia amethystina,BO,100,2800,Berry et al. 1999 (p. 789): Utricularia amethystina,
+Utricularia amethystina,AM,100,2800,Berry et al. 1999 (p. 789): Utricularia amethystina,
+Utricularia aureomaculata,BO,600,2400,Berry et al. 1999 (p. 789): Utricularia aureomaculata,amaruay_tepui
+Utricularia aureomaculata,BO,600,2400,Berry et al. 1999 (p. 789): Utricularia aureomaculata,ilu_tepui
+Utricularia aureomaculata,BO,600,2400,Berry et al. 1999 (p. 789): Utricularia aureomaculata,amuri_tepui
+Utricularia aureomaculata,BO,600,2400,Berry et al. 1999 (p. 789): Utricularia aureomaculata,ptari_tepui
+Utricularia benjaminiana,BO,100,1000,Berry et al. 1999 (p. 789): Utricularia benjaminiana,auyan_tepui
+Utricularia benjaminiana,AM,100,1000,Berry et al. 1999 (p. 789): Utricularia benjaminiana,puerto_ayacucho
+Utricularia breviscapa,BO,100,100,Berry et al. 1999 (p. 790): Utricularia breviscapa,rio_parguaza
+Utricularia breviscapa,AM,100,100,Berry et al. 1999 (p. 790): Utricularia breviscapa,puerto_ayacucho
+Utricularia calycifida,BO,300,1200,Berry et al. 1999 (p. 790): Utricularia calycifida,
+Utricularia calycifida,AM,300,1200,Berry et al. 1999 (p. 790): Utricularia calycifida,cerro_sipapo
+Utricularia campbelliana,BO,1500,2600,Berry et al. 1999 (p. 790): Utricularia campbelliana,
+Utricularia campbelliana,AM,1500,2600,Berry et al. 1999 (p. 790): Utricularia campbelliana,
+Utricularia chiribiquetensis,BO,,,Berry et al. 1999 (p. 790): Utricularia chiribiquetensis,cerro_guanay
+Utricularia chiribiquetensis,AM,,,Berry et al. 1999 (p. 790): Utricularia chiribiquetensis,
+Utricularia costata,BO,400,400,Berry et al. 1999 (p. 790): Utricularia costata,macizo_del_chimanta
+Utricularia cucullata,BO,0,10,Berry et al. 1999 (p. 790): Utricularia cucullata,gran_sabana
+Utricularia cucullata,AM,0,10,Berry et al. 1999 (p. 790): Utricularia cucullata,puerto_ayacucho
+Utricularia cucullata,AM,0,10,Berry et al. 1999 (p. 790): Utricularia cucullata,rio_ventuari
+Utricularia cucullata,AM,0,10,Berry et al. 1999 (p. 790): Utricularia cucullata,santa_barbara
+Utricularia erectiflora,BO,100,800,Berry et al. 1999 (p. 790): Utricularia erectiflora,
+Utricularia fimbriata,BO,50,600,Berry et al. 1999 (p. 790): Utricularia fimbriata,cerro_san_borja
+Utricularia fimbriata,AM,50,600,Berry et al. 1999 (p. 790): Utricularia fimbriata,
+Utricularia foliosa,DA,50,100,Berry et al. 1999 (p. 790): Utricularia foliosa,
+Utricularia foliosa,BO,50,100,Berry et al. 1999 (p. 790): Utricularia foliosa,
+Utricularia foliosa,AM,50,100,Berry et al. 1999 (p. 790): Utricularia foliosa,
+Utricularia gibba,DA,50,2100,Berry et al. 1999 (p. 790): Utricularia gibba,cano_guiniquina
+Utricularia gibba,BO,50,2100,Berry et al. 1999 (p. 790): Utricularia gibba,
+Utricularia guyanensis,BO,100,1100,Berry et al. 1999 (p. 791): Utricularia guyanensis,gran_sabana
+Utricularia guyanensis,AM,100,1100,Berry et al. 1999 (p. 791): Utricularia guyanensis,cano_cotua
+Utricularia heterochroma,BO,1200,2500,Berry et al. 1999 (p. 791): Utricularia heterochroma,cerro_guanay
+Utricularia heterochroma,BO,1200,2500,Berry et al. 1999 (p. 791): Utricularia heterochroma,macizo_del_chimanta
+Utricularia heterochroma,BO,1200,2500,Berry et al. 1999 (p. 791): Utricularia heterochroma,ptari_tepui
+Utricularia hispida,BO,100,1800,Berry et al. 1999 (p. 791): Utricularia hispida,
+Utricularia hispida,AM,100,1800,Berry et al. 1999 (p. 791): Utricularia hispida,
+Utricularia humboldtii,BO,100,2500,Berry et al. 1999 (p. 791): Utricularia humboldtii; altitud impresa: (100-)1000-2500 m,
+Utricularia humboldtii,AM,100,2500,Berry et al. 1999 (p. 791): Utricularia humboldtii; altitud impresa: (100-)1000-2500 m,
+Utricularia hydrocarpa,BO,100,300,Berry et al. 1999 (p. 791): Utricularia hydrocarpa,el_manteco
+Utricularia hydrocarpa,AM,100,300,Berry et al. 1999 (p. 791): Utricularia hydrocarpa,samariapo
+Utricularia jamesoniana,BO,100,1600,Berry et al. 1999 (p. 791): Utricularia jamesoniana; altitud impresa: (100–) 500–1600 m,
+Utricularia jamesoniana,AM,100,1600,Berry et al. 1999 (p. 791): Utricularia jamesoniana; altitud impresa: (100–) 500–1600 m,
+Utricularia juncea,BO,300,1900,Berry et al. 1999 (p. 791): Utricularia juncea,gran_sabana
+Utricularia juncea,AM,300,1900,Berry et al. 1999 (p. 791): Utricularia juncea,cerro_duida
+Utricularia lloydii,AM,100,100,Berry et al. 1999 (p. 791): Utricularia lloydii,rio_yatua
+Utricularia longeciliata,BO,100,2000,Berry et al. 1999 (p. 792): Utricularia longeciliata,
+Utricularia longeciliata,AM,100,2000,Berry et al. 1999 (p. 792): Utricularia longeciliata,
+Utricularia mirabilis,AM,1500,1500,Berry et al. 1999 (p. 792): Utricularia mirabilis,cerro_sipapo
+Utricularia myriocista,BO,200,1100,Berry et al. 1999 (p. 792): Utricularia myriocista,gran_sabana
+Utricularia myriocista,AM,200,1100,Berry et al. 1999 (p. 792): Utricularia myriocista,rio_parucito
+Utricularia nana,BO,50,1800,Berry et al. 1999 (p. 792): Utricularia nana,cerro_jaua
+Utricularia nana,AM,50,1800,Berry et al. 1999 (p. 792): Utricularia nana,
+Utricularia nervosa,BO,100,1300,Berry et al. 1999 (p. 792): Utricularia nervosa,el_dorado
+Utricularia nervosa,AM,100,1300,Berry et al. 1999 (p. 792): Utricularia nervosa,rio_orinoco_amazonas
+Utricularia nervosa,AM,100,1300,Berry et al. 1999 (p. 792): Utricularia nervosa,rio_ventuari
+Utricularia olivacea,BO,100,1900,Berry et al. 1999 (p. 792): Utricularia olivacea,canaima
+Utricularia olivacea,BO,100,1900,Berry et al. 1999 (p. 792): Utricularia olivacea,el_pauji
+Utricularia olivacea,AM,100,1900,Berry et al. 1999 (p. 792): Utricularia olivacea,cerro_yapacana
+Utricularia olivacea,AM,100,1900,Berry et al. 1999 (p. 792): Utricularia olivacea,sierra_de_la_neblina
+Utricularia oliveriana,BO,100,1200,Berry et al. 1999 (p. 792): Utricularia oliveriana,gran_sabana
+Utricularia oliveriana,AM,100,1200,Berry et al. 1999 (p. 792): Utricularia oliveriana,rio_siapa
+Utricularia pubescens,BO,100,2600,Berry et al. 1999 (p. 793): Utricularia pubescens,
+Utricularia pubescens,AM,100,2600,Berry et al. 1999 (p. 793): Utricularia pubescens,
+Utricularia pusilla,BO,300,1200,Berry et al. 1999 (p. 793): Utricularia pusilla,ciudad_piar
+Utricularia pusilla,BO,300,1200,Berry et al. 1999 (p. 793): Utricularia pusilla,gran_sabana
+Utricularia pusilla,BO,300,1200,Berry et al. 1999 (p. 793): Utricularia pusilla,altiplanicie_de_nuria
+Utricularia quelchii,BO,1400,2800,Berry et al. 1999 (p. 793): Utricularia quelchii,
+Utricularia quelchii,AM,1400,2800,Berry et al. 1999 (p. 793): Utricularia quelchii,cerro_huachamacari
+Utricularia quelchii,AM,1400,2800,Berry et al. 1999 (p. 793): Utricularia quelchii,cerro_sipapo
+Utricularia quelchii,AM,1400,2800,Berry et al. 1999 (p. 793): Utricularia quelchii,sierra_de_la_neblina
+Utricularia sandwithii,BO,100,1000,Berry et al. 1999 (p. 793): Utricularia sandwithii,auyan_tepui
+Utricularia sandwithii,AM,100,1000,Berry et al. 1999 (p. 793): Utricularia sandwithii,canaripo
+Utricularia sandwithii,AM,100,1000,Berry et al. 1999 (p. 793): Utricularia sandwithii,cerro_yapacana
+Utricularia schultesii,AM,,,Berry et al. 1999 (p. 793): Utricularia schultesii,cerro_aratitiyope
+Utricularia schultesii,AM,,,Berry et al. 1999 (p. 793): Utricularia schultesii,raudal_de_atures
+Utricularia schultesii,AM,,,Berry et al. 1999 (p. 793): Utricularia schultesii,rio_ventuari
+Utricularia simulans,BO,100,1200,Berry et al. 1999 (p. 793): Utricularia simulans,
+Utricularia simulans,AM,100,1200,Berry et al. 1999 (p. 793): Utricularia simulans,raudal_de_atures
+Utricularia simulans,AM,100,1200,Berry et al. 1999 (p. 793): Utricularia simulans,raudal_de_maipures
+Utricularia simulans,AM,100,1200,Berry et al. 1999 (p. 793): Utricularia simulans,rio_ventuari
+Utricularia spruceana,AM,100,200,Berry et al. 1999 (p. 793): Utricularia spruceana,san_fernando_de_atabapo
+Utricularia steyermarkii,BO,1600,1900,Berry et al. 1999 (p. 793): Utricularia steyermarkii,auyan_tepui
+Utricularia steyermarkii,BO,1600,1900,Berry et al. 1999 (p. 793): Utricularia steyermarkii,amuri_tepui
+Utricularia subulata,BO,50,2700,Berry et al. 1999 (p. 793): Utricularia subulata,
+Utricularia subulata,AM,50,2700,Berry et al. 1999 (p. 793): Utricularia subulata,
+Utricularia tenuissima,BO,100,2000,Berry et al. 1999 (p. 793): Utricularia tenuissima,apacara_tepui
+Utricularia tenuissima,BO,100,2000,Berry et al. 1999 (p. 793): Utricularia tenuissima,rio_caruay
+Utricularia tenuissima,AM,100,2000,Berry et al. 1999 (p. 793): Utricularia tenuissima,rio_atabapo
+Utricularia tenuissima,AM,100,2000,Berry et al. 1999 (p. 793): Utricularia tenuissima,san_juan_de_manapiare
+Utricularia tenuissima,AM,100,2000,Berry et al. 1999 (p. 793): Utricularia tenuissima,rio_ocamo
+Utricularia trichophylla,BO,50,1400,Berry et al. 1999 (p. 793): Utricularia trichophylla,gran_sabana
+Utricularia trichophylla,BO,50,1400,Berry et al. 1999 (p. 793): Utricularia trichophylla,caicara
+Utricularia tricolor,AM,1800,1800,Berry et al. 1999 (p. 794): Utricularia tricolor,cerro_huachamacari
+Utricularia triloba,AM,,,Berry et al. 1999 (p. 794): Utricularia triloba,cerro_aracamuni
+Utricularia triloba,AM,,,Berry et al. 1999 (p. 794): Utricularia triloba,cerro_huachamacari
+Utricularia triloba,AM,,,Berry et al. 1999 (p. 794): Utricularia triloba,puerto_ayacucho
+Utricularia triloba,AM,,,Berry et al. 1999 (p. 794): Utricularia triloba,sierra_de_la_neblina
+Utricularia viscosa,BO,50,800,Berry et al. 1999 (p. 794): Utricularia viscosa,rio_parguaza
+Utricularia viscosa,BO,50,800,Berry et al. 1999 (p. 794): Utricularia viscosa,caicara
+Utricularia viscosa,BO,50,800,Berry et al. 1999 (p. 794): Utricularia viscosa,santa_elena_de_uairen
+Utricularia viscosa,AM,50,800,Berry et al. 1999 (p. 794): Utricularia viscosa,cerro_cucurito

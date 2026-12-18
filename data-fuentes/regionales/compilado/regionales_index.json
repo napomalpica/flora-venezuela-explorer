@@ -3089,7 +3089,7 @@
         "BO",
         "DA"
       ],
-      "area_geografica": "Guayana venezolana (Amazonas, Bolívar y Delta Amacuro): de Eriocaulaceae a Hippocrateaceae (pp. 1-615), con la localidad de cada especie",
+      "area_geografica": "Guayana venezolana (Amazonas, Bolívar y Delta Amacuro): de Eriocaulaceae a Lentibulariaceae (volumen completo), con la localidad de cada especie",
       "alt_min": null,
       "alt_max": null,
       "alt_fuente": "sin_altitud",
@@ -3097,14 +3097,14 @@
       "cita_completa": "Berry, P. E., B. K. Holst & K. Yatskievych (eds.). 1999. Flora of the Venezuelan Guayana, Vol. 5: Eriocaulaceae-Lentibulariaceae. Missouri Botanical Garden Press, St. Louis. 833 pp.",
       "url": "",
       "tiene_poligono": true,
-      "n_especies_powo": 881,
-      "n_en_base": 881,
+      "n_especies_powo": 1211,
+      "n_en_base": 1211,
       "n_nuevas_para_portal": 0,
-      "n_aportan_estados": 11,
+      "n_aportan_estados": 16,
       "n_sin_match": 24,
       "n_grafias_unidas": 9,
       "n_filas_cultivadas": 4,
-      "resumen_obra": "Inventario regional correspondiente a Guayana venezolana (Amazonas, Bolívar y Delta Amacuro): de Eriocaulaceae a Hippocrateaceae (pp. 1-615), con la localidad de cada especie.",
+      "resumen_obra": "Inventario regional correspondiente a Guayana venezolana (Amazonas, Bolívar y Delta Amacuro): de Eriocaulaceae a Lentibulariaceae (volumen completo), con la localidad de cada especie.",
       "resumen_origen": "metadatos"
     },
     {
