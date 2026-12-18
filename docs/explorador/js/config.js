@@ -132,6 +132,11 @@ export const REFS = {
     corta: "Rodríguez et al. (2010)",
     completa: "Rodríguez, J. P., F. Rojas-Suárez & D. Giraldo Hernández (eds.). 2010. Libro rojo de los ecosistemas terrestres de Venezuela. Provita, Shell Venezuela y Lenovo (Venezuela), Caracas. 324 pp. ISBN 978-980-6774-05-6.",
   },
+  pittier1926: {
+    nombre: "Manual de las plantas usuales de Venezuela",
+    corta: "Pittier (1926)",
+    completa: "Pittier, H. 1926. Manual de las plantas usuales de Venezuela. Litografía del Comercio, Caracas. 458 pp.",
+  },
   georref: {
     nombre: "Georeferencing Best Practices (GBIF)",
     corta: "Chapman & Wieczorek (2020)",

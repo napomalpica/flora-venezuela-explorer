@@ -191,3 +191,64 @@ Revisiones con material examinado (formato de `protologos_ubicacion.csv`, como e
 Si una obra resulta no tener lista de especies por lugar ni material examinado con estado, no la transcribas: explícalo en el informe.
 
 **Entrega:** un `INFORME.md` general en `lote_02/` con las descargas, los totales de cada obra frente a lo que declara y las dudas. Las mismas reglas de siempre: no se hacen commits, no se ejecuta el pipeline y no se toca nada fuera de `propuestas_antigravity/` (salvo los PDF nuevos de arriba).
+
+
+### 5. `auditoria_2026-12-18`: auditoría profunda antes de publicar (pedida por el autor el 2026-12-18)
+
+Objetivo del autor: **eliminar el máximo posible de errores** y llevar la calidad del portal a otro nivel, incluida la verificación de los ejemplares de herbario en los portales de los propios museos para corregir los datos de GBIF y mejorar las localidades.
+
+**Lee primero** `CLAUDE.md` entero (reglas y decisiones del autor: lo decidido no es un error, salvo que los datos no lo cumplan) y estas reglas. Las auditorías del 2026-12-03 y del 2026-12-12 ya se corrigieron: no repitas sus hallazgos salvo que hayan vuelto.
+
+#### Reglas de esta tarea
+
+- **No corrijas nada.** Cada hallazgo es una propuesta con su prueba; la decide Claude Code con el autor y la aplica en los ficheros de curación. No edites nada fuera de `auditoria_2026-12-18/`, no ejecutes el pipeline (`actualizar_portal.py`, `build_*.py`, `compilar_regionales.py`, `calidad_gbif.py`) y no hagas commits.
+- **Sí puedes ejecutar:** `python scripts/verificar_curacion.py`, `python scripts/flora_hash.py --comprobar`, `node scripts/verificar_analisis_areas.mjs`, el servidor local (`cd docs && python -m http.server 8000`) y tus propios scripts de solo lectura (guárdalos en tu carpeta, para poder repetir cada comprobación).
+- **Consultas en línea autorizadas por el autor (2026-12-18), solo lectura y sin descargar ficheros:**
+  - API pública de GBIF (`https://api.gbif.org/v1/occurrence/<gbifID>`, búsqueda de ocurrencias): como mucho 1 consulta por segundo.
+  - Portales públicos de los herbarios, para ver la ficha y la imagen de la etiqueta de un ejemplar: Tropicos (MO), Smithsonian (US), C. V. Starr Virtual Herbarium (NY), Field Museum (F), Kew (K), MNHN (P), JACQ (W y otros), Naturalis (L, U, WAG), JSTOR Global Plants solo en sus páginas abiertas, y los portales de herbarios venezolanos que sean públicos.
+  - OpenStreetMap Nominatim, a mano y como mucho 1 consulta por segundo, para situar un topónimo.
+  - Nada que pida cuenta, formulario o CAPTCHA, nada de recorrer un portal entero con un programa y ninguna descarga de imágenes: guarda el **enlace** a la ficha o a la imagen.
+- **Cada propuesta lleva su prueba:** enlace a la ficha del museo o a la imagen de la etiqueta, lo que dice la etiqueta (transcrito, tal cual), página de la obra o comando que la reproduce. Lo que no tenga prueba no es una propuesta, es una duda: va al informe como duda.
+- **Fuentes separadas:** un ejemplar de herbario, una cita del Catálogo y una obra regional son evidencias distintas. Nunca propongas fusionarlas ni que una sustituya a otra; se proponen correcciones de **un** registro con **su** prueba.
+- **POWO manda** en nombres y estatus. Una determinación que crees errónea no se cambia: se propone como «posible error de identificación» con la prueba (determinador, imagen, revisión publicada).
+- **Entregas por fases:** al acabar cada fase, deja su carpeta y su `INFORME.md` completos, aunque las siguientes no hayan empezado; así se puede ir integrando. Si no da tiempo a todo, mejor pocas fases bien hechas que todas a medias.
+
+#### Fase A. `A_portal/`: el portal contra sus fuentes
+
+1. **Fichas, dato a dato.** 100 especies de `docs/data/flora.json`, estratificadas: 20 endémicas, 15 amenazadas (Libro Rojo), 15 del nivel de respaldo 3, 10 del nivel 5 (`docs/explorador/data/respaldo.json`), 10 «Por confirmar», 10 cultivadas o introducidas, 10 con nombres comunes de obras (`nombres_comunes.json`) y 10 al azar. Para cada una, comprueba cada dato de la ficha (estatus y su nota, endemismo y su nota, categoría de amenaza, estados y su fuente, altitud y su fuente, obras, lugares, municipios, nombres comunes) contra el fichero de `data-curacion/`, la lista de la obra o la página del PDF citada.
+2. **Obras integradas desde el 2026-12-16, fila a fila contra la imagen de la página:** 15 filas al azar de cada transcripción (FVG vols. 2, 3, 4 y 5; lotes 1 y 2 de Antigravity; Huber 2006; Huber & Rull 2019) y 40 filas de `data-curacion/pittier_1926_nombres.csv` (nombre común, sinónimos, página y si el binomio cruzado es el que imprime la obra). Si el error de una muestra se repite, estima su frecuencia con una segunda muestra.
+3. **Conteos reproducibles.** Recalcula desde los JSON de `docs/` todos los números que afirman `CLAUDE.md` y la página «Fuentes y método» (especies, estatus, niveles de respaldo, especies por estado, obras, citas especie-lugar). Cada diferencia, con el comando y el resultado.
+4. **Trazabilidad.** En el explorador, analiza cinco zonas (un estado entero, un área protegida, una cuenca, una franja de altitud y un municipio) y comprueba que lo potencial nunca cuenta como presencia, que «Sin desglose», dudosos (`?`) y cultivadas van aparte y que las barras cuadran con la lista y con la descarga CSV.
+5. **Citas.** Todas las de `data-curacion/citas_obras.csv` y `citas_protologos.csv` contra el estilo de `scripts/citas.py` y contra la cabecera de su PDF (autores, año, revista, volumen, páginas, DOI); 30 DOI comprobados a mano.
+6. **Qué se publica.** Todo `docs/` es público: busca rutas o nombres de PDF, texto copiado de las obras más allá de citas breves, correos, rutas locales (`C:\`), claves y ficheros grandes sin uso.
+7. **La web.** Consola sin errores, enlaces, fichas que no cargan, textos en inglés sin marcar, móvil, modo oscuro y tiempos de carga del catálogo y del mapa.
+
+Entrega: `A_portal/hallazgos.csv` con `id,area,gravedad,archivo_o_url,linea_o_pagina,que_dice_el_portal,que_dice_la_fuente,como_se_comprobo,propuesta` (`gravedad`: `alta` = dato falso publicado, conteo erróneo o algo que no debe publicarse; `media` = dato incompleto o mal citado; `baja` = estilo o texto).
+
+#### Fase B. `B_herbarios_conflictos/`: ejemplares de GBIF dudosos, contra el museo
+
+Usa los ficheros de auditoría que ya genera el portal (son de solo lectura para ti):
+
+1. **Los 380 grupos «pendiente» de `data-curacion/conflictos_estado_gbif.csv`** (columna `decision_aplicada`; 938 registros; MO 138, US 47, FTG 30, NY 26, IVIC 13…). Cada grupo es una coordenada de una institución con un estado declarado que no es el de la coordenada. Para cada grupo, abre la ficha de 1 a 3 de sus `gbif_ids` en GBIF y en el portal del museo y mira la etiqueta: ¿la localidad está en el estado declarado o en el de la coordenada? ¿Es un error de tecleo, una coordenada del centro de un municipio, una localidad fronteriza? Propón `coordenada`, `estado_declarado` o `excluir`, con la prueba.
+2. **Los 178 puntos de `data-curacion/altitud_fuera_de_nicho_gbif.csv`:** ¿la etiqueta confirma la localidad y la altitud (entonces `mantener`), o el ejemplar está mal situado o mal identificado?
+3. **Una muestra de 60 grupos ya decididos automáticamente** (30 `estado_declarado`, 20 `coordenada`, 10 `excluir`), para medir cuántas veces acierta la regla automática. Si falla más de 1 de cada 10, dilo en el informe con los casos.
+
+Entrega: `B_herbarios_conflictos/propuestas_conflictos.csv` con `lat,lon,institucion,estado_declarado` (la clave del grupo, tal cual), `gbif_ids_revisados,etiqueta_transcrita,url_museo,url_imagen,propuesta,confianza,motivo`; y `propuestas_nicho.csv` con `especie,lat,lon` (clave tal cual), `gbif_ids_revisados,etiqueta_transcrita,url_museo,propuesta,motivo`. `confianza`: `alta` (la etiqueta lo dice sin duda) o `media`.
+
+#### Fase C. `C_herbarios_identificaciones/`: especies que solo sostiene el herbario
+
+Las especies del **nivel de respaldo 3** (`respaldo.json`, unas 1.036) están en Venezuela solo por ejemplares que ninguna otra fuente corrobora; muchas pueden ser identificaciones antiguas o erróneas. Empieza por las «Por confirmar» y las que tienen 1 o 2 ejemplares. Para cada una, en GBIF y en el museo: quién la determinó y cuándo, si hay una redeterminación posterior (anotaciones en la imagen), si es un tipo, si el ejemplar es un duplicado de otro herbario con otra determinación, y si una revisión publicada del género la cita o la excluye de Venezuela.
+
+Entrega: `C_herbarios_identificaciones/propuestas.csv` con `especie,powo_id,gbif_id,institucion,catalogo,determinador,fecha_det,redeterminaciones,url_museo,url_imagen,hallazgo,propuesta,prueba`. `hallazgo`: `confirmada` (determinada por un especialista del grupo o citada en una revisión), `redeterminada` (la imagen o el museo dan otro nombre: escríbelo), `duplicado_discrepante`, `sin_datos`. Si encuentras una revisión publicada que la cita con estado, apúntala con su cita y página: sería una fila nueva de `protologos_ubicacion.csv`.
+
+#### Fase D. `D_localidades/`: mejorar las localidades
+
+1. **Duplicados entre herbarios.** Un mismo colector y número suele estar en varios herbarios. Busca en GBIF los ejemplares de Venezuela con colector y número iguales (`recordedBy` + `recordNumber`) y localidad compatible donde uno tiene coordenada válida y otro no, o donde sus coordenadas o estados no coinciden. Propón la coordenada del duplicado (con ambos `gbifID`) o señala la discrepancia.
+2. **Itinerarios imposibles.** Un colector no puede estar el mismo día en dos sitios a más de 150 km (salvo en avión, que debe decirlo la etiqueta). Busca, por colector y fecha, los ejemplares cuyas coordenadas se separan más de 150 km: casi siempre uno está mal situado. Propón cuál, con la prueba.
+3. **Georreferenciación de ejemplares sin coordenada**, empezando por las especies con menos puntos en el mapa (endémicas, amenazadas y del nivel 3). Solo cuando la etiqueta dé una localidad que se pueda situar sin ambigüedad. Método del punto-radio (Chapman & Wieczorek 2020, *Georeferencing Best Practices*): coordenada del centro de la localidad, radio que cubre la incertidumbre (extensión del lugar, distancia y dirección «a 5 km al N de…», precisión del mapa). Fuentes del topónimo, por este orden: los lugares que ya usa el portal (`data-curacion/lugares_obras.csv`, `lugares_mapa.csv`), ejemplares de GBIF con coordenada fiable que nombran esa localidad, el mapa del libro y Nominatim. Nunca sitúes una localidad que pueda estar en dos sitios.
+
+Entrega: `D_localidades/duplicados.csv` (`gbif_id_sin_coord,gbif_id_con_coord,colector,numero,lat,lon,incertidumbre_m,prueba`), `itinerarios.csv` (`colector,fecha,gbif_ids,distancia_km,cual_esta_mal,prueba`) y `georreferencias.csv` (`gbif_id,institucion,catalogo,especie,localidad_etiqueta,estado_etiqueta,lat,lon,incertidumbre_m,metodo,fuente_toponimo,url_fuente,nota`). Ojo: el portal hoy no usa coordenadas añadidas por el proyecto. Integrarlas sería una evidencia nueva, «georreferenciada por el proyecto», siempre aparte de las coordenadas del museo, y lo decide el autor con Claude Code. Por eso esta parte va al final.
+
+#### Informe general
+
+`auditoria_2026-12-18/INFORME.md`: qué se revisó en cada fase y con qué muestra, el resultado en números (p. ej. «de 380 grupos pendientes, 210 con propuesta de confianza alta»), la tasa de error encontrada en cada tipo de dato, lo que no se pudo revisar y por qué, y las dudas que necesitan al autor.

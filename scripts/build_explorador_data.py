@@ -1265,31 +1265,63 @@ NOMBRES_COMUNES = {
         "alcance": "nombres usados en la ecorregión de los Llanos o, en su defecto, los que cita la "
                    "Flora of the Venezuelan Guayana (p. 189)",
     },
+    # Pittier (1926): lista propia con el cruce WCVP de cada binomio (scripts/extraer_nombres_pittier.py)
+    "pittier_1926": {
+        "archivo": CUR / "pittier_1926_nombres.csv",
+        "con_powo": True,
+        "cita": "Pittier 1926",
+        "obra": "Manual de las plantas usuales de Venezuela",
+        "alcance": "nombre de la entrada, sus sinónimos vulgares («Sin.:», con la región entre paréntesis) "
+                   "y los nombres que remiten a ella («Véase»)",
+    },
 }
 
 
+def _filas_con_powo(cfg):
+    """Filas ya cruzadas con la WCVP: (pagina, taxon, nombres, {powo_id})."""
+    for r in _leer_csv(cfg["archivo"]):
+        if not r.get("powo_id") or r.get("decision") == "rechazar":
+            continue
+        if r.get("metodo") == "grafia" and r.get("decision") != "aceptar":
+            continue
+        vern, vistos = [], set()
+        for campo in ("nombre_comun", "sinonimos", "remisiones"):
+            for x in (r.get(campo) or "").split(";"):
+                x = x.strip()
+                if x and x.lower() not in vistos:
+                    vistos.add(x.lower())
+                    vern.append(x)
+        taxon = (r.get("nombre_cruzado") or r["binomio"]).strip()
+        taxon = taxon[:1].upper() + taxon[1:]
+        yield int(r["pagina"]), taxon, vern, {r["powo_id"]}
+
+
 def build_nombres_comunes(flora):
-    log("5c) Nombres comunes de las obras (Flora de los Llanos)...")
+    log("5c) Nombres comunes de las obras (Flora de los Llanos, Pittier 1926)...")
     pid_to_id = {s[19]: s[0] for s in flora["species"]}
     out, meta = defaultdict(list), {}
     for oid, cfg in NOMBRES_COMUNES.items():
-        comp = load_json(ROOT / "data-fuentes" / "regionales" / "compilado" / f"{oid}.json")
-        por_nombre = {}
-        for sp in comp["species"]:
-            for n in sp.get("origNames") or []:
-                por_nombre.setdefault(n, set()).add(sp["powoId"])
+        if cfg.get("con_powo"):
+            filas = _filas_con_powo(cfg)
+        else:
+            comp = load_json(ROOT / "data-fuentes" / "regionales" / "compilado" / f"{oid}.json")
+            por_nombre = {}
+            for sp in comp["species"]:
+                for n in sp.get("origNames") or []:
+                    por_nombre.setdefault(n, set()).add(sp["powoId"])
+            filas = ((int(r["pagina"]), r["taxon"],
+                      [x.strip() for x in (r.get("nombres_comunes") or "").split(";") if x.strip()],
+                      por_nombre.get(r["taxon"], set())) for r in _leer_csv(cfg["archivo"]))
         n_tax = n_sin = 0
-        for r in _leer_csv(cfg["archivo"]):
-            vern = [x.strip() for x in (r.get("nombres_comunes") or "").split(";") if x.strip()]
+        for pagina, taxon, vern, pids in filas:
             if not vern:
                 continue
             n_tax += 1
-            pids = por_nombre.get(r["taxon"], set())
             ids = {pid_to_id[p] for p in pids if p in pid_to_id}
             if len(ids) != 1:      # sin especie en flora.json (híbrido artificial, sin cruce) o ambigua
                 n_sin += 1
                 continue
-            out[str(next(iter(ids)))].append([oid, int(r["pagina"]), r["taxon"], vern])
+            out[str(next(iter(ids)))].append([oid, pagina, taxon, vern])
         meta[oid] = {k: cfg[k] for k in ("cita", "obra", "alcance")}
         log(f"   {oid}: {n_tax} taxones con nombres comunes; {n_tax - n_sin} unidos a una especie, {n_sin} sin especie")
     dump_json({"meta": {"fuentes": meta, "campos": ["obra", "pagina", "taxon_impreso", "nombres"]},

@@ -43,3 +43,6 @@ rancho_grande_seres_1993,punto,10.35000 -67.68333,10°21'N - 67°41'W,p. 28 (PDF
 cayo_tortuguillo_mendoza_2014,punto,10.91667 -65.33333,10°55' de latitud norte y 65°20' de longitud oeste,p. 15 (PDF p. 23),"Coordenada de la isla La Tortuga; la obra no da la del cayo, que está junto a su costa norte."
 el_caimital_barinas_rangel_2021,punto,8.70858 -70.06903,"Figura 1: cuadrícula UTM (datum REGVEN, huso 19 N) del Sector A del Bosque Universitario El Caimital (381600-383400 E, 961200-963900 N)",p. 56 (PDF p. 2),"Centro aproximado del Sector A (382400 E, 962800 N, UTM 19 N → WGS 84 con pyproj)."
 el_polaco_bolivar_diaz_2023,punto,4.52639 -61.40778,"«4°31’35’’N y 61°24’28’’O»",p. 93 (PDF p. 3),"Comunidad minera El Polaco, a orillas del río Surucún, municipio Gran Sabana."
+isla_la_tortuga_veliz_2021,punto,10.94167 -65.31667,10º53'-10º60' N y 65º12'-65º26' O,p. 262,Centro del recuadro impreso (el 10º60' de la obra es 11º00'). Isla fuera de la capa de estados.
+hato_el_frio_rial_2006,rectangulo,7.58333 7.91667; -69.0 -68.83333,07º35'-07º55' N - 68º50'-69°00' W,pp. 403-404,"Hato El Frío, Apure."
+caparo_patios_rolas_lozada_2006,punto,7.41667 -70.83333,70º50'O y 07º25'N,p. 830,Estación Experimental Caparo (coordenada que la obra toma de Jurgenson 1994).

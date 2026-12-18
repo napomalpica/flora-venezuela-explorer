@@ -1,0 +1,844 @@
+nombre_original,estados,alt_min,alt_max,notas,lugares
+Dicranopteris flexuosa (Schrad.) Underw.,NE,700,700,"Johnston 1909, catálogos de Margarita y Coche (p. 177): Dicranopteris flexuosa (Schrad.) Underw.; cita: San Juan Mt., alt. 700 m., July 16, Johnston, no. 180",san_juan_mt
+Cyathea tenera (J. Sm.) Hook. ex Moore,NE,450,450,"Johnston 1909, catálogos de Margarita y Coche (p. 177): Cyathea tenera (J. Sm.) Hook. ex Moore; cita: Rio Asuncion, alt. 450 m., Johnston, no. 143, July 29",rio_asuncion
+Hemitelia grandifolia (Willd.) Spreng.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 177): Hemitelia grandifolia (Willd.) Spreng.; cita: El Valle, Miller & Johnston, no. 164, in part, Aug. 16",el_valle
+Hemitelia grandifolia (Willd.) Spreng.,NE,500,500,"Johnston 1909, catálogos de Margarita y Coche (p. 177): Hemitelia grandifolia (Willd.) Spreng.; cita: San Juan Mt., alt. 500 m., Johnston, no. 191, July 16",san_juan_mt
+Elaphoglossum tovarense (Mett.) Moore,NE,450,450,"Johnston 1909, catálogos de Margarita y Coche (p. 178): Elaphoglossum tovarense (Mett.) Moore; cita: Juan Griego trail, alt. 450 m., Johnston, no. 146",juan_griego_trail
+Monogramma linearifolia Desv.,NE,600,600,"Johnston 1909, catálogos de Margarita y Coche (p. 178): Monogramma linearifolia Desv.; cita: San Juan Mt., alt. 600 m., Johnston, no. 186, July 2",san_juan_mt
+Campyloneurum phyllitidis (L.) Presl,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 178): Campyloneurum phyllitidis (L.) Presl; cita: El Valle, Miller & Johnston, no. 165, July 30",el_valle
+Campyloneurum phyllitidis (L.) Presl,NE,400,400,"Johnston 1909, catálogos de Margarita y Coche (p. 178): Campyloneurum phyllitidis (L.) Presl; cita: San Juan Mt., alt. 400 m., Johnston, no. 151, July 27",san_juan_mt
+Goniophlebium chnoodes (Spreng.) Fee,NE,600,600,"Johnston 1909, catálogos de Margarita y Coche (p. 178): Goniophlebium chnoodes (Spreng.) Fee; cita: San Juan Mt., alt. 600 m., Johnston, no. 193, July 2",san_juan_mt
+Goniophlebium loriceum (L.) J. Sm. ex Hook.,NE,500,500,"Johnston 1909, catálogos de Margarita y Coche (p. 178): Goniophlebium loriceum (L.) J. Sm. ex Hook.; cita: Rio Asuncion, alt. 500 m., Johnston, no. 169, Aug. 12-15",rio_asuncion
+Goniophlebium piloselloides (L.) J. Sm. ex Hook.,NE,500,500,"Johnston 1909, catálogos de Margarita y Coche (p. 178): Goniophlebium piloselloides (L.) J. Sm. ex Hook.; cita: Juan Griego trail, alt. 500 m., Johnston, no. 150, July 31",juan_griego_trail
+Goniophlebium neriifolium (Schkuhr) Hook.,NE,700,700,"Johnston 1909, catálogos de Margarita y Coche (p. 179): Goniophlebium neriifolium (Schkuhr) Hook.; cita: San Juan Mt., alt. 700 m., Johnston, no. 176, Aug. 28",san_juan_mt
+Goniophlebium vacciniifolium (Langsd. & Fisch.) J. Sm. ex Hook.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 179): Goniophlebium vacciniifolium (Langsd. & Fisch.) J. Sm. ex Hook.; cita: El Valle, Miller <i- Johnston, no. 159, July 31",el_valle
+Phlebodium aureum (L.) J. Sm.,NE,500,500,"Johnston 1909, catálogos de Margarita y Coche (p. 179): Phlebodium aureum (L.) J. Sm.; cita: Rio Asuncion, alt. 500 m., Johnston, no. 170, Aug. 12-15",rio_asuncion
+Phymatodes nematorhizon (D. C. Eaton) Underw. ex Maxon,NE,500,500,"Johnston 1909, catálogos de Margarita y Coche (p. 179): Phymatodes nematorhizon (D. C. Eaton) Underw. ex Maxon; cita: Juan Griego trail, alt. 500 m., Johnston, no. 147, Aug. 12-15",juan_griego_trail
+Phymatodes prominula Maxon,NE,500,500,"Johnston 1909, catálogos de Margarita y Coche (p. 179): Phymatodes prominula Maxon; cita: San Juan Mt., alt. 500 m., Johnston, no. 155 (t}""pe)",san_juan_mt
+Polypodium jubaeforme Kaulf.,NE,600,600,"Johnston 1909, catálogos de Margarita y Coche (p. 179): Polypodium jubaeforme Kaulf.; cita: San Juan Mt., alt. 600 m., Johnston, no. 164, July 2. The",san_juan_mt
+Polypodium pectinatum L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 179): Polypodium pectinatum L.; cita: El Valle, Miller & Johnston, no. 163",el_valle
+Polypodium pectinatum L.,NE,450,450,"Johnston 1909, catálogos de Margarita y Coche (p. 179): Polypodium pectinatum L.; cita: Juan Griego trail, alt. 450 m., Johnston, no. 167, July 19",juan_griego_trail
+Polypodium polypodioides (L.) A. S. Hitchcock,NE,450,450,"Johnston 1909, catálogos de Margarita y Coche (p. 180): Polypodium polypodioides (L.) A. S. Hitchcock; cita: San Juan Mt., alt. 450 m., Johnston, no. 157, July 6. Southern and central United States to Argentina",san_juan_mt
+Xiphopteris serrulata (Sw.) Kaulf.,NE,450,450,"Johnston 1909, catálogos de Margarita y Coche (p. 180): Xiphopteris serrulata (Sw.) Kaulf.; cita: Juan Griego trail, alt. 450 m., Johnston, no. 144, Aug. 12-15",juan_griego_trail
+Adiantopsis radiata (L.) Fee,NE,400,400,"Johnston 1909, catálogos de Margarita y Coche (p. 180): Adiantopsis radiata (L.) Fee; cita: San Juan Mt., alt. 400 m., Johnston, no. 184, July 6. Not uncommon in the American tropics",san_juan_mt
+Adiantum tetraphyllum H. & B. ex Willd.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 180): Adiantum tetraphyllum H. & B. ex Willd.; cita: El Valle, Miller & Johnston, no. 166, July 25",el_valle
+Adiantum tetraphyllum H. & B. ex Willd.,NE,300,300,"Johnston 1909, catálogos de Margarita y Coche (p. 180): Adiantum tetraphyllum H. & B. ex Willd.; cita: Juan Griego trail, alt. 300 m., Johnston, no. 162",juan_griego_trail
+Ceropteris calomelaena (L.) Link,NE,550,550,"Johnston 1909, catálogos de Margarita y Coche (p. 180): Ceropteris calomelaena (L.) Link; cita: San Juan Mt., alt. 550 m., Johnston, no. 182, July 19",san_juan_mt
+Ceropteris tartarea (Cav.) Link,NE,795,795,"Johnston 1909, catálogos de Margarita y Coche (p. 180): Ceropteris tartarea (Cav.) Link; cita: San Juan Mt., alt. 795 m., Johnston, no. 181, Aug. 28",san_juan_mt
+Pteridium caudatum (L.) Maxon,NE,790,790,"Johnston 1909, catálogos de Margarita y Coche (p. 181): Pteridium caudatum (L.) Maxon; cita: San Juan Mt., alt. 790 m., Johnston, no. 177, Aug. 28. Tropics",san_juan_mt
+Asplenium abscissum Willd.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 181): Asplenium abscissum Willd.; cita: Juan Griego trail, alt. 450 ra., Johnston, no. 154, July 29",juan_griego_trail
+Asplenium cirrhatum Rich. ex Willd.,NE,450,450,"Johnston 1909, catálogos de Margarita y Coche (p. 181): Asplenium cirrhatum Rich. ex Willd.; cita: Juan Griego trail, alt. 450 m., Johnston, no. 142, July 31",juan_griego_trail
+Asplenium cristatum Lam.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 181): Asplenium cristatum Lam.; cita: El Valle, Miller & Johnston, no. 162, Aug. 2",el_valle
+Asplenium cristatum Lam.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 181): Asplenium cristatum Lam.; cita: Juan Griego trail, alt. 450 ra., Johnston, no. 161, July 22. American tropics",juan_griego_trail
+Asplenium cuneatum Lam.,NE,450,450,"Johnston 1909, catálogos de Margarita y Coche (p. 181): Asplenium cuneatum Lam.; cita: Juan Griego trail, alt. 450 m., Johnston, no. 172, July 31",juan_griego_trail
+Asplenium salicifolium L.,NE,450,450,"Johnston 1909, catálogos de Margarita y Coche (p. 181): Asplenium salicifolium L.; cita: Juan Griego trail, alt. 450 m., Johnston, no. 168, July 31",juan_griego_trail
+Asplenium serratum L.,NE,400,400,"Johnston 1909, catálogos de Margarita y Coche (p. 181): Asplenium serratum L.; cita: San Juan Mt., alt. 400 m., Johnston, no. 141, July 6. American tropics. Common",san_juan_mt
+Blechnum occidentale L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 181): Blechnum occidentale L.; cita: Urb., Symb. Ant., vol. 4, p. 39 (1903), where reported from Margarita Island. El Valle, Miller & Johnston, no. 155, Aug. 2",el_valle
+Blechnum occidentale L.,NE,400,400,"Johnston 1909, catálogos de Margarita y Coche (p. 181): Blechnum occidentale L.; cita: San Juan Mt., alt. 400 m., Johnston, no. 160, July 16. American tropics",san_juan_mt
+Diplazium arboreum (Willd.) Presl,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 182): Diplazium arboreum (Willd.) Presl; cita: Juan Griego trail, alt. 450 ra., Johnston, no. 158, July 29",juan_griego_trail
+Diplazium crenulatum Liebm.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 182): Diplazium crenulatum Liebm.; cita: El Valle, Miller & Johnston, no. 161, Aug. 16",el_valle
+Diplazium crenulatum Liebm.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 182): Diplazium crenulatum Liebm.; cita: Juan Griego trail, alt.. 450 m., Johnston, no. 153, July 29",juan_griego_trail
+Diplazium grandifolium Sw.,NE,450,450,"Johnston 1909, catálogos de Margarita y Coche (p. 182): Diplazium grandifolium Sw.; cita: Juan Griego trail, alt. 450 m., Johnston, no. 159, July 29",juan_griego_trail
+Dryopteris ampla (H. & B.) Ktze.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 182): Dryopteris ampla (H. & B.) Ktze.; cita: (1891). Polypodium amplum H. & B. ex Willd., Sp. pi., vol. 5, p. 207 (1810). El Valle, Miller & Johnston, no. 169, Aug. 2",el_valle
+Dryopteris ampla (H. & B.) Ktze.,NE,450,450,"Johnston 1909, catálogos de Margarita y Coche (p. 182): Dryopteris ampla (H. & B.) Ktze.; cita: Juan Griego trail, alt. 450 m., Johnston, no. 187 in part, July 29",juan_griego_trail
+Dryopteris johnstoni Maxon,NE,450,450,"Johnston 1909, catálogos de Margarita y Coche (p. 182): Dryopteris johnstoni Maxon; cita: Juan Griego trail, alt. 450 m., Johnston, no. 192, July 22 (tj^De)",juan_griego_trail
+Dryopteris megalodus (Schkuhr) Urb.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 182): Dryopteris megalodus (Schkuhr) Urb.; cita: El Valle, Miller & Johnston, no. 164 in part",el_valle
+Dryopteris parasitica (L.) Ktze.,NE,450,450,"Johnston 1909, catálogos de Margarita y Coche (p. 182): Dryopteris parasitica (L.) Ktze.; cita: Juan Griego trail, alt. 450 m., Johnston, no. 194, July 19. Tropical and subtropical regions of both hemispheres. Rare in the southern United States",juan_griego_trail
+Dryopteris pubescens (L.) Ktze.,NE,450,450,"Johnston 1909, catálogos de Margarita y Coche (p. 183): Dryopteris pubescens (L.) Ktze.; cita: (1891). Polypodium pubescens L., Syst. nat., ed. 10, vol. 2, p. 1327 (1759). Juan Griego trail, alt. 450 m., Johnston, no. 195, Aug. 12-15. The specimens are...",juan_griego_trail
+Dryopteris mercurii (A. Br.) Hieron.,NE,450,450,"Johnston 1909, catálogos de Margarita y Coche (p. 183): Dryopteris mercurii (A. Br.) Hieron.; cita: Juan Griego trail, alt. 450 m., Johnston, no. 190, July 29. Determined by Christensen, who attributes the species also to ^Mexico, Costa Rica, Colombia, and ...",juan_griego_trail
+Dryopteris tetragona (Sw.) Urb.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 183): Dryopteris tetragona (Sw.) Urb.; entre corchetes en la obra (cita de Urban basada en material de Margarita); cita: Stated by Urb., I. c, to grow on Margarita Island, a report based upon material collected by Miller & Johnston in 1901.]",
+Dryopteris villosa (L.) Ktze.,NE,450,450,"Johnston 1909, catálogos de Margarita y Coche (p. 183): Dryopteris villosa (L.) Ktze.; cita: (1891). Polypodium villosum L., Sp. pL, vol. 2, p. 1093 (1753). Nephrodium villosum Presl, Rel. Haenk., vol. 1, p. 38 (1825). Juan Griego trail, alt. 450 m.,...",juan_griego_trail
+Meniscium reticulatum (L.) Sw.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 183): Meniscium reticulatum (L.) Sw.; cita: El Valle, Miller & Johnston, no. 156, Aug. 16",el_valle
+Meniscium reticulatum (L.) Sw.,NE,450,450,"Johnston 1909, catálogos de Margarita y Coche (p. 183): Meniscium reticulatum (L.) Sw.; cita: Juan Griego trail, alt. 450 m., Johnston, no. 166, July 22",juan_griego_trail
+Olfersia cervina (L.) Kunze,NE,450,450,"Johnston 1909, catálogos de Margarita y Coche (p. 183): Olfersia cervina (L.) Kunze; cita: Juan Griego trail, alt. 450 m., Johnston, no. 152, July 31",juan_griego_trail
+Tectaria heracleifolia (Willd.) Underw.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 183): Tectaria heracleifolia (Willd.) Underw.; cita: El Valle, Miller & Johnston, no. 168, Aug. 2. Reported by Urb. (S^Tnb. Ant., vol. 4, p. 23), under the name of Aspidium trifoliatum, as occurring ujjon Marga...",el_valle
+Tectaria plantaginea (Jacq.) Maxon,NE,500,500,"Johnston 1909, catálogos de Margarita y Coche (p. 184): Tectaria plantaginea (Jacq.) Maxon; cita: Juan Griego trail, alt. 500 m., Johnston, no. 148, July 31",juan_griego_trail
+Tectaria purdiaei (Jenman) Maxon,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 184): Tectaria purdiaei (Jenman) Maxon; cita: El Valle, Miller & Johnston,' wo. 158, Aug. 10",el_valle
+Tectaria purdiaei (Jenman) Maxon,NE,450,450,"Johnston 1909, catálogos de Margarita y Coche (p. 184): Tectaria purdiaei (Jenman) Maxon; cita: Juan Griego trail, alt. 450 m., Johnston, no. 173, July 31",juan_griego_trail
+Oleandra nodosa (Willd.) Presl,NE,300,300,"Johnston 1909, catálogos de Margarita y Coche (p. 184): Oleandra nodosa (Willd.) Presl; cita: Juan Griego trail, alt. 300 m., Johnston, no. 189, July 29. American tropics. Ascribed also to Africa",juan_griego_trail
+Dennstaedtia ordinata (Kaulf.) Moore,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 184): Dennstaedtia ordinata (Kaulf.) Moore; cita: El Valle, Miller & Johnston, no. 160, Aug. 16",el_valle
+Dennstaedtia ordinata (Kaulf.) Moore,NE,450,450,"Johnston 1909, catálogos de Margarita y Coche (p. 184): Dennstaedtia ordinata (Kaulf.) Moore; cita: Juan Griego trail, alt. 450 m., Johnston, no. 185, July 29",juan_griego_trail
+Nephrolepis exaltata (L.) Schott,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 184): Nephrolepis exaltata (L.) Schott; entre corchetes en la obra (cita de Urban basada en material de Margarita); cita: Referred by Urban, Symb. Ant., vol. 4, p. 27, to Margarita.]",
+Nephrolepis pectinata (Willd.) Schott,NE,790,790,"Johnston 1909, catálogos de Margarita y Coche (p. 184): Nephrolepis pectinata (Willd.) Schott; cita: San Juan Mt., alt. 790 m., Johnston, no. 149, July 16. Tropics",san_juan_mt
+Nephrolepis rivularis (Vahl) Mett. ex Krug,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 185): Nephrolepis rivularis (Vahl) Mett. ex Krug; cita: El Valle, Miller & Johnston, no. 167, Aug. 2",el_valle
+Nephrolepis rivularis (Vahl) Mett. ex Krug,NE,450,450,"Johnston 1909, catálogos de Margarita y Coche (p. 185): Nephrolepis rivularis (Vahl) Mett. ex Krug; cita: Juan Griego trail, alt. 450 m., Johnston, no. 163, July 22",juan_griego_trail
+Hymenophyllum polyanthos Sw.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 185): Hymenophyllum polyanthos Sw.; cita: (1801). Trichomanes polyanthos Sw., Prod. veg. Ind. Occ, p. 137 (1788). El Valle, Miller & Johnston, no. 157, July 31",el_valle
+Hymenophyllum polyanthos Sw.,NE,500,500,"Johnston 1909, catálogos de Margarita y Coche (p. 185): Hymenophyllum polyanthos Sw.; cita: Juan Griego trail, alt. 500 m., Johnston, no. 165, July 2",juan_griego_trail
+Hymenophyllum ciliatum Sw.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 185): Hymenophyllum ciliatum Sw.; cita: This species is reported by Urban (S}inb. Ant., vol. 4, p. 9) as occurring on Margarita, this being his determination of Miller & Johnston's material of 1901...",
+Hymenophyllum kohautianum Presl,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 185): Hymenophyllum kohautianum Presl; cita: and p. 56 (1843). Referred by Urban to Margarita",
+Trichomanes alatum Sw.,NE,450,450,"Johnston 1909, catálogos de Margarita y Coche (p. 185): Trichomanes alatum Sw.; cita: Ric Asuncion, alt. 450 m., Johnston, no. 145, July 29",asuncion
+Trichomanes crispum L.,NE,600,600,"Johnston 1909, catálogos de Margarita y Coche (p. 185): Trichomanes crispum L.; cita: San Juan Mt., alt. 600 m., Johnston, no. 171, July 2",san_juan_mt
+Trichomanes membranaceum L.,NE,450,450,"Johnston 1909, catálogos de Margarita y Coche (p. 185): Trichomanes membranaceum L.; cita: Juan Griego trail, alt. 450 m., Johnston, no. 15, Aug. 12-15",juan_griego_trail
+Trichomanes polypodioides L.,NE,450,450,"Johnston 1909, catálogos de Margarita y Coche (p. 185): Trichomanes polypodioides L.; cita: Rio Asuncion, alt. 450 m., Johnston, no. 175, Aug. 12-15",rio_asuncion
+Lycopodium funiforme Bory,NE,600,600,"Johnston 1909, catálogos de Margarita y Coche (p. 186): Lycopodium funiforme Bory; cita: San Juan Mt., alt. 600 m., July 2, Johnston, no. 179",san_juan_mt
+Lycopodium taxifolium Sw.,NE,600,600,"Johnston 1909, catálogos de Margarita y Coche (p. 186): Lycopodium taxifolium Sw.; cita: San Juan Mt., alt. 600 m., Johnston, no. 156, July 2",san_juan_mt
+Thalassia testudinum Kon.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 186): Thalassia testudinum Kon.; cita: Juan Griego, Ernst. Jamaica and Caribbean Is",juan_griego
+Anthephora hermaphrodita (L.) Ktze.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 186): Anthephora hermaphrodita (L.) Ktze.; cita: El Valle, Miller & Johnston, no. 173, July 18",el_valle
+Cenchrus echinatus L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 186): Cenchrus echinatus L.; cita: Santa Ana, Ernst",santa_ana
+Cenchrus viridis Spreng.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 186): Cenchrus viridis Spreng.; cita: El Valle, Miller & Johnston, no. 186 and 179",el_valle
+Dactyloctenium aegyptium (L.) Richter,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 187): Dactyloctenium aegyptium (L.) Richter; cita: El Valle, Miller & Johnston, no. 174, July 8",el_valle
+Eragrostis ciliaris (L.) Link,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 187): Eragrostis ciliaris (L.) Link; cita: El Valle, Miller & Johnston, no. 175, Aug. 15",el_valle
+Gynerium sagittatum (Aubl.) Beauv.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 187): Gynerium sagittatum (Aubl.) Beauv.; cita: El Valle, Miller & Johnston, no. 193, July 30",el_valle
+Ichnanthus pallens (Sw.) Munro ex Benth.,NE,600,600,"Johnston 1909, catálogos de Margarita y Coche (p. 187): Ichnanthus pallens (Sw.) Munro ex Benth.; cita: San Juan Mt., alt. 600 m., Johnston, no. 208, July 16",san_juan_mt
+Leptochloa filiformis (Lam.) Beauv.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 187): Leptochloa filiformis (Lam.) Beauv.; cita: El Valle, Miller & Johnston, no. 16, July 30",el_valle
+Leptochloa virgata (L.) Beauv.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 188): Leptochloa virgata (L.) Beauv.; cita: El Valle, Miller & Johnston, no. 197, July 26",el_valle
+Olyra latifolia L.,NE,450,450,"Johnston 1909, catálogos de Margarita y Coche (p. 188): Olyra latifolia L.; cita: Juan Griego trail, alt. 450 m., Johnston, no. 314, July 29. Distributed generally in tropical America",juan_griego_trail
+Panicum divaricatum L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 188): Panicum divaricatum L.; cita: El Valle, Miller & Johnston, no. 184, July 30",el_valle
+Panicum insulare (L.) G. F. W. Mey.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 188): Panicum insulare (L.) G. F. W. Mey.; cita: El Valle, Miller & Johnston, no. 183, July 20. American tropics and subtropics",el_valle
+Panicum latifolium L.,NE,450,450,"Johnston 1909, catálogos de Margarita y Coche (p. 188): Panicum latifolium L.; cita: Juan Griego trail, alt. 450 m., Johnston, no. 196, Aug. 12-15",juan_griego_trail
+Panicum maximum Jacq.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 188): Panicum maximum Jacq.; cita: El Valle, Miller & Johnston, no. 177, July 7",el_valle
+Panicum paniculatum (L.) Nash,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 188): Panicum paniculatum (L.) Nash; cita: El Valle, Miller & Johnston, no. 180, July 26",el_valle
+Panicum prostratum Lam.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 188): Panicum prostratum Lam.; cita: El Valle, Miller & Johnston, no. 171, Aug. 6",el_valle
+Panicum sanguinale var. horizontale (Willd.) Schweinf.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 188): Panicum sanguinale var. horizontale (Willd.) Schweinf.; impreso P. sanguinale L., var. horizontale (Willd.) Schweinf.; cita: Urb., Symb. Ant., vol. 4, p. 86. Digitaria horizontalis Willd., Enum., vol. 1, p. 92 (1809). El Valle, Miller & Johnston, no. 185, July 10",el_valle
+Paspalum conjugatum Berg.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 189): Paspalum conjugatum Berg.; cita: El Valle, Miller & Johnston, no. 178, July 26",el_valle
+Paspalum conjugatum Berg.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 189): Paspalum conjugatum Berg.; cita: Juan Griego trail, Johnston, no. 198, Aug. 12-15",juan_griego_trail
+Paspalum compressum (Sw.) Rasp.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 189): Paspalum compressum (Sw.) Rasp.; cita: Juan Griego trail, Johnston, no. 197, Aug. 12-15",juan_griego_trail
+Pharus latifolius L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 189): Pharus latifolius L.; cita: El Valle, Miller & Johnston, no. 170, Aug. 2",el_valle
+Pharus latifolius L.,NE,400,400,"Johnston 1909, catálogos de Margarita y Coche (p. 189): Pharus latifolius L.; cita: Juan Griego trail, alt. 400 m., Johnston, no. 200, Aug. 12-15",juan_griego_trail
+Saccharum officinarum L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 189): Saccharum officinarum L.; cultivada según la obra; cita: Cultivated in El Valle and in Asuncion",el_valle
+Saccharum officinarum L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 189): Saccharum officinarum L.; cultivada según la obra; cita: Cultivated in El Valle and in Asuncion",asuncion
+Setaria glauca (L.) Beauv.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 189): Setaria glauca (L.) Beauv.; cita: El Valle, Miller & Johnston, no. 181, July 26",el_valle
+Sporobolus domingensis (Trin.) Kunth,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 189): Sporobolus domingensis (Trin.) Kunth; cita: Pt. Piedras, Johnston, no. 325, Aug. 6, and at Laguna Chica, Johnston, no. 327, Aug. 10, a much reduced form",laguna_chica
+Sporobolus domingensis (Trin.) Kunth,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 189): Sporobolus domingensis (Trin.) Kunth; cita: Pt. Piedras, Johnston, no. 325, Aug. 6, and at Laguna Chica, Johnston, no. 327, Aug. 10, a much reduced form",punta_piedras
+Sporobolus virginicus (L.) Kunth,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 190): Sporobolus virginicus (L.) Kunth; cita: Pt. Mosquito, Johnston, no. 326, Aug. 10",punta_mosquito
+Tragus racemosus (L.) Scop.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 190): Tragus racemosus (L.) Scop.; cita: Reported by Urban (Symb. Ant., vol. 4, p. 80) as occurring on Margarita, a determination based on Miller & Johnston's material of 1901",
+Zea mays L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 190): Zea mays L.; cultivada según la obra; cita: Cultivated in El Valle and Asuncion",el_valle
+Zea mays L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 190): Zea mays L.; cultivada según la obra; cita: Cultivated in El Valle and Asuncion",asuncion
+Cyperus distans L. f.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 190): Cyperus distans L. f.; cita: El Valle, Miller & Johnston, no. 182, Aug. 15",el_valle
+Dichromena ciliata Vahl,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 190): Dichromena ciliata Vahl; cita: El Valle, Miller & Johnston, no. 189, July 16",el_valle
+Dichromena ciliata Vahl,NE,500,500,"Johnston 1909, catálogos de Margarita y Coche (p. 190): Dichromena ciliata Vahl; cita: San Juan Mt., alt. 500 m., Johnston, no. 201, July 2",san_juan_mt
+Eleocharis capitata (L.) R. Br.,NE,300,300,"Johnston 1909, catálogos de Margarita y Coche (p. 191): Eleocharis capitata (L.) R. Br.; cita: El Valle, Miller & Johnston, no. 191, July 28, and Johnston, no 204, July 21, alt. 300 m., near small stream on the North Hill",el_valle
+Eleocharis capitata (L.) R. Br.,NE,300,300,"Johnston 1909, catálogos de Margarita y Coche (p. 191): Eleocharis capitata (L.) R. Br.; cita: El Valle, Miller & Johnston, no. 191, July 28, and Johnston, no 204, July 21, alt. 300 m., near small stream on the North Hill",north_hill
+Fimbristylis autumnalis (L.) Roem. & Schult.,NE,650,650,"Johnston 1909, catálogos de Margarita y Coche (p. 191): Fimbristylis autumnalis (L.) Roem. & Schult.; cita: San Juan Mt., alt. 650 m., Johnston, no. 311, Aug. 28",san_juan_mt
+Fimbristylis ferruginea (L.) Vahl,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 191): Fimbristylis ferruginea (L.) Vahl; cita: El Valle, Miller & Johnston, no 188, July 28, and Johnston, no. 205, July 21",el_valle
+Fuirena umbellata Rottb.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 191): Fuirena umbellata Rottb.; cita: El Valle, Miller & Johnston, no. 172, July 24",el_valle
+Mariscus ligularis (L.) Urb.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 191): Mariscus ligularis (L.) Urb.; cita: El Valle, Miller & Johnston, no. 194, July 27",el_valle
+Pycreus odoratus (L.) Urb.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 191): Pycreus odoratus (L.) Urb.; cita: (1900) et vol. 4, p. 110. Cyperus odoratus L., Sp. pi., vol. 1, p. 46 (1753), in part. El Valle, Miller & Johnston, no. 195, Aug. 15",el_valle
+Rynchospora barbata (Vahl) Kunth,NE,600,600,"Johnston 1909, catálogos de Margarita y Coche (p. 192): Rynchospora barbata (Vahl) Kunth; cita: San Juan Mt., alt. 600 m., Johnston, no. 207, Aug. 28",san_juan_mt
+Rynchospora gracilis Vahl,NE,600,600,"Johnston 1909, catálogos de Margarita y Coche (p. 192): Rynchospora gracilis Vahl; cita: San Juan Mt., alt. 600 m., Johnston, no. 310, July 11",san_juan_mt
+Hemicarpha micrantha (Vahl) Britton,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 192): Hemicarpha micrantha (Vahl) Britton; cita: El Valle, Miller & Johnston, no. 196, Aug. 10",el_valle
+Scleria bracteata Cav.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 192): Scleria bracteata Cav.; cita: El Valle, Miller & Johnston, no. 187, July 28",el_valle
+Scleria bracteata Cav.,NE,700,700,"Johnston 1909, catálogos de Margarita y Coche (p. 192): Scleria bracteata Cav.; cita: San Juan Mt., alt. 700 m., Johnston, no. 203, July 16",san_juan_mt
+Scleria hirtella Sw.,NE,600,600,"Johnston 1909, catálogos de Margarita y Coche (p. 192): Scleria hirtella Sw.; cita: San Juan Mt., alt. 600 m., Johnston, no. 312, Aug. 28",san_juan_mt
+Scleria lithosperma (L.) Sw.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 192): Scleria lithosperma (L.) Sw.; cita: San Juan Mt., alt., 600 m., Johnston, no. 328, Aug. 28",san_juan_mt
+Acrocomia sclerocarpa Mart.,NE,400,400,"Johnston 1909, catálogos de Margarita y Coche (p. 192): Acrocomia sclerocarpa Mart.; cita: En route El Valle to Juan Griego, alt. 400 m., Johnston, no. 221, July 29. Jamaica, Grenada, Trinidad, Guiana, and Brazil",juan_griego_trail
+Bactris falcata Johnston,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 193): Bactris falcata Johnston; cita: Rio Asuncion, in heavy woods near Juan Griego trail, Johnston, no. 220, July 16",juan_griego_trail
+Bactris falcata Johnston,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 193): Bactris falcata Johnston; cita: Rio Asuncion, in heavy woods near Juan Griego trail, Johnston, no. 220, July 16",rio_asuncion
+Cocos nucifera L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 193): Cocos nucifera L.; cita: El Valle to Porlamar",el_valle
+Cocos nucifera L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 193): Cocos nucifera L.; cita: El Valle to Porlamar",porlamar
+Cocos nucifera L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 193): Cocos nucifera L.; cita: valley of Asuncion",asuncion
+Phoenix dactylifera L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 193): Phoenix dactylifera L.; cultivada según la obra; cita: Cultivated in El Valle",el_valle
+Oreodoxa oleracea Mart.,NE,600,600,"Johnston 1909, catálogos de Margarita y Coche (p. 193): Oreodoxa oleracea Mart.; cita: San Juan Mt., alt. 600 m., Johnston, no. 222, July 11",san_juan_mt
+Anthurium hookeri Kunth,NE,400,400,"Johnston 1909, catálogos de Margarita y Coche (p. 193): Anthurium hookeri Kunth; cita: San Juan Mt., alt. 400 m., Johnston, no. 297, July 11",san_juan_mt
+Anthurium scandens (Aubl.) Engl.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 194): Anthurium scandens (Aubl.) Engl.; cita: (1878). Dracontium scandens Aubl., Guian., vol. 2, p. 836 (1775). South Hill, El Valle, Johnston, no. 14, July 18. Found on the branches of trees",el_valle
+Anthurium scandens (Aubl.) Engl.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 194): Anthurium scandens (Aubl.) Engl.; cita: (1878). Dracontium scandens Aubl., Guian., vol. 2, p. 836 (1775). South Hill, El Valle, Johnston, no. 14, July 18. Found on the branches of trees",south_hill
+Dieffenbachia seguine (Jacq.) Schott,NE,400,400,"Johnston 1909, catálogos de Margarita y Coche (p. 194): Dieffenbachia seguine (Jacq.) Schott; cita: Griseb., Fl. Brit. W. Ind., p. 509. Arum seguine Jacq., Enum., p. 31 (1760). Rio Asuncion, alt. 400 m., Johnston, no. 214, Aug. 12-15",rio_asuncion
+Philodendron eximium Schott,NE,450,450,"Johnston 1909, catálogos de Margarita y Coche (p. 194): Philodendron eximium Schott; cita: Juan Griego trail, alt. 450 m., Johnston, no. 305, Aug. 12-15",juan_griego_trail
+Aechmea fendleri Andre,NE,335,335,"Johnston 1909, catálogos de Margarita y Coche (p. 194): Aechmea fendleri Andre; cita: South Hill, El Valle, alt. 335 m., Johnston, no. 335",el_valle
+Aechmea fendleri Andre,NE,335,335,"Johnston 1909, catálogos de Margarita y Coche (p. 194): Aechmea fendleri Andre; cita: South Hill, El Valle, alt. 335 m., Johnston, no. 335",south_hill
+Aechmea fendleri Andre,NE,500,700,"Johnston 1909, catálogos de Margarita y Coche (p. 194): Aechmea fendleri Andre; cita: also on the mountain ridge from San Juan Mt. to Juan Griego trail, alt. 500-700 m., Johnston, no. 209, July 2",san_juan_mt
+Aechmea fendleri Andre,NE,500,700,"Johnston 1909, catálogos de Margarita y Coche (p. 194): Aechmea fendleri Andre; cita: also on the mountain ridge from San Juan Mt. to Juan Griego trail, alt. 500-700 m., Johnston, no. 209, July 2",juan_griego_trail
+Ananas sativus (Lindl.) Schult. f.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 194): Ananas sativus (Lindl.) Schult. f.; cultivada según la obra; cita: Cultivated at El Valle, Tacarigua",el_valle
+Ananas sativus (Lindl.) Schult. f.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 194): Ananas sativus (Lindl.) Schult. f.; cultivada según la obra; cita: Cultivated at El Valle, Tacarigua",tacarigua
+Bromelia pinguin L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 194): Bromelia pinguin L.; cita: El Valle, Miller & Johnston, no. 247, July 26, and Johnston, no. 211, July 6",el_valle
+Glomeropitcairnia erectiflora Mez,NE,750,750,"Johnston 1909, catálogos de Margarita y Coche (p. 195): Glomeropitcairnia erectiflora Mez; cita: (1905). San Juan Mt., alt. 750 m., Johnston, no. 303. Endemic",san_juan_mt
+Gravisia aquilega (Salisb.) Mez,NE,335,335,"Johnston 1909, catálogos de Margarita y Coche (p. 195): Gravisia aquilega (Salisb.) Mez; cita: South Hill, El Valle, alt. 335 m., Johnston, no. 302, July 10",el_valle
+Gravisia aquilega (Salisb.) Mez,NE,335,335,"Johnston 1909, catálogos de Margarita y Coche (p. 195): Gravisia aquilega (Salisb.) Mez; cita: South Hill, El Valle, alt. 335 m., Johnston, no. 302, July 10",south_hill
+Guzmania lingulata (L.) Mez,NE,400,500,"Johnston 1909, catálogos de Margarita y Coche (p. 195): Guzmania lingulata (L.) Mez; cita: Juan Griego trail, alt. 400-500 m., Johnstoji, no. 301, July 2",juan_griego_trail
+Guzmania tricolor R. & P.,NE,300,300,"Johnston 1909, catálogos de Margarita y Coche (p. 195): Guzmania tricolor R. & P.; cita: South Hill, El Valle, alt. 300 m., Johnston, no. 295, Aug. 31",el_valle
+Guzmania tricolor R. & P.,NE,300,300,"Johnston 1909, catálogos de Margarita y Coche (p. 195): Guzmania tricolor R. & P.; cita: South Hill, El Valle, alt. 300 m., Johnston, no. 295, Aug. 31",south_hill
+Thecophyllum johnstonei Mez,NE,500,500,"Johnston 1909, catálogos de Margarita y Coche (p. 195): Thecophyllum johnstonei Mez; cita: (1904). San Juan Mt., alt. 500 m., Johnston, no. 304, July 6. Endemic",san_juan_mt
+Tillandsia lescaillei Wright,NE,600,600,"Johnston 1909, catálogos de Margarita y Coche (p. 195): Tillandsia lescaillei Wright; cita: San Juan Mt., alt. 600 m., Johnston, no. 313, July 19",san_juan_mt
+Tillandsia recurvata L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 195): Tillandsia recurvata L.; cita: Santa Ana, Ernst",santa_ana
+Tillandsia recurvata L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 195): Tillandsia recurvata L.; cita: El Valle, Johnston, no. 219, July 8",el_valle
+Tillandsia utriculata L.,NE,500,500,"Johnston 1909, catálogos de Margarita y Coche (p. 196): Tillandsia utriculata L.; cita: San Juan Mt., alt. 500 m., Johnston, no. 296, July 27",san_juan_mt
+Vriesia longebracteata Mez,NE,450,550,"Johnston 1909, catálogos de Margarita y Coche (p. 196): Vriesia longebracteata Mez; cita: Juan Griego trail, alt. 450-550 m., Johnston, no. 300, July 2",juan_griego_trail
+Vriesia scalaris Morr.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 196): Vriesia scalaris Morr.; cita: San Juan Mt., Johnston, no. 294, July 16",san_juan_mt
+Wittmackia lingulata (L.) Mez,NE,300,300,"Johnston 1909, catálogos de Margarita y Coche (p. 196): Wittmackia lingulata (L.) Mez; cita: South Hill, alt. 300 m., Johnston, no. 294, July 18",south_hill
+Athyrocarpus persicarifolius (Delile) Hemsl.,NE,400,400,"Johnston 1909, catálogos de Margarita y Coche (p. 196): Athyrocarpus persicarifolius (Delile) Hemsl.; cita: Rio Asuncion, alt. 400 m., Johnston, no. 309, Aug. 12-15",rio_asuncion
+Commelina erecta L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 196): Commelina erecta L.; cita: Dill., Elth., vol. 1, pi. 77. El Valle, Miller & Johnston, no. 40, July 8",el_valle
+Commelina nudiflora L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 196): Commelina nudiflora L.; cita: Santa Ana, Ernst (reported as C. cayennensis Rich.) Tropical countries",santa_ana
+Aloe vera L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 197): Aloe vera L.; cultivada según la obra; cita: Juan Griego, Ernst. Naturalized and cultivated in the",juan_griego
+Smilax cumanensis H. & B. ex Willd.,NE,600,600,"Johnston 1909, catálogos de Margarita y Coche (p. 197): Smilax cumanensis H. & B. ex Willd.; cita: San Juan Mt., alt. 600 m., Johnston, no. 134, July 19",san_juan_mt
+Agave americana L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 197): Agave americana L.; cita: Santa Ana, Ernst",santa_ana
+Furcraea foetida (L.) Haw.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 197): Furcraea foetida (L.) Haw.; cita: Santa Ana, Ernst",santa_ana
+Hymenocallis caribaea (L.) Herb.,NE,300,300,"Johnston 1909, catálogos de Margarita y Coche (p. 197): Hymenocallis caribaea (L.) Herb.; cita: Juan Griego trail, alt. 300 m., Johnston, no. 268, Aug. 14",juan_griego_trail
+Dioscorea alata L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 198): Dioscorea alata L.; cultivada según la obra; cita: Cultivated according to Ernst",
+Dioscorea polygonoides H. & B. ex Willd.,NE,450,450,"Johnston 1909, catálogos de Margarita y Coche (p. 198): Dioscorea polygonoides H. & B. ex Willd.; cita: Juan Griego trail, alt. 450 m., Johnston, no. 320, Aug. 12-15",juan_griego_trail
+Heliconia bihai L.,NE,400,400,"Johnston 1909, catálogos de Margarita y Coche (p. 198): Heliconia bihai L.; cita: San Juan Mt., alt. 400 m",san_juan_mt
+Heliconia psittacorum L. f.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 198): Heliconia psittacorum L. f.; cita: El Valle, Miller & Johnston, no. 3, July 25",el_valle
+Heliconia psittacorum L. f.,NE,450,450,"Johnston 1909, catálogos de Margarita y Coche (p. 198): Heliconia psittacorum L. f.; cita: Rio Asuncion, alt. 450 m., Johnston, no. 210, Aug. 12-15",rio_asuncion
+Musa paradisiaca L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 198): Musa paradisiaca L.; cultivada según la obra; cita: Cultivated",
+Costus glabratus Sw.,NE,450,450,"Johnston 1909, catálogos de Margarita y Coche (p. 198): Costus glabratus Sw.; cita: Juan Griego trail, alt. 450 m., Miller & Johnston, no. 213, Aug. 12-15",juan_griego_trail
+Renealmia lutea Johnston,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 199): Renealmia lutea Johnston; cita: Rio Asuncion, in damp woods along the Juan Griego trail, Johnston, no. 298, Aug. 12-15. Endemic. Plate 26, fig. 1",juan_griego_trail
+Renealmia lutea Johnston,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 199): Renealmia lutea Johnston; cita: Rio Asuncion, in damp woods along the Juan Griego trail, Johnston, no. 298, Aug. 12-15. Endemic. Plate 26, fig. 1",rio_asuncion
+Calathea lutea (Aubl.) G. F. W. Mey.,NE,450,450,"Johnston 1909, catálogos de Margarita y Coche (p. 199): Calathea lutea (Aubl.) G. F. W. Mey.; cita: Juan Griego trail, alt. 450 m., Johnston, no. 212, July 29",juan_griego_trail
+Maranta arundinacea L.,NE,400,400,"Johnston 1909, catálogos de Margarita y Coche (p. 199): Maranta arundinacea L.; cita: Rio Asuncion, alt. 400 m., Johnston, no. 206 Aug. 12-15",rio_asuncion
+Stromanthe tonckat Eichl.,NE,400,400,"Johnston 1909, catálogos de Margarita y Coche (p. 199): Stromanthe tonckat Eichl.; cita: San Juan Mt., alt. 400 m., Johnston, no. 202, July 16",san_juan_mt
+Dichaea graminoides (Sw.) Lindl.,NE,600,600,"Johnston 1909, catálogos de Margarita y Coche (p. 199): Dichaea graminoides (Sw.) Lindl.; cita: San Juan Mt., alt. 600 m., Johnston, no. 242, July 16",san_juan_mt
+Dichaea muricata (Sw.) Lindl.,NE,450,450,"Johnston 1909, catálogos de Margarita y Coche (p. 200): Dichaea muricata (Sw.) Lindl.; cita: El Valle to Juan Griego, alt. 450 m., Johnston, no. 224, Aug. 12-15",juan_griego_trail
+Elleanthus attenuatus Johnston,NE,640,640,"Johnston 1909, catálogos de Margarita y Coche (p. 200): Elleanthus attenuatus Johnston; cita: San Juan Mt., in wet woods at the summit, alt. 640 m., Miller & Johnston, no. 270, July 30, and Johnston, no. 233, July 6. Endemic. Plate 26, fig. 2",san_juan_mt
+Epidendrum anceps Jacq.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 200): Epidendrum anceps Jacq.; cita: El Valle, on rocks of a dry river bed on the mountain side, Miller & Johnston, no. 269, July 29",el_valle
+Epidendrum anceps Jacq.,NE,450,450,"Johnston 1909, catálogos de Margarita y Coche (p. 200): Epidendrum anceps Jacq.; cita: Juan Griego trail, alt. 450 m., Johnston, no. 232, Aug. 12-15",juan_griego_trail
+Epidendrum atropurpureum Willd.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 200): Epidendrum atropurpureum Willd.; cita: El Valle, Miller & Johnston, no. 212, July 5",el_valle
+Epidendrum atropurpureum Willd.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 200): Epidendrum atropurpureum Willd.; cita: Bat Cave Peak, Johnston, no. 226, July 4. Found both in flower and in fruit. In 1901, this species was found only on North Hill growing on the tree-like cact...",north_hill
+Epidendrum atropurpureum Willd.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 200): Epidendrum atropurpureum Willd.; cita: Bat Cave Peak, Johnston, no. 226, July 4. Found both in flower and in fruit. In 1901, this species was found only on North Hill growing on the tree-like cact...",bat_cave
+Epidendrum cochleatum L.,NE,400,400,"Johnston 1909, catálogos de Margarita y Coche (p. 200): Epidendrum cochleatum L.; cita: San Juan Mt., alt. 400 m., Johnston, no. 229, July 3",san_juan_mt
+Epidendrum globosum Jacq.,NE,400,400,"Johnston 1909, catálogos de Margarita y Coche (p. 200): Epidendrum globosum Jacq.; cita: San Juan Mt., alt. 400 m., Johnston, no. 230, July 11",san_juan_mt
+Epidendrum johnstoni Ames,NE,600,600,"Johnston 1909, catálogos de Margarita y Coche (p. 200): Epidendrum johnstoni Ames; cita: San Juan Mt., alt. 600 m., Johnston, no. 236, July 2. Endemic",san_juan_mt
+Epidendrum nocturnum Jacq.,NE,650,650,"Johnston 1909, catálogos de Margarita y Coche (p. 200): Epidendrum nocturnum Jacq.; cita: San Juan Mt., alt. 650 m., Johnston, no. 228, July 6",san_juan_mt
+Epidendrum rigidum Jacq.,NE,450,450,"Johnston 1909, catálogos de Margarita y Coche (p. 201): Epidendrum rigidum Jacq.; cita: Griseb., Fl. Brit. W. Ind., p. 618.^ Juan Griego trail, alt. 450 m., Johnston, no. 231, Aug. 12-15. Very few specimens found",juan_griego_trail
+Epidendrum secundum Jacq.,NE,700,700,"Johnston 1909, catálogos de Margarita y Coche (p. 201): Epidendrum secundum Jacq.; cita: San Juan Mt., alt. 700 m., Johnston, no. 227, July 6. Reclining on low shrubs of the mountain top, abundant",san_juan_mt
+Maxillaria virguncula Rchb. f.,NE,500,500,"Johnston 1909, catálogos de Margarita y Coche (p. 201): Maxillaria virguncula Rchb. f.; cita: San Juan Mt., alt. 500 m., Johnston, no. 240, July 2",san_juan
+Oncidium luridum Lindl.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 201): Oncidium luridum Lindl.; cita: South Hill, El Valle, Miller & Johnston, no. 37, July 10",el_valle
+Oncidium luridum Lindl.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 201): Oncidium luridum Lindl.; cita: South Hill, El Valle, Miller & Johnston, no. 37, July 10",south_hill
+Oncidium luridum Lindl.,NE,300,300,"Johnston 1909, catálogos de Margarita y Coche (p. 201): Oncidium luridum Lindl.; cita: Tacarigua, alt. 300 m., Johnston, no. 306, Aug. 14. Very few flowering specimens",tacarigua
+Pelexia adnata (Sw.) Spreng.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 201): Pelexia adnata (Sw.) Spreng.; cita: El Valle, Miller & Johnston, no. 116, July 25",el_valle
+Pelexia adnata (Sw.) Spreng.,NE,400,500,"Johnston 1909, catálogos de Margarita y Coche (p. 201): Pelexia adnata (Sw.) Spreng.; cita: San Juan ]Mt. and Juan Griego trail, alt. 400-500 m., Johnston, no. 243, July 27. Common but very scattered in the damp woods of the mountain top",juan_griego_trail
+Pelexia adnata (Sw.) Spreng.,NE,400,500,"Johnston 1909, catálogos de Margarita y Coche (p. 201): Pelexia adnata (Sw.) Spreng.; cita: San Juan ]Mt. and Juan Griego trail, alt. 400-500 m., Johnston, no. 243, July 27. Common but very scattered in the damp woods of the mountain top",san_juan
+Pleurothallis ruscifolia (Jacq.) R. Br.,NE,450,450,"Johnston 1909, catálogos de Margarita y Coche (p. 201): Pleurothallis ruscifolia (Jacq.) R. Br.; cita: Juan Griego trail, alt. 450 m., Johnston, no. 225, Aug. 12-15. Very abundant, growing in clusters",juan_griego_trail
+Pleurothallis johnstonii Ames,NE,600,600,"Johnston 1909, catálogos de Margarita y Coche (p. 202): Pleurothallis johnstonii Ames; cita: San Juan Mt., alt. 600 m., Johnston, no. 238, July 16. Endemic",san_juan_mt
+Peperomia glabella (Sw.) A. Dietr.,NE,300,300,"Johnston 1909, catálogos de Margarita y Coche (p. 202): Peperomia glabella (Sw.) A. Dietr.; cita: Bat Cave Peak, El Valle, alt. 300 m., Johnston, no. 12, July 4",el_valle
+Peperomia glabella (Sw.) A. Dietr.,NE,300,300,"Johnston 1909, catálogos de Margarita y Coche (p. 202): Peperomia glabella (Sw.) A. Dietr.; cita: Bat Cave Peak, El Valle, alt. 300 m., Johnston, no. 12, July 4",bat_cave
+Peperomia scandens R. & P.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 202): Peperomia scandens R. & P.; cita: Santa Ana, Ernst (reported under the name P. repens HBK.)",santa_ana
+Peperomia scandens R. & P.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 202): Peperomia scandens R. & P.; cita: Rio Asuncion, Johnston, no. 13, Aug. 12-15. Abundant on the rocks of the rivulet",rio_asuncion
+Peperomia victoriana var. margaritana C. DC.,NE,300,300,"Johnston 1909, catálogos de Margarita y Coche (p. 202): Peperomia victoriana var. margaritana C. DC.; impreso P. victoriana C. DC., var. margaritana C. DC.; cita: Bat Cave Peak, on the cliffs, alt. 300 m., Johnston, no. 18, July 4. Endemic",bat_cave
+Piper johnstoni C. DC.,NE,500,500,"Johnston 1909, catálogos de Margarita y Coche (p. 202): Piper johnstoni C. DC.; cita: Juan Griego trail, alt. 500 m., Johnston, no. 19, July 22. Endemic",juan_griego_trail
+Piper margaritanum C. DC.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 202): Piper margaritanum C. DC.; cita: El Valle, Miller & Johnston, no. 216, Aug. 5",el_valle
+Piper margaritanum C. DC.,NE,700,700,"Johnston 1909, catálogos de Margarita y Coche (p. 202): Piper margaritanum C. DC.; cita: San Juan Mt., alt. 700 m., Johnston, no. 20, July 11. Endemic",san_juan_mt
+Piper pseudo-mollicomum C. DC.,NE,450,450,"Johnston 1909, catálogos de Margarita y Coche (p. 202): Piper pseudo-mollicomum C. DC.; cita: Juan Griego trail, alt. 450 m., Johnston, no. 17, July 22",juan_griego_trail
+Celtis iguanaea (Jacq.) Sarg.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 203): Celtis iguanaea (Jacq.) Sarg.; cita: Santa Ana, Ernst (reported under the name C. aculeata Sw.)",santa_ana
+Celtis iguanaea (Jacq.) Sarg.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 203): Celtis iguanaea (Jacq.) Sarg.; cita: El Valle, Miller & Johnston, no. 116, Aug. 14, along the trail up the mountain",el_valle
+Trema micrantha (L.) Blume,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 203): Trema micrantha (L.) Blume; cita: Santa Ana, Ernst",santa_ana
+Trema micrantha (L.) Blume,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 203): Trema micrantha (L.) Blume; cita: San Juan Mt., Johnston, no. 245, July 19",san_juan_mt
+Artocarpus incisa L. f.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 203): Artocarpus incisa L. f.; cita: Asuncion, Ernst",asuncion
+Cecropia peltata L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 203): Cecropia peltata L.; cita: Santa Ana, Ernst",santa_ana
+Cecropia peltata L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 203): Cecropia peltata L.; cita: San Juan iSlt., Johnston, no. 132. Common in the woods of the mountain above the Juan Griego trail",juan_griego_trail
+Cecropia peltata L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 203): Cecropia peltata L.; cita: San Juan iSlt., Johnston, no. 132. Common in the woods of the mountain above the Juan Griego trail",san_juan
+Ximenia americana L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 204): Ximenia americana L.; cita: El Valle, Johnston, no. 40, Aug. 31",el_valle
+Loranthus avicularis Mart. ex Schult. f.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 204): Loranthus avicularis Mart. ex Schult. f.; cita: Santa Ana, Eryist",santa_ana
+Loranthus emarginatus Sw.,NE,300,300,"Johnston 1909, catálogos de Margarita y Coche (p. 204): Loranthus emarginatus Sw.; cita: South Hill, El Valle, alt. 300 m., Johnston, no. 127, July 10",el_valle
+Loranthus emarginatus Sw.,NE,300,300,"Johnston 1909, catálogos de Margarita y Coche (p. 204): Loranthus emarginatus Sw.; cita: South Hill, El Valle, alt. 300 m., Johnston, no. 127, July 10",south_hill
+Loranthus orinocensis Spreng.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 204): Loranthus orinocensis Spreng.; cita: El Valle, Miller & Johnston, no. 250, Aug. 1; North Hill, El Valle, Johnston, no. 264, July 15, parasitic on Bourreria exsucca Jacq",el_valle
+Loranthus orinocensis Spreng.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 204): Loranthus orinocensis Spreng.; cita: North Hill, El Valle, Johnston, no. 264, July 15, parasitic on Bourreria exsucca Jacq",north_hill
+Loranthus orinocensis Spreng.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 204): Loranthus orinocensis Spreng.; cita: also common on the trees in the plain between San Antonio and Punta Mosquito",san_antonio
+Loranthus orinocensis Spreng.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 204): Loranthus orinocensis Spreng.; cita: also common on the trees in the plain between San Antonio and Punta Mosquito",punta_mosquito
+Aristolochia ringens Vahl,NE,450,450,"Johnston 1909, catálogos de Margarita y Coche (p. 204): Aristolochia ringens Vahl; cita: Juan Griego trail, alt. 450 m., Johnston, no. 131, July 29",juan_griego_trail
+Antigonon leptopus Hook. & Arn.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 204): Antigonon leptopus Hook. & Arn.; cita: El Valle, Miller & Johnston, no. 53, Aug. 1",el_valle
+Cocoloba excoriata L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 205): Cocoloba excoriata L.; cita: South Hill, El Valle, Johnston, no. 274, Aug. 31",el_valle
+Cocoloba excoriata L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 205): Cocoloba excoriata L.; cita: South Hill, El Valle, Johnston, no. 274, Aug. 31",south_hill
+Cocoloba ernstii Johnston,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 205): Cocoloba ernstii Johnston; cita: South Hill, El Valle, Johnston, no. 250, Aug. 31. Plate 27, fig. 2",el_valle
+Cocoloba ernstii Johnston,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 205): Cocoloba ernstii Johnston; cita: South Hill, El Valle, Johnston, no. 250, Aug. 31. Plate 27, fig. 2",south_hill
+Atriplex cristata H. & B. ex Willd.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 205): Atriplex cristata H. & B. ex Willd.; cita: Juan Griego, ErnM",juan_griego
+Atriplex cristata H. & B. ex Willd.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 205): Atriplex cristata H. & B. ex Willd.; cita: Pt. Moreno, Johnston, no. 316, July 17",punta_moreno
+Chenopodium ambrosioides L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 205): Chenopodium ambrosioides L.; cita: Santa Ana, Ernst",santa_ana
+Salicornia fruticosa L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 205): Salicornia fruticosa L.; cita: Juan Griego, Ernst",juan_griego
+Salicornia fruticosa L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 205): Salicornia fruticosa L.; cita: Pt. Moreno, Johnston, no. 109, July 8",punta_moreno
+Achyranthes aspera L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 205): Achyranthes aspera L.; cita: Juan Griego, Ernst",juan_griego
+Alternanthera canescens HBK.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 206): Alternanthera canescens HBK.; cita: Pt. Moreno, Johnston, no. 317, July 8",punta_moreno
+Alternanthera muscoides (Sw.) Benth. & Hook. f.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 206): Alternanthera muscoides (Sw.) Benth. & Hook. f.; cita: Juan Griego, Ernst",juan_griego
+Amaranthus crassipes Schlecht.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 206): Amaranthus crassipes Schlecht.; cita: El Valle, Miller & Johnston, no. 29, July 26",el_valle
+Amaranthus paniculatus L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 206): Amaranthus paniculatus L.; cita: Santa Ana, Ernst",santa_ana
+Amaranthus spinosus L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 206): Amaranthus spinosus L.; cita: Santa Ana, Eryist",santa_ana
+Amaranthus tristis L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 206): Amaranthus tristis L.; cita: El Valle, Miller & Johnston, nos. 149 and 30, Aug. 21",el_valle
+Cyathula prostrata (L.) Bl.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 206): Cyathula prostrata (L.) Bl.; cita: Juan Griego and Santa Ana, Ernst",santa_ana
+Cyathula prostrata (L.) Bl.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 206): Cyathula prostrata (L.) Bl.; cita: Juan Griego and Santa Ana, Ernst",juan_griego
+Gomphrena pilosa (Mart. & Gal.) Moq.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 206): Gomphrena pilosa (Mart. & Gal.) Moq.; cita: El Valle, Miller & Johnston, no. 260, July 28; and Johnston, no. 106, Julv 14",el_valle
+Iresine elatior Rich. ex Willd.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 207): Iresine elatior Rich. ex Willd.; cita: Santa Ana, Ernst",santa_ana
+Iresine latifolia (Mart. & Gal.) Benth. & Hook. f.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 207): Iresine latifolia (Mart. & Gal.) Benth. & Hook. f.; cita: El Valle, Miller & Johmton, no. 67, July 8",el_valle
+Iresine latifolia (Mart. & Gal.) Benth. & Hook. f.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 207): Iresine latifolia (Mart. & Gal.) Benth. & Hook. f.; cita: Juan Griego trail, Johnston, no. 107, July 2. Shrub, 1-2 m. high",juan_griego_trail
+Philoxerus vermicularis (L.) R. Br.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 207): Philoxerus vermicularis (L.) R. Br.; cita: Porlamar, Miller & Johnston, no. 4, July 31, abundant on the low plains near the sea",porlamar
+Philoxerus vermicularis (L.) R. Br.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 207): Philoxerus vermicularis (L.) R. Br.; cita: Pt. Moreno, Johnston, no. Ill, July 8",punta_moreno
+Telanthera ficoidea (L.) Moq.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 207): Telanthera ficoidea (L.) Moq.; cita: Juan Griego, Ernst",juan_griego
+Boerhaavia erecta L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 207): Boerhaavia erecta L.; cita: El Valle, Miller & Johiston, no. 204, July 20",el_valle
+Boerhaavia paniculata Rich.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 207): Boerhaavia paniculata Rich.; cita: El Valle, Miller & Johnston, no. 203, July 10",el_valle
+Buginvillaea spectabilis Willd.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 208): Buginvillaea spectabilis Willd.; cita: El Valle, Miller & Johnsion, no. 99, July 31, in a yard",el_valle
+Mirabilis jalapa L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 208): Mirabilis jalapa L.; cita: Santa Ana, Ernst",santa_ana
+Pisonia aculeata L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 208): Pisonia aculeata L.; cita: Juan Griego, Ernst",juan_griego
+Pisonia inermis Jacq.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 208): Pisonia inermis Jacq.; cita: Juan Griego, Ernst",juan_griego
+Pisonia inermis Jacq.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 208): Pisonia inermis Jacq.; cita: El Valle, Miller & Johnston, no. 231, July 8",el_valle
+Pisonia inermis Jacq.,NE,400,600,"Johnston 1909, catálogos de Margarita y Coche (p. 208): Pisonia inermis Jacq.; cita: Juan Griego trail, alt. 400 m., Johnston, no. 335, Aug. 12-15, also San Juan Mt., alt. 600 m., Johnston, no. 121, Aug. 28",san_juan_mt
+Pisonia inermis Jacq.,NE,400,600,"Johnston 1909, catálogos de Margarita y Coche (p. 208): Pisonia inermis Jacq.; cita: Juan Griego trail, alt. 400 m., Johnston, no. 335, Aug. 12-15, also San Juan Mt., alt. 600 m., Johnston, no. 121, Aug. 28",juan_griego_trail
+Batis maritima L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 208): Batis maritima L.; cita: Juan Griego, Ernst",juan_griego
+Batis maritima L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 208): Batis maritima L.; cita: Pt. Moreno, Johnston, no. 108, July 13",punta_moreno
+Petiveria alliacea L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 208): Petiveria alliacea L.; cita: Santa Ana, Ernst",santa_ana
+Petiveria alliacea L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 208): Petiveria alliacea L.; cita: El Valle, Miller & Johnston, no. 13, July 15",el_valle
+Rivina humilis L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 209): Rivina humilis L.; cita: Santa Ana, Ernst",santa_ana
+Rivina humilis L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 209): Rivina humilis L.; cita: El Valle, Miller & Johnston, no. 263, July 8",el_valle
+Cypselea humifusa Turp.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 209): Cypselea humifusa Turp.; cita: Shores of Juan Griego pond, Johnston, no. 252, Aug. 14",juan_griego
+Mollugo verticillata L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 209): Mollugo verticillata L.; cita: Juan Griego, Ernst; Juan Griego, Johnston, no. 126, Aug. 14. This species was seen as a much-branched specimen on the dry roadside and as few-branched specim...",juan_griego
+Mollugo verticillata L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 209): Mollugo verticillata L.; cita: El Valle, Miller & Johnston, no. 21, Aug. 10",el_valle
+Sesuvium portulacastrum L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 209): Sesuvium portulacastrum L.; cita: Juan Griego, Ernst",juan_griego
+Trianthema portulacastrum L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 210): Trianthema portulacastrum L.; cita: Juan Griego, Ernsi",juan_griego
+Trianthema portulacastrum L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 210): Trianthema portulacastrum L.; cita: El Valle, Miller & Johnston, no. 12, July 12",el_valle
+Trianthema portulacastrum L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 210): Trianthema portulacastrum L.; cita: Pt. Moreno, Johnston, no. 110, July 8. Very abundant near the lagoon at Pt. Moreno",punta_moreno
+Portulaca halimoides L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 210): Portulaca halimoides L.; cita: Ernst",
+Portulaca milleri Urb.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 210): Portulaca milleri Urb.; cita: Porlamar, Miller & Johnston, no. 11 (in part), July 31. Endemic",porlamar
+Portulaca oleracea L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 210): Portulaca oleracea L.; cita: Common on Margarita, Miller & Johnston",
+Portulaca pilosa L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 210): Portulaca pilosa L.; cita: Santa Ana, Ernst",santa_ana
+Portulaca venezuelensis Urb.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 210): Portulaca venezuelensis Urb.; cita: (1907). Porlamar, Miller & Johnston, no. 11 (in part), July 31. Found also on the mainland by Gollmer, according to Urban",porlamar
+Talinum paniculatum (Jacq.) Gaertn.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 210): Talinum paniculatum (Jacq.) Gaertn.; cita: Juan Griego, Ernst",juan_griego
+Talinum paniculatum (Jacq.) Gaertn.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 210): Talinum paniculatum (Jacq.) Gaertn.; cita: El Valle, Miller & Johnston, no. 28, Aug. 1",el_valle
+Talinum triangulare (Jacq.) Willd.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 210): Talinum triangulare (Jacq.) Willd.; cita: T. racemositm Rohrbach in Mart., Fl. Bras., vol. 14, pt. 2, p. 297 (1872).— El Valle, Miller (f- Johnston, no. 262, July 20",el_valle
+Cissampelos pareira L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 211): Cissampelos pareira L.; cita: El Valle, Miller & Johnston, no. 151, Aug. 2",el_valle
+Annona reticulata L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 211): Annona reticulata L.; cita: Asuncion, Ernst. Found also in Jamaica, St. Vincent, and Guadeloupe",asuncion
+Annona squamosa L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 211): Annona squamosa L.; cita: El Valle, Miller & Johnston, no. 51, July 22",el_valle
+Nectandra coriacea (Sw.) Griseb.,NE,600,600,"Johnston 1909, catálogos de Margarita y Coche (p. 211): Nectandra coriacea (Sw.) Griseb.; cita: San Juan Mt., alt. 600 m., Johnston, no. 258, July 11",san_juan_mt
+Phoebe cinnamomifolia (HBK.) Nees,NE,600,600,"Johnston 1909, catálogos de Margarita y Coche (p. 211): Phoebe cinnamomifolia (HBK.) Nees; cita: (1848). Persea cinnamomifolia HBK., Nov. gen. et sp., vol. 2, p. 160 (1817). San Juan Mt., alt. 600 ni., Johnston, no. 267, July 11",san_juan_mt
+Argemone mexicana L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 212): Argemone mexicana L.; cita: Santa Ana, Ernst",santa_ana
+Argemone mexicana L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 212): Argemone mexicana L.; cita: El Valle, Miller & Johnston, no. 245, July 25",el_valle
+Capparis breynia L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 212): Capparis breynia L.; cita: Juan Griego, Ernst",juan_griego
+Capparis coccolobifolia Mart. ex Eichler,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 212): Capparis coccolobifolia Mart. ex Eichler; cita: Tree, 5 m. high, on hillside north of El Valle, Johnston, no. 10, July 15",el_valle
+Capparis cynophallophora L.,NE,200,200,"Johnston 1909, catálogos de Margarita y Coche (p. 212): Capparis cynophallophora L.; cita: El Valle, Miller & Johnston, no. Ill, July 12; North Hill, El Valle, alt. 200 m., Johnston, no. 5, July 3. A tree, about 5 m. high",el_valle
+Capparis cynophallophora L.,NE,200,200,"Johnston 1909, catálogos de Margarita y Coche (p. 212): Capparis cynophallophora L.; cita: North Hill, El Valle, alt. 200 m., Johnston, no. 5, July 3. A tree, about 5 m. high",north_hill
+Capparis jamaicensis Jacq.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 212): Capparis jamaicensis Jacq.; cita: El Valle, Miller & Johnston, no. 106, July 18",el_valle
+Capparis linearis Jacq.,NE,150,150,"Johnston 1909, catálogos de Margarita y Coche (p. 212): Capparis linearis Jacq.; cita: El Valle, alt. 150 m., Johnston, no. 4, July 3. Tree, about 3 m. high",el_valle
+Capparis pachaca HBK.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 213): Capparis pachaca HBK.; cita: Santa Ana, Em^t",santa_ana
+Capparis pachaca HBK.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 213): Capparis pachaca HBK.; cita: El Valle, Johnston, no. 9, July 3",el_valle
+Capparis stenosepala Urb.,NE,200,200,"Johnston 1909, catálogos de Margarita y Coche (p. 213): Capparis stenosepala Urb.; cita: El Valle, alt. 200 m., Johnston, no. 8, July 27. Tree, about 7 m. high",el_valle
+Capparis tenuisiliqua Jacq.,NE,150,150,"Johnston 1909, catálogos de Margarita y Coche (p. 213): Capparis tenuisiliqua Jacq.; cita: El Valle, Miller & Johnston, no. 9, July 13; also Johnston, no. 6, July 21, and in fruit Aug. 8, alt. 150 m",el_valle
+Capparis verrucosa Jacq.,NE,60,300,"Johnston 1909, catálogos de Margarita y Coche (p. 213): Capparis verrucosa Jacq.; cita: North and South Hills, alt. 60-300 m.. El Valle, Johnston, no. 1, July 26. Shrub, 2-3 m. high",el_valle
+Crateva gynandra L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 213): Crateva gynandra L.; cita: Santa Ana, Ernst",santa_ana
+Crateva gynandra L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 213): Crateva gynandra L.; cita: El Valle, Johnson, no. 2, July 1",el_valle
+Gynandropsis pentaphylla DC.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 213): Gynandropsis pentaphylla DC.; cita: El Valle, Miller & Johnston, no. 73, July 29",el_valle
+Morisonia americana L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 213): Morisonia americana L.; cita: Santa Ana, Ernst",santa_ana
+Morisonia johnstonii Urb.,NE,300,300,"Johnston 1909, catálogos de Margarita y Coche (p. 214): Morisonia johnstonii Urb.; cita: El Valle, alt. 300 m., Johnston, no. 7, July 10. A tree, about 7 m. high",el_valle
+Steriphoma elliptica Spreng.,NE,60,300,"Johnston 1909, catálogos de Margarita y Coche (p. 214): Steriphoma elliptica Spreng.; cita: El Valle, Miller & Johnston, no. 267, July 30, and Johnston, no. 3, July 15, alt. 60-300 m. Small tree, 5 m. high",el_valle
+Cakile aequalis L'Her. ex DC.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 214): Cakile aequalis L'Her. ex DC.; cita: Juan Griego, Ernst",juan_griego
+Lepidium virginicum L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 214): Lepidium virginicum L.; cita: Santa Ana, Ernst. Common to the",santa_ana
+Abrus precatorius L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 214): Abrus precatorius L.; cita: Juan Griego and Santa Ana, Ernst. Common in tropics",santa_ana
+Abrus precatorius L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 214): Abrus precatorius L.; cita: Juan Griego and Santa Ana, Ernst. Common in tropics",juan_griego
+Acacia macracantha H. & B. ex Willd.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 214): Acacia macracantha H. & B. ex Willd.; cita: El Valle, Miller & Johnston, no. 114, Aug. 2, and River trail. El Valle, Johnston, no. 28, July 15",el_valle
+Acacia paniculata Willd.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 214): Acacia paniculata Willd.; cita: Santa Ana, Ernst",santa_ana
+Acacia tamarindifolia (L.) Willd.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 215): Acacia tamarindifolia (L.) Willd.; cita: El Valle, Mi/ler & Johnston, no. 113, July 15",el_valle
+Acacia tamarindifolia (L.) Willd.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 215): Acacia tamarindifolia (L.) Willd.; cita: en route Peilar to Pt. Moreno, Johnston, no. 37, July 8",punta_moreno
+Acacia tamarindifolia (L.) Willd.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 215): Acacia tamarindifolia (L.) Willd.; cita: en route Peilar to Pt. Moreno, Johnston, no. 37, July 8",peilar
+Bauhinia cumanensis HBK.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 215): Bauhinia cumanensis HBK.; cita: South Hill, El Valle, Miller & Johnston, no. 70, July 27. Observed on North Hill, Aug. 15, 1903, not in flower",el_valle
+Bauhinia cumanensis HBK.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 215): Bauhinia cumanensis HBK.; cita: South Hill, El Valle, Miller & Johnston, no. 70, July 27. Observed on North Hill, Aug. 15, 1903, not in flower",south_hill
+Bauhinia cumanensis HBK.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 215): Bauhinia cumanensis HBK.; cita: South Hill, El Valle, Miller & Johnston, no. 70, July 27. Observed on North Hill, Aug. 15, 1903, not in flower",north_hill
+Caesalpinia coriaria (Jacq.) Willd.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 215): Caesalpinia coriaria (Jacq.) Willd.; cita: Santa Ana, Ernst",santa_ana
+Caesalpinia coriaria (Jacq.) Willd.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 215): Caesalpinia coriaria (Jacq.) Willd.; cita: El Valle, Johnston, no. 29",el_valle
+Caesalpinia pulcherrima (L.) Sw.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 215): Caesalpinia pulcherrima (L.) Sw.; cita: Santa Ana, Ernst",santa_ana
+Caesalpinia pulcherrima (L.) Sw.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 215): Caesalpinia pulcherrima (L.) Sw.; cita: El Valle, Miller & Johnston, no. 64, July 22",el_valle
+Cajanus indicus Spreng.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 215): Cajanus indicus Spreng.; cita: El Valle, Miller & Johnston, no. 139, Aug. 6",el_valle
+Calliandra portoricensis Benth.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 215): Calliandra portoricensis Benth.; cita: El Valle, Miller & Johnston, no. 264, July 29",el_valle
+Calliandra panlosia Johnston,NE,300,600,"Johnston 1909, catálogos de Margarita y Coche (p. 216): Calliandra panlosia Johnston; cita: Abundant on hills at alt. 300-600 m.. El Valle to Juan Griego, Miller & Johnston, no. 58, July 22, and Johnston, no. 27, July 2. Endemic",juan_griego_trail
+Canavallia obtusifolia (Lam.) DC.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 216): Canavallia obtusifolia (Lam.) DC.; cita: Juan Griego, Ernst",juan_griego
+Cassia biflora L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 216): Cassia biflora L.; cita: Santa Ana, Ernst",santa_ana
+Cassia biflora L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 216): Cassia biflora L.; cita: El Valle, Miller & Johnston, no. 61, July 22",el_valle
+Cassia emarginata L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 216): Cassia emarginata L.; cita: El Valle, Miller & Johnston, no. 201, July 6, and also Johnston, no. 24, July 15. Growing in the River trail in El Valle and also on the hillside",el_valle
+Cassia fistula L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 216): Cassia fistula L.; cita: El Valle, Miller & Johnston, no. 69, July 15",el_valle
+Cassia nictitans L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 216): Cassia nictitans L.; cita: Margarita, according to Urb., /. c, J). 276; Santa Ana, Ernst",
+Cassia obovata Collad.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 216): Cassia obovata Collad.; cita: El Valle, Miller & Johnston, no. 228, July 26",el_valle
+Cassia occidentalis L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 216): Cassia occidentalis L.; cita: Santa Ana and Asuncion, £?•/?*/",santa_ana
+Cassia occidentalis L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 216): Cassia occidentalis L.; cita: Santa Ana and Asuncion, £?•/?*/",asuncion
+Cassia occidentalis L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 216): Cassia occidentalis L.; cita: El Valle, il/; Miller & Johnston, no. 60, July 11",el_valle
+Cassia oxyphylla Kunth,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 217): Cassia oxyphylla Kunth; cita: El Valle, Miller & Johnston, no. 62, Aug. 5",el_valle
+Cassia sericea Sw.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 217): Cassia sericea Sw.; cita: ^ El Valle, Miller & Johnston, no. 56, July 5",el_valle
+Cassia stenocarpa Vog.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 217): Cassia stenocarpa Vog.; cita: El Valle, Miller & Johnston, no. 210, July 14",el_valle
+Cassia tora L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 217): Cassia tora L.; cita: Santa Ana, Ernst",santa_ana
+Centrosema brasilianum Benth.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 217): Centrosema brasilianum Benth.; cita: Asuncion, Miller & Johnston, no. 54, Aug. 9",asuncion
+Centrosema virginianum (L.) Benth.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 217): Centrosema virginianum (L.) Benth.; cita: El Valle, Miller & Johnston, no. 256, Aug. 15",el_valle
+Cercidium spinosum Tulasne,NE,200,200,"Johnston 1909, catálogos de Margarita y Coche (p. 217): Cercidium spinosum Tulasne; cita: -El Valle, alt. 200 m., Johnston, no. 31, July 3. Shrub, 3 m. high",el_valle
+Cercidium viride (Karst.) Taub.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 217): Cercidium viride (Karst.) Taub.; cita: Santa Ana, Ernst. Found in northern",santa_ana
+Clitoria ternatea L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 218): Clitoria ternatea L.; cita: El Valle, Miller & Johnston, no. 55, July 15, and Johnston, no. 36, July 15. Tropical countries",el_valle
+Cracca caribaea Benth. ex Oerst.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 218): Cracca caribaea Benth. ex Oerst.; cita: El Valle, Miller & Johnston, nos. 135 & 141, July 27 and Aug. 2, respectively",el_valle
+Crotalaria incana L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 218): Crotalaria incana L.; cita: Santa Ana, Ernst",santa_ana
+Crotalaria incana L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 218): Crotalaria incana L.; cita: El Valle, Miller & Johnston, no. 50, July 8",el_valle
+Desmanthus virgatus Willd.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 218): Desmanthus virgatus Willd.; cita: Santa Ana, Ernst",santa_ana
+Desmodium scorpiurus (Sw.) Desv.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 218): Desmodium scorpiurus (Sw.) Desv.; cita: Urb., Symb. Ant., vol. 4, p. 293. Hedysarum Scorpiiirus Sw., Prod. veg. Ind. Occ, p. 107 (1788). El Valle, Miller & Johnston, no. 214, July 12",el_valle
+Desmodium spirale (Sw.) DC.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 218): Desmodium spirale (Sw.) DC.; cita: Santa Ana, Ernst",santa_ana
+Desmodium supinum (Sw.) DC.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 218): Desmodium supinum (Sw.) DC.; cita: El Valle, Miller & Johnston, no. 123, July 14",el_valle
+Enterolobium cyclocarpum (Jacq.) Griseb.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 219): Enterolobium cyclocarpum (Jacq.) Griseb.; cita: Santa Ana, Ernst. Occurs also in Jamaica and Venezuela",santa_ana
+Eriosema crinitum (HBK.) G. Don,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 219): Eriosema crinitum (HBK.) G. Don; cita: Santa Ana, Ernst",santa_ana
+Erythrina corallodendrum L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 219): Erythrina corallodendrum L.; cita: El Valle, Johnston, no. 259, July 16. Venezuela, according to Ernst in World's Columbian exposition at Chicago",el_valle
+Gliricidia lutea Johnston,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 219): Gliricidia lutea Johnston; cita: On dry hillside, El Valle, Miller & Johnston, no. 246, and Johnston, no. 34, Aug. 15. Endemic. Plate 30, fig. 1, la-d",el_valle
+Hymenea courbaril L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 219): Hymenea courbaril L.; cita: El Valle, Johnston, no. 290, Aug",el_valle
+Indigofera subulata Vahl ex Poir.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 219): Indigofera subulata Vahl ex Poir.; cita: El Valle, Miller ct- Johnston, no. 142, July 26",el_valle
+Indigofera suffruticosa Mill.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 219): Indigofera suffruticosa Mill.; cita: Santa Ana, Ernst",santa_ana
+Indigofera suffruticosa Mill.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 219): Indigofera suffruticosa Mill.; cita: El Valle, Miller & Johnston, no. 52, July 26, and Johnston, no. 35, July 24",el_valle
+Inga ingoides (Rich.) Willd.,NE,400,400,"Johnston 1909, catálogos de Margarita y Coche (p. 220): Inga ingoides (Rich.) Willd.; cita: Juan Griego trail, alt. 400 m., Johnston, no. 26, Aug. 12-15. Tree, about 20 m. high",juan_griego_trail
+Inga macrantha Johnston,NE,400,400,"Johnston 1909, catálogos de Margarita y Coche (p. 220): Inga macrantha Johnston; cita: On Juan Griego trail, alt. 400 m., Johnston, no. 25, July 11. Endemic. Plate 28, fig. 1",juan_griego_trail
+Lonchocarpus latifolius (Willd.) HBK.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 220): Lonchocarpus latifolius (Willd.) HBK.; cita: Santa Ana, Ernst",santa_ana
+Lonchocarpus velutinus Benth.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 220): Lonchocarpus velutinus Benth.; cita: El Valle, Johnston, no. 23, July 7",el_valle
+Lonchocarpus violaceus (Jacq.) HBK.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 220): Lonchocarpus violaceus (Jacq.) HBK.; cita: El Valle, Miller & Johnston, no. 257, July 21; and Johnston, no. 22, Aug",el_valle
+Machaerium striatum Johnston,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 220): Machaerium striatum Johnston; cita: North Hill, El Valle, Johnston, no. 124. Aug. 8. En. memic. Plate 28, fig. 2",el_valle
+Machaerium striatum Johnston,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 220): Machaerium striatum Johnston; cita: North Hill, El Valle, Johnston, no. 124. Aug. 8. En. memic. Plate 28, fig. 2",north_hill
+Mimosa fastigiata W.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 220): Mimosa fastigiata W.; impreso entre comillas «""M. fastigiata W."" acc. to Ernst (a combination wholly obscure and probably due to some clerical error)»; cita: Santa Ana, Ernst",santa_ana
+Myrospermum frutescens Jacq.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 220): Myrospermum frutescens Jacq.; cita: Juan Griego, Ernst",juan_griego
+Nissolia wislizeni Gray,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 221): Nissolia wislizeni Gray; cita: El Valle, Miller & Johnston, no. 259, Aug. 4",el_valle
+Parkinsonia aculeata L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 221): Parkinsonia aculeata L.; cita: Urb., Symb. Ant., vol. 4, p. 277.^ Asuncion, Ernst",asuncion
+Parkinsonia aculeata L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 221): Parkinsonia aculeata L.; cita: El Valle, Miller & Johnston, no. 63, July 20",el_valle
+Peltophorum acutifolium,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 221): Peltophorum acutifolium; impreso «P. acutifolium, n. comb.» basado en Caesalpinia acutifolia Johnston; cita: On the hillside, El Valle, Miller & Johnston, no. 200, Aug. 15, and Johnston, no. 33, Aug. 3. Found also on Aruba and Curafoa",el_valle
+Phaseolus lunatus L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 221): Phaseolus lunatus L.; cultivada según la obra; cita: Margarita according to Urban, /. c",
+Pithecolobium ligustrinum (Jacq.) Klotzsch ex Benth.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 221): Pithecolobium ligustrinum (Jacq.) Klotzsch ex Benth.; cita: El Valle, Miller & Johnston, no. 242, July 30, and no. 121; Johnston, no. 38, July 1. Tree, about 8 m. high, and 1.2 dm. in diameter at its base",el_valle
+Pithecolobium unguis-cati (L.) Benth.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 221): Pithecolobium unguis-cati (L.) Benth.; cita: Santa Ana, Ernst",santa_ana
+Pithecolobium unguis-cati (L.) Benth.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 221): Pithecolobium unguis-cati (L.) Benth.; cita: El Valle, Johnston, no. 43, July 14",el_valle
+Platymiscium polystachyum Benth.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 222): Platymiscium polystachyum Benth.; cita: (1853). P. platystachyum Griseb., Fl. Brit. W. Ind., p. 200 (1860). Santa Ana, Ernst",santa_ana
+Poinciana regia Boj. ex Hook.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 222): Poinciana regia Boj. ex Hook.; cita: El Valle, Miller & Johnston, no. 59, July 29",el_valle
+Prosopis juliflora (Sw.) DC.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 222): Prosopis juliflora (Sw.) DC.; cita: Santa Ana, Ernst",santa_ana
+Prosopis juliflora (Sw.) DC.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 222): Prosopis juliflora (Sw.) DC.; cita: El Valle, Johnston, no. 42, July 15. A tree, about 5 m. high, with wide-spreading top",el_valle
+Rhynchosia minima (L.) DC.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 222): Rhynchosia minima (L.) DC.; cita: El Valle, Miller & Johnston, no. 118, July 19",el_valle
+Stylosanthes humilis HBK.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 222): Stylosanthes humilis HBK.; cita: Asuncion, Miller & Johnston, no. 68, Aug. 9",asuncion
+Stylosanthes viscosa Sw.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 222): Stylosanthes viscosa Sw.; cita: El Valle, Miller & Johnston, no. 268, July 30",el_valle
+Stylosanthes viscosa Sw.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 222): Stylosanthes viscosa Sw.; cita: Pt. Mosquito, Johnston, no. 249, Aug. 10",punta_mosquito
+Tamarindus indica L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 222): Tamarindus indica L.; cita: El Valle, Miller & Johnston, no. 65, July 21",el_valle
+Tephrosia cinerea (L.) Pers.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 223): Tephrosia cinerea (L.) Pers.; cita: Santa Ana, Juan Griego, Ernst",santa_ana
+Tephrosia cinerea (L.) Pers.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 223): Tephrosia cinerea (L.) Pers.; cita: Santa Ana, Juan Griego, Ernst",juan_griego
+Tephrosia cinerea (L.) Pers.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 223): Tephrosia cinerea (L.) Pers.; cita: El Valle, Miller & Johnston, no. 136, July 20",el_valle
+Teramnus uncinatus (L.) Sw.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 223): Teramnus uncinatus (L.) Sw.; cita: Juan Griego, Santa Ana, Ernst",santa_ana
+Teramnus uncinatus (L.) Sw.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 223): Teramnus uncinatus (L.) Sw.; cita: Juan Griego, Santa Ana, Ernst",juan_griego
+Vigna vexillata (L.) A. Rich.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 223): Vigna vexillata (L.) A. Rich.; cita: Santa Ana, Ernst. Distributed generally in tropical countries",santa_ana
+Zornia diphylla (L.) Pers.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 223): Zornia diphylla (L.) Pers.; cita: Santa Ana, Ernst",santa_ana
+Oxalis barrelieri Jacq.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 223): Oxalis barrelieri Jacq.; cita: El Valle, Miller & Johnston, no. 122, July 30",el_valle
+Oxalis plumieri Jacq.,NE,795,795,"Johnston 1909, catálogos de Margarita y Coche (p. 223): Oxalis plumieri Jacq.; cita: San Juan Mt., alt. 795 m., Johnston, no. 128, July 6",san_juan_mt
+Erythroxylum havanense Jacq.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 224): Erythroxylum havanense Jacq.; cita: Santa Ana, Ernst",santa_ana
+Erythroxylum havanense Jacq.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 224): Erythroxylum havanense Jacq.; cita: El Valle, River trail, Johnston, no. 72, Aug. 20. Slender tree, 5 m. high",el_valle
+Guajacum arboreum (Jacq.) DC.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 224): Guajacum arboreum (Jacq.) DC.; cita: Santa Ana, Ernst",santa_ana
+Guajacum arboreum (Jacq.) DC.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 224): Guajacum arboreum (Jacq.) DC.; cita: El Valle, Miller & Johnston, no. 20, July 6",el_valle
+Guajacum arboreum (Jacq.) DC.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 224): Guajacum arboreum (Jacq.) DC.; cita: Johnston, no. 30, Aug. 8. Common on the road between Porlamar and Juan Griego byway of Asuncion",juan_griego
+Guajacum arboreum (Jacq.) DC.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 224): Guajacum arboreum (Jacq.) DC.; cita: Johnston, no. 30, Aug. 8. Common on the road between Porlamar and Juan Griego byway of Asuncion",asuncion
+Guajacum arboreum (Jacq.) DC.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 224): Guajacum arboreum (Jacq.) DC.; cita: Johnston, no. 30, Aug. 8. Common on the road between Porlamar and Juan Griego byway of Asuncion",porlamar
+Guajacum officinale L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 224): Guajacum officinale L.; cita: Pt. Mosquito, Johnston, no. 117, Aug. 10",punta_mosquito
+Kallstroemia maxima (L.) Wight & Arn.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 224): Kallstroemia maxima (L.) Wight & Arn.; cita: El Valle, Miller & Johnston, no. 7, July 12",el_valle
+Kallstroemia maxima (L.) Wight & Arn.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 224): Kallstroemia maxima (L.) Wight & Arn.; cita: Juan Griego pond, Johnston, no. 292, Aug. 14",juan_griego
+Tribulus terrestris var. cistoides (L.) Oliv.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 224): Tribulus terrestris var. cistoides (L.) Oliv.; impreso T. terrestris L., ..., var. cistoides (L.) Oliv.; cita: Santa Ana, Ernst",santa_ana
+Tribulus terrestris var. cistoides (L.) Oliv.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 224): Tribulus terrestris var. cistoides (L.) Oliv.; impreso T. terrestris L., ..., var. cistoides (L.) Oliv.; cita: El Valle, Miller & Johnston, no. 98, July 20; Johnston, no. 32, Aug. 3",el_valle
+Amyris maritima Jacq.,NE,500,500,"Johnston 1909, catálogos de Margarita y Coche (p. 225): Amyris maritima Jacq.; cita: San Juan Mt., alt. 500 m., Johnston, no. 277, Aug. 28",san_juan_mt
+Citrus aurantium L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 225): Citrus aurantium L.; cita: El Valle, Miller & Johnston, no. 39, July 11",el_valle
+Esenbeckia pilocarpoides HBK.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 225): Esenbeckia pilocarpoides HBK.; cita: El Valle, Miller & Johnston, no. 226, July 25",el_valle
+Zanthoxylum pterota (L.) HBK.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 225): Zanthoxylum pterota (L.) HBK.; cita: Santa Ana, Ernst",santa_ana
+Castela depressa Turp.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 225): Castela depressa Turp.; cita: , pi. 5 (1806). Juan Griego, Ernst",juan_griego
+Castela nicholsoni Hook.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 225): Castela nicholsoni Hook.; cita: El Valle, Miller & Johnston, no. 236, July 18",el_valle
+Castela nicholsoni Hook.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 225): Castela nicholsoni Hook.; cita: Pt. Moreno, Johnston, no. 118, July 8",punta_moreno
+Suriana maritima L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 226): Suriana maritima L.; cita: Juan Griego, Ernst",juan_griego
+Suriana maritima L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 226): Suriana maritima L.; cita: Pt. Mosquito, Johnston, no. 284, Aug. 10",punta_mosquito
+Bursera simaruba (L.) Sarg.,NE,270,270,"Johnston 1909, catálogos de Margarita y Coche (p. 226): Bursera simaruba (L.) Sarg.; cita: South Hill, El Valle, alt. 270 m., Johnston, no. 270, July 3",el_valle
+Bursera simaruba (L.) Sarg.,NE,270,270,"Johnston 1909, catálogos de Margarita y Coche (p. 226): Bursera simaruba (L.) Sarg.; cita: South Hill, El Valle, alt. 270 m., Johnston, no. 270, July 3",south_hill
+Melia azedarach L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 226): Melia azedarach L.; cita: Cuhivated, El Valle, MiUer & Johnston, no. 112, July 18",el_valle
+Trichilia hirta L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 226): Trichilia hirta L.; cita: Santa Ana, Ernst",santa_ana
+Heteropteris laurifolia (L.) Juss.,NE,300,300,"Johnston 1909, catálogos de Margarita y Coche (p. 226): Heteropteris laurifolia (L.) Juss.; cita: South Hill, El Valle, alt. 300 m.. Miller & Johnston, no. 46, Aug. 1",el_valle
+Heteropteris laurifolia (L.) Juss.,NE,300,300,"Johnston 1909, catálogos de Margarita y Coche (p. 226): Heteropteris laurifolia (L.) Juss.; cita: South Hill, El Valle, alt. 300 m.. Miller & Johnston, no. 46, Aug. 1",south_hill
+Heteropteris laurifolia (L.) Juss.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 226): Heteropteris laurifolia (L.) Juss.; cita: Juan Griego trail, alt. 300. m., Johnston, no. 54, Aug. 14",juan_griego_trail
+Heteropteris purpurea (L.) HBK.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 226): Heteropteris purpurea (L.) HBK.; cita: El Valle, climbing over a hedge of Clerodendron molle, Johnston, no. 55, July 9. Flowers light purple or pink",el_valle
+Malpighia glabra L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 227): Malpighia glabra L.; cita: Juan Griego and Santa Ana, Ernst",santa_ana
+Malpighia glabra L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 227): Malpighia glabra L.; cita: Juan Griego and Santa Ana, Ernst",juan_griego
+Malpighia punicifolia var. vulgaris Ndz.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 227): Malpighia punicifolia var. vulgaris Ndz.; impreso M. punicifolia L., ..., var. vulgaris Ndz.; cita: El Valle, Miller & Johnston, no. 253, Aug. 11; Johnston, no. 130, Aug. 30",el_valle
+Securidaca cordata Johnston,NE,250,250,"Johnston 1909, catálogos de Margarita y Coche (p. 227): Securidaca cordata Johnston; cita: North Hill, El Valle, alt. 250 m., Johnston, no. 60, Aug. 8. Endemic",el_valle
+Securidaca cordata Johnston,NE,250,250,"Johnston 1909, catálogos de Margarita y Coche (p. 227): Securidaca cordata Johnston; cita: North Hill, El Valle, alt. 250 m., Johnston, no. 60, Aug. 8. Endemic",north_hill
+Acalypha macrostachya Jacq.,NE,400,400,"Johnston 1909, catálogos de Margarita y Coche (p. 227): Acalypha macrostachya Jacq.; cita: San Juan Mt., alt. 400 m.; Johnston, no. 122, July 6. A single group of this species was found growing among Heliconia Bihai",san_juan_mt
+Adelia ricinella L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 227): Adelia ricinella L.; cita: Santa Ana, Ernst",santa_ana
+Argithamnia candicans Sw.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 227): Argithamnia candicans Sw.; cita: Juan Griego and Santa Ana, Ernst",santa_ana
+Argithamnia candicans Sw.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 227): Argithamnia candicans Sw.; cita: Juan Griego and Santa Ana, Ernst",juan_griego
+Argithamnia erubescens Johnston,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 228): Argithamnia erubescens Johnston; cita: El Valle, Miller & Johnston, no. 213, July 22; Johnston, no. 58, Aug. 21. Endemic. Plate 30, figs. 4, 4a-c, 5, 5a-c",el_valle
+Croton chamaedrifolius Lam.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 228): Croton chamaedrifolius Lam.; cita: Santa Ana, Ernst",santa_ana
+Croton flavens L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 228): Croton flavens L.; cita: El Valle, Miller & Johnston, no. 38, July 15; Johnston, no. 45, Aug. 8",el_valle
+Croton glandulosus L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 228): Croton glandulosus L.; cita: Hillside, El Valle, Miller & Johnston, no. 5, July 11",el_valle
+Croton helicoideus Muell. Arg.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 228): Croton helicoideus Muell. Arg.; cita: El Valle, Miller & Johnston, no. 232, July 30; Johnston, no. 339, Aug. 8. Found also in St. Vincent",el_valle
+Croton lobatus L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 228): Croton lobatus L.; cita: Santa Ana, Ernst",santa_ana
+Croton lobatus L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 228): Croton lobatus L.; cita: El Valle, Miller & Johnston, no. 120, July 16",el_valle
+Croton margaritensis Johnston,NE,700,700,"Johnston 1909, catálogos de Margarita y Coche (p. 228): Croton margaritensis Johnston; cita: Among shrubs near summit of San Juan Mt., alt. 700 m., Johnston, no. 50, Aug. 28. Endemic. Plate 30, figs. 3 and 3a",san_juan_mt
+Croton milleri Johnston,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 228): Croton milleri Johnston; cita: El Valle, Miller & Johnston, no. 229, July 18; Johnston, no. 48, Aug. 10. Common on the plains between El Valle and Pt. Mosquito. Endemic. Plate 30, figs. 2,...",el_valle
+Croton milleri Johnston,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 228): Croton milleri Johnston; cita: Johnston, no. 48, Aug. 10. Common on the plains between El Valle and Pt. Mosquito. Endemic. Plate 30, figs. 2, 2a-d",punta_mosquito
+Croton niveus Jacq.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 228): Croton niveus Jacq.; cita: Santa Ana, Ernst",santa_ana
+Croton niveus Jacq.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 228): Croton niveus Jacq.; cita: El Valle, Miller & Johnston, no. 107, July 20",el_valle
+Croton ovalifolius Vahl,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 228): Croton ovalifolius Vahl; cita: Santa Ana, Ernst",santa_ana
+Croton ovalifolius Vahl,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 228): Croton ovalifolius Vahl; cita: El Valle, Miller & Johnston, no. 199, July 14; Johnston, no. 46, Aug. 31",el_valle
+Croton populifolius Mill.,NE,500,500,"Johnston 1909, catálogos de Margarita y Coche (p. 229): Croton populifolius Mill.; cita: San Juan Mt., alt. 500 m., Johnston, no. 47, Aug. 28",san_juan_mt
+Croton pseudochina Schlecht.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 229): Croton pseudochina Schlecht.; cita: Santa Ana, Ernst",santa_ana
+Euphorbia buxifolia Lam.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 229): Euphorbia buxifolia Lam.; cita: Juan Griego, Ernst",juan_griego
+Euphorbia buxifolia Lam.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 229): Euphorbia buxifolia Lam.; cita: Pt. Mosquito, Johnston, no. 44, Aug. 10. Found growing on the dunes of shifting sands",punta_mosquito
+Euphorbia hypericifolia L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 229): Euphorbia hypericifolia L.; cita: El Valle, Miller & Johnston, no. 109, July. Var. lasioCARPA Griseb., /. c, p. 54 (1859). E. lasiocarpa Klotzsch, Nov. act. nat. cur., vol. 19, suppl. 1, p. 4...",el_valle
+Euphorbia hypericifolia L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 229): Euphorbia hypericifolia L.; cita: El Valle, Miller & Johnston, no. 109, July. Var. lasioCARPA Griseb., /. c, p. 54 (1859). E. lasiocarpa Klotzsch, Nov. act. nat. cur., vol. 19, suppl. 1, p. 4...",santa_ana
+Euphorbia petiolaris Sims,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 229): Euphorbia petiolaris Sims; cita: El Valle, Miller & Johnston, no. 235, July 18",el_valle
+Euphorbia pilulifera L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 229): Euphorbia pilulifera L.; cita: El Valle, Miller & Johnston, no. 108, July",el_valle
+Euphorbia thymifolia L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 229): Euphorbia thymifolia L.; cita: El Valle, Miller & Johnston, no. 150, Aug. 9",el_valle
+Euphorbia thymifolia L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 229): Euphorbia thymifolia L.; cita: Juan Griego, at the pond and on the seashore, Johnston, no. 251, Aug. 14. Widespread in tropical countries",juan_griego
+Hippomane mancinella L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 229): Hippomane mancinella L.; cita: Juan Griego, Ernst",juan_griego
+Hippomane mancinella L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 229): Hippomane mancinella L.; cita: Pt. Moreno, Johnston, no. 261, July 13",punta_moreno
+Hura crepitans L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 230): Hura crepitans L.; cita: Asuncion, Ernst",asuncion
+Jatropha curcas L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 230): Jatropha curcas L.; cita: Santa Ana, Ernst",santa_ana
+Jatropha curcas L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 230): Jatropha curcas L.; cita: El Valle, Miller & Johnston, no. 237, July 24",el_valle
+Jatropha gossypifolia L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 230): Jatropha gossypifolia L.; cita: Santa Ana, Ernst",santa_ana
+Jatropha gossypifolia L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 230): Jatropha gossypifolia L.; cita: El Valle, Miller & Johnston, no. 27, July 11",el_valle
+Jatropha urens var. stimulosa (Michx.) Muell. Arg.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 230): Jatropha urens var. stimulosa (Michx.) Muell. Arg.; impreso J. urens L., ..., var. stimulosa (Michx.) Muell. Arg.; cita: Santa Ana, Ernst",santa_ana
+Jatropha urens var. stimulosa (Michx.) Muell. Arg.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 230): Jatropha urens var. stimulosa (Michx.) Muell. Arg.; impreso J. urens L., ..., var. stimulosa (Michx.) Muell. Arg.; cita: El Valle, Miller & Jolmstoyi, no. 48, July 8; Johnston, no. 57, Aug. 3",el_valle
+Manihot utilissima Pohl,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 230): Manihot utilissima Pohl; cultivada según la obra; cita: El Valle, Miller & Johnston, no. 102, July 24. Widely cultivated in the hills and on the plain by Asuncion",el_valle
+Manihot utilissima Pohl,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 230): Manihot utilissima Pohl; cultivada según la obra; cita: El Valle, Miller & Johnston, no. 102, July 24. Widely cultivated in the hills and on the plain by Asuncion",asuncion
+Pedilanthus tithymaloides (L.) Poit.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 230): Pedilanthus tithymaloides (L.) Poit.; cita: Santa Ana, Ernst",santa_ana
+Pedilanthus tithymaloides (L.) Poit.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 230): Pedilanthus tithymaloides (L.) Poit.; cita: El Valle, Miller & Johnston, no. 31, July 10; Johnston, no. 59, July 27. Slender shrub, aboui 1 m. high, with red flowers",el_valle
+Phyllanthus niruri L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 231): Phyllanthus niruri L.; cita: Santa Ana, Ernst",santa_ana
+Phyllanthus niruri L.,NE,400,400,"Johnston 1909, catálogos de Margarita y Coche (p. 231): Phyllanthus niruri L.; cita: Juan Griego trail, alt. 400 m., Johnston, no. 140, Aug. 14",juan_griego_trail
+Ricinus communis L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 231): Ricinus communis L.; cita: Santa Ana, Ernst",santa_ana
+Sebastiania corniculata (Juss.) Muell. Arg.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 231): Sebastiania corniculata (Juss.) Muell. Arg.; cita: Margarita according to Ernst",
+Tragia volubilis L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 231): Tragia volubilis L.; cita: Santa Ana, Ernst",santa_ana
+Tragia volubilis L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 231): Tragia volubilis L.; cita: El Valle, Miller & Johnston, no. 15, July 24",el_valle
+Tragia volubilis L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 231): Tragia volubilis L.; cita: Juan Griego trail, Johnston, no. 253, July 31",juan_griego_trail
+Euphorbiacea aff. Actinostemon,NE,400,400,"Johnston 1909, catálogos de Margarita y Coche (p. 231): Euphorbiacea aff. Actinostemon; impreso «Euphorbiacea Actinostemoni affinis» (Genera Euphorbiacearum adhuc indeterminata); Johnston, no. 332 and 333; cita: Johnston, no. 332 and 333, alt. 400 m., July 29",
+Euphorbiacea aff. Argithamnia,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 231): Euphorbiacea aff. Argithamnia; impreso «Euphorbiacea Argithamniae affinis» (Genera Euphorbiacearum adhuc indeterminata); Miller & Johnston, no. 251; cita: Miller & Johnston, no. 251, Aug. 3",
+Anacardium occidentale L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 232): Anacardium occidentale L.; cultivada según la obra; cita: Reported by Ernst. Cultivated in the Asuncion valley",asuncion
+Mangifera indica L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 232): Mangifera indica L.; cultivada según la obra; cita: Cultivated extensively",
+Mauria heterophylla HBK.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 232): Mauria heterophylla HBK.; cita: Juan Griego and Santa Ana, Ernst",santa_ana
+Mauria heterophylla HBK.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 232): Mauria heterophylla HBK.; cita: Juan Griego and Santa Ana, Ernst",juan_griego
+Spondias lutea L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 232): Spondias lutea L.; cultivada según la obra; cita: Cultivated according to Ernst. In the market place of El Valle also",el_valle
+Myginda rhacoma Sw.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 232): Myginda rhacoma Sw.; cita: Juan Griego, Ernst",juan_griego
+Cardiospermum halicacabum L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 233): Cardiospermum halicacabum L.; cita: Santa Ana, Ernst",santa_ana
+Cardiospermum halicacabum L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 233): Cardiospermum halicacabum L.; cita: El Valle, Miller & Johnston, no. 208, July 20,",el_valle
+Melicocca bijuga L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 233): Melicocca bijuga L.; cita: El Valle, Miller & Johnston, no. 128, July 18",el_valle
+Paullinia cururu L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 233): Paullinia cururu L.; cita: El Valle, Miller & Johnston, no. 239, July 30",el_valle
+Paullinia cururu L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 233): Paullinia cururu L.; cita: Tacarigua, Johnston, no. 66, Aug. 14",tacarigua
+Sapindus saponaria L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 233): Sapindus saponaria L.; cita: Santa Ana, Ernst",santa_ana
+Sapindus saponaria L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 233): Sapindus saponaria L.; cita: El Valle, Miller & Johnston, no. 127, July 18",el_valle
+Talisia olivaeformis (HBK.) Radlk.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 233): Talisia olivaeformis (HBK.) Radlk.; cita: Santa Ana, Ernst",santa_ana
+Talisia olivaeformis (HBK.) Radlk.,NE,300,300,"Johnston 1909, catálogos de Margarita y Coche (p. 233): Talisia olivaeformis (HBK.) Radlk.; cita: El Valle, alt. 300 m., Johnston, no. 299, July 4",el_valle
+Urvillea ulmacea HBK.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 233): Urvillea ulmacea HBK.; cita: El Valle, Miller & Johnston, no. 23, July 31",el_valle
+Cissus sicyoides L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 234): Cissus sicyoides L.; cita: Santa Ana, Ernst",santa_ana
+Cissus sicyoides L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 234): Cissus sicyoides L.; cita: El Valle, Miller & Johnston, no. 244, Aug. 1",el_valle
+Corchorus acutangulus Lam.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 234): Corchorus acutangulus Lam.; cita: El Valle, Miller & Johnston, no. 97, July 11",el_valle
+Corchorus hirsutus L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 234): Corchorus hirsutus L.; cita: Juan Griego, Ernst",juan_griego
+Corchorus siliquosus L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 234): Corchorus siliquosus L.; cita: Santa Ana, Ernst",santa_ana
+Triumfetta lappula L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 234): Triumfetta lappula L.; cita: Santa Ana, Ernst",santa_ana
+Abutilon crispum (L.) G. Don,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 235): Abutilon crispum (L.) G. Don; cita: El Valle, Miller & Johnston, no. 71",el_valle
+Abutilon crispum (L.) G. Don,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 235): Abutilon crispum (L.) G. Don; cita: Juan Griego, Johnston, no. 271, Aug. 14",juan_griego
+Abutilon umbellatum (L.) Sweet,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 235): Abutilon umbellatum (L.) Sweet; cita: El Valle, Miller & Johnston, no. 152, July 7",el_valle
+Bastardia viscosa HBK.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 235): Bastardia viscosa HBK.; cita: Asuncion, Ernst",asuncion
+Cienfuegosia heterophylla (Vent.) Garcke,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 235): Cienfuegosia heterophylla (Vent.) Garcke; cita: (1860). Redutea heterophylla Vent., Descr. pi. jard. Cels, pi. 11 (1800). El Valle, Miller & Johnston, no. 66, July 5",el_valle
+Gossypium barbadense L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 235): Gossypium barbadense L.; cita: El Valle, Miller & Johnston, no. 207, July 31",el_valle
+Malvastrum spicatum Gray,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 235): Malvastrum spicatum Gray; cita: Santa Ana, Ermt",santa_ana
+Pavonia spinifex Cav.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 236): Pavonia spinifex Cav.; cita: Juan Griego, Ernst",juan_griego
+Sida acuta Burm. f.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 236): Sida acuta Burm. f.; cita: Santa Ana, Errist",santa_ana
+Sida ciliaris L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 236): Sida ciliaris L.; cita: Santa Ana, Ernst",santa_ana
+Sida ciliaris L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 236): Sida ciliaris L.; cita: El Valle, Miller & Johnston, no. 209, Aug. 9",el_valle
+Sida rhombifolia L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 236): Sida rhombifolia L.; cita: Santa Ana, £r?i5i",santa_ana
+Sida spinosa var. angustifolia (Lam.) Griseb.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 236): Sida spinosa var. angustifolia (Lam.) Griseb.; impreso S. spinosa L., ..., var. angustifolia (Lam.) Griseb.; cita: Asuncion, Miller & Johnston, no. 6, July 30. Found in tropical countries",asuncion
+Thespesia populnea (L.) Soland. ex Correa,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 236): Thespesia populnea (L.) Soland. ex Correa; cita: Juan Griego, Ernst",juan_griego
+Wissadula periplocifolia (L.) Griseb.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 236): Wissadula periplocifolia (L.) Griseb.; cita: El Valle, Miller & Johnston, no. 126, Aug. 31",el_valle
+Bombax cumanense HBK.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 237): Bombax cumanense HBK.; cita: Santa Ana, Ernst",santa_ana
+Guazuma ulmifolia Lam.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 237): Guazuma ulmifolia Lam.; cita: Santa Ana, Ernst",santa_ana
+Helicteres baruensis Jacq.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 237): Helicteres baruensis Jacq.; cita: Santa Ana, Ernst",santa_ana
+Melochia tomentosa L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 237): Melochia tomentosa L.; cita: Santa Ana, Ernst",santa_ana
+Melochia tomentosa L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 237): Melochia tomentosa L.; cita: El Valle, Miller & Johnston, no. 44, July 5",el_valle
+Melochia tomentosa L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 237): Melochia tomentosa L.; cita: Juan Griego trail, Johnston, no. 56, July 31. Shrub, 1 m. high",juan_griego_trail
+Waltheria americana L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 237): Waltheria americana L.; cita: El Valle, Miller & Johnston, no. 202, July 8",el_valle
+Caracasia tremadena (Ernst) Szyszyl.,NE,700,700,"Johnston 1909, catálogos de Margarita y Coche (p. 237): Caracasia tremadena (Ernst) Szyszyl.; cita: Alt. 700 m., San Juan Mt., Johnston, no. 279, Aug. 28. A shrub, 2 m. high",san_juan_mt
+Clusia flava Jacq.,NE,700,700,"Johnston 1909, catálogos de Margarita y Coche (p. 238): Clusia flava Jacq.; cita: San Juan Mt., alt. 700 m., Johnston, no. 133, July 31. Occurs also in Jamaica",san_juan_mt
+Bixa orellana L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 238): Bixa orellana L.; cita: Santa Ana, Ernst",santa_ana
+Bixa orellana L.,NE,300,300,"Johnston 1909, catálogos de Margarita y Coche (p. 238): Bixa orellana L.; cita: Juan Griego trail on open hillside, alt. 300 m., Johnston, no. 11, July 2. Shrub, 3—4 m. high.—-",juan_griego_trail
+Hybanthus oppositifolius (L.),NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 238): Hybanthus oppositifolius (L.); impreso «n. comb.» en la obra; cita: El Valle, Miller & Johnston, no. 124, July 6",el_valle
+Rinorea marginata (Tr. & Planch.) Rusby,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 238): Rinorea marginata (Tr. & Planch.) Rusby; impreso «R. marginata (Tr. & Planch.) Rusby in herb.»; cita: El Valle, Miller & Johnston, no. 225, July 27",el_valle
+Rinorea marginata (Tr. & Planch.) Rusby,NE,300,300,"Johnston 1909, catálogos de Margarita y Coche (p. 238): Rinorea marginata (Tr. & Planch.) Rusby; impreso «R. marginata (Tr. & Planch.) Rusby in herb.»; cita: San Juan Mt., alt. 300 m., Johnston, no. 120, Aug. 28",san_juan_mt
+Sauvagesia erecta L.,NE,795,795,"Johnston 1909, catálogos de Margarita y Coche (p. 238): Sauvagesia erecta L.; cita: San Juan Mt., alt. 795 m., Johnston, no. 90, Aug. 28",san_juan_mt
+Casearia parvifolia Willd.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 239): Casearia parvifolia Willd.; cita: South Hill, El Valle, Johnston, no. 129, Aug. 31",el_valle
+Casearia parvifolia Willd.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 239): Casearia parvifolia Willd.; cita: South Hill, El Valle, Johnston, no. 129, Aug. 31",south_hill
+Casearia guianensis (Aubl.),NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 239): Casearia guianensis (Aubl.); impreso «n. comb.» en la obra; cita: El Valle, Miller & Johnston, no. 19, Aug. 5",el_valle
+Casearia spiralis Johnston,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 239): Casearia spiralis Johnston; cita: El Valle, River trail, Johnston, no. 283, Aug. 30. Endemic",el_valle
+Casearia sylvestris Sw.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 239): Casearia sylvestris Sw.; cita: El Valle, Miller & Johnston, no. 105, July 18",el_valle
+Casearia sylvestris Sw.,NE,500,500,"Johnston 1909, catálogos de Margarita y Coche (p. 239): Casearia sylvestris Sw.; cita: San Juan Mt., alt. 500 m., Johnston, no. 266, July 19",san_juan_mt
+Xylosma nitidum (Hellen.) Gray ex Griseb.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 239): Xylosma nitidum (Hellen.) Gray ex Griseb.; cita: Santa Ana, Ernst. Distributed in tropical America",santa_ana
+Turnera diffusa Willd. ex Schult.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 239): Turnera diffusa Willd. ex Schult.; cita: El Valle, Miller & Johnston, no. 266, July 30, and Johiston, no. 288, July 15",el_valle
+Turnera ulmifolia L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 239): Turnera ulmifolia L.; cita: Asuncion, Miller & Johnston, no. 223, July 30",asuncion
+Passiflora foetida L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 240): Passiflora foetida L.; cita: Santa Ana, Ernst",santa_ana
+Passiflora foetida L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 240): Passiflora foetida L.; cita: El Valle, Miller & Johnston, no. 85, July 9, and Johnston, no. 63, Aug. 3",el_valle
+Passiflora laurifolia L.,NE,450,450,"Johnston 1909, catálogos de Margarita y Coche (p. 240): Passiflora laurifolia L.; cita: Juan Griego trail, alt. 450 m., Johnstoyi, no. 289, Aug. 12 to 15",juan_griego_trail
+Passiflora monticola Johnston,NE,700,795,"Johnston 1909, catálogos de Margarita y Coche (p. 240): Passiflora monticola Johnston; cita: Climbing over low shrubs at the mountain top, alt. 700 to 795 m., San Juan Mt., Johnston, no. 64, July 11. Endemic",san_juan_mt
+Passiflora nitens Johnston,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 240): Passiflora nitens Johnston; cita: El Valle, South Hill, Johnston, no. 65, Aug. 31. Endemic",el_valle
+Passiflora nitens Johnston,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 240): Passiflora nitens Johnston; cita: El Valle, South Hill, Johnston, no. 65, Aug. 31. Endemic",south_hill
+Carica papaya L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 240): Carica papaya L.; cultivada según la obra; cita: In Asuncion valley",asuncion
+Mentzelia aspera L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 240): Mentzelia aspera L.; cita: Juan Griego, Ernst",juan_griego
+Begonia scandens Sw.,NE,400,400,"Johnston 1909, catálogos de Margarita y Coche (p. 240): Begonia scandens Sw.; cita: Juan Griego trail, alt. 400 m., Johnston, no. 291, July 31",juan_griego_trail
+Cereus caripensis (HBK.) DC.,NE,300,300,"Johnston 1909, catálogos de Margarita y Coche (p. 241): Cereus caripensis (HBK.) DC.; cita: South Hill, El Valle, alt. 300 m., Johnston, no. 217, July IS",el_valle
+Cereus caripensis (HBK.) DC.,NE,300,300,"Johnston 1909, catálogos de Margarita y Coche (p. 241): Cereus caripensis (HBK.) DC.; cita: South Hill, El Valle, alt. 300 m., Johnston, no. 217, July IS",south_hill
+Cereus eburneus Salm-Dyck,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 241): Cereus eburneus Salm-Dyck; cita: • El Valle, Johnston, no. 342, July 27",el_valle
+Cereus jamacaru DC.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 241): Cereus jamacaru DC.; cita: Tacarigua, Johnston, no. 341, Aug. 15",tacarigua
+Cereus margaritensis Johnston,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 241): Cereus margaritensis Johnston; cita: El Valle, on the hillside, Johnston^ no. 344, July 27. Endemic",el_valle
+Cereus swartzii Griseb.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 241): Cereus swartzii Griseb.; cita: Santa Ana, Ernst. Found also in Jamaica",santa_ana
+Mammillaria simplex Haw.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 241): Mammillaria simplex Haw.; cita: Juan Griego, Ernst",juan_griego
+Melocactus communis Link & Otto,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 241): Melocactus communis Link & Otto; cita: Juan Griego, Ernst",juan_griego
+Melocactus communis Link & Otto,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 241): Melocactus communis Link & Otto; cita: El Valle, plain by sea. Miller & Johnston, no. 272, Aug. 3",el_valle
+Melocactus communis Link & Otto,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 241): Melocactus communis Link & Otto; cita: Pt. Moreno, Jo/««5toH, no. 343, Aug. 10",punta_moreno
+Opuntia leptocaulis DC.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 241): Opuntia leptocaulis DC.; cita: (1828). En route El Valle to San Antonio, Johnston, no. 340, Aug. 3",el_valle
+Opuntia leptocaulis DC.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 241): Opuntia leptocaulis DC.; cita: (1828). En route El Valle to San Antonio, Johnston, no. 340, Aug. 3",san_antonio
+Opuntia tuna Mill.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 241): Opuntia tuna Mill.; cita: Common ever}^4iere on the plains and hillsides.El Valle, Johnston, no. 218, July 4",el_valle
+Pereskia opuntiaeflora DC.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 241): Pereskia opuntiaeflora DC.; cita: Pt. Moreno, Johnston, no. 216",punta_moreno
+Rhipsalis cassutha Gaertn.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 242): Rhipsalis cassutha Gaertn.; cita: El Valle, Johnston, no. 16. Found hanging from the branches of trees",el_valle
+Daphnopsis americana (Mill.),NE,450,450,"Johnston 1909, catálogos de Margarita y Coche (p. 242): Daphnopsis americana (Mill.); impreso «n. comb.» en la obra; cita: Juan Griego trail, alt. 450 m., Johnston, no. 257, Aug. 14",juan_griego_trail
+Rotala dentifera (Gray) Koehne,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 242): Rotala dentifera (Gray) Koehne; cita: (1881). Avnnannia dentifera Gray, PL Wright., vol. 2, p. 55(1853). Juan Griego, Johnston, no. 276, Aug. 14",juan_griego
+Rhizophora mangle L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 242): Rhizophora mangle L.; cita: Laguna Chica, Johnston, no. 246, Aug. 10, also at Pt. Piedras, and at Laguna Grande",laguna_chica
+Rhizophora mangle L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 242): Rhizophora mangle L.; cita: Laguna Chica, Johnston, no. 246, Aug. 10, also at Pt. Piedras, and at Laguna Grande",punta_piedras
+Myrcia coriacea (Vahl) DC.,NE,780,780,"Johnston 1909, catálogos de Margarita y Coche (p. 242): Myrcia coriacea (Vahl) DC.; cita: San Juan Mt., alt. 780 m., Johnston, no. 263, July 6. These specimens differ from the tj'pical form in having ova! leaves with short bhmt points, and in havi...",san_juan_mt
+Psidium guajava L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 243): Psidium guajava L.; cita: El Valle, Miller & Johnston, no. 140, July 14, and Johnston, no. 244, July 2. A'enezuela: Cumana, Loefling Reise nach den spanischen Landern, p. 152-153. Com...",el_valle
+Combretum secundum Jacq.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 243): Combretum secundum Jacq.; cita: Santa Ana, Ernst",santa_ana
+Conocarpus erectus L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 243): Conocarpus erectus L.; cita: Juan Griego, Ernst",juan_griego
+Conocarpus erectus L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 243): Conocarpus erectus L.; cita: Laguna Chica, Johnston, no. 215, Aug. 10",laguna_chica
+Laguncularia racemosa Gaertn. f.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 243): Laguncularia racemosa Gaertn. f.; cita: Juan Griego, Ernst",juan_griego
+Laguncularia racemosa Gaertn. f.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 243): Laguncularia racemosa Gaertn. f.; cita: Laguna Chica, Johnston, no. 247, Aug. 10",laguna_chica
+Quisqualis indica L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 243): Quisqualis indica L.; cultivada según la obra; cita: El Valle, Miller & Johnston, no. 91, July 29. Cultivated in Margarita from ti'opical Asia",el_valle
+Terminalia buceras (L.) Wright,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 243): Terminalia buceras (L.) Wright; cita: San Juan :\It., Johnston, no. 275, Aug. 28",san_juan
+Blakea monticola Johnston,NE,700,795,"Johnston 1909, catálogos de Margarita y Coche (p. 244): Blakea monticola Johnston; cita: Abundant on the exposed top of San Juan Mt., alt. 700 to 795 m., Johnston, no. 51, July 6. Shrub, 1-2 m. high, branching copiously",san_juan_mt
+Clidemia neglecta D. Don,NE,600,600,"Johnston 1909, catálogos de Margarita y Coche (p. 244): Clidemia neglecta D. Don; cita: El Valle, alt. 600 m., Miller & Johnston, no. 33, July 25",el_valle
+Miconia laevigata (L.) DC.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 244): Miconia laevigata (L.) DC.; cita: El Valle, Miller & Johnston, no. 119, July 24",el_valle
+Miconia laevigata (L.) DC.,NE,600,600,"Johnston 1909, catálogos de Margarita y Coche (p. 244): Miconia laevigata (L.) DC.; cita: San Juan Mt., alt. 600 m., Johnston, no. 52, July 11",san_juan_mt
+Miconia prasina (Sw.) DC.,NE,450,450,"Johnston 1909, catálogos de Margarita y Coche (p. 244): Miconia prasina (Sw.) DC.; cita: Juan Griego trail, alt. 450 m., Johnston, no. 53, Aug. 12-15. A slender tree, about 7 m. high, with small white flowers",juan_griego_trail
+Jussiaea suffruticosa L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 244): Jussiaea suffruticosa L.; cita: Juan Griego, Miller & Johnston, no. 45, Aug. 9. Common to tropical countries",juan_griego
+Gilibertia arborea (L.) March.,NE,450,450,"Johnston 1909, catálogos de Margarita y Coche (p. 244): Gilibertia arborea (L.) March.; cita: Juan Griego trail, alt. 450 m., Johnston, no. 112, July 31",juan_griego_trail
+Oreopanax capitatum (Jacq.) Dcne. & Planch.,NE,450,450,"Johnston 1909, catálogos de Margarita y Coche (p. 245): Oreopanax capitatum (Jacq.) Dcne. & Planch.; cita: (1854). Aralia capitata Jacq., Hist. Stirp. Am., p. 89 (1763). Juan Griego trail, alt. 450 m., Johnston, no. 308, Aug. 12-15",juan_griego_trail
+Vaccinium latifolium B. & H. f.,NE,700,700,"Johnston 1909, catálogos de Margarita y Coche (p. 245): Vaccinium latifolium B. & H. f.; cita: San Juan Mt., alt. 700 m., Johnston, no. 272, Aug. 28",san_juan_mt
+Vaccinium latifolium B. & H. f.,NE,450,450,"Johnston 1909, catálogos de Margarita y Coche (p. 245): Vaccinium latifolium B. & H. f.; cita: also found on Juan Griego trail, alt. 450 m., July 31",juan_griego_trail
+Plumbago capensis Thunb.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 245): Plumbago capensis Thunb.; cultivada según la obra; cita: El Valle, in a garden, Miller & Johnston, no. 117, July 29. Cultivated in Margarita from South Africa",el_valle
+Plumbago scandens L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 245): Plumbago scandens L.; cita: Santa Ana, Ernst",santa_ana
+Plumbago scandens L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 245): Plumbago scandens L.; cita: El Valle, Miller & Johnston, no. 36, July 17",el_valle
+Achras zapota L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 245): Achras zapota L.; cultivada según la obra; cita: El Valle, Miller & Johnston, no. 103. Cultivated in El Valle, Asuncion, and Tacarigua. Found in tropical countries",el_valle
+Achras zapota L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 245): Achras zapota L.; cultivada según la obra; cita: El Valle, Miller & Johnston, no. 103. Cultivated in El Valle, Asuncion, and Tacarigua. Found in tropical countries",asuncion
+Achras zapota L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 245): Achras zapota L.; cultivada según la obra; cita: El Valle, Miller & Johnston, no. 103. Cultivated in El Valle, Asuncion, and Tacarigua. Found in tropical countries",tacarigua
+Bumelia cuneata Sw.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 246): Bumelia cuneata Sw.; cita: Pt. Mosquito, east of Laguna Chica, Johnston, no. 273, Aug. 10, and Coche, Aug. 5",punta_mosquito
+Bumelia cuneata Sw.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 246): Bumelia cuneata Sw.; cita: Pt. Mosquito, east of Laguna Chica, Johnston, no. 273, Aug. 10, and Coche, Aug. 5",laguna_chica
+Linociera caribaea (Jacq.) Knobl.,NE,350,350,"Johnston 1909, catálogos de Margarita y Coche (p. 246): Linociera caribaea (Jacq.) Knobl.; cita: Juan Griego trail, alt. 350 m., Johnston, no. 136, July 2. Tree, 10 m. high",juan_griego_trail
+Coutoubea densiflora Mart.,NE,650,650,"Johnston 1909, catálogos de Margarita y Coche (p. 246): Coutoubea densiflora Mart.; cita: San Juan Mt., alt. 650 m., Johnston, no. 123, July 6",san_juan_mt
+Echites secundiflora A. DC.,NE,750,750,"Johnston 1909, catálogos de Margarita y Coche (p. 246): Echites secundiflora A. DC.; cita: San Juan Mt., alt. 750 m., Johnston, no. 137, July 11",san_juan_mt
+Echites subsagittata Ruiz & Pav.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 246): Echites subsagittata Ruiz & Pav.; cita: Santa Ana, Ernst",santa_ana
+Echites umbellata Jacq.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 246): Echites umbellata Jacq.; cita: Santa Ana, Ernst",santa_ana
+Nerium oleander L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 247): Nerium oleander L.; cultivada según la obra; cita: El Valle, Miller & Johnston, no. 209, July 11. Cultivated for ornament in all warm countries",el_valle
+Plumeria alba L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 247): Plumeria alba L.; cita: Santa Ana, Ernst",santa_ana
+Plumeria caracasana Johnston,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 247): Plumeria caracasana Johnston; cita: El Valle, Miller & Johnston, no. 100, July 24",el_valle
+Rauvolfia lamarkii DC.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 247): Rauvolfia lamarkii DC.; cita: El Valle, Miller & Johnston, no. 43, July 5, and Johnston, no. 135, July 15",el_valle
+Tabernaemontana amygdalifolia Jacq.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 247): Tabernaemontana amygdalifolia Jacq.; cita: El Valle, Miller & Johnston, no. 90, and Johnston, no. 68, July 1",el_valle
+Tabernaemontana psychotrifolia HBK.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 247): Tabernaemontana psychotrifolia HBK.; cita: Santa Ana, Ernst",santa_ana
+Thevetia nereifolia Juss. ex Steud.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 247): Thevetia nereifolia Juss. ex Steud.; cultivada según la obra; cita: Mart., Fl. Bras., vol. 6, pt. 1, pi. 10. Santa Ana, Ernst",santa_ana
+Thevetia nereifolia Juss. ex Steud.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 247): Thevetia nereifolia Juss. ex Steud.; cultivada según la obra; cita: El Valle, garden. Miller & Johnston, no. 101, July 31",el_valle
+Asclepias curassavica L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 248): Asclepias curassavica L.; cita: Santa Ana, Ernst",santa_ana
+Asclepias curassavica L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 248): Asclepias curassavica L.; cita: El Valle, Miller & Johnston, no. 84, July 11",el_valle
+Calotropis procera (Willd.) Dryand.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 248): Calotropis procera (Willd.) Dryand.; cita: Juan Griego, Ernst",juan_griego
+Calotropis procera (Willd.) Dryand.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 248): Calotropis procera (Willd.) Dryand.; cita: El Valle, Miller d: Johnston, no. 252, July 6",el_valle
+Ditassa subulata Johnston,NE,740,740,"Johnston 1909, catálogos de Margarita y Coche (p. 248): Ditassa subulata Johnston; cita: San Juan Mt., climbing over low shrubs at the summit, alt. 740 m., Johnston, no. 262, July 6. Endemic",san_juan_mt
+Ibatia maritima (L.) Dcne.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 248): Ibatia maritima (L.) Dcne.; cita: Juan Griego, Ernst",juan_griego
+Marsdenia maculata Hook.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 248): Marsdenia maculata Hook.; cita: El Valle, Miller & Johnston, no. 17, July 18, and Johnston, no. 67, Aug. 8. A vine hanging from trees",el_valle
+Metastelma schlectendahlii Dcne.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 248): Metastelma schlectendahlii Dcne.; cita: El Valle, Miller & Johnston, no. 14, July 14",el_valle
+Sarcostemma glauca HBK.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 249): Sarcostemma glauca HBK.; cita: , vol. 3, p. 194, pi. 229 (1818). Santa Ana, Ernst",santa_ana
+Cuscuta australis R. Br.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 249): Cuscuta australis R. Br.; cita: Santa Ana, Ernst",santa_ana
+Evolvulus arenicola Johnston,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 249): Evolvulus arenicola Johnston; cita: Along the trail from Porlamar to San Antonio, Miller & Johnston, no. 218, Aug. 2. Endemic",san_antonio
+Evolvulus arenicola Johnston,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 249): Evolvulus arenicola Johnston; cita: Along the trail from Porlamar to San Antonio, Miller & Johnston, no. 218, Aug. 2. Endemic",porlamar
+Evolvulus filipes Mart.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 249): Evolvulus filipes Mart.; cita: El Valle, Miller & Johnston, no. 16, Aug. 9",el_valle
+Evolvulus incanus Pers.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 249): Evolvulus incanus Pers.; cita: Griseb., Fl. Brit. W. Ind., p. 475. Santa Ana, Ernst",santa_ana
+Evolvulus mucronatus Sw. ex Wikstr.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 249): Evolvulus mucronatus Sw. ex Wikstr.; cita: Santa Ana, Ernst",santa_ana
+Ipomoea batatas Poir.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 249): Ipomoea batatas Poir.; cultivada según la obra; cita: (1804); Griseb., Fl. Brit. W. Ind., p. 468. Cultivated, according to Ernst",
+Ipomoea pes-caprae (L.) Sweet,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 249): Ipomoea pes-caprae (L.) Sweet; cita: Juan Griego, Ernst",juan_griego
+Ipomoea carnea Jacq.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 249): Ipomoea carnea Jacq.; cita: El Valle, Miller & Johnston, no. 79, July 18, and Johnston, no. 80, Aug. 8, and no. 39",el_valle
+Ipomoea coccinea L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 250): Ipomoea coccinea L.; cita: El Valle, Miller & Johnston, no. 75, July 19",el_valle
+Ipomoea quamoclit L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 250): Ipomoea quamoclit L.; cita: El Valle, Miller & Johnston, no. 76, July 12",el_valle
+Ipomoea sinuata Orteg.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 250): Ipomoea sinuata Orteg.; cita: Asuncion, Miller & Johnston, no. 78, Aug. 9",asuncion
+Ipomoea trifida G. Don,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 250): Ipomoea trifida G. Don; cita: El Valle, Miller & Johnston, no. 77, July 16",el_valle
+Ipomoea tuberosa L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 250): Ipomoea tuberosa L.; cita: Santa Ana, Ernst",santa_ana
+Jacquemontia violacea (Vahl.) Choisy,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 250): Jacquemontia violacea (Vahl.) Choisy; cita: El Valle, Miller & Johnston, no. 80, July 12",el_valle
+Bourreria exsucca Jacq.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 250): Bourreria exsucca Jacq.; cita: Santa Ana, Ernst",santa_ana
+Bourreria exsucca Jacq.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 250): Bourreria exsucca Jacq.; cita: El Valle, Miller & Johnston, no. 10, July 8, and Johnston, no. 86, July 15. A slender tree, 3 to 4 m. high",el_valle
+Cordia alba (Jacq.) Roem. & Schult.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 250): Cordia alba (Jacq.) Roem. & Schult.; cita: El Valle, MUler & Johmton, no. 72, July G, and Johnston, no. 87, July 24",el_valle
+Cordia cylindristachya (Ruiz & Pav.) Roem. & Schult.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 251): Cordia cylindristachya (Ruiz & Pav.) Roem. & Schult.; cita: Juan Griego, Santa Ana, Ernst",santa_ana
+Cordia cylindristachya (Ruiz & Pav.) Roem. & Schult.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 251): Cordia cylindristachya (Ruiz & Pav.) Roem. & Schult.; cita: Juan Griego, Santa Ana, Ernst",juan_griego
+Cordia cylindristachya (Ruiz & Pav.) Roem. & Schult.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 251): Cordia cylindristachya (Ruiz & Pav.) Roem. & Schult.; cita: El Valle, Miller & Johnston, no. 26, July 4, and Johnston, no. 85, July 15",el_valle
+Cordia discolor Cham.,NE,570,570,"Johnston 1909, catálogos de Margarita y Coche (p. 251): Cordia discolor Cham.; cita: San Juan Mt., alt. 570 m., Johnston, no. 296, July 19. Leaves narrower than in the t^'jiical specimen",san_juan_mt
+Cordia gerascanthus Jacq.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 251): Cordia gerascanthus Jacq.; cita: Santa Ana, Ernst",santa_ana
+Cordia globosa (Jacq.) HBK.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 251): Cordia globosa (Jacq.) HBK.; cita: El Valle, Miller & Johnston, no. 221, July 18",el_valle
+Cordia globosa (Jacq.) HBK.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 251): Cordia globosa (Jacq.) HBK.; cita: Asuncion, Johnston, no. 84, July 9. Slender bush, 2-3 m. high",asuncion
+Cordia reticulata Vahl,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 251): Cordia reticulata Vahl; cita: Juan Griego, Ernst",juan_griego
+Cordia sebestena L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 251): Cordia sebestena L.; cita: Juan Griego, Ernst",juan_griego
+Cordia sebestena L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 251): Cordia sebestena L.; cita: El Valle, Miller & Johnston, no. 219, July 26",el_valle
+Heliotropium curassavicum L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 251): Heliotropium curassavicum L.; cita: Juan Griego, Ernst",juan_griego
+Heliotropium filiforme HBK.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 251): Heliotropium filiforme HBK.; cita: El Valle, Miller & Johnston, no. 148, Aug. 8",el_valle
+Heliotropium filiforme HBK.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 251): Heliotropium filiforme HBK.; cita: Juan Griego, Johnston, no. 331, Aug. 14",juan_griego
+Heliotropium indicum L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 252): Heliotropium indicum L.; cita: Juan Griego, Santa Ana, Asuncion, Ernst",santa_ana
+Heliotropium indicum L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 252): Heliotropium indicum L.; cita: Juan Griego, Santa Ana, Asuncion, Ernst",juan_griego
+Heliotropium indicum L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 252): Heliotropium indicum L.; cita: Juan Griego, Santa Ana, Asuncion, Ernst",asuncion
+Heliotropium indicum L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 252): Heliotropium indicum L.; cita: El Valle, Miller & Johnston, no. 206, July 5, and Johnston, no. 49, July 15. Found in all tropical countries",el_valle
+Heliotropium parviflorum L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 252): Heliotropium parviflorum L.; cita: El Valle, Miller & Johnston, no. 32, July 7, and Johnston, no. 93, Aug. 8",el_valle
+Heliotropium parviflorum L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 252): Heliotropium parviflorum L.; cita: also found at Juan Griego",juan_griego
+Tournefortia gnaphalodes R. Br.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 252): Tournefortia gnaphalodes R. Br.; cita: Juan Griego, Ernst",juan_griego
+Tournefortia gnaphalodes R. Br.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 252): Tournefortia gnaphalodes R. Br.; cita: Pt. Moreno, Johnston, no. 105, July 8",punta_moreno
+Tournefortia hirsutissima L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 252): Tournefortia hirsutissima L.; cita: El Valle, Miller & Johnston, no. 47",el_valle
+Tournefortia incana Lam.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 252): Tournefortia incana Lam.; cita: Santa Ana, Ernst",santa_ana
+Tournefortia scandens Mill.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 252): Tournefortia scandens Mill.; cita: El Valle, Miller & Johnston, no. 2, Aug. 2, and no. 249, July 20, and Johnston, no. 254, July 27",el_valle
+Tournefortia volubilis L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 252): Tournefortia volubilis L.; cita: Santa Ana, Ernst",santa_ana
+Avicennia nitida Jacq.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 252): Avicennia nitida Jacq.; cita: Pt. Mosquito, Johnston, no. 139, Aug. 10",punta_mosquito
+Bouchea ehrenbergii Cham.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 253): Bouchea ehrenbergii Cham.; cita: El Valle, Miller & Johiston, no. 205, July 20",el_valle
+Citharexylum quadrangulare Jacq.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 253): Citharexylum quadrangulare Jacq.; cita: Santa Ana, Ernst",santa_ana
+Clerodendron molle HBK.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 253): Clerodendron molle HBK.; cita: El Valle, Miller & Johnston, no. 8, July 30; en route El Valle to Asuncion, Johnston, no. 82, July 9. A form with small flowers, especially a small calyx. Sh...",el_valle
+Clerodendron molle HBK.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 253): Clerodendron molle HBK.; cita: en route El Valle to Asuncion, Johnston, no. 82, July 9. A form with small flowers, especially a small calyx. Short spines occur in some axils",asuncion
+Duranta plumieri Jacq.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 253): Duranta plumieri Jacq.; cita: Santa Ana, Ernst",santa_ana
+Duranta plumieri Jacq.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 253): Duranta plumieri Jacq.; cita: El Valle, Miller & Johnston, no. 115, July 15",el_valle
+Lantana camara L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 253): Lantana camara L.; cita: Santa Ana, Ernst",santa_ana
+Lantana camara L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 253): Lantana camara L.; cita: El Valle, Miller & Johnston, no. 95, July 6",el_valle
+Lantana lilacina Desf.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 253): Lantana lilacina Desf.; cita: El Valle, Miller & Johnston, no. 94",el_valle
+Lantana reticulata Pers.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 254): Lantana reticulata Pers.; cita: Santa Ana, Ernst",santa_ana
+Lantana trifolia L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 254): Lantana trifolia L.; cita: Santa Ana, Ernst",santa_ana
+Lippia geminata HBK.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 254): Lippia geminata HBK.; cita: Santa Ana, Ernst",santa_ana
+Lippia geminata HBK.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 254): Lippia geminata HBK.; cita: El Valle, Miller & Johnston, no. 125, Aug. 16, and Johnston, no. 81, Aug. 8",el_valle
+Lippia micromera Schauer,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 254): Lippia micromera Schauer; cita: Juan Griego, Ernst",juan_griego
+Priva lappulacea (L.) Pers.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 254): Priva lappulacea (L.) Pers.; cita: Santa Ana, Ernst",santa_ana
+Priva lappulacea (L.) Pers.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 254): Priva lappulacea (L.) Pers.; cita: El Valle, Miller & Johnston, no. 96, July 9",el_valle
+Stachytarpheta cajanensis Vahl,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 254): Stachytarpheta cajanensis Vahl; cita: Santa Ana, Ernst",santa_ana
+Stachytarpheta cajanensis Vahl,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 254): Stachytarpheta cajanensis Vahl; cita: El Valle, Miller & Johnston, no. 93, July 6, and Johnston, no. 92, Aug. 8",el_valle
+Stachytarpheta jamaicensis (L.) Vahl,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 254): Stachytarpheta jamaicensis (L.) Vahl; cita: El Valle, Miller & Johistoii, no. 92, July 5. Venezuela near Cumana, HBK., Nov. gen. et sp., vol. 2, p. 279",el_valle
+Coleus amboinicus Lour.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 255): Coleus amboinicus Lour.; cita: Santa Ana, Ernst. Introduced into the",santa_ana
+Hyptis capitata Jacq.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 255): Hyptis capitata Jacq.; cita: Santa Ana, Ernst",santa_ana
+Hyptis pectinata (L.) Poit.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 255): Hyptis pectinata (L.) Poit.; cita: El Valle, Miller & Johnston, no. 110, July 24",el_valle
+Leonotis nepetifolia R. Br.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 255): Leonotis nepetifolia R. Br.; cita: Santa Ana, Ernst",santa_ana
+Leonotis nepetifolia R. Br.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 255): Leonotis nepetifolia R. Br.; cita: El Valle, Miller & Johnston, no. 74, July 19",el_valle
+Salvia coccinea Juss. ex Murr.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 255): Salvia coccinea Juss. ex Murr.; cita: Santa Ana, Ernst",santa_ana
+Salvia occidentalis Sw.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 255): Salvia occidentalis Sw.; cita: Santa Ana, Ernst",santa_ana
+Salvia tiliaefolia Vahl,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 255): Salvia tiliaefolia Vahl; cita: Santa Ana, Ernst",santa_ana
+Bassovia ciliata Johnston,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 256): Bassovia ciliata Johnston; cita: El Valle, River trail, Miller & Johnston, no. 255, July 15, and Johnston, no. 75, Aug. 30",el_valle
+Brachistus pringlei Wats.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 256): Brachistus pringlei Wats.; cita: El Valle, Miller & Johnston, no. 35, July 27",el_valle
+Brunfelsia hopeana (Hook.) Benth.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 256): Brunfelsia hopeana (Hook.) Benth.; cita: Mart., Fl. Bras., vol. 8, pt. 1, p. 261, pi. 43. Franciscea Ho'peana Hook., Bot. mag., pi. 2829 (1828). El Valle, Miller & Johnston, no. 265, Aug. 2, and Joh...",el_valle
+Brunfelsia hopeana (Hook.) Benth.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 256): Brunfelsia hopeana (Hook.) Benth.; cita: Mart., Fl. Bras., vol. 8, pt. 1, p. 261, pi. 43. Franciscea Ho'peana Hook., Bot. mag., pi. 2829 (1828). El Valle, Miller & Johnston, no. 265, Aug. 2, and Joh...",south_hill
+Capsicum annuum L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 256): Capsicum annuum L.; cita: El Valle, Miller & Johnston, no. 81, July 24",el_valle
+Capsicum baccatum L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 256): Capsicum baccatum L.; cita: El Valle, Miller & Johnston, no. 82, July 12",el_valle
+Capsicum frutescens L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 256): Capsicum frutescens L.; cultivada según la obra; cita: Cultivated, according to Ernst",
+Cestrum vespertinum L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 256): Cestrum vespertinum L.; cita: River trail, El Valle, Johnston, no. 285, Aug. 30",el_valle
+Datura metel L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 257): Datura metel L.; cita: El Valle, Miller & Johnston, no. 83, July 30",el_valle
+Datura tatula L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 257): Datura tatula L.; cita: Santa Ana, Ernst",santa_ana
+Lycium salsum Ruiz & Pav.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 257): Lycium salsum Ruiz & Pav.; cita: El Valle, Miller & Johnston, no. 153, July 31, and Johnston, no. 61, Aug. 3",el_valle
+Lycopersicum humboldtii (Willd.) Dunal,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 257): Lycopersicum humboldtii (Willd.) Dunal; cultivada según la obra; cita: Cultivated, according to Ernst",
+Nicotiana tabacum L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 257): Nicotiana tabacum L.; cultivada según la obra; cita: Cultivated",
+Physalis peruviana L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 257): Physalis peruviana L.; cita: Santa Ana, Ernst",santa_ana
+Solanum aculeatissimum Jacq.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 257): Solanum aculeatissimum Jacq.; cita: Santa Ana, Ernst",santa_ana
+Solanum hirtum Vahl,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 257): Solanum hirtum Vahl; cita: Santa Ana Ernst",santa_ana
+Solanum lanceaefolium Jacq.,NE,790,790,"Johnston 1909, catálogos de Margarita y Coche (p. 257): Solanum lanceaefolium Jacq.; cita: San Juan Mt., alt. 790 m., Johnston, no. 69, July 6. Slender shrub, ascending, 1-1.5 m. high",san_juan_mt
+Solanum margaritense Johnston,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 258): Solanum margaritense Johnston; cita: El Valle, a single ascending stem branching copiously near the top, found at the side of the River trail, Johnston, no. 315, Aug. 20. Plate 29, fig. 2",el_valle
+Solanum nigrum L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 258): Solanum nigrum L.; cita: Santa Ana, Ernst",santa_ana
+Solanum nigrum L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 258): Solanum nigrum L.; cita: El Valle, Johnston, no. 73, July 16",el_valle
+Solanum polygamum Vahl,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 258): Solanum polygamum Vahl; cita: El Valle, Miller & Johnston, no. 143, July 18",el_valle
+Solanum seaforthianum Andr.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 258): Solanum seaforthianum Andr.; cita: (1799-1811). El Valle, Miller & Johnston, no. 104, July 18",el_valle
+Solanum triste Jacq.,NE,450,450,"Johnston 1909, catálogos de Margarita y Coche (p. 258): Solanum triste Jacq.; cita: Juan Griego trail, alt. 450 m., Johnston, no. 70, July 22",juan_griego_trail
+Solanum verbascifolium L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 258): Solanum verbascifolium L.; cita: Santa Ana, Ernst",santa_ana
+Solanum verbascifolium L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 258): Solanum verbascifolium L.; cita: El Valle, Miller & Johnston, no. 222, and Johnston, no. 74, July 15",el_valle
+Solanum umbratile Johnston,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 258): Solanum umbratile Johnston; cita: Rio Asuncion, in the heavy woods along the trail to Juan Griego, Johnston, no. 321, July 22",rio_asuncion
+Beyrichia scutellarioides Benth.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 258): Beyrichia scutellarioides Benth.; cita: Santa Ana, Ernst",santa_ana
+Capraria biflora L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 258): Capraria biflora L.; cita: Santa Ana, Ernst, reported as C. mexicana",santa_ana
+Capraria biflora L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 258): Capraria biflora L.; cita: El Valle, Miller & Johnston, no. 41, July 30, and Johnston, no. 265, Aug. 8",el_valle
+Ilysanthes riparia Rafin.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 259): Ilysanthes riparia Rafin.; cita: Juan Griego, Johnston, no. 125, Aug. 14",juan_griego
+Scoparia dulcis L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 259): Scoparia dulcis L.; cita: Juan Griego, Ernst",juan_griego
+Scoparia dulcis L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 259): Scoparia dulcis L.; cita: El Valle, Miller & Johnston, no. 144, Aug. 11,",el_valle
+Bignonia acuminata Johnston,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 259): Bignonia acuminata Johnston; cita: El Valle, Johnston, no. 345. Endemic. Plate 29, figs. 1, la, lb",el_valle
+Bignonia aequinoctialis L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 259): Bignonia aequinoctialis L.; cita: El Valle, Johnston, no. 78, Aug. 8",el_valle
+Crescentia cujete L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 259): Crescentia cujete L.; cita: Santa Ana, Ernst",santa_ana
+Crescentia cujete L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 259): Crescentia cujete L.; cita: El Valle, Johnston, no. 248. A tree, about 4 m. high, with widespreading top and trunk 2.5 dm. in diameter at the base. Common to tropical America",el_valle
+Macfadyena corymbosa Griseb.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 260): Macfadyena corymbosa Griseb.; cita: El Valle, Johnston, no. 255, July 24",el_valle
+Tabebuia rufescens Johnston,NE,500,500,"Johnston 1909, catálogos de Margarita y Coche (p. 260): Tabebuia rufescens Johnston; cita: San Juan Mt., alt. 500 m., Johnston, no. 79, July 2. Endemic",san_juan_mt
+Tecoma stans (L.) Juss.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 260): Tecoma stans (L.) Juss.; cita: El Valle, Miller & Johnston, no. 220, July 18, and Johnston, no. 76, July 24",el_valle
+Craniolaria annua L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 260): Craniolaria annua L.; cita: El Valle, Miller & Johnston, no. 89, July 12",el_valle
+Drymonia serrulata (Jacq.) Mart.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 260): Drymonia serrulata (Jacq.) Mart.; cita: Rio Asuncion, alt. 400500 m., Johnston, no. 278, Aug. 12-15",rio_asuncion
+Utricularia alpina Jacq.,NE,600,600,"Johnston 1909, catálogos de Margarita y Coche (p. 260): Utricularia alpina Jacq.; cita: San Juan Mt., alt. 600 m., Miller & Johnston, no. 271, Aug. 2, and Johnston, no. 223, July 2",san_juan_mt
+Dianthera secunda (Vahl) Griseb.,NE,795,795,"Johnston 1909, catálogos de Margarita y Coche (p. 261): Dianthera secunda (Vahl) Griseb.; cita: San Juan Mt., alt. 795 m., Johnston, no. 89, July 2",san_juan_mt
+Jacobinia pauciflora (Nees) Benth. & Hook. f.,NE,300,300,"Johnston 1909, catálogos de Margarita y Coche (p. 261): Jacobinia pauciflora (Nees) Benth. & Hook. f.; cita: South Hill, El Valle, alt. 300 m., Johnston, no. 19, July 27",el_valle
+Jacobinia pauciflora (Nees) Benth. & Hook. f.,NE,300,300,"Johnston 1909, catálogos de Margarita y Coche (p. 261): Jacobinia pauciflora (Nees) Benth. & Hook. f.; cita: South Hill, El Valle, alt. 300 m., Johnston, no. 19, July 27",south_hill
+Ruellia tuberosa L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 261): Ruellia tuberosa L.; cita: El Valle, Miller & Johnston, no. 88, July 12",el_valle
+Siphonoglossa pilosella (Nees) Torr.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 261): Siphonoglossa pilosella (Nees) Torr.; cita: El Valle, Miller & Johnston, no. 227, July 26",el_valle
+Basanacantha tetracantha (Cav.) Hook. f.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 261): Basanacantha tetracantha (Cav.) Hook. f.; cita: Santa Ana, Ernst. American tropics",santa_ana
+Cephaelis muscosa (Jacq.) Sw.,NE,500,500,"Johnston 1909, catálogos de Margarita y Coche (p. 261): Cephaelis muscosa (Jacq.) Sw.; cita: San Juan Mt., alt. 500 m., Johnston, no. 113, July 11",san_juan_mt
+Chiococca micrantha Johnston,NE,400,400,"Johnston 1909, catálogos de Margarita y Coche (p. 262): Chiococca micrantha Johnston; cita: San Juan Mt., in woods above South Hill, alt. 400 m., Johnston, no. 115, July 27. Endemic. Plate 29, figs. 3, 3a, 3b, 3c",san_juan_mt
+Chiococca micrantha Johnston,NE,400,400,"Johnston 1909, catálogos de Margarita y Coche (p. 262): Chiococca micrantha Johnston; cita: San Juan Mt., in woods above South Hill, alt. 400 m., Johnston, no. 115, July 27. Endemic. Plate 29, figs. 3, 3a, 3b, 3c",south_hill
+Chiococca racemosa Jacq.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 262): Chiococca racemosa Jacq.; cita: El Valle, Miller & Johnston, no. 42, July 15, on bank of the River trail",el_valle
+Chiococca racemosa Jacq.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 262): Chiococca racemosa Jacq.; cita: Tacarigua, Johnston, no. 119, Aug. 15",tacarigua
+Chomelia spinosa Jacq.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 262): Chomelia spinosa Jacq.; cita: Santa Ana, Ernst",santa_ana
+Coutarea hexandra (Jacq.),NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 262): Coutarea hexandra (Jacq.); impreso «n. comb.» en la obra; cita: Santa Ana, Ernst",santa_ana
+Diodia rigida (HBK.) Cham. & Schlecht.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 262): Diodia rigida (HBK.) Cham. & Schlecht.; cita: Santa Ana, Ernst",santa_ana
+Erithalis fruticosa L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 262): Erithalis fruticosa L.; cita: Juan Griego, Ernst",juan_griego
+Gonzalagunia hirsuta (Jacq.) Schum.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 262): Gonzalagunia hirsuta (Jacq.) Schum.; cita: El Valle, Miller l- Johnston, no. 217, July 24. San Juan Mt., Johnston, no. 100, July 11",san_juan_mt
+Gonzalagunia hirsuta (Jacq.) Schum.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 262): Gonzalagunia hirsuta (Jacq.) Schum.; cita: El Valle, Miller l- Johnston, no. 217, July 24. San Juan Mt., Johnston, no. 100, July 11",el_valle
+Guettarda parviflora Sw.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 263): Guettarda parviflora Sw.; cita: Santa Ana, Ernst",santa_ana
+Guettarda scabra Lam.,NE,600,600,"Johnston 1909, catálogos de Margarita y Coche (p. 263): Guettarda scabra Lam.; cita: ^ pi. 154, fig. 3 (1793). San Juan Mt., alt. 600 m., Johnston, no. 114, July 19. Tree, 6 m. high",san_juan_mt
+Hillia parasitica Jacq.,NE,550,550,"Johnston 1909, catálogos de Margarita y Coche (p. 263): Hillia parasitica Jacq.; cita: San Juan Mt., alt. 550 m., Johnston, no. 41, July 16. Shrub, 2-4 m. high",san_juan_mt
+Psychotria glabrata Sw.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 263): Psychotria glabrata Sw.; cita: El Valle, Miller & Johnston, no. 215, Aug. 15",el_valle
+Psychotria glabrata Sw.,NE,450,450,"Johnston 1909, catálogos de Margarita y Coche (p. 263): Psychotria glabrata Sw.; cita: Juan Griego trail, alt. 450 m., Johnston, no. 337, Aug. 12-15",juan_griego_trail
+Psychotria horizontalis Sw.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 263): Psychotria horizontalis Sw.; cita: El Valle, Miller & Johnston, no. 49, July 27",el_valle
+Randia aculeata L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 263): Randia aculeata L.; cita: South Hill, El Valle, Johnston, no. 280, Aug. 31",el_valle
+Randia aculeata L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 263): Randia aculeata L.; cita: South Hill, El Valle, Johnston, no. 280, Aug. 31",south_hill
+Spermacoce tenuior L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 263): Spermacoce tenuior L.; cita: El Valle, Miller & Johnston, no. 198, July 15",el_valle
+Spermacoce tenuior L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 263): Spermacoce tenuior L.; cita: Juan Griego trail, Johnston, no. 99, Aug. 12-15",juan_griego_trail
+Spermacoce verticillata L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 264): Spermacoce verticillata L.; cita: Santa Ana, Ernst. Distributed in tropical America and Africa",santa_ana
+Anguria umbrosa HBK.,NE,450,450,"Johnston 1909, catálogos de Margarita y Coche (p. 264): Anguria umbrosa HBK.; cita: Juan Griego trail, alt. 450 m., Johnston, no. 287, Aug. 12-15",juan_griego_trail
+Anguriopsis margaritensis Johnston,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 264): Anguriopsis margaritensis Johnston; cita: Along the roadside from El Valle to San Antonio, Johnston, no. 286, Aug. 8. Climbing over such shrubs as Lycium salsum and Cereus ehurneus",el_valle
+Anguriopsis margaritensis Johnston,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 264): Anguriopsis margaritensis Johnston; cita: Along the roadside from El Valle to San Antonio, Johnston, no. 286, Aug. 8. Climbing over such shrubs as Lycium salsum and Cereus ehurneus",san_antonio
+Ceratosanthes tuberosa J. F. Gmel.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 264): Ceratosanthes tuberosa J. F. Gmel.; cita: El Valle, Miller & Johnston, nos. 258, 248",el_valle
+Ceratosanthes tuberosa J. F. Gmel.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 264): Ceratosanthes tuberosa J. F. Gmel.; cita: Tacarigua, Johnston, no. 62, Aug. 14",tacarigua
+Citrullus vulgaris Schrad. ex Eckl. & Zeyh.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 264): Citrullus vulgaris Schrad. ex Eckl. & Zeyh.; cultivada según la obra; cita: Cultivated",
+Cucumis melo L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 264): Cucumis melo L.; cultivada según la obra; cita: El Valle, Miller & Johnston, no. 87. Cultivated",el_valle
+Cucumis anguria L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 264): Cucumis anguria L.; cita: El Valle, Miller & Johnston, no. 224, July 14",el_valle
+Cucurbita pepo L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 264): Cucurbita pepo L.; cultivada según la obra; cita: Cultivated, according to Ernst",
+Melothria pervaga (Macf.) Griseb.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 265): Melothria pervaga (Macf.) Griseb.; cita: Santa Ana, Ernst",santa_ana
+Momordica charantia L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 265): Momordica charantia L.; cita: Santa Ana, Enist",santa_ana
+Momordica charantia L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 265): Momordica charantia L.; cita: El Valle, Miller & Johnston, no. 86, July 12",el_valle
+Centropogon surinamensis (L.) Presl,NE,750,750,"Johnston 1909, catálogos de Margarita y Coche (p. 265): Centropogon surinamensis (L.) Presl; cita: San Juan Mt., alt. 750 m., Johnston, no. 88, July 6",san_juan_mt
+Scaevola plumierii Vahl,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 265): Scaevola plumierii Vahl; cita: Pt. Mosquito, Johnston, no. 319, Aug. 10",punta_mosquito
+Acanthospermum australe (Loefl.) Ktze.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 265): Acanthospermum australe (Loefl.) Ktze.; cita: Griseb., Fl. Brit. W. Ind., p. 369. Melampodium australe Loefl., It. Hisp., p. 268 (1758). Santa Ana, Ernst",santa_ana
+Ageratum conyzoides L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 266): Ageratum conyzoides L.; cita: Santa Ana, Eryist",santa_ana
+Baccharis rhexioides HBK.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 266): Baccharis rhexioides HBK.; cita: -El Valle, Miller & Johnston, no. 230, July 30",el_valle
+Baccharis rhexioides HBK.,NE,600,600,"Johnston 1909, catálogos de Margarita y Coche (p. 266): Baccharis rhexioides HBK.; cita: San Juan Mt., alt. 600 m., Johnston, no. 98, Aug. 28",san_juan_mt
+Bidens pilosa L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 266): Bidens pilosa L.; cita: Santa Ana, Ernst",santa_ana
+Blainvillea bahiensis (DC.) Baker,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 266): Blainvillea bahiensis (DC.) Baker; cita: El Valle, Miller & Johnston, no. 131, July 20",el_valle
+Clibadium surinamensis L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 266): Clibadium surinamensis L.; cita: Santa Ana, Ernst",santa_ana
+Eclipta alba (L.) Hassk.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 266): Eclipta alba (L.) Hassk.; cita: Santa Ana, Ernst",santa_ana
+Eclipta alba (L.) Hassk.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 266): Eclipta alba (L.) Hassk.; cita: El Valle, Miller & Johnston, no. 241, July 30",el_valle
+Elephantopus spicatus B. Juss. ex Aubl.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 266): Elephantopus spicatus B. Juss. ex Aubl.; cita: Santa Ana, Ernst",santa_ana
+Eleutheranthera ovata Poit. ex Steud.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 267): Eleutheranthera ovata Poit. ex Steud.; cita: El Valle, Miller & Johnston, no. 132, July 18. Distributed in tropical America",el_valle
+Erigeron spathulatus Vahl,NE,450,450,"Johnston 1909, catálogos de Margarita y Coche (p. 267): Erigeron spathulatus Vahl; cita: Rio Asuncion, alt. 450 m., Johnston, no. 324, July 29",rio_asuncion
+Eupatorium ballotaefolium HBK.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 267): Eupatorium ballotaefolium HBK.; cita: El Valle, Miller & Johnston, no. 234, July 15",el_valle
+Eupatorium ballotaefolium HBK.,NE,500,500,"Johnston 1909, catálogos de Margarita y Coche (p. 267): Eupatorium ballotaefolium HBK.; cita: San Juan Mt., alt. 500 m., Johnston, no. 94, July 19",san_juan_mt
+Eupatorium iresinoides HBK.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 267): Eupatorium iresinoides HBK.; cita: El Valle, Miller & Johnston, no. 129, July 30",el_valle
+Eupatorium iresinoides HBK.,NE,500,500,"Johnston 1909, catálogos de Margarita y Coche (p. 267): Eupatorium iresinoides HBK.; cita: San Juan Mt., alt. 500 m., Johnston, no. 95, July 19",san_juan_mt
+Isocarpha oppositifolia R. Br.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 267): Isocarpha oppositifolia R. Br.; cita: El Valle, Miller & Johnston, no. 138, July 10",el_valle
+Lactuca intybacea Jacq.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 267): Lactuca intybacea Jacq.; cita: El Valle, Miller & Johnston, no. 25, July 27, and Johnston, no. 351, Aug. 12-15",el_valle
+Mikania amara Willd.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 267): Mikania amara Willd.; cita: En route El Valle to Juan Griego, Johnston, no. 104, Aug. 12-15",juan_griego_trail
+Parthenium hysterophorum L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 268): Parthenium hysterophorum L.; cita: Santa Ana, Ernst",santa_ana
+Parthenium hysterophorum L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 268): Parthenium hysterophorum L.; cita: El Valle, Miller & Johiston, no. 233",el_valle
+Pluchea odorata (L.) Cass.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 268): Pluchea odorata (L.) Cass.; cita: Santa Ana, Ernst",santa_ana
+Pluchea odorata (L.) Cass.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 268): Pluchea odorata (L.) Cass.; cita: El Valle, Miller & Johnston, no. 1, July 21, and Johnston, no. 318",el_valle
+Porophyllum ruderale (Jacq.) Cass.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 268): Porophyllum ruderale (Jacq.) Cass.; cita: Santa Ana, Ernst",santa_ana
+Porophyllum ruderale (Jacq.) Cass.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 268): Porophyllum ruderale (Jacq.) Cass.; cita: El Valle, Miller & Johnston, no. 130, July 24",el_valle
+Senecio sonchifolia (L.) Moench,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 268): Senecio sonchifolia (L.) Moench; cita: El Valle, Miller & Johnston, no. 137, July 19",el_valle
+Sonchus oleraceus L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 268): Sonchus oleraceus L.; cita: Santa Ana, Ernst",santa_ana
+Spilanthes ocymifolia (Lam.) A. H. Moore,NE,450,450,"Johnston 1909, catálogos de Margarita y Coche (p. 268): Spilanthes ocymifolia (Lam.) A. H. Moore; cita: Rio Asuncion, alt. 450 m., Johnston, no. 102, Aug. 12-15",rio_asuncion
+Synedrella nodiflora Gaertn.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 269): Synedrella nodiflora Gaertn.; cita: Santa Ana, Ernst",santa_ana
+Trixis radiale (L.) Lag.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 269): Trixis radiale (L.) Lag.; cita: Santa Ana, Ernst",santa_ana
+Trixis radiale (L.) Lag.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 269): Trixis radiale (L.) Lag.; cita: El Valle, Miller & Johnston, no. 24, Aug. 1",el_valle
+Verbesina alata L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 269): Verbesina alata L.; cita: Santa Ana, Ernst",santa_ana
+Vernonia arborescens (L.) Sw.,NE,500,500,"Johnston 1909, catálogos de Margarita y Coche (p. 269): Vernonia arborescens (L.) Sw.; cita: San Juan Mt., alt. 500 m., Johnston, no. 96, July 19. Flowers blue",san_juan_mt
+Vernonia milleri Johnston,NE,300,300,"Johnston 1909, catálogos de Margarita y Coche (p. 269): Vernonia milleri Johnston; cita: Summit of South Hill, alt. 300 m.. Miller & Johnston, no. 254, July 31, and Johnston, no. 329, Aug. 31. Endemic",south_hill
+Vernonia scorpioides (Lam.) Pers.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 269): Vernonia scorpioides (Lam.) Pers.; cita: El Valle, Miller & Johnston, nos. 133, 134, July",el_valle
+Vernonia scorpioides (Lam.) Pers.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 269): Vernonia scorpioides (Lam.) Pers.; cita: Juan Griego trail, Johnston, nos. 322, 323, July",juan_griego_trail
+Wedelia buphthalmoides Griseb.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 269): Wedelia buphthalmoides Griseb.; cita: (1857). El Valle, Miller & Johnston, nos. 145, 146, and 147, July and Aug",el_valle
+Sporobolus virginicus (L.) Kunth,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 291): Sporobolus virginicus (L.) Kunth; Isla de Coche (observada; también en Margarita)",coche
+Tillandsia recurvata L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 291): Tillandsia recurvata L.; Isla de Coche, No. 14 (también en Margarita)",coche
+Tillandsia utriculata L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 291): Tillandsia utriculata L.; Isla de Coche, No. 15 (también en Margarita)",coche
+Phoradendron rubrum (L.) Nutt.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 291): Phoradendron rubrum (L.) Nutt.; Isla de Coche, No. 10 (solo Coche en la obra)",coche
+Atriplex cristata H. & B.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 291): Atriplex cristata H. & B.; Isla de Coche (observada; también en Margarita)",coche
+Salicornia fruticosa L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 291): Salicornia fruticosa L.; Isla de Coche, No. 9 (también en Margarita)",coche
+Alternanthera canescens HBK.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 291): Alternanthera canescens HBK.; Isla de Coche (observada; también en Margarita)",coche
+Gomphrena pilosa (Mart. & Gal.) Moq.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 291): Gomphrena pilosa (Mart. & Gal.) Moq.; Isla de Coche, No. 13 (también en Margarita)",coche
+Batis maritima L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 291): Batis maritima L.; Isla de Coche, No. 16 (también en Margarita)",coche
+Trianthema portulacastrum L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 291): Trianthema portulacastrum L.; Isla de Coche (observada; también en Margarita)",coche
+Capparis stenosepala Urb.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 292): Capparis stenosepala Urb.; Isla de Coche, No. 2 (también en Margarita)",coche
+Caesalpinia coriaria (Jacq.) Willd.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 292): Caesalpinia coriaria (Jacq.) Willd.; Isla de Coche, No. 3 (también en Margarita)",coche
+Cassia hispidula Vahl,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 292): Cassia hispidula Vahl; Isla de Coche, No. 4 (solo Coche en la obra)",coche
+Pithecolobium unguis-cati (L.) Benth.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 292): Pithecolobium unguis-cati (L.) Benth.; Isla de Coche, No. 11 (también en Margarita)",coche
+Stylosanthes viscosa Sw.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 292): Stylosanthes viscosa Sw.; Isla de Coche, No. 6 (también en Margarita)",coche
+Zornia bracteata (Walt.) Gmel.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 292): Zornia bracteata (Walt.) Gmel.; Isla de Coche, No. 5 (solo Coche en la obra)",coche
+Guajacum officinale L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 292): Guajacum officinale L.; Isla de Coche, No. 19 (también en Margarita)",coche
+Castela nicholsoni Hook.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 292): Castela nicholsoni Hook.; Isla de Coche (observada; también en Margarita)",coche
+Argithamnia cochensis Johnston,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 292): Argithamnia cochensis Johnston; Isla de Coche, No. 12 (endémica según la obra)",coche
+Croton flavens L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 292): Croton flavens L.; Isla de Coche, No. 7 (también en Margarita)",coche
+Jatropha gossypifolia L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 292): Jatropha gossypifolia L.; Isla de Coche (observada; también en Margarita)",coche
+Jatropha urens var. stimulosa Muell. Arg.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 292): Jatropha urens var. stimulosa Muell. Arg.; Isla de Coche (impreso J. urens, var. stimulosa Muell. Arg.; también en Margarita)",coche
+Pavonia cochensis Johnston,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 292): Pavonia cochensis Johnston; Isla de Coche, No. 18 (endémica según la obra)",coche
+Waltheria americana L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 292): Waltheria americana L.; Isla de Coche, No. 24 (también en Margarita)",coche
+Gomphia pyrifolia Griseb.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 293): Gomphia pyrifolia Griseb.; Isla de Coche, No. 20 (solo Coche en la obra)",coche
+Turnera diffusa Willd.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 293): Turnera diffusa Willd.; Isla de Coche, No. 21 (también en Margarita)",coche
+Cereus margaritensis Johnston,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 293): Cereus margaritensis Johnston; Isla de Coche (observada; también en Margarita)",coche
+Cereus eburneus Salm-Dyck,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 293): Cereus eburneus Salm-Dyck; Isla de Coche (observada; también en Margarita)",coche
+Melocactus communis Link & Otto,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 293): Melocactus communis Link & Otto; Isla de Coche, No. 22 (también en Margarita)",coche
+Opuntia tuna Mill.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 293): Opuntia tuna Mill.; Isla de Coche (observada; también en Margarita)",coche
+Pereskia opuntiaeflora DC.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 293): Pereskia opuntiaeflora DC.; Isla de Coche (observada; también en Margarita)",coche
+Rhizophora mangle L.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 293): Rhizophora mangle L.; Isla de Coche (observada; también en Margarita)",coche
+Jacquinia berterii Spreng.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 293): Jacquinia berterii Spreng.; Isla de Coche (solo Coche en la obra)",coche
+Bumelia cuneata Sw.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 293): Bumelia cuneata Sw.; Isla de Coche (observada; también en Margarita)",coche
+Lycium salsum Ruiz. & Pav.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 293): Lycium salsum Ruiz. & Pav.; Isla de Coche, No. 8 (impreso Ruiz. & Pav.; también en Margarita)",coche
+Solanum polyacanthos Lam.,NE,,,"Johnston 1909, catálogos de Margarita y Coche (p. 293): Solanum polyacanthos Lam.; Isla de Coche, No. 17 (solo Coche en la obra)",coche

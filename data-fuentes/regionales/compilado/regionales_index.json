@@ -1,5 +1,5 @@
 {
-  "total_obras": 134,
+  "total_obras": 138,
   "obras": [
     {
       "id_obra": "guaramacal_monocot_dorr_2014",
@@ -581,6 +581,36 @@
       "resumen_obra": "En el marco del proyecto para el estudio de “grandes vertebrados terrestres en tierras ancestrales indígenas del alto Caura” se determinó la florística y estructura, de forma preliminar, en bosques ribereños en un sector de los ríos Yudi y Erebato, alto Caura, Venezuela. En los 42 sitios seleccionados para colocar cámaras trampas, aprovechando senderos de cacería y caminos de animales grandes, se realizó un levantamiento de 20 x 20 m, 21 en el Erebato y 21 en el Yudi.",
       "resumen_origen": "pdf_verificado",
       "pdf_verificado": "DiazPerez_2022_Floristica_estructura_bosques_riberenos_sector_rios_Yudi.pdf"
+    },
+    {
+      "id_obra": "isla_la_tortuga_veliz_2021",
+      "titulo": "Caracterización de las formaciones vegetales de la isla La Tortuga, Venezuela",
+      "autores": "J. Véliz, V. Franco-Salazar & R. Valerio Caraballo",
+      "anio": "2021",
+      "categoria": "Inventario regional",
+      "estados": [
+        "DE"
+      ],
+      "area_geografica": "Isla La Tortuga y cayos vecinos (Dependencias Federales)",
+      "alt_min": 0,
+      "alt_max": 50,
+      "alt_fuente": "articulo",
+      "alt_cita": "Véliz et al. (2021)",
+      "alt_pagina": "262",
+      "especies_reportadas": 67,
+      "cita_completa": "Véliz, J., V. Franco-Salazar & R. Valerio Caraballo. 2021. Caracterización de las formaciones vegetales de la isla La Tortuga, Venezuela. Saber 33: 261-279. https://doi.org/10.5281/zenodo.6900820",
+      "url": "https://doi.org/10.5281/zenodo.6900820",
+      "tiene_poligono": true,
+      "n_especies_powo": 67,
+      "n_en_base": 67,
+      "n_nuevas_para_portal": 0,
+      "n_aportan_estados": 11,
+      "n_sin_match": 0,
+      "n_grafias_unidas": 0,
+      "n_filas_cultivadas": 0,
+      "resumen_obra": "La isla La Tortuga fue caracterizada florísticamente utilizando la metodología estándar de recolección y herborización. Se determinaron 67 especies, agrupadas en 58 géneros y 35 familias de angiospermas; 16 especies constituyen nuevos registros para la flora de esta isla, mientras que seis están incluidas en la Lista Roja de la Flora Venezolana. Las familias con mayor número de especies fueron: Boraginaceae, Malvaceae (6 spp. c/u), Euphorbiaceae, Fabaceae, Poaceae (5 spp.",
+      "resumen_origen": "pdf_verificado",
+      "pdf_verificado": "Veliz_2021_Formaciones_vegetales_isla_La_Tortuga.pdf"
     },
     {
       "id_obra": "araya_bello_2021",
@@ -2581,6 +2611,35 @@
       "pdf_verificado": "DELASCIOCHITTY_2006_GENERO_PASSIFLORA_L_HATO_PINERO_ESTADO_COJEDES.pdf"
     },
     {
+      "id_obra": "caparo_patios_rolas_lozada_2006",
+      "titulo": "Estructura y composición florística de comunidades secundarias en patios de rolas abandonados, Estación Experimental Caparo",
+      "autores": "J. R. Lozada, J. R. Guevara, P. Soriano & M. Costa",
+      "anio": "2006",
+      "categoria": "Inventario regional",
+      "estados": [
+        "BA"
+      ],
+      "area_geografica": "Estación Experimental Caparo, Reserva Forestal Caparo, Barinas",
+      "alt_min": 140,
+      "alt_max": 140,
+      "alt_fuente": "articulo",
+      "alt_cita": "Lozada et al. (2006)",
+      "alt_pagina": "830",
+      "especies_reportadas": 73,
+      "cita_completa": "Lozada, J. R., J. R. Guevara, P. Soriano & M. Costa. 2006. Estructura y composición florística de comunidades secundarias en patios de rolas abandonados, Estación Experimental Caparo, Barinas, Venezuela. Interciencia (Caracas) 31(11): 828-835.",
+      "url": "http://www.redalyc.org/articulo.oa?id=33912212",
+      "tiene_poligono": true,
+      "n_especies_powo": 58,
+      "n_en_base": 58,
+      "n_nuevas_para_portal": 0,
+      "n_aportan_estados": 8,
+      "n_sin_match": 3,
+      "n_grafias_unidas": 0,
+      "n_filas_cultivadas": 0,
+      "resumen_obra": "Inventario regional correspondiente a Estación Experimental Caparo, Reserva Forestal Caparo, Barinas, abarcando un gradiente altitudinal de 140–140 m s.n.m.",
+      "resumen_origen": "metadatos"
+    },
+    {
       "id_obra": "vegetacion_herbacea_guayana_huber_2006",
       "titulo": "Herbaceous ecosystems on the Guayana Shield",
       "autores": "O. Huber",
@@ -2608,6 +2667,34 @@
       "resumen_obra": "Aims Ecosystems dominated by herbaceous plant communities are amongst the most diversiﬁed landscape units in the Guayana (Guiana) Shield region. This paper aims to present a synthetic overview of the wide array of herbaceous ecosystems found in the region in an attempt to furnish a more concrete baseline for a better understanding of the pattern of variation, and to clarify some of the differences that occur in the vegetation of the area.",
       "resumen_origen": "pdf_verificado",
       "pdf_verificado": "huber2006.pdf"
+    },
+    {
+      "id_obra": "hato_el_frio_rial_2006",
+      "titulo": "Variabilidad espacio-temporal de las comunidades de plantas acuáticas en un humedal de los Llanos de Venezuela",
+      "autores": "A. Rial B.",
+      "anio": "2006",
+      "categoria": "Inventario regional",
+      "estados": [
+        "AP"
+      ],
+      "area_geografica": "Humedal del Hato El Frío, estado Apure",
+      "alt_min": null,
+      "alt_max": null,
+      "alt_fuente": "sin_altitud",
+      "especies_reportadas": 69,
+      "cita_completa": "Rial B., A. 2006. Variabilidad espacio-temporal de las comunidades de plantas acuáticas en un humedal de los Llanos de Venezuela. Revista Biol. Trop. 54(2): 403-413.",
+      "url": "https://www.scielo.sa.cr/pdf/rbt/v54n2/3832.pdf",
+      "tiene_poligono": true,
+      "n_especies_powo": 65,
+      "n_en_base": 64,
+      "n_nuevas_para_portal": 1,
+      "n_aportan_estados": 8,
+      "n_sin_match": 1,
+      "n_grafias_unidas": 0,
+      "n_filas_cultivadas": 0,
+      "resumen_obra": ". Spatial-Temporal variability of aquatic plant communities in the Venezuelan Llanos. The richness and abundance of aquatic plant communities were studied in 14 habitats of the Venezuelan “llanos” (07º35’07º55’ N 68º50’-69°00’ W, Apure) during an annual cycle. Annual means were 27ºC, 115 mm rainfall and 77% relative humidity. A permanent transect was set in each habitat (ten consecutive square meter quadrats from the shore to the water).",
+      "resumen_origen": "pdf_verificado",
+      "pdf_verificado": "Rial_2006_Plantas_acuaticas_humedal_Llanos_Apure.pdf"
     },
     {
       "id_obra": "trepadoras_cuao_sipapo_fedon_2005",
@@ -3395,6 +3482,33 @@
       "n_grafias_unidas": 0,
       "n_filas_cultivadas": 0,
       "resumen_obra": "Inventario regional correspondiente a Bosque nublado de Rancho Grande, Parque Nacional Henri Pittier (Aragua): monocotiledóneas.",
+      "resumen_origen": "metadatos"
+    },
+    {
+      "id_obra": "margarita_coche_johnston_1909",
+      "titulo": "Flora of the islands of Margarita and Coche, Venezuela",
+      "autores": "J. R. Johnston",
+      "anio": "1909",
+      "categoria": "Inventario regional",
+      "estados": [
+        "NE"
+      ],
+      "area_geografica": "Islas de Margarita y Coche (Nueva Esparta), por localidad",
+      "alt_min": null,
+      "alt_max": null,
+      "alt_fuente": "sin_altitud",
+      "especies_reportadas": 644,
+      "cita_completa": "Johnston, J. R. 1909. Flora of the islands of Margarita and Coche, Venezuela. Proc. Boston Soc. Nat. Hist. 34(7): 163-312.",
+      "url": "https://archive.org/details/floraofislandsof00john",
+      "tiene_poligono": true,
+      "n_especies_powo": 594,
+      "n_en_base": 547,
+      "n_nuevas_para_portal": 47,
+      "n_aportan_estados": 86,
+      "n_sin_match": 10,
+      "n_grafias_unidas": 33,
+      "n_filas_cultivadas": 32,
+      "resumen_obra": "Inventario regional correspondiente a Islas de Margarita y Coche (Nueva Esparta), por localidad.",
       "resumen_origen": "metadatos"
     },
     {

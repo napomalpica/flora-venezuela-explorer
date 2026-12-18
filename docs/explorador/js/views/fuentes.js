@@ -44,7 +44,7 @@ const detalle = (html, titulo = "Detalle técnico") => `<details class="method">
 // Referencias agrupadas por tema. Una referencia de REFS que no esté en ningún grupo va a «Otras»,
 // así la lista siempre está completa aunque se añadan fuentes nuevas.
 const GRUPOS_REF = [
-  ["Nombres de las plantas", ["wcvp", "wcvpDatos", "powo", "tdwg"]],
+  ["Nombres de las plantas", ["wcvp", "wcvpDatos", "powo", "tdwg", "pittier1926"]],
   ["Distribución en Venezuela", ["catalogo", "gbif", "pterido", "pteridoArticulo"]],
   ["Conservación", ["libroRojo", "libroRojo2003", "iucn", "arbolesEndemicos"]],
   ["Endemismo: listas nacionales de los países vecinos", ["paisCO", "paisBR"]],
@@ -219,7 +219,7 @@ export async function render(root) {
         ${respN[3] ? `<li><b>Registros de herbario sin corroborar.</b> ${fmt(respN[3])} especies solo las documentan ejemplares de herbario que ninguna otra fuente corrobora (sección ${num("respaldo")}). Cuentan en todos los totales, pero hay que corroborar su identificación; la ficha lo avisa y se pueden listar con el filtro <a href="#/especies?resp=3">«${esc(RESPALDO_NIVELES[3].label)}»</a>.</li>` : ""}
         ${respN[5] ? `<li><b>Nombres cuestionados por la bibliografía.</b> ${fmt(respN[5])} especies figuran en Venezuela por ejemplares de herbario u obras que la bibliografía posterior corrige: el ${esc(refName("catalogo"))} las excluye, o una revisión dice que el nombre está mal aplicado (sección ${num("respaldo")}). Cuentan en los totales, pero la ficha lo avisa con la cita y la página, y se pueden listar con el filtro <a href="#/especies?resp=5">«${esc(RESPALDO_NIVELES[5].label)}»</a>.</li>` : ""}
         <li><b>Mapas a escala nacional.</b> Los mapas de formaciones vegetales y de paisaje sirven para comparar regiones, no para saber qué vegetación hay en una parcela concreta.</li>
-        <li><b>Nombres comunes.</b> Vienen de la UICN y pueden incluir nombres usados en otros países.</li>
+        <li><b>Nombres comunes.</b> Los de la UICN pueden incluir nombres usados en otros países. Aparte, con su página, se muestran los de la <i>Flora de los Llanos</i> y los del ${esc(refName("pittier1926"))} (${esc(refIn("pittier1926"))}): el nombre de cada entrada, sus sinónimos vulgares con la región que da la obra y los nombres que remiten a ella. Pittier escribe los nombres científicos de su época; la ficha dice con qué nombre lo trata.</li>
       </ul>
       ${detalle(`<ul class="plain-list">
         <li><b>Registros por revisar.</b> ${fmt(m.pares_residuo)} combinaciones de especie y estado aparecen en la distribución consolidada sin que ninguna fuente concreta las explique${resEstTxt ? `: ${esc(resEstTxt)}` : ""}. No se ocultan: se muestran con la etiqueta «Sin desglose» para auditarlas.</li>

@@ -529,6 +529,36 @@ OBRAS = {
                       "Olyra sp. y dos «Sp. A») y no se escriben. Obra distinta y anterior a la_trilla_pittier_leython_2006 "
                       "(misma parcela): sus 88 especies están todas en esta lista.",
     },
+    # --- Lote 2 de Antigravity (2026-12-18) ---
+    "isla_la_tortuga_veliz_2021": {
+        "cita": "Véliz et al. 2021, Tabla 1",
+        "pagina": "p.",
+        "con_autor": True,
+        "especies": 67, "fuente_total": "Resumen y Resultados (pp. 261 y 264): 67 especies, 58 géneros, 35 familias",
+    },
+    "hato_el_frio_rial_2006": {
+        "cita": "Rial 2006, Anexo 1",
+        "pagina": "p.",
+        "con_autor": True,
+        "especies": 69, "fuente_total": "Resumen y Resultados (pp. 403 y 406): 69 especies",
+        "diferencia": "Eleocharis sp., Melochia sp. y Utricularia spp. no llegan a especie y no se escriben.",
+    },
+    "caparo_patios_rolas_lozada_2006": {
+        "cita": "Lozada et al. 2006, Tabla II",
+        "pagina": "p.",
+        "especies": 73, "fuente_total": "Resumen y Resultados (pp. 828 y 832): 73 especies",
+        "diferencia": "11 filas solo a género (Banara sp., Inga sp1-sp3, Ocotea sp., etc.) no se escriben. "
+                      "Los 6 taxones del sotobosque que solo nombran el texto y las figuras (p. 833) no se toman.",
+    },
+    "margarita_coche_johnston_1909": {
+        "cita": "Johnston 1909, catálogos de Margarita y Coche",
+        "pagina": "p.",
+        "con_autor": True,
+        "especies": 634, "fuente_total": "P. 284: «634 plants» de Margarita y Coche (p. 286 da 644 para Margarita)",
+        "diferencia": "La obra no cuadra en el total (634 en la p. 284, 644 en la p. 286). Una fila por especie y "
+                      "localidad; las de tierra firme y Puerto Rico que la obra cita como distribución no se toman. "
+                      "Las 24 entradas solo a género o familia no se escriben. «Palma Carana» (p. 193) no tiene binomio.",
+    },
     "terepaima_lara_diaz_2009": {
         "cita": "Díaz et al. 2009, Tabla I",
         "pagina": "p.",
