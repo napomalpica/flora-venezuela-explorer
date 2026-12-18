@@ -1,0 +1,31 @@
+# Huber 2006, «Herbaceous ecosystems on the Guayana Shield, a regional overview» (J. Biogeogr. 33: 464-475). Transcrito a mano del texto (pp. 470-471) y de la Tabla 3 (p. 473). Página del PDF = impresa - 463.
+# Solo especies que la obra sitúa en un lugar venezolano; no se toman los géneros sin especie (Heliamphora, Kunhardtia, Marahuacaea, Phelpsiella, Axonopus n. sp.), Brocchinia tatei («Pantepui general») ni los sitios de Brasil, Colombia y las Guayanas.
+pagina_pdf,taxon_impreso,estados,lugar,familia,nota
+7,Trachypogon spicatus,BO,noreste_bolivar,,
+7,Byrsonima coccolobifolia,BO,noreste_bolivar,,
+7,Euphronia guianensis,BO,noreste_bolivar,,
+7,Trachypogon spicatus,AM,alto_orinoco,,
+7,Platycarpum orinocense,AM,noroeste_amazonas,,
+7,Trachypogon spicatus,BO,gran_sabana,,
+7,Axonopus anceps,BO,gran_sabana,,
+7,Bonyunia minor,BO,gran_sabana,,
+7,Bulbostylis paradoxa,BO,gran_sabana,,
+7,Leptocoryphium lanatum,BO,gran_sabana,,
+7,Mauritia flexuosa,BO,gran_sabana,,"Morichales del sur de la Gran Sabana, a 990-1.050 m."
+10,Orectanthe sceptrum,BO,gran_sabana,,Herbazal de Stegolepis-Orectanthe (Tabla 3).
+10,Brocchinia reducta,BO,gran_sabana,,
+10,Brocchinia steyermarkii,BO,gran_sabana,,
+8,Cortaderia roraimensis,BO,auyan,,"Pastizales de los valles de la cumbre, a 1.700 m."
+8,Cortaderia roraimensis,BO,chimanta,,"Pastizales de los valles de la cumbre, a 2.400 m."
+10,Lindmania subsimplex,BO,chimanta,,
+10,Schoenocephalium cucullatum,AM,alto_orinoco,,
+10,Schoenocephalium teretifolium,AM,alto_orinoco,,
+10,Cephalostemon affinis,AM,alto_orinoco,,
+10,Syngonanthus xeranthemoides,AM,alto_orinoco,,
+10,Stegolepis squarrosa,BO,guaiquinima,,
+10,Brocchinia hechtioides,AM,autana,,
+10,Brocchinia hechtioides,BO,jaua,,
+10,Brocchinia melanacra,-,cuao_maigualida,,
+10,Pleurostima celiae,AM,yavi,,
+10,Brocchinia hechtioides,AM,duida,,
+10,Amphiphyllum rigidum,AM,duida,,

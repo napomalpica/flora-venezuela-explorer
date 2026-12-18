@@ -411,6 +411,7 @@ for (const [OID, CORTA, LUGARES] of [
   ["flora_guayana_vol3_1997", "Berry et al. (1997)", ["auyan_tepui", "macizo_del_chimanta", "cerro_duida", "cerro_sipapo", "cerro_guaiquinima"]],
   ["flora_guayana_vol4_1998", "Berry et al. (1998)", ["cerro_duida", "cerro_sipapo", "cerro_guaiquinima", "sierra_de_la_neblina"]],
   ["margarita_gonzalez_2007", "González (2007)", ["copey", "matasiete", "restinga", "marites"]],
+  ["vegetacion_herbacea_guayana_huber_2006", "Huber (2006)", ["chimanta", "duida", "yavi", "guaiquinima", "autana"]],
 ]) {
   const L = (await store.getObras()).get(OID).lugares;
   const deLugar = (ks) => new Set(Object.entries(RAW).filter(([, e]) => ((e.reg || []).find((r) => r[0] === OID)?.[2] || []).some((k) => ks.includes(k))).map(([s]) => Number(s)));

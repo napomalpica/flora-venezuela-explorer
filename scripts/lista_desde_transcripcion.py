@@ -351,6 +351,11 @@ OBRAS = {
         "especies": 0, "fuente_total": "la obra no declara un total: describe la vegetación lugar por lugar",
         "diferencia": "No es una lista de flora: solo las especies que el capítulo sitúa en cada lugar.",
     },
+    "vegetacion_herbacea_guayana_huber_2006": {
+        "cita": "Huber 2006",
+        "especies": 0, "fuente_total": "la obra no declara un total: describe los herbazales y sabanas por lugar",
+        "diferencia": "No es una lista de flora: solo las especies que el artículo sitúa en un lugar venezolano.",
+    },
     "pantepui_huber_rull_2019": {
         "cita": "Huber & Rull 2019, cap. 7",
         "especies": 0, "fuente_total": "la obra no declara un total: describe 40 tipos de vegetación",
@@ -369,10 +374,10 @@ OBRAS = {
         "cita": "Berry et al. 1997",
         "con_autor": True,   # solo en los homónimos de la WCVP
         "pagina": "p.",   # página impresa del libro
-        "especies": 0, "fuente_total": "solo están leídas las pp. 1-271 (Araliaceae-Asteraceae, hasta Emilia) y Bignoniaceae, en línea",
+        "especies": 0, "fuente_total": "volumen completo salvo la p. 272 (Erechtites), que falta en el escaneo; Bignoniaceae, de la versión en línea",
         "diferencia": "Cotejado con el número de especies que da el libro: Arecaceae 68 = 68, Aristolochiaceae 12 = 12, "
                       "Asclepiadaceae 91 = 91; Araliaceae 64 = 57 + 5 que la obra solo espera encontrar + 2 sin nombre, que no "
-                      "se usan; Asteraceae, género por género; Bignoniaceae 132 = 132 (apéndice A de la web de la obra).",
+                      "se usan; Asteraceae y las familias de las pp. 273-748, género por género (no se usan las especies que la obra solo espera, las «sp. A», «var. A» ni «aff.»); Bignoniaceae 132 = 132 (apéndice A de la web de la obra).",
     },
     "flora_guayana_vol4_1998": {
         "cita": "Berry et al. 1998",
