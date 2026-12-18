@@ -386,6 +386,14 @@ OBRAS = {
         "especies": 142, "fuente_total": "Clusiaceae, única familia leída (apéndice A de la web de la obra)",
         "diferencia": "142 = 129 con nombre + 13 que la obra deja sin nombre («sp. A», «aff.»), que no se usan.",
     },
+    "flora_guayana_vol5_1999": {
+        "cita": "Berry et al. 1999",
+        "con_autor": True,   # solo en los homónimos de la WCVP
+        "pagina": "p.",   # página impresa del libro
+        "especies": 0, "fuente_total": "pp. 1-615 (Eriocaulaceae a Hippocrateaceae, hasta Salacia); faltan en el escaneo las pp. 84-85 (Acalypha villosa)",
+        "diferencia": "Cotejado género por género con los totales del libro: no se usan las especies que la obra solo espera encontrar "
+                      "ni las «sp. A»; Acalypha villosa (pp. 84-85), Eriosema simplicifolium y una de las dos Hura no tienen distribución legible en el escaneo.",
+    },
     "bosques_llanos_aymard_2007": {
         "cita": "Aymard & González 2007",
         "especies": 0, "fuente_total": "la obra no declara un total: describe la vegetación lugar por lugar",

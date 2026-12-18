@@ -1,5 +1,5 @@
 {
-  "total_obras": 132,
+  "total_obras": 133,
   "obras": [
     {
       "id_obra": "guaramacal_monocot_dorr_2014",
@@ -3077,6 +3077,35 @@
       "resumen_obra": "A key for genera and a checklist for species of ferns found at Cerro La Cerbatana located in Sucre State of Venezuela, are presented.",
       "resumen_origen": "pdf_verificado",
       "pdf_verificado": "Cortez_2001_Pteridofitas_Cerro_La_Cerbatana.pdf"
+    },
+    {
+      "id_obra": "flora_guayana_vol5_1999",
+      "titulo": "Flora of the Venezuelan Guayana, Vol. 5: Eriocaulaceae-Lentibulariaceae",
+      "autores": "P. E. Berry, B. K. Holst & K. Yatskievych (eds.)",
+      "anio": "1999",
+      "categoria": "Inventario regional",
+      "estados": [
+        "AM",
+        "BO",
+        "DA"
+      ],
+      "area_geografica": "Guayana venezolana (Amazonas, Bolívar y Delta Amacuro): de Eriocaulaceae a Hippocrateaceae (pp. 1-615), con la localidad de cada especie",
+      "alt_min": null,
+      "alt_max": null,
+      "alt_fuente": "sin_altitud",
+      "especies_reportadas": 881,
+      "cita_completa": "Berry, P. E., B. K. Holst & K. Yatskievych (eds.). 1999. Flora of the Venezuelan Guayana, Vol. 5: Eriocaulaceae-Lentibulariaceae. Missouri Botanical Garden Press, St. Louis. 833 pp.",
+      "url": "",
+      "tiene_poligono": true,
+      "n_especies_powo": 881,
+      "n_en_base": 881,
+      "n_nuevas_para_portal": 0,
+      "n_aportan_estados": 11,
+      "n_sin_match": 24,
+      "n_grafias_unidas": 9,
+      "n_filas_cultivadas": 4,
+      "resumen_obra": "Inventario regional correspondiente a Guayana venezolana (Amazonas, Bolívar y Delta Amacuro): de Eriocaulaceae a Hippocrateaceae (pp. 1-615), con la localidad de cada especie.",
+      "resumen_origen": "metadatos"
     },
     {
       "id_obra": "cerro_copey_xena_1998",
