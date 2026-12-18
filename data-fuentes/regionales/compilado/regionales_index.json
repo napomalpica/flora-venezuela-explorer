@@ -1,5 +1,5 @@
 {
-  "total_obras": 133,
+  "total_obras": 134,
   "obras": [
     {
       "id_obra": "guaramacal_monocot_dorr_2014",
@@ -2994,6 +2994,35 @@
       "resumen_origen": "metadatos"
     },
     {
+      "id_obra": "la_trilla_leython_2002",
+      "titulo": "Inventario florístico de un bosque estacional en el sector La Trilla, Parque Nacional Henri Pittier",
+      "autores": "S. Leython & T. Ruiz Zapata",
+      "anio": "2002",
+      "categoria": "Inventario regional",
+      "estados": [
+        "AR"
+      ],
+      "area_geografica": "Sector La Trilla, Parque Nacional Henri Pittier, estado Aragua (km 28-30 de la carretera Maracay-Ocumare)",
+      "alt_min": 200,
+      "alt_max": 400,
+      "alt_fuente": "articulo",
+      "alt_cita": "Leython & Ruiz Zapata (2002)",
+      "alt_pagina": "93",
+      "especies_reportadas": 129,
+      "cita_completa": "Leython, S. & T. Ruiz Zapata. 2002. Inventario florístico de un bosque estacional en el sector La Trilla, Parque Nacional «Henri Pittier», estado Aragua, Venezuela. Ernstia 12(3-4): 91-112.",
+      "url": "",
+      "tiene_poligono": false,
+      "n_especies_powo": 124,
+      "n_en_base": 123,
+      "n_nuevas_para_portal": 1,
+      "n_aportan_estados": 29,
+      "n_sin_match": 0,
+      "n_grafias_unidas": 4,
+      "n_filas_cultivadas": 0,
+      "resumen_obra": "Inventario regional correspondiente a Sector La Trilla, Parque Nacional Henri Pittier, estado Aragua (km 28-30 de la carretera Maracay-Ocumare), abarcando un gradiente altitudinal de 200–400 m s.n.m.",
+      "resumen_origen": "metadatos"
+    },
+    {
       "id_obra": "bajo_caura_rosales_2001",
       "titulo": "Ecological gradients within the riparian forests of the lower Caura River, Venezuela",
       "autores": "J. Rosales, G. Petts & C. Knab-Vispo",
@@ -3093,7 +3122,7 @@
       "alt_min": null,
       "alt_max": null,
       "alt_fuente": "sin_altitud",
-      "especies_reportadas": 881,
+      "especies_reportadas": 1211,
       "cita_completa": "Berry, P. E., B. K. Holst & K. Yatskievych (eds.). 1999. Flora of the Venezuelan Guayana, Vol. 5: Eriocaulaceae-Lentibulariaceae. Missouri Botanical Garden Press, St. Louis. 833 pp.",
       "url": "",
       "tiene_poligono": true,

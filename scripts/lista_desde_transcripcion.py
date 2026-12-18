@@ -520,6 +520,15 @@ OBRAS = {
         "especies": 13, "fuente_total": "Tabla 5: 13 especies",
     },
     # --- Lote 27 (2026-12-17) ---
+    "la_trilla_leython_2002": {
+        "cita": "Leython & Ruiz Zapata 2002, Tabla I",
+        "pagina": "p.",
+        "con_autor": True,   # autor impreso, para los homónimos de la WCVP
+        "especies": 124, "fuente_total": "Compendio y Tabla II (pp. 91 y 101): 129 especies, 113 dicotiledóneas y 16 monocotiledóneas",
+        "diferencia": "Las 129 filas de la Tabla I = 129 del texto; 5 no llegan a especie (Phoradendron sp., Smilax sp., "
+                      "Olyra sp. y dos «Sp. A») y no se escriben. Obra distinta y anterior a la_trilla_pittier_leython_2006 "
+                      "(misma parcela): sus 88 especies están todas en esta lista.",
+    },
     "terepaima_lara_diaz_2009": {
         "cita": "Díaz et al. 2009, Tabla I",
         "pagina": "p.",

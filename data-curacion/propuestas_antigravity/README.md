@@ -154,3 +154,40 @@ cita,doi_o_url,acceso,estados,lugar,tipo,especies_declaradas,tiene_lista_por_lug
 - Mínimo 20 candidatas, ordenadas por prioridad.
 
 El autor decide cuáles se descargan.
+
+### 4. `lote_02`: candidatas abiertas (autorizado por el autor el 2026-12-18)
+
+El autor autoriza descargar **solo** las candidatas de acceso abierto de `bibliografia_nueva/candidatas.csv` que se listan abajo (numeradas por su orden en el archivo). Las restringidas no se piden.
+
+**Descarga:**
+- Guarda cada PDF en `data-fuentes/biblioteca_referencia/literatura_cientifica_ve/`, carpeta que git no sigue. Es la única excepción a la regla 3 y solo para añadir archivos nuevos: nunca sobrescribas ni borres uno existente.
+- Nombre del archivo: `Autor_Año_titulo_corto.pdf`.
+- Solo desde la revista, el repositorio de la institución, SciELO, Redalyc, Zenodo o Internet Archive.
+- Si una página pide iniciar sesión, rellenar un formulario o pasar una comprobación anti-robots (Cloudflare, CAPTCHA), **no lo intentes**: anótala como «no accesible» y sigue con la siguiente.
+- No descargues desde ResearchGate ni desde sitios que no sean la fuente original.
+- En el informe, por cada obra: archivo, URL de origen, tamaño y número de páginas.
+
+**Obras (12):**
+
+Inventarios por lugar (formato de transcripción de obra, cada una en `lote_02/<id>/`):
+1. Cumaná & Cabeza (2021), isla La Tortuga, *Saber* 33: 261-279 (n.º 1).
+2. Castillo, Gómez & Moreno (1992), Litoral Central de Vargas (n.º 3).
+3. Johnston (1909), *Flora of the islands of Margarita and Coche* (n.º 5). Es un libro largo: transcribe solo las especies con localidad en Margarita o en Coche, con la localidad en `lugar` y la página. Usa NE en `estados`.
+4. Steyermark (1975), Sierra de San Luis, *Acta Bot. Venez.* 10(1-4): 131-218 (n.º 7).
+5. Vegas-Vilarrúbia et al. (2007), humedales del bajo delta del Orinoco (n.º 15).
+6. Lozada et al. (2006), patios de rolas abandonados, Barinas (n.º 19).
+7. Rial (2006), plantas acuáticas de un humedal de los Llanos (n.º 22).
+8. Monsalve et al. (2007), PN Chorro El Indio, Táchira (n.º 29).
+
+Revisiones con material examinado (formato de `protologos_ubicacion.csv`, como en la tarea 2, todas juntas en `lote_02/revisiones/filas_protologos.csv`):
+
+9. Ferrer-Pereira et al. (2010), *Merremia* (n.º 23).
+10. Rondón (2009), *Melochia* (n.º 24).
+11. Cardiel (1999), *Acalypha* (n.º 26).
+12. Giraldo-Cañas & Peterson (2009), *Sporobolus* (n.º 28): solo el material de Venezuela.
+
+**No hagas** el n.º 32 (Fürderer et al. 2019): es una guía de fotos sin lista por lugar.
+
+Si una obra resulta no tener lista de especies por lugar ni material examinado con estado, no la transcribas: explícalo en el informe.
+
+**Entrega:** un `INFORME.md` general en `lote_02/` con las descargas, los totales de cada obra frente a lo que declara y las dudas. Las mismas reglas de siempre: no se hacen commits, no se ejecuta el pipeline y no se toca nada fuera de `propuestas_antigravity/` (salvo los PDF nuevos de arriba).
