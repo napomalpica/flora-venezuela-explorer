@@ -90,3 +90,67 @@ archivo,cita_breve,tipo,integrada,motivo,estados,lista_con_pagina,altitud,coorde
 - `prioridad`: alta (plantas por lugar en estados con pocas obras, o lista completa con página), media, baja.
 
 En esta tarea no transcribas nada.
+
+### 2. `lote_01` (revisado por Claude Code el 2026-12-18)
+
+Resultado de la tarea 1, comprobado: de los 290 PDF solo quedan 13 sin usar, y de ellos valen los que siguen. Una corrección al inventario: en el portal la sigla «VA» (Vargas, hoy La Guaira) se une a «DF» (`scripts/build_web_data.py`, línea 170). Escribe siempre DF en lugar de VA, y anota en `nota` «impreso VA» o «impreso Vargas».
+
+Cada obra va en su propia subcarpeta: `lote_01/<id>/`.
+
+**a) `la_trilla_leython_2002`.** Leython & Ruiz Zapata (2002), *Ernstia* 12(3-4): 91-112. Archivo: `data-fuentes/regionales/pdfs/OA_2018_INVENTARIO FLORÍSTICO DE UN BOSQUE ESTACIONAL EN EL SECTOR LA TRILLA, PARQU.pdf`.
+- Es otra obra, distinta de `la_trilla_pittier_leython_2006`, que ya está integrada.
+- Transcribe la Tabla I completa (pp. 98-101 impresas): transcripción normal (CSV + ficha).
+- Es un escaneo sin capa de texto: lee las páginas en la imagen. En `nota` marca cada nombre que leas con duda.
+- En la ficha, compara su lista con la de 2006: cuántas especies comparten y cuántas solo están en 2002. La lista de 2006 está en `data-curacion/transcripciones/` o en `data-fuentes/regionales/csv/`.
+
+**b) Revisiones y protólogos.** Estos no se transcriben con el formato de obra, sino con las columnas de `data-curacion/protologos_ubicacion.csv`:
+
+```
+nombre_aceptado,powo_id,estados,localidad,alt_min,alt_max,evidencia,ejemplares,cita,pagina,url,leido_en,nota,fuera_de_venezuela,cultivada
+```
+
+- Una fila por especie y estado del material examinado.
+- `localidad`: las localidades impresas de ese estado, separadas por «; ».
+- `alt_min` / `alt_max`: los extremos de las altitudes de esos ejemplares.
+- `evidencia`: «tipo», «tipo + material» o «material examinado».
+- `ejemplares`: colector, número y herbario, como se imprimen.
+- `pagina`: la página impresa.
+- `leido_en`: «PDF aportado por el autor (<nombre del archivo>)».
+- `nombre_aceptado` y `powo_id`: déjalos **vacíos**; los pone Claude Code con la WCVP. En `nota` escribe el nombre tal como lo imprime la obra.
+- Un municipio o distrito con nombre de estado («Distr. Miranda» en Mérida) no es ese estado.
+- No tomes los ejemplares de otros países ni lo que la obra solo presume.
+
+Archivo de entrega: `lote_01/revisiones/filas_protologos.csv`, con todas las obras juntas, y un `INFORME.md` con lo que sigue:
+
+1. `revision_loasaceae_noguera_2012`: Noguera-Savelli (2012), *Caldasia* 34(1): 43-67, `data-fuentes/regionales/pdfs_flora_venezuela/OA_2012_REVISIÓN TAXONÓMICA DE LOASACEAE EN VENEZUELA.pdf`. Las 9 especies, con todo su material examinado. Ya está integrada la obra de 2006 (Tabla III); esta se añade aparte.
+2. `oyedaea_lapp_2003`: Lapp, Badillo & Ruiz-Zapata (2003), *Ernstia* 13(3-4): 117-156, `Ernstia_13_3_4_2003_Oyedaea_niquitaensis.pdf`. Las especies de *Oyedaea* que la obra trata **salvo** *O. niquitaensis*, que ya está integrada (no la repitas).
+3. `halenia_allen_1944`: Allen (1944), *Caldasia* 2(9): 363-366. Solo *Halenia venezuelensis* (tipo y paratipos venezolanos).
+4. `epidendrum_foldatsii`: el protólogo de *Epidendrum foldatsii* en `Icon_Orchid_2_1993_Epidendrum_garcia_esquivelii.pdf` (PDF p. 4). Comprueba en la propia lámina la cita exacta (autor, año, número de lámina).
+5. `bursera_castro_2013`: Castro-Laportte (2013), *Ernstia* 23(1): 67-82. Toma *Bursera inversa* solo si la obra cita **ejemplares** de Mérida o de Zulia. Si solo menciona el estado en la distribución general, no hagas fila y explícalo en el informe.
+
+**No hagas:** Pittier (1926) ni los PDF «sin_lista» del inventario.
+
+### 3. `bibliografia_nueva` (búsqueda, sin descargas)
+
+La biblioteca local ya está casi agotada: para ganar granularidad hacen falta obras nuevas. Busca en la web publicaciones con **lista de plantas vasculares por lugar dentro de Venezuela** que no estén ya en el inventario de la tarea 1 ni en `catalogo_obras.csv`.
+
+Qué buscar:
+- inventarios florísticos, listas de un parque, cerro, cuenca, finca o isla;
+- revisiones de géneros con material examinado por estado.
+
+Dónde buscar: *Acta Botanica Venezuelica*, *Ernstia*, *Pittieria*, *Saber*, *Memoria de la Fundación La Salle*, *Acta Biológica Venezuelica*, *BioLlania*, *Rodriguésia*, *Caldasia*, *Phytotaxa*, *Harvard Papers in Botany*, SciELO y Redalyc.
+
+Prioridad a estados con pocas obras: Delta Amacuro, Nueva Esparta y Dependencias Federales, Distrito Capital y La Guaira, Falcón, Barinas, Carabobo, Cojedes, Guárico, Táchira, Yaracuy, Trujillo, Apure y Portuguesa.
+
+**No descargues nada** y no rellenes formularios: solo lista. Para revistas que sirven las páginas con Cloudflare o piden acceso, deja el enlace y sigue.
+
+Entrega `bibliografia_nueva/candidatas.csv` con estas columnas:
+
+```
+cita,doi_o_url,acceso,estados,lugar,tipo,especies_declaradas,tiene_lista_por_lugar,prioridad,nota
+```
+
+- `acceso`: abierto, pdf_directo o restringido.
+- Mínimo 20 candidatas, ordenadas por prioridad.
+
+El autor decide cuáles se descargan.
