@@ -35,6 +35,7 @@ DERIVADOS = [
     "docs/explorador/data/correcciones_gbif.json",
     "docs/explorador/data/ocurrencias_cultivadas.json",
     "docs/explorador/data/municipios_especies.json",
+    "docs/explorador/data/esfuerzo.geojson",
     "docs/explorador/data/wcvp.json",
     "docs/explorador/data/catalogo_nombres.json",
     "docs/explorador/data/nombres_comunes.json",

@@ -918,3 +918,14 @@ abbr.hib { text-decoration: underline dotted; text-underline-offset: 2px; cursor
   .draw-bar { white-space: normal; max-width: calc(100% - 16px); flex-wrap: wrap; justify-content: center; }
   .info-pop { width: min(290px, calc(100vw - 16px)); }
 }
+
+/* Capa «Esfuerzo de muestreo» (mapa_esfuerzo.js) */
+.esf-vistas, .eco-sel .esf-vistas { display: flex; flex-wrap: wrap; gap: 4px; border: 0; overflow: visible; margin: 0 0 6px; }
+.esf-vistas button, .esf-vistas button:last-child { border: 1px solid #c9c9bd; background: #fff; border-radius: 12px; padding: 2px 9px; font-size: 11.5px; }
+.esf-vistas button.on { background: var(--green-d); border-color: var(--green-d); color: #fff; }
+.lg-items .esf-sq { border: 1px solid #b9b9ad; }
+.esf-menu h4:not(:first-child) { margin-top: 16px; }
+.esf-nivel { display: inline-block; margin: 0 0 8px; padding: 5px 12px; border-radius: 14px; font-weight: 600; font-size: 14px; }
+.esf-obras { font-size: 12.5px; overflow-wrap: anywhere; }
+.esf-union { margin: 0 4px 12px; }
+@media (max-width: 900px) { .esf-vistas button { min-height: 40px; padding: 2px 13px; } }

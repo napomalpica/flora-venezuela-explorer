@@ -2,7 +2,7 @@
 // Vista Mapa (inspirada en Global Forest Watch):
 //   carril de grupos | menú de capas/filtros | mapa | leyenda | panel de análisis
 // =============================================================================
-import { LAYERS, LAYER_GROUPS, BASEMAPS, DEFAULT_BASEMAP, STATES, CONS, CONS_ORDER, BIO_COLORS, EVIDENCE, EVIDENCE_BY_KEY, PAGE_SIZE, WORK_KEYS, DEFAULT_EV_KEYS, CHOR_DEFAULT_KEYS, COUNTED_KEYS, cuentaComoPresencia, REGIONES_PAISAJE, RESPALDO_NIVELES, iucnDownloadDate, consLabel, consInk, csvCons, refName, refCite, refParen, refIn, citaEnTexto, REFS } from "../config.js";
+import { LAYERS, LAYER_GROUPS, ESFUERZO_VISTAS, BASEMAPS, DEFAULT_BASEMAP, STATES, CONS, CONS_ORDER, BIO_COLORS, EVIDENCE, EVIDENCE_BY_KEY, PAGE_SIZE, WORK_KEYS, DEFAULT_EV_KEYS, CHOR_DEFAULT_KEYS, COUNTED_KEYS, cuentaComoPresencia, REGIONES_PAISAJE, RESPALDO_NIVELES, iucnDownloadDate, consLabel, consInk, csvCons, refName, refCite, refParen, refIn, citaEnTexto, REFS } from "../config.js";
 import { DB, loadJSON, getEvidence, getGpsPoints, getCultivadas, getEcoFlora, getObras, getRespaldo, applyFilters, facetPools, FILTER_DEFAULTS, filtersActive, norm, multi, toggleValue, matchOne, taxonHref } from "../store.js";
 import { resolveArea, countEvidence, evidenceDef, matchEvidence, orderedKeys, presenceClass } from "../evidence.js";
 import { setQuery } from "../nav.js";
@@ -11,12 +11,14 @@ import { createAnalyzer } from "./mapa_analisis.js";
 import { perfilTerritorio } from "../analisis.js";
 import { perfilHTML } from "../perfil.js";
 import { createRelief } from "./mapa_relieve.js";
+import { createEsfuerzo } from "./mapa_esfuerzo.js";
 
 let AN = null;
 let REL = null;
+let ESF = null;
 
 const RAMP = ["#eef5dc", "#cfe39a", "#a9cf5e", "#7fb135", "#57891d", "#36600f", "#1f3d07"];
-const AREA_PRIORITY = ["zonas", "anp", "cuencas", "municipios", "ecosistemas", "paisajes", "estados"];
+const AREA_PRIORITY = ["esfuerzo", "zonas", "anp", "cuencas", "municipios", "ecosistemas", "paisajes", "estados"];
 const ECO_EXTRA_COLOR = "#cfcfc6";
 // Colores para «colorear por formación» (paleta cualitativa; se asignan por orden alfabético de
 // los nombres de la capa). Agua e intervenidas llevan colores fijos para no confundirse.
@@ -104,6 +106,7 @@ export async function render(root, { query }) {
   AN = createAnalyzer({ S, selectArea, renderPanel, renderMenu, filterSentence });
   REL = createRelief({ S, writeQuery, renderLegend, renderMenu, disableLayer, analizarZona: (z) => AN.runZona(z) });
   REL.readQuery(query);
+  ESF = createEsfuerzo({ S, selectArea, renderLegend, renderMenu, writeQuery, analizar: (a) => AN.runFromLayerArea(a) });
   if (S.menu === "analizar" || S.menu === "relieve") renderMenu();   // menú abierto mientras cargaba el mapa
   try {
     const [estados, ev, eco, obras, formAlt] = await datos;
@@ -151,7 +154,7 @@ export async function update({ query }) {
 export function destroy() {
   S.token++;
   if (REL) REL.destroy();
-  AN = null; REL = null;   // se crean de nuevo con el mapa de la próxima visita
+  AN = null; REL = null; ESF = null;   // se crean de nuevo con el mapa de la próxima visita
   if (S.offDocClick) S.offDocClick();
   if (S.map) { S.map.remove(); S.map = null; }
   S.mapReady = null;   // las acciones aplazadas hasta el estilo (mapa_analisis.js) no se repiten sobre un mapa cerrado
@@ -167,6 +170,7 @@ function readQuery(q) {
   S.active = new Set((q.capas || LAYERS.filter((l) => l.defaultOn).map((l) => l.id).join(",")).split(",").filter((id) => LAYERS.some((l) => l.id === id)));
   S.basemap = BASEMAPS[q.base] ? q.base : DEFAULT_BASEMAP;
   S.metric = q.metrica || "total";
+  S.esfVista = ESFUERZO_VISTAS.some((v) => v.id === q.esf) ? q.esf : ESFUERZO_VISTAS[0].id;
   S.evMode = ["any", "all", "only"].includes(q.modo) ? q.modo : "any";
   // ev ausente = fuentes por defecto; «ninguna» = el lector las desactivó todas
   // Claves desconocidas en el enlace se ignoran; si no queda ninguna válida, valen las de por defecto
@@ -190,6 +194,7 @@ function writeQuery() {
     capas: S.active.size ? [...S.active].join(",") : "ninguna",   // vacío explícito: si no, al recargar volverían las capas por defecto
     base: S.basemap === DEFAULT_BASEMAP ? "" : S.basemap,
     metrica: S.metric === "total" ? "" : S.metric,
+    esf: S.active.has("esfuerzo") && S.esfVista !== ESFUERZO_VISTAS[0].id ? S.esfVista : "",
     area: S.area.type === "pais" || S.area.type === "custom" ? "" : `${S.area.type}:${S.area.id}`,
     ev: S.evSel == null ? "" : S.evSel.size ? [...S.evSel].join(",") : "ninguna",
     modo: S.evMode === "any" ? "" : S.evMode,
@@ -329,6 +334,8 @@ async function enableLayer(id, persist = true) {
     } else if (id === "municipios") {
       m.addLayer({ id: "municipios-fill", type: "fill", source: "src-municipios", paint: { "fill-color": "#b7791f", "fill-opacity": 0.06 * op } }, before);
       m.addLayer({ id: "municipios-line", type: "line", source: "src-municipios", paint: { "line-color": "#e0a030", "line-width": 1 } }, before);
+    } else if (id === "esfuerzo") {
+      ESF.addLayers(before);
     } else if (id === "zonas") {
       m.addLayer({ id: "zonas-fill", type: "fill", source: "src-zonas", filter: ["==", ["geometry-type"], "Polygon"], paint: { "fill-color": "#c8553d", "fill-opacity": 0.18 * op } }, before);
       m.addLayer({ id: "zonas-line", type: "line", source: "src-zonas", filter: ["==", ["geometry-type"], "Polygon"], paint: { "line-color": "#a33f2a", "line-width": 1.3, "line-dasharray": [2, 1.5] } }, before);
@@ -338,6 +345,7 @@ async function enableLayer(id, persist = true) {
   } else {
     setLayerVisibility(id, true);
   }
+  if (id === "esfuerzo") { ESF.pintar(); S.map.setPaintProperty("esfuerzo-fill", "fill-opacity", ESF.OPACIDAD * (S.opacity.esfuerzo ?? 1)); }
   if (id === "estados") updateChoropleth();
   orderLayers();
   if (persist) { writeQuery(); renderLegend(); renderMenu(); }
@@ -366,7 +374,7 @@ function applyEcoStyle() {
 }
 
 function sublayers(id) {
-  const ids = { estados: ["estados-fill", "estados-line", "estados-hl"], ecosistemas: ["ecosistemas-fill", "ecosistemas-line", "ecosistemas-hl"], paisajes: ["paisajes-fill", "paisajes-line", "paisajes-hl"], anp: ["anp-fill", "anp-line", "anp-hl"], cuencas: ["cuencas-fill", "cuencas-line", "cuencas-hl"], municipios: ["municipios-fill", "municipios-line", "municipios-hl"], zonas: ["zonas-fill", "zonas-line", "zonas-pt", "zonas-hl"], gps: ["gps-pts"], cultivadas: ["cultivadas-pts"] }[id] || [];
+  const ids = { estados: ["estados-fill", "estados-line", "estados-hl"], ecosistemas: ["ecosistemas-fill", "ecosistemas-line", "ecosistemas-hl"], paisajes: ["paisajes-fill", "paisajes-line", "paisajes-hl"], anp: ["anp-fill", "anp-line", "anp-hl"], cuencas: ["cuencas-fill", "cuencas-line", "cuencas-hl"], municipios: ["municipios-fill", "municipios-line", "municipios-hl"], esfuerzo: ["esfuerzo-fill", "esfuerzo-line", "esfuerzo-est", "esfuerzo-hl"], zonas: ["zonas-fill", "zonas-line", "zonas-pt", "zonas-hl"], gps: ["gps-pts"], cultivadas: ["cultivadas-pts"] }[id] || [];
   return ids.filter((l) => S.map && S.map.getLayer(l));
 }
 
@@ -382,7 +390,7 @@ function disableLayer(id) {
 
 function orderLayers() {
   // Orden de dibujo: estados < ecosistemas < cuencas < anp < zonas < gps < resaltes
-  const order = ["estados", "paisajes", "ecosistemas", "municipios", "cuencas", "anp", "zonas"];
+  const order = ["estados", "esfuerzo", "paisajes", "ecosistemas", "municipios", "cuencas", "anp", "zonas"];
   for (const id of order) for (const l of sublayers(id)) if (!l.endsWith("-hl")) S.map.moveLayer(l);
   for (const id of Object.keys(POINT_LAYERS)) for (const l of sublayers(id)) S.map.moveLayer(l);
   for (const id of order) if (S.map.getLayer(`${id}-hl`)) S.map.moveLayer(`${id}-hl`);
@@ -393,7 +401,7 @@ function orderLayers() {
 
 function setOpacity(id, v) {
   S.opacity[id] = v;
-  const base = { "estados-fill": 0.78, "ecosistemas-fill": 0.55, "paisajes-fill": 0.55, "anp-fill": 0.28, "cuencas-fill": 0.12, "municipios-fill": 0.06, "zonas-fill": 0.18 };
+  const base = { "estados-fill": 0.78, "ecosistemas-fill": 0.55, "paisajes-fill": 0.55, "anp-fill": 0.28, "cuencas-fill": 0.12, "municipios-fill": 0.06, "zonas-fill": 0.18, "esfuerzo-fill": ESF?.OPACIDAD ?? 0.85 };
   for (const l of sublayers(id)) {
     if (base[l] != null) S.map.setPaintProperty(l, "fill-opacity", base[l] * v);
     if (l.endsWith("-pts")) S.map.setPaintProperty(l, "circle-opacity", 0.75 * v);
@@ -557,6 +565,7 @@ function onMapHover(e) {
   let extra = "";
   if (hit.id === "estados" && S.chor) extra = `<b>${fmt(S.chor.vals[a.id])}</b> especies`;
   if (hit.id === "municipios") extra = esc([STATES[a.props.estado] || a.props.estado, a.props.nota].filter(Boolean).join(". "));
+  if (hit.id === "esfuerzo") extra = ESF.resumenCuadro(Number(a.id));
   if (hit.id === "anp") extra = esc(a.props.categoria || "");
   if (hit.id === "paisajes") extra = `Región: ${esc(REGIONES_PAISAJE.find((r) => r[0] === a.props.region)?.[1] || a.props.region || "")}`;
   if (hit.id === "ecosistemas") { const e2 = ecoInfo(a.name); extra = e2 ? `Riesgo: ${esc(consLabel(e2.cat))}` : "Sin categoría de riesgo"; }
@@ -606,6 +615,17 @@ async function selectArea(area, { fly = true, fromUrl = false, keepSel = false }
   // bibliografía regional y Libro Rojo, con los mismos criterios en toda consulta (petición del
   // autor, 2026-12-03). El panel rápido solo con GPS ya no se usa para estos polígonos.
   if (["ecosistemas", "paisajes", "anp", "cuencas", "municipios"].includes(area.type)) { await AN.runFromLayerArea(area); return; }
+  // Cuadro de la capa «Esfuerzo de muestreo»: su propia ficha (cuánto se ha estudiado), no una lista de especies
+  if (area.type === "esfuerzo") {
+    S.area = area; S.evMap = null; S.perfil = null;
+    highlight(area);
+    AN.showSelection(area);
+    if (fly && area.geom) S.map.fitBounds(bboxOf(area.geom), { padding: 90, maxZoom: 7.5, duration: 700 });
+    $("#map-hint").hidden = true;
+    writeQuery();
+    renderPanel();
+    return;
+  }
   S.area = area;
   await vistaFormacion(area);
   if (!fromUrl && !keepSel) { S.evSel = null; S.page = 1; S.listQ = ""; S.altLo = ""; S.altHi = ""; S.ecoSel = new Set(); S.chartScope = "all"; }
@@ -633,7 +653,7 @@ async function selectArea(area, { fly = true, fromUrl = false, keepSel = false }
 // Al analizar una formación vegetal se ve solo esa formación: las demás quedan ocultas (mismo
 // filtro que el selector de formaciones) y se apagan las capas de áreas que la tapan. Al salir de
 // la formación se restaura lo que había antes (S.vistaPrev). Petición del autor, 2026-12-03.
-const CAPAS_QUE_TAPAN = ["estados", "municipios", "anp", "cuencas", "zonas"];
+const CAPAS_QUE_TAPAN = ["estados", "esfuerzo", "municipios", "anp", "cuencas", "zonas"];
 // Unidad de paisaje analizada sola (clic en la capa o selector): su id en celdas.json
 const upDeZona = (a) => (a.type === "custom" && a.zona?.items.length === 1 && a.zona.items[0].tipo === "up" && !a.zona.alt && !a.zona.formaciones ? a.zona.items[0].id : null);
 async function vistaFormacion(area) {
@@ -796,6 +816,7 @@ function areaHeader() {
 
 function renderPanel() {
   const panel = $("#data-panel");
+  if (S.area.type === "esfuerzo") { S.panelClave = ""; ESF.panel(panel, S.area); return; }
   // Misma área y misma pestaña: se conserva la posición del panel (no salta arriba al marcar
   // una fuente o cambiar el orden). Otra área u otra pestaña: se empieza arriba.
   const clave = `${S.area.type}|${S.area.id}|${S.area.name}|${S.tab}`;
@@ -1200,11 +1221,13 @@ function renderMenu() {
       <label class="switch"><input type="checkbox" data-layer="${l.id}" ${S.active.has(l.id) ? "checked" : ""}/><span></span></label>
       <div><h4>${esc(l.label)}</h4><p>${esc(l.info)}</p><p class="cite">${esc(l.citation)}</p></div>
     </article>`).join("")}
-    ${S.menu === "ecosistemas" && S.active.has("ecosistemas") && S.ecoNames.length ? ecoSelectorHTML() : ""}`;
+    ${S.menu === "ecosistemas" && S.active.has("ecosistemas") && S.ecoNames.length ? ecoSelectorHTML() : ""}
+    ${S.menu === "exploracion" && S.active.has("esfuerzo") && ESF ? ESF.menuHTML() : ""}`;
+  if (S.menu === "exploracion" && ESF) ESF.bindMenu(menu);
   menu.querySelector("[data-close]").addEventListener("click", () => { S.menu = null; renderMenu(); });
   bindEcoSelector(menu);
   $$("input[data-layer]", menu).forEach((i) => i.addEventListener("change", async () => {
-    if (i.checked) { i.disabled = true; await enableLayer(i.dataset.layer); i.disabled = false; } else disableLayer(i.dataset.layer);
+    if (i.checked) { i.disabled = true; await enableLayer(i.dataset.layer); i.disabled = false; if (i.dataset.layer === "esfuerzo" && S.active.has("estados")) disableLayer("estados"); } else disableLayer(i.dataset.layer);
   }));
 }
 
@@ -1362,6 +1385,7 @@ function renderLegend() {
     else if (id === "anp") body = `<ul class="lg-items"><li><span class="sq" style="background:#3f7d20;opacity:.6"></span>Área protegida</li></ul>`;
     else if (id === "cuencas") body = `<ul class="lg-items"><li><span class="sq line" style="border-color:#2b6f9e"></span>Límite de cuenca</li></ul>`;
     else if (id === "municipios") body = `<ul class="lg-items"><li><span class="sq line" style="border-color:#e0a030"></span>Límite de municipio</li></ul>`;
+    else if (id === "esfuerzo") body = ESF ? ESF.leyendaHTML() : "";
     else if (id === "zonas") body = `<ul class="lg-items"><li><span class="sq line dash" style="border-color:#a33f2a"></span>Área de estudio</li></ul>`;
     cards.push(`<article class="lg-card" data-id="${id}">
       <header><h4>${esc(L.label)}</h4>
@@ -1379,6 +1403,7 @@ function renderLegend() {
   $("#lg-toggle", lg)?.addEventListener("click", () => { S.lgOpen = !S.lgOpen; lg.classList.toggle("collapsed", !S.lgOpen); $("#lg-toggle", lg).setAttribute("aria-expanded", String(S.lgOpen)); });
   lg.hidden = !cards.length;
   if (relCard) REL.bindLegend(lg);
+  if (ESF) ESF.bindVistas(lg);
   $$("[data-off]", lg).forEach((b) => b.addEventListener("click", () => disableLayer(b.dataset.off)));
   $("[data-eco-menu]", lg)?.addEventListener("click", () => { S.menu = "ecosistemas"; renderMenu(); });
   $$("[data-op]", lg).forEach((r) => r.addEventListener("input", () => setOpacity(r.dataset.op, Number(r.value))));

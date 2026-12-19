@@ -40,6 +40,8 @@
 //       especies de ese municipio; fuera de los municipios (o con recorte) no aparecen.
 //   R15 Obras que nombran las especies de varios lugares (lugares_obras.csv): en el área de un lugar solo
 //       cuentan como presencia las especies que la obra nombra en un lugar que el área toca o cubre.
+//   R18 Esfuerzo de muestreo (esfuerzo.geojson): ejemplares, especies y nivel de cada cuadro de 50 km, y
+//       todas las obras repartidas en tres grupos (con lugar, de área amplia, sin lugar).
 //   R3  Fuentes separadas: cada clave bibliográfica sale solo de sus obras;
 //       los contadores de cada filtro (cualquiera / exclusivamente) coinciden
 //       con las especies que devuelve el filtro; la partición por clase de
@@ -480,6 +482,66 @@ for (const [OID, CORTA, LUGARES] of [
     if (!rep.works.some((w) => w.id === oid && w.ids.length)) malas.push(`${oid}${f.properties.lugar ? `#${f.properties.lugar}` : ""}`);
   }
   check(!malas.length, `R16 cada obra de localidad puntual cuenta en su propio punto${malas.length ? `; no cuentan: ${malas.join(", ")}` : ""}`);
+}
+
+// --- R18: esfuerzo de muestreo (esfuerzo.geojson). Recálculo independiente: ejemplares desde
+// ocurrencias_gps.json, especies por obra desde evidencia.json y nivel desde los umbrales del meta.
+{
+  const leer = (p) => JSON.parse(fs.readFileSync(path.join(REPO, "docs", p), "utf8"));
+  const G = leer("explorador/data/esfuerzo.geojson"), oc = leer("data/ocurrencias_gps.json").points;
+  const ev = leer("explorador/data/evidencia.json").species, M = G.meta, u = M.umbrales;
+  const T = globalThis.turf;
+  for (const f of G.features) { f._b = T.bbox(f); f._ej = 0; f._sp = new Set(); }
+  let dentro = 0;
+  // Un punto a <= 0,5 km de la costa o la frontera cuenta en el cuadro más próximo (territorio.TOLERANCIA_FRONTERA_KM)
+  const TOL_KM = 0.5, cerca = (x, lon, lat, m) => lon >= x._b[0] - m && lon <= x._b[2] + m && lat >= x._b[1] - m && lat <= x._b[3] + m;
+  // Distancia plana en km al borde (a 0,5 km la curvatura no cuenta)
+  const kmBorde = (x, lon, lat) => {
+    const ky = 110.57, kx = 111.32 * Math.cos(lat * Math.PI / 180);
+    let m = Infinity;
+    for (const pol of x.geometry.type === "Polygon" ? [x.geometry.coordinates] : x.geometry.coordinates) for (const an of pol)
+      for (let i = 1; i < an.length; i++) {
+        const ax = (an[i - 1][0] - lon) * kx, ay = (an[i - 1][1] - lat) * ky;
+        const dx = (an[i][0] - lon) * kx - ax, dy = (an[i][1] - lat) * ky - ay, l2 = dx * dx + dy * dy;
+        const s = l2 ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / l2)) : 0;
+        m = Math.min(m, Math.hypot(ax + s * dx, ay + s * dy));
+      }
+    return m;
+  };
+  const masProximo = (lon, lat) => {
+    let mejor = null, dm = TOL_KM;
+    for (const x of G.features) if (cerca(x, lon, lat, 0.005)) {
+      const d = kmBorde(x, lon, lat);
+      if (d <= dm) { dm = d; mejor = x; }
+    }
+    return mejor;
+  };
+  for (const [sp, lat, lon, , n] of oc) {
+    const f = G.features.find((x) => cerca(x, lon, lat, 0) && T.booleanPointInPolygon([lon, lat], x)) || masProximo(lon, lat);
+    if (f) { f._ej += n; f._sp.add(sp); dentro += n; }
+  }
+  // Las coordenadas publicadas están redondeadas: un punto del borde entre dos cuadros puede cambiar de cuadro
+  const tot = G.features.reduce((s, f) => s + f.properties.ej, 0);
+  check(tot === M.ejemplares_en_cuadros && Math.abs(tot - dentro) / tot < 0.002, `R18 ejemplares en los cuadros: ${tot} (recálculo con puntos redondeados: ${dentro})`);
+  const dif = G.features.filter((f) => Math.abs(f.properties.s - f._sp.size) > Math.max(5, 0.05 * f.properties.s));
+  check(dif.length <= 0.02 * G.features.length, `R18 especies por cuadro: ${G.features.length - dif.length} de ${G.features.length} coinciden con el recálculo (±5 %)`);
+  const citadas = new Map();
+  for (const r of Object.values(ev)) for (const x of r.reg || []) citadas.set(x[0], (citadas.get(x[0]) || 0) + 1);
+  let mal = 0;
+  for (const { properties: p } of G.features) {
+    const d = p.d, c = p.c || 0;
+    const e = d >= u.dens_alta && c >= u.comp_alta ? 3 : d >= u.dens_alta && c >= u.comp_media ? 2 : d >= u.dens_baja ? 1 : 0;
+    const b = p.b >= u.biblio_media ? 2 : p.b >= u.biblio_baja ? 1 : 0;
+    const sumaOb = p.ob.reduce((s, [, n]) => s + n, 0);
+    if (p.k !== Math.max(e, b) || p.kb !== (b > e ? 1 : 0)) mal++;
+    else if (p.n > p.ej || p.s > p.n || p.b > sumaOb || p.st < Math.max(p.s, p.b) || p.st > p.s + p.b) mal++;
+    else if (p.ob.some(([o, n]) => !M.obras_localizadas.includes(o) || n > citadas.get(o))) mal++;
+    else if ((p.c == null) !== (p.n < M.min_colectas)) mal++;
+  }
+  check(!mal, `R18 nivel, completitud y estudios de cada cuadro coherentes con sus datos${mal ? `; ${mal} no` : ""}`);
+  const obrasTodas = new Set(leer("explorador/data/obras.json").obras.map((o) => o.id_obra));
+  const rep = [...M.obras_localizadas, ...M.obras_solo_amplias, ...M.obras_sin_sitio];
+  check(rep.length === obrasTodas.size && rep.every((o) => obrasTodas.has(o)), `R18 todas las obras (${obrasTodas.size}) están en la capa: ${M.obras_localizadas.length} con lugar, ${M.obras_solo_amplias.length} de área amplia y ${M.obras_sin_sitio.length} sin lugar`);
 }
 
 console.log(`\n${fails ? `${fails} comprobación(es) FALLIDA(S)` : "Todas las comprobaciones correctas"}.`);

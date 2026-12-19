@@ -8,6 +8,7 @@
 // =============================================================================
 import { DB, getEvidence, loadJSON, getPdfCitas, getObras, getProtologos, getRespaldo, taxonHref } from "../store.js";
 import { EVIDENCE, LAYERS, STATES, REFS, CONS, RESPALDO_NIVELES, CUESTIONADA_POWO, refFull, refIn, refName, citaProyecto } from "../config.js";
+import { metodoHTML as metodoEsfuerzo } from "./mapa_esfuerzo.js";
 import { evidenceDef } from "../evidence.js";
 import { $, $$, esc, safeUrl, fmt, evBadge, downloadCSV, ICONS } from "../ui.js";
 
@@ -26,6 +27,7 @@ const SECCIONES = [
     ["conservacion", "Origen de las categorías de amenaza y del endemismo"],
     ["ecosistemas", "Origen de los mapas de vegetación y de paisaje"],
     ["fichas", "Origen de las descripciones y fotografías de las fichas"],
+    ["esfuerzo", "Cómo se mide el esfuerzo de muestreo"],
     ["limites", "Limitaciones conocidas de los datos"],
     ["glosario", "Glosario de términos"]]],
   ["Bibliografía", [
@@ -51,11 +53,12 @@ const GRUPOS_REF = [
   ["Especies exóticas e invasoras", ["griis"]],
   ["Ecosistemas y paisaje", ["libroRojoEco", "ecosistemas", "ecoFichas", "huber1988"]],
   ["Cartografía", ["provitaEstados", "igvsbMunicipios", "division1961", "srtm", "provitaANP", "provitaCuencas"]],
+  ["Esfuerzo de muestreo", ["chao1", "knowbr"]],
 ];
 
 export async function render(root) {
   root.innerHTML = `<div class="page"><div class="panel-loading"><div class="spinner"></div></div></div>`;
-  const [ev, idx, pdfc, descIdx, proto, resp] = await Promise.all([getEvidence(), getObras(), getPdfCitas(), loadJSON("descripciones").catch(() => null), getProtologos(), getRespaldo()]);
+  const [ev, idx, pdfc, descIdx, proto, resp, esfuerzo] = await Promise.all([getEvidence(), getObras(), getPdfCitas(), loadJSON("descripciones").catch(() => null), getProtologos(), getRespaldo(), loadJSON("layer_esfuerzo", "data/esfuerzo.geojson").catch(() => null)]);
   // Bibliografía de protólogos y literatura taxonómica: una fila por obra, con sus especies (protologos.json)
   const protoObras = new Map();
   for (const [id, lst] of Object.entries(proto?.species || {})) for (const r of lst) {
@@ -205,6 +208,12 @@ export async function render(root) {
       <p><b>Obras venezolanas.</b> Para cada especie se indica en qué página la tratan las monografías, sinopsis y floras venezolanas integradas (${fmt(Object.keys(pdfRes).length)} obras indexadas).</p>
       <p><b>Imágenes.</b> Se consultan en GBIF al abrir cada ficha, solo con licencias Creative Commons, y se muestran con su autor, su licencia y un enlace al registro original. No se guardan copias.</p>
     </section>
+
+    ${esfuerzo?.meta ? `<section id="esfuerzo">${h2("esfuerzo")}
+      ${enPocas("el mapa divide el país en cuadros iguales y muestra dónde se han colectado y estudiado más plantas, y dónde faltan datos.")}
+      <p>Las colectas de herbario y los estudios publicados se cuentan por separado. Se ve en el mapa, en el menú <a href="#/mapa?capas=esfuerzo">Exploración</a>.</p>
+      ${detalle(metodoEsfuerzo(esfuerzo.meta, esfuerzo.features.length))}
+    </section>` : ""}
 
     <section id="limites">${h2("limites")}
       ${enPocas("lo que conviene tener en cuenta al usar los datos.")}

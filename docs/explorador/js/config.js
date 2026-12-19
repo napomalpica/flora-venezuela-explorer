@@ -142,6 +142,17 @@ export const REFS = {
     corta: "Chapman & Wieczorek (2020)",
     completa: "Chapman, A. D. & J. R. Wieczorek. 2020. Georeferencing Best Practices. GBIF Secretariat, Copenhague. https://doi.org/10.15468/doc-gg7h-s853",
   },
+  // Esfuerzo de muestreo (scripts/esfuerzo_muestreo.py)
+  chao1: {
+    nombre: "Estimador de riqueza Chao1",
+    corta: "Chao (1984)",
+    completa: "Chao, A. 1984. Nonparametric estimation of the number of classes in a population. Scand. J. Statist. 11: 265-270.",
+  },
+  knowbr: {
+    nombre: "KnowBR",
+    corta: "Lobo et al. (2018)",
+    completa: "Lobo, J. M., J. Hortal, J. L. Yela, A. Millán, D. Sánchez-Fernández, E. García-Roselló, J. González-Dacosta, J. Heine, L. González-Vilas & C. Guisande. 2018. KnowBR: An application to map the geographical variation of survey effort and identify well-surveyed areas from biodiversity databases. Ecol. Indicators 91: 241-248. https://doi.org/10.1016/j.ecolind.2018.03.077",
+  },
   srtm: {
     nombre: "Modelo digital de elevación SRTM (30 m)",
     corta: "USGS (2014)",
@@ -309,6 +320,8 @@ export const PATHS = {
   cultivadas: "data/ocurrencias_cultivadas.json",
   // Municipios donde está registrada cada especie, cada vía por separado (scripts/municipios_especies.py)
   municipios: "data/municipios_especies.json",
+  // Esfuerzo de muestreo en cuadros de 50 km (scripts/esfuerzo_muestreo.py)
+  esfuerzo: "data/esfuerzo.geojson",
   // Opcional: generado por scripts/descargar_descripciones_gbif.py
   descripciones: "data/descripciones/indice.json",
 };
@@ -601,6 +614,33 @@ export const LAYER_GROUPS = [
   { id: "conservacion", label: "Áreas protegidas", icon: "shield" },
   { id: "agua", label: "Hidrografía", icon: "water" },
   { id: "literatura", label: "Literatura", icon: "book" },
+  { id: "exploracion", label: "Exploración", icon: "grid" },
+];
+
+// Nivel de conocimiento botánico de cada cuadro (campo «k» de esfuerzo.geojson, 0 a 3). Los umbrales están en
+// scripts/esfuerzo_muestreo.py → UMBRALES y llegan en meta.umbrales: aquí solo los nombres y colores.
+export const NIVELES_CONOCIMIENTO = [
+  { label: "Casi sin explorar", color: "#fdf1b8", frase: "Casi no hay colectas ni estudios publicados de este lugar." },
+  { label: "Poco explorado", color: "#c2dc80", frase: "Hay algunas colectas o estudios, pero todavía insuficientes." },
+  { label: "Conocido a medias", color: "#5fa346", frase: "Hay una base de colectas o de estudios, y aún quedan especies por registrar." },
+  { label: "Mejor conocido", color: "#17501c", frase: "Tiene muchas colectas y la mayoría de las especies esperadas ya están registradas." },
+];
+
+// Vistas de la capa «Esfuerzo de muestreo»: cada una muestra UN dato (campo `prop`), nunca una suma de fuentes.
+// cortes: inicio de cada clase a partir de la segunda; nulo = color y texto de los cuadros sin ese dato.
+export const ESFUERZO_VISTAS = [
+  { id: "nivel", prop: "k", label: "Resumen", cortes: [1, 2, 3], colores: NIVELES_CONOCIMIENTO.map((n) => n.color), clases: NIVELES_CONOCIMIENTO.map((n) => n.label),
+    nota: "Combina las colectas de herbario y los estudios publicados con lugar." },
+  { id: "colectas", prop: "d", label: "Colectas", cortes: [0.5, 2, 8, 30, 100], colores: ["#f7fbe6", "#dcecae", "#b1d46c", "#74ab3c", "#3b7722", "#173f12"],
+    clases: ["menos de 0,5", "0,5 a 2", "2 a 8", "8 a 30", "30 a 100", "100 o más"], nota: "Colectas de herbario por cada 100 km²." },
+  { id: "completitud", prop: "c", label: "Completitud", cortes: [30, 40, 50, 60, 70], colores: ["#eaf4f7", "#bfe0e6", "#85c1d0", "#4797b8", "#236796", "#0d3460"],
+    clases: ["menos de 30 %", "30 a 39 %", "40 a 49 %", "50 a 59 %", "60 a 69 %", "70 % o más"], nulo: { color: "#dedcd4", label: "Muy pocas colectas para calcularla" },
+    nota: "Especies registradas en herbario, de las que se esperaría encontrar." },
+  { id: "ultima", prop: "y", label: "Última colecta", cortes: [1980, 1990, 2000, 2010, 2020], colores: ["#fff5dc", "#fddca0", "#f9b45c", "#e67f2b", "#b64d12", "#6f2708"],
+    clases: ["antes de 1980", "1980 a 1989", "1990 a 1999", "2000 a 2009", "2010 a 2019", "2020 o después"], nulo: { color: "#dedcd4", label: "Sin colectas" },
+    nota: "Año del ejemplar de herbario más reciente." },
+  { id: "estudios", prop: "b", label: "Estudios", cortes: [1, 20, 100, 200, 400], colores: ["#faf7fb", "#e2d6ea", "#c2a9d4", "#9b76b8", "#714796", "#43206a"],
+    clases: ["ninguna", "1 a 19", "20 a 99", "100 a 199", "200 a 399", "400 o más"], nota: "Especies citadas por obras que estudian un lugar del cuadro." },
 ];
 
 export const LAYERS = [
@@ -610,6 +650,13 @@ export const LAYERS = [
     source: "estados", path: "data/estados.geojson", idProp: "id", nameProp: "name",
     citation: "Provita (s. f.), límites estatales; USGS (2014), modelo de elevación SRTM.",
     info: "Número de especies con al menos una de las evidencias activas en cada estado, tras aplicar los filtros taxonómicos.",
+  },
+  {
+    id: "esfuerzo", group: "exploracion", areaType: "esfuerzo", selectable: true, defaultOn: false,
+    label: "Esfuerzo de muestreo",
+    path: "data/esfuerzo.geojson", nameProp: "nombre",
+    citation: "Ejemplares: GBIF.org (2026) y PteridoPortal (2026). Estudios: obras regionales, protólogos y revisiones del explorador. Completitud: estimador Chao1 (Chao 1984).",
+    info: "Dónde se ha estudiado más la flora y dónde falta, en cuadros de 50 × 50 km: cuanto más oscuro, más conocido. Haz clic en un cuadro para ver sus colectas y sus estudios.",
   },
   {
     id: "municipios", group: "biodiversidad", areaType: "municipios", selectable: true, defaultOn: false,
