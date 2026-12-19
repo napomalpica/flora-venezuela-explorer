@@ -929,3 +929,31 @@ abbr.hib { text-decoration: underline dotted; text-underline-offset: 2px; cursor
 .esf-obras { font-size: 12.5px; overflow-wrap: anywhere; }
 .esf-union { margin: 0 4px 12px; }
 @media (max-width: 900px) { .esf-vistas button { min-height: 40px; padding: 2px 13px; } }
+
+/* --- «¿Dónde falta explorar?» (js/views/explorar.js) --- */
+.exp-portada { margin-top: 32px; }
+.exp-portada[hidden] { display: none; }
+.exp-tarjeta { display: grid; grid-template-columns: 1fr minmax(0, 300px); gap: 28px; align-items: center; padding: 24px 28px; border-radius: var(--radius); background: #24331a; color: #fff; text-decoration: none !important; }
+.exp-tarjeta h2 { color: #fff; font-size: 26px; font-weight: 400; margin: 6px 0 8px; }
+.exp-tarjeta p { max-width: 60ch; margin: 0 0 14px; font-size: 15px; color: #e3ead8; }
+.exp-tarjeta .entry-kicker { color: #bccba6; }
+.exp-tarjeta .entry-cta { color: #c5e37c; }
+.exp-tarjeta:hover .entry-cta { text-decoration: underline; }
+.exp-mapa { display: block; width: 100%; height: auto; }
+.exp-mapa path { stroke: #8b8b7d; stroke-width: .5; }
+.exp-mapa path.pri { stroke: var(--accent-warm); stroke-width: 1.8; }
+.exp-mapa a:hover path { fill-opacity: .65; }
+.exp-page .exp-lead { font-size: 16px; max-width: 70ch; color: var(--ink-2); }
+.exp-pais { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+.exp-sq { display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; }
+.exp-tools { margin: 0 0 14px; }
+.exp-lista { list-style: none; margin: 0 0 14px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.exp-cuadro { display: block; height: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); color: var(--ink); text-decoration: none !important; }
+.exp-cuadro:hover, .exp-cuadro:focus-visible { border-color: var(--green-d); box-shadow: var(--shadow); }
+.exp-cuadro h3, .prose-page section .exp-cuadro h3 { font-size: 15px; margin: 0 0 2px; }
+.exp-cuadro p { margin: 0 0 4px; }
+.exp-dato b { font-size: 20px; font-weight: 400; color: var(--green-dd); }
+@media (max-width: 700px) {
+  .exp-tarjeta, .exp-pais { grid-template-columns: 1fr; }
+  .exp-tarjeta { padding: 18px 16px; }
+}

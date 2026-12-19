@@ -78,7 +78,7 @@ export function createEsfuerzo(ctx) {
       <h4>Qué muestra el mapa</h4>${selector()}<p class="small muted">${esc(vista().nota)}</p>
       <h4>El país en cifras</h4>
       ${barList(NIVELES_CONOCIMIENTO.map((n, i) => ({ label: n.label, value: M.cuadros_por_nivel[i], color: n.color })), { total })}
-      <p class="small">De los ${fmt(total)} cuadros, <b>${fmt(M.cuadros_por_nivel[0] + M.cuadros_por_nivel[1])}</b> están poco explorados o casi sin explorar.</p>
+      <p class="small">De los ${fmt(total)} cuadros, <b>${fmt(M.cuadros_por_nivel[0] + M.cuadros_por_nivel[1])}</b> están poco explorados o casi sin explorar. <a href="#/explorar">Ver dónde falta explorar</a></p>
       <h4>Ejemplares por década</h4>${decadas(M.decadas)}
       <p class="small">Solo el ${pct(desde2010, conAnio)} de los ejemplares con fecha se colectó de 2010 en adelante.</p>
       <details class="method"><summary>Cómo se calcula</summary>${metodoHTML(M, total)}</details>

@@ -2,6 +2,7 @@ import { DB, getObras, taxonHref } from "../store.js";
 import { attachSuggest } from "../nav.js";
 import { $, esc, fmt, pct, stackBar, sciName, barList } from "../ui.js";
 import { BIO_COLORS, REFS, refName } from "../config.js";
+import { tarjetaPortada } from "./explorar.js";
 
 let renderTok = 0;
 export function destroy() { renderTok++; }
@@ -46,6 +47,8 @@ export async function render(root) {
     <a class="kpi" href="#/sinonimos"><b>${fmt(DB.synonyms.length)}</b><span>sinónimos vinculados</span></a>
   </section>
 
+  <section class="page exp-portada" id="exp-portada" hidden></section>
+
   <section class="page home-grid">
     <article class="card">
       <h2>Estatus biogeográfico</h2>
@@ -83,6 +86,7 @@ export async function render(root) {
     </a>
   </section>`;
 
+  tarjetaPortada($("#exp-portada"));
   attachSuggest($("#hero-q"), $("#hero-suggest"));
   $("#hero-go").addEventListener("click", () => {
     const q = $("#hero-q").value.trim();

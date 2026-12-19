@@ -626,6 +626,10 @@ export const NIVELES_CONOCIMIENTO = [
   { label: "Mejor conocido", color: "#17501c", frase: "Tiene muchas colectas y la mayoría de las especies esperadas ya están registradas." },
 ];
 
+// Cuadros prioritarios de «¿Dónde falta explorar?»: nivel máximo (índice de NIVELES_CONOCIMIENTO) y parte mínima
+// de un cuadro entero que debe ser tierra (deja fuera los trozos de costa y frontera).
+export const PRIORIDAD_EXPLORAR = { nivelMax: 0, minTierra: 0.5 };
+
 // Vistas de la capa «Esfuerzo de muestreo»: cada una muestra UN dato (campo `prop`), nunca una suma de fuentes.
 // cortes: inicio de cada clase a partir de la segunda; nulo = color y texto de los cuadros sin ese dato.
 export const ESFUERZO_VISTAS = [

@@ -56,7 +56,7 @@ const GRUPOS_REF = [
   ["Esfuerzo de muestreo", ["chao1", "knowbr"]],
 ];
 
-export async function render(root) {
+export async function render(root, { query = {} } = {}) {
   root.innerHTML = `<div class="page"><div class="panel-loading"><div class="spinner"></div></div></div>`;
   const [ev, idx, pdfc, descIdx, proto, resp, esfuerzo] = await Promise.all([getEvidence(), getObras(), getPdfCitas(), loadJSON("descripciones").catch(() => null), getProtologos(), getRespaldo(), loadJSON("layer_esfuerzo", "data/esfuerzo.geojson").catch(() => null)]);
   // Bibliografía de protólogos y literatura taxonómica: una fila por obra, con sus especies (protologos.json)
@@ -287,6 +287,7 @@ export async function render(root) {
     </section>
   </div>`;
 
+  if (query.sec) document.getElementById(query.sec)?.scrollIntoView();   // enlace directo a una sección (#/fuentes?sec=…)
   $$(".toc a", root).forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); document.getElementById(a.dataset.to)?.scrollIntoView({ behavior: "smooth" }); }));
   $("#obras-csv", root).addEventListener("click", () => downloadCSV("obras_regionales.csv",
     ["id_obra", "cita_corta", "cita_completa", "verificacion_cita", "categoria", "estados", "n_en_base", "n_nuevas_para_portal", "tiene_poligono", "url"],
