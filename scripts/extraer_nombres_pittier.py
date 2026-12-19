@@ -18,6 +18,9 @@ solo une por parecido (errores de la lectura óptica) queda con `metodo` = «gra
 si `decision` = `aceptar`; las demás filas se usan si hay `powo_id` y `decision` no es
 `rechazar`. `decision` y `nota_revision` se conservan al regenerar.
 
+Los errores de la lectura óptica vistos en la imagen del libro se corrigen antes de leer las entradas
+con `data-curacion/pittier_1926_erratas_ocr.csv` (página, texto leído, texto impreso).
+
 Uso: python scripts/extraer_nombres_pittier.py
 """
 import csv
@@ -34,6 +37,8 @@ ROOT = Path(__file__).resolve().parent.parent
 TXT = ROOT / "data-fuentes" / "biblioteca_referencia" / "literatura_cientifica_ve" / \
     "Pittier_1926_Manual_plantas_usuales_Venezuela_djvu.txt"
 OUT = ROOT / "data-curacion" / "pittier_1926_nombres.csv"
+ERRATAS = ROOT / "data-curacion" / "pittier_1926_erratas_ocr.csv"
+PROSA = {"bejuco", "palma"}   # «Bejuco trepador de hojas…»: comienzo de la descripción, no un género
 INICIO = "Enumeración  de  las  plantas  usuales"
 SIN_SCI = []
 CAMPOS = ["pagina", "nombre_comun", "familia_impresa", "taxon_impreso", "binomio", "autor_impreso",
@@ -71,11 +76,33 @@ def sigue_sin(texto):
     return t.endswith((",", ";", "-")) or t.count("(") > t.count(")")
 
 
+def solo_nombres(texto):
+    """La línea «Sin.:» hasta su primer punto fuera de paréntesis: lo que sigue es comentario o
+    descripción. Une además las palabras partidas al final de una línea («Ca- rabobo»)."""
+    t = re.sub(r"(?<=[a-záéíóúüñ])- (?=[a-záéíóúüñ])", "", limpio(texto))
+    t = re.sub(r"(?<=[a-zñ])ii(?=[a-zñ])", "ü", re.sub(r"^v\.\s*:\s*", "", t))
+    prof = 0
+    for k, c in enumerate(t):
+        if c in "()":
+            prof = max(0, prof + (1 if c == "(" else -1))
+        elif c == "." and not prof and (k + 1 == len(t) or t[k + 1] == " ") and not t[:k].endswith(("Pto", "Dto")):
+            return t[:k]
+    return t
+
+
+def leer_erratas():
+    if not ERRATAS.exists():
+        return []
+    return [(int(r["pagina"]), r["leido"], r["correcto"]) for r in csv.DictReader(open(ERRATAS, encoding="utf-8"))]
+
+
 def leer_lineas():
     lineas = TXT.read_text(encoding="utf-8").splitlines()
     # la segunda aparición: la primera es el índice del libro
     i0 = [i for i, l in enumerate(lineas) if l.startswith(INICIO)][1]
     pag, out = PRIMERA - 1 + 1, []   # la enumeración empieza en la p. 93 (índice del libro)
+    erratas = leer_erratas()
+    usadas = set()
     for l in lineas[i0:]:
         m = RE_PAG.match(l)
         if m:
@@ -85,7 +112,16 @@ def leer_lineas():
                 continue
         if pag and pag > FIN:
             break
-        out.append((pag, l.rstrip()))
+        l = limpio(l)
+        for e in erratas:
+            # el número de página impreso va en la cabecera o al pie: la línea puede llevar la anterior
+            if abs(e[0] - pag) <= 2 and e[1] in l:
+                l = l.replace(e[1], e[2])
+                usadas.add(e)
+        out.append((pag, l))
+    for e in erratas:
+        if e not in usadas:
+            raise SystemExit(f"{ERRATAS.name}: «{e[1]}» no aparece hacia la p. {e[0]}")
     return out
 
 
@@ -150,12 +186,12 @@ def main():
                 sin.append(re.sub(r"^Sin\s*\.?\s*:?\s*", "", t))
                 en_sin = sigue_sin(" ".join(sin))
                 continue
-            if en_sin or (sin and re.match(r"^[a-záéíóúñ(&]", t)):
+            if en_sin or (sin and not sin[-1].endswith(".") and re.match(r"^[a-záéíóúñ(&]", t)):
                 sin.append(t)
                 en_sin = sigue_sin(" ".join(sin))
                 continue
             ms = RE_SCI.match(t)
-            if ms and ms.group(1).lower() in generos and (re.search(r"\d", t) or "," in t):
+            if ms and ms.group(1).lower() in generos - PROSA and (re.search(r"\d", t) or "," in t):
                 binom = f"{ms.group(1)} {plano(ms.group(3)).lower()}"
                 inf = limpio(ms.group(4))
                 scis.append((L[j - 1][0], t, binom, inf, autor_de(ms.group(5))))
@@ -165,9 +201,9 @@ def main():
                 continue   # cita partida en dos líneas
             break
         sinon = []
-        for x in re.split(r"\s*;\s*", " ".join(sin)):
-            x = limpio(x).rstrip(".")
-            if x:
+        for x in re.split(r"\s*;\s*", solo_nombres(" ".join(sin))):
+            x = limpio(x).rstrip(".,")
+            if x and plano(x).lower() != plano(cab).lower():   # la cabecera ya va en nombre_comun
                 sinon.append(x)
         entradas.append({"pagina": pag, "cab": cab, "fam": fam, "scis": scis, "sin": sinon})
         i += 1

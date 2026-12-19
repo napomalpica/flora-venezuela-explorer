@@ -6,7 +6,7 @@ import { LAYERS, LAYER_GROUPS, BASEMAPS, DEFAULT_BASEMAP, STATES, CONS, CONS_ORD
 import { DB, loadJSON, getEvidence, getGpsPoints, getCultivadas, getEcoFlora, getObras, getRespaldo, applyFilters, facetPools, FILTER_DEFAULTS, filtersActive, norm, multi, toggleValue, matchOne, taxonHref } from "../store.js";
 import { resolveArea, countEvidence, evidenceDef, matchEvidence, orderedKeys, presenceClass } from "../evidence.js";
 import { setQuery } from "../nav.js";
-import { $, $$, esc, fmt, pct, h, sciName, sciAuth, consBadge, evBadge, barList, stackBar, widget, pager, downloadCSV, slug, toast, ICONS, loadVendor, mqPhone, mapTouchOptions, respaldoAyuda } from "../ui.js";
+import { $, $$, esc, fmt, pct, h, sciName, sciAuth, consBadge, evBadge, barList, stackBar, widget, pager, downloadCSV, slug, toast, ICONS, loadVendor, mqPhone, mapTouchOptions, MAP_LOCALE, respaldoAyuda } from "../ui.js";
 import { createAnalyzer } from "./mapa_analisis.js";
 import { perfilTerritorio } from "../analisis.js";
 import { perfilHTML } from "../perfil.js";
@@ -214,6 +214,7 @@ function initMap() {
   const b = BASEMAPS[S.basemap];
   S.map = new maplibregl.Map({
     container: "map",
+    locale: MAP_LOCALE,
     style: {
       version: 8,
       sources: { base: baseSource(b), ...(b.labels ? { labels: labelSource(b) } : {}) },

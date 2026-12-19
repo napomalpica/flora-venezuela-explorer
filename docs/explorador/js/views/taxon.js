@@ -3,7 +3,7 @@
 import { DB, loadJSON, taxonHref, speciesFromArg, getEvidence, getWcvp, getCatalogoNombres, getNombresComunes, getMunicipios, getFichas, getObras, getEcoFlora, getGpsPointsOf, getCultivadasOf, getPdfCitas, getConservacion, getProtologos, getRespaldo, getCorreccionesGbif } from "../store.js";
 import { evidenceDef, orderedKeys } from "../evidence.js";
 import { STATES, CONS, BASEMAPS, EVIDENCE, REFS, refFull, STATE_LIST_KEYS, COUNTED_KEYS, AUDIT_KEYS, EVIDENCE_BY_KEY, cuentaComoPresencia, refName, refIn, refCite, synStatus, RESPALDO_NIVELES, NOMBRES_CUESTIONADOS, CUESTIONADA_POWO, REGISTRO_DUDOSO, citaFicha, CORRECCIONES_GBIF, ESTATUS_CULTIVADA } from "../config.js";
-import { $, $$, esc, safeUrl, fmt, sciName, sciAuth, consBadge, evBadge, toast, ICONS, loadVendor, mapTouchOptions } from "../ui.js";
+import { $, $$, esc, safeUrl, fmt, sciName, sciAuth, consBadge, evBadge, toast, ICONS, loadVendor, mapTouchOptions, MAP_LOCALE } from "../ui.js";
 
 let miniMap = null;
 let renderTok = 0;   // una ficha que termina de cargar después de abrir otra no se pinta
@@ -503,6 +503,13 @@ function correccionesBlock(L, meta) {
     if (e.t === "coord_aprox") {
       return `<li><strong>${esc(tipo.label)}.</strong> ${fte(e)}: ${ej(e.n)} con la altitud de la etiqueta a más de ${fmt(meta?.parametros?.max_dif_altitud_dem_m ?? 800)} m de todo el terreno alrededor de su coordenada. ${esc(tipo.efecto)}</li>`;
     }
+    if (e.t === "coord_erronea") {
+      return `<li><strong>${esc(tipo.label)}.</strong> ${fte(e)}: ${ej(e.n)}${e.inst ? ` de ${esc(e.inst)}` : ""} en ${coord(e)}. ${e.nota ? esc(e.nota) : `Otros ejemplares del mismo colector, del mismo día y de la misma localidad, están a ${fmt(e.km)} km, en ${est(e.estado)}.`} ${esc(tipo.efecto)}</li>`;
+    }
+    if (e.t === "redeterminado") {
+      const donde = e.dup ? `un duplicado del mismo ejemplar en ${esc(e.dup)} está determinado como ${sciName(e.como)} (${esc(e.det)})` : `la versión actual de ese registro en GBIF lo da como ${sciName(e.como)}`;
+      return `<li><strong>${esc(tipo.label)}.</strong> ${fte(e)}: ${esc(e.col)}${e.inst ? ` (${esc(e.inst)})` : ""}; ${donde}. ${esc(tipo.efecto)}</li>`;
+    }
     if (e.t === "alt_atipica") {
       return `<li><strong>${esc(tipo.label)}.</strong> ${fte(e)}: ${ej(e.n)} con ${fmt(e.alt)} m en la etiqueta, a más de ${fmt(meta?.parametros?.nicho_salto_m ?? 1000)} m de las demás altitudes de la especie (${fmt(e.min)}–${fmt(e.max)} m, ${fmt(e.otros)} registros)${e.cat ? ` y fuera del rango del ${esc(refName("catalogo"))} (${fmt(e.cat[0])}–${fmt(e.cat[1])} m)` : ""}. ${esc(tipo.efecto)}</li>`;
     }
@@ -510,7 +517,7 @@ function correccionesBlock(L, meta) {
       return `<li><strong>${esc(tipo.label)}.</strong> ${fte(e)}: ${ej(e.n)} en ${coord(e)}, a unos ${fmt(e.alt)} m según el modelo de elevación: más de ${fmt(meta?.parametros?.nicho_salto_m ?? 1000)} m fuera de los demás puntos de la especie (${fmt(e.min)}–${fmt(e.max)} m, ${fmt(e.puntos)} puntos)${e.cat ? ` y del rango del ${esc(refName("catalogo"))} (${fmt(e.cat[0])}–${fmt(e.cat[1])} m)` : ""}. ${esc(tipo.efecto)}</li>`;
     }
     const pistas = (e.pistas || []).map((p) => CORRECCIONES_GBIF.pistas[p] || p);
-    return `<li><strong>${esc(tipo.label)}${e.origen === "autor" ? " (decisión del autor)" : ""}.</strong> ${fte(e)}: ${ej(e.n)}${e.inst ? ` de ${esc(e.inst)}` : ""}: la etiqueta dice ${est(e.decl)} y la coordenada (${coord(e)}) cae en ${est(e.coord)}${e.lugar ? `; la localidad es ${esc(e.lugar)}` : ""}. ${esc(tipo.efecto)}${pistas.length ? ` <span class="muted">Pistas: ${esc(pistas.join("; "))}.</span>` : ""}</li>`;
+    return `<li><strong>${esc(tipo.label)}${e.origen === "autor" ? " (revisado a mano)" : ""}.</strong> ${fte(e)}: ${ej(e.n)}${e.inst ? ` de ${esc(e.inst)}` : ""}: la etiqueta dice ${est(e.decl)} y la coordenada (${coord(e)}) cae en ${est(e.coord)}${e.lugar ? `; la localidad es ${esc(e.lugar)}` : ""}${e.estado ? `, pero la localidad está en ${est(e.estado)}` : ""}. ${esc(tipo.efecto)}${pistas.length ? ` <span class="muted">Pistas: ${esc(pistas.join("; "))}.</span>` : ""}</li>`;
   };
   const n = L.reduce((s, e) => s + e.n, 0);
   const fts = [...new Set(L.map((e) => CORRECCIONES_GBIF.fuentes[e.f || "G"] || e.f))];
@@ -620,7 +627,7 @@ function notaZonaCercana(sp, W, areas, M, R) {
 // Estatus en Venezuela según la WCVP (wcvp.json → ven: {VEN|VNA: "n"|"i"}): «introducida en Venezuela»,
 // «nativa en Venezuela y en las Antillas venezolanas»… Cadena vacía si la WCVP no lista VEN ni VNA.
 function estatusWcvp(W) {
-  return Object.entries(W?.ven || {}).map(([c, s]) => `${s === "n" ? "nativa" : "introducida"} en ${c === "VEN" ? "Venezuela" : "las Antillas venezolanas"}`).join(" y ");
+  return Object.entries(W?.ven || {}).map(([c, s]) => `${s === "n" ? "nativa" : "introducida"} en ${c === "VEN" ? "Venezuela" : "las Antillas venezolanas"}${W.venQ?.includes(c) ? " (presencia dudosa según la WCVP)" : ""}`).join(" y ");
 }
 
 function globalDist(W, areas, sp) {
@@ -681,7 +688,7 @@ async function drawMap(sp, matrix) {
   }) };
   const b = BASEMAPS.claro;
   miniMap = new maplibregl.Map({
-    container: el,
+    container: el, locale: MAP_LOCALE,
     style: { version: 8, sources: { base: { type: "raster", tiles: b.tiles, tileSize: 256, maxzoom: b.maxzoom || 18, attribution: b.attribution } }, layers: [{ id: "bg", type: "background", paint: { "background-color": "#e9ece4" } }, { id: "base", type: "raster", source: "base" }] },
     bounds: [[-73.5, 0.6], [-59.6, 12.3]], fitBoundsOptions: { padding: 8 }, attributionControl: { compact: true },
     ...mapTouchOptions(),
@@ -749,6 +756,6 @@ function nombresComunesObras(vernDB, sp) {
   return filas.map(([oid, pag, taxon, nombres]) => {
     const f = vernDB.meta.fuentes[oid] || {};
     const como = taxon !== sp.name ? `, como ${sciName(taxon)}` : "";
-    return `<p class="vern-line" title="${esc(f.alcance || "")}">Nombres comunes en la <i>${esc(f.obra || oid)}</i> (${esc(f.cita || "")}, p. ${pag}${como}): ${esc(nombres.join(", "))}</p>`;
+    return `<p class="vern-line" title="${esc(f.alcance || "")}">Nombres comunes según <i>${esc(f.obra || oid)}</i> (${esc(f.cita || "")}, p. ${pag}${como}): ${esc(nombres.join(", "))}</p>`;
   }).join("");
 }

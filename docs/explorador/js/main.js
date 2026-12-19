@@ -12,6 +12,7 @@ import * as sinonimos from "./views/sinonimos.js";
 
 const ROUTES = { "": home, mapa, especies, taxon, familias, familia: familias, fuentes, sinonimos };
 let current = null;
+const TITULO = document.title;
 
 // --- Posición de lectura con Atrás/Adelante ----------------------------------
 // Cada entrada del historial lleva una clave (history.state.k). Al salir de una página se guarda
@@ -54,6 +55,7 @@ async function router() {
     root.className = `view-${route || "home"}`;
     document.body.dataset.route = route || "home";
     window.scrollTo(0, 0);
+    document.title = TITULO;   // la ficha pone el suyo (taxon.js)
     try {
       await view.render(root, { route, args, query });
     } catch (err) {

@@ -2914,9 +2914,9 @@ Froelichia humboldtiana,-,50,100,"Berry et al. 1995 (p. 395): Froelichia humbold
 Gomphrena globosa,DA,0,200,Berry et al. 1995 (p. 396): Gomphrena globosa; cultivada según la obra,
 Gomphrena globosa,BO,0,200,Berry et al. 1995 (p. 396): Gomphrena globosa; cultivada según la obra,
 Gomphrena globosa,AM,0,200,Berry et al. 1995 (p. 396): Gomphrena globosa; cultivada según la obra,
-Iresine diffusa,DA,500,500,Berry et al. 1995 (p. 397): Iresine diffusa,
-Iresine diffusa,BO,500,500,Berry et al. 1995 (p. 397): Iresine diffusa,
-Iresine diffusa,AM,500,500,Berry et al. 1995 (p. 397): Iresine diffusa,
+Iresine diffusa,DA,0,500,Berry et al. 1995 (p. 397): Iresine diffusa,
+Iresine diffusa,BO,0,500,Berry et al. 1995 (p. 397): Iresine diffusa,
+Iresine diffusa,AM,0,500,Berry et al. 1995 (p. 397): Iresine diffusa,
 Pfaffia grandiflora,DA,0,900,Berry et al. 1995 (p. 399): Pfaffia grandiflora,
 Pfaffia grandiflora,BO,0,900,Berry et al. 1995 (p. 399): Pfaffia grandiflora,
 Pfaffia grandiflora,AM,0,900,Berry et al. 1995 (p. 399): Pfaffia grandiflora,
@@ -3139,7 +3139,7 @@ Guatteria inundata,AM,100,100,Berry et al. 1995 (p. 445): Guatteria inundata,rio
 Guatteria liesneri,BO,100,600,Berry et al. 1995 (p. 446): Guatteria liesneri,serrania_de_los_pijiguaos
 Guatteria liesneri,AM,100,600,Berry et al. 1995 (p. 446): Guatteria liesneri,
 Guatteria longicuspis,AM,100,100,Berry et al. 1995 (p. 446): Guatteria longicuspis,san_carlos_de_rio_negro
-Guatteria maguirei,AM,1300,1300,Berry et al. 1995 (p. 446): Guatteria maguirei,
+Guatteria maguirei,AM,100,1300,Berry et al. 1995 (p. 446): Guatteria maguirei,
 Guatteria maypurensis,BO,50,800,Berry et al. 1995 (p. 446): Guatteria maypurensis,
 Guatteria ovalifolia,DA,100,1600,Berry et al. 1995 (p. 446): Guatteria ovalifolia; altitud impresa: (100–)300–1600 m,
 Guatteria ovalifolia,BO,100,1600,Berry et al. 1995 (p. 446): Guatteria ovalifolia; altitud impresa: (100–)300–1600 m,
@@ -3481,12 +3481,12 @@ Mandevilla subcarnosa var. subcarnosa,AM,200,1400,Berry et al. 1995 (p. 524): Ma
 Mandevilla subcarnosa var. subcarnosa,AM,200,1400,Berry et al. 1995 (p. 524): Mandevilla subcarnosa var. subcarnosa,cerro_marahuaka
 Mandevilla subcarnosa var. subcarnosa,AM,200,1400,Berry et al. 1995 (p. 524): Mandevilla subcarnosa var. subcarnosa,cerro_moriche
 Mandevilla subcarnosa var. subcarnosa,AM,200,1400,Berry et al. 1995 (p. 524): Mandevilla subcarnosa var. subcarnosa,rio_cunucunuma
-Mandevilla subspicata,DA,600,600,Berry et al. 1995 (p. 524): Mandevilla subspicata,serrania_de_imataca_delta_amacuro
-Mandevilla subspicata,BO,600,600,Berry et al. 1995 (p. 524): Mandevilla subspicata,el_dorado
-Mandevilla subspicata,BO,600,600,Berry et al. 1995 (p. 524): Mandevilla subspicata,rio_cuyuni
-Mandevilla subspicata,BO,600,600,Berry et al. 1995 (p. 524): Mandevilla subspicata,rio_caura
-Mandevilla subspicata,BO,600,600,Berry et al. 1995 (p. 524): Mandevilla subspicata,guri
-Mandevilla subspicata,BO,600,600,Berry et al. 1995 (p. 524): Mandevilla subspicata,tumeremo
+Mandevilla subspicata,DA,100,600,Berry et al. 1995 (p. 524): Mandevilla subspicata,serrania_de_imataca_delta_amacuro
+Mandevilla subspicata,BO,100,600,Berry et al. 1995 (p. 524): Mandevilla subspicata,el_dorado
+Mandevilla subspicata,BO,100,600,Berry et al. 1995 (p. 524): Mandevilla subspicata,rio_cuyuni
+Mandevilla subspicata,BO,100,600,Berry et al. 1995 (p. 524): Mandevilla subspicata,rio_caura
+Mandevilla subspicata,BO,100,600,Berry et al. 1995 (p. 524): Mandevilla subspicata,guri
+Mandevilla subspicata,BO,100,600,Berry et al. 1995 (p. 524): Mandevilla subspicata,tumeremo
 Mandevilla surinamensis,BO,400,800,Berry et al. 1995 (p. 524): Mandevilla surinamensis,ciudad_piar
 Mandevilla surinamensis,AM,400,800,Berry et al. 1995 (p. 524): Mandevilla surinamensis,sierra_de_la_neblina
 Mandevilla symphitocarpa,DA,50,600,Berry et al. 1995 (p. 524): Mandevilla symphitocarpa,
@@ -3560,10 +3560,10 @@ Parahancornia oblonga,AM,50,600,Berry et al. 1995 (p. 544): Parahancornia oblong
 Parahancornia oblonga,AM,50,600,Berry et al. 1995 (p. 544): Parahancornia oblonga,rio_manapiare_amazonas
 Parahancornia oblonga,AM,50,600,Berry et al. 1995 (p. 544): Parahancornia oblonga,santa_barbara
 Parahancornia oblonga,AM,50,600,Berry et al. 1995 (p. 544): Parahancornia oblonga,serrania_carichana
-Parahancornia surrogata,AM,200,200,Berry et al. 1995 (p. 544): Parahancornia surrogata,cano_yagua
-Parahancornia surrogata,AM,200,200,Berry et al. 1995 (p. 544): Parahancornia surrogata,cerro_vinilla
-Parahancornia surrogata,AM,200,200,Berry et al. 1995 (p. 544): Parahancornia surrogata,rio_pasimoni
-Parahancornia surrogata,AM,200,200,Berry et al. 1995 (p. 544): Parahancornia surrogata,yavita
+Parahancornia surrogata,AM,100,200,Berry et al. 1995 (p. 544): Parahancornia surrogata,cano_yagua
+Parahancornia surrogata,AM,100,200,Berry et al. 1995 (p. 544): Parahancornia surrogata,cerro_vinilla
+Parahancornia surrogata,AM,100,200,Berry et al. 1995 (p. 544): Parahancornia surrogata,rio_pasimoni
+Parahancornia surrogata,AM,100,200,Berry et al. 1995 (p. 544): Parahancornia surrogata,yavita
 Plumeria inodora,BO,100,200,Berry et al. 1995 (p. 546): Plumeria inodora,rio_caura
 Plumeria inodora,AM,100,200,Berry et al. 1995 (p. 546): Plumeria inodora,rio_cuao
 Plumeria rubra,DA,,,Berry et al. 1995 (p. 546): Plumeria rubra; cultivada según la obra,
@@ -3770,10 +3770,10 @@ Ilex ptariana,BO,2100,2400,Berry et al. 1995 (p. 586): Ilex ptariana,ptari_tepui
 Ilex retusa,BO,100,2800,Berry et al. 1995 (p. 586): Ilex retusa; altitud impresa: (100–)700–2800 m,
 Ilex retusa,AM,100,2800,Berry et al. 1995 (p. 586): Ilex retusa; altitud impresa: (100–)700–2800 m,
 Ilex savannarum var. morichei,AM,1200,1300,Berry et al. 1995 (p. 586): Ilex savannarum var. morichei,cerro_moriche
-Ilex savannarum var. savannarum,AM,400,400,Berry et al. 1995 (p. 586): Ilex savannarum var. savannarum,cano_yagua
-Ilex savannarum var. savannarum,AM,400,400,Berry et al. 1995 (p. 586): Ilex savannarum var. savannarum,rio_atabapo
-Ilex savannarum var. savannarum,AM,400,400,Berry et al. 1995 (p. 586): Ilex savannarum var. savannarum,rio_guainia
-Ilex savannarum var. savannarum,AM,400,400,Berry et al. 1995 (p. 586): Ilex savannarum var. savannarum,rio_pasimoni
+Ilex savannarum var. savannarum,AM,100,400,Berry et al. 1995 (p. 586): Ilex savannarum var. savannarum,cano_yagua
+Ilex savannarum var. savannarum,AM,100,400,Berry et al. 1995 (p. 586): Ilex savannarum var. savannarum,rio_atabapo
+Ilex savannarum var. savannarum,AM,100,400,Berry et al. 1995 (p. 586): Ilex savannarum var. savannarum,rio_guainia
+Ilex savannarum var. savannarum,AM,100,400,Berry et al. 1995 (p. 586): Ilex savannarum var. savannarum,rio_pasimoni
 Ilex spruceana,AM,100,200,Berry et al. 1995 (p. 587): Ilex spruceana,cano_cotua
 Ilex spruceana,AM,100,200,Berry et al. 1995 (p. 587): Ilex spruceana,piedra_arauicaua
 Ilex spruceana,AM,100,200,Berry et al. 1995 (p. 587): Ilex spruceana,rio_casiquiare
@@ -3939,9 +3939,9 @@ Monstera adansonii var. klotzschiana,AM,100,1000,Berry et al. 1995 (p. 628): Mon
 Monstera adansonii var. laniata,DA,50,800,Berry et al. 1995 (p. 628): Monstera adansonii var. laniata,
 Monstera adansonii var. laniata,BO,50,800,Berry et al. 1995 (p. 628): Monstera adansonii var. laniata,
 Monstera adansonii var. laniata,AM,50,800,Berry et al. 1995 (p. 628): Monstera adansonii var. laniata,
-Monstera dubia,BO,500,500,Berry et al. 1995 (p. 628): Monstera dubia,
-Monstera dubia,AM,500,500,Berry et al. 1995 (p. 628): Monstera dubia,cerro_yutaje
-Monstera dubia,AM,500,500,Berry et al. 1995 (p. 628): Monstera dubia,rio_manapiare_amazonas
+Monstera dubia,BO,100,500,Berry et al. 1995 (p. 628): Monstera dubia,
+Monstera dubia,AM,100,500,Berry et al. 1995 (p. 628): Monstera dubia,cerro_yutaje
+Monstera dubia,AM,100,500,Berry et al. 1995 (p. 628): Monstera dubia,rio_manapiare_amazonas
 Monstera gracilis,AM,100,100,Berry et al. 1995 (p. 628): Monstera gracilis,puerto_ayacucho
 Monstera lechleriana,BO,1000,1300,Berry et al. 1995 (p. 628): Monstera lechleriana,cerro_tomasote
 Monstera lechleriana,BO,1000,1300,Berry et al. 1995 (p. 628): Monstera lechleriana,la_escalera

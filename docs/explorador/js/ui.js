@@ -61,16 +61,24 @@ const mq = (q) => (typeof window !== "undefined" && window.matchMedia ? window.m
 export const mqCompact = mq("(max-width: 1024px)");
 export const mqPhone = mq("(max-width: 639.98px)");
 
-// Mapas en teléfono: un dedo desplaza la página y el mapa se mueve con dos (gestos cooperativos de
-// MapLibre); textos de ayuda en español
-export const mapTouchOptions = () => (mqPhone.matches ? {
-  cooperativeGestures: true,
-  locale: {
-    "CooperativeGesturesHandler.WindowsHelpText": "Usa Ctrl + rueda para acercar el mapa",
-    "CooperativeGesturesHandler.MacHelpText": "Usa ⌘ + rueda para acercar el mapa",
-    "CooperativeGesturesHandler.MobileHelpText": "Usa dos dedos para mover el mapa",
-  },
-} : {});
+// Textos de MapLibre en español (botones, ventanas y ayuda de gestos)
+export const MAP_LOCALE = {
+  "Map.Title": "Mapa",
+  "Marker.Title": "Marcador",
+  "Popup.Close": "Cerrar",
+  "NavigationControl.ZoomIn": "Acercar",
+  "NavigationControl.ZoomOut": "Alejar",
+  "NavigationControl.ResetBearing": "Orientar al norte",
+  "AttributionControl.ToggleAttribution": "Mostrar u ocultar los créditos",
+  "FullscreenControl.Enter": "Pantalla completa",
+  "FullscreenControl.Exit": "Salir de pantalla completa",
+  "CooperativeGesturesHandler.WindowsHelpText": "Usa Ctrl + rueda para acercar el mapa",
+  "CooperativeGesturesHandler.MacHelpText": "Usa ⌘ + rueda para acercar el mapa",
+  "CooperativeGesturesHandler.MobileHelpText": "Usa dos dedos para mover el mapa",
+};
+
+// Mapas en teléfono: un dedo desplaza la página y el mapa se mueve con dos (gestos cooperativos de MapLibre)
+export const mapTouchOptions = () => (mqPhone.matches ? { cooperativeGestures: true } : {});
 
 export const $ = (sel, root = document) => root.querySelector(sel);
 export const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];

@@ -45,7 +45,7 @@ ANP_GJ = DATA_DIR / "parques_nacionales.geojson"
 CUENCAS_GJ = DATA_DIR / "cuencas_hidrograficas.geojson"
 PAISAJES_GJ = ROOT / "docs" / "explorador" / "data" / "paisajes.geojson"
 ESTADOS_GJ = ROOT / "docs" / "explorador" / "data" / "estados.geojson"
-TOLERANCIA_FRONTERA_KM = 0.5   # km; ubicaciones impresas junto a un límite de estado (ubicacion_obras.csv)
+from territorio import TOLERANCIA_FRONTERA_KM   # ubicaciones impresas junto a un límite de estado (ubicacion_obras.csv)
 UBICACION_CSV = ROOT / "data-curacion" / "ubicacion_obras.csv"
 DEM_PAISAJE = ROOT / "data-fuentes" / "gis" / "dem" / "ModelodeElevacion_SRTM_interp_WGS84" / "ModelodeElevacion_SRTM_interp_WGS84.tif"
 DEM_FACTOR = 8          # lectura a 8″ (~250 m): suficiente para una región de miles de km²

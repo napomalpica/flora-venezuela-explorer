@@ -252,14 +252,15 @@ def c5_conflictos_gbif() -> None:
         except ValueError as e:
             check(False, f"{nom}: {e}")
             continue
-        malas = sorted({k.split("|")[3] for k in dec} - siglas)
+        malas = sorted(({k.split("|")[3] for k in dec}
+                        | {calidad_gbif.estado_localidad(d["decision"]) for d in dec.values()} - {None}) - siglas)
         check(not malas, f"{nom}: {len(dec)} grupos, "
-                         f"{sum(1 for d in dec.values() if d['decision'])} decididos por el autor"
+                         f"{sum(1 for d in dec.values() if d['decision'])} decididos a mano"
                          + (f"; siglas no válidas: {malas}" if malas else ""))
         try:
             dn = calidad_gbif._leer_decisiones_nicho(rutas["nicho"])
             check(True, f"{nom_n}: {len(dn)} puntos, "
-                        f"{sum(1 for d in dn.values() if d['decision'])} mantenidos por el autor")
+                        f"{sum(1 for d in dn.values() if d['decision'])} mantenidos a mano")
         except (ValueError, KeyError) as e:
             check(False, f"{nom_n}: {e}")
     import re
@@ -407,6 +408,35 @@ def c10_municipios() -> None:
           f"municipios_especies.json: {len(d['species'])} especies en {len(usados)} municipios de los {len(capa)} de la capa")
 
 
+def c11_publicado() -> None:
+    print("\n== C11 nada publicado nombra un archivo PDF local (decisión del autor, 2026-12-12)")
+    import re
+    malos = []
+    for p in sorted((ROOT / "docs").rglob("*")):
+        if p.suffix not in (".json", ".geojson", ".csv", ".js", ".html") or "vendor" in p.parts:
+            continue
+        t = re.sub(r"https?://[^\s\"'<>]+", "", p.read_text(encoding="utf-8", errors="replace"))
+        for m in re.findall(r"[\w\-.]+\.pdf\b", t, re.I):
+            malos.append(f"{p.relative_to(ROOT)}: {m}")
+    check(not malos, "docs/: ningún nombre de archivo .pdf fuera de un enlace" + (f"; {len(malos)}: {malos[:5]}" if malos else ""))
+
+
+def c12_coordenadas_y_redeterminaciones() -> None:
+    print("\n== C12 coordenadas erróneas y redeterminaciones (auditoría del 2026-12-19)")
+    import calidad_gbif
+    siglas = {f["properties"]["id"] for f in json.loads((EXP / "estados.geojson").read_text(encoding="utf-8"))["features"]}
+    for ruta, campos in ((calidad_gbif.RUTA_ERRONEAS, ("gbif_id", "lat", "lon", "estado", "localidad", "motivo")),
+                         (calidad_gbif.RUTA_REDETERMINACIONES, ("gbif_id", "especie", "tipo", "nombre_determinado"))):
+        with open(ruta, encoding="utf-8-sig", newline="") as f:
+            filas = list(csv.DictReader(f))
+        ids = [r["gbif_id"] for r in filas]
+        malas = [r["gbif_id"] for r in filas if any(not r[c] for c in campos) or r["decision"] not in ("", "mantener")
+                 or ("estado" in r and r["estado"] not in siglas)
+                 or r.get("tipo") == "duplicado" and not r["determinador"]]
+        check(bool(filas) and not malas and len(ids) == len(set(ids)),
+              f"{Path(ruta).name}: {len(filas)} filas completas y sin repetir" + (f"; mal: {malas}" if malas else ""))
+
+
 def main() -> int:
     c1_estructura()
     c2_altitud_obras()
@@ -418,6 +448,8 @@ def main() -> int:
     c8_lectura_gbif()
     c9_claves_presencia()
     c10_municipios()
+    c11_publicado()
+    c12_coordenadas_y_redeterminaciones()
     print()
     if fallos:
         print(f"{len(fallos)} comprobaciones fallidas.")

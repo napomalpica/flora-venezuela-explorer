@@ -275,12 +275,19 @@ def entradas_correcciones(cuenta, calidad, fuente="G"):
 
     Tipos: estado_declarado | coordenada | excluir | pendiente (conflicto de estado, con la decisión
     aplicada y si es automática o del autor), nicho (altitud fuera del nicho de la especie) y
+    coord_erronea (coordenada errónea comprobada con la etiqueta), estado_localidad (decisión «estado:XX») y
     coord_aprox (coordenada aproximada: no cabe la altitud de la etiqueta en su círculo de incertidumbre;
     una entrada por especie y fuente con el número de ejemplares)."""
     out = []
     for (tipo, k), n in sorted(cuenta.items(), key=lambda kv: (-kv[1], kv[0])):
         if tipo == "coord_aprox":
             out.append({"f": fuente, "t": "coord_aprox", "n": n})
+            continue
+        if tipo == "erronea":
+            x = calidad.erroneas[k]
+            out.append({"f": fuente, "t": "coord_erronea", "n": n, "lat": float(x["lat"]), "lon": float(x["lon"]),
+                        "estado": x["estado"], "inst": x["institucion"],
+                        **({"km": round(float(x["distancia_km"]))} if x["distancia_km"] else {"nota": x["motivo"]})})
             continue
         if tipo == "conflicto":
             g = calidad.grupos.get(k)
@@ -290,6 +297,8 @@ def entradas_correcciones(cuenta, calidad, fuente="G"):
             e = {"f": fuente, "t": calidad.decision_grupo(k) or "pendiente", "n": n, "decl": decl, "coord": g["estado_coordenada"],
                  "inst": inst, "lat": float(lat), "lon": float(lon), "pistas": g["pistas"],
                  "origen": calidad.origen_decision(k)}
+            if calidad_gbif.estado_localidad(e["t"]):
+                e["estado"], e["t"] = calidad_gbif.estado_localidad(e["t"]), "estado_localidad"
             if g.get("lugar_extranjero"):
                 e["lugar"] = g["lugar_extranjero"]
         else:
@@ -381,6 +390,18 @@ def main():
         stats["pterido_rows"] += tot
         stats["pterido_matched"] += mat
         print(f"      Filas leídas: {tot:,} | Colectas GPS emparejadas: {mat:,}")
+
+    # Ejemplares con un duplicado determinado como otra especie: solo una nota (calidad_gbif.py)
+    for r in calidad_gbif.leer_redeterminaciones():
+        sp_id = match_species_id({"species": r["especie"]}, exact_map, bino_map)
+        if sp_id is None:
+            continue
+        e = {"f": "P" if r["gbif_id"].startswith("PP") else "G", "t": "redeterminado", "n": 1, "inst": r["institucion"],
+             "col": " ".join(x for x in (r["colector"].split(";")[0].strip(), r["numero"]) if x), "como": r["nombre_determinado"]}
+        if r["tipo"] == "duplicado":
+            e["dup"] = r["institucion_dup"] or "otro herbario"
+            e["det"] = ", ".join(x for x in (r["determinador"], r["anio"]) if x)
+        correcciones_spp[sp_id].append(e)
 
     points = [[sp_id, lat, lon, src, cnt] for (sp_id, lat, lon, src), cnt in grid_counts.items()]
     unique_species = len({p[0] for p in points})

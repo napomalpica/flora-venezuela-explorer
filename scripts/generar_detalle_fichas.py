@@ -395,11 +395,11 @@ def scan_dwc_stream(text_stream, delimiter: str, exact_map, bino_map, target_dic
             motivos = calidad.motivos(row)
             alt_ok = calidad.altitud_etiqueta_valida(row)
             est_ok = "cultivado" not in motivos and (
-                "conflicto_estado" not in motivos or calidad.decision(row) == "estado_declarado")
+                "conflicto_estado" not in motivos or calidad.cuenta_por_etiqueta(row))
 
         entry = target_dict[sp_id]
         st_raw = row.get("stateProvince") or row.get("state") or ""
-        sig = resolve_state(st_raw)
+        sig = (calidad.estado_corregido(row) if calidad is not None else None) or resolve_state(st_raw)
         if por_etiqueta and calidad is not None:
             sig = None if calidad_gbif.es_cultivado(row) else calidad.estado_etiqueta(row, sig)
             est_ok = True

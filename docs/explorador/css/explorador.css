@@ -286,8 +286,8 @@ body[data-route="mapa"] { overflow: hidden; }
 .kpi-row div { background: #fff; padding: 10px; text-align: center; }
 .kpi-row b { display: block; font-size: 20px; font-weight: 400; color: var(--green-dd); }
 .kpi-row span { font-size: 11px; color: var(--muted); }
-.list-tools { display: flex; gap: 6px; margin-bottom: 6px; }
-.list-tools input { flex: 1; min-width: 0; }
+.list-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.list-tools input { flex: 1; min-width: 180px; }
 .btn-ghost { display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 10px; border: 1px solid var(--line); background: #fff; border-radius: 3px; cursor: pointer; color: var(--ink-2); font-size: 12.5px; text-decoration: none !important; white-space: nowrap; }
 .btn-ghost:hover { border-color: var(--green-d); color: var(--green-dd); }
 .btn-ghost svg { width: 14px; height: 14px; }
@@ -891,7 +891,9 @@ abbr.hib { text-decoration: underline dotted; text-underline-offset: 2px; cursor
 
   /* Mapa: barra de capas horizontal, mapa a lo ancho, menús a pantalla completa */
   .map-app { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 52svh auto; }
-  .map-rail { flex-direction: row; overflow-x: auto; overflow-y: hidden; padding: 0; scrollbar-width: none; }
+  .map-rail { flex-direction: row; overflow-x: auto; overflow-y: hidden; padding: 0; scrollbar-width: none;
+    /* Sombra clara en el borde mientras queden botones por ver (tapada por el fondo al llegar al final) */
+    background: linear-gradient(to right, var(--dark) 40%, transparent) left / 48px 100% no-repeat local, linear-gradient(to left, var(--dark) 40%, transparent) right / 48px 100% no-repeat local, linear-gradient(to right, rgba(255,255,255,.35), transparent) left / 20px 100% no-repeat scroll, linear-gradient(to left, rgba(255,255,255,.35), transparent) right / 20px 100% no-repeat scroll, var(--dark); }
   .map-rail::-webkit-scrollbar { display: none; }
   .map-rail button { flex: 0 0 auto; min-width: 74px; min-height: 56px; padding: 8px 6px 6px; border-left: 0; border-bottom: 3px solid transparent; font-size: 9.5px; }
   .map-rail button svg { width: 20px; height: 20px; }
@@ -900,11 +902,13 @@ abbr.hib { text-decoration: underline dotted; text-underline-offset: 2px; cursor
   .map-rail em { right: 8px; }
   .map-menu { position: fixed; top: var(--top); left: 0; right: 0; bottom: 0; width: auto; z-index: 70; box-shadow: none; overscroll-behavior: contain; }
   .map-wrap { height: 52svh; }
-  .legend { left: 8px; bottom: 8px; width: min(280px, calc(100% - 16px)); max-height: calc(100% - 64px); }
+  .legend { left: 8px; bottom: 8px; width: min(280px, calc(100% - 72px)); max-height: calc(100% - 64px); }
   .legend.collapsed { width: auto; }
+  /* «Mapa base» solo con su icono y aviso alineado a la izquierda: ni la leyenda ni el zoom quedan tapados */
   .basemap-box { right: 8px; bottom: 30px; }
-  .basemap-btn > span { max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .map-hint { top: 8px; font-size: 12px; max-width: calc(100% - 70px); }
+  .basemap-btn { min-width: 44px; min-height: 44px; justify-content: center; }
+  .basemap-btn > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .map-hint { top: 8px; left: 8px; transform: none; font-size: 12px; max-width: calc(100% - 66px); text-align: left; }
   .panel-head { padding: 14px 16px 10px; }
   .panel-head h2 { font-size: 22px; }
   .panel-body { padding: 10px; }

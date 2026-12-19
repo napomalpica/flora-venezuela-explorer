@@ -81,3 +81,9 @@ AREAS_ES = {
 
 def nombre_area(code: str, nombre_wcvp: str) -> str:
     return AREAS_ES.get(code, nombre_wcvp)
+
+# Un punto que cae fuera de la capa de estados por menos de esta distancia (línea de costa o ribera
+# dibujada con poca precisión) pertenece al estado más cercano. Única definición: procesar_gbif.py,
+# calidad_gbif.py, build_explorador_data.py y asignar_poligonos_regionales.py.
+TOLERANCIA_FRONTERA_KM = 0.5
+TOLERANCIA_FRONTERA_GRADOS = TOLERANCIA_FRONTERA_KM / 111.0

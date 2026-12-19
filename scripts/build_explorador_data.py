@@ -108,7 +108,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from territorio import AREAS_VENEZUELA  # noqa: E402  (territorio venezolano en TDWG: VEN + VNA)
+from territorio import AREAS_VENEZUELA, TOLERANCIA_FRONTERA_GRADOS  # noqa: E402  (territorio venezolano en TDWG: VEN + VNA)
 from flora_hash import sellar  # noqa: E402
 from traducir_wcvp import area_tdwg, bioma, forma_de_vida, tabla_tdwg  # noqa: E402
 
@@ -262,7 +262,8 @@ def build_states():
 # 2. Punto en polígono genérico
 # ---------------------------------------------------------------------------
 class PolyIndex:
-    def __init__(self, geoms, keys):
+    def __init__(self, geoms, keys, tolerancia=0):
+        self.tolerancia = tolerancia   # grados: un punto fuera de todos va al polígono más cercano
         self.geoms = geoms
         self.keys = keys
         self.prep = [prep(g) for g in geoms]
@@ -270,9 +271,15 @@ class PolyIndex:
 
     def hits(self, lon, lat):
         pt = Point(lon, lat)
+        dentro = False
         for i in self.tree.query(pt):
             if self.prep[i].contains(pt):
+                dentro = True
                 yield self.keys[i]
+        if not dentro and self.tolerancia:
+            cerca = self.tree.query_nearest(pt, max_distance=self.tolerancia)
+            if len(cerca):
+                yield self.keys[int(min(cerca))]
 
 
 def points_by_polygon(points, index: PolyIndex):
@@ -449,6 +456,22 @@ def load_conservation_sources(flora, valid_states):
     return estados, cons
 
 
+def leido_publico(texto):
+    """Dónde se leyó una obra, para la web: sin nombres de archivo ni notas sobre ellos (decisión del
+    autor, 2026-12-12: se cita la obra, nunca el archivo). protologos_ubicacion.csv los conserva."""
+    import re
+    t = (texto or "").strip()
+    if "PDF" not in t and ".pdf" not in t.lower():
+        return t
+    notas = []
+    for x in re.split(r";\s*(?![^()]*\))|[();]|,\s*(?=parte )", re.sub(r"\((pid|SciELO)[^()]*\)", "", t)):
+        x = re.sub(r"\s+([,;.])", r"\1", x.strip(" ,)"))
+        if not x or re.fullmatch(r"\d+|[a-z]+\d{4}", x) or ".pdf" in x.lower() or re.match(r"(PDF|Revista$|el (nombre del )?archivo|página impresa = PDF|copia de|BioStor)", x):
+            continue
+        notas.append(x)
+    return "; ".join(["Copia de la publicación original", *notas])
+
+
 def load_protologos(flora, valid_states):
     """Estados por especie de data-curacion/protologos_ubicacion.csv y protologos.json con el detalle.
 
@@ -498,7 +521,7 @@ def load_protologos(flora, valid_states):
         det[s[0]].append({k: v for k, v in {
             "est": sts, "estQ": stq, "cult": 1 if cult else 0, "fuera": (r.get("fuera_de_venezuela") or "").strip(), "loc": r["localidad"], "alt": [int(a0), int(a1)] if a0 else None,
             "ev": r["evidencia"], "ej": r["ejemplares"], "cita": r["cita"], "p": r["pagina"],
-            "url": r["url"], "leido": r["leido_en"], "nota": r["nota"],
+            "url": r["url"], "leido": leido_publico(r["leido_en"]), "nota": r["nota"],
         }.items() if v})
     if descartadas:
         log(f"   AVISO protólogos sin cruce exacto (powo_id + nombre aceptado), no se usan: {', '.join(descartadas)}")
@@ -591,7 +614,7 @@ def build_evidence(states_full, flora, fichas, points):
         ev[sp]["proC"] |= sts
 
     # 2b. GPS -> estado (punto en polígono)
-    idx = PolyIndex(list(states_full.values()), list(states_full.keys()))
+    idx = PolyIndex(list(states_full.values()), list(states_full.keys()), TOLERANCIA_FRONTERA_GRADOS)
     by_state, placed = points_by_polygon(points, idx)
     for st, d in by_state.items():
         for src, key in (("G", "gg"), ("P", "gp")):
@@ -877,6 +900,7 @@ def build_wcvp(flora):
     nat = defaultdict(list)
     intro = defaultdict(list)
     ven = {}
+    ven_dudosa = {}   # áreas de Venezuela que la WCVP marca con presencia dudosa (location_doubtful)
     rd = csv.DictReader(open_wcvp_member(zf, dist_member), delimiter="|")
     for r in rd:
         sp = pnid_to_sp.get(r["plant_name_id"])
@@ -899,6 +923,8 @@ def build_wcvp(flora):
         (intro if r.get("introduced") == "1" else nat)[sp].append(item)
         if code in AREAS_VENEZUELA:
             ven.setdefault(sp, {})[code] = "i" if r.get("introduced") == "1" else "n"
+            if flag & 2:
+                ven_dudosa.setdefault(sp, []).append(code)
     for sp, t in taxa.items():
         gen = t.pop("_gen", "")
         if t.get("hy") == "g" and not t.get("hf"):
@@ -909,6 +935,8 @@ def build_wcvp(flora):
             t["int"] = intro[sp]
         if ven.get(sp):
             t["ven"] = ven[sp]
+        if ven_dudosa.get(sp):
+            t["venQ"] = ven_dudosa[sp]
         for k in [k for k, v in t.items() if v in ("", None)]:
             del t[k]
     dump_json({
@@ -1203,6 +1231,8 @@ def build_obras(states_full):
     for o in obras:
         o.pop("resumen_obra", None)
         o.pop("resumen_origen", None)
+        # Nombre del archivo del PDF local: solo sirve al pipeline (la web no nombra los archivos)
+        o.pop("pdf_verificado", None)
     dump_json({"total_obras": len(obras), "obras": obras}, OUT / "obras.json")
     log(f"   campos completados desde obras_complemento.csv: {n}")
 

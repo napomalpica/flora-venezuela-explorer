@@ -34,7 +34,9 @@ import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import coordenadas_relleno   # centro del país o de un estado: no es un lugar de colecta
-from territorio import TECHO_ALTITUD_M   # techo único de altitud de Venezuela
+from shapely import STRtree
+from shapely.geometry import Point, Polygon
+from territorio import TECHO_ALTITUD_M, TOLERANCIA_FRONTERA_GRADOS   # techo único de altitud de Venezuela y tolerancia de costa
 import leer_gbif             # lectura única de GBIF (TSV sin comillas)
 import calidad_gbif          # regla única de calidad de GBIF: conflicto de estado, cultivo, incertidumbre, altitud
 import franjas_srtm
@@ -140,6 +142,7 @@ class IndiceEspacialDEM:
         )
 
         self.polys = []
+        self._arbol = None   # solo se construye si algún punto cae fuera de la capa
         self.grid = defaultdict(list)
 
         for feat in gj.get("features", []):
@@ -206,9 +209,7 @@ class IndiceEspacialDEM:
         return bool(np.count_nonzero(x < x_int) & 1)
 
     def ubicar(self, lon, lat):
-        cands = self.grid.get((int(math.floor(lon / CELL_DEG)), int(math.floor(lat / CELL_DEG))))
-        if not cands:
-            return None
+        cands = self.grid.get((int(math.floor(lon / CELL_DEG)), int(math.floor(lat / CELL_DEG)))) or ()
         for idx in cands:
             sig, amin, amax, minx, miny, maxx, maxy, ext, holes = self.polys[idx]
             if lon < minx or lon > maxx or lat < miny or lat > maxy:
@@ -224,7 +225,20 @@ class IndiceEspacialDEM:
                     if fr:
                         amin, amax = fr[0], 5000 if fr[0] >= franjas_srtm.TECHO_M else fr[1]
                     return (sig, amin, amax)
-        return None
+        return self._junto_al_borde(lon, lat)
+
+    def _junto_al_borde(self, lon, lat):
+        """Punto fuera de la capa por menos de TOLERANCIA_FRONTERA_KM (costa, ribera): el polígono más cercano."""
+        if self._arbol is None:
+            self._arbol = STRtree([Polygon(p[7]) for p in self.polys])
+        cerca = self._arbol.query_nearest(Point(lon, lat), max_distance=TOLERANCIA_FRONTERA_GRADOS)
+        if not len(cerca):
+            return None
+        sig, amin, amax = self.polys[int(min(cerca))][:3]
+        fr = franjas_srtm.franja_punto(lon, lat)
+        if fr:
+            amin, amax = fr[0], 5000 if fr[0] >= franjas_srtm.TECHO_M else fr[1]
+        return (sig, amin, amax)
 
 
 def procesar_gbif():
@@ -362,7 +376,13 @@ def procesar_gbif():
                 if coord_aprox and ubic is not None:
                     stats["coordenada_aproximada"] += 1
                     ubic = (calidad.estado_herbario(row, ubic[0]) or "", None, None)
-                sin_coordenada = conflicto or fuera_nicho or coord_aprox
+                # Coordenada errónea comprobada con la etiqueta (coordenadas_erroneas_gbif.csv): cuenta en el estado
+                # de la localidad, con la altitud de la etiqueta.
+                erronea = "coordenada_erronea" in motivos_calidad
+                if erronea:
+                    stats["coordenada_erronea"] += 1
+                    ubic = (calidad.estado_herbario(row, None), None, None)
+                sin_coordenada = conflicto or fuera_nicho or coord_aprox or erronea
 
                 if ubic is None:
                     stats["fuera_de_poligonos_ve"] += 1
@@ -411,7 +431,7 @@ def procesar_gbif():
                     stats["descartadas_alta_incertidumbre"] += 1
                     continue
                 if not estado_ok and sin_coordenada:
-                    stats["ejemplar_sin_estado_por_" + ("conflicto" if conflicto else "nicho" if fuera_nicho else "coordenada_aproximada")] += 1
+                    stats["ejemplar_sin_estado_por_" + ("conflicto" if conflicto else "nicho" if fuera_nicho else "coordenada_erronea" if erronea else "coordenada_aproximada")] += 1
 
                 key = (fuente, sp_name)
                 if key not in agregado:

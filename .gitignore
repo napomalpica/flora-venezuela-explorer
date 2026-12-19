@@ -73,3 +73,7 @@ desktop.ini
 # DEM original (pesado; vive fuera del repositorio o aquí, sin versionar)
 data-fuentes/gis/dem/
 data-curacion/fuentes_protologos_por_conseguir.xlsx
+
+# Cachés de las auditorías de Antigravity (se conservan en local; al repositorio van informes, propuestas y scripts)
+data-curacion/propuestas_antigravity/auditoria_*/**/*.json
+data-curacion/propuestas_antigravity/auditoria_*/D_localidades/duplicados.csv

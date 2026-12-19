@@ -374,7 +374,7 @@ OBRAS = {
         "cita": "Berry et al. 1997",
         "con_autor": True,   # solo en los homónimos de la WCVP
         "pagina": "p.",   # página impresa del libro
-        "especies": 0, "fuente_total": "volumen completo salvo la p. 272 (Erechtites), que falta en el escaneo; Bignoniaceae, de la versión en línea",
+        "especies": 0, "fuente_total": "volumen completo salvo la p. 272 (parte de Erechtites), que falta en el escaneo; Bignoniaceae, de la versión en línea",
         "diferencia": "Cotejado con el número de especies que da el libro: Arecaceae 68 = 68, Aristolochiaceae 12 = 12, "
                       "Asclepiadaceae 91 = 91; Araliaceae 64 = 57 + 5 que la obra solo espera encontrar + 2 sin nombre, que no "
                       "se usan; Asteraceae y las familias de las pp. 273-748, género por género (no se usan las especies que la obra solo espera, las «sp. A», «var. A» ni «aff.»); Bignoniaceae 132 = 132 (apéndice A de la web de la obra).",
@@ -392,7 +392,7 @@ OBRAS = {
         "pagina": "p.",   # página impresa del libro
         "especies": 0, "fuente_total": "volumen completo, pp. 1-795 (Eriocaulaceae a Lentibulariaceae); faltan en el escaneo las pp. 84-85 (Acalypha villosa)",
         "diferencia": "Cotejado género por género con los totales del libro: no se usan las especies que la obra solo espera encontrar "
-                      "ni las «sp. A»; Acalypha villosa (pp. 84-85), Eriosema simplicifolium y una de las dos Hura no tienen distribución legible en el escaneo; en las pp. 616-795, algunos lugares de Cypella linearis, Humiria balsamifera var. subsessilis, Leretia cordata, Pleurisanthes emarginata, Persea fluviatilis y Gustavia hexapetala (altitud) no se leen.",
+                      "ni las «sp. A»; Acalypha villosa (pp. 84-85) y una de las dos Hura no tienen distribución legible en el escaneo; en las pp. 616-795, algunos lugares de Cypella linearis, Humiria balsamifera var. subsessilis, Leretia cordata, Pleurisanthes emarginata, Persea fluviatilis y Gustavia hexapetala (altitud) no se leen.",
     },
     "bosques_llanos_aymard_2007": {
         "cita": "Aymard & González 2007",

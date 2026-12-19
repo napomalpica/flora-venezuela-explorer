@@ -33,9 +33,14 @@ Motivos (un registro puede tener varios):
                          excluir           no es una localidad venezolana (p. ej. «Amazonas: Humaitá»,
                                            en Brasil, con la latitud sin signo: 7,52 N en lugar de S):
                                            el registro no cuenta en nada, ni como ejemplar del país.
+                         estado:XX         la localidad de la etiqueta está en otro estado (XX) que ni el
+                                           declarado ni el de la coordenada: cuenta en XX, sin punto GPS.
                          (pendiente)       sin pistas o con pistas contradictorias: no cuenta en ningún
                                            estado ni como punto GPS, pero sigue siendo un ejemplar en
                                            Venezuela (como el relleno).
+  coordenada_erronea   coordenada comprobada errónea con la etiqueta (coordenadas_erroneas_gbif.csv,
+                       2026-12-19): la misma localidad, del mismo colector y día, está a más de 150 km en
+                       al menos otros 3 ejemplares. Cuenta en el estado de esa localidad, sin punto GPS.
   cultivado            LIVING_SPECIMEN, establishmentMeans MANAGED/CULTIVATED o localidad de jardín
                        botánico, vivero, arboreto… (CULT_LOC_RE). No es punto GPS ni da altitud de la
                        especie silvestre; procesar_gbif.py lo sigue usando para marcar como Cultivada
@@ -131,7 +136,7 @@ import zipfile
 
 import coordenadas_relleno
 import leer_gbif
-from territorio import TECHO_ALTITUD_M
+from territorio import TECHO_ALTITUD_M, TOLERANCIA_FRONTERA_GRADOS
 
 DISTANCIA_CONFLICTO_KM = 10.0   # tolerancia de frontera y de coordenadas redondeadas (0,1° ≈ 11 km)
 MAX_INCERTIDUMBRE_M = 20000.0   # la de Herbario · GBIF (procesar_gbif.py); antes 15 km en build_web_data y procesar_ecosistemas
@@ -159,9 +164,18 @@ NICHO_MARGEN_CATALOGO_M = 500.0
 NICHO_DECIMALES = 3            # punto distinto = coordenada a 3 decimales (~110 m), como ocurrencias_gps.json
 
 MOTIVOS = ("conflicto_estado", "cultivado", "incertidumbre", "altitud_discordante", "altitud_fuera_de_nicho",
-           "altitud_etiqueta_atipica")
+           "coordenada_erronea", "altitud_etiqueta_atipica")
 MOTIVOS_SOLO_ALTITUD = ("altitud_etiqueta_atipica",)   # no impiden que el punto sea GPS
 DECISIONES = ("coordenada", "estado_declarado", "excluir")
+# Además, «estado:XX»: la localidad de la etiqueta está en otro estado venezolano (sigla XX), distinto del
+# declarado y del de la coordenada: el ejemplar cuenta en él, sin punto GPS (2026-12-19).
+RE_ESTADO_LOCALIDAD = re.compile(r"^estado:([A-Z]{2})$")
+
+
+def estado_localidad(decision):
+    """Sigla de una decisión «estado:XX», o None."""
+    m = RE_ESTADO_LOCALIDAD.match(decision or "")
+    return m.group(1) if m else None
 DECISIONES_NICHO = ("mantener",)
 PISTAS_DECLARADO = ("fuera_de_tierra", "tipografia", "coordenada_comodin", "coordenada_de_relleno",
                     "localidad_nombra_declarado", "altitud_apoya_declarado", "gemela_en_declarado",
@@ -203,8 +217,12 @@ FUENTES = {
                 "auditoria": os.path.join(BASE_DIR, "data-curacion", "conflictos_estado_pteridoportal.csv"),
                 "nicho": os.path.join(BASE_DIR, "data-curacion", "altitud_fuera_de_nicho_pteridoportal.csv")},
 }
+# Coordenadas erróneas comprobadas con la etiqueta (2026-12-19): la misma localidad, del mismo colector y día,
+# está a más de 150 km en al menos otros 3 ejemplares. `decision` = «mantener» lo anula.
+RUTA_ERRONEAS = os.path.join(BASE_DIR, "data-curacion", "coordenadas_erroneas_gbif.csv")
+RUTA_REDETERMINACIONES = os.path.join(BASE_DIR, "data-curacion", "redeterminaciones_gbif.csv")
 RUTA_EXTRANJERAS = os.path.join(BASE_DIR, "data-curacion", "localidades_fuera_de_venezuela.csv")
-VERSION_REGLA = 4   # 4: franja del punto leída del SRTM (franjas_srtm.py, 2026-12-16); 3: coordenada aproximada y altitud de etiqueta atípica (B+D, 2026-12-12)
+VERSION_REGLA = 5   # 5: tolerancia de 0,5 km en la costa y la frontera (2026-12-19); 4: franja del punto leída del SRTM (franjas_srtm.py, 2026-12-16); 3: coordenada aproximada y altitud de etiqueta atípica (B+D, 2026-12-12)
 
 
 def _norm(texto):
@@ -361,6 +379,22 @@ def radio_coordenada_grados(row):
 # ---------------------------------------------------------------------------
 # Evaluación de la descarga (una vez; se guarda en caché)
 # ---------------------------------------------------------------------------
+def leer_erroneas(fuente="gbif"):
+    """{gbifID: fila} de coordenadas_erroneas_gbif.csv (solo GBIF), sin las anuladas con «mantener»."""
+    if fuente != "gbif" or not os.path.exists(RUTA_ERRONEAS):
+        return {}
+    return {r["gbif_id"]: r for r in _leer_csv_curacion(RUTA_ERRONEAS) if (r.get("decision") or "").strip() != "mantener"}
+
+
+def leer_redeterminaciones():
+    """Ejemplares cuyo duplicado en otro herbario (o el propio registro, ya actualizado en GBIF) está
+    determinado como otra especie (data-curacion/redeterminaciones_gbif.csv; auditoría del 2026-12-19). Solo
+    dan una nota en la ficha: no cambian la especie ni sus conteos. `decision` = «mantener» quita la nota."""
+    if not os.path.exists(RUTA_REDETERMINACIONES):
+        return []
+    return [r for r in _leer_csv_curacion(RUTA_REDETERMINACIONES) if (r.get("decision") or "").strip() != "mantener"]
+
+
 def _hash(obj):
     return hashlib.sha256(json.dumps(obj, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()[:16]
 
@@ -380,6 +414,7 @@ def _firma(ruta_zip, interno, ref, decisiones, decisiones_nicho, fuente="gbif"):
             NICHO_SALTO_M, NICHO_MIN_PUNTOS, NICHO_MARGEN_CATALOGO_M, NICHO_DECIMALES,
             coordenadas_relleno.MIN_REGISTROS, coordenadas_relleno.MIN_FRACCION,
             _hash(ref), _hash(extranjeras),
+            _hash(sorted(leer_erroneas(fuente))),
             _hash({k: v["decision"] for k, v in decisiones.items() if v["decision"]}),
             _hash({k: v["decision"] for k, v in decisiones_nicho.items() if v["decision"]})]
 
@@ -443,6 +478,10 @@ def _evaluar(ruta_zip, interno, ref, decisiones, decisiones_nicho, fuente="gbif"
         if k not in cache_estado:
             p = Point(lon, lat)
             cache_estado[k] = next((siglas[i] for i in arbol.query(p) if prep_geoms[siglas[i]].covers(p)), None)
+            if cache_estado[k] is None:   # junto a la costa o la ribera: el estado más cercano
+                cerca = arbol.query_nearest(p, max_distance=TOLERANCIA_FRONTERA_GRADOS)
+                if len(cerca):
+                    cache_estado[k] = siglas[int(min(cerca))]
         return cache_estado[k]
 
     def distancia_km(sigla, lat, lon):
@@ -457,6 +496,7 @@ def _evaluar(ruta_zip, interno, ref, decisiones, decisiones_nicho, fuente="gbif"
             cache_dem[k] = dem.ubicar(lon, lat)
         return cache_dem[k]
 
+    erroneas = leer_erroneas(fuente)
     registros = {}
     grupos = {}
     gemelas = collections.defaultdict(collections.Counter)        # localidad -> {estado: registros}
@@ -526,7 +566,7 @@ def _evaluar(ruta_zip, interno, ref, decisiones, decisiones_nicho, fuente="gbif"
         if motivos:
             registros[gid] = [motivos, grupo or ""]
 
-        limpio = not es_relleno and not ({"cultivado", "incertidumbre", "altitud_discordante"} & set(motivos))
+        limpio = not es_relleno and gid not in erroneas and not ({"cultivado", "incertidumbre", "altitud_discordante"} & set(motivos))
         if limpio and not grupo and ec:
             if especie:
                 estados_especie[especie][ec] += 1
@@ -724,9 +764,9 @@ def _leer_decisiones(ruta=RUTA_AUDITORIA):
     out = {}
     for r in _leer_csv_curacion(ruta):
         dec = (r.get("decision") or "").strip()
-        if dec and dec not in DECISIONES:
+        if dec and dec not in DECISIONES and not estado_localidad(dec):
             raise ValueError(f"[calidad_gbif] decisión no válida «{dec}» en {os.path.basename(ruta)} "
-                             f"(admitidas: {', '.join(DECISIONES)} o vacía)")
+                             f"(admitidas: {', '.join(DECISIONES)}, estado:XX o vacía)")
         k = clave_grupo(float(r["lat"]), float(r["lon"]), r["institucion"], r["estado_declarado"])
         out[k] = {"decision": dec, "nota_revision": (r.get("nota_revision") or "").strip()}
     return out
@@ -756,6 +796,7 @@ class Calidad:
         self.atipicas = datos.get("atipicas", {})
         self.decisiones = decisiones
         self.decisiones_nicho = decisiones_nicho
+        self.erroneas = leer_erroneas(fuente)
         self.cuenta = collections.Counter()
 
     def _info(self, row):
@@ -775,9 +816,25 @@ class Calidad:
         info = self._info(row)
         return self.decision_grupo(info[1]) if info else ""
 
+    def erronea(self, row):
+        return self.erroneas.get((row.get("gbifID") or "").strip())
+
+    def estado_corregido(self, row):
+        """Estado de la localidad cuando ni el declarado ni la coordenada sirven («estado:XX» o coordenada
+        errónea comprobada), o None."""
+        e = self.erronea(row)
+        return e["estado"] if e else estado_localidad(self.decision(row))
+
+    def cuenta_por_etiqueta(self, row):
+        """Conflicto resuelto por la etiqueta: el estado declarado o el de la localidad («estado:XX»)."""
+        dec = self.decision(row)
+        return dec == "estado_declarado" or bool(estado_localidad(dec))
+
     def motivos(self, row):
         """Motivos vigentes del registro (un conflicto resuelto a favor de la coordenada no cuenta)."""
         info = self._info(row)
+        if self.erronea(row):
+            return ["coordenada_erronea"] + [x for x in (info[0] if info else []) if x in ("cultivado", "altitud_etiqueta_atipica")]
         if not info:
             return []
         m = list(info[0])
@@ -801,10 +858,13 @@ class Calidad:
         coordenada solo si la etiqueta declara ese mismo estado; si no, el de la coordenada (salvo
         incertidumbre alta)."""
         m = self.motivos(row)
+        if "coordenada_erronea" in m:
+            return self.erronea(row)["estado"]
         if "incertidumbre" in m:
             return None
         if "conflicto_estado" in m:
-            return estado_declarado(row) if self.decision(row) == "estado_declarado" else None
+            dec = self.decision(row)
+            return estado_declarado(row) if dec == "estado_declarado" else estado_localidad(dec)
         if "altitud_discordante" in m:
             return estado_declarado(row)
         if "altitud_fuera_de_nicho" in m:
@@ -825,7 +885,7 @@ class Calidad:
             return self.grupos.get(info[1], {}).get("estado_coordenada") or None
         if dec == "estado_declarado":
             return sigla_etiqueta
-        return None
+        return estado_localidad(dec)
 
     def altitud_etiqueta_valida(self, row):
         """La altitud de la etiqueta vale para el rango de la especie silvestre (B, 2026-12-12): es el dato
@@ -835,13 +895,15 @@ class Calidad:
         m = self.motivos(row)
         if "cultivado" in m or "altitud_etiqueta_atipica" in m:
             return False
-        if "conflicto_estado" in m and self.decision(row) != "estado_declarado":
+        if "conflicto_estado" in m and not self.cuenta_por_etiqueta(row):
             return False
         return True
 
     def correcciones(self, row):
         """Correcciones que se muestran en la ficha: [("conflicto", clave_grupo)], [("nicho", clave)] y/o
         [("coord_aprox", "")] (coordenada aproximada). Las altitudes atípicas van aparte (self.atipicas)."""
+        if self.erronea(row):
+            return [("erronea", (row.get("gbifID") or "").strip())]
         info = self._info(row)
         if not info:
             return []
@@ -929,7 +991,8 @@ def _escribir_auditoria(cal, ruta=None, ruta_nicho=None):
         f.write(f"# Conflicto: la coordenada cae a >= {DISTANCIA_CONFLICTO_KM:g} km del estado declarado. "
                 "«propuesta» sale de las «pistas» (ver calidad_gbif.py); «decision_aplicada» = decision del autor si "
                 "la hay, si no la propuesta: coordenada (cuenta con normalidad) | estado_declarado (coordenada errónea: "
-                "cuenta solo como ejemplar del estado declarado) | excluir (no es una localidad venezolana: no cuenta "
+                "cuenta solo como ejemplar del estado declarado) | estado:XX (la localidad está en otro estado: cuenta "
+                "en él, sin punto) | excluir (no es una localidad venezolana: no cuenta "
                 "en nada) | pendiente (sin pistas o contradictorias: no cuenta en ningún estado; sigue siendo un "
                 "ejemplar en Venezuela).\n")
         f.write("# Registros por motivo (toda la descarga): "
