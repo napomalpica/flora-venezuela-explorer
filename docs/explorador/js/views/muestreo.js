@@ -90,6 +90,8 @@ export async function render(root, { query }) {
   // Obras de área amplia: dan la planta por estado o región, no por lugar
   const amplias = M.obras_solo_amplias.map((id) => obras.get(id)).filter(Boolean).sort((a, b) => b.n_en_base - a.n_en_base);
   const cuadrosDe = (id) => G.features.filter((f) => f.properties.am.includes(id)).length;
+  // Obras que sitúan solo una parte de sus especies en un lugar (p. ej. la Flora de los Llanos, en sus reservas forestales)
+  const mixtas = M.obras_localizadas.filter((id) => obras.has(id) && cuadrosDe(id)).map((id) => obras.get(id)).sort((a, b) => cuadrosDe(b.id_obra) - cuadrosDe(a.id_obra));
 
   root.innerHTML = `<div class="page prose-page exp-page">
     <header><p class="entry-kicker">Esfuerzo de muestreo</p>
@@ -111,6 +113,7 @@ export async function render(root, { query }) {
     <section><h2>Obras que no dan el lugar exacto</h2>
       <p>${fmt(amplias.length)} obras estudian áreas más grandes que un cuadro. ${amplias[0] ? `La que más especies cita es ${esc(amplias[0].cita_corta)}: ${fmt(amplias[0].n_en_base)} especies, en un área que abarca ${fmt(cuadrosDe(amplias[0].id_obra))} cuadros.` : ""}</p>
       <p>Estas obras dicen en qué estado o región está cada planta, pero no en qué cuadro. Por eso aparecen en la ficha de los cuadros que abarcan, pero no cambian su color. Un cuadro claro dentro de esas áreas puede estar más estudiado de lo que se ve.</p>
+      ${mixtas[0] ? `<p>Otras ${fmt(mixtas.length)} obras dan el lugar de algunas plantas y de las demás solo un área grande. La más extensa es ${esc(mixtas[0].cita_corta)}: ${fmt(mixtas[0].n_en_base)} especies en ${fmt(cuadrosDe(mixtas[0].id_obra))} cuadros. Solo cambian el color las plantas con un lugar que cabe en un cuadro.</p>` : ""}
       <details class="method"><summary>Ver las ${fmt(amplias.length)} obras</summary><ul class="plain-list esf-obras">${amplias.map((o) => `<li>${esc(o.cita_completa)} <b>${fmt(o.n_en_base)} especies, ${fmt(cuadrosDe(o.id_obra))} cuadros</b></li>`).join("")}</ul></details></section>
     <section><h2>Qué mide</h2>
       <p>Mide lo digitalizado y lo integrado en este explorador, no todo lo colectado. Un cuadro claro puede tener ejemplares en herbarios que no los han publicado. Tampoco indica cuántas especies viven allí. <a href="#/fuentes?sec=esfuerzo">Cómo se calcula</a>.</p></section>

@@ -238,6 +238,58 @@ REIDENTIFICADAS = {
 }
 
 
+# Parques nacionales y reservas forestales que la obra abrevia junto a los ejemplares («Apure (PNCC: …)»), con el
+# estado en que los sitúa (Notas explicativas, p. 189; siglas, p. 195): {sigla: (lugar de lugares_obras.csv, estado, nombre)}
+SIGLAS = {
+    "PNCC": ("cinaruco_capanaparo", "AP", "Parque Nacional Cinaruco-Capanaparo"),
+    "PNAG": ("aguaro_guariquito", "GU", "Parque Nacional Aguaro-Guariquito"),
+    "RFC": ("caparo", "BA", "Reserva Forestal Caparo"),
+    "RFSC": ("san_camilo", "AP", "Reserva Forestal San Camilo"),
+    "RFT": ("ticoporo", "BA", "Reserva Forestal Ticoporo"),
+    "RFG": ("guarapiche", "MO", "Reserva Forestal Guarapiche"),
+}
+RE_SIGLA = re.compile(r"\b(?:PN|RF)[A-Z]{1,2}\b")
+LUGAR_GENERAL = "llanos"   # toda entrada con estado llanero: el área de estudio de la obra
+
+
+def leer_siglas(frase: str):
+    """([siglas], [siglas que no cuadran]): cada sigla va en el paréntesis de un estado. Si el estado impreso no es el
+    de la sigla («Guárico (PNCC: …)», p. 553) o la obra no la define (PNG, PNSC), no se usa: no se sabe cuál es la errata."""
+    frase = re.sub(r"(?<=[a-záéíóú])-(?=[a-záéíóú])", "", frase)
+    marcas = sorted([(m.start(), "e", m.group(1)) for m in RE_EST.finditer(frase)]
+                    + [(m.start(), "s", m.group(0)) for m in RE_SIGLA.finditer(frase)])
+    si, no, estado = [], [], None
+    for i, tipo, x in marcas:
+        if tipo == "e":
+            if frase[:i].count("(") <= frase[:i].count(")"):   # no el «Barinas» de una localidad entre paréntesis
+                estado = x
+        elif x in SIGLAS and estado and SIGLAS[x][1] == ESTADOS[ERRATAS.get(estado, estado)]:
+            if x not in si:
+                si.append(x)
+        else:
+            no.append(f"{estado} ({x})")
+    return si, no
+
+
+def lugares_por_taxon(res: dict) -> dict:
+    """{taxón: ([lugares], nota)} de lo que da estados_por_taxon(); un lugar solo cuenta si la obra conserva su estado."""
+    out, n_no = {}, 0
+    for nm, (ests, _, _, p, _) in res.items():
+        if not ests:
+            out[nm] = ([], "")
+            continue
+        si, no = leer_siglas(campo3([p])[1] or "")
+        si = [s for s in si if SIGLAS[s][1] in ests]
+        nota = []
+        if no:
+            n_no += len(no)
+            nota.append("sigla de área protegida que no es de ese estado o que la obra no define, no se usa: "
+                        + ", ".join(no))
+        out[nm] = ([LUGAR_GENERAL] + [SIGLAS[s][0] for s in si], "; ".join(nota))
+    print(f"  lugares: {sum(len(l) > 1 for l, _ in out.values())} taxones en un parque o reserva; {n_no} siglas sin usar")
+    return out
+
+
 def campo3(pars: list[str]):
     """(párrafo impreso, frase del campo 3) o (None, None)."""
     for p in pars:
@@ -324,15 +376,17 @@ def estados_por_taxon():
 
 def main():
     res = estados_por_taxon()
+    lug = lugares_por_taxon(res)
     AUDITORIA.parent.mkdir(parents=True, exist_ok=True)
     with AUDITORIA.open("w", encoding="utf-8", newline="") as fh:
         w = csv.writer(fh, lineterminator="\n")
         # nombres_comunes: los de la cabecera, tras la raya («— Cuaima, Maraca, Cascabel»), separados
         # por «; » (p. 189: nombres usados en los Llanos o, en su defecto, los de la Flora of the
         # Venezuelan Guayana); los lee el paso «nombres» de build_explorador_data.py
-        w.writerow(["taxon", "pagina", "estados", "nota", "nombres_comunes", "parrafo_impreso"])
+        w.writerow(["taxon", "pagina", "estados", "nota", "nombres_comunes", "lugares", "parrafo_impreso"])
         for nm, (ests, nota, pag, p, vern) in res.items():
-            w.writerow([nm, pag, " ".join(ests), nota, "; ".join(vern), p])
+            w.writerow([nm, pag, " ".join(ests), "; ".join(x for x in (nota, lug[nm][1]) if x), "; ".join(vern),
+                        " ".join(x for x in lug[nm][0] if x != LUGAR_GENERAL), p])
     con = sum(1 for v in res.values() if v[0])
     nv = sum(1 for v in res.values() if v[4])
     print(f"{len(res)} taxones; {con} con estado llanero; {nv} con nombres comunes; escrito {AUDITORIA.relative_to(ROOT)}")

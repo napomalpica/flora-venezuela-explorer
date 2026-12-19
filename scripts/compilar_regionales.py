@@ -225,8 +225,7 @@ def main():
 
         agrupadas = {}
         unmatched = []
-        n_grafias = 0
-        n_homonimos = 0
+        grafias, homonimos = set(), set()   # nombres, no filas: una obra con lugares repite el nombre en cada lugar
         n_cultivadas = 0   # filas «cultivada según la obra»
 
         for r in rows:
@@ -270,7 +269,7 @@ def main():
                     nota_graf = (f"Grafía de la obra: «{raw_name}»; se une a «{graf['nombre_powo']}» de la WCVP "
                                  f"por decisión del autor. {(graf.get('nota') or '').strip()}").strip()
                 nota = f"{nota}. {nota_graf}" if nota else nota_graf
-                n_grafias += 1
+                grafias.add(raw_name)
             else:
                 # Regla 8 (homónimos): el autor que imprime la obra decide el registro de la WCVP
                 # cuando el nombre lleva a varias especies aceptadas (p. ej. «Najas microcarpa K. Schum.»,
@@ -296,7 +295,7 @@ def main():
                                 f"de {d['autor_wcvp_elegido']} ({d['estatus_wcvp_elegido']}); sin el autor se habría "
                                 f"unido a «{d['especie_sin_desempate']}»")
                     nota = f"{nota}. {nota_hom}" if nota else nota_hom
-                    n_homonimos += 1
+                    homonimos.add(raw_name)
                     HOMONIMOS.append((id_obra, raw_name, res["acc"]["name"], d["especie_sin_desempate"],
                                       "Catálogo 2008" if del_catalogo else "obra"))
                 # Variedad o subespecie que la WCVP, por su nombre exacto, lleva a otra especie aceptada: se une a
@@ -433,8 +432,8 @@ def main():
             "n_en_base": n_en_base,
             "n_nuevas_para_portal": n_nuevas,
             "n_aportan_estados": n_aportan_est,
-            "n_sin_match": len(unmatched),
-            "n_grafias_unidas": n_grafias,
+            "n_sin_match": len({u["nombre_original"] for u in unmatched}),
+            "n_grafias_unidas": len(grafias),
             "n_filas_cultivadas": n_cultivadas,
         }
 
@@ -450,9 +449,9 @@ def main():
         print(
             f"  [OK] {id_obra:36s}: {len(species_list):4d} spp. POWO "
             f"(+{n_nuevas:2d} nuevas | {n_aportan_est:3d} aportan estado | {len(unmatched):2d} sin match"
-            + (f" | {n_grafias} grafías unidas" if n_grafias else "")
+            + (f" | {len(grafias)} grafías unidas" if grafias else "")
             + (f" | {n_cultivadas} filas cultivadas" if n_cultivadas else "")
-            + (f" | {n_homonimos} homónimos por autor" if n_homonimos else "")
+            + (f" | {len(homonimos)} homónimos por autor" if homonimos else "")
             + ((f" | {n_alt_copiada} altitudes por fila descartadas: "
                 + ("extractor genérico sin revisar" if sin_altitud_filas else "= rango de la obra")) if n_alt_copiada else "") + ")"
         )
@@ -474,7 +473,7 @@ def main():
                  "(regla 8 de build_web_data.py). Generado por scripts/compilar_regionales.py.\n")
         w = csv.writer(fh)
         w.writerow(["id_obra", "nombre_impreso", "especie_con_autor", "especie_sin_autor", "autor_de"])
-        w.writerows(sorted(HOMONIMOS))
+        w.writerows(sorted(set(HOMONIMOS)))   # una obra con lugares repite el nombre en cada lugar
     if HOMONIMOS:
         print(f"\nHomónimos resueltos con el autor que imprime la obra (regla 8): {len(HOMONIMOS)}")
         for o, n, con, sin, _ in HOMONIMOS:

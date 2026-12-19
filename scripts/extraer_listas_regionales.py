@@ -922,6 +922,7 @@ def main():
     if not pdf:
         raise SystemExit(f"No está el PDF {cfg['pdf']} en data-fuentes/regionales/pdfs*")
     lector = {"bloque": entradas_bloque, "linea": entradas_linea}.get(cfg.get("modo"), entradas)
+    lugares_fila = {}   # {taxón: [lugares]} en una obra con lugares (scripts/lugares_obras.py): una fila por lugar
     estados_fila = {}   # {taxón: (estados, nota)} cuando la obra da el estado de cada entrada
     if cfg.get("lector") == "estados_flora_llanos":
         sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -929,7 +930,9 @@ def main():
         res = estados_flora_llanos.estados_por_taxon()
         # «Ternstroemia sp.» y semejantes (sin epíteto) no son taxones de la lista
         ents = [(nm, v[2], "") for nm, v in res.items() if len(nm.split()) >= 2]
-        estados_fila = {nm: (v[0], v[1]) for nm, v in res.items()}
+        lugares = estados_flora_llanos.lugares_por_taxon(res)
+        lugares_fila = {nm: v[0] for nm, v in lugares.items()}
+        estados_fila = {nm: (v[0], "; ".join(x for x in (v[1], lugares[nm][1]) if x)) for nm, v in res.items()}
     elif cfg.get("partes"):
         # obra repartida en varios PDF (Flora de los Llanos): cada parte entera, con la página
         # impresa leída de su primera página
@@ -969,7 +972,7 @@ def main():
         raise SystemExit(f"{len(especies)} especies leídas y la obra declara {cfg['especies']}: "
                          "revisar y explicar la diferencia en OBRAS[...]['diferencia']")
     with salida.open("w", encoding="utf-8", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=COLS_OUT, lineterminator="\n")
+        w = csv.DictWriter(fh, fieldnames=COLS_OUT + (["lugares"] if lugares_fila else []), lineterminator="\n")
         w.writeheader()
         for n, pag, txt in tax:
             amin, amax = altitud(txt, cfg.get("punto_y_coma", False)) if cfg.get("altitud") else ("", "")
@@ -980,8 +983,10 @@ def main():
             # «-»: la obra da el estado de cada entrada y esta no tiene ninguno (compilar_regionales.py
             # no le pone entonces los estados de la obra)
             est = "" if ests is None else (" ".join(ests) or "-")
-            w.writerow({"nombre_original": n, "estados": est, "alt_min": amin, "alt_max": amax,
-                        "notas": f"{cfg['cita']}, p. {pag}{marca}" + (f"; {nota}" if nota else "")})
+            fila = {"nombre_original": n, "estados": est, "alt_min": amin, "alt_max": amax,
+                    "notas": f"{cfg['cita']}, p. {pag}{marca}" + (f"; {nota}" if nota else "")}
+            for lugar in lugares_fila.get(n) or [None]:
+                w.writerow({**fila, **({"lugares": lugar or ""} if lugares_fila else {})})
         for r in adicionales:
             w.writerow({"nombre_original": r["taxon_impreso"], "estados": "", "alt_min": r["alt_min"],
                         "alt_max": r["alt_max"], "notas": f"{cfg['cita_adicionales']}, {r['parte']}, p. {r['pagina']}"})

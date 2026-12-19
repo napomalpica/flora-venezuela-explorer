@@ -1516,3 +1516,10 @@ flora_guayana_vol5_1999,rio_carun,Río Carún,BO,,,,,737,Sin polígono: las etiq
 flora_guayana_vol5_1999,rio_matapire,alto Río Matapire,AM,,,,,625,Sin polígono: las etiquetas de GBIF usan Matapire también para el Río Siapa.,
 flora_guayana_vol5_1999,rio_oris,Río Oris,BO,punto:6.36 -63.76,,,,604,Coordenada de los ejemplares de GBIF cuya etiqueta nombra esta localidad; la obra no la imprime.,
 flora_guayana_vol5_1999,serrania_la_encaramada,Serranía La Encaramada,BO,,,,,363,Sin polígono: las etiquetas de GBIF no coinciden.,
+flora_llanos_duno_2007,llanos,Llanos de Venezuela,AN AP BA CO GU MO PO TA,paisaje:Llanos,,5,300,3,"Página impresa 189 (Notas explicativas). Área de estudio de la obra, que da el estado de cada especie y solo a veces el lugar. Cotas: Schargel, en la misma obra, p. 21.",si
+flora_llanos_duno_2007,cinaruco_capanaparo,Parque Nacional Cinaruco-Capanaparo,AP,anp:Santos Luzardo,,,,3,"Página impresa 189 (Notas explicativas). «PNCC, en el estado Apure, también conocido como P.N. Santos Luzardo».",
+flora_llanos_duno_2007,aguaro_guariquito,Parque Nacional Aguaro-Guariquito,GU,anp:Aguaro-Guariquito,,,,3,"Página impresa 189 (Notas explicativas). «PNAG, en el estado Guárico».",
+flora_llanos_duno_2007,caparo,Reserva Forestal Caparo,BA,anp:Caparo,,,,3,"Página impresa 189 (Notas explicativas). «RFC, en el estado Barinas».",
+flora_llanos_duno_2007,san_camilo,Reserva Forestal San Camilo,AP,,,,,3,"Página impresa 189 (Notas explicativas). «RFSC, en el estado Apure». Sin polígono: la capa dibuja 669 km² de los 4.500 km² de la gaceta, y las colectas de Steyermark (1968) son del río Nulita y El Nula, al oeste de ese trozo (etiquetas de GBIF).",
+flora_llanos_duno_2007,ticoporo,Reserva Forestal Ticoporo,BA,anp:Ticoporo,,,,3,"Página impresa 189 (Notas explicativas). «RFT, en el estado Barinas».",
+flora_llanos_duno_2007,guarapiche,Reserva Forestal Guarapiche,MO,anp:Selva de Guarapiche,,,,3,"Página impresa 189 (Notas explicativas). «RFG, en el límite nororiental del estado Monagas».",

@@ -99,6 +99,14 @@ def features(estados_geo: dict) -> list[dict]:
                                     {"type": "Point", "coordinates": pts[0]} if len(pts) == 1 else
                                     {"type": "MultiPoint", "coordinates": pts}))
                 continue
+            if capa == "paisaje":   # unidad de paisaje en los estados del lugar, por debajo de su cota máxima (SRTM)
+                from asignar_poligonos_regionales import geometria_paisaje
+                if r["alt_max"] is None:
+                    raise SystemExit(f"lugares_obras.csv: {slug}: «paisaje» sin alt_max (la cota máxima es obligatoria)")
+                geom, km2, _ = geometria_paisaje(nombre, r["estados"], r["alt_max"])
+                out.append(_feature(oid, slug, r, f"Unidad de paisaje «{nombre}» (Huber & Oliveira-Miranda 2010) en "
+                                    f"{' '.join(r['estados'])}, por debajo de {r['alt_max']} m (SRTM)", geom))
+                continue
             archivo, campo = CAPAS[capa]
             if capa not in capas:
                 capas[capa] = json.loads((ROOT / "docs" / "data" / archivo).read_text(encoding="utf-8"))["features"]

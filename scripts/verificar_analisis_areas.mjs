@@ -415,6 +415,7 @@ for (const [OID, CORTA, LUGARES] of [
   ["flora_guayana_vol5_1999", "Berry et al. (1999)", ["auyan_tepui", "macizo_del_chimanta", "cerro_duida", "sierra_de_la_neblina", "cerro_guaiquinima"]],
   ["margarita_gonzalez_2007", "González (2007)", ["copey", "matasiete", "restinga", "marites"]],
   ["vegetacion_herbacea_guayana_huber_2006", "Huber (2006)", ["chimanta", "duida", "yavi", "guaiquinima", "autana"]],
+  ["flora_llanos_duno_2007", "Duno de Stefano et al. (2007)", ["caparo", "ticoporo", "cinaruco_capanaparo", "aguaro_guariquito", "guarapiche"]],
 ]) {
   const L = (await store.getObras()).get(OID).lugares;
   const deLugar = (ks) => new Set(Object.entries(RAW).filter(([, e]) => ((e.reg || []).find((r) => r[0] === OID)?.[2] || []).some((k) => ks.includes(k))).map(([s]) => Number(s)));
@@ -450,6 +451,20 @@ for (const [OID, CORTA, LUGARES] of [
   check(L.rio_caura?.extenso && w && w.potIds.some(ext), `R15 cuenca del Caura en parte: ${w?.potIds.filter(ext).length} especies de un río extenso, como potenciales`);
   check(w && w.ids.every((id) => (reg(id)[2] || []).some((k) => !L[k].extenso)), `R15 cuenca del Caura en parte: ninguna especie citada solo en el río cuenta como presencia (${w?.ids.length} por otro lugar)`);
   check(w && w.potIds.every((id) => { const E = RAW[String(id)], a = ana.altitudPotencial(E); return !a || (a[1] >= r.rep.demMin && a[0] <= r.rep.demMax); }), "R15 cuenca del Caura en parte: toda potencial tiene altitud compatible con el área");
+}
+
+// Flora de los Llanos: el catálogo da el estado de cada especie y, en algunas, el parque o la reserva. Estado completo =
+// todas las del estado; en parte de él, presencia solo las del parque o la reserva que toca y potenciales las del estado
+{
+  const OID = "flora_llanos_duno_2007";
+  const reg = (id) => (RAW[String(id)]?.reg || []).find((r) => r[0] === OID);
+  const deBA = new Set(Object.keys(RAW).map(Number).filter((id) => reg(id)?.[1]?.includes("BA")));
+  const b = await runCase("Barinas completo", [{ tipo: "estado", id: "BA" }]);
+  const w = b.rep.works.find((x) => x.id === OID);
+  check(w && eqSet(new Set(w.ids), deBA), `R15 Flora de los Llanos, Barinas completo: ${w?.ids.length} especies = las que la obra da en Barinas (${deBA.size})`);
+  const p = await runCase("Recuadro de los Llanos de Barinas, fuera de las reservas", [box(-69.6, 8.2, -69.3, 8.5)]);
+  const v = p.rep.works.find((x) => x.id === OID);
+  check(v && !v.ids.length && v.potIds.length && v.potIds.every((id) => deBA.has(id)), `R15 Flora de los Llanos, parte de Barinas: ${v?.potIds.length} especies del estado, todas como potenciales (${v?.ids.length} como presencia)`);
 }
 
 // «Gran Sabana» = municipio entero: presencia en el municipio completo y solo potencial en una parte de él

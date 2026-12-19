@@ -73,9 +73,8 @@ MAPEO_MANUAL = {
     "terepaima_lara_diaz_2009": ("anp", "Terepaima"),
     "los_roques_bello_2026": ("anp", "Archipiélago de Los Roques"),
     # Los Llanos (decisión del autor, 2026-12-06): unidad de paisaje «Llanos», en los estados de la
-    # obra y por debajo de su cota máxima (Duno de Stefano et al. 2007: 300 m, Schargel p. 21;
-    # Aymard 2017: 500 m, p. 6). Ver el docstring (tipo «paisaje»).
-    "flora_llanos_duno_2007": ("paisaje", "Llanos"),
+    # obra y por debajo de su cota máxima (Aymard 2017: 500 m, p. 6). Ver el docstring (tipo «paisaje»).
+    # La Flora de los Llanos (Duno de Stefano et al. 2007) tiene la suya en lugares_obras.csv (lugar «llanos»).
     "adiciones_llanos_aymard_2017": ("paisaje", "Llanos"),
     # Sin polígono de una capa, revisado (2026-12-05): paramos_dicot_briceno_2002 y
     # paramos_monocot_briceno_2006 (páramos de varios estados, no el PN Perijá), mucubaji_vivas_2011
@@ -201,6 +200,9 @@ def main():
     # se aplica y una ejecución repetida no las duplica
     features = [ft for ft in zonas.get("features", [])
                 if not str((ft.get("properties") or {}).get("precision", "")).startswith(("coordenadas_impresas_", lugares_obras.PRECISION))]
+    # Una obra con lugares no conserva un polígono general anterior: el suyo, si lo tiene, es un lugar más
+    con_lugares = set(lugares_obras.cargar())
+    features = [ft for ft in features if (ft.get("properties") or {}).get("id_obra") not in con_lugares]
 
     # Detectar qué obras ya tienen polígono real (no solo Point)
     has_polygon = set()
@@ -218,7 +220,6 @@ def main():
     with CATALOGO_CSV.open("r", encoding="utf-8-sig", newline="") as f:
         obras = list(csv.DictReader(f))
 
-    con_lugares = set(lugares_obras.cargar())
     added = 0
     replaced_pts = 0
     to_remove_indices = set()
