@@ -9,9 +9,9 @@ import * as taxon from "./views/taxon.js";
 import * as familias from "./views/familias.js";
 import * as fuentes from "./views/fuentes.js";
 import * as sinonimos from "./views/sinonimos.js";
-import * as explorar from "./views/explorar.js";
+import * as muestreo from "./views/muestreo.js";
 
-const ROUTES = { "": home, mapa, especies, taxon, familias, familia: familias, fuentes, sinonimos, explorar };
+const ROUTES = { "": home, mapa, especies, taxon, familias, familia: familias, fuentes, sinonimos, muestreo };
 let current = null;
 const TITULO = document.title;
 

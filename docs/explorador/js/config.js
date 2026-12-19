@@ -621,14 +621,14 @@ export const LAYER_GROUPS = [
 // scripts/esfuerzo_muestreo.py → UMBRALES y llegan en meta.umbrales: aquí solo los nombres y colores.
 export const NIVELES_CONOCIMIENTO = [
   { label: "Casi sin explorar", color: "#fdf1b8", frase: "Casi no hay colectas ni estudios publicados de este lugar." },
-  { label: "Poco explorado", color: "#c2dc80", frase: "Hay algunas colectas o estudios, pero todavía insuficientes." },
+  { label: "Poco explorado", color: "#c2dc80", frase: "Hay algunas colectas o estudios de este lugar." },
   { label: "Conocido a medias", color: "#5fa346", frase: "Hay una base de colectas o de estudios, y aún quedan especies por registrar." },
   { label: "Mejor conocido", color: "#17501c", frase: "Tiene muchas colectas y la mayoría de las especies esperadas ya están registradas." },
 ];
 
-// Cuadros prioritarios de «¿Dónde falta explorar?»: nivel máximo (índice de NIVELES_CONOCIMIENTO) y parte mínima
-// de un cuadro entero que debe ser tierra (deja fuera los trozos de costa y frontera).
-export const PRIORIDAD_EXPLORAR = { nivelMax: 0, minTierra: 0.5 };
+// Página «¿Dónde se ha muestreado la flora?»: parte mínima de un cuadro entero que debe ser tierra para entrar en
+// la lista (deja fuera los trozos de costa y frontera).
+export const MUESTREO_MIN_TIERRA = 0.5;
 
 // Vistas de la capa «Esfuerzo de muestreo»: cada una muestra UN dato (campo `prop`), nunca una suma de fuentes.
 // cortes: inicio de cada clase a partir de la segunda; nulo = color y texto de los cuadros sin ese dato.
@@ -660,7 +660,7 @@ export const LAYERS = [
     label: "Esfuerzo de muestreo",
     path: "data/esfuerzo.geojson", nameProp: "nombre",
     citation: "Ejemplares: GBIF.org (2026) y PteridoPortal (2026). Estudios: obras regionales, protólogos y revisiones del explorador. Completitud: estimador Chao1 (Chao 1984).",
-    info: "Dónde se ha estudiado más la flora y dónde falta, en cuadros de 50 × 50 km: cuanto más oscuro, más conocido. Haz clic en un cuadro para ver sus colectas y sus estudios.",
+    info: "Dónde se ha muestreado más la flora y dónde menos, en cuadros de 50 × 50 km: cuanto más oscuro, más conocido. Haz clic en un cuadro para ver sus colectas y sus estudios.",
   },
   {
     id: "municipios", group: "biodiversidad", areaType: "municipios", selectable: true, defaultOn: false,

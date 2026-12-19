@@ -930,7 +930,7 @@ abbr.hib { text-decoration: underline dotted; text-underline-offset: 2px; cursor
 .esf-union { margin: 0 4px 12px; }
 @media (max-width: 900px) { .esf-vistas button { min-height: 40px; padding: 2px 13px; } }
 
-/* --- «¿Dónde falta explorar?» (js/views/explorar.js) --- */
+/* --- «¿Dónde se ha muestreado la flora?» (js/views/muestreo.js) --- */
 .exp-portada { margin-top: 32px; }
 .exp-portada[hidden] { display: none; }
 .exp-tarjeta { display: grid; grid-template-columns: 1fr minmax(0, 300px); gap: 28px; align-items: center; padding: 24px 28px; border-radius: var(--radius); background: #24331a; color: #fff; text-decoration: none !important; }
@@ -946,7 +946,11 @@ abbr.hib { text-decoration: underline dotted; text-underline-offset: 2px; cursor
 .exp-page .exp-lead { font-size: 16px; max-width: 70ch; color: var(--ink-2); }
 .exp-pais { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 28px; align-items: center; }
 .exp-sq { display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; }
-.exp-tools { margin: 0 0 14px; }
+.exp-tools { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin: 0 0 14px; }
+.exp-tools .esf-vistas { margin: 0; }
+.exp-tools label { min-width: 0; max-width: 100%; }
+.exp-tools select { width: auto; max-width: min(100%, 320px); }
+.exp-tools .esf-vistas button { font-size: 13px; padding: 4px 12px; }
 .exp-lista { list-style: none; margin: 0 0 14px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
 .exp-cuadro { display: block; height: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); color: var(--ink); text-decoration: none !important; }
 .exp-cuadro:hover, .exp-cuadro:focus-visible { border-color: var(--green-d); box-shadow: var(--shadow); }

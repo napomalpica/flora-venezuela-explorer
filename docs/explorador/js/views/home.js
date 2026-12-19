@@ -2,7 +2,7 @@ import { DB, getObras, taxonHref } from "../store.js";
 import { attachSuggest } from "../nav.js";
 import { $, esc, fmt, pct, stackBar, sciName, barList } from "../ui.js";
 import { BIO_COLORS, REFS, refName } from "../config.js";
-import { tarjetaPortada } from "./explorar.js";
+import { tarjetaPortada } from "./muestreo.js";
 
 let renderTok = 0;
 export function destroy() { renderTok++; }

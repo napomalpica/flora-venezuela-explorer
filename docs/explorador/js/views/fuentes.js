@@ -210,7 +210,7 @@ export async function render(root, { query = {} } = {}) {
     </section>
 
     ${esfuerzo?.meta ? `<section id="esfuerzo">${h2("esfuerzo")}
-      ${enPocas("el mapa divide el país en cuadros iguales y muestra dónde se han colectado y estudiado más plantas, y dónde faltan datos.")}
+      ${enPocas("el mapa divide el país en cuadros iguales y muestra dónde se han colectado y estudiado más plantas y dónde menos.")}
       <p>Las colectas de herbario y los estudios publicados se cuentan por separado. Se ve en el mapa, en el menú <a href="#/mapa?capas=esfuerzo">Exploración</a>.</p>
       ${detalle(metodoEsfuerzo(esfuerzo.meta, esfuerzo.features.length))}
     </section>` : ""}
