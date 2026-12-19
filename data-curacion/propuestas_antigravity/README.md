@@ -252,3 +252,52 @@ Entrega: `D_localidades/duplicados.csv` (`gbif_id_sin_coord,gbif_id_con_coord,co
 #### Informe general
 
 `auditoria_2026-12-18/INFORME.md`: qué se revisó en cada fase y con qué muestra, el resultado en números (p. ej. «de 380 grupos pendientes, 210 con propuesta de confianza alta»), la tasa de error encontrada en cada tipo de dato, lo que no se pudo revisar y por qué, y las dudas que necesitan al autor.
+
+### 6. `invasoras_v2`: corregir el paquete de invasoras (revisado por Claude Code el 2026-12-19)
+
+El paquete `invasoras/` **no se integra todavía**. Entrega la versión corregida en `invasoras_v2/`, sin tocar `invasoras/`. Errores encontrados, comprobados en la fuente:
+
+1. **Cita con autores falsos.** `rojas_sandoval_2022` (DOI 10.3389/fenvs.2022.687723) es de **Salgado-Negret, Urbina-Cardona, Noguera-Urbano, Cruz-Rodríguez & Baptiste**. Además estudia la Orinoquia **colombiana**: no sirve de prueba para Venezuela. Respalda 12 filas. En el texto descargado no aparece *Acacia mangium*, y *Trifolium repens* solo sale en un título de la bibliografía.
+2. **Obras no leídas usadas como prueba.** Ojasti (2001), el *Manual* de Herrera et al. (2016) y las obras cerradas se citan sin haberlas leído.
+3. **Cita de Herrando-Moraira et al. (2020):** según Crossref son «P. Cachón-Ferrero», «P. A. González-Gutiérrez» y «A. Stinca», no «N.», «R.» y «D.». Lopes et al. (2023) lleva «et al.» en vez de sus autores.
+4. ***Salsola kali*: no es cierto que haya 0 registros.** Hay 3 ejemplares de una colecta en Quíbor, Lara (A. Fernández, noviembre de 1997; IVIC 10263, MA, MO 100730391), determinados como var. *tenuifolia*, que en la WCVP es ***Salsola tragus***. *S. tragus* no está en el portal.
+5. ***Acacia mangium*:** de los 5 ejemplares de la descarga local, 2 son de un «Sembradío de acacias» y 1 del Jardín Botánico del Orinoco: son cultivados. Koutika & Richardson solo mencionan a Venezuela como país donde se plantó en los años 80.
+6. ***Kalanchoe daigremontiana*** no puede ser «invasora documentada»: la propia obra citada dice que esas poblaciones son *K.* × *houghtonii*.
+7. **«VA» no existe en el portal:** se une a DF (tarea 2). Meier (2006) ya está integrada en `protologos_ubicacion.csv` (filas de *Persicaria*), así que sus estados y altitudes no son novedades.
+
+Qué entregar: `invasoras_v2/invasoras.csv`, una fila por **especie y obra**, con `powo_id,especie,nombre_impreso,categoria,obra_id,pagina,frase_textual,lugar,estados,ecosistema_impreso,leida` y estas reglas:
+
+- **Una obra solo cuenta si la has leído** y dice de la especie **en Venezuela** que es invasora, que se ha naturalizado o que se reproduce sola. `frase_textual`: menos de 25 palabras, literal, con su página. Sin frase no hay fila.
+- `categoria` sale de la frase: `invasora` (la obra la llama invasora en Venezuela y la documenta fuera de cultivo), `riesgo` (evaluación de riesgo o potencial) o `naturalizada` (se reproduce sola, sin que la obra la llame invasora). Lo que solo dice GRIIS no lleva fila: ya está en el portal.
+- `ecosistema_impreso`: el que da la obra para Venezuela. Si no lo da, vacío. Nada de ecosistemas deducidos.
+- Nativa según POWO (*Pontederia crassipes*, *Polypogon elongatus*): se marca igual, con la frase de la obra; el estatus no cambia.
+- `invasoras_v2/obras.csv`: `obra_id,cita,doi,fuente_de_la_cita,leida,url_abierta`, cita en el estilo de `scripts/citas.py` y **autores copiados de Crossref, DataCite o la cabecera del PDF, nunca de memoria**.
+- `invasoras_v2/altas.csv` para especies que no están en `docs/data/flora.json` (*K.* × *houghtonii*, *Salsola tragus*, *Vachellia nilotica*, *Acacia mangium*…): cada ejemplar con su enlace, la etiqueta textual y `silvestre` / `cultivado` / `no lo dice`. Las observaciones ciudadanas, aparte.
+- `invasoras_v2/pendientes.csv`: las especies que se quedan sin prueba y la obra que haría falta conseguir.
+
+Descargas: solo si el autor las autoriza en su mensaje, y solo PDF de acceso abierto.
+
+### 7. `duplicados_v2`: coordenadas de duplicados, limpias
+
+El autor ha aprobado usarlas como **evidencia aparte**. De las 11.821 de `D_localidades/duplicados.csv`, 10.626 ya están en el mapa, porque el duplicado es de la misma especie (a ≤ 1 km en `docs/data/ocurrencias_gps.json`): no aportan nada. Quedan **1.195 registros, unos 872 puntos nuevos de 699 especies, 48 de ellas sin ningún punto hasta ahora**. Trabaja solo con esos.
+
+Comprueba cada uno y acepta solo si se cumple todo:
+
+1. **Es la misma colecta:** mismo colector completo, mismo número con su sufijo (`118449` ≠ `118449-A`) y misma fecha. Antes de 1900 los colectores reutilizaban números: acepta solo si además coincide la localidad.
+2. **Las localidades escritas son compatibles.** Si el destino no tiene localidad, dilo en `nota`.
+3. **La coordenada de la fuente es buena:** no es el centro de una ciudad, un estado o el país (p. ej. 10,4806 / −66,9036 para un Linden de 1842), no está en `coordenadas_erroneas_gbif.csv`, `coordenadas_relleno.csv` ni en un grupo pendiente de `conflictos_estado_gbif.csv`, y su incertidumbre es ≤ 20 km.
+4. **Si los duplicados están determinados como especies distintas,** no heredes nada: va a `identificacion_discrepante.csv`, con el determinador y la fecha de cada uno.
+
+Entrega `duplicados_v2/heredadas.csv`: `gbif_id_destino,institucion_destino,especie,powo_id,gbif_id_fuente,institucion_fuente,colector,numero,fecha,estado,lat,lon,incertidumbre_m,localidad_destino,localidad_fuente,primer_punto,nota`. Y `descartadas.csv`, con el motivo.
+
+### 8. `tipos_nivel2`: protólogos que pueden subir especies de nivel
+
+En la Fase C señalaste 17 ejemplares tipo de especies del nivel de respaldo 3. Para cada uno, busca la publicación original en abierto (BHL a través de Internet Archive, Plazi, la revista) y copia la localidad del tipo. Formato: las columnas de `data-curacion/protologos_ubicacion.csv`. Estado solo si la obra lo imprime; si es dudoso, con `?`. Comprueba antes que el nombre del tipo es el aceptado en la WCVP, o di de cuál es sinónimo.
+
+### 9. `conflictos_2`: los grupos que siguen pendientes
+
+Los 120 grupos con `decision_aplicada` = `pendiente` de `data-curacion/conflictos_estado_gbif.csv` (los números de la Fase B ya no valen: vuelve a leer el archivo). Mismo formato que la Fase B, más la propuesta nueva `estado:XX`, para una localidad que está en un tercer estado. Error que no debe repetirse: «cerca de los límites del Estado Bolívar» **no** es Bolívar. Copia el topónimo exacto que decide y la fuente que lo sitúa. Si no hay topónimo que decida, déjalo pendiente.
+
+#### Regla para las tareas 6 a 9
+
+Antes de entregar, elige 20 filas al azar, vuelve a abrir la fuente de cada una y anota el resultado en `INFORME.md` (fila, qué dice la fuente, si coincide). Si falla más de una, revisa la tabla entera. Orden: 6, 7, 8 y 9, cada una con su `INFORME.md`.
