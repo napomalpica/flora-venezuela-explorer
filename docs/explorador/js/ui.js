@@ -174,6 +174,11 @@ export function widget(title, body, { info = "", id = "", tools = "" } = {}) {
     <div class="w-body">${body}</div></section>`;
 }
 
+/** Sección plegada del panel: se abre al pulsar su título. «data-fold» conserva si está abierta al repintar. */
+export function fold(id, title, body, { open = false, sub = "" } = {}) {
+  return `<details class="widget fold" data-fold="${esc(id)}"${open ? " open" : ""}><summary><h3>${esc(title)}</h3>${sub ? `<span class="fold-sub">${esc(sub)}</span>` : ""}</summary><div class="w-body">${body}</div></details>`;
+}
+
 export function pager(page, pages) {
   if (pages <= 1) return "";
   const btn = (p, l, dis = false) => `<button type="button" data-page="${p}" ${dis ? "disabled" : ""}>${l}</button>`;

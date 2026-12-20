@@ -3,12 +3,11 @@
 //   menú «Analizar» (dibujar, subir archivo, selección rápida), herramienta de
 //   dibujo, capas de selección/hallazgos y widgets del informe territorial.
 // =============================================================================
-import { STATES, CONS, CITAS, AREA_SUMMARY, COUNTED_KEYS, refFull, refName, refCite, refIn, consLabel } from "../config.js";
+import { STATES, CONS, refFull, refName, refCite, refIn, consLabel } from "../config.js";
 import { DB } from "../store.js";
 import { analyzeSelection, selectionSummary, territoryCatalog, municipioNombre, getCeldas, TERRITORY_TYPES, citaPagina, readUploadedFile, normalizeUpload, FULL_COVER_PCT, ALT_BAND_M, BORDE_FORMACION_PCT } from "../analisis.js";
-import { evidenceDef, presenceClass } from "../evidence.js";
 import { altitudExtremos } from "../perfil.js";
-import { $, $$, esc, fmt, widget, toast, downloadCSV, slug, ICONS, articuloPlural } from "../ui.js";
+import { $, $$, esc, fmt, fold, toast, downloadCSV, slug, ICONS, articuloPlural } from "../ui.js";
 
 export function createAnalyzer(ctx) {
   // ctx: { S, selectArea, renderPanel, renderMenu }
@@ -173,7 +172,7 @@ export function createAnalyzer(ctx) {
   const zoneName = (items) => (items.length === 1 ? items[0].nombre : `${items.slice(0, 2).map((x) => x.nombre).join(" + ")}${items.length > 2 ? ` y ${items.length - 2} más` : ""}`);
 
   // ---------------------------------------------------------------- ejecutar
-  async function run(zona = draft()) {
+  async function run(zona = draft(), opts = {}) {
     S.menu = null; ctx.renderMenu();
     clearDraft();   // el área analizada pasa a la capa de selección (contorno discontinuo)
     const panel = $("#data-panel");
@@ -183,21 +182,19 @@ export function createAnalyzer(ctx) {
       const sel = { items: zona.items.map((x) => ({ ...x })), recorte: { alt: zona.alt, formaciones: zona.formaciones } };
       const report = await analyzeSelection(sel, { onProgress: (m) => { const el = $("#ana-progress"); if (el) el.textContent = m; } });
       if (tok !== S.token) return;
-      const revs = new Set(report.works.filter((w) => w.type === "rev").map((w) => w.id));
       const notes = [];
-      if (report.outsideM2 > 1e6) notes.push(`${fmt(Math.round(report.outsideM2 / 1e6))} km² de la zona quedan fuera de la capa de estados de referencia (mar, otro país, Guayana Esequiba o límites que no coinciden entre las dos capas): allí solo se cuentan los GPS y las obras con polígono.`);
+      if (report.outsideM2 > 1e6) notes.push(`${fmt(Math.round(report.outsideM2 / 1e6))} km² de la zona quedan fuera de la capa de estados de referencia (mar, otro país, Guayana Esequiba o límites que no coinciden entre las dos capas): allí solo se cuentan los ejemplares con coordenadas y los estudios con un área dibujada.`);
       if (zona.items.some((x) => x.tipo === "anp" && x.envolvente)) notes.push("Incluye un polígono envolvente de la capa de áreas protegidas: puede abarcar terreno fuera del límite legal, que sigue una cota.");
-      for (const b of report.crop?.bordes || []) notes.push(`Altitud de la formación: ${bordeCorto(b)}.`);
       if (report.overlap) notes.push("Algunos territorios elegidos se solapan entre sí: en esa parte la superficie se calcula sin contarla dos veces, de forma aproximada.");
       // Resumen de la selección: se reutiliza el ya calculado para el menú si es la misma (auditoría H16)
       const selKey = sel.items.map(itemKey).join("|");
       const all = (summaryCache.key === selKey && summaryCache.val ? summaryCache.val : await selectionSummary(sel.items)).formaciones;
       const kept = zona.formaciones ? new Set(zona.formaciones) : null;
       const formFuera = kept ? all.filter((f) => !kept.has(f.idx)).map((f) => f.name) : [];
-      // El nombre lleva el recorte de altitud, si lo hay («Venezuela · 2.000–3.000 m»)
-      const altNom = zona.alt ? ` · ${fmt(zona.alt[0] ?? 0)}–${zona.alt[1] == null ? "más" : fmt(zona.alt[1])} m` : "";
-      const area = { type: "custom", id: "custom", name: zoneName(zona.items) + altNom, formFuera, source: "zona", note: notes.join(" "), geom: report.feature, report, zona: { ...zona, items: [...zona.items] }, opts: { disabledWorks: revs, includeNoAlt: S.includeNoAlt || false } };
-      await ctx.selectArea(area);
+      // El nombre lleva el recorte de altitud, si lo hay («Venezuela · 2.000–3.000 m», «Bolívar · desde 1.000 m»)
+      const altNom = zona.alt ? zona.alt[1] == null ? ` · desde ${fmt(zona.alt[0] ?? 0)} m` : ` · ${fmt(zona.alt[0] ?? 0)}–${fmt(zona.alt[1])} m` : "";
+      const area = { type: "custom", id: "custom", name: zoneName(zona.items) + altNom, formFuera, source: "zona", notas: notes, geom: report.feature, report, zona: { ...zona, items: [...zona.items] }, opts: { disabledWorks: new Set(), includeNoAlt: S.includeNoAlt || false } };
+      await ctx.selectArea(area, opts);
     } catch (err) {
       console.error(err);
       panel.innerHTML = `<div class="panel-pad"><div class="alert">No se pudo analizar la zona: ${esc(err.message)}</div><p><button type="button" class="btn-ghost" id="ana-back">Volver a elegir la zona</button></p></div>`;
@@ -214,7 +211,7 @@ export function createAnalyzer(ctx) {
   }
 
   // Clic en un polígono de una capa → «Analizar en detalle»: zona = ese territorio.
-  async function runFromLayerArea(area) {
+  async function runFromLayerArea(area, opts = {}) {
     const C = (await getCeldas()).C;
     let it = null;
     if (area.type === "estado") it = { tipo: "estado", id: area.id, nombre: STATES[area.id] || area.name };
@@ -228,21 +225,22 @@ export function createAnalyzer(ctx) {
     }
     if (!it) return;
     S.zona = { items: [it], alt: null, formaciones: null };
-    run(S.zona);
+    return run(S.zona, opts);
   }
 
   // Zona desde el enlace de la página (#/mapa?zona=estado:LA|anp:62&alt=0-3000&fv=5,10)
   async function runFromQuery(q) {
     catalog = catalog || await territoryCatalog(STATES);
     const items = String(q.zona).split("|").map((k) => catalog.find((c) => `${c.tipo}:${c.id}` === k)).filter(Boolean).map((c) => ({ tipo: c.tipo, id: c.id, nombre: c.tipo === "cuencas" ? `Cuenca ${c.nombre}` : c.nombre }));
-    if (!items.length) return;
+    if (!items.length) return false;   // ningún territorio válido en el enlace
     // alt = «mín-máx» en metros (cada lado puede faltar); fv = índices de formación. Un valor que no
     // tenga esa forma se ignora, en vez de analizar con NaN (auditoría H2, 2026-12-12).
     const mAlt = /^(\d*)-(\d*)$/.exec(String(q.alt || ""));
     const alt = mAlt && (mAlt[1] || mAlt[2]) ? [mAlt[1] === "" ? null : Number(mAlt[1]), mAlt[2] === "" ? null : Number(mAlt[2])] : null;
     const fv = String(q.fv || "").split(",").filter((v) => /^\d+$/.test(v)).map(Number);
     S.zona = { items, alt, formaciones: fv.length ? fv : null };
-    run(S.zona);
+    await run(S.zona, { fromUrl: true });   // respeta las fuentes marcadas que lleva el enlace
+    return true;
   }
   // Parámetros del enlace para una zona sin polígonos dibujados (reproducible y compartible)
   function zoneQuery(area) {
@@ -373,15 +371,13 @@ export function createAnalyzer(ctx) {
   }
 
   function methodHTML() {
-    return `<ol class="method-list">
-      <li><b>La zona.</b> Lo que elijas (estados, municipios, unidades de paisaje, formaciones vegetales, áreas protegidas, cuencas o polígonos propios) se une en una sola zona. Internamente se divide en celdas de estado × unidad de paisaje × banda de ${ALT_BAND_M} m de altitud × formación vegetal, con su superficie exacta.</li>
-      <li><b>Recortes (opcionales).</b> Altitud y formación vegetal reducen la zona a las celdas elegidas. Con un recorte, ningún estado cuenta como cubierto por completo.</li>
-      <li><b>GPS dentro de la zona.</b> Ocurrencias de GBIF y PteridoPortal cuyas coordenadas caen dentro.</li>
-      <li><b>Bibliografía regional.</b> Obras cuya área de estudio se cruza con la zona; obras sin polígono que cubren un estado de la zona con altitud compatible; y revisiones taxonómicas nacionales, desactivadas por defecto.</li>
-      <li><b>Estado completo.</b> Si la zona cubre ≥ ${FULL_COVER_PCT} % de un estado y no hay recorte, se incorporan sus registros estatales: los del ${refName("catalogo")} y los de especímenes de herbario con estado declarado (GBIF, PteridoPortal).</li>
-      <li><b>Potencial.</b> Si la zona cubre solo parte de un estado, se proyectan las especies que el Catálogo registra en ese estado con un rango de altitud compatible. Lo mismo con la bibliografía regional sin localidad en la zona. Solo quedan como potenciales las que no tienen ninguna otra evidencia en la zona. <i>Su presencia no está confirmada: pueden estar o no.</i></li>
-    </ol>
-    <p class="small muted">Altitud: bandas de ${ALT_BAND_M} m del modelo SRTM (${refIn("srtm")}). Formaciones vegetales: ${refName("ecosistemas")}; las superficies por formación son exactas (cruce de capas), no un muestreo.</p>`;
+    return `<ul class="method-list">
+      <li><b>Plantas georreferenciadas.</b> Tienen al menos un ejemplar de herbario (GBIF o PteridoPortal) con coordenadas dentro del polígono.</li>
+      <li><b>Plantas citadas sin coordenadas.</b> Las nombra un estudio hecho en la zona, o una fuente que solo dice el estado (el ${refName("catalogo")}, la etiqueta de un ejemplar, una flora). Lo que solo dice el estado cuenta si la zona incluye el estado entero (al menos el ${FULL_COVER_PCT} %).</li>
+      <li><b>Plantas posibles.</b> Se citan para un estado del que la zona es solo una parte, y viven a una altitud que aquí existe. Pueden estar o no; por eso van aparte.</li>
+      <li><b>Obras que cubren varios estados.</b> Si una obra no dice en cuál está cada planta, la planta solo cuenta cuando otra fuente la registra en el estado.</li>
+      <li><b>La zona.</b> Se puede recortar por altitud (franjas de ${ALT_BAND_M} m, ${refCite("srtm")}) y por formación vegetal (${refCite("ecosistemas")}). Con un recorte, ningún estado cuenta como completo.</li>
+    </ul>`;
   }
 
   // ---------------------------------------------------------------- widgets
@@ -391,33 +387,37 @@ export function createAnalyzer(ctx) {
     const altTxt = `${altitudExtremos(rep.altitud).lo}–${altitudExtremos(rep.altitud).hi} m`;
     const ecoCat = new Map((S.ecoFlora?.ecosistemas || []).map((e) => [e.name, e]));
     for (const [alias, canon] of Object.entries(S.ecoFlora?.meta.alias || {})) if (ecoCat.has(canon)) ecoCat.set(alias, ecoCat.get(canon));
-    let html = zoneWidget();
-    html += widget("Informe territorial", `
+    let html = fold("territorio", "Superficie y territorio", `
       <div class="kpi-row">
         <div><b>${fmt(Math.round(km2 * 100) / 100)}</b><span>km² (${fmt(Math.round(ha))} ha)</span></div>
         <div><b>${rep.perimKm == null ? "—" : fmt(Math.round(rep.perimKm))}</b><span>${rep.perimKm == null ? "perímetro (no aplica a zonas combinadas)" : "km de perímetro"}</span></div>
         <div><b>${altTxt}</b><span>rango de altitud</span></div>
-        <div><b>${fmt(rep.gpsLocalities)}</b><span>localidades GPS</span></div>
+        <div><b>${fmt(rep.gpsLocalities)}</b><span>lugares con coordenadas</span></div>
       </div>
       <h4>Estados</h4>
       ${rep.states.length ? `<ul class="ana-list">${rep.states.map((s) => `<li><span>${esc(STATES[s.s] || s.s)}</span><span>${fmt(Math.round(s.pct * 10) / 10)} % de la zona${rep.fullStates.includes(s.s) ? ` · <b class="tag-full">estado cubierto (${fmt(Math.round(s.cov))} %)</b>` : ` · cubre ${fmt(Math.round(s.cov * 10) / 10)} % del estado`}</span></li>`).join("")}</ul>` : `<p class="muted">La zona no se cruza con ningún estado de la capa de referencia.</p>`}
       ${rep.ups.length ? `<h4>Unidades de paisaje</h4><ul class="ana-list">${rep.ups.slice(0, 12).map((u) => `<li><span>${esc(u.name)}${u.region ? ` <small class="muted">(${esc(u.region)})</small>` : ""}</span><span>${fmt(Math.round(u.pct * 10) / 10)} %</span></li>`).join("")}</ul>` : ""}
       ${rep.ecos.list.length ? `<h4>Formaciones vegetales</h4><ul class="ana-list">${rep.ecos.list.map((e) => { const c = ecoCat.get(e.name); return `<li><span>${c ? `<span class="sw" style="background:${CONS[c.cat]?.color}"></span>` : `<span class="sw" style="background:#cfcfc6"></span>`}${esc(e.name)}${c ? ` <small class="muted" title="${esc(consLabel(c.cat))} (${esc(refIn("ecoFichas"))}, ${/[–,]/.test(c.catPagina) ? "pp." : "p."} ${esc(c.catPagina)})">${esc(c.cat)}</small>` : ""}</span><span>${fmt(Math.round(e.areaM2 / 1e6))} km² · ${fmt(Math.round(e.pct * 10) / 10)} %</span></li>`; }).join("")}</ul>` : ""}
-    `, { info: "Superficies geodésicas exactas, calculadas por celdas (estado × unidad de paisaje × banda de 200 m × formación vegetal). En polígonos dibujados o subidos, el cruce con las celdas usa su geometría simplificada (~300 m)." });
+      <p class="small muted">En un polígono dibujado o subido, el cruce con los mapas es aproximado (unos 300 m).</p>
+    `);
 
     const works = rep.works;
     const dis = S.area.opts.disabledWorks;
-    const tag = { rega: ["Área de estudio en la zona", "tag-rega"], regt: ["Sin localidad: por estado", "tag-regt"], rev: ["Revisión taxonómica (opcional)", "tag-rev"] };
-    const nSpp = (w) => w.type === "rega" && !w.potIds.length ? `${fmt(w.ids.length)} spp.`
-      : w.type === "rega" ? `${fmt(w.ids.length)} spp. en el área · ${fmt(w.potIds.length)} spp. potenciales`
-      : [w.ids.length ? `${fmt(w.ids.length)} spp. en estado completo (presencia)` : "", w.potIds.length ? `${fmt(w.potIds.length)} spp. potenciales (estado cubierto en parte)` : ""].filter(Boolean).join(" · ");
-    html += widget(`Bibliografía regional aplicable (${works.length - [...dis].filter((d) => works.some((w) => w.id === d)).length} de ${works.length} activas)`, works.length ? `
-      <div class="ana-bib-tools"><button type="button" class="link" data-bib="all">Activar todas</button> · <button type="button" class="link" data-bib="none">Desactivar todas</button></div>
+    const tag = { rega: ["Estudio hecho en la zona", "tag-rega"], regt: ["Cita el estado", "tag-regt"], rev: ["Revisión de un grupo", "tag-rev"] };
+    const plantas = (n, adj = "") => `${fmt(n)} ${n === 1 ? "planta" : "plantas"}${adj ? ` ${adj}${n === 1 ? "" : "s"}` : ""}`;
+    const nSpp = (w) => [w.ids.length ? plantas(w.ids.length) : "", w.potIds.length ? plantas(w.potIds.length, "posible") : ""].filter(Boolean).join(" · ");
+    // Aporte propio de estas obras: plantas que el Nuevo Catálogo no registra en el estado
+    const solo = rep.soloBiblio, propias = solo ? [...new Set([...solo.area, ...solo.pot])].filter((id) => S.filteredIds.has(id)).length : 0;
+    const activas = works.filter((w) => !dis.has(w.id)).length;
+    html += fold("obras", "Estudios usados", works.length ? `
+      <p class="small">Desmarca un estudio para quitarlo de las cuentas.${propias ? ` ${plantas(propias)} de estos estudios no ${propias === 1 ? "figura" : "figuran"} en el Nuevo Catálogo para ${rep.states.length > 1 ? "estos estados" : "este estado"}.` : ""}</p>
+      <div class="ana-bib-tools"><button type="button" class="link" data-bib="all">Marcar todos</button> · <button type="button" class="link" data-bib="none">Desmarcar todos</button></div>
       <ul class="ana-bib">${works.map((w) => `<li class="${dis.has(w.id) ? "off" : ""}"><label>
         <input type="checkbox" data-work="${esc(w.id)}" ${dis.has(w.id) ? "" : "checked"}/>
-        <div><p><span class="tag ${tag[w.type][1]}">${tag[w.type][0]}</span> <strong>${esc(w.meta.cita_corta)}</strong> · ${nSpp(w)}${w.fullyCovered ? ' · <b class="tag-full">área de estudio totalmente incluida</b>' : ""}</p>
-        <p class="small">${esc(w.meta.cita_completa)}</p><p class="small muted">${esc(w.reason)}</p></div></label></li>`).join("")}</ul>` : `<p class="muted">Ninguna obra regional indexada se aplica a esta zona.</p>`);
-    html += widget("Metodología", methodHTML());
+        <div><p><span class="tag ${tag[w.type][1]}">${tag[w.type][0]}</span> <strong>${esc(w.meta.cita_corta)}</strong> · ${nSpp(w)}</p>
+        <p class="small">${esc(w.meta.cita_completa)}</p><details class="small"><summary>Cómo se usa aquí</summary>${esc(w.reason)}</details></div></label></li>`).join("")}</ul>` : `<p class="muted">Ningún estudio de los que reúne el portal trata esta zona.</p>`, { sub: works.length ? `${fmt(activas)} de ${fmt(works.length)}` : "" });
+    html += fold("metodo", "Cómo se hicieron las cuentas", methodHTML() + detalleCuentas());
+    html += fold("referencias", "Referencias", referenciasHTML());
     return html;
   }
 
@@ -462,14 +462,15 @@ export function createAnalyzer(ctx) {
     }
     return `Se dejan fuera ${km2} km² que el mapa marca como ${nombre} ${tramos}: son menos del ${BORDE_FORMACION_PCT} % de la formación y probablemente errores del mapa. Si quieres incluirlos, cambia la altitud en «Afinar».`;
   }
-  function zoneWidget() {
-    const z = S.area.zona, rep = S.area.report;
-    if (!z) return "";
-    const ct = cropText(rep);
-    return widget("Zona analizada", `
-      <div class="ter-chips">${z.items.map((it) => `<span class="ter-chip">${TIPO_ICON[it.tipo]} ${esc(it.nombre)}</span>`).join("")}</div>
-      ${ct ? `<p class="small"><b>Recorte:</b> ${esc(ct)} · se analizan ${fmt(Math.round(rep.areaM2 / 1e6))} de ${fmt(Math.round(rep.crop.fullAreaM2 / 1e6))} km².</p>` : ""}
-      <p><button type="button" class="btn-ghost" id="ana-edit">${ICONS.polygon} Modificar la zona o los recortes</button></p>`);
+  /** Aviso, arriba del panel, de que solo se analiza una parte de la zona elegida. */
+  function recorteHTML() {
+    const rep = S.area.report, ct = rep && cropText(rep);
+    return ct ? `<p class="nota-recorte"><b>Solo se analiza una parte:</b> ${esc(ct)}. Son ${fmt(Math.round(rep.areaM2 / 1e6))} de ${fmt(Math.round(rep.crop.fullAreaM2 / 1e6))} km².</p>` : "";
+  }
+  /** Tipo de territorio, para la cabecera: «Estado», «Área protegida»… */
+  function tipoZona(area) {
+    const z = area.zona;
+    return z && z.items.length === 1 && z.items[0].tipo !== "poligono" ? TERRITORY_TYPES[z.items[0].tipo].label : "Zona analizada";
   }
 
   function bindReport(panel) {
@@ -490,138 +491,30 @@ export function createAnalyzer(ctx) {
     $("#ana-detail", panel)?.addEventListener("click", () => runFromLayerArea(S.area));
   }
 
-  // Indicadores y lectura del informe, en lenguaje llano y citando cada fuente.
-  // Todo se cuenta sobre S.evMap restringido a las especies filtradas: las cifras
-  // coinciden con las barras de evidencia, los filtros del listado y el CSV.
-  function kpiNarrative() {
-    const rep = S.area.report;
-    const recs = [...S.evMap].filter(([id, r]) => r.keys.size && S.filteredIds.has(id));
-    const withKeys = (ks) => recs.filter(([, r]) => ks.some((k) => r.keys.has(k)));
-    const nKey = (k) => recs.reduce((a, [, r]) => a + (r.keys.has(k) ? 1 : 0), 0);
-    const cls = new Map(recs.map(([id, r]) => [id, presenceClass(r)]));
-    const inCls = (l, cs) => l.filter(([id]) => cs.includes(cls.get(id)));
-    const sp = (id) => DB.byId.get(id);
-    const nEnd = (l) => l.filter(([id]) => sp(id).bio === 0).length;
-    const nThr = (l) => l.filter(([id]) => sp(id).lrThreat || sp(id).iuThreat).length;
-    const works = rep.works.filter((w) => !S.area.opts.disabledWorks.has(w.id));
-    const wLocal = works.filter((w) => w.type === "rega"), wTerr = works.filter((w) => w.type !== "rega");
-    const cite = (w) => esc(w.meta.cita_corta);
-    const stName = (s) => esc(STATES[s] || s);
-    const full = rep.fullStates.map(stName);
-    const altTxt = `entre ${altitudExtremos(rep.altitud).lo} y ${altitudExtremos(rep.altitud).hi} m`;
-    const stL = rep.states.map((s) => `${stName(s.s)} (${fmt(Math.round(s.pct))} %)`);
-    const statesTxt = stL.length > 1 ? `${stL.slice(0, -1).join(", ")} y ${stL[stL.length - 1]}` : stL[0] || "";
-    const sup = (m2) => m2 >= 1e6 ? `${fmt(Math.round(m2 / 1e6))} km²` : `${fmt(Math.round(m2 / 1e4))} ha`;
-    const soloBordes = rep.crop && rep.crop.lo == null && rep.crop.hi == null && !rep.crop.formaciones && rep.crop.bordes;
-    const gps = withKeys(COUNTED_KEYS), bibLocal = withKeys(["rega"]), bibTerr = withKeys(["regt", "rev"]), bibPot = withKeys(["regp", "revp"]);
-    const pj = rep.proj || { states: [], byState: {}, ids: new Set() };
-    const projF = [...pj.ids].filter((id) => S.filteredIds.has(id));
-    const projBy = (c) => projF.filter((id) => S.evMap.get(id) && presenceClass(S.evMap.get(id)) === c).length;
-    const nPot = nKey("pot");
-
-    // Subtítulos específicos de algunas tarjetas (el resto: desglose por clave)
-    const extra = {
-      gps: `${fmt(rep.gpsLocalities)} localidades con coordenadas`,
-      catalogo: full.length ? `el área cubre todo ${full.join(", ")}` : rep.crop ? "no aplica: la zona tiene un recorte de altitud o de formación vegetal" : "el área no cubre ningún estado completo",
-      potencial: pj.states.length ? `de ${fmt(projF.length)} que el Catálogo registra en el estado a esta altitud` : "no aplica",
-    };
-    const card = (c, v, l, sub) => `<div class="kpi-card" style="--c:${c}"><b>${fmt(v)}</b><span>${l}</span>${sub ? `<small>${sub}</small>` : ""}</div>`;
-    const summary = AREA_SUMMARY.map((c) => {
-      const l = withKeys(c.keys);
-      if (!l.length && !["gps", "potencial"].includes(c.id)) return "";   // tarjeta sin datos: no se muestra
-      const parts = c.keys.length > 1 ? c.keys.map((k) => [k, nKey(k)]).filter(([, n]) => n).map(([k, n]) => `${esc(evidenceDef(k).short)}: ${fmt(n)}`) : [];
-      return card(c.color, l.length, esc(c.label), [extra[c.id], parts.join(" · ")].filter(Boolean).join(" · "));
-    }).join("");
-    const dirL = inCls(recs, ["area"]), weakL = inCls(recs, ["dudoso", "potencial"]), cultL = inCls(recs, ["cultivada"]);
-    const split = (f) => [`${fmt(f(dirL))} con presencia confirmada en el área`, `${fmt(f(weakL))} potenciales o dudosas (sin confirmar)`,
-      f(cultL) ? `${fmt(f(cultL))} solo cultivadas` : ""].filter(Boolean).join(" · ");
-    const cards = `<div class="kpi-cards">${summary}
-      ${card("#c8553d", nEnd(recs), "Especies endémicas de Venezuela", split(nEnd))}
-      ${card("#d81e05", nThr(recs), `Especies amenazadas (${refName("libroRojo")}, o Lista Roja de la UICN)`, split(nThr))}
-    </div>
-    <p class="small muted">Todas las cifras son números de especies de plantas vasculares (helechos, gimnospermas y plantas con flor). Una misma especie puede aparecer en varias tarjetas; dentro de cada tarjeta se cuenta una sola vez.</p>`;
-
-    // Lectura: un solo relato. Primero el resumen (presencia confirmada + potencial, con endémicas y
-    // amenazadas de cada grupo); después el detalle de cada grupo y de la zona. Cifras sobre todas
-    // las especies con evidencia (tras los filtros taxonómicos), igual que las barras de evidencia.
-    const parts = [];
-    const lre = withKeys(["lre"]);
-    const pl = (n, uno, varios) => `${fmt(n)} ${n === 1 ? uno : varios}`;
-    const grupo = (l) => `${pl(nEnd(l), "endémica", "endémicas")} de Venezuela y ${pl(nThr(l), "amenazada", "amenazadas")} (Libro Rojo o UICN)`;
-    const entreEllas = (l) => (nEnd(l) || nThr(l) ? ` Entre ellas, ${grupo(l)}.` : "");
-    // Cita dentro de un paréntesis: «Briceño & Morillo 2002», sin paréntesis anidados
-    const citeIn = (w) => esc(w.meta.cita_corta.replace(/ \(([^()]*(?:\[[^\]]*\])?)\)$/, " $1"));
-    const enumera = (arr) => (arr.length < 2 ? arr.join("") : `${arr.slice(0, -1).join(", ")} y ${arr[arr.length - 1]}`);
-    // Estados de la zona: uno solo se nombra si no es la propia zona («Trujillo (8.339 km²)»); varios, con su parte
-    const estadosPct = rep.states.length > 1 ? `; ${rep.states.map((x) => `${stName(x.s)} ${x.pct >= 0.5 ? `${fmt(Math.round(x.pct))} %` : "menos del 1 %"}`).join(", ")}`
-      : rep.states.length === 1 && stName(rep.states[0].s) !== esc(S.area.name) ? `, en ${stName(rep.states[0].s)}` : "";
-    const potL = inCls(recs, ["potencial"]), dudL = inCls(recs, ["dudoso"]);
-    const nConf = dirL.length, nPotT = potL.length, nDud = dudL.length, nCult = cultL.length;
-    const potBibAll = withKeys(["regp", "revp"]);
-    const potAmbas = recs.filter(([, r]) => r.keys.has("pot") && (r.keys.has("regp") || r.keys.has("revp"))).length;
-    const wPot = wTerr.filter((w) => w.potIds.length);
-    const especies = (n) => `${fmt(n)} ${n === 1 ? "especie" : "especies"}`;
-    const solo = rep.soloBiblio;
-    const nSoloArea = solo ? [...solo.area].filter((id) => S.filteredIds.has(id)).length : 0;
-    const nSoloPot = solo ? [...solo.pot].filter((id) => S.filteredIds.has(id)).length : 0;
-    const fuentesPot = [nPot ? `el ${esc(CITAS.catalogoCorta)}` : "", potBibAll.length ? `la bibliografía regional sin localidad en el área (${wPot.map(citeIn).join("; ") || "revisiones taxonómicas"})` : ""].filter(Boolean);
-
-    // 1. Resumen
-    const lis = [];
-    lis.push(`<li><strong>${especies(nConf)} con presencia confirmada</strong>.${entreEllas(dirL)}</li>`);
-    if (nPotT) lis.push(`<li><strong>${especies(nPotT)} potenciales</strong> (presencia no confirmada), citadas por ${fuentesPot.join(" y ")}.${entreEllas(potL)}</li>`);
-    if (nDud) lis.push(`<li><strong>${especies(nDud)}</strong> solo con un registro dudoso («?») o sin fuente desagregada, que no cuentan como presencia.${entreEllas(dudL)}</li>`);
-    if (nCult) lis.push(`<li><strong>${especies(nCult)}</strong> solo con registros de planta cultivada, que documentan el cultivo y no la presencia silvestre.${entreEllas(cultL)}</li>`);
-    parts.push(`<p><strong>En resumen.</strong> En ${esc(S.area.name)} (${sup(rep.areaM2)}${estadosPct}) hay <strong>${especies(recs.length)}</strong> de plantas vasculares${ctx.filterSentence()} con alguna fuente:</p><ul class="narr-list">${lis.join("")}</ul>`);
-
-    // 2. Presencia confirmada, fuente por fuente
-    const conf = [];
-    conf.push(gps.length
-      ? `${especies(gps.length)} tienen al menos un ejemplar de herbario u observación con coordenadas dentro del área (${esc(CITAS.gps)}), en ${fmt(rep.gpsLocalities)} localidades.`
-      : "No hay ejemplares con coordenadas dentro del área en GBIF ni en PteridoPortal.");
-    if (lre.length) conf.push(`Al describir ${S.area.zona?.items.length > 1 ? "estas formaciones" : "esta formación"}, el ${esc(refName("libroRojoEco"))} nombra ${especies(lre.length)} (${esc(refIn("ecosistemas"))}; ${esc(refIn("ecoFichas"))}).`);
-    if (wLocal.length) conf.push(`${especies(bibLocal.length)} aparecen en ${wLocal.length === 1 ? "el inventario" : "los inventarios"} ${enumera(wLocal.map(cite))}, cuya zona de estudio se cruza con el área.`);
-    const munE = withKeys(["mune"]), munB = withKeys(["munb"]);
-    if (munE.length) conf.push(`En ${especies(munE.length)}, la etiqueta de un ejemplar nombra el municipio aunque su coordenada no baste para situarlo.`);
-    if (munB.length) conf.push(`La bibliografía sitúa ${especies(munB.length)} en el municipio.`);
-    if (full.length) {
-      const nCat = nKey("cat"), nHerb = withKeys(["hg", "hp"]).length, nQ = nKey("catQ"), nRes = nKey("res");
-      conf.push(`Como el área cubre todo ${full.join(", ")}, cuentan sus registros estatales: ${fmt(nCat)} especies según el ${esc(CITAS.catalogoCorta)} y ${fmt(nHerb)} con ejemplares de herbario en ese estado (GBIF, PteridoPortal)${bibTerr.length ? `; ${fmt(bibTerr.length)} citadas para ese estado en la bibliografía regional sin localidad (${wTerr.map(citeIn).join("; ")})` : ""}${nQ ? `; además, ${fmt(nQ)} con registro dudoso («?») en el Catálogo, que no cuenta como presencia` : ""}${nRes ? `; y ${fmt(nRes)} con el estado en la distribución consolidada sin fuente desagregada (auditoría)` : ""}.`);
+  /** Detalle propio de esta zona: de dónde salen las plantas posibles y qué partes del mapa se dejaron fuera. */
+  function detalleCuentas() {
+    const rep = S.area.report, pj = rep.proj || { states: [], byState: {}, ids: new Set() };
+    const P = [];
+    if (pj.states.length && pj.ids.size) {
+      const n = [...pj.ids].filter((id) => S.filteredIds.has(id)).length;
+      const pot = [...S.evMap].filter(([id, r]) => r.keys.has("pot") && S.filteredIds.has(id)).length;
+      const byS = pj.states.map((st) => `${esc(STATES[st] || st)}, ${fmt([...pj.byState[st]].filter((id) => S.filteredIds.has(id)).length)}`).join("; ");
+      P.push(`El Nuevo Catálogo da ${fmt(n)} plantas para ${pj.states.length > 1 ? "los estados de la zona" : "el estado"} que viven a esta altitud (${byS}). De ellas, ${fmt(pot)} quedan como posibles; las demás ya tienen aquí otra fuente.${pj.includeNoAlt ? " Se incluyen las plantas sin dato de altitud." : " No se cuentan las que no tienen dato de altitud."}`);
     }
-    if (nSoloArea) conf.push(`${especies(nSoloArea)} de la bibliografía regional están citadas en un estado del área donde el Nuevo Catálogo no las registra: es el aporte propio de esas obras.`);
-    parts.push(`<p><strong>Presencia confirmada (${especies(nConf)}).</strong> ${conf.join(" ")}</p>`);
+    P.push(...(S.area.notas || []).map(esc));
+    for (const b of rep.crop?.bordes || []) P.push(esc(bordeExplica(b, rep.crop.bordes.length === 1 ? rep : null)));
+    if (S.area.zona && !S.area.zona.items.some((x) => x.tipo === "poligono")) P.push("El enlace de la página guarda este análisis: cópialo para volver a él o compartirlo.");
+    return P.length ? `<h4>En esta zona</h4>${P.map((t) => `<p class="small">${t}</p>`).join("")}` : "";
+  }
 
-    // 3. Presencia potencial, fuente por fuente
-    if (nPotT) {
-      const pot = [];
-      pot.push(`El área cubre solo una parte de ${pj.states.length ? enumera(pj.states.map(stName)) : "los estados de la bibliografía"}${rep.crop ? " (o tiene un recorte de altitud o de formación)" : ""}: no todo lo citado para ${pj.states.length > 1 ? "esos estados" : "ese estado"} tiene por qué estar aquí.`);
-      if (pj.states.length) {
-        const byS = pj.states.map((st) => `${stName(st)}: ${fmt([...pj.byState[st]].filter((id) => S.filteredIds.has(id)).length)}`).join("; ");
-        pot.push(`Según el ${esc(CITAS.catalogoCorta)}, ${especies(projF.length)} están registradas en ${pj.states.length > 1 ? "esos estados" : "ese estado"} con un rango de altitud que incluye la del área (${byS}); de ellas, ${fmt(projBy("area"))} ya tienen presencia confirmada dentro del área y las otras <strong>${fmt(nPot)}</strong> quedan como potenciales.${pj.includeNoAlt ? " Se incluyen especies sin altitud en el Catálogo." : " No se cuentan las especies sin altitud en el Catálogo."}`);
-      }
-      if (wPot.length || bibPot.length) pot.push(`${wTerr.length === 1 ? "La obra" : "Las obras"} ${enumera(wTerr.map(cite))} ${wTerr.length === 1 ? "da" : "dan"} el estado de cada especie, no la localidad, y se ${wTerr.length === 1 ? "trata" : "tratan"} como el Catálogo: <strong>${fmt(bibPot.length)}</strong> especies citadas en estados que el área cubre solo en parte, con altitud compatible y sin otra evidencia, quedan como potenciales${potAmbas ? ` (${fmt(potAmbas)} de ellas también lo son según el Catálogo)` : ""}.`);
-      if (nSoloPot) pot.push(`${especies(nSoloPot)} potenciales de la bibliografía regional están citadas en un estado del área donde el Nuevo Catálogo no las registra: es el aporte propio de esas obras.`);
-      parts.push(`<p><strong>Presencia potencial, no confirmada (${especies(nPotT)}).</strong> ${pot.join(" ")}</p>`);
-    }
-
-    // 4. Recorte de la zona (altitud, formación o bordes del mapa de formaciones)
-    if (rep.crop) {
-      const altLit = soloBordes && rep.crop.bordes.every((b) => b.modo === "bibliografia");
-      parts.push(`<p><strong>Zona analizada.</strong> ${soloBordes
-        ? `${altLit ? "" : `El terreno está ${altTxt} de altitud (${esc(CITAS.dem)}).`}${rep.crop.bordes.map((b) => ` ${esc(bordeExplica(b, rep.crop.bordes.length === 1 ? rep : null))}`).join("")}`
-        : `Se analiza solo una parte de la zona elegida: ${esc(cropText(rep))} (${sup(rep.crop.fullAreaM2)} sin recortar), ${altTxt} de altitud (${esc(CITAS.dem)}).`}</p>`);
-    }
-
-    parts.push(`<p class="disclaimer"><strong>Cómo leerlo.</strong> <b>Presencia confirmada</b>: un registro sitúa la especie dentro del área (una coordenada, un inventario de la zona o la cita para un estado que el área cubre entero). <b>Potencial</b>: una obra la cita en un estado que el área cubre en parte, con altitud compatible; puede estar o no, y sirve para verificar en campo. Una especie confirmada nunca cuenta como potencial.</p>`);
-    // Referencias citadas en esta lectura (fuentes principales + obras activas)
-    const refKeys = ["catalogo", "gbif", "pterido", "provitaEstados", "srtm", "libroRojo", "iucn"];
-    const refList = [...refKeys.map((k) => refFull(k, DB.meta)), ...works.map((w) => w.meta.cita_completa)]
-      .sort((a, b) => a.localeCompare(b, "es"));
-    parts.push(`<h4 class="ref-h">Referencias</h4><ul class="ref-list">${refList.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>`);
-    return widget("Lectura e interpretación", `<div class="narrative">${parts.join("")}</div>`) + widget("Indicadores del área", cards);
+  // Referencias de las fuentes principales y de los estudios marcados
+  function referenciasHTML() {
+    const works = S.area.report.works.filter((w) => !S.area.opts.disabledWorks.has(w.id));
+    const refList = [...["catalogo", "gbif", "pterido", "provitaEstados", "srtm", "ecosistemas", "ecoFichas", "libroRojo", "arbolesEndemicos", "iucn"].map((k) => refFull(k, DB.meta)), ...works.map((w) => w.meta.cita_completa)];
+    return `<ul class="ref-list">${[...new Set(refList)].sort((a, b) => a.localeCompare(b, "es")).map((r) => `<li>${esc(r)}</li>`).join("")}</ul>`;
   }
 
   // Zona dada desde fuera (p. ej. el menú Relieve: estados o todo el país + rango de altitud)
   function runZona(zona) { S.zona = { items: zona.items, alt: zona.alt || null, formaciones: zona.formaciones || null }; return run(S.zona); }
-  return { kpiNarrative, ensureLayers, showSelection, onDrawClick, onDrawDblClick, onZoneClick, menuHTML, bindMenu, reportWidgets, bindReport, runFromLayerArea, runFromQuery, runZona, zoneQuery, isDrawing: () => draw.active };
+  return { recorteHTML, tipoZona, ensureLayers, showSelection, onDrawClick, onDrawDblClick, onZoneClick, menuHTML, bindMenu, reportWidgets, bindReport, runFromLayerArea, runFromQuery, runZona, zoneQuery, isDrawing: () => draw.active };
 }

@@ -2,14 +2,14 @@
 // Vista Mapa (inspirada en Global Forest Watch):
 //   carril de grupos | menú de capas/filtros | mapa | leyenda | panel de análisis
 // =============================================================================
-import { LAYERS, LAYER_GROUPS, ESFUERZO_VISTAS, BASEMAPS, DEFAULT_BASEMAP, STATES, CONS, CONS_ORDER, BIO_COLORS, EVIDENCE, EVIDENCE_BY_KEY, PAGE_SIZE, WORK_KEYS, DEFAULT_EV_KEYS, CHOR_DEFAULT_KEYS, COUNTED_KEYS, cuentaComoPresencia, REGIONES_PAISAJE, RESPALDO_NIVELES, INVASORAS, iucnDownloadDate, consLabel, consInk, csvCons, refName, refCite, refParen, refIn, citaEnTexto, REFS } from "../config.js";
+import { LAYERS, LAYER_GROUPS, ESFUERZO_VISTAS, BASEMAPS, DEFAULT_BASEMAP, STATES, CONS, CONS_ORDER, BIO_COLORS, EVIDENCE, EVIDENCE_BY_KEY, PAGE_SIZE, WORK_KEYS, EVIDENCE_GROUPS, NOMBRE_LLANO, DEFAULT_EV_KEYS, CHOR_DEFAULT_KEYS, COUNTED_KEYS, cuentaComoPresencia, REGIONES_PAISAJE, RESPALDO_NIVELES, INVASORAS, iucnDownloadDate, consLabel, consInk, csvCons, refName, citaEnTexto, REFS } from "../config.js";
 import { DB, loadJSON, getEvidence, getGpsPoints, getCultivadas, getEcoFlora, getObras, getRespaldo, getInvasoras, nivelesRespaldo, nivelLabel, respSinContar, estatusOpciones, estatusLabel, leerFiltros, applyFilters, facetPools, FILTER_DEFAULTS, filtersActive, norm, multi, toggleValue, matchOne, taxonHref } from "../store.js";
 import { resolveArea, countEvidence, evidenceDef, matchEvidence, orderedKeys, presenceClass } from "../evidence.js";
 import { setQuery } from "../nav.js";
-import { $, $$, esc, fmt, pct, h, sciName, sciAuth, consBadge, evBadge, barList, stackBar, widget, pager, downloadCSV, slug, toast, ICONS, loadVendor, mqPhone, mapTouchOptions, MAP_LOCALE, respaldoAyuda, notaSinContar, estatusAyuda } from "../ui.js";
+import { $, $$, esc, fmt, pct, h, sciName, sciAuth, consBadge, evBadge, barList, stackBar, widget, fold, pager, downloadCSV, slug, toast, ICONS, loadVendor, mqPhone, mapTouchOptions, MAP_LOCALE, respaldoAyuda, notaSinContar, estatusAyuda } from "../ui.js";
 import { createAnalyzer } from "./mapa_analisis.js";
-import { perfilTerritorio } from "../analisis.js";
-import { perfilHTML } from "../perfil.js";
+import { obraDocumentaEstado } from "../analisis.js";
+import { perfilHTML, perfilBreve } from "../perfil.js";
 import { createRelief } from "./mapa_relieve.js";
 import { createEsfuerzo } from "./mapa_esfuerzo.js";
 
@@ -58,9 +58,15 @@ const S = {
   token: 0,
   includeNoAlt: false,
   drawing: false,
+  folds: new Map(),        // secciones plegadas del panel que el lector abrió o cerró
   chartScope: "all",       // alcance de los gráficos en áreas analizadas
   altLo: "", altHi: "", altKeepNo: true, ecoSel: new Set(),   // filtros del listado
 };
+
+// Al imprimir, el panel sale completo: se abren las secciones plegadas y después se cierran
+let abiertosAlImprimir = [];
+window.addEventListener("beforeprint", () => { abiertosAlImprimir = $$("#data-panel details:not([open])"); abiertosAlImprimir.forEach((d) => { d.open = true; }); });
+window.addEventListener("afterprint", () => { abiertosAlImprimir.forEach((d) => { d.open = false; }); abiertosAlImprimir = []; });
 
 // ---------------------------------------------------------------------------
 export async function render(root, { query }) {
@@ -125,8 +131,8 @@ export async function render(root, { query }) {
   for (const id of S.active) await enableLayer(id, false);
   await REL.restore();
   $("#map-loading").hidden = true;
-  await selectArea(S.area, { fly: S.area.type !== "pais", fromUrl: true });
-  if (S.zonaQ) await AN.runFromQuery(S.zonaQ);
+  // La zona del enlace se abre directamente: pasar antes por el país borraba las fuentes marcadas del enlace
+  if (!S.zonaQ || !(await AN.runFromQuery(S.zonaQ))) await selectArea(S.area, { fly: S.area.type !== "pais", fromUrl: true });
   renderLegend();
 }
 
@@ -198,7 +204,8 @@ function writeQuery() {
     metrica: S.metric === "total" ? "" : S.metric,
     esf: S.active.has("esfuerzo") && S.esfVista !== ESFUERZO_VISTAS[0].id ? S.esfVista : "",
     area: S.area.type === "pais" || S.area.type === "custom" ? "" : `${S.area.type}:${S.area.id}`,
-    ev: S.evSel == null ? "" : S.evSel.size ? [...S.evSel].join(",") : "ninguna",
+    // Con las fuentes por defecto el enlace no las lleva: queda corto y vale aunque se añada una fuente
+    ev: S.evSel == null || (S.evMap && S.evMode !== "only" && esSeleccionDefecto()) ? "" : S.evSel.size ? [...S.evSel].join(",") : "ninguna",
     modo: S.evMode === "any" ? "" : S.evMode,
     coro: S.chorKeys ? [...S.chorKeys].join(",") : "",
     tab: S.tab === "resumen" ? "" : S.tab,
@@ -483,7 +490,12 @@ function stateValues() {
     for (const [sp, r] of m) {
       if (!S.filteredIds.has(sp)) continue;
       let ok = false;
-      for (const k of r.keys) if (keys.has(k)) { ok = true; break; }
+      for (const k of r.keys) {
+        if (!keys.has(k)) continue;
+        // Una obra que cubre varios estados sin decir en cuál está cada especie no basta por sí sola (misma regla que el panel)
+        if (k === "reg" && !r.obrasBy.reg.some((o) => obraDocumentaEstado(o, S.obras.get(o), S.evidence, st))) continue;
+        ok = true; break;
+      }
       if (!ok) continue;
       const s = DB.byId.get(sp);
       if (S.metric === "endemic" && s.bio !== 0) continue;
@@ -615,7 +627,8 @@ async function selectArea(area, { fly = true, fromUrl = false, keepSel = false }
   // informe completo, como «Analizar en detalle»: GPS, Catálogo por estado y altitud, herbario,
   // bibliografía regional y Libro Rojo, con los mismos criterios en toda consulta (petición del
   // autor, 2026-12-03). El panel rápido solo con GPS ya no se usa para estos polígonos.
-  if (["ecosistemas", "paisajes", "anp", "cuencas", "municipios"].includes(area.type)) { await AN.runFromLayerArea(area); return; }
+  // Un estado, también (decisión del autor, 2026-12-20): antes daba otra cifra al seleccionarlo que al analizarlo.
+  if (["estado", "ecosistemas", "paisajes", "anp", "cuencas", "municipios"].includes(area.type)) { await AN.runFromLayerArea(area, { fromUrl }); return; }
   // Cuadro de la capa «Esfuerzo de muestreo»: su propia ficha (cuánto se ha estudiado), no una lista de especies
   if (area.type === "esfuerzo") {
     S.area = area; S.evMap = null; S.perfil = null;
@@ -634,7 +647,7 @@ async function selectArea(area, { fly = true, fromUrl = false, keepSel = false }
   // visible mientras tanto, para que renderPanel conserve la posición y no salte arriba.
   if (!keepSel) $("#data-panel").innerHTML = `<div class="panel-loading"><div class="spinner"></div></div>`;
   S.evMap = await resolveArea(area);
-  S.perfil = await perfilDeArea(area).catch((err) => { console.warn("perfil del área:", err); return null; });
+  S.perfil = area.type === "custom" ? area.report?.perfil || null : null;   // paisaje y vegetación (perfil.js), tras los recortes
   if (tok !== S.token) return;
   // Fuentes activas: por defecto, config.js → DEFAULT_EV_KEYS (a escala nacional,
   // las fuentes nacionales srcN). Se quitan las que no tienen registros en esta área.
@@ -644,7 +657,7 @@ async function selectArea(area, { fly = true, fromUrl = false, keepSel = false }
   highlight(area);
   AN.showSelection(area);
   if (fly && area.type === "custom") { const b = area.report.bbox; S.map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: 50, maxZoom: 12, duration: 700 }); }
-  else if (fly && area.geom) S.map.fitBounds(bboxOf(area.geom), { padding: { top: 40, bottom: 40, left: 40, right: 40 }, maxZoom: area.type === "estado" ? 7.2 : 9, duration: 700 });
+  else if (fly && area.geom) S.map.fitBounds(bboxOf(area.geom), { padding: { top: 40, bottom: 40, left: 40, right: 40 }, maxZoom: 9, duration: 700 });
   if (area.type === "pais" && fly) S.map.fitBounds([[-73.5, 0.5], [-59.5, 12.4]], { padding: 20, duration: 600 });
   $("#map-hint").hidden = area.type !== "pais";
   writeQuery();
@@ -688,15 +701,6 @@ async function vistaFormacion(area) {
   } else return;
   renderLegend();
   renderMenu();
-}
-
-// Perfil del territorio (paisaje, vegetación, altitud) para la descripción del área (perfil.js).
-// Zona analizada: el del informe (respeta los recortes). Territorios de la capa: sus celdas.
-async function perfilDeArea(area) {
-  if (area.type === "custom") return area.report?.perfil || null;
-  const it = area.type === "estado" ? { tipo: "estado", id: area.id }
-    : area.type === "anp" || area.type === "cuencas" ? { tipo: area.type, id: String(area.id) } : null;
-  return it ? perfilTerritorio([it]) : null;
 }
 
 // ---------------------------------------------------------------------------
@@ -769,39 +773,19 @@ const formacionDeZona = (a) => (a.type === "custom" && a.zona?.items.length === 
 function areaHeader() {
   const a = S.area;
   const fz = formacionDeZona(a);
-  const kick = fz ? "Formación vegetal" : { custom: "Área analizada", pais: "País", estado: "Estado", anp: "Área natural protegida", cuencas: "Cuenca hidrográfica", ecosistemas: "Formación vegetal", zonas: "Área de estudio de obra regional" }[a.type];
+  const kick = a.type === "custom" ? AN.tipoZona(a) : { pais: "País", zonas: "Área de estudio de una obra" }[a.type];
   const p = a.props || {};
   const lines = [];
-  if (a.type === "anp") {
-    lines.push([p.categoria, p.acronimo && `(${p.acronimo})`].filter(Boolean).join(" "));
-    if (p.creacion) lines.push(`Creación: ${esc(p.creacion)}${p.norma ? ` · ${esc(p.norma)}` : ""}`);
-    if (p.km2_sig) {
-      const ratio = p.km2_gaceta ? p.km2_gaceta / p.km2_sig : null;
-      const gac = p.km2_gaceta ? (ratio > 0.1 && ratio < 10 ? ` (gaceta: ${fmt(p.km2_gaceta)} km²)` : ` (gaceta según la capa: ${fmt(p.km2_gaceta)} — posible error de unidades en la fuente)`) : "";
-      lines.push(`Superficie SIG: ${fmt(Math.round(p.km2_sig))} km²${gac}`);
-    }
-    if (p.poligonal) lines.push(`Tipo de poligonal: ${esc(p.poligonal)}`);
-    if (p.poligonal === "area envolvente") lines.push(`<span class="note-inline">Polígono envolvente: puede incluir terreno fuera del área protegida, cuyo límite legal sigue una cota. Si existe, la poligonal «limite encima de la cota» del mismo nombre es la representación estricta.</span>`);
-    if (p.fuente) lines.push(`Fuente de la capa: ${esc(p.fuente)}`);
-  } else if (a.type === "cuencas") {
-    if (p["Áreas_km2"]) lines.push(`Superficie: ${fmt(Math.round(p["Áreas_km2"]))} km²`);
-  } else if (a.type === "ecosistemas") {
-    lines.push(...formacionLines(a.name));
-  } else if (a.type === "zonas") {
+  if (a.type === "zonas") {
     const o = S.obras.get(p.id_obra);
     if (o) lines.push(esc(o.cita_completa));
     if (p.precision) lines.push(`Precisión del polígono: ${esc(String(p.precision).replace(/_/g, " "))}`);
   } else if (a.type === "custom") {
     // Formación vegetal: su ficha arriba (la altitud la explica el informe, con su cita)
     if (fz) lines.push(...formacionLines(fz, { altitud: false }));
-    const src = { dibujo: "Polígono dibujado en el mapa", archivo: "Archivo subido", estado: "Límite estatal (bandas DEM)", up: "Unidad de paisaje", anp: "Polígono de la capa ANP", cuencas: "Polígono de la capa de cuencas", ecosistemas: "Polígono de formación vegetal", zonas: "Área de estudio de una obra" }[a.source] || "";
-    if (src) lines.push(esc(src));
-    if (a.note) lines.push(`<span class="note-inline">${esc(a.note)}</span>`);
-    lines.push(a.zona && !a.zona.items.some((x) => x.tipo === "poligono")
-      ? `<span class="small muted">El enlace de la página guarda este análisis: cópialo para volver a él o compartirlo.</span>`
-      : `<span class="small muted">El polígono dibujado o subido no se guarda en el enlace; descárgalo como GeoJSON.</span>`);
+    if (a.zona?.items.some((x) => x.tipo === "poligono")) lines.push(`<span class="small muted">El polígono dibujado o subido no se guarda en el enlace: descárgalo si quieres conservarlo.</span>`);
   } else if (a.type === "pais") {
-    lines.push("Escala nacional: la evidencia corresponde a las fuentes que registran cada taxón para Venezuela.");
+    lines.push("Pulsa un estado, o usa «Analizar», para ver las plantas de una zona.");
   }
   return `<div class="panel-head">
     ${a.type !== "pais" ? `<button type="button" class="back-link" id="area-reset">‹ Venezuela</button>` : ""}
@@ -809,7 +793,7 @@ function areaHeader() {
     <h2>${esc(a.name)}</h2>
     ${lines.map((l) => `<div class="sub">${l}</div>`).join("")}
     <div class="head-actions">
-      ${a.type === "custom" ? `<button type="button" class="btn-ghost" id="ana-dl-geo">${ICONS.download} Polígono (GeoJSON)</button><button type="button" class="btn-ghost" id="ana-print">Imprimir informe</button>` : ""}
+      ${a.type === "custom" ? `<button type="button" class="btn-ghost" id="ana-edit">${ICONS.polygon} Cambiar la zona</button><button type="button" class="btn-ghost" id="ana-dl-geo" title="Descargar el polígono en formato GeoJSON">${ICONS.download} Polígono</button><button type="button" class="btn-ghost" id="ana-print">Imprimir</button>` : ""}
       ${a.type !== "custom" && a.type !== "pais" ? `<button type="button" class="btn-ghost" id="ana-detail">${ICONS.polygon} Analizar en detalle</button>` : ""}
     </div>
   </div>`;
@@ -834,13 +818,14 @@ function renderPanel() {
   </div>`;
   panel.innerHTML = areaHeader() + tabs + `<div class="panel-body" id="panel-body"></div>`;
   const body = $("#panel-body");
-  const isCustom = S.area.type === "custom";
-  const perfil = S.tab === "resumen" && S.perfil
-    ? perfilHTML(S.perfil, { nombre: formacionDeZona(S.area) || S.area.name, formacion: !!formacionDeZona(S.area), ecoInfo, flora: !isCustom, especies: sel.map((id) => DB.byId.get(id)).filter(Boolean) }) : "";
-  body.innerHTML = (perfil ? widget("Paisaje, vegetación y flora", perfil, { info: "Descripción generada a partir de los datos: superficies exactas de las unidades de paisaje y de las formaciones vegetales (" + refIn("ecosistemas") + "), franjas de altitud de 200 m del modelo de elevación, categoría de riesgo de cada formación (Libro Rojo de los Ecosistemas Terrestres de Venezuela)" + (isCustom ? ". La flora del área se resume en «Lectura e interpretación»." : " y especies del área con las fuentes marcadas.") }) : "")
-    + (isCustom && S.tab === "resumen" ? AN.kpiNarrative() : "")
-    + evidenceWidget(ev, base.length, sel.length, base)
-    + (S.tab === "resumen" ? (isCustom ? AN.reportWidgets() : "") + summaryWidgets(scoped(sel), base) : speciesList(sel));
+  body.innerHTML = S.tab === "especies"
+    ? fuentesWidget(ev, base, sel.length, { plegado: true }) + speciesList(sel)
+    : (S.area.type === "pais" ? "" : cifrasWidget(base, sel.length)) + fuentesWidget(ev, base, sel.length) + paisajeWidget()
+      + summaryWidgets(scoped(sel)) + (S.area.type === "custom" ? AN.reportWidgets() : "");
+  $$("details[data-fold]", body).forEach((d) => {
+    if (S.folds.has(d.dataset.fold)) d.open = S.folds.get(d.dataset.fold);
+    $("summary", d).addEventListener("click", () => S.folds.set(d.dataset.fold, !d.open));
+  });
   bindPanel(panel, sel);
   AN.bindReport(panel);
   if (mantener) { $("#panel-body").scrollTop = top; window.scrollTo(0, winTop); }
@@ -866,101 +851,120 @@ function filterSentence() {
 }
 
 // ---------------------------------------------------------------------------
-// Filtro por fuente, en lenguaje llano (sin teoría de conjuntos):
-//   · pulsar una barra            → plantas que registra esa fuente
-//   · pulsar «N solo tienen…»     → plantas que SOLO registra esa fuente (modo only)
-//   · marcar varias barras        → elegir entre «alguna de ellas» (any) o «todas a la vez» (all)
-// La lógica de filtrado está en evidence.js (matchEvidence).
+// Panel de un área, en este orden (decisión del autor, 2026-12-20): cuántas plantas hay, de dónde salen los
+// datos (cuatro grupos de fuentes que se abren), el paisaje, los gráficos y, plegado, el detalle del análisis.
 const joinNames = (arr, conj) => (arr.length < 2 ? arr.join("") : `${arr.slice(0, -1).join(", ")} ${conj} ${arr[arr.length - 1]}`);
-const plantas = (n) => `${fmt(n)} ${n === 1 ? "planta" : "plantas"}`;
+const plural = (n, uno, varios) => (n === 1 ? uno : varios);
+const plantas = (n) => `${fmt(n)} ${plural(n, "planta", "plantas")}`;
 
+/** Las cifras del área. Tres grupos que no se mezclan: georreferenciadas dentro del polígono, citadas sin
+ *  coordenadas y, aparte, posibles. Solo las dos primeras suman «plantas registradas». */
+function cifrasWidget(base, nLista) {
+  const c = { geo: [], cita: [], potencial: [], dudoso: [], cultivada: [] };
+  for (const id of base) {
+    const r = S.evMap.get(id), k = presenceClass(r);
+    if (k !== "area") { if (c[k]) c[k].push(id); continue; }
+    c[COUNTED_KEYS.some((x) => r.keys.has(x)) ? "geo" : "cita"].push(id);
+  }
+  const n = c.geo.length + c.cita.length;
+  const sps = [...c.geo, ...c.cita].map((id) => DB.byId.get(id));
+  const end = sps.filter((s) => s.bio === 0).length, ame = sps.filter((s) => s.lrThreat || s.iuThreat).length;
+  const rep = S.area.type === "custom" ? S.area.report : null;
+  const deEstado = rep?.states.length === 1 ? `para ${STATES[rep.states[0].s]}` : "para los estados de la zona";
+  const fila = (clase, num, titulo, texto) => `<li><span class="sw ${clase}"></span><div><b>${fmt(num)}</b> ${titulo}<small>${esc(texto)}</small></div></li>`;
+  const otras = [c.dudoso.length ? `${fmt(c.dudoso.length)} solo con un registro dudoso` : "", c.cultivada.length ? `${fmt(c.cultivada.length)} solo como ${plural(c.cultivada.length, "planta cultivada", "plantas cultivadas")}` : ""].filter(Boolean);
+  return widget("Las plantas de esta zona", `
+    ${rep ? AN.recorteHTML() : ""}
+    <p class="cifra"><b>${fmt(n)}</b> ${plural(n, "planta registrada", "plantas registradas")}${filterSentence()}</p>
+    ${n ? `<div class="stack cifra-barra" aria-hidden="true"><span class="c-geo" style="width:${(c.geo.length / n) * 100}%"></span><span class="c-cita" style="width:${(c.cita.length / n) * 100}%"></span></div>` : ""}
+    <ul class="cifra-lista">
+      ${fila("c-geo", c.geo.length, plural(c.geo.length, "georreferenciada dentro del polígono", "georreferenciadas dentro del polígono"), "Hay al menos un ejemplar de herbario con coordenadas aquí.")}
+      ${c.cita.length ? fila("c-cita", c.cita.length, plural(c.cita.length, "citada sin coordenadas", "citadas sin coordenadas"), rep?.fullStates.length ? "El Nuevo Catálogo, la etiqueta de un ejemplar o un estudio dice que se encuentran aquí."
+        : base.some((id) => S.evMap.get(id).keys.has("mune")) ? "Un estudio o la etiqueta de un ejemplar dice que se encuentran aquí." : "Un estudio dice que se encuentran aquí.") : ""}
+    </ul>
+    ${c.potencial.length ? `<ul class="cifra-lista aparte">${fila("c-pot", c.potencial.length, plural(c.potencial.length, "posible, aparte", "posibles, aparte"), `Se citan ${deEstado} y viven a esta altitud, pero ninguna fuente las sitúa en esta zona.`)}</ul>` : ""}
+    <div class="cifra-dos"><div><b>${fmt(end)}</b><span>endémicas: solo viven en Venezuela</span></div><div><b>${fmt(ame)}</b><span>amenazadas, según el Libro Rojo o la UICN</span></div></div>
+    ${otras.length ? `<p class="small muted">Además hay ${otras.join(" y ")}. No se suman.</p>` : ""}
+    <p class="filter-actions"><button type="button" class="btn-primary" data-tab-go="especies">Ver la lista de plantas (${fmt(nLista)})</button></p>`,
+    { info: "«Planta» quiere decir especie de planta vascular: helechos, gimnospermas y plantas con flores. Cada especie se cuenta una sola vez. Las endémicas y las amenazadas se cuentan entre las plantas registradas. La lista incluye también las posibles, con su etiqueta." });
+}
+
+/** El paisaje en dos frases; el texto completo, con sus citas, al abrirlo. */
+function paisajeWidget() {
+  if (!S.perfil) return "";
+  const fz = formacionDeZona(S.area), o = { nombre: fz || S.area.name, formacion: !!fz, ecoInfo };
+  const breve = perfilBreve(S.perfil, o);
+  return breve ? widget("Paisaje y vegetación", `${breve}<details class="mas" data-fold="paisaje"><summary>Leer más, con las fuentes</summary>${perfilHTML(S.perfil, o)}</details>`) : "";
+}
+
+/** Qué muestra la lista: solo se dice cuando el lector ha cambiado las fuentes. */
 function filterPanel(base) {
+  if (esSeleccionDefecto()) return "";
   const keys = orderedKeys(S.evSel);
-  const isDef = esSeleccionDefecto();
-  const tools = [
-    `<button type="button" class="btn-ghost" data-tab-go="especies">Ver la lista de plantas</button>`,
-    !isDef ? `<button type="button" class="link" id="ev-base">Volver a las fuentes por defecto</button>` : "",
-    `<button type="button" class="link" id="ev-all">Marcar todas</button>`,
-  ].filter(Boolean).join(" ");
-  if (!keys.length) return `<div class="filter-box"><p class="filter-now">No hay ninguna fuente marcada: la lista de plantas está vacía.</p><p class="filter-actions">${tools}</p></div>`;
+  const volver = `<p class="filter-actions"><button type="button" class="link" id="ev-base">Volver a las fuentes del principio</button> <button type="button" class="link" id="ev-all">Marcar todas</button></p>`;
+  if (!keys.length) return `<div class="filter-box"><p class="filter-now">No hay ninguna fuente marcada: la lista está vacía.</p>${volver}</div>`;
   const count = (m) => base.filter((id) => matchEvidence(S.evMap.get(id), S.evSel, m)).length;
-  const names = keys.map((k) => `<b>${esc(evidenceDef(k).short)}</b>`);
-  const one = keys.length === 1;
+  const names = keys.map((k) => `<b>${esc(NOMBRE_LLANO[k] || evidenceDef(k).short)}</b>`);
   const mode = modoEfectivo();
-  const n = count(mode);
-  const what = {
-    any: one ? `registradas por ${names[0]}` : `registradas por <u>alguna</u> de las fuentes marcadas`,
-    all: `registradas <u>a la vez</u> por ${joinNames(names, "y")}`,
-    only: one ? `registradas <u>únicamente</u> por ${names[0]} (ninguna otra fuente las registra)` : `registradas <u>únicamente</u> por ${joinNames(names, "y/o")}`,
-  }[mode];
+  const what = mode === "only" ? `que solo aparecen en ${joinNames(names, "y")}` : mode === "all" ? `que aparecen a la vez en ${joinNames(names, "y")}` : keys.length === 1 ? `de ${names[0]}` : `de las ${fmt(keys.length)} fuentes marcadas`;
   // Comparar: solo con 2–4 fuentes elegidas a mano (puedeComparar)
   const choice = puedeComparar() && mode !== "only" ? `
-    <p class="filter-q">Estás comparando ${keys.length} fuentes. ¿Quieres ver solo las plantas que registran <b>todas a la vez</b>?</p>
     <div class="filter-opts" role="radiogroup">
-      ${[["any", `Plantas de <b>cualquiera</b> de estas ${keys.length} fuentes`], ["all", `Plantas confirmadas por <b>las ${keys.length} a la vez</b>`]].map(([m, l]) =>
+      ${[["any", "Plantas de <b>cualquiera</b> de ellas"], ["all", "Solo las que están en <b>todas a la vez</b>"]].map(([m, l]) =>
         `<button type="button" role="radio" data-mode="${m}" aria-checked="${mode === m}" class="${mode === m ? "on" : ""}"><span class="dot"></span><span>${l}</span><b>${fmt(count(m))}</b></button>`).join("")}
     </div>` : "";
-  return `<div class="filter-box">
-    <p class="filter-now">La lista de plantas y los gráficos de abajo usan <strong>${plantas(n)}</strong> ${what}${isDef ? " (selección por defecto)" : ""}.</p>
-    ${choice}
-    <p class="filter-actions">${tools}</p>
-  </div>`;
+  return `<div class="filter-box"><p class="filter-now">Ahora ves <strong>${plantas(count(mode))}</strong> ${what}.</p>${choice}${volver}</div>`;
 }
 
-// Obras de la bibliografía regional que sustentan una clave en el área (record.obrasBy)
-function worksOf(k, base) {
+/** Cuántas obras sustentan una clave en el área (record.obrasBy) */
+function nObras(k, base) {
   const ids = new Set();
   for (const id of base) for (const o of S.evMap.get(id)?.obrasBy?.[k] || []) ids.add(o);
-  return [...ids].map((o) => S.obras.get(o)?.cita_corta || o).sort((a, b) => a.localeCompare(b, "es"));
+  return ids.size;
 }
 
-function evidenceWidget(ev, baseN, selN, base) {
-  if (!ev.present.length) {
-    return widget("Evidencia de presencia", `<p class="muted">No hay especies con evidencia en esta área${filterSentence()}.</p>`);
-  }
-  const sumBars = ev.present.reduce((a, k) => a + ev.count[k], 0);
-  const rows = ev.present.map((k) => {
-    const d = evidenceDef(k);
-    const n1 = ev.only[k] || 0;
-    const onlyOn = S.evMode === "only" && S.evSel.size === 1 && S.evSel.has(k);
-    const sub = [n1 ? `<button type="button" class="link only-link${onlyOn ? " on" : ""}" data-only="${esc(k)}" title="Ver las plantas que solo registra esta fuente">${fmt(n1)} ${n1 === 1 ? "solo tiene" : "solo tienen"} esta fuente</button>` : `0 solo tienen esta fuente`];
-    if (ev.records[k]) sub.push(`${fmt(ev.records[k])} registros`);
-    // Bibliografía: se nombran las obras, no solo «bibliografía regional»
-    const obras = d.works ? worksOf(k, base) : [];
-    const obrasTxt = obras.length ? `<span class="bar-works" title="${esc(obras.join("; "))}">${esc(obras.join("; "))}</span>` : "";
-    return { key: k, label: d.short + (d.partial ? "" : ""), value: ev.count[k], unit: ev.count[k] === 1 ? "planta" : "plantas", color: d.color, sub: sub.join(" · "), labelHtml: `<span title="${esc(d.desc)}">${esc(d.label)}</span>${d.base ? ' <em class="tag-base">base</em>' : ""}${obrasTxt}${d.audit ? ' <em class="tag-audit">auditoría</em>' : ""}${d.inferred ? ' <em class="tag-audit">inferencia</em>' : ""}${d.partial ? ' <em class="tag-audit">parcial</em>' : ""}` };
-  });
-  // Partición exacta por clase de presencia (config.js → presence): suma = baseN.
-  const byClass = {};
-  if (S.area.type === "custom") {
-    for (const [id, r] of S.evMap) if (r.keys.size && S.filteredIds.has(id)) { const c = presenceClass(r); byClass[c] = (byClass[c] || 0) + 1; }
-  }
-  const nC = (c) => fmt(byClass[c] || 0);
-  // Especies (de cualquier clase) citadas en bibliografía regional activa: su aporte se ve aunque
-  // ya estén documentadas por otra fuente. Claves derivadas de config.js (WORK_KEYS).
-  let nBib = 0, nPotCat = 0, nPotBib = 0;
-  if (S.area.type === "custom") for (const [id, r] of S.evMap) {
-    if (!S.filteredIds.has(id)) continue;
-    if (WORK_KEYS.some((k) => r.keys.has(k))) nBib++;
-    if (r.keys.has("pot")) nPotCat++;
-    if (r.keys.has("regp") || r.keys.has("revp")) nPotBib++;
-  }
-  const notes = [];
-  if (S.area.type === "custom") notes.push(`Las evidencias estatales (Catálogo, herbario con estado declarado) solo se asignan si el área cubre ≥ 98 % del estado y no hay recorte altitudinal. «Potencial» quiere decir presencia no confirmada (la especie puede estar o no) y nunca se asigna a una especie con otra evidencia en el área.`);
-  const body = `
-    ${S.area.type === "custom"
-      ? `<p class="sentence">Las barras reparten por fuente las <strong>${fmt(baseN)}</strong> especies de ${esc(S.area.name)}${filterSentence()}: <strong>${nC("area")}</strong> con presencia confirmada en el área${nPotCat || nPotBib ? `, <strong>${nC("potencial")}</strong> potenciales, cuya presencia no está confirmada (${[nPotCat ? `${fmt(nPotCat)} según el Nuevo Catálogo de la Flora Vascular de Venezuela` : "", nPotBib ? `${fmt(nPotBib)} según bibliografía regional sin localidad en el área` : ""].filter(Boolean).join(" y ")}${nPotCat && nPotBib ? "; una especie puede estar en ambas" : ""})` : ""}${byClass.dudoso ? ` y <strong>${nC("dudoso")}</strong> solo con un registro dudoso o sin fuente desagregada` : ""}${byClass.cultivada ? ` y <strong>${nC("cultivada")}</strong> solo como planta cultivada` : ""}.${nBib ? ` En total, <strong>${fmt(nBib)}</strong> de estas especies aparecen en la bibliografía regional, incluidas las que ya tienen otra evidencia (ver «Bibliografía regional aplicable» en el informe).` : ""}</p>`
-      : `<p class="sentence">En <strong>${esc(S.area.name)}</strong> hay <strong>${fmt(baseN)}</strong> plantas (especies)${filterSentence()} registradas por al menos una fuente; <strong>${fmt(ev.multi)}</strong> (${pct(ev.multi, baseN)}) aparecen en más de una fuente.</p>`}
-    <p class="muted small">Cada barra cuenta las plantas que registra esa fuente en el área; debajo, cuántas aparecen <b>solo</b> en esa fuente. <b>Marca o desmarca una barra</b> para incluir o quitar esa fuente de la lista de plantas y de los gráficos. ${S.area.type === "pais" ? `Vienen marcadas las ${fmt(ev.present.filter((k) => /^src\d+$/.test(k)).length)} fuentes nacionales.` : `Vienen marcadas las fuentes base —el Nuevo Catálogo ${esc(refParen("catalogo"))}, GBIF y PteridoPortal— y la bibliografía que documenta presencia en el área (Libro Rojo de los Ecosistemas, obras regionales y protólogos). WCVP, la cuarta fuente base, solo da la distribución por país y no tiene datos dentro de Venezuela. ${S.area.type === "custom" ? " También vienen marcadas las especies <b>potenciales</b> del Nuevo Catálogo y de la bibliografía regional sin localidad en el área, cada una en su barra: su presencia no está confirmada y se cuentan siempre aparte." : ""} Vienen desmarcados los registros dudosos o de auditoría${S.area.type === "custom" ? " y las revisiones taxonómicas (opcionales)" : ""}.`}${!ev.present.includes("cat") && ev.present.includes("pot") ? ` Aquí el Nuevo Catálogo solo aporta especies <b>potenciales</b>: registra estados, no esta zona.` : ""}</p>
-    ${filterPanel(base)}
-    ${barList(rows, { clickable: true, active: S.evSel, max: baseN, check: true })}
-    ${sumBars > baseN ? `<p class="muted small">Las evidencias no son excluyentes: la suma de las barras (${fmt(sumBars)}) supera el total de especies (${fmt(baseN)}).</p>` : ""}
-    ${notes.map((n) => `<p class="note">${esc(n)}</p>`).join("")}`;
-  return widget("Evidencia de presencia", body, { info: "Cada barra cuenta las plantas (especies) que tienen ese tipo de evidencia en el área. «Solo tienen esta fuente» = plantas cuya única evidencia en el área es ese tipo: si se quitara esa fuente, desaparecerían de la lista. Pulsa una barra para ver las plantas de esa fuente; pulsa «… solo tienen esta fuente» para ver las que solo esa fuente registra; con varias barras marcadas puedes elegir entre plantas con alguna de ellas o con todas a la vez. Los contadores respetan los filtros taxonómicos; la selección filtra la lista y los demás gráficos." });
+/** «N solo están en esta fuente»: al pulsarlo, la lista muestra solo esas plantas. */
+function soloLink(k, n, texto = plural(n, "solo está en esta fuente", "solo están en esta fuente")) {
+  const on = S.evMode === "only" && S.evSel.size === 1 && S.evSel.has(k);
+  return n ? `<button type="button" class="link only-link${on ? " on" : ""}" data-only="${esc(k)}" title="Ver solo esas plantas">${fmt(n)} ${texto}</button>` : "";
 }
 
-// Alcance de los gráficos (solo áreas analizadas): todas / con GPS / evidencia directa / potenciales
-const SCOPES = [["all", "Todas las especies"], ["gps", "Confirmadas por GPS"], ["verif", "Con evidencia directa"], ["pot", "Potenciales"]];
+/** De dónde salen los datos: grupos de fuentes (config.js → EVIDENCE_GROUPS). A escala nacional, las fuentes nacionales. */
+function fuentesWidget(ev, base, selN, { plegado = false } = {}) {
+  const titulo = "¿De dónde salen estos datos?";
+  if (!ev.present.length) return widget(titulo, `<p class="muted">No hay plantas${filterSentence()} en esta zona.</p>`);
+  const filas = (keys) => barList(keys.map((k) => {
+    const d = evidenceDef(k), obras = d.works ? nObras(k, base) : 0;
+    return { key: k, value: ev.count[k], color: d.color, sub: soloLink(k, ev.only[k] || 0),
+      labelHtml: `<span title="${esc(d.desc)}">${esc(NOMBRE_LLANO[k] || d.label)}</span>${obras ? ` <small class="muted">· ${fmt(obras)} ${plural(obras, "obra", "obras")}</small>` : ""}` };
+  }), { clickable: true, active: S.evSel, max: base.length, check: true });
+  const grupo = (g) => {
+    const keys = ev.present.filter((k) => g.nombres[k]);
+    if (!keys.length) return "";
+    const on = keys.filter((k) => S.evSel.has(k)).length, estado = on === keys.length ? "true" : on ? "mixed" : "false";
+    let n = 0, solo = 0;   // unión de las especies del grupo, y las que no tienen fuente en otro grupo
+    for (const id of base) {
+      const r = S.evMap.get(id);
+      if (!keys.some((k) => r.keys.has(k))) continue;
+      n++;
+      if ([...r.keys].every((k) => g.nombres[k])) solo++;
+    }
+    const txtSolo = plural(solo, "solo aparece aquí", "solo aparecen aquí");
+    const unica = keys.length === 1;
+    return `<section class="ev-g" data-estado="${estado}">
+      <button type="button" class="ev-g-head" role="checkbox" aria-checked="${estado}" data-grupo="${g.id}"><span class="chk-box" aria-hidden="true">${estado === "true" ? "✓" : estado === "mixed" ? "–" : ""}</span><span class="ev-g-nom">${esc(g.nombre)}</span><b>${fmt(n)}</b></button>
+      <div class="bar-track"><div class="bar-fill" style="width:${(n / base.length) * 100}%;background:${g.color}"></div></div>
+      <p class="ev-g-desc">${esc(g.desc)}${solo && g.id !== "aparte" ? ` ${unica ? soloLink(keys[0], solo, txtSolo) : `${fmt(solo)} ${txtSolo}`}.` : ""}</p>
+      ${unica && g.id === "catalogo" ? "" : `<details class="mas" data-fold="g-${g.id}"><summary>${unica ? "Ver la fuente" : `Ver las ${fmt(keys.length)} fuentes`}</summary>${filas(keys)}</details>`}
+    </section>`;
+  };
+  const body = `<p class="small">Marca o desmarca para cambiar la lista y los gráficos. Una planta puede estar en varias fuentes; por eso estos números no se suman.${!ev.present.includes("cat") && ev.present.includes("pot") ? " El Nuevo Catálogo solo dice el estado: aquí sus plantas van entre las posibles." : ""}</p>
+    ${filterPanel(base)}<div class="ev-src">${S.area.type === "pais" ? filas(ev.present) : EVIDENCE_GROUPS.map(grupo).join("")}</div>`;
+  return plegado ? fold("fuentes", "Elegir las fuentes", body, { sub: esSeleccionDefecto() ? "" : plantas(selN) }) : widget(titulo, body);
+}
+
+// Alcance de los gráficos (solo áreas analizadas): todas / georreferenciadas / registradas / posibles
+const SCOPES = [["all", "todas las plantas de la lista"], ["gps", "las georreferenciadas"], ["verif", "las registradas"], ["pot", "las posibles"]];
 function scoped(sel) {
   if (S.area.type !== "custom" || S.chartScope === "all") return sel;
   return sel.filter((id) => {
@@ -997,19 +1001,19 @@ function summaryWidgets(sel) {
   const lrT = sp.filter((s) => s.lrThreat).length;
   const iuT = sp.filter((s) => s.iuThreat).length;
 
-  let html = S.area.type === "custom" ? `<div class="scope-row widget"><div class="w-body"><label class="small">Alcance de los gráficos: <select class="scope-sel" id="scope-sel">${SCOPES.map(([v, l]) => `<option value="${v}" ${S.chartScope === v ? "selected" : ""}>${l}</option>`).join("")}</select></label> <span class="small muted">${fmt(n)} especies</span></div></div>` : "";
-  html += `<div class="kpi-row">
+  let html = S.area.type === "custom" ? `<div class="scope-row"><label>Gráficos con <select class="scope-sel" id="scope-sel">${SCOPES.map(([v, l]) => `<option value="${v}" ${S.chartScope === v ? "selected" : ""}>${l}</option>`).join("")}</select></label> <span class="muted">${plantas(n)}</span></div>` : "";
+  if (S.area.type === "pais") html += `<div class="kpi-row">
       <div><b>${fmt(n)}</b><span>especies</span></div>
       <div><b>${fmt(fam.size)}</b><span>familias</span></div>
       <div><b>${fmt(bio[0].value)}</b><span>endémicas</span></div>
-      <div><b>${fmt(lrT)}</b><span>amenazadas LR</span></div>
+      <div><b>${fmt(lrT)}</b><span>amenazadas (Libro Rojo)</span></div>
     </div>`;
   if (S.area.type === "pais" && !S.filters.resp && DB.cuestionadas.length) html += `<p class="small muted nota-conteo">${notaSinContar(DB.cuestionadas.length, `#/especies?resp=${respSinContar()}`)}</p>`;
-  html += widget("Estatus biogeográfico", n ? `<p class="sentence">${pct(bio[0].value, n)} de las especies del área son endémicas de Venezuela y ${pct(bio[2].value + bio[3].value, n)} son introducidas o cultivadas.</p>${stackBar(bio)}` : `<p class="muted">Sin especies.</p>`);
-  html += widget("Conservación", n ? `
+  html += widget("¿Nativas o introducidas?", n ? `<p class="sentence">${pct(bio[0].value, n)} de las plantas son endémicas de Venezuela y ${pct(bio[2].value + bio[3].value, n)} son introducidas o cultivadas.</p>${stackBar(bio)}` : `<p class="muted">Sin especies.</p>`);
+  html += widget("Plantas amenazadas", n ? `
       <h4>${refName("libroRojo")}</h4>${stackBar(consRows("lr"))}
       <h4>Lista Roja de la UICN (datos descargados el ${esc(iucnDownloadDate(M))})</h4>${stackBar(consRows("iu"))}
-      <p class="muted small">${fmt(lrT)} amenazadas según el Libro Rojo · ${fmt(iuT)} según la UICN. Ambas listas se muestran por separado: sus criterios y alcances geográficos difieren.</p>` : "", { info: "Amenazada = EX, ER, CR, EN o VU (Libro Rojo) y EX, EW, CR, EN o VU (UICN)." });
+      <p class="muted small">${fmt(lrT)} amenazadas según el Libro Rojo · ${fmt(iuT)} según la UICN. Son dos evaluaciones distintas y no se suman.</p>` : "", { info: "Amenazada = EX, ER, CR, EN o VU (Libro Rojo) y EX, EW, CR, EN o VU (UICN)." });
   html += widget("Familias con más especies", famRows.length ? stackedBars(famRows, [{ k: "end", l: "Endémicas", c: "#c8553d" }, { k: "other", l: "Nativas, introducidas o cultivadas", c: "#6c9a1f" }]) : "", { info: "Pulsa una familia para añadirla (o quitarla) del filtro taxonómico." });
   html += widget("Formas de vida", hab.length ? barList(hab, { total: n }) : "");
   if (S.area.type === "pais" && DB.locatedIds) {
@@ -1097,7 +1101,7 @@ function speciesList(sel) {
         <div class="sp-extra">Altitud: ${sp.altMin == null && sp.altMax == null ? "sin datos" : `${fmt(sp.altMin ?? sp.altMax)}–${fmt(sp.altMax ?? sp.altMin)} m`} · Fuentes: ${sp.src.map((i) => esc(DB.meta.fuentes[i])).join(", ")} · LR: ${esc(sp.lr)} / UICN: ${esc(sp.iu)}</div>
       </li>`).join("")}</ol>
     ${pager(S.page, pages)}`;
-  return widget("Listado de plantas vasculares en el área", body);
+  return widget("Lista de plantas", body);
 }
 
 function listFilters() {
@@ -1130,8 +1134,18 @@ function exportCSV(sel) {
 function bindPanel(panel, sel) {
   $("#area-reset", panel)?.addEventListener("click", () => selectArea({ type: "pais", id: "VE", name: "Venezuela" }));
   $$(".tabs button", panel).forEach((b) => b.addEventListener("click", () => { S.tab = b.dataset.tab; S.page = 1; writeQuery(); renderPanel(); }));
-  const evBars = $(".widget .bars.clickable", panel);
+  const evBars = $(".ev-src", panel);
   evBars?.addEventListener("click", (e) => {
+    const g = e.target.closest("[data-grupo]");
+    if (g) {   // casilla de un grupo: marca o desmarca todas sus fuentes
+      const nombres = EVIDENCE_GROUPS.find((x) => x.id === g.dataset.grupo).nombres;
+      const keys = [...presentKeys()].filter((k) => nombres[k]);
+      if (S.evMode === "only") S.evSel = defaultEvSel();
+      S.evMode = "any";
+      const quitar = keys.every((k) => S.evSel.has(k));
+      for (const k of keys) if (quitar) S.evSel.delete(k); else S.evSel.add(k);
+      S.page = 1; writeQuery(); renderPanel(); return;
+    }
     const only = e.target.closest(".only-link");
     if (only) {   // «N solo tienen esta fuente»: plantas que únicamente registra esa fuente
       e.stopPropagation();
@@ -1147,7 +1161,7 @@ function bindPanel(panel, sel) {
     if (S.evSel.has(k)) S.evSel.delete(k); else S.evSel.add(k);
     S.page = 1; writeQuery(); renderPanel();
   });
-  evBars?.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.target.closest("li[data-key]")?.click(); } });
+  evBars?.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("li[data-key]")) { e.preventDefault(); e.target.click(); } });
   $$(".filter-opts button", panel).forEach((b) => b.addEventListener("click", () => { S.evMode = b.dataset.mode; S.page = 1; writeQuery(); renderPanel(); }));
   $("[data-tab-go]", panel)?.addEventListener("click", (e) => { S.tab = e.currentTarget.dataset.tabGo; S.page = 1; writeQuery(); renderPanel(); $("#panel-body", panel)?.scrollIntoView({ block: "start" }); });
   $("#ev-base", panel)?.addEventListener("click", () => { S.evSel = defaultEvSel(); S.evMode = "any"; S.page = 1; writeQuery(); renderPanel(); });

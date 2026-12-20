@@ -42,6 +42,7 @@
 //       cuentan como presencia las especies que la obra nombra en un lugar que el área toca o cubre.
 //   R18 Esfuerzo de muestreo (esfuerzo.geojson): ejemplares, especies y nivel de cada cuadro de 50 km, y
 //       todas las obras repartidas en tres grupos (con lugar, de área amplia, sin lugar).
+//   R20 Una obra no cuenta en un estado que no incluye aunque su área de estudio roce el límite.
 //   R3  Fuentes separadas: cada clave bibliográfica sale solo de sus obras;
 //       los contadores de cada filtro (cualquiera / exclusivamente) coinciden
 //       con las especies que devuelve el filtro; la partición por clase de
@@ -441,6 +442,14 @@ for (const [OID, CORTA, LUGARES] of [
   const esp = deLugar(ks);
   for (const [s, x] of Object.entries(RAW)) if ((x.reg || []).find((r) => r[0] === OID)?.[1]?.includes("DA")) esp.add(Number(s));
   check(w && eqSet(new Set(w.ids), esp), `R15 Delta Amacuro: ${w?.ids.length} especies de sus ${ks.length} lugares o del estado (${esp.size})`);
+}
+// R20: un área de estudio que solo roza el límite de un estado que la obra no incluye no cuenta en él
+// (la cuenca del Caura, en Bolívar, tocaba Guárico y Anzoátegui y les sumaba toda su lista)
+for (const [st, nombre] of [["GU", "Guárico"], ["AN", "Anzoátegui"]]) {
+  const obras = await store.getObras();
+  const r = await runCase(`${nombre} completo`, [{ tipo: "estado", id: st }]);
+  const ajenas = r.rep.works.filter((w) => w.type === "rega" && w.ids.length && (obras.get(w.id)?.estados || []).length && !obras.get(w.id).estados.includes(st) && !r.rep.fullStates.some((x) => obras.get(w.id).estados.includes(x)));
+  check(!ajenas.length, `R20 ${nombre}: ninguna obra de otro estado cuenta en él (${ajenas.map((w) => w.id).join(", ") || "0"})`);
 }
 // Lugar «extenso» (la cuenca de un río entero) que el área solo toca: sus especies son potenciales, no presencia
 {

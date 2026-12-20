@@ -5,13 +5,12 @@
 //   · regiones y unidades de paisaje, formaciones vegetales y franjas de altitud: perfil
 //     calculado sobre las celdas (analisis.js → perfilTerritorio / rep.perfil);
 //   · riesgo de cada formación: Libro Rojo de los Ecosistemas (ecosistemas_flora.json);
-//   · flora: especies del área con las fuentes marcadas (endémicas y amenazadas, de flora.json).
 // Las frases son fijas; solo cambian los números y los nombres, siempre con su fuente.
 // =============================================================================
-import { CONS, CITAS, GRUPOS_FORMACION, refIn, refName } from "./config.js";
+import { CONS, CITAS, GRUPOS_FORMACION, refIn } from "./config.js";
 import { esc, fmt, articuloPlural } from "./ui.js";
 
-const limpio = (s) => String(s || "").replace(/­/g, "");   // guiones blandos de la capa original
+const limpio = (s) => String(s || "").replace(/­/g, "").replace(" e Islas", " e islas");   // guiones blandos de la capa original
 const pc = (p) => (p >= 0.5 ? `${fmt(Math.round(p))} %` : "menos del 1 %");
 const lista = (arr, conj = "y") => (arr.length < 2 ? arr.join("") : `${arr.slice(0, -1).join(", ")} ${conj} ${arr[arr.length - 1]}`);
 const minus = (s) => s.charAt(0).toLowerCase() + s.slice(1);
@@ -30,17 +29,39 @@ function mediana(bandas) {
   return null;
 }
 
+/** Resumen en pocas frases: superficie, altitud y vegetación. El texto completo, con sus páginas, es perfilHTML. */
+export function perfilBreve(perfil, { nombre, ecoInfo, formacion = false }) {
+  if (!perfil || !perfil.areaM2) return "";
+  const km2 = perfil.areaM2 / 1e6;
+  const regs = perfil.regiones.filter((r) => r.pct >= 1).map((r) => ({ n: minus(limpio(r.name)), pct: r.pct }));
+  let t = `<strong>${esc(nombre)}</strong> ocupa ${fmt(km2 >= 10 ? Math.round(km2) : Math.round(km2 * 10) / 10)} km²`;
+  if (regs.length) t += regs[0].pct >= 90 ? `, casi todo ${esc(regs[0].n)}` : `: ${lista(regs.slice(0, 3).map((r) => `${esc(r.n)} (${pc(r.pct)})`))}`;
+  t += ".";
+  if (perfil.altitud) {
+    const a = perfil.altitud, { lo, hi } = altitudExtremos(a);
+    t += a.cumbre ? ` Va de los ${lo} m de altitud a los ${hi} m del ${esc(a.cumbre.nombre)}.` : ` Su altitud va de ${lo} a ${hi} m.`;
+  }
+  let html = `<p class="sentence">${t}</p>`;
+  if (!formacion) {
+    const gs = GRUPOS_FORMACION.map((g) => ({ g, pct: perfil.formaciones.filter((f) => g.test.test(f.name)).reduce((x, f) => x + f.pct, 0) })).filter((x) => x.pct >= 0.5).sort((a, b) => b.pct - a.pct);
+    if (gs.length) {
+      html += `<div class="stack">${gs.map((x) => `<span style="width:${x.pct}%;background:${x.g.color}" title="${esc(x.g.label)}: ${pc(x.pct)}"></span>`).join("")}</div>
+        <ul class="stack-legend">${gs.map((x) => `<li><span class="sw" style="background:${x.g.color}"></span>${esc(x.g.label.charAt(0).toUpperCase() + x.g.label.slice(1))} <b>${pc(x.pct)}</b></li>`).join("")}</ul>`;
+    }
+    const am = perfil.formaciones.filter((f) => f.pct >= 1 && ["CR", "EN", "VU"].includes(ecoInfo(f.name)?.cat));
+    if (am.length) html += `<p class="small">${am.length === 1 ? `Una de sus formaciones vegetales está amenazada en el país: ${esc(minus(am[0].name))}.` : `${fmt(am.length)} de sus formaciones vegetales están amenazadas en el país.`}</p>`;
+  }
+  return html;
+}
+
 /**
  * @param perfil   {areaM2, alt (franjas), altitud (real), regiones, ups, formaciones, bandas, outsideM2}
  * @param nombre   nombre del área
  * @param ecoInfo  (nombre de formación) → entrada de ecosistemas_flora.json o null
- * @param especies especies del área con las fuentes marcadas (objetos de DB)
  * @param formacion el área es una formación vegetal: sin los párrafos de vegetación y riesgo,
  *                  que ya da su ficha en la cabecera
- * @param flora     false = sin el párrafo de flora: en las zonas analizadas lo da, completo
- *                  (presencia confirmada y potencial), el resumen de «Lectura e interpretación»
  */
-export function perfilHTML(perfil, { nombre, ecoInfo, especies = null, formacion = false, flora = true }) {
+export function perfilHTML(perfil, { nombre, ecoInfo, formacion = false }) {
   if (!perfil || !perfil.areaM2) return "";
   const P = [];
   const paisaje = `(${refIn("ecosistemas")}, pp. 54–85)`;
@@ -99,14 +120,6 @@ export function perfilHTML(perfil, { nombre, ecoInfo, especies = null, formacion
     const orden = { CR: 0, EN: 1, VU: 2 };
     amen.sort((a, b) => orden[a.e.cat] - orden[b.e.cat] || b.f.pct - a.f.pct);
     P.push(`<strong>Ecosistemas amenazados.</strong> Según el Libro Rojo de los Ecosistemas, aquí están ${lista(amen.slice(0, 5).map(({ f, e }) => `${esc(minus(f.name))} (${esc(CONS[e.cat].label.toLowerCase())}; ${pc(f.pct)} del área)`))}${amen.length > 5 ? ` y ${amen.length - 5} más` : ""} <span class="muted">(${esc(refIn("ecoFichas"))})</span>.`);
-  }
-
-  // 4. Flora con las fuentes marcadas
-  if (flora && especies && especies.length) {
-    const n = especies.length;
-    const end = especies.filter((s) => s.bio === 0).length;
-    const thr = especies.filter((s) => s.lrThreat || s.iuThreat).length;
-    P.push(`<strong>Flora.</strong> Con las fuentes marcadas abajo hay ${fmt(n)} especies de plantas vasculares: ${fmt(end)} endémicas de Venezuela (${pc((end / n) * 100)}) y ${fmt(thr)} amenazadas según el ${esc(refName("libroRojo"))} o la Lista Roja de la UICN.`);
   }
 
   const fuera = perfil.outsideM2 > 1e6 ? `<p class="small muted">Los porcentajes se refieren a los ${fmt(Math.round(perfil.areaM2 / 1e6))} km² cubiertos por la capa de estados (sin mar ni territorio fuera de ella).</p>` : "";

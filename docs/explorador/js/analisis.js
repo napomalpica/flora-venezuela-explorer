@@ -7,7 +7,7 @@
 //   Nivel 1 · GPS dentro del polígono          → gg (GBIF), gp (PteridoPortal)
 //   Nivel 2 · Bibliografía regional aplicable  → rega (área de estudio intersecta),
 //             regt (obra sin localidad, estado cubierto ≥ 98 %: presencia),
-//             rev  (revisión taxonómica nacional, ídem; desactivada por defecto)
+//             rev  (revisión taxonómica nacional, ídem)
 //   Nivel 3 · Estado cubierto ≥ 98 %           → evidencias de lista estatal (STATE_LIST_KEYS)
 //   Nivel 4 · Potencial (estado + altitud)     → pot (Catálogo), regp (obra regional sin
 //             localidad) y revp (revisión) en estados cubiertos solo en parte; solo si la
@@ -733,6 +733,16 @@ function sinDesglosePorEspecie(oid, meta, ev) {
   return r;
 }
 
+/**
+ * ¿La obra documenta por sí sola sus especies en el estado? No, si cubre varios estados sin decir en cuál está
+ * cada especie y ningún área de estudio la sitúa en él: en ese caso la especie solo cuenta si otra fuente la da
+ * en el estado. Es la regla de applicableWorks; la usa también la riqueza por estado del mapa.
+ */
+export function obraDocumentaEstado(oid, meta, ev, st) {
+  if (!meta || meta.lugares || !sinDesglosePorEspecie(oid, meta, ev)) return true;
+  return Boolean(meta.tiene_poligono) && !(meta.estados_sin_poligono || []).includes(st);
+}
+
 // ¿Otra fuente sitúa la especie en alguno de esos estados? (config.STATE_CONFIRM_KEYS)
 function confirmadaEnEstados(E, estados) {
   if (!E) return false;
@@ -814,7 +824,11 @@ function applicableWorks({ obras, ev, withGeom, spatialHit, fullCover, casiTodo 
       continue;
     }
     let type = null, reason = "";
-    if (spatialHit.has(oid)) {
+    // Un área de estudio que solo roza el límite de un estado que la obra no incluye no cuenta en él: la cuenca
+    // del Caura (Bolívar) tocaba Guárico y Anzoátegui y les sumaba toda su lista (2026-12-20). Si el área
+    // contiene el sitio entero (p. ej. un islote fuera de la capa de estados), sí cuenta.
+    const ajena = stSet.size > 0 && (meta.estados || []).length > 0 && !meta.estados.some((s) => stSet.has(s)) && !fullCover.has(oid);
+    if (spatialHit.has(oid) && !ajena) {
       type = "rega";
       reason = "El polígono o la localidad de estudio de la obra se cruza con el área analizada.";
     } else if (stSet.size && (!withGeom.has(oid) || (meta.estados_sin_poligono || []).length)) {
@@ -829,11 +843,11 @@ function applicableWorks({ obras, ev, withGeom, spatialHit, fullCover, casiTodo 
       if (shared.length && altOk) {
         type = isRevision(meta) ? "rev" : "regt";
         reason = type === "rev"
-          ? `Revisión taxonómica de alcance nacional que cita especímenes en ${shared.join(", ")}. Desactivada por defecto para no inflar el listado local.`
+          ? `Revisión taxonómica de alcance nacional que cita especímenes en ${shared.join(", ")}.`
           : partialGeom
             ? `La obra declara ${shared.join(", ")}, pero su polígono en zonas_regionales.geojson no cubre ese estado; se aplica el criterio por estado y altitud (estado + altitud compatible, ${fmtAlt(demMin)}–${fmtAlt(demMax)} m).`
             : `Obra sin polígono delimitado que cubre ${shared.join(", ")} en un rango altitudinal compatible con el área (${fmtAlt(altitud.lo)}–${fmtAlt(altitud.hi)} m).`;
-        if (type === "rev" && partialGeom) reason = `Revisión taxonómica que declara ${shared.join(", ")} (no cubierto por su polígono). Desactivada por defecto para no inflar el listado local.`;
+        if (type === "rev" && partialGeom) reason = `Revisión taxonómica que declara ${shared.join(", ")} (no cubierto por su polígono).`;
       }
     }
     if (!type) continue;

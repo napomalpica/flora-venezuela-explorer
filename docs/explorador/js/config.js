@@ -421,13 +421,13 @@ export const EVIDENCE = [
     scopes: ["custom"], presence: "area", works: true,
   },
   {
-    key: "lrf", short: refCite("libroRojo"), label: `Ficha del ${refName("libroRojo")}`,
+    marcada: true, key: "lrf", short: refCite("libroRojo"), label: `Ficha del ${refName("libroRojo")}`,
     color: "#b23a48", method: "Estados citados en la ficha de la especie",
     desc: `El estado aparece en la sección «Distribución y hábitat» de la ficha de la especie en el ${refName("libroRojo")}. Por ahora solo están transcritas las fichas de la selección de especies del estado Lara (data-curacion/libro_rojo_2020_fichas_lara.csv, con la página de cada ficha).`,
     scopes: ["estado", "custom"], stateList: true, presence: "area",
   },
   {
-    key: "arb", short: refCite("arbolesEndemicos"), label: refName("arbolesEndemicos"),
+    marcada: true, key: "arb", short: refCite("arbolesEndemicos"), label: refName("arbolesEndemicos"),
     color: "#4f6d7a", method: "Estados de la evaluación publicada en GBIF",
     desc: `El estado figura en la distribución de la especie en la Lista roja de los árboles endémicos de Venezuela ${refParen("arbolesEndemicos")}, según la evaluación UICN citada para cada especie. Si la fuente solo indica «Venezuela», la especie no se asigna a ningún estado.`,
     scopes: ["estado", "custom"], stateList: true, presence: "area",
@@ -498,15 +498,15 @@ export const EVIDENCE = [
     scopes: ["custom"], inferred: true, works: true,
   },
   {
-    key: "rev", short: "Revisión taxonómica", label: "Revisión taxonómica nacional en un estado cubierto por completo (opcional)",
+    marcada: true, key: "rev", short: "Revisión taxonómica", label: "Revisión taxonómica nacional en un estado cubierto por completo",
     color: "#b07aa1", method: "Revisión con especímenes en un estado cubierto ≥ 98 % por el área",
-    desc: "Especie tratada en una revisión taxonómica de alcance nacional que la cita en un estado que el área cubre por completo. Desactivada por defecto.",
+    desc: "Especie tratada en una revisión taxonómica de alcance nacional que la cita en un estado que el área cubre por completo.",
     scopes: ["custom"], presence: "area", works: true,
   },
   {
-    key: "revp", short: "Potencial (revisión taxonómica)", label: "Potencial según revisión taxonómica nacional (estado + altitud; opcional)",
+    marcada: true, key: "revp", short: "Potencial (revisión taxonómica)", label: "Potencial según revisión taxonómica nacional (estado + altitud)",
     color: "#d8c3d2", method: "Proyección: estado de la cita + altitud de la especie frente a la del área",
-    desc: "Presencia no confirmada: la especie puede estar en el área o no. Una revisión taxonómica nacional cita la especie en un estado que el área cubre solo en parte, con altitud compatible. Desactivada por defecto. Solo se asigna si la especie no tiene ninguna evidencia de presencia en el área.",
+    desc: "Presencia no confirmada: la especie puede estar en el área o no. Una revisión taxonómica nacional cita la especie en un estado que el área cubre solo en parte, con altitud compatible. Solo se asigna si la especie no tiene ninguna evidencia de presencia en el área.",
     scopes: ["custom"], inferred: true, works: true,
   },
   {
@@ -560,29 +560,40 @@ export const BASE_KEYS = EVIDENCE.filter((e) => e.base).map((e) => e.key);
 // presencia; decisión del autor, 2026-12-02) y, desde el 2026-12-07 (decisión del autor), las
 // potenciales del Nuevo Catálogo («pot») y de la bibliografía regional sin localidad («regp»):
 // entran en la lista, cada una en su barra y siempre separadas de la presencia confirmada.
-// Quedan desmarcadas las potenciales de las revisiones taxonómicas (opcionales), los registros
-// dudosos, la auditoría y las listas rojas por estado.
+// Desde el 2026-12-20 (decisión del autor) también las revisiones taxonómicas y los estados que dan las
+// listas rojas: son distribución publicada. Quedan desmarcados los dudosos, la auditoría y las cultivadas.
 export const DEFAULT_EV_KEYS = EVIDENCE.filter((e) => e.base || e.marcada).map((e) => e.key);
 // Evidencias que enlazan obras bibliográficas (record.obrasBy[key]).
 export const WORK_KEYS = EVIDENCE.filter((e) => e.works).map((e) => e.key);
 
-// Tarjetas de resumen del analizador de áreas. Cada tarjeta cuenta la UNIÓN de
-// especies con alguna de sus claves (nunca suma conteos de claves distintas) y
-// desglosa cada clave por separado. Una clave sin registros en el área no se muestra.
-export const AREA_SUMMARY = [
-  { id: "gps", keys: ["gg", "gp"], color: "#6c9a1f", label: "Especies con registro GPS dentro del área" },
-  { id: "biblio", keys: ["rega", "regt", "rev"], color: "#c8553d", label: "Especies citadas en bibliografía regional aplicable" },
-  { id: "libroRojoEco", keys: ["lre"], color: "#8e5ea2", label: `Especies nombradas por el ${refName("libroRojoEco")} al describir la formación` },
-  { id: "municipio", keys: ["mune", "munb"], color: "#b7791f", label: "Especies situadas en el municipio por la etiqueta del ejemplar o por la bibliografía" },
-  { id: "catalogo", keys: ["cat"], color: "#2f6fb5", label: `Especies del ${refName("catalogo")} en estados cubiertos por completo` },
-  { id: "herbario", keys: ["hg", "hp"], color: "#d9a21b", label: "Especies con especímenes de herbario (GBIF, PteridoPortal) en estados cubiertos por completo" },
-  { id: "protologo", keys: ["pro"], color: "#7a5195", label: "Especies con la localidad de su protólogo o de una revisión taxonómica en estados cubiertos por completo" },
-  { id: "listasRojas", keys: ["lrf", "arb"], color: "#b23a48", label: "Especies citadas en listas rojas con distribución por estado, en estados cubiertos por completo" },
-  { id: "dudoso", keys: ["catQ", "proQ"], color: "#9cbde3", label: `Registros dudosos («?») del ${refName("catalogo")} o de protólogos en estados cubiertos` },
-  { id: "auditoria", keys: ["res"], color: "#8a8a8a", label: "Estados consolidados sin fuente desagregada (auditoría)" },
-  { id: "potencial", keys: ["pot"], color: "#b9b9ae", label: `Especies potenciales según el ${refName("catalogo")} (presencia no confirmada)` },
-  { id: "potencialBiblio", keys: ["regp", "revp"], color: "#d9b8a8", label: "Especies potenciales según bibliografía regional sin localidad en el área (presencia no confirmada)" },
+// Grupos del panel de un área (decisión del autor, 2026-12-20): las fuentes se leen en cuatro grupos, y
+// cada grupo se abre para ver y marcar sus fuentes una a una. El número de un grupo es la UNIÓN de sus
+// especies, nunca la suma. «nombres» = cómo se llama cada fuente en el panel, en lenguaje llano.
+export const EVIDENCE_GROUPS = [
+  { id: "catalogo", nombre: "Nuevo Catálogo", color: "#2f6fb5", desc: "El libro de referencia de la flora del país (Hokche et al. 2008).",
+    nombres: { cat: "Nuevo Catálogo de la Flora Vascular de Venezuela" } },
+  { id: "herbario", nombre: "Herbarios", color: "#d9a21b", desc: "Plantas colectadas y guardadas en herbarios (GBIF y PteridoPortal).",
+    nombres: {
+      gg: "Con coordenadas dentro del polígono · GBIF", gp: "Con coordenadas dentro del polígono · PteridoPortal",
+      hg: "Colectadas en el estado · GBIF", hp: "Colectadas en el estado · PteridoPortal", mune: "La etiqueta nombra el municipio" } },
+  { id: "estudios", nombre: "Estudios publicados", color: "#c8553d", desc: "Inventarios, floras, revisiones de especialistas y listas rojas que dicen dónde vive cada planta.",
+    nombres: {
+      reg: "Floras e inventarios regionales", rega: "Estudios hechos en esta zona", regt: "Floras que citan la planta en el estado",
+      rev: "Revisiones de familias y géneros", pro: "Descripciones de especies y revisiones con ejemplares citados", munb: "Obras que nombran el municipio",
+      lrf: "Libro Rojo de la Flora: lugares de cada ficha", arb: "Lista roja de los árboles endémicos: estados de cada árbol", lre: "Libro Rojo de los Ecosistemas: plantas de la formación" } },
+  { id: "aparte", nombre: "Posibles, dudosas y cultivadas", color: "#b9b9ae", desc: "Se cuentan aparte: no son registros de plantas silvestres en la zona.",
+    nombres: {
+      pot: "Posibles según el Nuevo Catálogo", regp: "Posibles según floras regionales", revp: "Posibles según revisiones",
+      catQ: "Dudosas («?») en el Nuevo Catálogo", proQ: "Dudosas («?») en otras publicaciones", res: "Sin fuente identificada",
+      hgc: "Cultivadas · GBIF", hpc: "Cultivadas · PteridoPortal", proC: "Cultivadas · revisiones", regc: "Cultivadas · obras regionales" } },
 ];
+export const NOMBRE_LLANO = Object.assign({}, ...EVIDENCE_GROUPS.map((g) => g.nombres));
+// Toda fuente declarada debe estar en un grupo, y en «aparte» solo las que no cuentan como presencia
+for (const e of EVIDENCE) {
+  const g = EVIDENCE_GROUPS.find((x) => x.nombres[e.key]);
+  if (!g) throw new Error(`config.js: «${e.key}» no está en ningún grupo de EVIDENCE_GROUPS`);
+  if ((g.id === "aparte") === cuentaComoPresencia(e.key)) throw new Error(`config.js: «${e.key}» está en un grupo que no le corresponde`);
+}
 
 // Grandes tipos de vegetación para la descripción de un área (perfil.js), según la clasificación de
 // las formaciones vegetales de Huber & Oliveira-Miranda (2010, pp. 44–53): 1–4 bosques, 5–7
@@ -590,12 +601,12 @@ export const AREA_SUMMARY = [
 // intervenidas y 12 cuerpos de agua. Cada formación de la capa entra en el primer grupo cuyo
 // patrón casa con su nombre.
 export const GRUPOS_FORMACION = [
-  { id: "bosques", label: "bosques", art: "los", test: /^Bosques/ },
-  { id: "arbustales", label: "arbustales", art: "los", test: /^Arbustales/ },
-  { id: "herbazales", label: "sabanas y otros herbazales", art: "las", test: /^(Sabanas|Herbazales)/ },
-  { id: "intervenidas", label: "áreas intervenidas", art: "las", test: /^Áreas intervenidas/,
+  { id: "bosques", color: "#2f6b3a", label: "bosques", art: "los", test: /^Bosques/ },
+  { id: "arbustales", color: "#8a9a3b", label: "arbustales", art: "los", test: /^Arbustales/ },
+  { id: "herbazales", color: "#d9b44a", label: "sabanas y otros herbazales", art: "las", test: /^(Sabanas|Herbazales)/ },
+  { id: "intervenidas", color: "#b9b2a6", label: "áreas intervenidas", art: "las", test: /^Áreas intervenidas/,
     nota: "terreno donde ya no se reconoce la vegetación original: cultivos, pastos, plantaciones forestales, minas, industrias y ciudades", pagina: "53" },
-  { id: "agua", label: "cuerpos de agua", art: "los", test: /^Cuerpos de agua/ },
+  { id: "agua", color: "#4a90c2", label: "cuerpos de agua", art: "los", test: /^Cuerpos de agua/ },
 ];
 
 // Paleta para fuentes nacionales (meta.fuentes de flora.json). Se asigna por
