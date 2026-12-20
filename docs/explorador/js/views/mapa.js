@@ -13,10 +13,12 @@ import { perfilHTML, perfilBreve } from "../perfil.js";
 import { createRelief } from "./mapa_relieve.js";
 import { createEsfuerzo } from "./mapa_esfuerzo.js";
 import { obraHeader, obraResumen, lineaObra, csvObra, cargarFichas, fichasListas } from "./mapa_obra.js";
+import { createListaObras } from "./mapa_obras_lista.js";
 
 let AN = null;
 let REL = null;
 let ESF = null;
+let LISTA = null;
 
 const RAMP = ["#eef5dc", "#cfe39a", "#a9cf5e", "#7fb135", "#57891d", "#36600f", "#1f3d07"];
 const AREA_PRIORITY = ["esfuerzo", "zonas", "anp", "cuencas", "municipios", "ecosistemas", "paisajes", "estados"];
@@ -116,6 +118,7 @@ export async function render(root, { query }) {
   AN = createAnalyzer({ S, selectArea, renderPanel, renderMenu, filterSentence });
   REL = createRelief({ S, writeQuery, renderLegend, renderMenu, disableLayer, analizarZona: (z) => AN.runZona(z) });
   REL.readQuery(query);
+  LISTA = createListaObras({ S, abrirObra, fitObras });
   ESF = createEsfuerzo({ S, selectArea, renderLegend, renderMenu, writeQuery, analizar: (a) => AN.runFromLayerArea(a) });
   if (S.menu === "analizar" || S.menu === "relieve") renderMenu();   // menú abierto mientras cargaba el mapa
   try {
@@ -355,6 +358,7 @@ async function enableLayer(id, persist = true) {
   } else {
     setLayerVisibility(id, true);
   }
+  if (id === "zonas") LISTA?.aplicar();   // estudios ocultos en la lista del menú «Literatura»
   if (id === "esfuerzo") { ESF.pintar(); S.map.setPaintProperty("esfuerzo-fill", "fill-opacity", ESF.OPACIDAD * (S.opacity.esfuerzo ?? 1)); }
   if (id === "estados") updateChoropleth();
   orderLayers();
@@ -591,14 +595,16 @@ function highlight(area) {
     if (!S.map.getLayer(`${id}-hl`)) continue;
     let flt = ["==", ["id"], -999999];
     if (area.layer === id || (id === "estados" && area.type === "estado")) flt = ["==", ["id"], id === "estados" ? area.id : Number(area.id)];
+    if (area.layer === id && id === "zonas" && area.toda) flt = ["==", ["get", "id_obra"], area.props.id_obra];   // la obra entera: todos sus lugares
     S.map.setFilter(`${id}-hl`, flt);
   }
   // Estudios situados con un punto: el elegido, en negro; los de otras obras, atenuados
   if (S.map.getLayer("zonas-pt")) {
     const z = area.layer === "zonas" ? area : null;
-    S.map.setPaintProperty("zonas-pt", "circle-color", z && !z.toda ? ["case", ["==", ["id"], Number(z.id)], "#111", "#c8553d"] : "#c8553d");
+    S.map.setPaintProperty("zonas-pt", "circle-color", !z ? "#c8553d" : ["case", z.toda ? ["==", ["get", "id_obra"], z.props.id_obra] : ["==", ["id"], Number(z.id)], "#111", "#c8553d"]);
     for (const p of ["circle-opacity", "circle-stroke-opacity"]) S.map.setPaintProperty("zonas-pt", p, z ? ["case", ["==", ["get", "id_obra"], z.props.id_obra], 1, 0.3] : 1);
   }
+  LISTA?.marcar();   // y en la lista de estudios del menú «Literatura»
 }
 
 function bboxOf(geom) {
@@ -667,6 +673,7 @@ async function selectArea(area, { fly = true, fromUrl = false, keepSel = false }
   highlight(area);
   AN.showSelection(area);
   if (fly && area.type === "custom") { const b = area.report.bbox; S.map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: 50, maxZoom: 12, duration: 700 }); }
+  else if (fly && area.toda) fitObras([area.props.id_obra]);
   else if (fly && area.geom) S.map.fitBounds(bboxOf(area.geom), { padding: { top: 40, bottom: 40, left: 40, right: 40 }, maxZoom: 9, duration: 700 });
   if (area.type === "pais" && fly) S.map.fitBounds([[-73.5, 0.5], [-59.5, 12.4]], { padding: 20, duration: 600 });
   $("#map-hint").hidden = area.type !== "pais";
@@ -957,6 +964,15 @@ async function abrirObra(id) {
   const i = gj.features.findIndex((f) => f.properties.id_obra === id);
   if (i < 0) return;
   await selectArea({ type: "zonas", id: `${i}${S.obras.get(id)?.lugares ? ":obra" : ""}`, layer: "zonas" });
+}
+
+/** Encuadra todos los lugares de unas obras (lista de estudios, obra entera). */
+function fitObras(ids) {
+  const set = new Set(ids);
+  const bs = (S.geo.zonas?.features || []).filter((f) => set.has(f.properties.id_obra)).map((f) => bboxOf(f.geometry));
+  if (!bs.length) return;
+  const b = [[Math.min(...bs.map((x) => x[0][0])), Math.min(...bs.map((x) => x[0][1]))], [Math.max(...bs.map((x) => x[1][0])), Math.max(...bs.map((x) => x[1][1]))]];
+  S.map.fitBounds(b, { padding: 60, maxZoom: 10, duration: 700 });
 }
 
 /** «N solo están en esta fuente»: al pulsarlo, la lista muestra solo esas plantas. */
@@ -1285,10 +1301,12 @@ function renderMenu() {
       <div><h4>${esc(l.label)}</h4><p>${esc(l.info)}</p><p class="cite">${esc(l.citation)}</p></div>
     </article>`).join("")}
     ${S.menu === "ecosistemas" && S.active.has("ecosistemas") && S.ecoNames.length ? ecoSelectorHTML() : ""}
-    ${S.menu === "exploracion" && S.active.has("esfuerzo") && ESF ? ESF.menuHTML() : ""}`;
+    ${S.menu === "exploracion" && S.active.has("esfuerzo") && ESF ? ESF.menuHTML() : ""}
+    ${S.menu === "literatura" && S.active.has("zonas") && LISTA ? LISTA.html() : ""}`;
   if (S.menu === "exploracion" && ESF) ESF.bindMenu(menu);
   menu.querySelector("[data-close]").addEventListener("click", () => { S.menu = null; renderMenu(); });
   bindEcoSelector(menu);
+  if (S.menu === "literatura" && LISTA) { LISTA.bind(menu, renderMenu); LISTA.marcar(); }
   $$("input[data-layer]", menu).forEach((i) => i.addEventListener("change", async () => {
     if (i.checked) { i.disabled = true; await enableLayer(i.dataset.layer); i.disabled = false; if (i.dataset.layer === "esfuerzo" && S.active.has("estados")) disableLayer("estados"); } else disableLayer(i.dataset.layer);
   }));
