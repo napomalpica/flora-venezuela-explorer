@@ -476,6 +476,16 @@ def c13_invasoras() -> None:
     check(not mal, f"cultivadas_naturalizadas.csv: {len(nat)} especies figuran como introducidas" + (f"; no: {mal}" if mal else ""))
 
 
+def c14_nombres_cuencas() -> None:
+    print("\n== C14 nombres de las cuencas (data-curacion/nombres_cuencas.csv)")
+    gj = json.loads((ROOT / "docs" / "data" / "cuencas_hidrograficas.geojson").read_text(encoding="utf-8"))
+    nombres = [f["properties"]["Nombre"] for f in gj["features"]]
+    with open(ROOT / "data-curacion" / "nombres_cuencas.csv", encoding="utf-8-sig", newline="") as f:
+        filas = list(csv.DictReader(l for l in f if not l.startswith("#")))
+    mal = [r["nombre_capa"] for r in filas if r["nombre_capa"] in nombres or nombres.count(r["nombre"]) != 1 or not r["motivo"]]
+    check(not mal, f"{len(filas)} nombres corregidos en la web, cada uno con su motivo" + (f"; no: {mal}; python scripts/convertir_gis_web.py --nombres" if mal else ""))
+
+
 def main() -> int:
     c1_estructura()
     c2_altitud_obras()
@@ -490,6 +500,7 @@ def main() -> int:
     c11_publicado()
     c12_coordenadas_y_redeterminaciones()
     c13_invasoras()
+    c14_nombres_cuencas()
     print()
     if fallos:
         print(f"{len(fallos)} comprobaciones fallidas.")

@@ -2,8 +2,14 @@
 """
 Convierte los shapefiles de Parques Nacionales y Cuencas Hidrográficas
 en data-fuentes/gis/ a GeoJSON ligeros en docs/data/ para el portal web.
+
+Los nombres de cuenca con errata en la capa original se corrigen con
+data-curacion/nombres_cuencas.csv. Para aplicar solo esos nombres, sin volver a
+convertir las capas: python scripts/convertir_gis_web.py --nombres
+Después: python scripts/build_explorador_data.py --pasos areas,celdas
 """
 
+import csv
 import json
 import sys
 from pathlib import Path
@@ -12,11 +18,8 @@ ROOT = Path(__file__).resolve().parent.parent
 GIS_DIR = ROOT / "data-fuentes" / "gis"
 OUT_DIR = ROOT / "docs" / "data"
 
-try:
-    import geopandas as gpd
-except ImportError:
-    print("Falta geopandas. Instala con: pip install geopandas")
-    sys.exit(1)
+CUENCAS = OUT_DIR / "cuencas_hidrograficas.geojson"
+NOMBRES = ROOT / "data-curacion" / "nombres_cuencas.csv"
 
 CAPAS = [
     (
@@ -32,7 +35,28 @@ CAPAS = [
 ]
 
 
+def corregir_nombres_cuencas():
+    """Aplica nombres_cuencas.csv al GeoJSON publicado; se detiene si un nombre no corresponde a una única cuenca."""
+    with NOMBRES.open(encoding="utf-8-sig", newline="") as fh:
+        filas = list(csv.DictReader(l for l in fh if not l.startswith("#")))
+    gj = json.loads(CUENCAS.read_text(encoding="utf-8"))
+    for r in filas:
+        hay = [f for f in gj["features"] if f["properties"]["Nombre"] in (r["nombre_capa"], r["nombre"])]
+        if len(hay) != 1:
+            raise SystemExit(f"nombres_cuencas.csv: «{r['nombre_capa']}» corresponde a {len(hay)} cuencas")
+        hay[0]["properties"]["Nombre"] = r["nombre"]
+    CUENCAS.write_text(json.dumps(gj, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
+    print(f"Nombres de cuenca corregidos: {len(filas)}")
+
+
 def main():
+    if "--nombres" in sys.argv:
+        corregir_nombres_cuencas()
+        return
+    try:
+        import geopandas as gpd
+    except ImportError:
+        sys.exit("Falta geopandas. Instala con: pip install geopandas")
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     for shp_path, out_path, tol in CAPAS:
         if not shp_path.exists():
@@ -53,6 +77,7 @@ def main():
             json.dump(gj, f, separators=(",", ":"), ensure_ascii=False)
         size_kb = out_path.stat().st_size / 1024
         print(f"-> Guardado en {out_path} ({size_kb:.1f} KB)")
+    corregir_nombres_cuencas()
 
 
 if __name__ == "__main__":

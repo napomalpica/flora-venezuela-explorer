@@ -2,7 +2,7 @@
 """
 trazar_rios.py: lugares de las obras que son un río o su cuenca y que ninguna capa delimita bien.
 
-La capa de cuencas llama «Icabarú» a un polígono que está en Guyana y «Orinoco» a un tramo de 4.000 km² junto a
+La capa original de cuencas llama «Icabarú» a un polígono de Guyana (corregido: nombres_cuencas.csv) y «Orinoco» a un tramo de 4.000 km² junto a
 Puerto Ayacucho; su «Guainía» no llega al río. Aquí se trazan con el modelo de elevación (SRTM, USGS 2014) y el
 límite de estados, y se escriben en data-curacion/lugares_trazados.geojson, que lee lugares_obras.py
 («trazado:<nombre>»). Son zonas aproximadas para situar citas, no cartografía hidrográfica.

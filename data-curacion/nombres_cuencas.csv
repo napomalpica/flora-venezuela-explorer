@@ -1,0 +1,13 @@
+# Nombres de la capa de cuencas (Provita, 241115_Cuencas_hidrograficas_WGS84) corregidos. La capa original no se toca: scripts/convertir_gis_web.py los aplica a docs/data/cuencas_hidrograficas.geojson. OSM = OpenStreetMap, consulta del 2026-12-20; etiquetas = ejemplares de GBIF con coordenadas dentro de la cuenca.
+nombre_capa,nombre,motivo
+Sanare,Sarare,"Errata: el río que recorre la cuenca (Apure y Táchira, 7,2° N, 71-72° O) es el Sarare (OSM, 30 tramos). Algunas etiquetas también escriben «Sanare»."
+Panamo,Padamo,"Errata: 182 etiquetas dicen «Padamo» y ninguna «Panamo»; OSM; mapa de Huber & Berry (1995)."
+Mucuruco,Macuruco,"Errata: 7 etiquetas dicen «Macuruco» y ninguna «Mucuruco»."
+Caño Guariquito,Caño Guaritico,"Errata: 35 etiquetas y OSM dan el caño Guaritico (Apure). El Guariquito es otro río, en Guárico, con su propia cuenca."
+Aganre,Acure,"Errata: 14 etiquetas, OSM y la Flora of the Venezuelan Guayana dan el río Acure."
+Suripa,Suripá,"Acento (OSM)."
+Tiznado,Tiznados,"Río Tiznados (OSM y etiquetas)."
+Manamo,Mánamo,"Acento: caño Mánamo."
+Icabarú,Takutu - Ireng,"La cuenca está en Guyana y la recorren los ríos Takutu e Ireng (OSM). El Icabarú es de Bolívar y queda dentro de la cuenca del Caroní."
+Supernan,Supenaam,"Errata: río Supenaam, Guyana (OSM)."
+Pomerun,Pomeroon,"Río Pomeroon, Guyana (OSM)."
