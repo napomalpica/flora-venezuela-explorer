@@ -602,14 +602,14 @@ function invasoraBlock(I, db, sp) {
     const o = db.meta.obras[id] || { cita: id };
     const url = safeUrl(o.url);
     const bits = [
-      g ? esc(gradoInvasion(g)) : cat === "invasora" ? "la cita como invasora" : cat === "riesgo" ? "la cita con riesgo de extenderse" : "la cita como naturalizada",
+      g ? `La cita como invasora, ${esc(gradoInvasion(g))}` : cat === "invasora" ? "la cita como invasora" : cat === "riesgo" ? "la cita con riesgo de extenderse" : "la cita como naturalizada",
       nota ? esc(nota) : "", frase ? `«${esc(frase)}»` : "", lugar ? `Lugar: ${esc(lugar)}${eco ? ` (${esc(eco)})` : ""}` : "",
       nombre && !nombre.startsWith(sp.name.replace(" × ", " x ")) && !nombre.startsWith(sp.name) ? `Nombre en la obra: <i>${esc(nombre)}</i>` : "",
     ].filter(Boolean).map((t) => t.replace(/[.\s]+$/, ""));
     const txt = bits.join(". ");
     return `<li>${txt.charAt(0).toUpperCase()}${txt.slice(1)}. <span class="cite">${esc(o.cita)}${url && !o.cita.includes(o.url) ? ` <a href="${esc(url)}" target="_blank" rel="noopener">Ver</a>` : ""}</span> (p. ${esc(pag)})</li>`;
   };
-  return `<dt>${esc(d.titulo)}</dt><dd>${esc(d.label)}. <span class="small muted">${esc(d.explica)}${sp.bio === 3 ? ` Su estatus es «Cultivada» según las fuentes del catálogo, pero ${esc(refIn("invasoras2021"))} solo incluye plantas que se reproducen solas, sin contar las cultivadas (p. 212).` : ""}</span> <a class="small" href="#/especies?inv=${I.c}">(ver todas)</a>
+  return `<dt>${esc(d.titulo)}</dt><dd>${esc(d.label)}. <span class="small muted">${esc(d.explica)}</span> <a class="small" href="#/especies?inv=${I.c}">(ver todas)</a>
     <ul class="plain-list small">${I.o.map(obra).join("")}</ul></dd>`;
 }
 

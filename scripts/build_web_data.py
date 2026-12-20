@@ -36,7 +36,9 @@ Reglas científicas y de curación:
      país → Introducida / Naturalizada; (b) si GRIIS Venezuela (Pagad 2022; scripts/griis_venezuela.py)
      la registra como exótica → Introducida / Naturalizada. GRIIS nunca cambia el estatus de una
      especie que la WCVP registra en Venezuela; su marca de exótica o invasora se muestra aparte
-     (flora.json → meta.griis).
+     (flora.json → meta.griis). (c) Las especies de data-curacion/cultivadas_naturalizadas.csv, que las
+     fuentes daban solo como cultivadas y una obra posterior cita reproduciéndose solas
+     (invasoras_venezuela.csv) → Introducida / Naturalizada (decisión del autor, 2026-12-20).
   6. Regla restrictiva de endemismo (veto de POWO) y filtro biogeográfico Neotropical
      para especies silvestres que solo aportan las colecciones de herbario (GBIF y
      PteridoPortal): si no están ya respaldadas por el Catálogo, otra fuente curada o la
@@ -501,6 +503,7 @@ from autores import COINCIDE, ORDEN, comparar  # noqa: E402  (regla 8: homónimo
 import coordenadas_relleno  # noqa: E402  (centro del país o de un estado: no es un punto GPS)
 import calidad_gbif  # noqa: E402  (regla única de calidad de GBIF: conflicto de estado, cultivo, incertidumbre, altitud)
 import griis_venezuela  # noqa: E402  (GRIIS Venezuela: exóticas e invasoras, fuente aparte; regla 5)
+import invasoras  # noqa: E402  (obras que citan plantas naturalizadas o invasoras; regla 5c)
 import leer_gbif  # noqa: E402  (lectura única de la descarga de GBIF: TSV sin comillas)
 import nombres_cuestionados  # noqa: E402  (nombres que el Catálogo excluye o da como dudosos)
 
@@ -1619,6 +1622,35 @@ def leer_estatus_catalogo():
     return out
 
 
+def leer_cultivadas_naturalizadas():
+    """{powo_id: fila + "obras"} de data-curacion/cultivadas_naturalizadas.csv (regla 5c). Cada especie debe
+    tener en invasoras_venezuela.csv al menos una obra que la cite como invasora o naturalizada."""
+    dir_cur = os.path.dirname(ESTATUS_CATALOGO_CSV)
+    filas_inv, obras = invasoras.leer()
+    out = {}
+    with open(os.path.join(dir_cur, "cultivadas_naturalizadas.csv"), encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(l for l in f if not l.startswith("#")):
+            citas = [i for i in filas_inv if i["powo_id"] == r["powo_id"] and i["categoria"] in ("invasora", "naturalizada")]
+            if not citas or bool(r["frase_catalogo"]) != bool(r["pagina_catalogo"]) or r["powo_id"] in out:
+                raise SystemExit(f"cultivadas_naturalizadas.csv: fila no válida o sin obra que la respalde: {r['especie']}")
+            out[r["powo_id"]] = {**r, "obras": citas}
+    return out
+
+
+def frase_cultivada_naturalizada(r):
+    """Nota de la ficha: qué imprime el Catálogo y qué obra la cita fuera de cultivo."""
+    como = f", como {r['nombre_catalogo']}" if r["nombre_catalogo"] != r["especie"].replace(" × ", " x ") else ""
+    cat = (f"el Nuevo Catálogo (Hokche et al. 2008, p. {r['pagina_catalogo']}{como}) dice «{r['frase_catalogo']}»"
+           if r["frase_catalogo"] else "el Nuevo Catálogo (Hokche et al. 2008) no la cita")
+    extra = f" {r['nota_revision']}" if r["nota_revision"] else ""
+    ga = next((i for i in r["obras"] if i["obra_id"] == "grande_allende_2021"), None)
+    if not ga:
+        raise SystemExit(f"cultivadas_naturalizadas.csv: {r['especie']} no está en Grande Allende (2021)")
+    return (f"Estatus: {cat}.{extra} Grande Allende (2021, p. {ga['pagina']}) la cita como invasora, y su lista solo "
+            "incluye plantas introducidas que se reproducen solas (p. 212). POWO/WCVP no la registra en Venezuela. "
+            "Figura como Introducida / Naturalizada.")
+
+
 ESTATUS_CATALOGO = {}   # se llena en construir_json_web
 
 
@@ -2579,6 +2611,8 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
     notas_cultivada_vna = 0          # cultivadas del Catálogo naturalizadas en VNA según WCVP (nota en ficha)
     estatus_fuera_neotropico = []    # sin estatus WCVP en Venezuela y nativas solo fuera del Neotrópico → introducida
     estatus_por_griis = []           # sin estatus WCVP en Venezuela y exóticas según GRIIS → introducida
+    cultivadas_nat = leer_cultivadas_naturalizadas()   # regla 5c
+    estatus_por_obra = []            # cultivadas que una obra cita reproduciéndose solas → introducida
     cultivada_catalogo = {}          # powo_id -> [frase del Catálogo, páginas]: nativa/introducida y cultivada
     estatus_por_catalogo = Counter()  # sin estatus WCVP en Venezuela: estatus decidido por el Catálogo impreso
     griis_especies = {}              # powo_id -> [binomio con que la nombra GRIIS, 1 si invasora]
@@ -2648,6 +2682,13 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
             elif griis_por_acc.get(acc_id):
                 bio_status, motivo_estatus = 2, "griis"
                 estatus_por_griis.append(x["name"])
+        if x["powo_id"] in cultivadas_nat:
+            # (c) cultivada según las fuentes del catálogo, pero una obra posterior la cita reproduciéndose sola
+            if bio_status != 3 or x["name"] != cultivadas_nat[x["powo_id"]]["especie"]:
+                raise SystemExit(f"cultivadas_naturalizadas.csv: {x['name']} ya no figura como cultivada "
+                                 f"({BIO_STATUS_LIST[bio_status]}) o cambió de nombre: revisar la fila")
+            bio_status, motivo_estatus = 2, "obra"
+            estatus_por_obra.append(x["name"])
         if griis_por_acc.get(acc_id):
             gs = griis_por_acc[acc_id]
             griis_especies[x["powo_id"]] = [" / ".join(sorted({g["binomio"] for g in gs})),
@@ -2705,7 +2746,9 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
             gs = griis_por_acc.get(acc_id, [])
             griis_txt = (f" GRIIS Venezuela (Pagad {griis_cita['anio']}) la registra como especie exótica"
                          f"{' e invasora' if any(g['invasora'] for g in gs) else ''}." if gs else "")
-            if motivo_estatus == "fuera_neotropico":
+            if motivo_estatus == "obra":
+                notas_list.append(frase_cultivada_naturalizada(cultivadas_nat[x["powo_id"]]))
+            elif motivo_estatus == "fuera_neotropico":
                 notas_list.append(
                     "Estatus: POWO/WCVP la da como nativa solo fuera de la región neotropical y no la registra en "
                     f"Venezuela; según POWO no puede ser nativa del país.{griis_txt} Figura como Introducida / "
@@ -3002,6 +3045,10 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
           f"{dict(estatus_por_catalogo)} (antes de las reglas (a) y (b))")
     print(f"  - Sin estatus WCVP en VEN y nativas solo fuera del Neotrópico -> Introducida, con nota: {len(estatus_fuera_neotropico):,}")
     print(f"  - Sin estatus WCVP en VEN y exóticas según GRIIS -> Introducida, con nota: {len(estatus_por_griis):,} {estatus_por_griis}")
+    if len(estatus_por_obra) != len(cultivadas_nat):
+        raise SystemExit(f"cultivadas_naturalizadas.csv: especies que no están en el catálogo: "
+                         f"{sorted({r['especie'] for r in cultivadas_nat.values()} - set(estatus_por_obra))}")
+    print(f"  - Cultivadas que una obra cita reproduciéndose solas -> Introducida, con nota: {len(estatus_por_obra):,}")
     print(f"  - GRIIS Venezuela: {len(griis_regs)} vasculares, {len(griis_especies)} en flora.json, "
           f"{sum(v[1] for v in griis_especies.values())} invasoras en flora.json; sin cruce WCVP: {len(griis_sin_cruce)}")
 

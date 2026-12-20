@@ -459,6 +459,11 @@ def c13_invasoras() -> None:
         return
     real = json.loads(invasoras.SALIDA.read_text(encoding="utf-8"))
     check(real == esperado, f"invasoras.json = lo que genera el CSV ({len(esperado['species'])} especies); si falla: python scripts/invasoras.py")
+    bio = {s[19]: s[23] for s in flora["species"]}
+    with open(ROOT / "data-curacion" / "cultivadas_naturalizadas.csv", encoding="utf-8", newline="") as f:
+        nat = list(csv.DictReader(l for l in f if not l.startswith("#")))
+    mal = [r["especie"] for r in nat if bio.get(r["powo_id"]) != 2]
+    check(not mal, f"cultivadas_naturalizadas.csv: {len(nat)} especies figuran como introducidas" + (f"; no: {mal}" if mal else ""))
 
 
 def main() -> int:

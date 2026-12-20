@@ -869,7 +869,7 @@ export const INVASORAS = {
     explica: "Planta introducida de grado 3 o más en la escala de Grande Allende (2021): se ha extendido por ambientes naturales o seminaturales de Venezuela.",
   },
   alterado: {
-    titulo: "Planta naturalizada", label: "Naturalizada en ambientes alterados", short: "Naturalizada en ambientes alterados", cls: "pill-warn",
+    titulo: "Planta naturalizada", label: "Naturalizada en ambientes alterados", short: "Citada como invasora de ambientes alterados", cls: "pill-warn",
     explica: "Planta introducida de grado 2 o 2,5 en la escala de Grande Allende (2021): se reproduce sola en bordes de camino, barbechos o plantaciones forestales. Esa obra usa «invasora» en sentido amplio; aquí se reserva para las que invaden ambientes naturales o así las llama otra fuente.",
   },
   otra: {
@@ -877,7 +877,7 @@ export const INVASORAS = {
     explica: "Otra obra o el registro GRIIS la citan como invasora; Grande Allende (2021) no le da un grado, o le da menos de 3.",
   },
   nativa: {
-    titulo: "Opinión distinta sobre su origen", label: "Nativa según POWO, exótica según otra obra", short: "Nativa; exótica según otra obra", cls: "pill-warn",
+    titulo: "Opinión distinta sobre su origen", label: "Nativa según POWO, exótica según otra obra", short: "Nativa; otra obra la cita como exótica o invasora", cls: "pill-warn",
     explica: "Una obra la trata como exótica o invasora, pero POWO la da nativa de Venezuela. El estatus sigue a POWO y aquí no se considera invasora.",
   },
 };
