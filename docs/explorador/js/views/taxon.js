@@ -2,7 +2,7 @@
 // distribución global WCVP, conservación, ecología, bibliografía y sinónimos.
 import { DB, loadJSON, taxonHref, speciesFromArg, getEvidence, getWcvp, getCatalogoNombres, getNombresComunes, getMunicipios, getFichas, getObras, getEcoFlora, getGpsPointsOf, getCultivadasOf, getPdfCitas, getConservacion, getProtologos, getRespaldo, getInvasoras, getCorreccionesGbif } from "../store.js";
 import { evidenceDef, orderedKeys } from "../evidence.js";
-import { STATES, CONS, BASEMAPS, EVIDENCE, REFS, refFull, STATE_LIST_KEYS, COUNTED_KEYS, AUDIT_KEYS, EVIDENCE_BY_KEY, cuentaComoPresencia, refName, refIn, refCite, synStatus, RESPALDO_NIVELES, NOMBRES_CUESTIONADOS, CUESTIONADA_POWO, REGISTRO_DUDOSO, INVASORAS, gradoInvasion, citaFicha, CORRECCIONES_GBIF, ESTATUS_CULTIVADA } from "../config.js";
+import { STATES, CONS, BASEMAPS, EVIDENCE, REFS, refFull, STATE_LIST_KEYS, COUNTED_KEYS, AUDIT_KEYS, EVIDENCE_BY_KEY, cuentaComoPresencia, refName, refIn, refCite, synStatus, RESPALDO_NIVELES, NOMBRES_CUESTIONADOS, CUESTIONADA_POWO, REGISTRO_DUDOSO, INVASORAS, gradoInvasion, citaFicha, enlacesAviso, PROYECTO, CORRECCIONES_GBIF, ESTATUS_CULTIVADA } from "../config.js";
 import { $, $$, esc, safeUrl, fmt, sciName, sciAuth, consBadge, evBadge, toast, ICONS, loadVendor, mapTouchOptions, MAP_LOCALE } from "../ui.js";
 
 let miniMap = null;
@@ -78,6 +78,7 @@ export async function render(root, { args }) {
   const ipniUrl = sp.powoId ? `https://www.ipni.org/n/${encodeURIComponent(sp.powoId)}` : null;
   const gbifUrl = `https://www.gbif.org/species/search?q=${encodeURIComponent(sp.name)}`;
   const tropicosUrl = `https://www.tropicos.org/name/Search?name=${encodeURIComponent(sp.name)}`;
+  const aviso = enlacesAviso(sp.name, location.href.split(/[?#]/)[0] + taxonHref(sp));
   const iucnUrl = sp.iuUrl ? `https://www.iucnredlist.org/species/${sp.iuUrl.split("/").map(encodeURIComponent).join("/")}` : null;
 
   const sections = [
@@ -91,6 +92,7 @@ export async function render(root, { args }) {
     ["bibliografia", "Bibliografía regional"],
     ["sinonimos", `Sinónimos (${sp.synonyms.length})`],
     ["fuentes", "Fuentes"],
+    ["aviso", "Avisar de un error"],
   ];
 
   root.innerHTML = `
@@ -234,6 +236,15 @@ export async function render(root, { args }) {
           ${iucnUrl ? `<li><a href="${iucnUrl}" target="_blank" rel="noopener">UICN ↗</a></li>` : ""}
         </ul>
         <p class="cite">Cita sugerida de esta ficha: ${esc(citaFicha(`${sp.name}${sp.author ? ` ${sp.author}` : ""}`, location.href.split("#")[0] + taxonHref(sp)))} Si usas un dato concreto, cita también su fuente.</p>
+      </section>
+
+      <section id="sec-aviso" class="t-sec">
+        <h2>Avisar de un error</h2>
+        <p>¿Ves un dato equivocado en esta ficha? Dinos cuál es y, si puedes, la obra o el ejemplar que lo corrige.</p>
+        <ul class="links">
+          <li><a href="${esc(aviso.correo)}">Avisar por correo</a> <span class="muted">${esc(PROYECTO.correo)}</span></li>
+          <li><a href="${esc(aviso.github)}" target="_blank" rel="noopener">Avisar en GitHub ↗</a> <span class="muted">aviso público; hace falta una cuenta</span></li>
+        </ul>
       </section>
     </div>
 

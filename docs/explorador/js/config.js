@@ -269,7 +269,17 @@ export const PROYECTO = {
   anio: "2026",
   titulo: "Flora vascular de Venezuela: explorador botánico y geoespacial",
   repositorio: "https://github.com/napomalpica/flora-venezuela-explorer",
+  correo: "napomalpica@gmail.com",
 };
+// «Avisar de un error» de cada ficha: correo o aviso público en GitHub, con la especie y su dirección ya escritas
+export function enlacesAviso(nombre, url) {
+  const asunto = encodeURIComponent(`Error en la ficha de ${nombre}`);
+  const cuerpo = encodeURIComponent(["Ficha: " + nombre, url, "", "Qué dato está mal:", "", "Dato correcto y fuente (obra y página, ejemplar o enlace):", ""].join("\r\n"));
+  return {
+    correo: `mailto:${PROYECTO.correo}?subject=${asunto}&body=${cuerpo}`,
+    github: `${PROYECTO.repositorio}/issues/new?title=${asunto}&body=${cuerpo}`,
+  };
+}
 export const fechaConsulta = (d = new Date()) => d.toLocaleDateString("es-VE", { day: "numeric", month: "long", year: "numeric" });
 // «Malpica, N. H. 2026. Flora vascular de Venezuela: … Software y base de datos. https://… (consultado: 6 de diciembre de 2026).»
 export const citaProyecto = (fecha = fechaConsulta()) =>
