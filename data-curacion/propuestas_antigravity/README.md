@@ -368,7 +368,7 @@ Son 11.722 ejemplares: se pueden leer ficha por ficha. Las otras 2.084 especies 
 
 - `especies_objetivo.csv`: las especies del portal sin ningún punto válido. `prioridad` 1 = no tienen ni estado; 2 = tienen estado, pero ningún punto. Dentro de cada una, primero las endémicas. `ejemplares_gbif_sin_coordenada` y `gbif_species_keys` dicen qué hay en GBIF; un 0 significa que hay que buscar directamente en los herbarios. Las claves son numéricas, las de la API; las de `gbif_venezuela.zip` son de otra taxonomía (p. ej. `3ZFLC`): entre ambos, cruza por `gbifID` o por nombre, nunca por clave.
 - `nombres_fuera_del_portal.csv`: 2.932 nombres (7.759 ejemplares) con ejemplares venezolanos sin coordenadas que no están en el portal. Son pistas, no especies nuevas: muchos son sinónimos, grafías (*Miconia theizans* = *M. theaezans*), errores de identificación o plantas excluidas a propósito.
-- `data-fuentes/gbif_venezuela_completa.zip`, si el autor ya lo puso (Darwin Core Archive con y sin coordenadas). Si no está, usa la API de GBIF (`/occurrence/search` con `country=VE`, `hasCoordinate=false`, `speciesKey`).
+- `data-fuentes/gbif_venezuela_completa.zip`: Darwin Core Archive con 631.059 ejemplares, con y sin coordenadas (DOI 10.15468/dl.q4n35m). `occurrence.txt` trae estado, municipio y localidad literal; `multimedia.txt`, los enlaces a las imágenes; `verbatim/identification.txt`, las redeterminaciones; se unen por `gbifID`. TSV sin comillas: léelo con `scripts/leer_gbif.py` (`lector`).
 
 Antes de empezar lee `CLAUDE.md`, `scripts/calidad_gbif.py` y los informes de las tareas 5 (fases B y D), 7 y 9. No repitas lo ya resuelto en `conflictos_estado_gbif.csv`, `coordenadas_erroneas_gbif.csv` y `redeterminaciones_gbif.csv`.
 
@@ -394,9 +394,29 @@ Antes de empezar lee `CLAUDE.md`, `scripts/calidad_gbif.py` y los informes de la
 - **Cultivadas**: `si` en `cultivada`. No son presencia silvestre.
 - **Homónimos de otros países**: «Amazonas» también es de Brasil, Colombia y Perú; «Bolívar», «Sucre» y «Miranda», de Colombia. Confirma el país en la etiqueta.
 
+#### Control de centroides (obligatorio en toda coordenada, también en las del museo)
+
+Una coordenada **no es un punto** si cumple una sola de estas condiciones; la fila baja a `municipio`, `estado` o `pais`, con `lat` y `lon` vacías y la coordenada descartada en `nota`:
+
+1. La localidad de la etiqueta está vacía o solo nombra el país, un estado, un municipio, un distrito o una región amplia («Gran Sabana», «Llanos», «Andes», «Alto Orinoco»), aunque la coordenada tenga muchos decimales.
+2. Es la misma coordenada de localidades claramente distintas.
+3. Su incertidumbre declarada o estimada supera los 10 km.
+4. Está redondeada al grado o al medio grado.
+5. Cae fuera del estado de la etiqueta, en el mar o a una altitud incompatible con la etiqueta.
+
+Si está a menos de 2 km del centro geométrico del país, de un estado (`docs/explorador/data/estados.geojson`) o de un municipio (`municipios.geojson`), es **sospechosa**: solo se acepta si la etiqueta nombra un lugar concreto que está ahí, con su prueba. En la duda, sin punto.
+
+#### Datos que no entran
+
+- Ejemplares sin determinar a especie, «cf.», «aff.» o «sp.».
+- Filas sin enlace al ejemplar o sin etiqueta transcrita.
+- Duplicados del mismo colector y número: una sola fila, con los demás `gbif_id` en `nota`.
+- Localidades supuestas por la distribución de la especie o por el itinerario del colector.
+- Puntos que repiten, a menos de 1 km, otro que la especie ya tiene.
+
 #### Fases
 
-**Fase 0. Piloto (`0_piloto/`): 30 especies** de prioridad 1: 10 con ejemplares en París o Meise, 10 en el Smithsonian y 10 en otros herbarios. Los tres archivos de abajo, con su `INFORME.md`. **Para aquí y avisa al autor:** Claude Code revisa el piloto antes de seguir, para no repetir un error en miles de filas.
+**Fase 0. Piloto (`0_piloto/`): 30 especies** de prioridad 1: 10 con ejemplares en París o Meise, 10 en el Smithsonian y 10 en otros herbarios; **y 20 puntos actuales del portal** sospechosos de ser centroides, comparados con su etiqueta (van a `correcciones.csv`; los que resulten buenos, al informe). Los tres archivos de abajo, con su `INFORME.md`. **Para aquí y avisa al autor:** Claude Code revisa el piloto antes de seguir, para no repetir un error en miles de filas.
 
 **Fase 1. Especies sin estado** (`1_sin_estado/`): toda la prioridad 1, una especie tras otra. En cada especie, hasta 10 ejemplares, primero los tipos y los de estados distintos: no hace falta leer 200 de una misma especie.
 
