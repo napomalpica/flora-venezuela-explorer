@@ -12,10 +12,12 @@
 // poblar su clave en el resolver correspondiente.
 // =============================================================================
 import { EVIDENCE, EVIDENCE_BY_KEY, NATIONAL_SOURCE_COLORS, NATIONAL_SOURCES, refFull, FALLBACK_PALETTE } from "./config.js";
-import { DB, getEvidence, getAreasGps, newRecord, addWork } from "./store.js";
-import { evidenceFromReport } from "./analisis.js";
+import { DB, getEvidence, getAreasGps, getObras, newRecord, addWork } from "./store.js";
+import { evidenceFromReport, isRevision } from "./analisis.js";
 
 const rec = newRecord;
+// Publicaciones con lista de estados en evidencia.json que cuentan como presencia en el país
+const PAIS_KEYS = ["pro", "lrf", "arb"];
 
 function addGps(out, layerData) {
   if (!layerData) return;
@@ -33,11 +35,20 @@ const RESOLVERS = {
   // Escala nacional: las "evidencias" son las fuentes declaradas en flora.json
   // (meta.fuentes). Se generan dinámicamente: si el pipeline añade una fuente,
   // aparece aquí sin tocar código.
+  // Además, las publicaciones que documentan la especie en el país (evidencia.json), aunque no la hayan
+  // creado en el catálogo: toda obra regional o revisión, protólogo o lista roja con la especie en Venezuela
+  // (antes el país solo mostraba las especies añadidas por una obra; petición del autor, 2026-12-20).
   async pais() {
+    const [ev, obras] = await Promise.all([getEvidence(), getObras()]);
     const out = new Map();
     for (const sp of DB.todas) {   // las cuestionadas solo se ven con su filtro (store.js → applyFilters)
       const r = rec();
       for (const i of sp.src) r.keys.add(`src${i}`);
+      const e = ev.raw.species[sp.id];
+      if (e) {
+        for (const [obra] of e.reg || []) addWork(r, obras.get(obra) && isRevision(obras.get(obra)) ? "rev" : "reg", obra);
+        for (const k of PAIS_KEYS) if ((e[k] || []).length) r.keys.add(k);
+      }
       out.set(sp.id, r);
     }
     return out;

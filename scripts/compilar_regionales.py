@@ -356,6 +356,10 @@ def main():
                 if amin is not None or amax is not None:
                     e["alts"].append((amin, amax))
             lugar = (r.get("lugares") or "").strip()   # obra con lugares (scripts/lugares_obras.py)
+            # Una obra con un único lugar en lugares_obras.csv: ese lugar es toda su área y vale para cada fila
+            # (p. ej. el municipio de un estudio que no imprime coordenadas; decisión del autor, 2026-12-20)
+            if not lugar and len(LUGARES.get(id_obra, {})) == 1:
+                lugar = next(iter(LUGARES[id_obra]))
             if lugar:
                 if lugar not in LUGARES.get(id_obra, {}):
                     raise SystemExit(f"{id_obra}: el lugar «{lugar}» no está en lugares_obras.csv")

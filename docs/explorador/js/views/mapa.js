@@ -734,7 +734,8 @@ function presentKeys() { return new Set([...S.evMap.values()].flatMap((r) => [..
 function defaultEvSel() {
   const present = presentKeys();
   if (S.area.type === "zonas") return present;
-  return new Set([...present].filter((k) => (S.area.type === "pais" ? /^src\d+$/.test(k) : DEFAULT_EV_KEYS.includes(k))));
+  // País: las fuentes nacionales de flora.json y, como en un estado, los estudios publicados marcados por defecto
+  return new Set([...present].filter((k) => (S.area.type === "pais" && /^src\d+$/.test(k)) || DEFAULT_EV_KEYS.includes(k)));
 }
 
 // ¿La selección de fuentes es la de por defecto?
@@ -1011,7 +1012,7 @@ function fuentesWidget(ev, base, selN, { plegado = false } = {}) {
     </section>`;
   };
   const body = `<p class="small">Marca o desmarca para cambiar la lista y los gráficos. Una planta puede estar en varias fuentes; por eso estos números no se suman.${!ev.present.includes("cat") && ev.present.includes("pot") ? " El Nuevo Catálogo solo dice el estado: aquí sus plantas van entre las posibles." : ""}</p>
-    ${filterPanel(base)}<div class="ev-src">${S.area.type === "pais" ? filas(ev.present) : EVIDENCE_GROUPS.map(grupo).join("")}</div>`;
+    ${filterPanel(base)}<div class="ev-src">${S.area.type === "pais" ? filas(ev.present.filter((k) => /^src\d+$/.test(k))) + EVIDENCE_GROUPS.filter((g) => g.id === "estudios" || g.id === "aparte").map(grupo).join("") : EVIDENCE_GROUPS.map(grupo).join("")}</div>`;
   return plegado ? fold("fuentes", "Elegir las fuentes", body, { sub: esSeleccionDefecto() ? "" : plantas(selN) }) : widget(titulo, body);
 }
 

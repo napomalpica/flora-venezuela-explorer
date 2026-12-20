@@ -299,7 +299,7 @@ export const NATIONAL_SOURCES = {
   "PteridoPortal (Herbario)": { label: `PteridoPortal · especímenes de herbario ${refParen("pterido")}`, short: "PteridoPortal · herbario", ref: "pterido" },
   // Especies que solo documenta una obra regional o una revisión, aprobadas por el autor
   // (data-curacion/especies_nuevas_bibliografia.csv); la obra y la página van en la nota de la ficha.
-  "Bibliografía regional y revisiones": { label: "Bibliografía regional y revisiones taxonómicas (especies añadidas por una obra)", short: "Bibliografía" },
+  "Bibliografía regional y revisiones": { label: "Especies que solo registra una publicación (añadidas al catálogo por una obra)", short: "Añadida por una obra" },
 };
 
 // Compatibilidad con módulos que aún usan CITAS

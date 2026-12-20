@@ -289,7 +289,7 @@ export function snapAltRange([lo, hi]) {
 const bandInRange = (a0, lo, hi) => a0 >= lo && a0 < hi;
 
 // ---------------------------------------------------------------------------
-const isRevision = (m) => {
+export const isRevision = (m) => {
   const cat = String(m.categoria || "").toLowerCase();
   const tit = String(m.titulo || "").toLowerCase();
   if (/revisi[oó]n|monograf|taxonom|novedad/.test(cat)) return true;
