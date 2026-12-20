@@ -12,6 +12,7 @@ import { obraDocumentaEstado } from "../analisis.js";
 import { perfilHTML, perfilBreve } from "../perfil.js";
 import { createRelief } from "./mapa_relieve.js";
 import { createEsfuerzo } from "./mapa_esfuerzo.js";
+import { obraHeader, obraResumen, lineaObra, csvObra, cargarFichas, fichasListas } from "./mapa_obra.js";
 
 let AN = null;
 let REL = null;
@@ -203,7 +204,7 @@ function writeQuery() {
     base: S.basemap === DEFAULT_BASEMAP ? "" : S.basemap,
     metrica: S.metric === "total" ? "" : S.metric,
     esf: S.active.has("esfuerzo") && S.esfVista !== ESFUERZO_VISTAS[0].id ? S.esfVista : "",
-    area: S.area.type === "pais" || S.area.type === "custom" ? "" : `${S.area.type}:${S.area.id}`,
+    area: S.area.type === "pais" || S.area.type === "custom" ? "" : `${S.area.type}:${S.area.id}${S.area.toda ? ":obra" : ""}`,
     // Con las fuentes por defecto el enlace no las lleva: queda corto y vale aunque se añada una fuente
     ev: S.evSel == null || (S.evMap && S.evMode !== "only" && esSeleccionDefecto()) ? "" : S.evSel.size ? [...S.evSel].join(",") : "ninguna",
     modo: S.evMode === "any" ? "" : S.evMode,
@@ -592,6 +593,12 @@ function highlight(area) {
     if (area.layer === id || (id === "estados" && area.type === "estado")) flt = ["==", ["id"], id === "estados" ? area.id : Number(area.id)];
     S.map.setFilter(`${id}-hl`, flt);
   }
+  // Estudios situados con un punto: el elegido, en negro; los de otras obras, atenuados
+  if (S.map.getLayer("zonas-pt")) {
+    const z = area.layer === "zonas" ? area : null;
+    S.map.setPaintProperty("zonas-pt", "circle-color", z && !z.toda ? ["case", ["==", ["id"], Number(z.id)], "#111", "#c8553d"] : "#c8553d");
+    for (const p of ["circle-opacity", "circle-stroke-opacity"]) S.map.setPaintProperty("zonas-pt", p, z ? ["case", ["==", ["get", "id_obra"], z.props.id_obra], 1, 0.3] : 1);
+  }
 }
 
 function bboxOf(geom) {
@@ -613,6 +620,8 @@ async function resolveAreaMeta(area) {
   }
   const L = LAYERS.find((l) => l.areaType === area.type);
   if (!L) return { type: "pais", id: "VE", name: "Venezuela" };
+  // Estudio publicado: «zonas:N:obra» es la obra entera, no solo el lugar N (mapa_obra.js)
+  if (area.type === "zonas" && /:obra$/.test(area.id)) area = { ...area, id: area.id.replace(/:obra$/, ""), toda: true };
   const gj = await loadLayerGeo(L);
   const f = gj.features[Number(area.id)];
   if (!f) return { type: "pais", id: "VE", name: "Venezuela" };
@@ -652,6 +661,7 @@ async function selectArea(area, { fly = true, fromUrl = false, keepSel = false }
   // Fuentes activas: por defecto, config.js → DEFAULT_EV_KEYS (a escala nacional,
   // las fuentes nacionales srcN). Se quitan las que no tienen registros en esta área.
   const present = new Set([...S.evMap.values()].flatMap((r) => [...r.keys]));
+  if (area.type === "zonas") { S.evSel = null; S.evMode = "any"; }   // solo la obra elegida: no hay fuentes que escoger
   if (S.evSel == null) S.evSel = defaultEvSel();
   S.evSel = new Set([...S.evSel].filter((k) => present.has(k)));
   highlight(area);
@@ -716,6 +726,7 @@ function areaSpecies() {
 function presentKeys() { return new Set([...S.evMap.values()].flatMap((r) => [...r.keys])); }
 function defaultEvSel() {
   const present = presentKeys();
+  if (S.area.type === "zonas") return present;
   return new Set([...present].filter((k) => (S.area.type === "pais" ? /^src\d+$/.test(k) : DEFAULT_EV_KEYS.includes(k))));
 }
 
@@ -770,17 +781,16 @@ function formacionLines(name, { altitud = true } = {}) {
 // Zona analizada que es exactamente una formación vegetal (clic en la capa o «Analizar en detalle»)
 const formacionDeZona = (a) => (a.type === "custom" && a.zona?.items.length === 1 && a.zona.items[0].tipo === "formacion" && !a.zona.alt && !a.zona.formaciones ? a.zona.items[0].nombre : null);
 
+// Obra de la ficha abierta (área de la capa «zonas»), o null
+const obraDeArea = () => (S.area.type === "zonas" ? S.obras.get(S.area.props.id_obra) : null);
+
 function areaHeader() {
-  const a = S.area;
+  const a = S.area, o = obraDeArea();
+  if (o) return obraHeader(a, o);
   const fz = formacionDeZona(a);
-  const kick = a.type === "custom" ? AN.tipoZona(a) : { pais: "País", zonas: "Área de estudio de una obra" }[a.type];
-  const p = a.props || {};
+  const kick = a.type === "custom" ? AN.tipoZona(a) : { pais: "País" }[a.type];
   const lines = [];
-  if (a.type === "zonas") {
-    const o = S.obras.get(p.id_obra);
-    if (o) lines.push(esc(o.cita_completa));
-    if (p.precision) lines.push(`Precisión del polígono: ${esc(String(p.precision).replace(/_/g, " "))}`);
-  } else if (a.type === "custom") {
+  if (a.type === "custom") {
     // Formación vegetal: su ficha arriba (la altitud la explica el informe, con su cita)
     if (fz) lines.push(...formacionLines(fz, { altitud: false }));
     if (a.zona?.items.some((x) => x.tipo === "poligono")) lines.push(`<span class="small muted">El polígono dibujado o subido no se guarda en el enlace: descárgalo si quieres conservarlo.</span>`);
@@ -804,7 +814,7 @@ function renderPanel() {
   if (S.area.type === "esfuerzo") { S.panelClave = ""; ESF.panel(panel, S.area); return; }
   // Misma área y misma pestaña: se conserva la posición del panel (no salta arriba al marcar
   // una fuente o cambiar el orden). Otra área u otra pestaña: se empieza arriba.
-  const clave = `${S.area.type}|${S.area.id}|${S.area.name}|${S.tab}`;
+  const clave = `${S.area.type}|${S.area.id}${S.area.toda ? ":obra" : ""}|${S.area.name}|${S.tab}`;
   const prevBody = $("#panel-body");
   const mantener = prevBody && S.panelClave === clave;
   const top = mantener ? prevBody.scrollTop : 0, winTop = window.scrollY;
@@ -818,7 +828,12 @@ function renderPanel() {
   </div>`;
   panel.innerHTML = areaHeader() + tabs + `<div class="panel-body" id="panel-body"></div>`;
   const body = $("#panel-body");
-  body.innerHTML = S.tab === "especies"
+  const o = obraDeArea();
+  body.innerHTML = o
+    ? (S.tab === "especies" ? speciesList(sel)
+      : obraResumen({ area: S.area, o, ids: sel, evMap: S.evMap, ev: S.evidence, obras: S.obras, filteredIds: S.filteredIds, filtro: filterSentence(), zonas: S.geo.zonas })
+        + summaryWidgets(sel.filter((id) => S.evMap.get(id).keys.has("reg"))))
+    : S.tab === "especies"
     ? fuentesWidget(ev, base, sel.length, { plegado: true }) + speciesList(sel)
     : (S.area.type === "pais" ? "" : cifrasWidget(base, sel.length)) + fuentesWidget(ev, base, sel.length) + paisajeWidget()
       + summaryWidgets(scoped(sel)) + (S.area.type === "custom" ? AN.reportWidgets() : "");
@@ -1078,6 +1093,12 @@ function evBadges(r) {
 }
 
 function speciesList(sel) {
+  const o = obraDeArea();
+  if (o && !fichasListas()) {   // lo que dice la obra de cada planta se carga al abrir su lista
+    const tok = S.token;
+    cargarFichas().then(() => { if (tok === S.token && S.tab === "especies") renderPanel(); });
+    return `<div class="panel-loading"><div class="spinner"></div></div>`;
+  }
   const rows = speciesRows(sel);
   const pages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
   S.page = Math.min(S.page, pages);
@@ -1087,21 +1108,21 @@ function speciesList(sel) {
       <input type="search" id="list-q" placeholder="Filtrar por nombre o familia" value="${esc(S.listQ)}" />
       <label class="sort-lbl">Ordenar por
       <select id="list-sort" aria-label="Ordenar la lista por">
-        ${[["name", "Nombre científico (A–Z)"], ["family", "Familia (A–Z)"], ["ev", "Registrada por más fuentes"], ["rec", "Más registros con coordenadas"]].map(([v, l]) => `<option value="${v}" ${S.sort === v ? "selected" : ""}>${l}</option>`).join("")}
+        ${[["name", "Nombre científico (A–Z)"], ["family", "Familia (A–Z)"], ["ev", "Registrada por más fuentes"], ["rec", "Más registros con coordenadas"]].slice(0, o ? 2 : 4).map(([v, l]) => `<option value="${v}" ${S.sort === v ? "selected" : ""}>${l}</option>`).join("")}
       </select></label>
       <button type="button" class="btn-ghost" id="csv">${ICONS.download} CSV</button>
     </div>
-    ${listFilters()}
+    ${o ? "" : listFilters()}
     <p class="muted small">${fmt(rows.length)} especies${S.listQ || S.altLo !== "" || S.altHi !== "" || S.ecoSel.size ? " (con filtros del listado)" : ""}.</p>
     <ol class="sp-list">${slice.map(({ sp, r }) => `
       <li>
         <div class="sp-main"><a href="${taxonHref(sp)}">${sciAuth(sp.name, sp.author)}</a> <span class="fam">${esc(sp.family)}</span></div>
         <div class="sp-meta">${sp.bio === 0 ? '<span class="pill pill-end">Endémica</span>' : sp.bio >= 2 ? `<span class="pill pill-intro">${esc(DB.meta.bio_statuses[sp.bio].split(" /")[0])}</span>` : ""}${sp.lr !== "NE" ? consBadge(sp.lr, `${refName("libroRojo")}`) : ""}${sp.iu !== "NE" ? consBadge(sp.iu, "UICN") : ""}</div>
-        <div class="sp-ev">${evBadges(r)}</div>
-        <div class="sp-extra">Altitud: ${sp.altMin == null && sp.altMax == null ? "sin datos" : `${fmt(sp.altMin ?? sp.altMax)}–${fmt(sp.altMax ?? sp.altMin)} m`} · Fuentes: ${sp.src.map((i) => esc(DB.meta.fuentes[i])).join(", ")} · LR: ${esc(sp.lr)} / UICN: ${esc(sp.iu)}</div>
+        ${o ? lineaObra(o, sp, r) : `<div class="sp-ev">${evBadges(r)}</div>
+        <div class="sp-extra">Altitud: ${sp.altMin == null && sp.altMax == null ? "sin datos" : `${fmt(sp.altMin ?? sp.altMax)}–${fmt(sp.altMax ?? sp.altMin)} m`} · Fuentes: ${sp.src.map((i) => esc(DB.meta.fuentes[i])).join(", ")} · LR: ${esc(sp.lr)} / UICN: ${esc(sp.iu)}</div>`}
       </li>`).join("")}</ol>
     ${pager(S.page, pages)}`;
-  return widget("Lista de plantas", body);
+  return widget(o ? "Plantas que cita el estudio" : "Lista de plantas", body);
 }
 
 function listFilters() {
@@ -1117,7 +1138,8 @@ function listFilters() {
 }
 
 function exportCSV(sel) {
-  const rows = speciesRows(sel);
+  const rows = speciesRows(sel), o = obraDeArea();
+  if (o) return csvObra(S.area, o, rows);
   const present = orderedKeys(new Set(rows.flatMap(({ r }) => [...r.keys])));
   const workCols = present.filter((k) => WORK_KEYS.includes(k));
   const header = ["id", "nombre_aceptado", "autor_wcvp", "familia", "genero", "estatus_biogeografico", "libro_rojo_2020", "uicn", "alt_min_m", "alt_max_m", "fuentes_nacionales", "powo_id", "n_evidencias", ...present.map((k) => `ev_${k}`), "registros_gps_gbif", "registros_gps_pterido", ...workCols.map((k) => `obras_${k}`)];
@@ -1134,6 +1156,7 @@ function exportCSV(sel) {
 function bindPanel(panel, sel) {
   $("#area-reset", panel)?.addEventListener("click", () => selectArea({ type: "pais", id: "VE", name: "Venezuela" }));
   $$(".tabs button", panel).forEach((b) => b.addEventListener("click", () => { S.tab = b.dataset.tab; S.page = 1; writeQuery(); renderPanel(); }));
+  $$("[data-zona]", panel).forEach((b) => b.addEventListener("click", () => selectArea({ type: "zonas", id: b.dataset.zona, layer: "zonas" })));
   const evBars = $(".ev-src", panel);
   evBars?.addEventListener("click", (e) => {
     const g = e.target.closest("[data-grupo]");

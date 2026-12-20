@@ -60,17 +60,20 @@ const RESOLVERS = {
   // Formaciones vegetales y unidades de paisaje no tienen resolver: abren siempre el informe completo
   // (tipo custom; mapa.js → selectArea → runFromLayerArea), donde analisis.js asigna también «lre».
 
+  // Estudio publicado: solo lo que cita la propia obra (decisión del autor, 2026-12-20); los registros con
+  // coordenadas y las demás fuentes del área están en el informe (analisis.js).
   async zonas(area) {
-    const [g, ev] = await Promise.all([getAreasGps(), getEvidence()]);
+    const ev = await getEvidence();
     const out = new Map();
-    addGps(out, g.zonas?.[area.id]);
     const obra = area.props?.id_obra;
-    const lugar = area.props?.lugar;   // obra con lugares: solo las especies de este (lugares_obras.csv)
+    const lugar = area.toda ? "" : area.props?.lugar;   // obra con lugares: solo las especies de este (lugares_obras.csv)
     for (const sp of ev.byObra.get(obra) || []) {
       if (lugar && !(ev.raw.species[String(sp)].reg.find((r) => r[0] === obra)?.[2] || []).includes(lugar)) continue;
       if (!out.has(sp)) out.set(sp, rec());
       addWork(out.get(sp), "reg", obra);
     }
+    // Cultivadas según la obra: no dice en qué lugar, así que solo salen con la obra entera
+    if (!lugar) for (const sp of ev.cultByObra.get(obra) || []) if (!out.has(sp)) { out.set(sp, rec()); addWork(out.get(sp), "regc", obra); }
     return out;
   },
 };

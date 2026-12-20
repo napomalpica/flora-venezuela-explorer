@@ -69,7 +69,7 @@ js/evidence.js   Resolvers por tipo de área + contadores exactos (count / only 
 js/ui.js         Utilidades de interfaz (barras, insignias, CSV, popovers)
 js/nav.js        Hash ↔ estado y autocompletado
 js/analisis.js   Motor del analizador de áreas (4 niveles, recorte altitudinal por bandas DEM, lectura KML/KMZ/GeoJSON/GPX/Shapefile)
-js/views/*.js    Portada, mapa (+ mapa_analisis.js, mapa_relieve.js), catálogo, ficha de taxón, familias, fuentes
+js/views/*.js    Portada, mapa (+ mapa_analisis.js, mapa_relieve.js, mapa_esfuerzo.js, mapa_obra.js), catálogo, ficha de taxón, familias, fuentes
 ```
 
 ## Añadir una nueva fuente de evidencia

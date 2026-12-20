@@ -181,7 +181,7 @@ export async function getEvidence() {
   const ev = await loadJSON("evidencia");
   // Índices: por estado -> Map(sp -> {keys:Set, gg, gp, reg:[obra]})
   const byState = new Map(Object.keys(STATES).map((s) => [s, new Map()]));
-  const byObra = new Map();
+  const byObra = new Map(), cultByObra = new Map();
   const touch = (st, sp) => {
     if (!byState.has(st)) byState.set(st, new Map());
     const m = byState.get(st);
@@ -200,14 +200,18 @@ export async function getEvidence() {
       for (const st of sts) addWork(touch(st, sp), "reg", obra);
     }
     // Plantas cultivadas según una obra regional (clave «regc», lista de estados): qué obra lo dice
-    for (const [obra, sts] of e.regcO || []) for (const st of sts) addWork(touch(st, sp), "regc", obra);
+    for (const [obra, sts] of e.regcO || []) {
+      if (!cultByObra.has(obra)) cultByObra.set(obra, new Set());
+      cultByObra.get(obra).add(sp);
+      for (const st of sts) addWork(touch(st, sp), "regc", obra);
+    }
   }
   // Especies con alguna ubicación subnacional (estado o coordenada) confirmada en alguna fuente: un
   // registro dudoso («?»), «Sin desglose» o de planta cultivada solo no cuenta como ubicación
   // (auditorías H12 de 2026-12-03 y B2 de 2026-12-12; config.js → cuentaComoPresencia)
   DB.locatedIds = new Set();
   for (const [, m] of byState) for (const [sp, r] of m) if ([...r.keys].some(cuentaComoPresencia)) DB.locatedIds.add(sp);
-  evidenceDB = { raw: ev, byState, byObra };
+  evidenceDB = { raw: ev, byState, byObra, cultByObra };
   return evidenceDB;
 }
 

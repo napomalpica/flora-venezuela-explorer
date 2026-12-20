@@ -376,13 +376,13 @@ export const EVIDENCE = [
     base: true, key: "gg", short: "GPS · GBIF", label: `Ocurrencia georreferenciada · GBIF ${refParen("gbif")}`,
     color: "#6c9a1f", method: "Coordenada dentro del polígono",
     desc: "Al menos un registro de GBIF con coordenadas que caen dentro del área (cruce punto-en-polígono). Se indica el nº de registros. No cuentan las coordenadas de relleno: el centro del país o de un estado asignado a ejemplares cuya localidad solo dice «Venezuela» o el nombre de un estado (sobre todo del Field Museum), porque no son lugares de colecta. Tampoco cuentan, con la misma regla que «Herbario · GBIF» (calidad_gbif.py): los ejemplares cultivados (jardín botánico, vivero, arboreto…; se ven aparte, en la capa «Ejemplares cultivados»), los de incertidumbre mayor de 20 km, aquellos cuya altitud de etiqueta difiere más de 800 m del relieve en su coordenada, aquellos cuya coordenada cae a 10 km o más del estado que declara la etiqueta (p. ej. ejemplares de Los Roques con la latitud mal escrita, que caían en Amazonas), salvo que las pistas (Catálogo, demás ejemplares de la especie, altitud, localidad) indiquen que la coordenada es buena, y los puntos cuya altitud queda a más de 1.000 m de todos los demás puntos de la especie y fuera del rango del Catálogo (p. ej. un frailejón a 100 m). Cada corrección se explica en la ficha de la especie.",
-    scopes: ["estado", "anp", "cuencas", "ecosistemas", "zonas", "custom"], counted: true, presence: "area",
+    scopes: ["estado", "anp", "cuencas", "ecosistemas", "custom"], counted: true, presence: "area",
   },
   {
     base: true, key: "gp", short: "GPS · PteridoPortal", label: `Ocurrencia georreferenciada · PteridoPortal ${refParen("pterido")}`,
     color: "#138a72", method: "Coordenada dentro del polígono",
     desc: "Al menos un espécimen de PteridoPortal con coordenadas dentro del área. Se indica el nº de registros.",
-    scopes: ["estado", "anp", "cuencas", "ecosistemas", "zonas", "custom"], counted: true, presence: "area",
+    scopes: ["estado", "anp", "cuencas", "ecosistemas", "custom"], counted: true, presence: "area",
   },
   {
     base: true, key: "hg", short: "Herbario · GBIF", label: `Espécimen de herbario · GBIF ${refParen("gbif")} · estado por coordenada filtrada`,
@@ -744,9 +744,24 @@ export const LAYERS = [
     label: "Áreas de estudio de obras regionales",
     path: PORTAL + "zonas_regionales.geojson", nameProp: "nombre", idProp: "id_obra",
     citation: "Polígonos digitalizados del área de cada obra (zonas_regionales.geojson).",
-    info: "Área cubierta por cada inventario o catálogo regional. Combina la cita bibliográfica de la obra con ocurrencias GPS dentro del polígono.",
+    info: "Dónde se hizo cada estudio de plantas. Pulsa un área o un punto para ver la publicación y las plantas que cita.",
   },
 ];
+
+// Cómo se dibujó el área de un estudio (zonas_regionales.geojson → precision), en lenguaje llano
+const PRECISION_AREA = [
+  [/^lugar_de_la_obra/, "Lugar que nombra el estudio"],
+  [/^coordenadas/, "Coordenadas que da el estudio"],
+  [/^aproximado/, "Aproximado, según la descripción del estudio"],
+  [/^esquematico/, "Esquemático"],
+];
+export function precisionArea(p) {
+  const base = PRECISION_AREA.find(([re]) => re.test(p.precision || ""))?.[1] || "";
+  // La fuente del polígono, sin el nombre del archivo; un código de municipio no le dice nada al lector
+  const fuente = String(p.fuente_poligono || "").replace(/\s*\([^)]*\.geojson[^)]*\)/g, "").trim()
+    .replace(/\b[A-Z]{2}\b(?: [A-Z]{2}\b)*/g, (t) => (t.split(" ").every((s) => STATES[s]) ? t.split(" ").map((s) => STATES[s]).join(", ") : t));
+  return [base, /[a-z]/i.test(fuente) ? fuente : ""].filter(Boolean).join(": ");
+}
 
 // Mapas base y relieve: definidos en config_mapa.js (módulo propio para que la
 // configuración cartográfica crezca sin tocar este archivo).

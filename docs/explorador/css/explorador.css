@@ -1017,3 +1017,13 @@ abbr.hib { text-decoration: underline dotted; text-underline-offset: 2px; cursor
 .fold > .w-body { padding-top: 0; }
 .ana-bib details summary { cursor: pointer; color: var(--green-d); }
 @media (max-width: 1024px) { .ev-g-head, .mas > summary, .fold > summary { min-height: 44px; } .mas > summary { padding: 11px 0; } }
+
+/* Ficha de un estudio publicado (mapa_obra.js) */
+.panel-head .obra-tit { font-size: 21px; line-height: 1.3; }
+.obra-dl { grid-template-columns: 110px 1fr; font-size: 13.5px; line-height: 1.45; }
+.lugares { list-style: none; margin: 8px 0 0; padding: 0; }
+.lugares .lugar { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; width: 100%; box-sizing: border-box; padding: 6px 8px; border: 0; border-radius: var(--radius); background: none; font: inherit; font-size: 13.5px; text-align: left; color: var(--ink-2); }
+.lugares button.lugar { cursor: pointer; color: var(--green-dd); }
+.lugares button.lugar:hover { background: var(--bg); }
+.lugares .lugar.on { background: var(--bg); box-shadow: inset 3px 0 0 var(--green-d); font-weight: 500; }
+@media (max-width: 1024px) { .lugares button.lugar { min-height: 44px; align-items: center; } }
