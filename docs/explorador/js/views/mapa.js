@@ -734,7 +734,7 @@ function presentKeys() { return new Set([...S.evMap.values()].flatMap((r) => [..
 function defaultEvSel() {
   const present = presentKeys();
   if (S.area.type === "zonas") return present;
-  // País: las fuentes nacionales de flora.json y, como en un estado, los estudios publicados marcados por defecto
+  // País: las fuentes nacionales de flora.json y, como en un estado, la bibliografía marcada por defecto
   return new Set([...present].filter((k) => (S.area.type === "pais" && /^src\d+$/.test(k)) || DEFAULT_EV_KEYS.includes(k)));
 }
 
@@ -902,7 +902,7 @@ function cifrasWidget(base, nLista) {
     ${n ? `<div class="stack cifra-barra" aria-hidden="true"><span class="c-geo" style="width:${(c.geo.length / n) * 100}%"></span><span class="c-cita" style="width:${(c.cita.length / n) * 100}%"></span></div>` : ""}
     <ul class="cifra-lista">
       ${fila("c-geo", c.geo.length, plural(c.geo.length, "georreferenciada dentro del polígono", "georreferenciadas dentro del polígono"), "Hay al menos un ejemplar de herbario con coordenadas aquí.")}
-      ${c.cita.length ? fila("c-cita", c.cita.length, plural(c.cita.length, "citada sin coordenadas", "citadas sin coordenadas"), rep?.fullStates.length ? "El Nuevo Catálogo, la etiqueta de un ejemplar o un estudio dice que se encuentran aquí."
+      ${c.cita.length ? fila("c-cita", c.cita.length, plural(c.cita.length, "citada sin coordenadas", "citadas sin coordenadas"), rep?.fullStates.length ? `El ${refName("catalogo")}, la etiqueta de un ejemplar o un estudio dice que se encuentran aquí.`
         : base.some((id) => S.evMap.get(id).keys.has("mune")) ? "Un estudio o la etiqueta de un ejemplar dice que se encuentran aquí." : "Un estudio dice que se encuentran aquí.") : ""}
     </ul>
     ${c.potencial.length ? `<ul class="cifra-lista aparte">${fila("c-pot", c.potencial.length, plural(c.potencial.length, "posible, aparte", "posibles, aparte"), `Se citan ${deEstado} y viven a esta altitud, pero ninguna fuente las sitúa en esta zona.`)}</ul>` : ""}
@@ -983,6 +983,8 @@ function soloLink(k, n, texto = plural(n, "solo está en esta fuente", "solo est
 }
 
 /** De dónde salen los datos: grupos de fuentes (config.js → EVIDENCE_GROUPS). A escala nacional, las fuentes nacionales. */
+// País: primero las fuentes nacionales de flora.json, en su orden; después la bibliografía, de más a menos especies
+const ordenPais = (ev) => [...ev.present.filter((k) => /^src\d+$/.test(k)), ...ev.present.filter((k) => !/^src\d+$/.test(k)).sort((a, b) => ev.count[b] - ev.count[a])];
 function fuentesWidget(ev, base, selN, { plegado = false } = {}) {
   const titulo = "¿De dónde salen estos datos?";
   if (!ev.present.length) return widget(titulo, `<p class="muted">No hay plantas${filterSentence()} en esta zona.</p>`);
@@ -1011,8 +1013,8 @@ function fuentesWidget(ev, base, selN, { plegado = false } = {}) {
       ${unica && g.id === "catalogo" ? "" : `<details class="mas" data-fold="g-${g.id}"><summary>${unica ? "Ver la fuente" : `Ver las ${fmt(keys.length)} fuentes`}</summary>${filas(keys)}</details>`}
     </section>`;
   };
-  const body = `<p class="small">Marca o desmarca para cambiar la lista y los gráficos. Una planta puede estar en varias fuentes; por eso estos números no se suman.${!ev.present.includes("cat") && ev.present.includes("pot") ? " El Nuevo Catálogo solo dice el estado: aquí sus plantas van entre las posibles." : ""}</p>
-    ${filterPanel(base)}<div class="ev-src">${S.area.type === "pais" ? filas(ev.present.filter((k) => /^src\d+$/.test(k))) + EVIDENCE_GROUPS.filter((g) => g.id === "estudios" || g.id === "aparte").map(grupo).join("") : EVIDENCE_GROUPS.map(grupo).join("")}</div>`;
+  const body = `<p class="small">Marca o desmarca para cambiar la lista y los gráficos. Una planta puede estar en varias fuentes; por eso estos números no se suman.${!ev.present.includes("cat") && ev.present.includes("pot") ? ` El ${refName("catalogo")} solo dice el estado: aquí sus plantas van entre las posibles.` : ""}</p>
+    ${filterPanel(base)}<div class="ev-src">${S.area.type === "pais" ? filas(ordenPais(ev)) : EVIDENCE_GROUPS.map(grupo).join("")}</div>`;
   return plegado ? fold("fuentes", "Elegir las fuentes", body, { sub: esSeleccionDefecto() ? "" : plantas(selN) }) : widget(titulo, body);
 }
 

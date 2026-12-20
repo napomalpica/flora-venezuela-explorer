@@ -12,7 +12,7 @@
 // poblar su clave en el resolver correspondiente.
 // =============================================================================
 import { EVIDENCE, EVIDENCE_BY_KEY, NATIONAL_SOURCE_COLORS, NATIONAL_SOURCES, refFull, FALLBACK_PALETTE } from "./config.js";
-import { DB, getEvidence, getAreasGps, getObras, newRecord, addWork } from "./store.js";
+import { DB, getEvidence, getAreasGps, getObras, getInvasoras, newRecord, addWork } from "./store.js";
 import { evidenceFromReport, isRevision } from "./analisis.js";
 
 const rec = newRecord;
@@ -39,11 +39,13 @@ const RESOLVERS = {
   // creado en el catálogo: toda obra regional o revisión, protólogo o lista roja con la especie en Venezuela
   // (antes el país solo mostraba las especies añadidas por una obra; petición del autor, 2026-12-20).
   async pais() {
-    const [ev, obras] = await Promise.all([getEvidence(), getObras()]);
+    const [ev, obras, inv] = await Promise.all([getEvidence(), getObras(), getInvasoras()]);
+    const porObra = new Set((DB.meta.fuentesRaw || []).flatMap((n, i) => (NATIONAL_SOURCES[n]?.porObra ? [i] : [])));
     const out = new Map();
     for (const sp of DB.todas) {   // las cuestionadas solo se ven con su filtro (store.js → applyFilters)
       const r = rec();
-      for (const i of sp.src) r.keys.add(`src${i}`);
+      for (const i of sp.src) if (!porObra.has(i)) r.keys.add(`src${i}`);
+      if (inv?.species[String(sp.id)]) r.keys.add("exo");
       const e = ev.raw.species[sp.id];
       if (e) {
         for (const [obra] of e.reg || []) addWork(r, obras.get(obra) && isRevision(obras.get(obra)) ? "rev" : "reg", obra);

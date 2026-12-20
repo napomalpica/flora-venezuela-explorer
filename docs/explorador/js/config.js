@@ -299,7 +299,9 @@ export const NATIONAL_SOURCES = {
   "PteridoPortal (Herbario)": { label: `PteridoPortal · especímenes de herbario ${refParen("pterido")}`, short: "PteridoPortal · herbario", ref: "pterido" },
   // Especies que solo documenta una obra regional o una revisión, aprobadas por el autor
   // (data-curacion/especies_nuevas_bibliografia.csv); la obra y la página van en la nota de la ficha.
-  "Bibliografía regional y revisiones": { label: "Especies que solo registra una publicación (añadidas al catálogo por una obra)", short: "Añadida por una obra" },
+  "Bibliografía regional y revisiones": { label: "Bibliografía regional y revisiones taxonómicas (especies añadidas por una obra)", short: "Bibliografía",
+    // En el panel del país no va como barra: cada especie cuenta por la obra que la cita (evidence.js → pais)
+    porObra: true },
 };
 
 // Compatibilidad con módulos que aún usan CITAS
@@ -425,6 +427,14 @@ export const EVIDENCE = [
     color: "#b23a48", method: "Estados citados en la ficha de la especie",
     desc: `El estado aparece en la sección «Distribución y hábitat» de la ficha de la especie en el ${refName("libroRojo")}. Por ahora solo están transcritas las fichas de la selección de especies del estado Lara (data-curacion/libro_rojo_2020_fichas_lara.csv, con la página de cada ficha).`,
     scopes: ["estado", "custom"], stateList: true, presence: "area",
+  },
+  {
+    // Obras sobre plantas exóticas e invasoras de Venezuela (invasoras.json): citan la especie en el
+    // país, sin estado; solo existen a escala nacional (evidence.js → pais)
+    marcada: true, key: "exo", short: refCite("invasoras2021"), label: "Obras sobre plantas exóticas e invasoras de Venezuela",
+    color: "#8a5a83", method: "Especie citada para Venezuela, sin estado",
+    desc: `La especie figura para Venezuela en una obra sobre plantas exóticas e invasoras, sobre todo ${refName("invasoras2021")} ${refParen("invasoras2021")}. No dice en qué estado.`,
+    scopes: ["pais"], presence: "area",
   },
   {
     marcada: true, key: "arb", short: refCite("arbolesEndemicos"), label: refName("arbolesEndemicos"),
@@ -570,21 +580,22 @@ export const WORK_KEYS = EVIDENCE.filter((e) => e.works).map((e) => e.key);
 // cada grupo se abre para ver y marcar sus fuentes una a una. El número de un grupo es la UNIÓN de sus
 // especies, nunca la suma. «nombres» = cómo se llama cada fuente en el panel, en lenguaje llano.
 export const EVIDENCE_GROUPS = [
-  { id: "catalogo", nombre: "Nuevo Catálogo", color: "#2f6fb5", desc: "El libro de referencia de la flora del país (Hokche et al. 2008).",
-    nombres: { cat: "Nuevo Catálogo de la Flora Vascular de Venezuela" } },
+  { id: "catalogo", nombre: refName("catalogo"), color: "#2f6fb5", desc: "La obra de referencia de la flora del país: dice en qué estados vive cada especie.",
+    nombres: { cat: refName("catalogo") } },
   { id: "herbario", nombre: "Herbarios", color: "#d9a21b", desc: "Plantas colectadas y guardadas en herbarios (GBIF y PteridoPortal).",
     nombres: {
       gg: "Con coordenadas dentro del polígono · GBIF", gp: "Con coordenadas dentro del polígono · PteridoPortal",
       hg: "Colectadas en el estado · GBIF", hp: "Colectadas en el estado · PteridoPortal", mune: "La etiqueta nombra el municipio" } },
-  { id: "estudios", nombre: "Estudios publicados", color: "#c8553d", desc: "Inventarios, floras, revisiones de especialistas y listas rojas que dicen dónde vive cada planta.",
+  { id: "estudios", nombre: "Bibliografía", color: "#c8553d", desc: "Floras, inventarios, revisiones de especialistas y listas rojas que citan cada planta.",
     nombres: {
       reg: "Floras e inventarios regionales", rega: "Estudios hechos en esta zona", regt: "Floras que citan la planta en el estado",
       rev: "Revisiones de familias y géneros", pro: "Descripciones de especies y revisiones con ejemplares citados", munb: "Obras que nombran el municipio",
-      lrf: "Libro Rojo de la Flora: lugares de cada ficha", arb: "Lista roja de los árboles endémicos: estados de cada árbol", lre: "Libro Rojo de los Ecosistemas: plantas de la formación" } },
+      lrf: "Libro Rojo de la Flora: lugares de cada ficha", arb: "Lista roja de los árboles endémicos: estados de cada árbol", lre: "Libro Rojo de los Ecosistemas: plantas de la formación",
+      exo: "Obras sobre plantas exóticas e invasoras" } },
   { id: "aparte", nombre: "Posibles, dudosas y cultivadas", color: "#b9b9ae", desc: "Se cuentan aparte: no son registros de plantas silvestres en la zona.",
     nombres: {
-      pot: "Posibles según el Nuevo Catálogo", regp: "Posibles según floras regionales", revp: "Posibles según revisiones",
-      catQ: "Dudosas («?») en el Nuevo Catálogo", proQ: "Dudosas («?») en otras publicaciones", res: "Sin fuente identificada",
+      pot: `Posibles según el ${refName("catalogo")}`, regp: "Posibles según floras regionales", revp: "Posibles según revisiones",
+      catQ: `Dudosas («?») en el ${refName("catalogo")}`, proQ: "Dudosas («?») en otras publicaciones", res: "Sin fuente identificada",
       hgc: "Cultivadas · GBIF", hpc: "Cultivadas · PteridoPortal", proC: "Cultivadas · revisiones", regc: "Cultivadas · obras regionales" } },
 ];
 export const NOMBRE_LLANO = Object.assign({}, ...EVIDENCE_GROUPS.map((g) => g.nombres));
