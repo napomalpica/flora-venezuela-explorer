@@ -564,11 +564,13 @@ for (const [OID, CORTA] of [["flora_llanos_duno_2007", "Flora de los Llanos"], [
   for (const { properties: p } of G.features) {
     const d = p.d, c = p.c || 0;
     const e = d >= u.dens_alta && c >= u.comp_alta ? 3 : d >= u.dens_alta && c >= u.comp_media ? 2 : d >= u.dens_baja ? 1 : 0;
-    const b = p.b >= u.biblio_media ? 2 : p.b >= u.biblio_baja ? 1 : 0;
+    const b = p.b >= u.biblio_media ? 2 : Math.max(p.b, p.ba) >= u.biblio_baja ? 1 : 0;
+    const deArea = [...M.obras_localizadas, ...M.obras_solo_amplias];
     const sumaOb = p.ob.reduce((s, [, n]) => s + n, 0);
     if (p.k !== Math.max(e, b) || p.kb !== (b > e ? 1 : 0)) mal++;
     else if (p.n > p.ej || p.s > p.n || p.b > sumaOb || p.st < Math.max(p.s, p.b) || p.st > p.s + p.b) mal++;
     else if (p.ob.some(([o, n]) => !M.obras_localizadas.includes(o) || n > citadas.get(o))) mal++;
+    else if (p.am.some(([o, n]) => !deArea.includes(o) || n > citadas.get(o)) || p.e !== (p.ob.length ? p.ob.length + 1 : p.am.length ? 1 : 0)) mal++;
     else if ((p.c == null) !== (p.n < M.min_colectas)) mal++;
   }
   check(!mal, `R18 nivel, completitud y estudios de cada cuadro coherentes con sus datos${mal ? `; ${mal} no` : ""}`);

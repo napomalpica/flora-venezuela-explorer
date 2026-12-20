@@ -628,7 +628,7 @@ export const LAYER_GROUPS = [
 // scripts/esfuerzo_muestreo.py → UMBRALES y llegan en meta.umbrales: aquí solo los nombres y colores.
 export const NIVELES_CONOCIMIENTO = [
   { label: "Casi sin explorar", color: "#fdf1b8", frase: "El explorador casi no tiene colectas ni estudios de este lugar; puede haber estudios publicados que aún no incluye." },
-  { label: "Poco explorado", color: "#c2dc80", frase: "Hay algunas colectas o estudios de este lugar." },
+  { label: "Poco explorado", color: "#c2dc80", frase: "Hay algunas colectas o estudios de esta zona." },
   { label: "Conocido a medias", color: "#5fa346", frase: "Hay una base de colectas o de estudios, y aún quedan especies por registrar." },
   { label: "Mejor conocido", color: "#17501c", frase: "Tiene muchas colectas y la mayoría de las especies esperadas ya están registradas." },
 ];
@@ -641,7 +641,7 @@ export const MUESTREO_MIN_TIERRA = 0.5;
 // cortes: inicio de cada clase a partir de la segunda; nulo = color y texto de los cuadros sin ese dato.
 export const ESFUERZO_VISTAS = [
   { id: "nivel", prop: "k", label: "Resumen", cortes: [1, 2, 3], colores: NIVELES_CONOCIMIENTO.map((n) => n.color), clases: NIVELES_CONOCIMIENTO.map((n) => n.label),
-    nota: "Combina las colectas de herbario y los estudios publicados con lugar." },
+    nota: "Combina las colectas de herbario y los estudios publicados." },
   { id: "colectas", prop: "d", label: "Colectas", cortes: [0.5, 2, 8, 30, 100], colores: ["#f7fbe6", "#dcecae", "#b1d46c", "#74ab3c", "#3b7722", "#173f12"],
     clases: ["menos de 0,5", "0,5 a 2", "2 a 8", "8 a 30", "30 a 100", "100 o más"], nota: "Colectas de herbario por cada 100 km²." },
   { id: "completitud", prop: "c", label: "Completitud", cortes: [30, 40, 50, 60, 70], colores: ["#eaf4f7", "#bfe0e6", "#85c1d0", "#4797b8", "#236796", "#0d3460"],
@@ -650,8 +650,8 @@ export const ESFUERZO_VISTAS = [
   { id: "ultima", prop: "y", label: "Última colecta", cortes: [1980, 1990, 2000, 2010, 2020], colores: ["#fff5dc", "#fddca0", "#f9b45c", "#e67f2b", "#b64d12", "#6f2708"],
     clases: ["antes de 1980", "1980 a 1989", "1990 a 1999", "2000 a 2009", "2010 a 2019", "2020 o después"], nulo: { color: "#dedcd4", label: "Sin colectas" },
     nota: "Año del ejemplar de herbario más reciente." },
-  { id: "estudios", prop: "b", label: "Estudios", cortes: [1, 20, 100, 200, 400], colores: ["#faf7fb", "#e2d6ea", "#c2a9d4", "#9b76b8", "#714796", "#43206a"],
-    clases: ["ninguna", "1 a 19", "20 a 99", "100 a 199", "200 a 399", "400 o más"], nota: "Especies citadas por obras que estudian un lugar del cuadro." },
+  { id: "estudios", prop: "e", label: "Estudios", cortes: [1, 2, 3, 6, 11], colores: ["#faf7fb", "#e2d6ea", "#c2a9d4", "#9b76b8", "#714796", "#43206a"],
+    clases: ["ninguno", "solo de un área mayor que incluye el cuadro", "1 de un lugar del cuadro", "2 a 4", "5 a 9", "10 o más"], nota: "Obras publicadas que estudian el cuadro o un lugar de él." },
 ];
 
 export const LAYERS = [

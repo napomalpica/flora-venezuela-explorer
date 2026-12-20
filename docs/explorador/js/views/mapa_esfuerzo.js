@@ -90,11 +90,21 @@ export function createEsfuerzo(ctx) {
   function resumenCuadro(i) {
     const p = cuadro(i);
     const v = vista(), k = clase(v, p[v.prop]);
-    return `${esc(k < 0 ? v.nulo.label : v.id === "nivel" ? v.clases[k] : `${v.label}: ${v.clases[k]}`)}<br>${fmt(p.n)} colectas · ${fmt(p.ob.length)} ${p.ob.length === 1 ? "estudio de un lugar concreto" : "estudios de lugares concretos"} en el explorador${p.am.length ? `<br>${cubren(p)}` : ""}`;
+    return `${esc(k < 0 ? v.nulo.label : v.id === "nivel" ? v.clases[k] : `${v.label}: ${v.clases[k]}`)}<br>${fmt(p.n)} colectas · ${estudios(p)}`;
   }
 
-  // Obras cuya área de estudio incluye el cuadro pero es mayor que él (p. ej. la Flora de los Llanos)
-  const cubren = (p) => p.am.length === 1 ? "1 obra de área más amplia cubre la zona" : `${fmt(p.am.length)} obras de área más amplia cubren la zona`;
+  // Estudios del cuadro: los de un lugar suyo y los de un área mayor que lo incluye (p. ej. la cuenca del Caura)
+  const soloAmplias = (p) => p.am.filter(([id]) => !p.ob.some(([o]) => o === id));
+  function estudios(p) {
+    const a = soloAmplias(p).length, n = p.ob.length + a;
+    if (!n) return "ningún estudio en el explorador";
+    return `${fmt(n)} ${n === 1 ? "estudio" : "estudios"}${!a ? "" : p.ob.length ? ` (${fmt(a)} de un área mayor)` : " de un área mayor"}`;
+  }
+  // «1.250 especies · Cerro Duida, Río Cunucunuma»: lo que cita la obra y los lugares que nombra
+  const detalleObra = ([id, k, lug]) => {
+    const L = (lug || []).map((l) => S.obras.get(id)?.lugares?.[l]?.nombre || l).sort((a, b) => a.localeCompare(b, "es"));
+    return ` <b>${fmt(k)} ${k === 1 ? "especie" : "especies"}</b>${L.length ? `<br><span class="muted">${L.length === 1 ? "Lugar" : "Lugares"}: ${esc(L.slice(0, 8).join(", "))}${L.length > 8 ? ` y ${fmt(L.length - 8)} más` : ""}</span>` : ""}`;
+  };
 
   const obraLi = (id, extra = "") => {
     const o = S.obras.get(id);
@@ -106,7 +116,6 @@ export function createEsfuerzo(ctx) {
   function panel(root, area) {
     const p = cuadro(Number(area.id)), M = datos().meta, n = NIVELES_CONOCIMIENTO[p.k];
     const sinSitio = M.obras_sin_sitio.filter((id) => (S.obras.get(id)?.estados || []).some((s) => p.est.includes(s)));
-    const amplias = [...p.am, ...sinSitio].filter((id) => !p.ob.some(([o]) => o === id));
     const nPro = p.est.map((s) => [STATES[s] || s, M.protologos_por_estado[s] || 0]).filter(([, x]) => x);
     const claro = p.k < 2;
     root.innerHTML = `<div class="panel-head">
@@ -131,14 +140,18 @@ export function createEsfuerzo(ctx) {
           { info: "Ejemplares de GBIF y PteridoPortal con coordenada fiable. Los duplicados de una misma colecta repartidos entre herbarios cuentan una sola vez; en el gráfico por década se cuentan todos los ejemplares." })}
         ${widget("Estudios publicados del lugar", p.ob.length ? `
           <p class="sentence"><strong>${fmt(p.ob.length)}</strong> ${p.ob.length === 1 ? "obra cita" : "obras citan"} <strong>${fmt(p.b)}</strong> especies en lugares que están en este cuadro o lo tocan.</p>
-          <ul class="plain-list esf-obras">${p.ob.map(([id, k]) => obraLi(id, ` <b>${fmt(k)} ${k === 1 ? "especie" : "especies"}</b>`)).join("")}</ul>`
-          : `<p class="sentence">Ninguna obra regional del explorador estudia un lugar concreto de este cuadro.${p.am.length ? ` ${cubren(p)}, sin decir qué plantas se vieron justo aquí: están más abajo.` : ""}</p>`,
+          <ul class="plain-list esf-obras">${p.ob.map((x) => obraLi(x[0], detalleObra(x))).join("")}</ul>`
+          : `<p class="sentence">Ninguna obra regional del explorador estudia un lugar concreto de este cuadro.</p>`,
           { info: "Obras cuyo lugar de estudio (o el municipio que dan) no es mayor que un cuadro. Si el lugar queda entre dos cuadros, cuenta en ambos cuando cada uno tiene al menos la cuarta parte." })}
+        ${p.am.length ? widget("Estudios de un área mayor", `
+          <p class="sentence"><strong>${fmt(p.am.length)}</strong> ${p.am.length === 1 ? "obra estudia" : "obras estudian"} un área que incluye este cuadro y ${p.am.length === 1 ? "cita" : "citan"} <strong>${fmt(p.ba)}</strong> especies en ella.</p>
+          <ul class="plain-list esf-obras">${p.am.map((x) => obraLi(x[0], detalleObra(x))).join("")}</ul>`,
+          { info: "Estudian una cuenca, una sierra o una región mayor que un cuadro. Cuentan como estudios de la zona, pero no dicen en qué cuadro se vio cada planta: por sí solas llevan el cuadro como mucho a «Poco explorado»." }) : ""}
         ${p.pr.length ? widget("Protólogos y revisiones", `<p class="small">Citan plantas en un municipio que toca este cuadro:</p><ul class="plain-list esf-obras">${p.pr.map(([c, k]) => `<li>${esc(M.citas[c])} <b>${fmt(k)} ${k === 1 ? "especie" : "especies"}</b></li>`).join("")}</ul>`) : ""}
         ${p.n && p.b ? `<p class="small esf-union">Entre ejemplares y estudios hay <b>${fmt(p.st)}</b> especies distintas registradas.</p>` : ""}
-        ${widget("Obras de áreas más amplias", `
-          <p class="small">Incluyen esta zona o su estado, pero no dicen qué se vio en este cuadro, así que no cambian su nivel. El ${esc(refName("catalogo"))} también cita las plantas por estado.</p>
-          ${amplias.length ? `<details class="method"><summary>Ver ${fmt(amplias.length)} ${amplias.length === 1 ? "obra" : "obras"}</summary><ul class="plain-list esf-obras">${amplias.map((id) => obraLi(id)).join("")}</ul></details>` : ""}
+        ${widget("Obras que solo dan el estado", `
+          <p class="small">Citan plantas de ${esc(enEstados(p))} sin un lugar que se pueda situar en el mapa, así que no cambian el nivel del cuadro. El ${esc(refName("catalogo"))} también cita las plantas por estado.</p>
+          ${sinSitio.length ? `<details class="method"><summary>Ver ${fmt(sinSitio.length)} ${sinSitio.length === 1 ? "obra" : "obras"}</summary><ul class="plain-list esf-obras">${sinSitio.map((id) => obraLi(id)).join("")}</ul></details>` : ""}
           ${nPro.length ? `<p class="small">Protólogos y revisiones que citan plantas por estado: ${nPro.map(([s, x]) => `${esc(s)}, ${fmt(x)}`).join("; ")}.</p>` : ""}`)}
         <p class="small muted esf-union">Solo se ve lo que está digitalizado o integrado en el explorador. Un cuadro claro puede tener colectas guardadas en herbarios que aún no las han publicado.</p>
       </div>`;
@@ -157,8 +170,8 @@ export function metodoHTML(M, total) {
     <li><b>Cuadros.</b> El país se divide en ${fmt(total)} cuadros de ${M.lado_km} × ${M.lado_km} km. Los trozos pequeños de costa o frontera se unen al cuadro vecino.</li>
     <li><b>Colectas.</b> ${fmt(M.ejemplares_en_cuadros)} ejemplares de GBIF y PteridoPortal con coordenada fiable, que equivalen a ${fmt(M.colectas)} colectas: los duplicados del mismo colector, número y especie cuentan una vez.</li>
     <li><b>Completitud.</b> Especies registradas entre las esperadas, según el estimador Chao1 (${esc(refIn("chao1"))}). Es una estimación prudente: la flora real puede ser mayor. Medir así el esfuerzo de muestreo sigue la idea de ${esc(refName("knowbr"))}.</li>
-    <li><b>Estudios.</b> ${fmt(M.obras_localizadas.length)} obras regionales estudian un lugar que cabe en un cuadro. Otras ${fmt(M.obras_solo_amplias.length + M.obras_sin_sitio.length)} abarcan áreas mayores o solo dan el estado: se listan en cada cuadro, pero no cambian su nivel.</li>
-    <li><b>Resumen.</b> <i>${esc(NIVELES_CONOCIMIENTO[3].label)}</i>: al menos ${u.dens_alta} colectas por 100 km² y completitud de ${u.comp_alta} % o más. <i>${esc(NIVELES_CONOCIMIENTO[2].label)}</i>: las mismas colectas y completitud de ${u.comp_media} % o más, o estudios con ${u.biblio_media} especies o más. <i>${esc(NIVELES_CONOCIMIENTO[1].label)}</i>: al menos ${u.dens_baja} colectas por 100 km², o estudios con ${u.biblio_baja} especies o más. <i>${esc(NIVELES_CONOCIMIENTO[0].label)}</i>: el resto. Estos límites son una decisión de este proyecto.</li>
+    <li><b>Estudios.</b> ${fmt(M.obras_localizadas.length)} obras regionales estudian un lugar que cabe en un cuadro. Otras ${fmt(M.obras_solo_amplias.length)} estudian un área mayor: cuentan como estudio en todos los cuadros que incluye, pero por sí solas los llevan como mucho a «${esc(NIVELES_CONOCIMIENTO[1].label)}», porque no dicen en qué cuadro se vio cada planta. Las ${fmt(M.obras_sin_sitio.length)} restantes solo dan el estado, o un lugar sin situar, y no cambian el nivel.</li>
+    <li><b>Resumen.</b> <i>${esc(NIVELES_CONOCIMIENTO[3].label)}</i>: al menos ${u.dens_alta} colectas por 100 km² y completitud de ${u.comp_alta} % o más. <i>${esc(NIVELES_CONOCIMIENTO[2].label)}</i>: las mismas colectas y completitud de ${u.comp_media} % o más, o estudios con ${u.biblio_media} especies o más. <i>${esc(NIVELES_CONOCIMIENTO[1].label)}</i>: al menos ${u.dens_baja} colectas por 100 km², o estudios con ${u.biblio_baja} especies o más, también los de un área mayor. <i>${esc(NIVELES_CONOCIMIENTO[0].label)}</i>: el resto. Estos límites son una decisión de este proyecto.</li>
     <li><b>Límites.</b> Mide lo digitalizado y lo integrado en el explorador, no todo lo colectado. Los filtros de especies no cambian esta capa.</li>
   </ul>`;
 }

@@ -10,15 +10,20 @@ uno y siempre POR SEPARADO:
     s    especies; c = completitud, % (especies registradas / esperadas, Chao1; Chao 1984), solo con n >= MIN_COLECTAS
     y    año de la última colecta; dec = ejemplares por década
   Bibliografía del proyecto con lugar
-    ob   obras regionales cuyo sitio de estudio no es mayor que un cuadro: [id_obra, especies citadas en el sitio]
+    ob   obras regionales cuyo sitio de estudio no es mayor que un cuadro: [id_obra, especies citadas en el sitio,
+         lugares de la obra (obras.json → lugares)]
     b    especies distintas citadas por esas obras
     pr   protólogos y revisiones que sitúan una planta en un municipio del cuadro: [índice de cita, especies]
-    am   obras cuya área toca el cuadro pero es mayor que un cuadro: abarcan la zona, sin decir qué se vio en él
+    am   obras que estudian un área mayor que un cuadro y que lo incluye: [id_obra, especies citadas en esa área,
+         lugares]. Son estudios de la zona y cuentan como tales, pero no dicen en qué cuadro se vio cada planta
+    ba   especies distintas citadas por las obras de am
+    e    estudios del cuadro, para el mapa: 0 ninguno, 1 solo de un área mayor (am), n + 1 = n obras con sitio (ob)
   st     especies distintas entre ejemplares y obras con sitio (unión: nunca la suma)
   k      nivel de conocimiento, 0 a 3 (ver UMBRALES); kb = 1 si lo alcanza solo por la bibliografía
 
 Un sitio (polígono, punto o municipio que imprime la obra) cuenta en los cuadros que contienen al menos
-MIN_PARTE_SITIO de él y siempre en el que tiene la parte mayor. Las obras sin ningún sitio (solo dan el estado)
+MIN_PARTE_SITIO de él y siempre en el que tiene la parte mayor. El municipio solo se usa para las especies que la obra no sitúa ya en
+un sitio más preciso dentro de él. Las obras sin ningún sitio (solo dan el estado)
 no se reparten entre cuadros: van en meta.obras_sin_sitio. Las plantas cultivadas no cuentan.
 Las especies cuestionadas por la bibliografía (respaldo.json → meta.niveles_sin_contar) no cuentan como especies; sus
 colectas sí, porque la planta se colectó aunque el nombre esté en duda.
@@ -151,13 +156,14 @@ def completitud(especies: Counter, colectas: int):
     return round(100 * s / (s + (n - 1) / n * f1 * (f1 - 1) / (2 * (f2 + 1))))
 
 
-def nivel(dens, comp, b):
-    """(nivel 0-3, 1 si solo lo alcanza por la bibliografía)"""
+def nivel(dens, comp, b, ba):
+    """(nivel 0-3, 1 si solo lo alcanza por la bibliografía). Un estudio de área mayor que el cuadro llega como mucho
+    al nivel 1: hay estudio de la zona, pero no se sabe cuántas de sus especies se vieron en el cuadro."""
     u = UMBRALES
     comp = comp or 0
     e = (3 if dens >= u["dens_alta"] and comp >= u["comp_alta"] else
          2 if dens >= u["dens_alta"] and comp >= u["comp_media"] else 1 if dens >= u["dens_baja"] else 0)
-    p = 2 if b >= u["biblio_media"] else 1 if b >= u["biblio_baja"] else 0
+    p = 2 if b >= u["biblio_media"] else 1 if max(b, ba) >= u["biblio_baja"] else 0
     return max(e, p), int(p > e)
 
 
@@ -173,7 +179,7 @@ def main():
     xy = np.column_stack(A_M.transform([e[0] for e in E], [e[1] for e in E]))
     q, c = arbol.query_nearest(shapely.points(xy), max_distance=TOLERANCIA_FRONTERA_KM * 1000, all_matches=False)
     D = [{"ej": 0, "esp": Counter(), "vistas": set(), "y": None, "dec": Counter(), "ob": defaultdict(set),
-          "pr": defaultdict(set), "am": set()} for _ in cuadros]
+          "pr": defaultdict(set), "am": defaultdict(set), "lug": defaultdict(set)} for _ in cuadros]
     decadas = Counter()
     for k, cel in zip(q.tolist(), c.tolist()):
         _, _, sp, a, clave = E[k]
@@ -190,7 +196,7 @@ def main():
         d["esp"][sp] += 1
     print(f"2) {len(E):,} ejemplares con punto válido; {len(q):,} en un cuadro")
 
-    # --- Bibliografía: sitios de cada obra → (geometría, especies) ---
+    # --- Bibliografía: sitios de cada obra → (geometría, especies, lugar) ---
     mun = {f["properties"]["id"]: en_metros(f["geometry"]) for f in leer(DATOS / "municipios.geojson")["features"]}
     M = leer(DATOS / "municipios_especies.json")
     evid = leer(DATOS / "evidencia.json")["species"]
@@ -208,7 +214,7 @@ def main():
     sitios = []
     for f in leer(ZONAS)["features"]:
         o, lugar = f["properties"]["id_obra"], f["properties"].get("lugar")
-        sitios.append((o, en_metros(f["geometry"]), por_lugar[o, lugar] if lugar else por_obra[o]))
+        sitios.append((o, en_metros(f["geometry"]), por_lugar[o, lugar] if lugar else por_obra[o], lugar))
     de_mun, de_cita = defaultdict(set), defaultdict(set)
     for sid, ms in M["species"].items():
         if int(sid) in fuera:
@@ -218,7 +224,13 @@ def main():
                 de_mun[o, m].add(int(sid))
             for p in v.get("p", []):
                 de_cita[p, m].add(int(sid))
-    sitios += [(o, mun[m], s) for (o, m), s in de_mun.items()]
+    # Un municipio es menos preciso que el sitio de la obra: solo para las especies sin sitio menor dentro de él
+    de_obra = defaultdict(list)
+    for o, g, especies, _ in sitios:
+        de_obra[o].append((g, especies))
+    for (o, m), especies in de_mun.items():
+        ya = set().union(*[s for g, s in de_obra[o] if g.area <= mun[m].area and g.intersects(mun[m])])
+        sitios.append((o, mun[m], especies - ya, None))
 
     def repartir(g):
         """Cuadros de un sitio: los que tienen >= MIN_PARTE_SITIO de él y el de la parte mayor."""
@@ -235,19 +247,21 @@ def main():
         return out
 
     localizadas, con_area = set(), set()
-    for o, g, especies in sitios:
+    for o, g, especies, lugar in sitios:
         if not especies:
             continue
         if g.area <= AREA_CUADRO_KM2 * 1e6:
             destino = repartir(g)
             for i in destino:
                 D[i]["ob"][o] |= especies
+                D[i]["lug"]["ob", o] |= {lugar} - {None}
             if destino:
                 localizadas.add(o)
         else:
             for i in arbol.query(g, predicate="intersects"):
                 if cuadros[i].intersection(g).area >= 0.05 * cuadros[i].area:
-                    D[int(i)]["am"].add(o)
+                    D[int(i)]["am"][o] |= especies
+                    D[int(i)]["lug"]["am", o] |= {lugar} - {None}
                     con_area.add(o)
     citas, idx = [], {}
     for (p, m), especies in de_cita.items():
@@ -278,9 +292,10 @@ def main():
         km2 = g.area / 1e6
         n = sum(d["esp"].values())
         esp = Counter({s: v for s, v in d["esp"].items() if s not in fuera})
+        amplias = set().union(*d["am"].values())
         biblio = set().union(*d["ob"].values()) if d["ob"] else set()
         comp, dens = completitud(esp, n), 100 * n / km2
-        k, kb = nivel(dens, comp, len(biblio))
+        k, kb = nivel(dens, comp, len(biblio), len(amplias))
         niveles[k] += 1
         ests = sorted(((g.intersection(e).area, s) for s, e in est.items() if g.intersects(e)), reverse=True)
         muns = sorted(((g.intersection(mun[ids_mun[j]]).area, ids_mun[j]) for j in arbol_mun.query(g, predicate="intersects")),
@@ -291,14 +306,22 @@ def main():
             "mun": [nom[m] for a, m in muns if a >= 0.1 * g.area],
             "ej": d["ej"], "n": n, "d": round(dens, 2), "s": len(esp), "c": comp, "y": d["y"],
             "dec": {str(a): v for a, v in sorted(d["dec"].items())},
-            "ob": sorted(([o, len(v)] for o, v in d["ob"].items()), key=lambda x: (-x[1], x[0])),
-            "b": len(biblio), "pr": sorted([p, len(v)] for p, v in d["pr"].items()), "am": sorted(d["am"]),
+            **{c: sorted(([o, len(v), sorted(d["lug"][c, o])] for o, v in d[c].items()), key=lambda x: (-x[1], x[0]))
+               for c in ("ob", "am")},
+            "ba": len(amplias), "e": len(d["ob"]) + 1 if d["ob"] else int(bool(d["am"])),
+            "b": len(biblio), "pr": sorted([p, len(v)] for p, v in d["pr"].items()),
             "st": len(biblio | set(esp)), "k": k, "kb": kb}})
+    # De las obras que sitúan solo una parte de sus especies en un cuadro: cuántas
+    situadas = defaultdict(set)
+    for d in D:
+        for o, v in d["ob"].items():
+            situadas[o] |= v
     payload = {"type": "FeatureCollection", "meta": {
         "lado_km": LADO_KM, "min_colectas": MIN_COLECTAS, "min_parte_sitio": MIN_PARTE_SITIO, "umbrales": UMBRALES,
         "ejemplares": len(E), "ejemplares_en_cuadros": len(q), "colectas": sum(f["properties"]["n"] for f in feats),
         "decadas": {str(a): v for a, v in sorted(decadas.items())}, "cuadros_por_nivel": [niveles[k] for k in range(4)],
-        "obras_localizadas": sorted(localizadas), "obras_solo_amplias": solo_amplias, "obras_sin_sitio": sin_sitio,
+        "obras_localizadas": sorted(localizadas),
+        "especies_situadas": {o: [len(v), len(por_obra[o])] for o, v in sorted(situadas.items()) if o in con_area}, "obras_solo_amplias": solo_amplias, "obras_sin_sitio": sin_sitio,
         "protologos_por_estado": {s: len(v) for s, v in sorted(por_estado.items())},
         "citas": citas}, "features": feats}
     sellar(payload)

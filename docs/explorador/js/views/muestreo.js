@@ -87,11 +87,13 @@ export async function render(root, { query }) {
   for (const p of todos) for (const s of p.est) porEstado.set(s, (porEstado.get(s) || 0) + 1);
   const opciones = [...porEstado].sort(([a], [b]) => (STATES[a] || a).localeCompare(STATES[b] || b, "es"));
   let estado = porEstado.has(query.estado) ? query.estado : "", orden = query.orden === "mas" ? "mas" : "menos", abierta = false;
-  // Obras de área amplia: dan la planta por estado o región, no por lugar
+  // Obras que estudian un área mayor que un cuadro
   const amplias = M.obras_solo_amplias.map((id) => obras.get(id)).filter(Boolean).sort((a, b) => b.n_en_base - a.n_en_base);
-  const cuadrosDe = (id) => G.features.filter((f) => f.properties.am.includes(id)).length;
-  // Obras que sitúan solo una parte de sus especies en un lugar (p. ej. la Flora de los Llanos, en sus reservas forestales)
-  const mixtas = M.obras_localizadas.filter((id) => obras.has(id) && cuadrosDe(id)).map((id) => obras.get(id)).sort((a, b) => cuadrosDe(b.id_obra) - cuadrosDe(a.id_obra));
+  const cuadrosDe = (id) => G.features.filter((f) => f.properties.am.some(([o]) => o === id)).length;
+  const conSitio = (id) => G.features.filter((f) => f.properties.ob.some(([o]) => o === id)).length;
+  const enCuadros = (n) => `${fmt(n)} ${n === 1 ? "cuadro" : "cuadros"}`;
+  // Obras con lugares de distinto tamaño: un cerro cabe en un cuadro; la Gran Sabana o los Llanos, no
+  const mixtas = Object.keys(M.especies_situadas).filter((id) => obras.has(id)).map((id) => obras.get(id)).sort((a, b) => M.especies_situadas[b.id_obra][0] - M.especies_situadas[a.id_obra][0]);
 
   root.innerHTML = `<div class="page prose-page exp-page">
     <header><p class="entry-kicker">Esfuerzo de muestreo</p>
@@ -110,11 +112,13 @@ export async function render(root, { query }) {
         ${opciones.map(([s, n]) => `<option value="${esc(s)}"${s === estado ? " selected" : ""}>${esc(STATES[s] || s)} (${fmt(n)})</option>`).join("")}</select></label></div>
       <ul class="exp-lista" id="exp-lista"></ul>
       <button type="button" class="btn-ghost" id="exp-mas"></button></section>
-    <section><h2>Obras que no dan el lugar exacto</h2>
-      <p>${fmt(amplias.length)} obras estudian áreas más grandes que un cuadro. ${amplias[0] ? `La que más especies cita es ${esc(amplias[0].cita_corta)}: ${fmt(amplias[0].n_en_base)} especies, en un área que abarca ${fmt(cuadrosDe(amplias[0].id_obra))} cuadros.` : ""}</p>
-      <p>Estas obras dicen en qué estado o región está cada planta, pero no en qué cuadro. Por eso aparecen en la ficha de los cuadros que abarcan, pero no cambian su color. Un cuadro claro dentro de esas áreas puede estar más estudiado de lo que se ve.</p>
-      ${mixtas[0] ? `<p>Otras ${fmt(mixtas.length)} obras dan el lugar de algunas plantas y de las demás solo un área grande. La más extensa es ${esc(mixtas[0].cita_corta)}: ${fmt(mixtas[0].n_en_base)} especies en ${fmt(cuadrosDe(mixtas[0].id_obra))} cuadros. Solo cambian el color las plantas con un lugar que cabe en un cuadro.</p>` : ""}
-      <details class="method"><summary>Ver las ${fmt(amplias.length)} obras</summary><ul class="plain-list esf-obras">${amplias.map((o) => `<li>${esc(o.cita_completa)} <b>${fmt(o.n_en_base)} especies, ${fmt(cuadrosDe(o.id_obra))} cuadros</b></li>`).join("")}</ul></details></section>
+    <section><h2>Estudios de áreas grandes</h2>
+      <p>Hay estudios publicados en <b>${fmt(G.features.filter((f) => f.properties.e).length)}</b> de los ${fmt(G.features.length)} cuadros. En ${fmt(G.features.filter((f) => f.properties.e === 1).length)} de ellos, los estudios son solo de un área mayor que el cuadro, como una cuenca o una región.</p>
+      <p>Esos estudios cuentan en todos los cuadros que incluye su área. Como no dicen en qué cuadro se vio cada planta, por sí solos llevan el cuadro como mucho a «${esc(NIVELES_CONOCIMIENTO[1].label)}».</p>
+      ${mixtas.length ? `<details class="method"><summary>${fmt(mixtas.length)} obras nombran lugares de distinto tamaño</summary>
+        <p class="small">Los lugares pequeños, como un cerro o un pueblo, se sitúan en su cuadro. Los grandes, como la Gran Sabana, cuentan como área mayor.</p>
+        <ul class="plain-list esf-obras">${mixtas.map((o) => { const [a, n] = M.especies_situadas[o.id_obra]; return `<li>${esc(o.cita_completa)} <b>${fmt(a)} de ${fmt(n)} especies con un lugar situado, en ${enCuadros(conSitio(o.id_obra))}</b></li>`; }).join("")}</ul></details>` : ""}
+      <details class="method"><summary>${fmt(amplias.length)} obras estudian solo un área mayor que un cuadro</summary><ul class="plain-list esf-obras">${amplias.map((o) => `<li>${esc(o.cita_completa)} <b>${fmt(o.n_en_base)} especies, ${enCuadros(cuadrosDe(o.id_obra))}</b></li>`).join("")}</ul></details></section>
     <section><h2>Qué mide</h2>
       <p>Mide lo digitalizado y lo integrado en este explorador, no todo lo colectado. Un cuadro claro puede tener ejemplares en herbarios que no los han publicado. Tampoco indica cuántas especies viven allí. <a href="#/fuentes?sec=esfuerzo">Cómo se calcula</a>.</p></section>
   </div>`;

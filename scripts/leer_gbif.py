@@ -19,6 +19,10 @@ después, en cada script, sobre estas mismas filas.
 import csv
 import sys
 
+# Única descarga de GBIF que usa el portal. Cualquier otra que haya en el repositorio (p. ej. gbif_venezuela_completa.zip,
+# material de la tarea 12) repite los mismos ejemplares y los contaría dos veces.
+ZIP_PORTAL = "gbif_venezuela.zip"
+
 csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
 
 

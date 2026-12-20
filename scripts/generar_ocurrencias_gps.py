@@ -150,12 +150,10 @@ def discover_dwc_sources():
         low = p.name.lower()
         if low.endswith(".zip"):
             src, inner = classify_zip(p)
-            if src == "G":
+            if src == "G" and low == leer_gbif.ZIP_PORTAL:
                 gbif_sources.append((p, inner))
             elif src == "P":
                 pterido_sources.append((p, inner))
-        elif low == "occurrence.txt":
-            gbif_sources.append((p, None))
         elif low == "occurrences.csv":
             pterido_sources.append((p, None))
 
