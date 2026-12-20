@@ -348,3 +348,88 @@ Punto de partida, ya localizado por Claude Code:
 **Descargas.** El autor autoriza descargar los PDF de acceso abierto que necesites, en `llanos_cuadros/pdfs_abiertos/` (no se sube a GitHub). Si un sitio pide contraseña, pago o CAPTCHA, o bloquea la descarga, no lo rodees: anótalo como restringido. No recorras un repositorio entero con un script.
 
 **Antes de entregar:** abre de nuevo la fuente de 20 filas al azar de la parte B y de 10 citas de la parte A, y anota el resultado en `llanos_cuadros/INFORME.md` (fila, qué dice la fuente, si coincide). Si falla más de una, revisa la tabla entera.
+
+### 12. `localidades_herbarios`: localidades desde la fuente de origen (pedida por el autor el 2026-12-20)
+
+Objetivo: dar localización a las especies que no la tienen, leyendo las fichas y las etiquetas en los herbarios, y corregir las localidades erróneas. **Regla del autor: si la etiqueta solo permite llegar al estado, se dice «presencia en el estado» y no se pone punto.** Un punto es una referencia para el lector: nunca el centro de un estado, de un municipio ni del país.
+
+**Por qué hace falta.** La descarga de GBIF del portal (`data-fuentes/gbif_venezuela.zip`, 312.247 ejemplares) se pidió solo con coordenadas. GBIF tiene además unos 310.500 ejemplares de plantas vasculares de Venezuela **sin** coordenadas (consulta del 2026-12-20), que el portal no usa. Muchos dan el estado y la localidad. Los que más tienen: Smithsonian (US) 61.820, Tropicos/Missouri (MO) 43.781, Nueva York (NY) 26.888, Kew (K) 26.245, Naturalis (L, U, WAG) 25.052, IVIC 24.147, otros herbarios en Tropicos (entre ellos VEN) 18.305, Berkeley (UC) 12.771, París (P) 6.674 y 4.065 en REFLORA, Harvard (GH, A) 5.782, Meise/Bruselas (BR) 4.151.
+
+**Tamaño del trabajo:** 4.938 especies del portal no tienen ningún punto válido.
+
+| Prioridad | Especies | Endémicas | Con ejemplares en GBIF sin coordenada | Ejemplares que leer |
+|---|---:|---:|---:|---:|
+| 1. Sin estado | 1.244 | 174 | 458 (75 endémicas) | 1.136 |
+| 2. Con estado, sin punto | 3.694 | 987 | 2.396 (701 endémicas) | 10.586 |
+
+Son 11.722 ejemplares: se pueden leer ficha por ficha. Las otras 2.084 especies no tienen ejemplares sin coordenada en GBIF, al menos con un nombre que el portal reconozca: hay que buscarlas en los herbarios.
+
+#### Material de partida (en `localidades_herbarios/`)
+
+- `especies_objetivo.csv`: las especies del portal sin ningún punto válido. `prioridad` 1 = no tienen ni estado; 2 = tienen estado, pero ningún punto. Dentro de cada una, primero las endémicas. `ejemplares_gbif_sin_coordenada` y `gbif_species_keys` dicen qué hay en GBIF; un 0 significa que hay que buscar directamente en los herbarios. Las claves son numéricas, las de la API; las de `gbif_venezuela.zip` son de otra taxonomía (p. ej. `3ZFLC`): entre ambos, cruza por `gbifID` o por nombre, nunca por clave.
+- `nombres_fuera_del_portal.csv`: 2.932 nombres (7.759 ejemplares) con ejemplares venezolanos sin coordenadas que no están en el portal. Son pistas, no especies nuevas: muchos son sinónimos, grafías (*Miconia theizans* = *M. theaezans*), errores de identificación o plantas excluidas a propósito.
+- `data-fuentes/gbif_venezuela_completa.zip`, si el autor ya lo puso (Darwin Core Archive con y sin coordenadas). Si no está, usa la API de GBIF (`/occurrence/search` con `country=VE`, `hasCoordinate=false`, `speciesKey`).
+
+Antes de empezar lee `CLAUDE.md`, `scripts/calidad_gbif.py` y los informes de las tareas 5 (fases B y D), 7 y 9. No repitas lo ya resuelto en `conflictos_estado_gbif.csv`, `coordenadas_erroneas_gbif.csv` y `redeterminaciones_gbif.csv`.
+
+#### Dónde mirar
+
+1. **El registro completo de GBIF**, no solo `stateProvince`: también `verbatimLocality`, `county`, `municipality`, `habitat`, `occurrenceRemarks`. París suele poner el estado solo en `verbatimLocality`.
+2. **La ficha del museo y la imagen de la etiqueta** (enlaces en `occurrenceID`, `references` y `media`): París (science.mnhn.fr), Meise (botanicalcollections.be), Smithsonian (collections.nmnh.si.edu), Missouri (Tropicos), Nueva York (sweetgum.nybg.org), Kew, Naturalis (bioportal.naturalis.nl), Harvard, Ginebra, Berlín, Field Museum, Berkeley, Florida, Estocolmo, Madrid y JACQ (Viena y otros). Herbarios venezolanos (VEN, MER, MERF, MY, PORT, IVIC, TFAV, GUYN, CORO, IRBR, UOJ), si tienen portal público.
+3. **Ejemplares que no están en GBIF.** Busca la especie por su nombre aceptado y sus sinónimos en los portales anteriores y en JSTOR Global Plants (solo páginas abiertas). Antes de darlo por ausente de GBIF, búscalo por código de barras y por colector y número.
+
+#### Cuatro niveles de localización
+
+| `nivel` | Cuándo | `lat`, `lon` |
+|---|---|---|
+| `punto` | La etiqueta da coordenadas, o una localidad que se sitúa sin ambigüedad con una incertidumbre de 10 km o menos | Sí, con `incertidumbre_m` |
+| `municipio` | Solo se llega al municipio actual. «Distrito» y «departamento» no son municipios: ver `data-curacion/distritos_municipios.csv` | Vacío |
+| `estado` | Solo se llega al estado | Vacío |
+| `pais` | Solo «Venezuela», o una localidad que puede estar en dos estados | Vacío |
+
+- **Estado**: el impreso en la etiqueta, o el de un topónimo inequívoco, con la fuente que lo sitúa. Estados antiguos: «Distrito Federal» = DF; «Territorio Federal Amazonas» = AM; el «Estado Bolívar», «Los Andes» o «Zamora» del siglo XIX no tienen los límites actuales. «Caracas», «Maracaibo», «La Guaira» o «Angostura» en etiquetas antiguas pueden ser el puerto de envío, no el lugar de colecta: confianza `media` y nota.
+- **Punto-radio** (Chapman & Wieczorek 2020, *Georeferencing Best Practices*): centro de la localidad y radio que cubra su extensión, la distancia y la dirección. Topónimo, por este orden: `lugares_obras.csv` y `lugares_mapa.csv`; ejemplares de GBIF con coordenada fiable que nombren esa localidad; Nominatim. Comprueba que el punto cae en el estado de la etiqueta y que el terreno concuerda con su altitud.
+- **Coordenada que ya trae el museo**: comprueba que no sea el centro del país, del estado o del municipio, ni una coordenada repetida en localidades distintas. Si lo es, el ejemplar baja a `municipio` o `estado`.
+- **Un duplicado** (mismo colector, número y fecha) puede prestar su localidad solo si está determinado como la misma especie según la WCVP.
+- **Cultivadas**: `si` en `cultivada`. No son presencia silvestre.
+- **Homónimos de otros países**: «Amazonas» también es de Brasil, Colombia y Perú; «Bolívar», «Sucre» y «Miranda», de Colombia. Confirma el país en la etiqueta.
+
+#### Fases
+
+**Fase 0. Piloto (`0_piloto/`): 30 especies** de prioridad 1: 10 con ejemplares en París o Meise, 10 en el Smithsonian y 10 en otros herbarios. Los tres archivos de abajo, con su `INFORME.md`. **Para aquí y avisa al autor:** Claude Code revisa el piloto antes de seguir, para no repetir un error en miles de filas.
+
+**Fase 1. Especies sin estado** (`1_sin_estado/`): toda la prioridad 1, una especie tras otra. En cada especie, hasta 10 ejemplares, primero los tipos y los de estados distintos: no hace falta leer 200 de una misma especie.
+
+**Fase 2. Especies con estado y sin punto** (`2_sin_punto/`): prioridad 2, en lotes de 250 especies, cada uno con su subcarpeta. Solo hacen falta los ejemplares que den un punto, o un estado nuevo para la especie.
+
+**Fase 3. Errores de los puntos actuales** (`3_errores/`): en `docs/data/ocurrencias_gps.json` y `gbif_venezuela.zip`, las coordenadas con 5 o más localidades distintas en la misma institución, las que coinciden con el centro de un municipio o un estado (a menos de 1 km) y las especies con un solo punto. Compara cada una con la etiqueta.
+
+**Fase 4. Posibles especies nuevas** (`4_candidatas/`): de `nombres_fuera_del_portal.csv`. Primero el nombre aceptado en la WCVP; si ya está en el portal con otro nombre, no es candidata. Mira si el *Nuevo Catálogo* la excluye (`catalogo_2008_nombres_cuestionados.csv`) y quién determinó el ejemplar.
+
+#### Entrega (en cada fase)
+
+`ejemplares.csv`, una fila por ejemplar leído:
+
+```
+gbif_id,institucion,codigo_barras,nombre_en_ejemplar,nombre_portal,powo_id,colector,numero,fecha,etiqueta_transcrita,leido_en,estado,municipio,nivel,lat,lon,incertidumbre_m,origen_coordenada,fuente_toponimo,altitud_m,cultivada,tipo,determinador,anio_det,url_museo,url_imagen,confianza,nota
+```
+
+- `gbif_id` vacío = el ejemplar no está en GBIF (di en `nota` cómo lo comprobaste).
+- `etiqueta_transcrita`: la localidad tal cual, en su idioma. Lo ilegible, `[ilegible]`.
+- `leido_en`: `imagen`, `ficha_museo` o `registro_gbif`. No escribas `imagen` si no la has abierto.
+- `origen_coordenada`: `etiqueta`, `museo`, `duplicado` o `georreferenciada`. Nunca mezclados: el portal los guardará por separado.
+- `confianza`: `alta` (la etiqueta lo dice sin duda), `media` (con el motivo en `nota`). Lo que no llegue a `media` va a las dudas del informe.
+
+`correcciones.csv`, solo para ejemplares que el portal ya usa mal: `gbif_id,especie,powo_id,dato,valor_actual,valor_correcto,prueba,url_museo,confianza`. `dato` = `coordenada`, `estado`, `altitud`, `identificacion`, `cultivada` o `pais`. Propón la corrección; no borres nada. Un cambio de identificación necesita una anotación posterior en la lámina o una revisión publicada.
+
+`especies_revisadas.csv`: `powo_id,nombre,herbarios_consultados,ejemplares_leidos,resultado,nota`, con **todas** las especies de la fase. `resultado` = `punto`, `municipio`, `estado`, `sin_localidad` o `sin_ejemplares`. «No encontré nada» es un resultado válido.
+
+La fase 4 entrega además `candidatas.csv`: `nombre_gbif,nombre_aceptado_wcvp,powo_id,area_nativa_wcvp,ejemplares,estados,determinador,excluida_por_el_catalogo,publicacion_que_la_cita,url_museo,nota`.
+
+#### Reglas
+
+- **No inventes** coordenadas, municipios ni códigos de barras. Cada fila lleva un enlace que abre ese ejemplar. Un programa puede preparar las filas, pero `confianza` = `alta` exige haber leído la localidad.
+- **Consultas autorizadas:** la API de GBIF y los portales públicos de los herbarios, como mucho 1 consulta por segundo en cada sitio; Nominatim, igual y a mano. Puedes abrir las imágenes para leerlas; guarda el enlace, no la imagen. Si un sitio pide cuenta, pago o CAPTCHA, o bloquea, no lo rodees: anótalo.
+- **Localidades protegidas:** si el museo oculta la localidad por ser una especie amenazada, no la reconstruyas: solo el estado, con nota.
+- Guarda el avance en tu carpeta para poder retomar sin repetir consultas.
+- **Antes de entregar cada fase**, abre de nuevo 20 filas al azar y anota en `INFORME.md` qué dice la fuente y si coincide. Si falla más de una, revisa la tabla entera. El informe da también los totales por nivel y por herbario, las especies que ganan estado o punto, y las dudas.
