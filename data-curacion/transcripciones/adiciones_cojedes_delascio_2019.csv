@@ -1,0 +1,21 @@
+pagina_pdf,taxon_impreso,estados,lugar,alt_min,alt_max,familia,nota,municipios
+2,Asplenium pumilum SW.,,vallecito_tinaco,410,410,ASPLENIACEAE,"Municipio Tinaco, Vallecito, -/06/1976, F. Delascio y R. Jackson 4375 (CAR, EDIAGRO); autor impreso «SW.»",
+2,Dalbergia frutescens (Vell.) Britton.,,pacaraguas,140,140,FABACEAE,"Municipio Pao de San Juan Bautista, Pacaraguas, -/11/1976, F. Delascio y R. Jackson 4676 (CAR, EDIAGRO, VEN)",Pao de San Juan Bautista
+2,Peperomia tetraphylla (G. Forst.) Hook & ARM.,,cerro_azul,1100,1300,PIPERACEAE,"Municipio San Carlos, Cerro Azul, Fila La Blanquera, -/02/1979, F. Delascio 4084; autor impreso «Hook & ARM.» (errata por Arn.)",Ezequiel Zamora
+2,Helicteris pentandra L.,,galeras_el_pao,140,140,STERCULIACEAE,"Municipio Pao de San Juan Bautista, Galeras de El Pao, -/11/1976, Delascio y R. Jackson 4696 (VEN, EDIAGRO); grafía impresa «Helicteris»",Pao de San Juan Bautista
+2,Clerodendron ternifolium Kunth,,el_tiradero,100,100,VERBENACEAE,"Municipio Rómulo Gallegos, El Tiradero, -/07/1975, F. Delascio y R. López 3286 (CAR); grafía impresa «Clerodendron»",Rómulo Gallegos
+2,Echinodorus grandiflorus subsp. aurrus (Fasset) R.R. Haynes & Holm-Niels.,,las_maporas,140,140,ALISMATACEAE,"Municipio San Carlos, Las Maporas, -/06/1892 [sic, probable errata de fecha], F. Delascio y R. López 11706 (CAR, VEN, EDIAGRO); grafía impresa «aurrus (Fasset)»",Ezequiel Zamora
+2,Crinum erubescens L. f. ex Aiton.,,potrero_largo_canillal,450,450,AMARYLLIDACEAE,"Municipio San Carlos, Potrero Largo, Quebrada de Canillal, -/11/1976, F. Delascio y R. Jackson 4589 (CAR, VEN)",Ezequiel Zamora
+2,Hippeastrum elegans (Sprengel) H.E. Moore.,,los_caobitos,400,400,AMARYLLIDACEAE,"Municipio San Carlos, Los Caobitos, 06/06/1975, F. Delascio 2890 (CAR, VEN)",Ezequiel Zamora
+2,Hymenocallis bolivariana Traub.,,el_veladero,100,100,AMARYLLIDACEAE,"Municipio San Carlos, El Veladero, -/04/1976, F. Delascio y H. de Delascio 4242 (CAR)",Ezequiel Zamora
+2,Anthurium humboldtianum Kunth var. humboldtianum,,cerro_azul,1100,1300,ARACEAE,"Municipio San Carlos, Cerro Azul, Fila La Blanquera, -/02/1976, F. Delascio 4112 (CAR, VEN)",Ezequiel Zamora
+2,Anthurium subsagittatum (Kunth.) Kunth.,,cerro_azul,1100,1300,ARACEAE,"Municipio San Carlos, Cerro Azul, Fila La Blanquera, -/02/1976, F. Delascio 7639 (CAR, VEN)",Ezequiel Zamora
+2,Philodendron acutatum Schott.,,hato_pinero_morichito,60,60,ARACEAE,"Municipio Girardot, Hato Piñero, Morichito, 15/11/1977, F. Delascio y G. Gamarra 15708 (HEBHP)",Girardot
+2,Philodendron hederaceum. (Jacq.) Schott.,,itabana,100,100,ARACEAE,"Municipio San Carlos, Itabana, -/07/1997, F. Delascio 5575 (CAR); punto impreso tras «hederaceum.»",Ezequiel Zamora
+3,Xanthosoma undipes (K. Koch & Bouché) K. Koch,,vallecito_tinaco,420,420,ARACEAE,"Municipio Tinaco, Vallecito, Norte de Macapo, -/06/1977, F. Delascio y R. López (CAR)",
+3,Burmia flava Mart.,,hato_pinero_el_esparrame,60,60,BURMANNIACEAE,"Municipio Girardot, Hato Piñero, El Esparrame, 23/11/1996, F. Delascio y G. Gamarra; grafía impresa «Burmia» (errata por Burmannia)",Girardot
+3,Callisia filiformis (M. Martens & Galeotti) D. R. Hunt.,,cano_benito,80,100,COMMELINACEAE,"Municipio Pao, Caño Benito, -/07/1979, F. Delascio 7765 (CAR)",Pao de San Juan Bautista
+3,Dichorisandra villosula Mart. Ex Schult & Scult.,,la_leona,130,130,COMMELINACEAE,"Municipio San Carlos, La Leona, F. Delascio 5554 (CAR); autor impreso «Ex Schult & Scult.»",Ezequiel Zamora
+3,Costus villosissimus Jacq.,,quebrada_solano,230,230,COSTACEAE,"Municipio San Carlos, Quebrada Solano, -/11/1976, F. Delascio y R. Jackson 4636 (CAR)",Ezequiel Zamora
+3,Eleocharis capillacea Kunth.,,hato_pinero_los_arenales,60,60,CYPERACEAE,"Municipio Girardot, Hato Piñero, Los Arenales, Río Cojedes, 22/08/1999, F. Delascio 17672 (CAR, HEBHP)",Girardot
+3,Spirodela intermedia W. Kock.,,lagunita_anzoategui,100,100,LEMNACEAE,"Municipio Anzoátegui, Lagunita, -/06/1981, F. Delascio y R. López 9757 (EDIAGRO, VEN); autor impreso «W. Kock.»",Anzoátegui

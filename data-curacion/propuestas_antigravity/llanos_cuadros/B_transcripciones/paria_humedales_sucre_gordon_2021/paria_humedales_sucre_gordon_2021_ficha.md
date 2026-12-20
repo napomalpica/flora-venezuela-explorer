@@ -1,0 +1,25 @@
+# Ficha de obra — `paria_humedales_sucre_gordon_2021`
+
+- **Cita completa:** Gordon Colón, E., E. Zoppi de Roa, S. Ramos, L. Delgado, J. Berti & E. Montiel. 2021. Humedales de la península de Paria (estado Sucre, Venezuela): fisicoquímica de las aguas y composición de la vegetación. Acta Biol. Venez. 41(2): 207-263.
+  - *Fuente de los datos bibliográficos:* cabecera de p. 1 del PDF (`Acta Biol. Venez., 41(2):207-263`, `Julio-Diciembre 2021`; `Recibido: mayo 2021`, `Aceptado: octubre 2021`), descargado de Saber UCV (`https://saber.ucv.ve/ojs/index.php/revista_abv/article/view/23399`).
+- **Archivo PDF:** `pdfs_abiertos/Gordon_2022_Paria_SU.pdf` (57 pp.; relación de páginas: **impresa = PDF + 206**).
+- **Estados:** `SU` (Estado Sucre, municipios Cajigal y Mariño, vertiente sur de la península de Paria).
+- **Altitud del área de estudio:** «Esta planicie, piemontina y transicional, se extiende en una franja de 1 a 6 km de ancho desde las cercanías de El Pilar hasta Güiria. Su altura promedio es de unos 40 m s.n.m.» (p. 210 / PDF p. 4).
+- **Coordenadas impresas:** «localizada entre 10°27’00’’ y 10°42’32’’N, y 62°32’00’’ y 63°11’00’’O» (Materiales y Métodos, p. 209 / PDF p. 3; mapa de los 8 humedales en Fig. 3, p. 212 / PDF p. 6). Toca el cuadro 45 (SU MO, nivel 0).
+- **Lugares (`lugar`):** los 8 humedales de la Tabla 10 (pp. 247-248 / PDF pp. 41-42; descritos en pp. 212 y 215-216):
+  - `laguna_bohordal` (`LB`): Laguna de Bohordal (depresión Río Grande-Bohordal, municipio Cajigal).
+  - `laguna_rio_de_agua` (`LRA`): Laguna Río de Agua (represamiento de quebrada, Hato Río de Agua).
+  - `canal_catuaro` (`CC`): Canal de Catuaro (canal de irrigación).
+  - `pantano_jaramillo` (`PHJ`): Pantano herbáceo de Jaramillo (localidad Quebrada la Niña).
+  - `pantano_bajos_guayana` (`PHBG`): Pantano herbáceo Bajos de Guayana.
+  - `pantano_rio_de_agua` (`PHRA`): Pantano herbáceo Río de Agua (pastoreo de búfalos).
+  - `manglar_irapa` (`M1`): Manglar de Irapa (localidad Río Chiquito Abajo, municipio Mariño).
+  - `manglar_yaguaraparo` (`M2`): Manglar de Yaguaraparo (municipio Cajigal).
+- **Total de especies declarado:** **99 especies** totales inventariadas (gamma diversidad, Resumen p. 207 / PDF p. 1; p. 242 / PDF p. 36, remitiendo a un «Anexo 1» que **no fue incluido en el PDF publicado**), y **81 especies** registradas en las parcelas de muestreo de la Tabla 10 (p. 252 / PDF p. 46).
+  - **Filas transcritas en `paria_humedales_sucre_gordon_2021.csv`:** **131 filas** (especie × sitio) correspondientes a las **81 especies** impresas en la Tabla 10 (pp. 247-248 impresas / PDF pp. 41-42; tabla incrustada como imagen, leída a 220 dpi).
+  - **Diferencia explicada (-18 especies respecto a 99 declaradas):** el PDF termina en la p. 263 (PDF p. 57) con la bibliografía y omite el «Anexo 1» citado en p. 242; las 18 especies adicionales fuera de las parcelas no aparecen listadas en el PDF. (Algunas especies como *Sesuvium portulacastrum* se mencionan solo en texto de p. 250 / PDF p. 44 sin figurar en Tabla 10.)
+  - *Nota metodológica:* muestreo en 1999 (enero-abril y julio-octubre); ejemplares identificados y comparados en **VEN** y **LEPA** (IZET, UCV) (p. 213 / PDF p. 7). Tabla 10 no imprime familias (`familia` vacía).
+  - *Dudas / anomalías observadas en la Tabla 10:*
+    - `Salicornia perennis` lleva la marca `x` en `LB` en la Tabla 10 (p. 248 / PDF p. 42), pero en el texto de p. 250 se describe en el manglar `M2` (probable desplazamiento de columna en la maquetación original).
+    - `Spirodela intermedia` (1 `x`, Frec impresa `2`) y `Wolffia brasiliensis` (2 `x`, Frec impresa `3`) muestran discrepancia entre el número de `x` visibles y la columna `Frec` (p. 248 / PDF p. 42).
+    - Grafías impresas conservadas verbatim: `Acrostrichum aureum`, `Cleone gynandra`, `Gynerium saggitatum`, `Heliconia psitacorum`, `Hydrocotile humboldtii`, `Landoltia punctate`, `Panicum pilosun`, `Paspalum aff. conjugaton`, `Rhabsadenia biflora`, `Sagitaria guyanensis`, `Wolfiella lingulata`, `Wolfiella welwitschii`.

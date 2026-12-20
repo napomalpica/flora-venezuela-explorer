@@ -165,7 +165,7 @@ def de_obras(M: Municipios, cuenta, ids, st: Counter):
                 if "municipios" in (rd.fieldnames or []):
                     for r in rd:
                         if (r["municipios"] or "").strip():
-                            impresos[r["nombre_original"]] = municipios_impresos(M, r["municipios"], r["estados"], p.stem)
+                            impresos[r["nombre_original"]] = municipios_impresos(M, r["municipios"], r["estados"] or " ".join(d["meta"]["estados"]), p.stem)
         # Municipio único que nombra la obra para toda su área; manda sobre el deducido de la geometría
         texto = f"{d['meta'].get('titulo') or ''}; {d['meta'].get('area_geografica') or ''}"
         nombrado = {i for e in d["meta"].get("estados") or [] for i in M.en_texto(texto, e)}

@@ -1,0 +1,13 @@
+# Ficha de obra — `bloque_junin_llanos_gordon_2012`
+
+- **Cita completa:** Gordon, E. & M. J. Pardo. 2012. Riqueza y composición de especies promisorias de un sector de los Llanos Orientales, Venezuela. Acta Biol. Venez. 32(2): 99-180.
+  - *Fuente de los datos bibliográficos:* cabecera de p. 1 del PDF (`Acta Biol. Venez., Vol. 32(2): 99-180`, `Julio-Diciembre, 2012`), descargado de Saber UCV (`https://saber.ucv.ve/ojs/index.php/revista_abv/article/view/6358`).
+- **Archivo PDF:** `pdfs_abiertos/Gordon_Pardo_2012_Promisorias_Junin.pdf` (82 pp.; relación de páginas: **impresa = PDF + 98**).
+- **Estados:** `GU AN` (sureste del estado Guárico, Municipio Santa María de Ipire, y sur del estado Anzoátegui, Municipio José Gregorio Monagas; el Anexo 1 no asigna estado por especie, por lo que `estados` queda vacío en el CSV).
+- **Altitud del área de estudio:** la obra no da altitud.
+- **Coordenadas impresas:** no imprime coordenadas (mapa de ubicación del Bloque Junín de la Faja Petrolífera del Orinoco, ~7.820 km², en Fig. 1, p. 103 / PDF p. 5; cubre los cuadros de nivel 0 números 139 y 166, y marginalmente 112 y 167).
+- **Lugares (`lugar`):** vacío (el Anexo 1 clasifica las especies por unidades de vegetación del Bloque Junín —`STa`, `STacPc`, `BD`, `BR`, `BSsv`, `M`, `Ph`, `L`, `UA`—, anotadas en `nota`, sin separar localidades geográficas concretas).
+- **Total de especies declarado:** **377 especies** identificadas en total a partir de >1.500 especímenes botánicos (comparados en **VEN**, p. 103), de las cuales **171 especies** promisorias en 68 familias (Resumen, p. 99 / PDF p. 1; Resultados, p. 106 / PDF p. 8).
+  - **Filas transcritas en `bloque_junin_llanos_gordon_2012.csv`:** **172 filas** tomadas del Anexo 1 completo (pp. 129-133 impresas / PDF pp. 31-35).
+  - **Diferencia explicada (+1 respecto a 171 declaradas):** el Anexo 1 imprime **172 filas** (67 encabezados de familia) porque `Borreria capitata (Ruiz y Pav.) DC.` fue listada erróneamente bajo `Scrophulariaceae` (p. 133 / PDF p. 35) además de `Spermacoce capitata Ruiz y Pav., sin. Borreria capitata` bajo `Rubiaceae` en la misma página (p. 133 / PDF p. 35). Se transcribieron todas las filas tal como se imprimen y se dejó la nota correspondiente.
+  - *Dudas / grafías impresas conservadas verbatim:* `Marsilaceae`, `Heliconaceae`, `Maranthaceae`, `Amarantaceae`, `Caesalpinaceae`, `Hipoxidaceae`, `Copernicia tectorum (Kunth) Mart.)`, `Calathea c.f allouia`, `Spondias mombim`, `Clibadium surinamensis`, `Paulinia cururu`, `Allophylus racemosus SW.`, y varios nombres que incluyen `, sin. ...` en la misma celda del Anexo 1.

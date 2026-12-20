@@ -1,0 +1,21 @@
+# Ficha de obra — `rio_tigre_morichal_pena_2019`
+
+- **Cita completa:** Peña-Colmenarez, C. & E. Gordon-Colón. 2019 [2020]. Morichal de la cuenca alta del río Tigre (Anzoátegui, Venezuela): aguas, suelos y vegetación. Acta Biol. Venez. 39(2): 137-228.
+  - *Fuente de los datos bibliográficos:* cabecera de p. 1 del PDF (`Acta Biol. Venez., Vol. 39(2):137-228`, `Julio-Diciembre, 2019`; `Recibido: marzo 2020`, `Aceptado: septiembre 2020`), descargado de Saber UCV (`https://saber.ucv.ve/ojs/index.php/revista_abv/article/view/21519`).
+- **Archivo PDF:** `pdfs_abiertos/Pena_Gordon_2019_Rio_Tigre_AN.pdf` (92 pp.; relación de páginas: **impresa = PDF + 136**).
+- **Estados:** `AN` (Estado Anzoátegui, municipios Simón Rodríguez y San José de Guanipa).
+- **Altitud del área de estudio:** gradiente altitudinal a lo largo de 37,67 km del río Tigre en la Mesa de Guanipa, cuya altitud general «varía entre 220 y 320 msnm» (p. 148 / PDF p. 12; las 8 estaciones en Fig. 14 descienden desde ~229 m hasta ~138 m según la recta `Y = -2,4223x + 228,78`, p. 148).
+- **Coordenadas impresas:** Tabla 1 (p. 147 / PDF p. 11) da coordenadas de las 8 estaciones de muestreo:
+  - I (Fundo Valle del Nilo, Simón Rodríguez): `8°56'10" N, 64°15'27" O` (cuadro 114, AN, nivel 1)
+  - II (Granja Puig, Simón Rodríguez): `8°55'53" N, 64°14'09" O` (cuadro 114, AN, nivel 1)
+  - III (Paso La Línea, Guanipa): `8°54'09" N, 64°09'19" O`
+  - IV (Escuela Granja El Vasquero, Guanipa): `8°52'23" N, 64°06'50" O`
+  - V (Fundo El Valle, Guanipa): `8°52'05" N, 64°01'46" O`
+  - VI (Fundo El Rosal, Guanipa): `8°52'12" N, 64°00'45" O`
+  - VII (Fundo Las Rosas, Guanipa): `8°51'52" N, 63°58'59" O`
+  - VIII (Buena Vista, Guanipa): `8°51'30" N, 63°55'51" O`
+- **Lugares (`lugar`):** vacío (el Anexo 1 es el catálogo consolidado de las 8 estaciones sin desglose por estación).
+- **Total de especies declarado:** **218 especies** de plantas (Resumen, p. 137 / PDF p. 1).
+  - **Filas transcritas en `rio_tigre_morichal_pena_2019.csv`:** **206 filas** con nombre de género o especie tomadas del Anexo 1 completo (pp. 224-228 impresas / PDF pp. 88-92).
+  - **Diferencia explicada:** el Anexo 1 contiene **222 entradas en total** (4 más que las 218 declaradas en Resumen). De ellas se omitieron **16 entradas indeterminadas o solo a nivel de familia** sin género ni especie: `Asclepidaceae 1`, `Asteraceae 1`, `Asteraceae 2`, `Asteraceae 3`, `Bignoniaceae 1` (p. 224), `Capparidaceae` (p. 225), `Melastomataceae 2`, `Melastomataceae 3`, `Myrtaceae 3` (p. 226), `Phytolaccaceae sp.`, `Rubiaceae 1`, `Rubiaceae 2`, y `Dicotiledónea 1` a `Dicotiledónea 5` (p. 227).
+  - *Dudas / grafías impresas conservadas verbatim:* `Asclepidaceae`, `Caesalpinaceae`, `Callophyliaceae`, `Dillenaceae`, `Lacistemaceae`, `Sterculaiaceae`, `Clibadium silvestre`, `Ipomea sp.`, `Erythroxylum havanense Jack.`, `Acalypha diversifolia Jacq-`, `Palicourea crocea ... var. riparina`, `Stachytharpheta cayennensis`, `Monstera adansonni`, `Philodendron brevispathum subsp. (Bunt.) brevispathum`, `Cyperus luzulae Robttb. ex Willd`, `Pityrogramma calomelanos`, y dos entradas con doble `cf.` (`Coccoloba cf. fallax Lindau, cf. Ovata Benth` y `Cupania cf. scrobiculata L. C. Richard, cf. Rubiginosa (Poir.) Radlk.`, p. 227 / PDF p. 91). Además `Hypenia salzmannii` aparece impresa bajo `Sterculaiaceae` (p. 227, es Lamiaceae) y `Microchilus sp.` lleva género impreso `Erutrosdes` en la columna Género (p. 228).

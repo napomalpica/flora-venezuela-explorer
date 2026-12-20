@@ -1,0 +1,31 @@
+# Ficha de obra — `hato_el_frio_llanos_galan_2006`
+
+- **Cita completa:** Galán de Mera, A., A. González, R. Morales, B. Oltra & J. A. Vicente Orellana. 2006. Datos sobre la vegetación de los Llanos Occidentales del Orinoco (Venezuela). Acta Bot. Malacitana 31: 97-129. https://doi.org/10.24310/abm.v31i31.7124
+  - *Fuente de los datos bibliográficos:* cabecera de p. 1 del PDF (`Acta Botanica Malacitana 31. 97-129`, `Málaga, 2006`) y Crossref (`10.24310/abm.v31i31.7124`), descargado de Revistas UMA (`https://revistas.uma.es/index.php/abm/article/view/7124`).
+- **Archivo PDF:** `pdfs_abiertos/Galan_de_Mera_2006_Llanos_Occidentales.pdf` (34 pp.; relación de páginas: **impresa = PDF + 96**).
+- **Estados:** `AP` (Estado Apure, entre El Samán y Mantecal, zona del Hato El Frío y margen del río Apure).
+- **Altitud del área de estudio:** «a una altitud media de 70-80 m» (p. 101 / PDF p. 5).
+- **Coordenadas impresas:** «en la zona del Hato El Frío (7º50’N, 69ºO)» (El territorio estudiado, p. 101 / PDF p. 5). Queda fuera de los 84 cuadros priorizados (al E del cuadro 186); se transcribe por haber sido indicada como punto de partida y aportar comunidades terrestres y leñosas propias de los autores (pliegos depositados en herbario **USP**, p. 102 / PDF p. 6; muestreo 2002-2005).
+- **Lugares (`lugar`):** localidades de los inventarios propios de los autores en las Tablas 2-12 (pp. 103-123 / PDF pp. 7-27):
+  - `la_carmera`: La Carmera (Tablas 2, 4, 7, 9, 12).
+  - `mata_silva`: Mata Silva (Tablas 2, 11).
+  - `cano_guaritico`: Caño Guaritico (Tabla 2).
+  - `rio_apure`: Río Apure (Tabla 2).
+  - `cano_mucuritas`: Caño Mucuritas / camino del Caño Mucuritas (Tablas 3, 5, 6, 7, 9).
+  - `cano_macanillal`: Caño Macanillal (Tabla 3).
+  - `estacion_biologica`: Estación Biológica Hato El Frío (Tablas 3, 5, 10, 11).
+  - `matagorda`: Matagorda (Tablas 3, 5, 9, 11).
+  - `estacion_biologica_la_ramera`: De la estación biológica a la mata La Ramera (Tabla 5).
+  - `estacion_biologica_aeropuerto`: Entre la estación biológica y el aeropuerto (Tablas 5, 8, 10).
+  - `aeropuerto`: Aeropuerto de Hato El Frío (Tablas 5, 10).
+  - `entrada_hato_el_frio`: Entrada del Hato El Frío (Tablas 6, 7, 9, 10, 11).
+  - `camino_manirito`: Camino de Manirito (Tablas 9, 12).
+  - `estacion_biologica_cano_guaritico`: De la estación biológica al Caño Guaritico (Tablas 10, 11).
+  - `estacion_biologica_cano_macanillal`: De la estación biológica al Caño Macanillal (Tabla 12).
+- **Total de especies declarado:** la obra no declara un total único de especies de sus inventarios propios.
+  - **Filas transcritas en `hato_el_frio_llanos_galan_2006.csv`:** **572 filas** (especie × localidad; **226 nombres distintos**) extraídas estrictamente de las columnas correspondientes a los **inventarios propios de los autores en Venezuela** en las Tablas 2-12 (pp. 103-123 / PDF pp. 7-27), incluyendo sus registros en «Otras plantas».
+  - **Exclusiones rigurosas (regla 7 del README):** se excluyeron por completo todas las columnas y notas de «Otras plantas» provenientes de otras obras o países: Castroviejo & López (1985) [T5 inv. 6,8; T6 inv. 5,6; T7 inv. 4,10; T8 inv. 4; T10 inv. 7,19; T11 inv. 13,14; T12 inv. 6,7], Susach Campalans (1989) [T7 inv. 11; T8 inv. 5; T9 inv. 6], Borhidi (1991, Cuba) [T10 inv. 5], Galán de Mera & Navarro (1992, Paraguay) [T10 inv. 6,17], Foucault (1981, Antillas Francesas) [T7 inv. 5; T10 inv. 14,15] y Müller & Gutte (1985, Perú) [T10 inv. 16]. También se omitieron las entradas solo de familia (`Melastomataceae`, `Proteaceae` en Tabla 2 p. 104) el alga carofícea `Nitella sp.` (Tabla 11 inv. 4, p. 121) y la hepática briófita `Ricciocarpus natans` (Tabla 10, p. 118).
+  - *Dudas / anomalías observadas:*
+    - En la Tabla 3 (p. 105 / PDF p. 9), la línea `Localities:` dice «5-10- estación biológica; 8- Matagorda», solapando el inventario 8 entre ambos; se asignó el inv. 8 a `matagorda` por ser mención específica.
+    - En la Tabla 10 (p. 119 / PDF p. 23, «Otras plantas»), `Cabomba piauhyensis 3; Maranta arundinacea + en 13` lleva punto y coma en lugar de coma tras `3`; se asignó al inv. 13 (`entrada_hato_el_frio`).
+    - Grafías impresas conservadas verbatim: `Phthrirusa stelis`, `Phylodendron scandens`, `Manguifera indica`, `Pithecelobium pistaciaefolium`, `Pipthadenia obliqua`, `Hystis sp.`, `Diodia teres var. prostrara`. No imprime familias (`familia` vacía).

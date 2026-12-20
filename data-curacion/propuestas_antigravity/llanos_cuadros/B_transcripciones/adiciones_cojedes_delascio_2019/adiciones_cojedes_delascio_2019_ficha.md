@@ -1,0 +1,29 @@
+# Ficha de obra — `adiciones_cojedes_delascio_2019`
+
+- **Cita completa:** Delascio-Chitty, F. 2019. Nuevas adiciones a la flora del estado Cojedes, Venezuela. Parte VI. Anartia 29: 123-125.
+  - *Fuente de los datos bibliográficos:* cabecera de p. 1 del PDF (`Anartia, 29 (diciembre 2019): 123-125`; `On line: 30-12-2019`), descargado de Producción Científica LUZ (`https://produccioncientificaluz.org/index.php/anartia/article/view/33942`).
+- **Archivo PDF:** `pdfs_abiertos/Delascio_2020_Adiciones_Cojedes_VI.pdf` (3 pp.; relación de páginas: **impresa = PDF + 122**).
+- **Estados:** `CO` (Estado Cojedes, múltiples municipios).
+- **Altitud del área de estudio:** «Sus cotas altitudinales van desde los 50 a 1780 m s.n.m.» (p. 123 / PDF p. 1). Además, cada especie incluye altitud exacta del testigo (transcrita en `alt_min` y `alt_max`).
+- **Coordenadas impresas:** no imprime coordenadas (mapa municipal en Fig. 1, p. 124 / PDF p. 2).
+- **Lugares (`lugar`):**
+  - `vallecito_tinaco`: Municipio Tinaco, Vallecito (incl. Norte de Macapo), 410-420 m s.n.m. (pp. 124-125 / PDF pp. 2-3).
+  - `pacaraguas`: Municipio Pao de San Juan Bautista, Pacaraguas, 140 m s.n.m. (p. 124 / PDF p. 2).
+  - `cerro_azul`: Municipio San Carlos, Cerro Azul, Fila La Blanquera, 1100-1300 m s.n.m. (p. 124 / PDF p. 2).
+  - `galeras_el_pao`: Municipio Pao de San Juan Bautista, Galeras de El Pao, 140 m s.n.m. (p. 124 / PDF p. 2).
+  - `el_tiradero`: Municipio Rómulo Gallegos, El Tiradero, 100 m s.n.m. (p. 124 / PDF p. 2).
+  - `las_maporas`: Municipio San Carlos, Las Maporas, 140 m s.n.m. (p. 124 / PDF p. 2).
+  - `potrero_largo_canillal`: Municipio San Carlos, Potrero Largo, Quebrada de Canillal, 450 m s.n.m. (p. 124 / PDF p. 2).
+  - `los_caobitos`: Municipio San Carlos, Los Caobitos, 400 m s.n.m. (p. 124 / PDF p. 2).
+  - `el_veladero`: Municipio San Carlos, El Veladero, 100 m s.n.m. (p. 124 / PDF p. 2).
+  - `hato_pinero_morichito`: Municipio Girardot, Hato Piñero, Morichito, 60 m s.n.m. (p. 124 / PDF p. 2; toca cuadro 132 nivel 0).
+  - `itabana`: Municipio San Carlos, Itabana, 100 m s.n.m. (p. 124 / PDF p. 2).
+  - `hato_pinero_el_esparrame`: Municipio Girardot, Hato Piñero, El Esparrame, 60 m s.n.m. (p. 125 / PDF p. 3; cuadro 132 nivel 0).
+  - `cano_benito`: Municipio Pao, Caño Benito, 80-100 m s.n.m. (p. 125 / PDF p. 3).
+  - `la_leona`: Municipio San Carlos, La Leona, 130 m s.n.m. (p. 125 / PDF p. 3).
+  - `quebrada_solano`: Municipio San Carlos, Quebrada Solano, 230 m s.n.m. (p. 125 / PDF p. 3).
+  - `hato_pinero_los_arenales`: Municipio Girardot, Hato Piñero, Los Arenales, Río Cojedes, 60 m s.n.m. (p. 125 / PDF p. 3; cuadro 132 nivel 0).
+  - `lagunita_anzoategui`: Municipio Anzoátegui, Lagunita, 100 m s.n.m. (p. 125 / PDF p. 3).
+- **Total de especies declarado:** **20 especies** de plantas herborizadas (Resumen, p. 123 / PDF p. 1).
+  - **Filas transcritas en `adiciones_cojedes_delascio_2019.csv`:** **20 filas** (pp. 124-125 / PDF pp. 2-3), coincidencia exacta. Testigos depositados en VEN, CAR, EDIAGRO y HEBHP (p. 123).
+  - *Dudas / erratas tipográficas conservadas verbatim:* `Hook & ARM.` (p. 124), `Helicteris pentandra` (p. 124), `subsp. aurrus (Fasset)` y año «-/06/1892» (p. 124), `Burmia flava` (p. 125), `Ex Schult & Scult.` (p. 125), `W. Kock.` (p. 125).

@@ -1,0 +1,51 @@
+pagina_pdf,taxon_impreso,estados,lugar,alt_min,alt_max,familia,nota
+3,Guazuma ulmifolia,,finca_a,,,Stercileaceae,Guasimo; familia impresa «Stercileaceae»
+3,Guazuma ulmifolia,,finca_b,,,Stercileaceae,Guasimo; familia impresa «Stercileaceae»
+3,Tubebuia chrysanta,,finca_a,,,Bignoniaceae,Araguaney; grafía impresa «Tubebuia chrysanta»
+3,Tubebuia chrysanta,,finca_b,,,Bignoniaceae,Araguaney; grafía impresa «Tubebuia chrysanta»
+3,Ipomea purpurea,,finca_a,,,Convolvulaceae,Bejuco; grafía impresa «Ipomea purpurea»
+3,Ipomea purpurea,,finca_b,,,Convolvulaceae,Bejuco; grafía impresa «Ipomea purpurea»
+3,Acacia glomerosa,,finca_a,,,Leguminosae,Tiamo
+3,Acacia glomerosa,,finca_b,,,Leguminosae,Tiamo
+3,Lonchocarpus ernestii,,finca_a,,,Leguminosae,Mahoma
+3,Lonchocarpus ernestii,,finca_b,,,Leguminosae,Mahoma
+3,Calophylum cabala,,finca_a,,,Clusiaceae,Mara; grafía impresa «Calophylum cabala»
+3,Calophylum cabala,,finca_b,,,Clusiaceae,Mara; grafía impresa «Calophylum cabala»
+3,Cordia sp,,finca_a,,,Boraginaceae,Tarare; impreso sin punto final
+3,Cordia sp,,finca_b,,,Boraginaceae,Tarare; impreso sin punto final
+3,Cordia thaisiana,,finca_a,,,Boraginaceae,Pardillo
+3,Cordia thaisiana,,finca_b,,,Boraginaceae,Pardillo
+3,Arabidaea brachypoda,,finca_a,,,Leguminosae,Bejuco lechero; grafía impresa «Arabidaea» y familia impresa erróneamente «Leguminosae» (Bignoniaceae)
+3,Arabidaea brachypoda,,finca_b,,,Leguminosae,Bejuco lechero; grafía impresa «Arabidaea» y familia impresa erróneamente «Leguminosae» (Bignoniaceae)
+3,Acacia macracantha,,finca_a,,,Leguminosae,Cují blanco
+3,Acacia macracantha,,finca_b,,,Leguminosae,Cují blanco
+3,Bourreria cumanensis,,finca_a,,,Boraginaceae,Guatacaro; grafía impresa «cumanenses»
+3,Bourreria cumanensis,,finca_b,,,Boraginaceae,Guatacaro; grafía impresa «cumanenses»
+3,Borreria laveis grises,,finca_a,,,Rubiaceae,Tabaquillo; grafía impresa «Borreria lavéis grises»; la obra imprime «Borreria lavéis»
+3,Borreria laveis grises,,finca_b,,,Rubiaceae,Tabaquillo; grafía impresa «Borreria lavéis grises»; la obra imprime «Borreria lavéis»
+3,Myrospermun frustescens,,finca_a,,,Leguminosae,Cereipo; grafía impresa «Myrospermun frustescens»
+3,Myrospermun frustescens,,finca_b,,,Leguminosae,Cereipo; grafía impresa «Myrospermun frustescens»
+3,Bursera simaruba,,finca_a,,,Burseraceae,Indio desnudo
+3,Bursera simaruba,,finca_b,,,Burseraceae,Indio desnudo
+3,Machaerium sp,,finca_a,,,Leguminosae,Bejuco de sangre; impreso sin punto final
+3,Machaerium sp,,finca_b,,,Leguminosae,Bejuco de sangre; impreso sin punto final
+3,Tabebuia serratifolia,,finca_a,,,Bignoniaceae,Acapro
+3,Tabebuia serratifolia,,finca_b,,,Bignoniaceae,Acapro
+3,Peresvia guamacho,,finca_a,,,Cactaceae,Guamacho; grafía impresa «Peresvia guamacho»
+3,Peresvia guamacho,,finca_b,,,Cactaceae,Guamacho; grafía impresa «Peresvia guamacho»
+3,Caesalpinia granadillo,,finca_a,,,Leguminosae,Granadillo
+3,Caesalpinia granadillo,,finca_b,,,Leguminosae,Granadillo
+3,Pithecellobium unguis-cati,,finca_a,,,Leguminosae,Taguapire
+3,Pithecellobium unguis-cati,,finca_b,,,Leguminosae,Taguapire
+3,Trichanthera gigantea,,finca_a,,,Acanthaceae,Naranjillo; familia impresa «Acanthacea»
+3,Trichanthera gigantea,,finca_b,,,Acanthaceae,Naranjillo; familia impresa «Acanthacea»
+3,Enterolobium cyclocarpum,,finca_b,,,Leguminosae,Caro-caro; ausente en Finca A («-----»)
+3,Capraria tuberosa,,finca_a,,,Scrophulariaceae,Fregosa; familia impresa «Scrophulariacea»
+3,Capraria tuberosa,,finca_b,,,Scrophulariaceae,Fregosa; familia impresa «Scrophulariacea»
+3,Pasiflora sp,,finca_a,,,Passifloraceae,Bejuco de parchita; grafía impresa «Pasiflora sp»; ausente en Finca B («-»)
+3,Bauhinia cumanenses,,finca_a,,,Leguminosae,Bejuco de cadena; grafía impresa «cumanenses» y familia «Leguminoseae»
+3,Bauhinia cumanenses,,finca_b,,,Leguminosae,Bejuco de cadena; grafía impresa «cumanenses» y familia «Leguminoseae»
+3,Gyrocarpus americanus,,finca_a,,,Hernandiaceae,Volador
+3,Gyrocarpus americanus,,finca_b,,,Hernandiaceae,Volador
+3,Dalbergia monetaria,,finca_a,,,Leguminosae,Cartan
+3,Dalbergia monetaria,,finca_b,,,Leguminosae,Cartan

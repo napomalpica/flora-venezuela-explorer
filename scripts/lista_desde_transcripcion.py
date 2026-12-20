@@ -617,6 +617,145 @@ OBRAS = {
         "diferencia": "El Anexo 1 (pp. 101-107) tiene exactamente 228 filas: 197 con epíteto (29 solo a género y 2 «Indet. sp.», "
                       "que no se escriben; la obra cuenta 195 hasta especie en p. 98).",
     },
+    "adiciones_cojedes_delascio_2019": {
+        "cita": "Delascio-Chitty 2019, lista de especies (pp. 124-125)",
+        "con_autor": True,
+        "especies": 20,
+        "fuente_total": "Resumen (p. 123): «una lista de 20 especies»",
+    },
+    "bloque_junin_llanos_gordon_2012": {
+        "cita": "Gordon & Pardo 2012, Anexo 1",
+        "con_autor": True,
+        "especies": 171,
+        "fuente_total": "Resumen (p. 99): 171 especies promisorias de las 377 identificadas",
+        "diferencia": "El Anexo 1 imprime 172 filas: repite «Borreria capitata» (sinónimo de Spermacoce capitata) bajo otra familia. No publica las demás especies identificadas. Las filas determinadas solo a género no se escriben.",
+    },
+    "bosque_deciduo_arboreo_cojedes_camacaro_2013a": {
+        "cita": "Camacaro et al. 2013a, Cuadros 1 y 2",
+        "con_autor": True,
+        "especies": 80,
+        "fuente_total": "Resumen (p. 1): 80 especies, cuatro sin identificar (p. 3)",
+        "diferencia": "El Cuadro 1 (p. 4) imprime 76 filas, 4 sin identificar; Pseudolmedia laevis solo está en el Cuadro 2 (p. 5). Las demás no se publican.",
+    },
+    "bosque_deciduo_herbaceo_cojedes_camacaro_2013b": {
+        "cita": "Camacaro et al. 2013b, Cuadros 1-3",
+        "con_autor": True,
+        "no_cuentan": {
+            "Eleocharis mitrata":
+                "«E. mitrata Makino» lleva en la WCVP a E. kamtschatica, asiática; la obra no permite saber qué especie es (2026-12-20)",
+        },
+        "especies": 98,
+        "fuente_total": "Resumen (p. 121): 98 especies, una sin identificar",
+        "diferencia": "97 nombres en los Cuadros 1-3. Las filas determinadas solo a género no se escriben.",
+    },
+    "calabozo_arroz_vivas_2010": {
+        "cita": "Vivas & Astudillo 2010, cuadro de la p. 371",
+        "con_autor": True,
+        "especies": 15,
+        "fuente_total": "Cuadro de la p. 371: 15 filas",
+    },
+    "ceiba_mocha_infante_gamez_2014": {
+        "cita": "Gámez et al. 2014, cuadro de la p. 180",
+        "con_autor": True,
+        "especies": 24,
+        "fuente_total": "Resumen (p. 177): 24 especies en 14 familias",
+    },
+    "epifitas_morichal_maturin_romero_2025": {
+        "cita": "Romero Castrillo & Sánchez-Mercado 2025, Tabla 1",
+        "con_autor": True,
+        "especies": 23,
+        "fuente_total": "Tabla 1 (p. 109): 23 filas; el texto no declara un total",
+    },
+    "guaribe_bosque_seco_miliani_2008": {
+        "cita": "Miliani et al. 2008, Cuadro 1",
+        "con_autor": True,
+        "especies": 21,
+        "fuente_total": "Conclusiones (p. 214): 21 especies",
+        "diferencia": "Las filas determinadas solo a género no se escriben.",
+    },
+    "guaribe_dos_fincas_rengifo_2008": {
+        "cita": "Rengifo et al. 2008, Cuadro 1",
+        "con_autor": True,
+        "especies": 26,
+        "fuente_total": "Resumen (p. 207): 26 especies en cada finca",
+        "diferencia": "El Cuadro 1 (p. 209) tiene 26 nombres entre las dos fincas. Las filas determinadas solo a género no se escriben.",
+    },
+    "hato_el_frio_llanos_galan_2006": {
+        "cita": "Galán de Mera et al. 2006, Tablas 2-12",
+        "con_autor": True,
+        "no_cuentan": {
+            "Oryza perennis":
+                "la obra se refiere a un arroz silvestre («especie de Centroamérica y N de América del Sur»), pero la WCVP lleva O. perennis Moench a O. sativa, el arroz cultivado, de Asia (2026-12-20)",
+            "Xyris caroliniana":
+                "POWO la da nativa solo de Estados Unidos y Cuba; un inventario sin ejemplar citado no corrobora el registro de herbario (2026-12-20, pendiente del autor)",
+        },
+        "especies": 0,
+        "fuente_total": "la obra no declara un total de especies",
+        "diferencia": "Solo los inventarios propios de los autores en Venezuela: fuera las columnas tomadas de otras obras y las de otros países.",
+    },
+    "la_iguana_mantecal_zoppi_2009": {
+        "cita": "Zoppi de Roa et al. 2009, Tabla 1",
+        "con_autor": True,
+        "especies": 11,
+        "fuente_total": "Resumen (p. 69): 11 especies",
+        "diferencia": "Las filas determinadas solo a género no se escriben.",
+    },
+    "las_delicias_morichal_maturin_sanchez_2022": {
+        "cita": "Sánchez-Mercado et al. 2022, Tabla 1",
+        "con_autor": True,
+        "especies": 10,
+        "fuente_total": "Resumen (p. 35): 10 especies en 8 familias",
+    },
+    "llanos_altos_centrales_soler_2014": {
+        "cita": "Soler et al. 2014, Cuadro 1",
+        "con_autor": True,
+        "especies": 34,
+        "fuente_total": "La obra cita 34 especies leñosas",
+        "diferencia": "Solo publica las 18 con valor de pastoreo (Cuadro 1, p. 54).",
+    },
+    "mapirito_morichal_maturin_romero_2023": {
+        "cita": "Romero Castrillo & Sánchez-Mercado 2023, Tabla 1",
+        "con_autor": True,
+        "no_cuentan": {
+            "Strelitzia reginae":
+                "ornamental exótica; el nombre común que da la obra («riquiriqui o platanillo») apunta a una Heliconia (2026-12-20)",
+        },
+        "especies": 22,
+        "fuente_total": "Resumen (p. 73): 22 especies en 14 familias",
+        "diferencia": "Strelitzia reginae no se escribe (ver no_cuentan).",
+    },
+    "nicolasito_santa_rita_demartino_2002": {
+        "cita": "De Martino et al. 2002, Cuadro 5",
+        "con_autor": True,
+        "no_cuentan": {
+            "Bulbostylis guianensis":
+                "el nombre impreso («Aubl.») no está en la WCVP; la unión por parecido llevaba a B. guineensis, africana (2026-12-20)",
+        },
+        "especies": 231,
+        "fuente_total": "Compendio (p. 1): 231 especies",
+        "diferencia": "El Cuadro 5 (pp. 24-30, escaneo leído en la imagen) tiene filas sin nombre científico. Las filas determinadas solo a género no se escriben.",
+    },
+    "paria_humedales_sucre_gordon_2021": {
+        "cita": "Gordon Colón et al. 2021, Tabla 10",
+        "con_autor": True,
+        "especies": 99,
+        "fuente_total": "Resultados (p. 242): 99 especies",
+        "diferencia": "La Tabla 10 (pp. 247-248) imprime 81 taxones; la lista completa no está en el PDF publicado. Las filas determinadas solo a género no se escriben.",
+    },
+    "rio_tigre_morichal_pena_2019": {
+        "cita": "Peña-Colmenarez & Gordon-Colón 2019 [2020], Anexo 1",
+        "con_autor": True,
+        "especies": 218,
+        "fuente_total": "Resumen (p. 137): 218 especies",
+        "diferencia": "Anexo 1 (pp. 224-228). Las filas determinadas solo a género no se escriben.",
+    },
+    "valle_pascua_arvenses_gamez_2011": {
+        "cita": "Gámez López et al. 2011, Cuadro 1",
+        "con_autor": True,
+        "especies": 29,
+        "fuente_total": "Resumen (p. 133): 29 especies",
+        "diferencia": "Las filas determinadas solo a género no se escriben.",
+    },
 }
 
 INFRA = r"(?:subsp|ssp|var|f)\."
@@ -696,6 +835,7 @@ def main():
         filas.append({"nombre_original": t if cfg.get("con_autor") else nombre, "estados": (r.get("estados") or "").strip(), "alt_min": (r.get("alt_min") or "").strip(),
                       "alt_max": (r.get("alt_max") or "").strip(),
                       "lugares": (r.get("lugar") or "").strip(),
+                      "municipios": (r.get("municipios") or "").strip(),   # municipio impreso de la especie
                       "notas": "; ".join([f"{cfg['cita']} ({donde}): {t_lista}"] + notas)})
     print(f"{a.id_obra}: {len(filas)} filas con epíteto, {len(especies)} especies; "
           f"{len(solo_genero)} solo a género (no se escriben). La obra declara {cfg['especies']} "
@@ -705,7 +845,7 @@ def main():
     out = SALIDA / f"{a.id_obra}.csv"
     with out.open("w", encoding="utf-8", newline="") as fh:
         # lugares: solo en obras que nombran las especies de varios lugares (scripts/lugares_obras.py)
-        cols = COLS_OUT + (["lugares"] if any(f["lugares"] for f in filas) else [])
+        cols = COLS_OUT + [c for c in ("lugares", "municipios") if any(f[c] for f in filas)]
         w = csv.DictWriter(fh, fieldnames=cols, lineterminator="\n", extrasaction="ignore")
         w.writeheader()
         w.writerows(filas)
