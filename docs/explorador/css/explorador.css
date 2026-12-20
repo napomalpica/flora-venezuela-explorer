@@ -1027,3 +1027,12 @@ abbr.hib { text-decoration: underline dotted; text-underline-offset: 2px; cursor
 .lugares button.lugar:hover { background: var(--bg); }
 .lugares .lugar.on { background: var(--bg); box-shadow: inset 3px 0 0 var(--green-d); font-weight: 500; }
 @media (max-width: 1024px) { .lugares button.lugar { min-height: 44px; align-items: center; } }
+
+/* Estudios detrás de una fuente bibliográfica (mapa.js → obrasDeFuente) */
+.bars li .bar-extra { grid-column: 1 / -1; cursor: default; }
+.obras-de > summary { font-size: 12.5px; }
+.obras-lista { list-style: none; margin: 2px 0 6px; padding: 0 0 0 10px; border-left: 2px solid var(--line); max-height: 320px; overflow-y: auto; }
+.obras-lista li { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 5px 0; font-size: 13px; line-height: 1.4; border-bottom: 1px solid var(--line); }
+.obras-lista li:last-child { border-bottom: 0; }
+.obras-lista small { display: block; color: #6b6b64; font-size: 12px; }
+.obras-lista li > span { flex: none; font-size: 12px; color: var(--ink-2); white-space: nowrap; }

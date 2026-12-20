@@ -156,6 +156,7 @@ export function barList(rows, { total = null, clickable = false, active = null, 
       <div class="bar-label">${check ? `<span class="chk-box" aria-hidden="true">${on ? "✓" : ""}</span>` : ""}<span class="sw" style="background:${r.color || "#97bd3d"}"></span>${r.labelHtml || esc(r.label)}</div>
       <div class="bar-track"><div class="bar-fill" style="width:${w}%;background:${r.color || "#97bd3d"}"></div></div>
       <div class="bar-val">${fmt(r.value)}${r.unit ? ` <span class="bar-unit">${esc(r.unit)}</span>` : ""}${total ? `<small>${pct(r.value, total)}</small>` : ""}${r.sub ? `<small>${r.sub}</small>` : ""}</div>
+      ${r.extra ? `<div class="bar-extra">${r.extra}</div>` : ""}
     </li>`;
   }).join("")}</ul>`;
 }

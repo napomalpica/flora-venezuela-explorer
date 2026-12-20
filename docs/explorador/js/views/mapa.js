@@ -938,6 +938,27 @@ function nObras(k, base) {
   return ids.size;
 }
 
+/** Qué estudios hay detrás de una fuente bibliográfica, con sus plantas en el área; cada uno abre su ficha
+ *  (mapa_obra.js) si tiene área de estudio en el mapa, o deja leer su cita completa. */
+function obrasDeFuente(k, base) {
+  const n = new Map();
+  for (const id of base) for (const o of S.evMap.get(id)?.obrasBy?.[k] || []) n.set(o, (n.get(o) || 0) + 1);
+  const rows = [...n].map(([id, v]) => ({ id, v, o: S.obras.get(id) })).sort((a, b) => b.v - a.v || (a.o?.cita_corta || a.id).localeCompare(b.o?.cita_corta || b.id, "es"));
+  const li = ({ id, v, o }) => `<li><div>${o?.tiene_poligono
+    ? `<button type="button" class="link" data-obra="${esc(id)}" title="Ver la ficha del estudio">${esc(o.cita_corta)}</button>`
+    : `<b>${esc(o?.cita_corta || id)}</b>`} <small>${esc(o?.titulo || "")}</small></div><span>${plantas(v)}</span></li>`;
+  return `<details class="mas obras-de" data-fold="obras-${esc(k)}"><summary>${rows.length === 1 ? "Ver el estudio" : `Ver los ${fmt(rows.length)} estudios`}</summary>
+    <ul class="obras-lista">${rows.map(li).join("")}</ul></details>`;
+}
+
+/** Abre la ficha de un estudio (su área de estudio; si nombra varios lugares, la obra entera). */
+async function abrirObra(id) {
+  const gj = await loadLayerGeo(layerDef("zonas"));
+  const i = gj.features.findIndex((f) => f.properties.id_obra === id);
+  if (i < 0) return;
+  await selectArea({ type: "zonas", id: `${i}${S.obras.get(id)?.lugares ? ":obra" : ""}`, layer: "zonas" });
+}
+
 /** «N solo están en esta fuente»: al pulsarlo, la lista muestra solo esas plantas. */
 function soloLink(k, n, texto = plural(n, "solo está en esta fuente", "solo están en esta fuente")) {
   const on = S.evMode === "only" && S.evSel.size === 1 && S.evSel.has(k);
@@ -950,7 +971,7 @@ function fuentesWidget(ev, base, selN, { plegado = false } = {}) {
   if (!ev.present.length) return widget(titulo, `<p class="muted">No hay plantas${filterSentence()} en esta zona.</p>`);
   const filas = (keys) => barList(keys.map((k) => {
     const d = evidenceDef(k), obras = d.works ? nObras(k, base) : 0;
-    return { key: k, value: ev.count[k], color: d.color, sub: soloLink(k, ev.only[k] || 0),
+    return { key: k, value: ev.count[k], color: d.color, sub: soloLink(k, ev.only[k] || 0), extra: obras ? obrasDeFuente(k, base) : "",
       labelHtml: `<span title="${esc(d.desc)}">${esc(NOMBRE_LLANO[k] || d.label)}</span>${obras ? ` <small class="muted">· ${fmt(obras)} ${plural(obras, "obra", "obras")}</small>` : ""}` };
   }), { clickable: true, active: S.evSel, max: base.length, check: true });
   const grupo = (g) => {
@@ -1159,6 +1180,9 @@ function bindPanel(panel, sel) {
   $$("[data-zona]", panel).forEach((b) => b.addEventListener("click", () => selectArea({ type: "zonas", id: b.dataset.zona, layer: "zonas" })));
   const evBars = $(".ev-src", panel);
   evBars?.addEventListener("click", (e) => {
+    const ob = e.target.closest("[data-obra]");
+    if (ob) { e.stopPropagation(); abrirObra(ob.dataset.obra); return; }
+    if (e.target.closest(".bar-extra")) return;   // la lista de estudios de una fuente no marca ni desmarca la fuente
     const g = e.target.closest("[data-grupo]");
     if (g) {   // casilla de un grupo: marca o desmarca todas sus fuentes
       const nombres = EVIDENCE_GROUPS.find((x) => x.id === g.dataset.grupo).nombres;

@@ -482,7 +482,7 @@ export const EVIDENCE = [
   {
     marcada: true, key: "rega", short: "Biblio. regional · en la zona", label: "Bibliografía regional: levantamiento florístico cuya área de estudio se cruza con la zona",
     color: "#c8553d", method: "Intersección del área de estudio de la obra",
-    desc: "La especie está citada en una obra regional cuyo polígono o localidad de estudio se cruza con el área analizada (Nivel 2 del analizador original).",
+    desc: "La especie está citada en un estudio regional cuya área o localidad de estudio está dentro de la zona o la toca.",
     scopes: ["custom"], presence: "area", works: true,
   },
   {
