@@ -1,8 +1,8 @@
 // Ficha de especie (inspirada en POWO): nomenclatura, distribución por fuente,
 // distribución global WCVP, conservación, ecología, bibliografía y sinónimos.
-import { DB, loadJSON, taxonHref, speciesFromArg, getEvidence, getWcvp, getCatalogoNombres, getNombresComunes, getMunicipios, getFichas, getObras, getEcoFlora, getGpsPointsOf, getCultivadasOf, getPdfCitas, getConservacion, getProtologos, getRespaldo, getCorreccionesGbif } from "../store.js";
+import { DB, loadJSON, taxonHref, speciesFromArg, getEvidence, getWcvp, getCatalogoNombres, getNombresComunes, getMunicipios, getFichas, getObras, getEcoFlora, getGpsPointsOf, getCultivadasOf, getPdfCitas, getConservacion, getProtologos, getRespaldo, getInvasoras, getCorreccionesGbif } from "../store.js";
 import { evidenceDef, orderedKeys } from "../evidence.js";
-import { STATES, CONS, BASEMAPS, EVIDENCE, REFS, refFull, STATE_LIST_KEYS, COUNTED_KEYS, AUDIT_KEYS, EVIDENCE_BY_KEY, cuentaComoPresencia, refName, refIn, refCite, synStatus, RESPALDO_NIVELES, NOMBRES_CUESTIONADOS, CUESTIONADA_POWO, REGISTRO_DUDOSO, citaFicha, CORRECCIONES_GBIF, ESTATUS_CULTIVADA } from "../config.js";
+import { STATES, CONS, BASEMAPS, EVIDENCE, REFS, refFull, STATE_LIST_KEYS, COUNTED_KEYS, AUDIT_KEYS, EVIDENCE_BY_KEY, cuentaComoPresencia, refName, refIn, refCite, synStatus, RESPALDO_NIVELES, NOMBRES_CUESTIONADOS, CUESTIONADA_POWO, REGISTRO_DUDOSO, INVASORAS, gradoInvasion, citaFicha, CORRECCIONES_GBIF, ESTATUS_CULTIVADA } from "../config.js";
 import { $, $$, esc, safeUrl, fmt, sciName, sciAuth, consBadge, evBadge, toast, ICONS, loadVendor, mapTouchOptions, MAP_LOCALE } from "../ui.js";
 
 let miniMap = null;
@@ -28,12 +28,13 @@ export async function render(root, { args }) {
     <div class="page taxon-body taxon-skel" aria-busy="true"><div class="taxon-main"><div class="t-sec panel-loading"><div class="spinner"></div><p>Cargando la ficha…</p></div></div><aside class="taxon-side"><div class="side-card skel-map"></div></aside></div>`;
   loadVendor("maplibre").catch(() => null);   // el minimapa se descarga a la vez que los datos
 
-  const [ev, wcvp, fichas, obras, eco, pdfc, desc, consDB, catNom, protoDB, respaldoDB, corrDB, vernDB, munDB] = await Promise.all([
+  const [ev, wcvp, fichas, obras, eco, pdfc, desc, consDB, catNom, protoDB, respaldoDB, corrDB, vernDB, munDB, invDB] = await Promise.all([
     getEvidence(), getWcvp().catch(() => null), getFichas().catch(() => null), getObras(), getEcoFlora().catch(() => null),
     getPdfCitas(), getDescriptions(sp.id), getConservacion(), getCatalogoNombres(), getProtologos(), getRespaldo(),
-    getCorreccionesGbif(), getNombresComunes(), getMunicipios(),
+    getCorreccionesGbif(), getNombresComunes(), getMunicipios(), getInvasoras(),
   ]);
   if (tok !== renderTok) return;
+  const IV = invDB?.species[String(sp.id)] || null;   // citada como invasora (invasoras.json)
   const C = consDB?.species[String(sp.id)] || {};
   // Protólogo o literatura taxonómica: una entrada por lectura de la obra (protologos.json)
   const P = protoDB?.species[String(sp.id)] || [];
@@ -105,6 +106,7 @@ export async function render(root, { args }) {
       <div class="status-line">
         <span class="pill pill-acc">Nombre aceptado · ${refName("wcvp")}</span>
         <span class="pill bio-pill bio-${sp.bio}"${CC ? ` title="${esc(`${refIn("catalogo")}: «${CC[0]}»`)}"` : ""}>${esc(bioLabel)}</span>
+        ${IV?.o && INVASORAS[IV.c] ? `<a class="pill ${INVASORAS[IV.c].cls}" href="#sec-general" title="${esc(INVASORAS[IV.c].explica)}">${esc(INVASORAS[IV.c].short)}</a>` : ""}
         ${G ? `<span class="pill ${G[1] ? "pill-doubt" : "pill-warn"}" title="${esc(`Según ${refIn("griis")}`)}">${G[1] ? "Exótica invasora" : "Exótica"} · GRIIS</span>` : ""}
         ${AV ? `<span class="pill ${AV.aviso.cls}" title="${esc(AV.explica)}">${esc(AV.label)}</span>` : ""}
         ${R?.q && R.n === 1 ? `<a class="pill ${CUESTIONADA_POWO.cls}" href="#sec-general" title="${esc(CUESTIONADA_POWO.titulo)}">${esc(CUESTIONADA_POWO.short)}</a>` : ""}
@@ -133,6 +135,7 @@ export async function render(root, { args }) {
           <dt>Forma de vida</dt><dd>${esc(sp.habit)} <span class="muted">(base del proyecto)</span>${W?.lf && W.lf.toLowerCase() !== (sp.habit || "").toLowerCase() ? `<br><span class="muted">Según WCVP: ${esc(W.lf)}</span>` : ""}</dd>
           ${W?.cl ? `<dt>Clima donde vive</dt><dd>${esc(W.cl)} <span class="muted">(según WCVP)</span></dd>` : ""}
           <dt>Estatus en Venezuela</dt><dd>${esc(bioLabel)}${CC ? `<br><span class="small">${esc(refIn("catalogo"))}${CC[1].length ? `, p. ${esc(CC[1].join(", "))}` : ""}: «${esc(CC[0])}».</span>` : ""}${endSources.length ? `<br><span class="muted">Endemismo documentado en: ${endSources.map(esc).join(", ")}</span>` : ""}${notaFuera(sp, P)}${griisNota(G, sp, W)}${notaZonaCercana(sp, W, wcvp?.areas, M, R)}</dd>
+          ${invasoraBlock(IV, invDB, sp)}
           <dt>Altitud</dt><dd>${altText(sp.altMin, sp.altMax)}${sp.altMin != null || sp.altMax != null ? ` <span class="muted">(todas las fuentes; ver «Altitud por fuente»)</span>` : ""}</dd>
           ${sp.note ? `<dt>Nota de curación</dt><dd>${esc(sp.note)}</dd>` : ""}
         </dl>
@@ -588,6 +591,26 @@ function altitudeBySource(F, E, obras, P = []) {
   for (const r of P) if (r.alt) rows.push([`Protólogo o literatura taxonómica: ${r.cita}${r.p ? `, p. ${r.p}` : ""}`, r.alt[0], r.alt[1]]);
   if (!rows.length) return "";
   return `<h3>Altitud por fuente</h3><table class="alt-table"><tbody>${rows.map(([l, a, b]) => `<tr><th>${esc(l)}</th><td>${altText(a, b)}</td></tr>`).join("")}</tbody></table>`;
+}
+
+// Citada como invasora (scripts/invasoras.py): grupo, grado de la escala y cada obra con su página. Es un
+// dato aparte del estatus: si POWO la da nativa, se dice y el estatus no cambia.
+function invasoraBlock(I, db, sp) {
+  if (!I?.o) return "";
+  const d = INVASORAS[I.c];
+  const obra = ([id, pag, cat, g, frase, lugar, , eco, nombre, nota]) => {
+    const o = db.meta.obras[id] || { cita: id };
+    const url = safeUrl(o.url);
+    const bits = [
+      g ? esc(gradoInvasion(g)) : cat === "invasora" ? "la cita como invasora" : cat === "riesgo" ? "la cita con riesgo de extenderse" : "la cita como naturalizada",
+      nota ? esc(nota) : "", frase ? `«${esc(frase)}»` : "", lugar ? `Lugar: ${esc(lugar)}${eco ? ` (${esc(eco)})` : ""}` : "",
+      nombre && !nombre.startsWith(sp.name.replace(" × ", " x ")) && !nombre.startsWith(sp.name) ? `Nombre en la obra: <i>${esc(nombre)}</i>` : "",
+    ].filter(Boolean).map((t) => t.replace(/[.\s]+$/, ""));
+    const txt = bits.join(". ");
+    return `<li>${txt.charAt(0).toUpperCase()}${txt.slice(1)}. <span class="cite">${esc(o.cita)}${url && !o.cita.includes(o.url) ? ` <a href="${esc(url)}" target="_blank" rel="noopener">Ver</a>` : ""}</span> (p. ${esc(pag)})</li>`;
+  };
+  return `<dt>${esc(d.titulo)}</dt><dd>${esc(d.label)}. <span class="small muted">${esc(d.explica)}${sp.bio === 3 ? ` Su estatus es «Cultivada» según las fuentes del catálogo, pero ${esc(refIn("invasoras2021"))} solo incluye plantas que se reproducen solas, sin contar las cultivadas (p. 212).` : ""}</span> <a class="small" href="#/especies?inv=${I.c}">(ver todas)</a>
+    <ul class="plain-list small">${I.o.map(obra).join("")}</ul></dd>`;
 }
 
 // GRIIS Venezuela: la ficha dice cómo la registra (exótica, invasora) y con qué nombre; si POWO/WCVP la da

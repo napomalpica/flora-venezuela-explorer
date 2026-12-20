@@ -1,14 +1,14 @@
 // Catálogo de especies con facetas (conteos exactos, excluyendo la propia faceta).
-import { DB, facetPools, FILTER_DEFAULTS, getEvidence, getConservacion, getRespaldo, multi, toggleValue, norm, taxonHref } from "../store.js";
+import { DB, facetPools, FILTER_DEFAULTS, getEvidence, getConservacion, getRespaldo, getInvasoras, multi, toggleValue, norm, taxonHref } from "../store.js";
 import { setQuery } from "../nav.js";
 import { evidenceDef } from "../evidence.js";
-import { CONS, CONS_ORDER, PAGE_SIZE, BIO_COLORS, STATE_LIST_KEYS, consLabel, csvCons, refName, RESPALDO_NIVELES } from "../config.js";
-import { $, $$, esc, fmt, sciName, sciAuth, consBadge, evBadge, pager, downloadCSV, ICONS, debounce, mqCompact, respaldoAyuda, respaldoPill } from "../ui.js";
+import { CONS, CONS_ORDER, PAGE_SIZE, BIO_COLORS, STATE_LIST_KEYS, consLabel, csvCons, refName, RESPALDO_NIVELES, INVASORAS } from "../config.js";
+import { $, $$, esc, fmt, sciName, sciAuth, consBadge, evBadge, pager, downloadCSV, ICONS, debounce, mqCompact, respaldoAyuda, respaldoPill, invasorasAyuda } from "../ui.js";
 
 let st = { f: FILTER_DEFAULTS(), page: 1, sort: "name", famQ: "", res: [], P: null };
 let root;
 let renderTok = 0;
-let respaldoDB = null;
+let respaldoDB = null, invasorasDB = null;
 
 const FACETS = [
   { key: "bio", label: "Estatus biogeográfico", values: () => DB.meta.bio_statuses.map((l, i) => [String(i), l]), get: (s) => String(s.bio), color: (v) => BIO_COLORS[v] },
@@ -20,13 +20,14 @@ const FACETS = [
   { key: "ubic", label: "Ubicación en Venezuela", values: () => [["si", "Con estado o coordenadas"], ["no", "Sin ubicación precisa (solo registro nacional)"]], test: (s, v) => DB.locatedIds && (v === "si" ? DB.locatedIds.has(s.id) : !DB.locatedIds.has(s.id)) },
   { key: "src", label: "Fuente nacional", values: () => DB.meta.fuentes.map((l, i) => [String(i), l]), test: (s, v) => s.src.includes(Number(v)) },
   { key: "resp", label: "Respaldo de la presencia en Venezuela", values: () => Object.entries(RESPALDO_NIVELES).map(([n, d]) => [n, `${n}. ${d.label}`]), get: (s) => String(s.resp), help: respaldoAyuda },
+  { key: "inv", label: "Invasoras y naturalizadas", values: () => Object.entries(INVASORAS).map(([k, d]) => [k, d.label]), get: (s) => s.inv, help: invasorasAyuda },
 ];
 
 export async function render(r, { query }) {
   root = r;
   root.innerHTML = `<div class="page"><div class="panel-loading"><div class="spinner"></div></div></div>`;
   const tok = ++renderTok;
-  [, respaldoDB] = await Promise.all([getEvidence().catch(() => null), getRespaldo()]);
+  [, respaldoDB, invasorasDB] = await Promise.all([getEvidence().catch(() => null), getRespaldo(), getInvasoras()]);
   if (tok !== renderTok) return;   // el lector ya cambió de página
   readQuery(query);
   shell();
@@ -183,6 +184,7 @@ function chipLabel(k, v) {
     threat: { lr: "Amenazada (Libro Rojo)", iu: "Amenazada (UICN)", any: "Amenazada" }[v],
     ubic: v === "no" ? "Sin ubicación precisa" : "Con ubicación",
     resp: RESPALDO_NIVELES[v] ? esc(RESPALDO_NIVELES[v].label) : esc(v),
+    inv: esc(INVASORAS[v]?.label || v),
   };
   return map[k] || esc(v);
 }
@@ -245,20 +247,27 @@ async function exportCSV() {
     const C = (s) => cons?.species[String(s.id)] || {};
     const gpsSt = (o) => Object.keys(o || {}).sort().join(" ");
     downloadCSV("flora_venezuela_especies.csv",
-      ["id", "nombre_aceptado", "autor_wcvp", "familia", "genero", "grupo", "forma_de_vida", "estatus_biogeografico", "libro_rojo_2020", "uicn", "alt_min_m", "alt_max_m", "estados_consolidados", "fuentes", "powo_id", "n_sinonimos", "respaldo_presencia", "griis_venezuela",
+      ["id", "nombre_aceptado", "autor_wcvp", "familia", "genero", "grupo", "forma_de_vida", "estatus_biogeografico", "libro_rojo_2020", "uicn", "alt_min_m", "alt_max_m", "estados_consolidados", "fuentes", "powo_id", "n_sinonimos", "respaldo_presencia", "griis_venezuela", "invasora", "invasora_grado", "invasora_obras",
         ...STATE_LIST_KEYS.map((k) => `estados_${k}`), "estados_gps_gbif", "estados_gps_pterido",
         "lr2020_ficha_categoria", "lr2020_ficha_criterios", "lr2020_ficha_pagina",
         "lr2003_situacion", "lr2003_categoria", "lr2020_categoria_tabla_cambios", "lr2003_nombre", "lr_cambio_motivo", "lr_cambio_pagina",
         "arboles_endemicos_2022_categoria", "arboles_endemicos_2022_gbif_key"],
       res.map((s) => {
         const e = E(s), c = C(s), f = c.lrf || {}, h = c.lr03 || {}, a = c.arb || {};
-        return [s.id, s.name, s.author, s.family, s.genus, s.clade, s.habit, M.bio_statuses[s.bio], csvCons(s.lr), csvCons(s.iu), s.altMin ?? "", s.altMax ?? "", s.states.join(" "), s.src.map((i) => M.fuentes[i]).join(" | "), s.powoId, s.synCount, RESPALDO_NIVELES[s.resp]?.label || "", griisCsv(M, s),
+        return [s.id, s.name, s.author, s.family, s.genus, s.clade, s.habit, M.bio_statuses[s.bio], csvCons(s.lr), csvCons(s.iu), s.altMin ?? "", s.altMax ?? "", s.states.join(" "), s.src.map((i) => M.fuentes[i]).join(" | "), s.powoId, s.synCount, RESPALDO_NIVELES[s.resp]?.label || "", griisCsv(M, s), ...invasoraCsv(s),
           ...STATE_LIST_KEYS.map((k) => (e[k] || []).join(" ")), gpsSt(e.gg), gpsSt(e.gp),
           f.c || "", f.cr || "", f.p || "",
           h.t || "", h.c03 || "", h.c20 || "", h.n03 || "", h.arg || "", h.p || "",
           a.c || "", a.k || ""];
       }));
   }
+}
+
+// Citada como invasora (invasoras.json): clase, grado y obras con su página
+function invasoraCsv(s) {
+  const e = invasorasDB?.species[String(s.id)];
+  if (!e) return ["", "", ""];
+  return [INVASORAS[e.c]?.label || "", e.g ?? "", (e.o || []).map(([id, p]) => `${invasorasDB.meta.obras[id]?.cita || id} (p. ${p})`).join(" | ")];
 }
 
 // GRIIS Venezuela (flora.json → meta.griis.especies[powoId] = [binomio en GRIIS, 1 si invasora]): fuente aparte

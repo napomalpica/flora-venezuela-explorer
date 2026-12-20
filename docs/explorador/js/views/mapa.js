@@ -2,11 +2,11 @@
 // Vista Mapa (inspirada en Global Forest Watch):
 //   carril de grupos | menú de capas/filtros | mapa | leyenda | panel de análisis
 // =============================================================================
-import { LAYERS, LAYER_GROUPS, ESFUERZO_VISTAS, BASEMAPS, DEFAULT_BASEMAP, STATES, CONS, CONS_ORDER, BIO_COLORS, EVIDENCE, EVIDENCE_BY_KEY, PAGE_SIZE, WORK_KEYS, DEFAULT_EV_KEYS, CHOR_DEFAULT_KEYS, COUNTED_KEYS, cuentaComoPresencia, REGIONES_PAISAJE, RESPALDO_NIVELES, iucnDownloadDate, consLabel, consInk, csvCons, refName, refCite, refParen, refIn, citaEnTexto, REFS } from "../config.js";
-import { DB, loadJSON, getEvidence, getGpsPoints, getCultivadas, getEcoFlora, getObras, getRespaldo, applyFilters, facetPools, FILTER_DEFAULTS, filtersActive, norm, multi, toggleValue, matchOne, taxonHref } from "../store.js";
+import { LAYERS, LAYER_GROUPS, ESFUERZO_VISTAS, BASEMAPS, DEFAULT_BASEMAP, STATES, CONS, CONS_ORDER, BIO_COLORS, EVIDENCE, EVIDENCE_BY_KEY, PAGE_SIZE, WORK_KEYS, DEFAULT_EV_KEYS, CHOR_DEFAULT_KEYS, COUNTED_KEYS, cuentaComoPresencia, REGIONES_PAISAJE, RESPALDO_NIVELES, INVASORAS, iucnDownloadDate, consLabel, consInk, csvCons, refName, refCite, refParen, refIn, citaEnTexto, REFS } from "../config.js";
+import { DB, loadJSON, getEvidence, getGpsPoints, getCultivadas, getEcoFlora, getObras, getRespaldo, getInvasoras, applyFilters, facetPools, FILTER_DEFAULTS, filtersActive, norm, multi, toggleValue, matchOne, taxonHref } from "../store.js";
 import { resolveArea, countEvidence, evidenceDef, matchEvidence, orderedKeys, presenceClass } from "../evidence.js";
 import { setQuery } from "../nav.js";
-import { $, $$, esc, fmt, pct, h, sciName, sciAuth, consBadge, evBadge, barList, stackBar, widget, pager, downloadCSV, slug, toast, ICONS, loadVendor, mqPhone, mapTouchOptions, MAP_LOCALE, respaldoAyuda } from "../ui.js";
+import { $, $$, esc, fmt, pct, h, sciName, sciAuth, consBadge, evBadge, barList, stackBar, widget, pager, downloadCSV, slug, toast, ICONS, loadVendor, mqPhone, mapTouchOptions, MAP_LOCALE, respaldoAyuda, invasorasAyuda } from "../ui.js";
 import { createAnalyzer } from "./mapa_analisis.js";
 import { perfilTerritorio } from "../analisis.js";
 import { perfilHTML } from "../perfil.js";
@@ -94,7 +94,7 @@ export async function render(root, { query }) {
   const datos = Promise.all([
     loadJSON("estados"), getEvidence(), getEcoFlora(), getObras(),
     loadJSON("formaciones_alt", "data/formaciones_alt.json").catch(() => null),
-    loadVendor("turf"), getRespaldo(),
+    loadVendor("turf"), getRespaldo(), getInvasoras(),
   ]);
   datos.catch(() => {});
   try { await loadVendor("maplibre"); } catch (err) {
@@ -859,6 +859,7 @@ function filterSentence() {
   if (f.threat) bits.push(`amenazadas (${list("threat", (v) => ({ lr: "Libro Rojo", iu: "UICN", any: "cualquiera" }[v]))})`);
   if (f.src) bits.push(`registradas en ${list("src", (v) => esc(M.fuentes[v]))}`);
   if (f.ubic) bits.push(list("ubic", (v) => (v === "no" ? "sin ubicación precisa" : "con ubicación estatal o GPS")));
+  if (f.inv) bits.push(`en el grupo ${list("inv", (v) => `«${esc(INVASORAS[v]?.label || v)}»`)}`);
   if (f.resp) bits.push(`con respaldo ${list("resp", (v) => `«${esc(RESPALDO_NIVELES[v]?.label || v)}»`)}`);
   if (f.q) bits.push(`que coinciden con «${esc(f.q)}»`);
   return bits.length ? ` ${bits.join(", ")}` : "";
@@ -1277,6 +1278,7 @@ function filterGroups() {
     { key: "src", label: "Fuente nacional", items: M.fuentes.map((l, i) => [String(i), l, evidenceDef(`src${i}`).color]) },
     { key: "ubic", label: "Ubicación en Venezuela", items: [["si", "Con estado o coordenadas"], ["no", "Sin ubicación precisa"]] },
     { key: "resp", label: "Respaldo de la presencia", items: Object.entries(RESPALDO_NIVELES).map(([n, d]) => [n, `${n}. ${d.label}`]), help: respaldoAyuda },
+    { key: "inv", label: "Invasoras y naturalizadas", items: Object.entries(INVASORAS).map(([k, d]) => [k, d.label]), help: invasorasAyuda },
   ];
 }
 

@@ -437,6 +437,30 @@ def c12_coordenadas_y_redeterminaciones() -> None:
               f"{Path(ruta).name}: {len(filas)} filas completas y sin repetir" + (f"; mal: {malas}" if malas else ""))
 
 
+def c13_invasoras() -> None:
+    print("\n== C13 plantas invasoras (scripts/invasoras.py)")
+    import invasoras
+    import citas
+    try:
+        filas, obras = invasoras.leer()
+    except SystemExit as e:
+        check(False, str(e))
+        return
+    check(True, f"invasoras_venezuela.csv: {len(filas)} filas válidas de {len(obras)} obras")
+    largas = [r["especie"] for r in filas if len(r["frase_textual"].split()) > 30]
+    check(not largas, "citas textuales breves (máximo 30 palabras)" + (f"; largas: {largas}" if largas else ""))
+    mal = {k: citas.revisar(o["cita"]) for k, o in obras.items() if citas.revisar(o["cita"])}
+    check(not mal, "citas en el estilo del proyecto" + (f": {mal}" if mal else ""))
+    flora = json.loads((ROOT / "docs" / "data" / "flora.json").read_text(encoding="utf-8"))
+    try:
+        esperado = invasoras.generar(flora)
+    except SystemExit as e:
+        check(False, str(e))
+        return
+    real = json.loads(invasoras.SALIDA.read_text(encoding="utf-8"))
+    check(real == esperado, f"invasoras.json = lo que genera el CSV ({len(esperado['species'])} especies); si falla: python scripts/invasoras.py")
+
+
 def main() -> int:
     c1_estructura()
     c2_altitud_obras()
@@ -450,6 +474,7 @@ def main() -> int:
     c10_municipios()
     c11_publicado()
     c12_coordenadas_y_redeterminaciones()
+    c13_invasoras()
     print()
     if fallos:
         print(f"{len(fallos)} comprobaciones fallidas.")

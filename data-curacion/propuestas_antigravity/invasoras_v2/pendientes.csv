@@ -1,0 +1,36 @@
+especie,powo_id,obras_por_conseguir,motivo
+Melinis minutiflora,408232-1,baruch_et_al_1985|baruch_1996|barger_et_al_2003|baruch_jackson_2005|lopes_et_al_2023|grande_allende_2021,Artículos cerrados (Springer/Elsevier/Wiley); no leídos.
+Hyparrhenia rufa,405583-1,baruch_et_al_1985|baruch_1996|baruch_jackson_2005|lopes_et_al_2023|grande_allende_2021,Artículos cerrados (Springer/Elsevier/Wiley); no leídos.
+Megathyrsus maximus,60426565-2,baruch_1996|ojasti_2001|lopes_et_al_2023|grande_allende_2021,Obras cerradas o sin copia PDF local; no leídas.
+Urochloa eminii,974586-1,baruch_1996|lopes_et_al_2023|grande_allende_2021,Obras cerradas; Rojas-Sandoval/Salgado-Negret (2022) descartada por ser de la Orinoquia colombiana.
+Urochloa mutica,426266-1,ojasti_2001|grande_allende_2021,Solo en GRIIS (Alien); falta leer Ojasti (2001) o Grande Allende (2021).
+Urochloa brizantha,943736-1,lopes_et_al_2023|grande_allende_2021,Obras cerradas; sin lectura de evidencia específica en Venezuela.
+Stapelia gigantea,101594-1,herrera_nassar_2009|herrera_et_al_2016a|grande_allende_2021,"Artículos cerrados de Elsevier (PN Cerro Saroche, Lara); no leídos."
+Kalanchoe daigremontiana,274315-1,herrera_nassar_2009|herrera_et_al_2012|herrera_et_al_2016a|herrera_et_al_2018,"Herrando-Moraira et al. (2020, leída) aclaran que las poblaciones invasoras de Cerro Saroche corresponden a K. × houghtonii; falta verificar si existe invasión de K. daigremontiana s. str. en Venezuela."
+Rumex acetosella,224391-2,llambi_et_al_2003|llambi_et_al_2018|grande_allende_2021,Artículos cerrados (BioOne/Elsevier/Wiley) sobre páramos de Mérida; no leídos.
+Cenchrus clandestinus,77105989-1,ojasti_2001|grande_allende_2021|herrera_et_al_2016_manual,Ya marcada Invasive en GRIIS; falta leer obra venezolana que documente invasión.
+Calotropis procera,1004515-2,ojasti_2001|grande_allende_2021,Ya marcada Invasive en GRIIS; falta leer obra venezolana.
+Albizia lebbeck,99109-3,ojasti_2001|grande_allende_2021,Ya marcada Invasive en GRIIS; falta leer obra venezolana.
+Cyperus rotundus,305797-1,ojasti_2001|grande_allende_2021,Ya marcada Invasive en GRIIS; falta leer obra venezolana.
+Murdannia nudiflora,172873-1,grande_allende_2021,Ya marcada Invasive en GRIIS; falta leer obra venezolana.
+Pinus halepensis,262982-1,grande_allende_2021,Ya marcada Invasive en GRIIS; falta leer obra venezolana.
+Psidium guajava,600841-1,grande_allende_2021,Ya marcada Invasive en GRIIS; falta leer obra venezolana.
+Rottboellia cochinchinensis,909653-1,ojasti_2001|grande_allende_2021,Ya marcada Invasive en GRIIS; falta leer obra venezolana.
+Rumex obtusifolius,310739-2,grande_allende_2021,Ya marcada Invasive en GRIIS; falta leer obra venezolana.
+Leucaena leucocephala,138955-2,ojasti_2001|herrera_et_al_2016_manual|grande_allende_2021,Obras no leídas; en GRIIS solo figura como Alien.
+Syzygium jambos,601802-1,ojasti_2001|herrera_et_al_2016_manual|grande_allende_2021,Obras no leídas; no figura en GRIIS.
+Spathodea campanulata,110661-1,ojasti_2001|herrera_et_al_2016_manual|grande_allende_2021,Obras no leídas; en GRIIS solo figura como Alien.
+Hedychium coronarium,796836-1,ojasti_2001|herrera_et_al_2016_manual|grande_allende_2021,Obras no leídas; no figura en GRIIS.
+Morus alba,30051955-2,aguas_et_al_2012,Análisis de riesgo I3N publicado en Bioinvasiones 2(2): 12-22; falta conseguir el PDF.
+Acacia mangium,470839-1,grande_allende_2021,Ausente de flora.json; 4 de 7 ejemplares IVIC son cultivados y 3 no especifican condición; Koutika & Richardson (2019) solo citan plantaciones en los años 80 en Venezuela.
+Pinus caribaea,314859-2,ojasti_2001|grande_allende_2021,Falta obra leída que documente escape o invasión en Venezuela.
+Cenchrus purpureus,77106033-1,ojasti_2001|grande_allende_2021,Descartada Salgado-Negret et al. (2022) por ser de Colombia; falta obra venezolana leída.
+Cynodon dactylon,397065-1,ojasti_2001|grande_allende_2021,Descartada Salgado-Negret et al. (2022) por ser de Colombia; falta obra venezolana leída.
+Bambusa vulgaris,392574-1,ojasti_2001|grande_allende_2021,Descartada Salgado-Negret et al. (2022) por ser de Colombia; falta obra venezolana leída.
+Elaeis guineensis,666802-1,ojasti_2001|grande_allende_2021,Descartada Salgado-Negret et al. (2022) por ser de Colombia; falta obra venezolana leída.
+Ischaemum rugosum,406281-1,ojasti_2001|grande_allende_2021,Descartada Salgado-Negret et al. (2022) por ser de Colombia; falta obra venezolana leída.
+Tithonia diversifolia,255747-1,grande_allende_2021,Descartada Salgado-Negret et al. (2022) por ser de Colombia; falta obra venezolana leída.
+Trifolium repens,523626-1,grande_allende_2021,Descartada Salgado-Negret et al. (2022) (solo aparecía en una referencia bibliográfica); falta obra venezolana leída.
+Dracaena trifasciata,77164235-1,ojasti_2001|grande_allende_2021,Falta obra venezolana leída que documente naturalización o invasión.
+Halophila stipulacea (primer registro VA y Los Roques DE),431764-1,vera_et_al_2014|bello_pulido_2024,"Ya documentada en invasoras.csv para CA, AR y DF/CA por 4 obras leídas; faltan PDFs de Vera et al. (2014, Vargas/DF) y Bello-Pulido et al. (2024, Los Roques/DE)."
+Especies exóticas de Roraima-tepui (13 spp.),,safont_et_al_2014|rull_et_al_2016,"Poa annua y Polypogon elongatus ya respaldadas por Delascio Chitty & Nozawa (2010, leída); falta PDF de Safont et al. (2014) para las 11 exóticas restantes de la cumbre."

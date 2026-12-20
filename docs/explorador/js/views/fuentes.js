@@ -6,8 +6,8 @@
 // referencias se generan desde la configuración (config.js) y los datos, nunca a mano.
 // Las secciones se numeran solas (SECCIONES): las remisiones internas usan num(id).
 // =============================================================================
-import { DB, getEvidence, loadJSON, getPdfCitas, getObras, getProtologos, getRespaldo, taxonHref } from "../store.js";
-import { EVIDENCE, LAYERS, STATES, REFS, CONS, RESPALDO_NIVELES, CUESTIONADA_POWO, refFull, refIn, refName, citaProyecto } from "../config.js";
+import { DB, getEvidence, loadJSON, getPdfCitas, getObras, getProtologos, getRespaldo, getInvasoras, taxonHref } from "../store.js";
+import { EVIDENCE, LAYERS, STATES, REFS, CONS, RESPALDO_NIVELES, CUESTIONADA_POWO, INVASORAS, GRADOS_INVASION, refFull, refIn, refName, citaProyecto } from "../config.js";
 import { metodoHTML as metodoEsfuerzo } from "./mapa_esfuerzo.js";
 import { evidenceDef } from "../evidence.js";
 import { $, $$, esc, safeUrl, fmt, evBadge, downloadCSV, ICONS } from "../ui.js";
@@ -50,7 +50,7 @@ const GRUPOS_REF = [
   ["Distribución en Venezuela", ["catalogo", "gbif", "pterido", "pteridoArticulo"]],
   ["Conservación", ["libroRojo", "libroRojo2003", "iucn", "arbolesEndemicos"]],
   ["Endemismo: listas nacionales de los países vecinos", ["paisCO", "paisBR"]],
-  ["Especies exóticas e invasoras", ["griis"]],
+  ["Especies exóticas e invasoras", ["invasoras2021", "griis"]],
   ["Ecosistemas y paisaje", ["libroRojoEco", "ecosistemas", "ecoFichas", "huber1988"]],
   ["Cartografía", ["provitaEstados", "igvsbMunicipios", "division1961", "srtm", "provitaANP", "provitaCuencas"]],
   ["Esfuerzo de muestreo", ["chao1", "knowbr"]],
@@ -58,7 +58,7 @@ const GRUPOS_REF = [
 
 export async function render(root, { query = {} } = {}) {
   root.innerHTML = `<div class="page"><div class="panel-loading"><div class="spinner"></div></div></div>`;
-  const [ev, idx, pdfc, descIdx, proto, resp, esfuerzo] = await Promise.all([getEvidence(), getObras(), getPdfCitas(), loadJSON("descripciones").catch(() => null), getProtologos(), getRespaldo(), loadJSON("layer_esfuerzo", "data/esfuerzo.geojson").catch(() => null)]);
+  const [ev, idx, pdfc, descIdx, proto, resp, invas, esfuerzo] = await Promise.all([getEvidence(), getObras(), getPdfCitas(), loadJSON("descripciones").catch(() => null), getProtologos(), getRespaldo(), getInvasoras(), loadJSON("layer_esfuerzo", "data/esfuerzo.geojson").catch(() => null)]);
   // Bibliografía de protólogos y literatura taxonómica: una fila por obra, con sus especies (protologos.json)
   const protoObras = new Map();
   for (const [id, lst] of Object.entries(proto?.species || {})) for (const r of lst) {
@@ -189,6 +189,7 @@ export async function render(root, { query = {} } = {}) {
         <li>El asterisco de endemismo de una variedad no hace endémica a la especie: la nota de la ficha lo dice tal cual.</li>
         <li>En esas notas se citan además las listas nacionales de Colombia (${esc(refIn("paisCO"))}) y de Brasil (${esc(refIn("paisBR"))}) cuando registran la especie como nativa, con sus departamentos o estados (hoy en ${fmt(M.listas_vecinas?.notas_con_cita ?? 0)} de ${fmt(M.notas_endemismo_vetado ?? 0)} notas). Son solo una cita de apoyo: no cambian el endemismo ni el estatus (manda POWO) y no son evidencia de presencia en Venezuela. Un nombre de esas listas se une a la especie solo si es su nombre aceptado o un sinónimo de la WCVP que lleva a ella sola, y nunca si los autores no tienen ningún apellido en común (posible homónimo).</li>
         <li><b>Especies exóticas e invasoras.</b> La ficha indica, como fuente aparte, si el ${esc(refName("griis"))} (${esc(refIn("griis"))}) registra la especie como exótica en Venezuela y si la da como invasora (hoy ${fmt(M.griis?.cruzadas_flora ?? 0)} especies del explorador, ${fmt(Object.values(M.griis?.especies || {}).filter((v) => v[1]).length)} invasoras). El estatus sigue a POWO: cuando la WCVP registra la especie como nativa de Venezuela, la ficha muestra la marca de GRIIS y dice que el estatus es el de POWO. Solo si la WCVP no la registra en Venezuela, la marca de exótica de GRIIS la hace figurar como introducida (hoy ${fmt(M.griis?.estatus_por_griis?.length ?? 0)} especies).</li>
+        ${invas ? `<li id="invasoras"><b>Invasoras y naturalizadas.</b> El estatus dice de dónde viene la planta (manda POWO); esta etiqueta, cómo se comporta en Venezuela según la bibliografía. Una planta invasora es siempre introducida, nunca nativa. La fuente principal es ${esc(refIn("invasoras2021"))}, que solo incluye plantas introducidas que se reproducen solas y les da un grado de 1 a 5 (su lista deja fuera el grado 1 y las malezas que solo crecen en cultivos): ${Object.entries(GRADOS_INVASION).map(([g, t]) => `<b>${g}</b>, ${esc(t)}`).join("; ")}. Un «,5» indica invasividad intensa dentro del grado. Esa obra llama invasoras a todas; aquí la palabra se reserva para el grado 3 o más y para las que así llama otra fuente. Grupos: ${Object.entries(INVASORAS).filter(([k]) => invas.meta.clases[k]).map(([k, d]) => `<a href="#/especies?inv=${k}">${esc(d.label.toLowerCase().replace("powo", "POWO"))}</a> (${fmt(invas.meta.clases[k])})`).join(", ")}. Además de esa obra se leyeron otras ${fmt(Object.keys(invas.meta.obras).length - 1)}, que la ficha cita con su página. Que una especie no lleve la etiqueta no significa que no sea invasora: solo que estas obras no la citan.</li>` : ""}
         <li><b>Especies sin estatus en la WCVP.</b> Si la WCVP no registra una especie en Venezuela y la da como nativa solo fuera de la región neotropical (Sudamérica, Centroamérica, el Caribe y México), no puede ser nativa del país: figura como introducida, con una nota en la ficha (hoy ${fmt(M.griis?.estatus_fuera_neotropico?.length ?? 0)} especies, casi todas citadas por el Nuevo Catálogo).</li>
         <li>Categorías de amenaza (las de la UICN, que usa también el Libro Rojo): ${["CR", "EN", "VU"].map((c) => `${c} = ${esc(CONS[c].label.toLowerCase())}`).join(", ")} son las amenazadas. En las cifras de especies amenazadas según el Libro Rojo se suman las que este da por extintas: ${["EX", "ER"].map((c) => `${c} = ${esc(CONS[c].label.toLowerCase())}`).join(", ")}. Las demás no cuentan como amenazadas: ${["NT", "LC", "DD"].map((c) => `${c} = ${esc(CONS[c].label.toLowerCase())}`).join(", ")}.</li>
       </ul>`)}

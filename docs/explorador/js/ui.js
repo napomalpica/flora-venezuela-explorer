@@ -1,5 +1,5 @@
 // Utilidades de interfaz (sin dependencias).
-import { CONS, RESPALDO_NIVELES } from "./config.js";
+import { CONS, RESPALDO_NIVELES, INVASORAS } from "./config.js";
 
 const NF = new Intl.NumberFormat("es-VE");
 export const fmt = (n) => (n == null || Number.isNaN(n) ? "—" : NF.format(n));
@@ -121,6 +121,12 @@ export function respaldoAyuda() {
   return `<details class="facet-help"><summary>¿Qué significa cada nivel?</summary><dl>${Object.entries(RESPALDO_NIVELES)
     .map(([n, d]) => `<dt>${n}. ${esc(d.label)}</dt><dd>${esc(d.explica)}</dd>`).join("")}</dl>
     <p>Todas las especies cuentan en los totales del portal; el nivel resume sus fuentes, que la ficha muestra por separado.</p></details>`;
+}
+// Plantas invasoras (config.js → INVASORAS): explicación del filtro del catálogo y del mapa
+export function invasorasAyuda() {
+  return `<details class="facet-help"><summary>¿Qué significa cada grupo?</summary><dl>${Object.values(INVASORAS)
+    .map((d) => `<dt>${esc(d.label)}</dt><dd>${esc(d.explica)}</dd>`).join("")}</dl>
+    <p>Una planta invasora es siempre una planta introducida; que sea introducida no basta para llamarla invasora. La ficha cita la obra y la página.</p></details>`;
 }
 export function respaldoPill(n, larga = false) {
   const d = RESPALDO_NIVELES[n];

@@ -250,6 +250,20 @@ export async function getRespaldo() {
   }
   return R;
 }
+// Plantas citadas como invasoras (scripts/invasoras.py → invasoras.json): al cargarlo, cada especie citada
+// recibe su clase en sp.inv (config.js → INVASORAS; filtro «inv»). Sin el archivo, el filtro no se aplica.
+export async function getInvasoras() {
+  const I = await loadJSON("invasoras").catch(() => null);
+  if (I && !DB.invLoaded) {
+    if (I.meta?.flora_hash && DB.meta?.flora_hash && I.meta.flora_hash !== DB.meta.flora_hash) {
+      console.warn("invasoras.json no corresponde a flora.json (flora_hash distinto): no se usa.");
+      return null;
+    }
+    for (const sp of DB.species) sp.inv = I.species[String(sp.id)]?.c || "";
+    DB.invLoaded = true;
+  }
+  return I;
+}
 // Correcciones automáticas de registros de GBIF (calidad_gbif.py → correcciones_gbif.json), por id de especie
 export async function getCorreccionesGbif() {
   const C = await loadJSON("correccionesGbif").catch(() => null);
@@ -302,7 +316,7 @@ export async function getEcoFlora() {
 
 // -- Filtros taxonómicos globales --------------------------------------------
 export const FILTER_DEFAULTS = () => ({
-  q: "", family: "", genus: "", clade: "", habit: "", bio: "", lr: "", iu: "", src: "", threat: "", ubic: "", resp: "",
+  q: "", family: "", genus: "", clade: "", habit: "", bio: "", lr: "", iu: "", src: "", threat: "", ubic: "", resp: "", inv: "",
 });
 
 // Los filtros admiten VARIOS valores separados por comas (selección múltiple):
@@ -328,6 +342,7 @@ export function matchOne(key, v, sp) {
     case "threat": return v === "lr" ? sp.lrThreat : v === "iu" ? sp.iuThreat : sp.lrThreat || sp.iuThreat;
     case "ubic": return DB.locatedIds ? (v === "si") === DB.locatedIds.has(sp.id) : true;
     case "resp": return sp.resp == null ? true : String(sp.resp) === v;
+    case "inv": return sp.inv == null ? true : sp.inv === v;
     default: return false;
   }
 }
@@ -336,7 +351,7 @@ export function applyFilters(f, list = DB.species) {
   const q = norm(f.q);
   const synHit = q ? new Set(DB.synonyms.filter((s) => (s._q ?? norm(s.name)).includes(q)).map((s) => s.accId)) : null;
   const fam = multi(f.family), gen = multi(f.genus), cla = multi(f.clade), hab = multi(f.habit), bio = multi(f.bio);
-  const lr = multi(f.lr), iu = multi(f.iu), src = multi(f.src), thr = multi(f.threat), ubic = multi(f.ubic), resp = multi(f.resp);
+  const lr = multi(f.lr), iu = multi(f.iu), src = multi(f.src), thr = multi(f.threat), ubic = multi(f.ubic), resp = multi(f.resp), inv = multi(f.inv);
   return list.filter((sp) => {
     if (fam && !fam.has(sp.family)) return false;
     if (gen && !gen.has(sp.genus)) return false;
@@ -352,6 +367,7 @@ export function applyFilters(f, list = DB.species) {
       if (!((ubic.has("si") && loc) || (ubic.has("no") && !loc))) return false;
     }
     if (resp && sp.resp != null && !resp.has(String(sp.resp))) return false;
+    if (inv && sp.inv != null && !inv.has(sp.inv)) return false;
     if (q) {
       const n = sp._q || { name: norm(sp.name), family: norm(sp.family), vern: sp.vern ? norm(sp.vern) : "" };
       const hit = n.name.includes(q) || n.family.includes(q) || (n.vern && n.vern.includes(q)) || synHit.has(sp.id);

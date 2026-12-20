@@ -102,6 +102,11 @@ export const REFS = {
   },
   // GRIIS Venezuela: especies exóticas e invasoras, fuente aparte (scripts/griis_venezuela.py).
   // Año, versión, dirección y fecha de descarga salen del eml.xml (flora.json → meta.griis).
+  invasoras2021: {
+    nombre: "Biota exótica invasora de Venezuela (Grande Allende)",
+    corta: "Grande Allende (2021)",
+    completa: "Grande Allende, J. R. 2021. Invasive Alien Biota of Venezuela. Pp. 212-256. En: T. Pullaiah & M. R. Ielmini (eds.), Invasive Alien Species: Observations and Issues from Around the World, Vol. 4. John Wiley & Sons, Hoboken. https://doi.org/10.1002/9781119607045.ch44",
+  },
   griis: {
     nombre: "Global Register of Introduced and Invasive Species – Venezuela (GRIIS)",
     corta: "Pagad ({griis_anio})",
@@ -314,6 +319,8 @@ export const PATHS = {
   protologos: "data/protologos.json",
   // Nivel de respaldo florístico para especies sin POWO ni bibliografía venezolana (auditar_respaldo_especies.py)
   respaldo: "data/respaldo.json",
+  // Plantas citadas como invasoras, con cita y página (scripts/invasoras.py)
+  invasoras: "data/invasoras.json",
   // Correcciones automáticas de registros de GBIF por especie (scripts/calidad_gbif.py → generar_ocurrencias_gps.py)
   correccionesGbif: "data/correcciones_gbif.json",
   // Ejemplares cultivados de GBIF con coordenada (generar_ocurrencias_gps.py): evidencia «Cultivada (herbario)»
@@ -854,6 +861,35 @@ export const CUESTIONADA_POWO = {
   titulo: "POWO la registra en Venezuela, pero la bibliografía lo cuestiona:",
   nota: "Cuenta como presente porque el portal sigue a POWO. Si la obra tiene razón, los registros venezolanos pueden ser de otra especie.",
 };
+// Plantas citadas como invasoras (scripts/invasoras.py → data/invasoras.json; decisión del autor, 2026-12-19).
+// Etiqueta aparte del estatus, que sigue a POWO/WCVP. Única declaración de las clases en la web.
+export const INVASORAS = {
+  natural: {
+    titulo: "Planta invasora", label: "Invasora de ambientes naturales", short: "Invasora", cls: "pill-doubt",
+    explica: "Planta introducida de grado 3 o más en la escala de Grande Allende (2021): se ha extendido por ambientes naturales o seminaturales de Venezuela.",
+  },
+  alterado: {
+    titulo: "Planta naturalizada", label: "Naturalizada en ambientes alterados", short: "Naturalizada en ambientes alterados", cls: "pill-warn",
+    explica: "Planta introducida de grado 2 o 2,5 en la escala de Grande Allende (2021): se reproduce sola en bordes de camino, barbechos o plantaciones forestales. Esa obra usa «invasora» en sentido amplio; aquí se reserva para las que invaden ambientes naturales o así las llama otra fuente.",
+  },
+  otra: {
+    titulo: "Planta invasora", label: "Citada como invasora por otra fuente", short: "Citada como invasora", cls: "pill-warn",
+    explica: "Otra obra o el registro GRIIS la citan como invasora; Grande Allende (2021) no le da un grado, o le da menos de 3.",
+  },
+  nativa: {
+    titulo: "Opinión distinta sobre su origen", label: "Nativa según POWO, exótica según otra obra", short: "Nativa; exótica según otra obra", cls: "pill-warn",
+    explica: "Una obra la trata como exótica o invasora, pero POWO la da nativa de Venezuela. El estatus sigue a POWO y aquí no se considera invasora.",
+  },
+};
+// Escala de Cronk & Fuller (1995) tal como la usa Grande Allende (2021, p. 228)
+export const GRADOS_INVASION = {
+  2: "bordes de camino, barbechos o plantaciones forestales",
+  3: "ambientes naturales o seminaturales",
+  4: "ambientes naturales de alto valor de conservación",
+  5: "puede causar extinciones locales",
+};
+export const gradoInvasion = (g) => `grado ${String(g).replace(".", ",")} (${GRADOS_INVASION[Math.floor(g)]}${g % 1 ? ", con invasividad intensa" : ""})`;
+
 export const RESPALDO_ORDER = Object.keys(RESPALDO_NIVELES);
 export const respaldoNivel = (n) => RESPALDO_NIVELES[n] || null;
 

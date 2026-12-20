@@ -23,8 +23,13 @@ menos un ejemplar entre paréntesis: son los estados llaneros de la especie seg�
 compartido por dos estados («Barinas-Táchira», «límites de Apure-Táchira») no se asigna a ninguno
 (puede estar en cualquiera de los dos) y se anota. La obra no da altitud por especie.
 
+Parques y reservas: junto al estado, la obra abrevia el área protegida del ejemplar («Apure (PNCC: …)»).
+Mantiene el formato del catálogo de 2007 (p. 6), que define esas siglas (p. 189): se leen con
+estados_flora_llanos.leer_siglas y la fila se repite, una por lugar (columna `lugares`, claves de
+data-curacion/lugares_obras.csv). Una sigla que la obra no define o que no es de ese estado no se usa, con nota.
+
 Salida: data-fuentes/regionales/csv/adiciones_llanos_aymard_2017.csv
-(nombre_original, estados, alt_min, alt_max, notas), el formato de scripts/compilar_regionales.py.
+(nombre_original, estados, alt_min, alt_max, notas, lugares), el formato de scripts/compilar_regionales.py.
 `notas` lleva la página impresa (= página del PDF) y, si la obra lo dice, «Nuevo registro para la
 flora de Venezuela».
 
@@ -36,16 +41,20 @@ from __future__ import annotations
 import argparse
 import csv
 import re
+from collections import Counter
 from pathlib import Path
 
 import pymupdf
+
+from estados_flora_llanos import LUGAR_GENERAL, SIGLAS, leer_siglas
 
 ROOT = Path(__file__).resolve().parents[1]
 PDF = (ROOT / "data-fuentes" / "biblioteca_referencia" / "literatura_cientifica_ve"
        / "C_2017_Adiciones_vascular_Llanos_nuevos_registros_estados_taxonomicos.pdf")
 SALIDA = ROOT / "data-fuentes" / "regionales" / "csv" / "adiciones_llanos_aymard_2017.csv"
-COLS_OUT = ["nombre_original", "estados", "alt_min", "alt_max", "notas"]
+COLS_OUT = ["nombre_original", "estados", "alt_min", "alt_max", "notas", "lugares"]
 CITA = "Aymard 2017"
+LLANEROS = {"AN", "AP", "BA", "CO", "GU", "MO", "PO"}   # estados del lugar general (p. 6); los demás solo tienen porciones
 
 ESTADOS = {
     "Amazonas": "AM", "Anzoátegui": "AN", "Apure": "AP", "Aragua": "AR", "Barinas": "BA",
@@ -120,7 +129,7 @@ def unir(lin):
 
 
 def secuencia_llanera(texto: str):
-    """Primera secuencia de estados con al menos un ejemplar entre paréntesis: (tramos, pos)."""
+    """Primera secuencia de estados con al menos un ejemplar entre paréntesis: (tramos, inicio, fin)."""
     for m in INICIO.finditer(texto):
         tramos, con_ejemplar, j = [], False, m.start()
         while True:
@@ -146,7 +155,7 @@ def secuencia_llanera(texto: str):
                 break
             j = ms.end()
         if tramos and con_ejemplar:
-            return tramos, m.start()
+            return tramos, m.start(), j
     return None
 
 
@@ -156,7 +165,7 @@ def main():
     ap.add_argument("--salida", default=str(SALIDA))
     a = ap.parse_args()
 
-    filas, sin_estados = [], []
+    filas, sin_estados, raras = [], [], []
     for e in entradas(Path(a.pdf)):
         cab = re.sub(r"\s*—.*$", "", e["cab"]).replace("!", "").strip()   # sin nombre común ni «!»
         texto = unir(e["lin"])
@@ -164,7 +173,7 @@ def main():
         if not r:
             sin_estados.append((e["pag"], cab))
             continue
-        tramos, pos = r
+        tramos, pos, fin = r
         simples = sorted({ESTADOS[t] for t in tramos if "-" not in t})
         compartidos = [re.sub(r"\s*-\s*", "-", t) for t in tramos if "-" in t]
         # página de la secuencia: la de la línea donde empieza
@@ -180,8 +189,14 @@ def main():
                          + " (tramo entre dos estados; no se asigna)")
         if NUEVO_VE.search(texto):
             notas.append("nuevo registro para la flora de Venezuela según la obra")
+        siglas, no_cuadran = leer_siglas(texto[pos:fin])
+        if no_cuadran:
+            notas.append("sigla de área protegida que no es de ese estado o que la obra no define, no se usa: "
+                         + ", ".join(no_cuadran))
+            raras.append((pag, cab, no_cuadran))
+        lugares = ([LUGAR_GENERAL] if LLANEROS & set(simples) else []) + [SIGLAS[s][0] for s in siglas if SIGLAS[s][1] in simples]
         filas.append({"nombre_original": cab, "estados": " ".join(simples), "alt_min": "", "alt_max": "",
-                      "notas": " · ".join(notas)})
+                      "notas": " · ".join(notas), "lugares": lugares})
 
     # sin estado propio (solo tramos compartidos): la fila no puede quedar con `estados` vacío,
     # porque compilar_regionales.py le pondría los estados de la obra entera
@@ -190,8 +205,13 @@ def main():
     with open(a.salida, "w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=COLS_OUT)
         w.writeheader()
-        w.writerows(filas)
+        for f in filas:                                # una fila por lugar (scripts/lugares_obras.py)
+            for lugar in f["lugares"] or [""]:
+                w.writerow({**f, "lugares": lugar})
     print(f"{len(filas)} entradas con estados llaneros -> {a.salida}")
+    cuenta = Counter(l for f in filas for l in f["lugares"])
+    print("lugares:", dict(cuenta.most_common()))
+    print(f"{len(raras)} entradas con siglas sin usar:", *(f"    p. {p}: {c} | {', '.join(x)}" for p, c, x in raras), sep="\n")
     print(f"{len(solo_compartidos)} solo con tramos entre dos estados (no se escriben):")
     for f in solo_compartidos:
         print("   ", f["nombre_original"], "|", f["notas"])

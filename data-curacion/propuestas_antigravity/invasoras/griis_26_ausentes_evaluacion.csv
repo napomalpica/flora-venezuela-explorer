@@ -1,0 +1,27 @@
+griis_nombre_cientifico,griis_invasora,wcvp_nombre_aceptado,wcvp_powo_id,wcvp_estatus,wcvp_ven,en_portal_via_wcvp,gbif_ve_herbario,gbif_ve_total,ejemplo_gbif_ve,url_ejemplo_gbif,dictamen
+Albizia procera (Roxb.) Benth.,si,Albizia procera,473360-1,Accepted,ausente,no,1,2,MeiseBG |  | S.L. (),https://www.gbif.org/occurrence/4072610065,"evidencia_debil_ejemplar_sin_localidad_revisar_imagen (Linden s.n., S.L., MeiseBG)"
+Salsola kali L.,si,Salsola kali,303401-2,Accepted,ausente,no,0,0,,,sin_respaldo_wcvp_ni_gbif_venezuela
+Amaranthus retroflexus L.,no,Amaranthus retroflexus,10698-2,Accepted,i,no,0,1,,,en_WCVP_VEN_introducida_pero_sin_herbario_GBIF_VE
+Centaurea melitensis L.,no,Centaurea melitensis,190991-1,Accepted,ausente,no,0,0,,,sin_respaldo_wcvp_ni_gbif_venezuela
+Cinnamomum verum J.Presl,no,Cinnamomum verum,463752-1,Accepted,ausente,no,0,0,,,sin_respaldo_wcvp_ni_gbif_venezuela
+Cuscuta epithymum (L.) L.,no,Cuscuta epithymum,267419-1,Accepted,ausente,no,0,0,,,sin_respaldo_wcvp_ni_gbif_venezuela
+Echinochloa pyramidalis Hitchc. & Chase,no,Echinochloa pyramidalis,88106-2,Accepted,ausente,no,0,0,,,sin_respaldo_wcvp_ni_gbif_venezuela
+Fallopia convolvulus (L.) Ã.LÃ¶ve,no,Fallopia convolvulus,103354-2,Accepted,ausente,no,0,0,,,sin_respaldo_wcvp_ni_gbif_venezuela
+Hordeum murinum L.,no,Hordeum murinum,405301-1,Accepted,ausente,no,0,0,,,sin_respaldo_wcvp_ni_gbif_venezuela
+Hydrolea palustris Raeusch.,no,Hydrolea palustris,432231-1,Accepted,ausente,no,0,0,,,sin_respaldo_wcvp_ni_gbif_venezuela
+Imperata cylindrica (L.) P.Beauv.,no,Imperata cylindrica,30138371-2,Accepted,ausente,no,0,0,,,sin_respaldo_wcvp_ni_gbif_venezuela
+Jacquemontia multiflora (Choisy) Hall.fil.,no,Jacquemontia multiflora,131137-2,Accepted,ausente,no,0,0,,,sin_respaldo_wcvp_ni_gbif_venezuela
+Opuntia imbricata (Haw.) DC.,no,Cylindropuntia imbricata,73870-2,Synonym,ausente,no,0,0,,,sin_respaldo_wcvp_ni_gbif_venezuela
+Opuntia monacantha Haw.,no,Opuntia monacantha,323260-2,Accepted,ausente,no,0,0,,,sin_respaldo_wcvp_ni_gbif_venezuela
+Opuntia rosea DC.,no,Cylindropuntia imbricata subsp. rosea,77203575-1,Synonym,ausente,no,0,0,,,sin_respaldo_wcvp_ni_gbif_venezuela
+Opuntia stricta var. dillenii L.D.Benson,no,Opuntia stricta,137078-1,Accepted,ausente,no,0,0,,,sin_respaldo_wcvp_ni_gbif_venezuela
+Phalaris arundinacea L.,no,Phalaris arundinacea,415571-1,Accepted,ausente,no,0,0,,,sin_respaldo_wcvp_ni_gbif_venezuela
+Pinus patula Schiede & Deppe ex Schltdl.,no,Pinus patula,314961-2,Accepted,ausente,no,0,3,,,solo_observaciones_gbif_sin_herbario
+Pinus pinaster Aiton,no,Pinus pinaster,263216-1,Accepted,ausente,no,0,0,,,sin_respaldo_wcvp_ni_gbif_venezuela
+Psidium cattleianum Sabine,no,,,,ausente,,2,2,US |  | Caracas and Vicinity. In the dry season. (1921),https://www.gbif.org/occurrence/2236056562,respaldo_en_venezuela_revisar_inclusion
+Solanum nigrum L.,no,Solanum nigrum,30048260-2,Accepted,ausente,no,12,12,IVIC | Apure | APURE. Municipio Muñoz. | Parroquia Mantecal. Hato Modelo. (2017),https://www.gbif.org/occurrence/4905607499,12_ejemplares_IVIC_revisar_posible_confusion_con_S_americanum
+Taraxacum croceum Dahlst.,no,Taraxacum croceum,249525-2,Accepted,ausente,no,0,0,,,sin_respaldo_wcvp_ni_gbif_venezuela
+Tarenaya hassleriana (Chodat) Iltis,no,Cleome houtteana,147105-1,Synonym,i,"SI (id=4567, Cleome houtteana)",0,0,,,ya_en_portal_bajo_sinonimo_wcvp
+Typha angustifolia L.,no,Typha angustifolia,259280-2,Accepted,ausente,no,1,1,UF | Lara |  (1984),https://www.gbif.org/occurrence/4973771382,ejemplares_herbario_revisar_posible_confusion_con_T_domingensis
+Typha latifolia L.,no,Typha latifolia,836870-1,Accepted,ausente,no,3,4,IVIC | Mérida | Mérida. Mpio. Pinto Salinas | Sector La Honda (1992),https://www.gbif.org/occurrence/4905608545,ejemplares_herbario_revisar_posible_confusion_con_T_domingensis
+Vachellia nilotica (L.) P.J.H.Hurter & Mabb.,no,Vachellia nilotica,77089275-1,Accepted,ausente,no,2,2,IVIC | Dependencias Federales | DEPENDENCIAS FEDERALES. Archipiélago Los Testigos. | Isla Te (2014),https://www.gbif.org/occurrence/4905647195,2_ejemplares_IVIC_recientes_Los_Testigos_2014_candidata_inclusion

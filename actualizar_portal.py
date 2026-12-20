@@ -31,6 +31,7 @@ PIPELINES = {
         "municipios_especies.py",         # municipio de cada ejemplar y obra (capa: scripts/municipios.py)
         "esfuerzo_muestreo.py",           # cuadros de 50 km: colectas y obras por cuadro (lee municipios_especies.json)
         "auditar_respaldo_especies.py",   # respaldo.json: lee evidencia.json y wcvp.json
+        "invasoras.py",                   # invasoras.json: lee el estatus final de flora.json
     ],
     "gis": [
         "actualizar_capa_ecosistemas.py",
@@ -40,6 +41,7 @@ PIPELINES = {
         "municipios_especies.py",         # municipio de cada ejemplar y obra (capa: scripts/municipios.py)
         "esfuerzo_muestreo.py",           # cuadros de 50 km: colectas y obras por cuadro (lee municipios_especies.json)
         "auditar_respaldo_especies.py",   # respaldo.json: lee evidencia.json y wcvp.json
+        "invasoras.py",                   # invasoras.json: lee el estatus final de flora.json
     ],
     "base": [
         "procesar_gbif.py",
@@ -55,6 +57,7 @@ PIPELINES = {
         "municipios_especies.py",         # municipio de cada ejemplar y obra (capa: scripts/municipios.py)
         "esfuerzo_muestreo.py",           # cuadros de 50 km: colectas y obras por cuadro (lee municipios_especies.json)
         "auditar_respaldo_especies.py",   # respaldo.json: lee evidencia.json y wcvp.json
+        "invasoras.py",                   # invasoras.json: lee el estatus final de flora.json
         "auditar_griis_venezuela.py",     # solo lectura: meta.griis de flora.json y wcvp.json
     ],
 }

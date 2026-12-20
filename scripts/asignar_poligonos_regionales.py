@@ -72,10 +72,8 @@ MAPEO_MANUAL = {
     # Lote 27 (2026-12-17): inventarios completos de parques nacionales con polígono oficial en ANP_GJ
     "terepaima_lara_diaz_2009": ("anp", "Terepaima"),
     "los_roques_bello_2026": ("anp", "Archipiélago de Los Roques"),
-    # Los Llanos (decisión del autor, 2026-12-06): unidad de paisaje «Llanos», en los estados de la
-    # obra y por debajo de su cota máxima (Aymard 2017: 500 m, p. 6). Ver el docstring (tipo «paisaje»).
-    # La Flora de los Llanos (Duno de Stefano et al. 2007) tiene la suya en lugares_obras.csv (lugar «llanos»).
-    "adiciones_llanos_aymard_2017": ("paisaje", "Llanos"),
+    # Los Llanos: la Flora de los Llanos (Duno de Stefano et al. 2007) y sus adiciones (Aymard 2017) tienen su
+    # polígono en lugares_obras.csv (lugar «llanos», tipo «paisaje»).
     # Sin polígono de una capa, revisado (2026-12-05): paramos_dicot_briceno_2002 y
     # paramos_monocot_briceno_2006 (páramos de varios estados, no el PN Perijá), mucubaji_vivas_2011
     # (un valle morrénico, no todo el PN Sierra Nevada), ciudad_bolivar_diaz_2007,

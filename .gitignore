@@ -79,3 +79,13 @@ data-curacion/propuestas_antigravity/auditoria_*/**/*.json
 data-curacion/propuestas_antigravity/auditoria_*/D_localidades/duplicados.csv
 # Artículos de terceros descargados por Antigravity: solo en local
 data-curacion/propuestas_antigravity/**/pdfs_abiertos/
+# Tareas 6 a 10 de Antigravity: cachés de consultas, textos de obras de terceros e imágenes, solo en local
+data-curacion/propuestas_antigravity/conflictos_2/**/*.json
+data-curacion/propuestas_antigravity/duplicados_v2/**/*.json
+data-curacion/propuestas_antigravity/invasoras/**/*.json
+data-curacion/propuestas_antigravity/invasoras_v2/**/*.json
+data-curacion/propuestas_antigravity/listo_para_integrar/**/*.json
+data-curacion/propuestas_antigravity/tipos_nivel2/**/*.json
+data-curacion/propuestas_antigravity/*/*.txt
+data-curacion/propuestas_antigravity/tipos_nivel2/ia_txt_cache/
+data-curacion/propuestas_antigravity/tipos_nivel2/imagenes_verificacion/
