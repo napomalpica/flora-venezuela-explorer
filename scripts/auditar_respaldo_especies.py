@@ -95,6 +95,10 @@ FLAG_EXTINTO = 1
 MAX_GBIF_IDS_POR_FILA = 200
 
 # Escala de niveles (única fuente de verdad, evaluada en orden de prioridad)
+# Niveles cuyas especies no cuentan en ningún total del portal (decisión del autor, 2026-12-20); única
+# definición: la leen la web (store.js → DB.species) y esfuerzo_muestreo.py desde respaldo.json
+NIVELES_SIN_CONTAR = (4,)
+
 NIVELES_RESPALDO = [
     {
         "num": 1,
@@ -694,6 +698,8 @@ def main() -> None:
             "conteos": {str(n["num"]): por_nivel[n["num"]] for n in NIVELES_RESPALDO},
             "nivel_por_defecto": NIVEL_POR_DEFECTO,
             "niveles_aviso": list(NIVELES_AVISO),
+            "niveles_sin_contar": list(NIVELES_SIN_CONTAR),
+            "especies_contadas": sum(v for n, v in por_nivel.items() if n not in NIVELES_SIN_CONTAR),
             # Criterio del nivel 2 por herbario (lo cita «Fuentes y método»)
             "umbral_herbario": {"ejemplares": MIN_EJEMPLARES_HERBARIO, "gps": MIN_GPS_HERBARIO},
             "paises_vecinos": sorted(nombre_area(c, c) for c in PAISES_VECINOS),

@@ -20,7 +20,9 @@ export function loadJSON(key, path = PATHS[key]) {
 
 export const DB = {
   meta: null,
-  species: [],          // objetos decodificados
+  species: [],          // especies que cuentan en los totales (decodificadas)
+  todas: [],            // species + cuestionadas
+  cuestionadas: [],     // cuestionadas por la bibliografía: con ficha y filtro propio, fuera de todo total
   byId: new Map(),
   byPowo: new Map(),    // powoId -> sp (dirección permanente de la ficha: #/taxon/powo:<powoId>)
   synonyms: [],
@@ -34,6 +36,7 @@ export const norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, 
 
 export async function initCore(onMsg = () => {}) {
   onMsg("Cargando catálogo taxonómico…");
+  loadJSON("respaldo").catch(() => null);   // en paralelo: decide qué especies cuentan (getRespaldo)
   const json = await loadJSON("flora");
   const M = json.meta;
   // Etiquetas de fuentes nacionales: se conserva la original del pipeline
@@ -42,7 +45,7 @@ export async function initCore(onMsg = () => {}) {
   M.fuentes = M.fuentesRaw.map((l) => NATIONAL_SOURCES[l]?.label || l);
   DB.meta = M;
   usarMetaEnCitas(M);   // versión de la Lista Roja de la UICN y demás valores de las citas
-  DB.species = json.species.map((a) => {
+  DB.todas = json.species.map((a) => {
     const lr = a[7] || "NE";
     const iu = a[9] || "NE";
     const sp = {
@@ -76,9 +79,18 @@ export async function initCore(onMsg = () => {}) {
     sp.iuThreat = THREAT_IUCN.includes(iu);
     return sp;
   });
-  for (const sp of DB.species) {
+  for (const sp of DB.todas) {
     DB.byId.set(sp.id, sp);
     if (sp.powoId) DB.byPowo.set(sp.powoId, sp);
+  }
+  // Las especies cuestionadas por la bibliografía no entran en ningún total (decisión del autor, 2026-12-20):
+  // respaldo.json → meta.niveles_sin_contar. Todo conteo parte de DB.species, DB.families y DB.genera.
+  const R = await getRespaldo();
+  const fuera = new Set(R?.meta?.niveles_sin_contar || []);
+  for (const sp of DB.todas) sp.cuenta = !fuera.has(sp.resp);
+  DB.species = DB.todas.filter((s) => s.cuenta);
+  DB.cuestionadas = DB.todas.filter((s) => !s.cuenta);
+  for (const sp of DB.species) {
     if (!DB.genera.has(sp.genus)) DB.genera.set(sp.genus, []);
     DB.genera.get(sp.genus).push(sp);
     if (!DB.families.has(sp.family)) DB.families.set(sp.family, []);
@@ -90,7 +102,7 @@ export async function initCore(onMsg = () => {}) {
   }));
   // Textos normalizados una sola vez para la búsqueda por texto (applyFilters); no son datos nuevos,
   // solo la misma normalización que antes se repetía en cada búsqueda.
-  for (const sp of DB.species) sp._q = { name: norm(sp.name), family: norm(sp.family), vern: sp.vern ? norm(sp.vern) : "" };
+  for (const sp of DB.todas) sp._q = { name: norm(sp.name), family: norm(sp.family), vern: sp.vern ? norm(sp.vern) : "" };
   for (const s of DB.synonyms) s._q = norm(s.name);
   for (const s of DB.synonyms) {
     const p = DB.byId.get(s.accId);
@@ -120,7 +132,7 @@ function buildSearchIndex() {
   // Familias y géneros primero: el recorrido de búsqueda se corta al llenar el cupo.
   for (const f of DB.families.keys()) idx.push({ k: norm(f), t: "fam", label: f });
   for (const g of DB.genera.keys()) idx.push({ k: norm(g), t: "gen", label: g });
-  for (const sp of DB.species) {
+  for (const sp of DB.todas) {
     idx.push({ k: norm(sp.name), t: "sp", sp, label: sp.name });
     if (sp.vern) {
       for (const v of sp.vern.split(/[,;]/)) {
@@ -245,7 +257,7 @@ export async function getRespaldo() {
       return null;
     }
     const def = R.meta?.nivel_por_defecto ?? 1;
-    for (const sp of DB.species) sp.resp = R.species[String(sp.id)]?.n ?? def;
+    for (const sp of DB.todas) sp.resp = R.species[String(sp.id)]?.n ?? def;
     DB.respConteos = R.meta?.conteos || null;
     R._aplicado = true;
   }
@@ -260,7 +272,7 @@ export async function getInvasoras() {
       console.warn("invasoras.json no corresponde a flora.json (flora_hash distinto): no se usa.");
       return null;
     }
-    for (const sp of DB.species) sp.inv = I.species[String(sp.id)]?.c || "";
+    for (const sp of DB.todas) sp.inv = I.species[String(sp.id)]?.c || "";
     DB.invLoaded = true;
   }
   return I;
@@ -337,6 +349,12 @@ export const toggleValue = (cur, val) => {
 /** Niveles de respaldo con alguna especie, [n, definición]: un nivel vacío no se muestra en la web. */
 export const nivelesRespaldo = () => Object.entries(RESPALDO_NIVELES).filter(([n]) => !DB.respConteos || DB.respConteos[n] > 0);
 
+/** Nivel cuyas especies no cuentan en los totales (respaldo.json → meta.niveles_sin_contar). */
+const sinContar = (v) => DB.cuestionadas.some((s) => String(s.resp) === String(v));
+export const nivelLabel = (n) => `${n}. ${RESPALDO_NIVELES[n].label}${sinContar(n) ? " (no cuenta en el total)" : ""}`;
+/** Valor del filtro «resp» que muestra las especies fuera del total. */
+export const respSinContar = () => [...new Set(DB.cuestionadas.map((s) => s.resp))].join(",");
+
 /** Estatus biogeográfico y sus subcategorías de invasoras: [valor del filtro, nombre, es subcategoría]. */
 export const estatusOpciones = () => DB.meta.bio_statuses.flatMap((l, i) => [
   [String(i), l, false],
@@ -376,7 +394,10 @@ export function matchOne(key, v, sp) {
   }
 }
 
-export function applyFilters(f, list = DB.species) {
+// Las especies cuestionadas solo entran si el lector marca su nivel de respaldo
+const listaBase = (f) => ([...(multi(f.resp) || [])].some(sinContar) ? DB.todas : DB.species);
+
+export function applyFilters(f, list = listaBase(f)) {
   const q = norm(f.q);
   const synHit = q ? new Set(DB.synonyms.filter((s) => (s._q ?? norm(s.name)).includes(q)).map((s) => s.accId)) : null;
   const fam = multi(f.family), gen = multi(f.genus), cla = multi(f.clade), hab = multi(f.habit), bio = multi(f.bio);
@@ -410,11 +431,14 @@ export function applyFilters(f, list = DB.species) {
 // pool(k) = especies que cumplen todos los filtros salvo el de la faceta k (lo que cuenta esa faceta);
 // res = las que cumplen todos (igual que applyFilters(f)).
 export function facetPools(f, facetKeys) {
-  const base = applyFilters({ ...f, ...Object.fromEntries(facetKeys.map((k) => [k, ""])) });
+  const base = applyFilters({ ...f, ...Object.fromEntries(facetKeys.map((k) => [k, ""])) }, DB.todas);
   const active = facetKeys.map((k) => [k, multi(f[k])]).filter(([, sel]) => sel);
+  const conResp = !!multi(f.resp);
   const res = [], pools = new Map(active.map(([k]) => [k, []]));
+  if (!conResp) pools.set("resp", []);   // sin filtro de respaldo, las cuestionadas solo cuentan en su propia faceta
   for (const sp of base) {
     let fallo = null, nFallos = 0;
+    if (!sp.cuenta && !conResp) { fallo = "resp"; nFallos = 1; }
     for (const [k, sel] of active) {
       let ok = false;
       for (const v of sel) if (matchOne(k, v, sp)) { ok = true; break; }

@@ -3,10 +3,10 @@
 //   carril de grupos | menú de capas/filtros | mapa | leyenda | panel de análisis
 // =============================================================================
 import { LAYERS, LAYER_GROUPS, ESFUERZO_VISTAS, BASEMAPS, DEFAULT_BASEMAP, STATES, CONS, CONS_ORDER, BIO_COLORS, EVIDENCE, EVIDENCE_BY_KEY, PAGE_SIZE, WORK_KEYS, DEFAULT_EV_KEYS, CHOR_DEFAULT_KEYS, COUNTED_KEYS, cuentaComoPresencia, REGIONES_PAISAJE, RESPALDO_NIVELES, INVASORAS, iucnDownloadDate, consLabel, consInk, csvCons, refName, refCite, refParen, refIn, citaEnTexto, REFS } from "../config.js";
-import { DB, loadJSON, getEvidence, getGpsPoints, getCultivadas, getEcoFlora, getObras, getRespaldo, getInvasoras, nivelesRespaldo, estatusOpciones, estatusLabel, leerFiltros, applyFilters, facetPools, FILTER_DEFAULTS, filtersActive, norm, multi, toggleValue, matchOne, taxonHref } from "../store.js";
+import { DB, loadJSON, getEvidence, getGpsPoints, getCultivadas, getEcoFlora, getObras, getRespaldo, getInvasoras, nivelesRespaldo, nivelLabel, respSinContar, estatusOpciones, estatusLabel, leerFiltros, applyFilters, facetPools, FILTER_DEFAULTS, filtersActive, norm, multi, toggleValue, matchOne, taxonHref } from "../store.js";
 import { resolveArea, countEvidence, evidenceDef, matchEvidence, orderedKeys, presenceClass } from "../evidence.js";
 import { setQuery } from "../nav.js";
-import { $, $$, esc, fmt, pct, h, sciName, sciAuth, consBadge, evBadge, barList, stackBar, widget, pager, downloadCSV, slug, toast, ICONS, loadVendor, mqPhone, mapTouchOptions, MAP_LOCALE, respaldoAyuda, estatusAyuda } from "../ui.js";
+import { $, $$, esc, fmt, pct, h, sciName, sciAuth, consBadge, evBadge, barList, stackBar, widget, pager, downloadCSV, slug, toast, ICONS, loadVendor, mqPhone, mapTouchOptions, MAP_LOCALE, respaldoAyuda, notaSinContar, estatusAyuda } from "../ui.js";
 import { createAnalyzer } from "./mapa_analisis.js";
 import { perfilTerritorio } from "../analisis.js";
 import { perfilHTML } from "../perfil.js";
@@ -446,10 +446,9 @@ async function ensurePointsLayer(id) {
 
 function buildPointsFC(id) {
   const ids = S.filteredIds;
-  const all = !filtersActive(S.filters);
   const feats = [];
   for (const [sp, lat, lon, src, n] of S.ptsRaw[id] || []) {
-    if (!all && !ids.has(sp)) continue;
+    if (!ids.has(sp)) continue;
     feats.push({ type: "Feature", properties: { sp, src, n }, geometry: { type: "Point", coordinates: [lon, lat] } });
   }
   S.ptsCount[id] = feats.length;
@@ -1005,6 +1004,7 @@ function summaryWidgets(sel) {
       <div><b>${fmt(bio[0].value)}</b><span>endémicas</span></div>
       <div><b>${fmt(lrT)}</b><span>amenazadas LR</span></div>
     </div>`;
+  if (S.area.type === "pais" && !S.filters.resp && DB.cuestionadas.length) html += `<p class="small muted nota-conteo">${notaSinContar(DB.cuestionadas.length, `#/especies?resp=${respSinContar()}`)}</p>`;
   html += widget("Estatus biogeográfico", n ? `<p class="sentence">${pct(bio[0].value, n)} de las especies del área son endémicas de Venezuela y ${pct(bio[2].value + bio[3].value, n)} son introducidas o cultivadas.</p>${stackBar(bio)}` : `<p class="muted">Sin especies.</p>`);
   html += widget("Conservación", n ? `
       <h4>${refName("libroRojo")}</h4>${stackBar(consRows("lr"))}
@@ -1271,7 +1271,7 @@ function filterGroups() {
   const M = DB.meta;
   return [
     { key: "bio", label: "Estatus biogeográfico", items: estatusOpciones().map(([v, l, sub]) => [v, l, BIO_COLORS[v], sub]), help: () => estatusAyuda(estatusOpciones()) },
-    { key: "resp", label: "Respaldo de la presencia", items: nivelesRespaldo().map(([n, d]) => [n, `${n}. ${d.label}`]), help: () => respaldoAyuda(nivelesRespaldo()) },
+    { key: "resp", label: "Respaldo de la presencia", items: nivelesRespaldo().map(([n]) => [n, nivelLabel(n)]), help: () => respaldoAyuda(nivelesRespaldo()) },
     { key: "clade", label: "Grupo", items: M.clados.map((l, i) => [String(i), l]) },
     { key: "habit", label: "Forma de vida", items: M.habitos.map((l, i) => [String(i), l]) },
     { key: "threat", label: "Amenaza", items: [["lr", `Amenazada · ${refName("libroRojo")}`], ["iu", "Amenazada · UICN"]] },
@@ -1288,6 +1288,13 @@ function groupCounts(key, items, list) {
   return out;
 }
 
+// «N de total»; con las cuestionadas a la vista, N no es una parte del total y se dice aparte
+function filterCount() {
+  const fuera = S.filtered.filter((s) => !s.cuenta).length;
+  const n = S.filtered.length - fuera;
+  return `<b>${fmt(n)}</b> de ${fmt(DB.species.length)} especies${fuera ? ` y <b>${fmt(fuera)}</b> cuestionada${fuera === 1 ? "" : "s"}, que no se cuenta${fuera === 1 ? "" : "n"}` : ""}`;
+}
+
 function filtersMenu() {
   const M = DB.meta;
   const f = S.filters;
@@ -1300,7 +1307,8 @@ function filtersMenu() {
   const famList = [...new Set([...famCounts.keys(), ...famSel])].sort((a, b) => (famSel.has(b) - famSel.has(a)) || a.localeCompare(b));
   return `<header><h3>Filtrar plantas</h3><button type="button" class="icon-btn" data-close aria-label="Cerrar el menú">${ICONS.close}</button></header>
     <p class="small muted" id="filter-scope">${esc(alcanceFiltro())}</p>
-    <p class="filter-count"><b>${fmt(n)}</b> de ${fmt(DB.species.length)} especies</p>
+    <p class="filter-count">${filterCount()}</p>
+    ${DB.cuestionadas.length ? `<p class="small muted" id="filter-nota">El total no incluye ${fmt(DB.cuestionadas.length)} especies cuestionadas por la bibliografía. Para verlas, marca su nivel en «Respaldo de la presencia».</p>` : ""}
     <div class="filters" id="filters">
       <label>Texto<input name="q" type="search" value="${esc(f.q)}" placeholder="Nombre, sinónimo, nombre común"/></label>
       <details class="fgroup" ${famSel.size ? "open" : ""}><summary>Familia${famSel.size ? ` <em>${fmt(famSel.size)}</em>` : ""}</summary>
@@ -1350,7 +1358,7 @@ function onFiltersChanged(keepMenu = false) {
   renderPanel();
   renderLegend();
   if (S.menu === "filtros") {
-    if (keepMenu) { const c = $(".filter-count"); if (c) c.innerHTML = `<b>${fmt(S.filtered.length)}</b> de ${fmt(DB.species.length)} especies`; }
+    if (keepMenu) { const c = $(".filter-count"); if (c) c.innerHTML = filterCount(); }
     else renderMenu();
   }
 }

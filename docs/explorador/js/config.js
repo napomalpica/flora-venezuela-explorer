@@ -797,7 +797,7 @@ export const synStatus = (st) => SYN_STATUS_ES[st] || st;
 // Respaldo de la presencia en Venezuela (scripts/auditar_respaldo_especies.py → data/respaldo.json).
 // Única declaración de los niveles en la web: nombre, explicación en lenguaje llano (selector del catálogo
 // y del mapa, ficha) y aviso visible. Los nombres son los de NIVELES_RESPALDO en el script. Las especies
-// de todos los niveles cuentan en los totales; el nivel resume las fuentes, que siguen por separado.
+// del nivel 4 no cuentan en ningún total (respaldo.json → meta.niveles_sin_contar; decisión del autor, 2026-12-20).
 export const RESPALDO_NIVELES = {
   1: {
     color: "#6f9a24",   // diagrama de «Fuentes y método»
@@ -827,12 +827,12 @@ export const RESPALDO_NIVELES = {
   4: {
     color: "#8e3b2a",   // diagrama de «Fuentes y método»
     label: "Cuestionada por la bibliografía",
-    explica: "POWO no la registra en Venezuela y el Nuevo Catálogo excluye el nombre, o una revisión dice que está mal aplicado en el país o excluye la especie. Ninguna obra posterior la documenta en Venezuela.",
+    explica: "POWO no la registra en Venezuela y el Nuevo Catálogo excluye el nombre, o una revisión dice que está mal aplicado en el país o excluye la especie. Ninguna obra posterior la documenta en Venezuela. No cuenta en el total de especies.",
     aviso: {
       short: "Cuestionada",
       cls: "pill-doubt",
       alertCls: "respaldo-doubt",
-      nota: "Los registros del portal pueden ser de otra especie: conviene revisar los ejemplares con la obra que cuestiona el nombre.",
+      nota: "No se cuenta entre las especies de Venezuela. Los registros del portal pueden ser de otra especie: conviene revisar los ejemplares con la obra que cuestiona el nombre.",
     },
   },
   // Control: hoy ninguna especie está en este nivel y la web no lo muestra (store.js → nivelesRespaldo)

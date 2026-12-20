@@ -129,7 +129,7 @@ export async function render(root, { args }) {
           <dt>Estatus biogeográfico</dt><dd>${esc(bioLabel)}${CC ? `<br><span class="small">${esc(refIn("catalogo"))}${CC[1].length ? `, p. ${esc(CC[1].join(", "))}` : ""}: «${esc(CC[0])}».</span>` : ""}${endSources.length ? `<br><span class="muted">Endemismo documentado en: ${endSources.map(esc).join(", ")}</span>` : ""}${notaFuera(sp, P)}${griisNota(G, sp, W)}${notaZonaCercana(sp, W, wcvp?.areas, M)}${invasoraBlock(IV, invDB, sp)}</dd>
           ${RN ? `<dt>Respaldo de la presencia</dt><dd>${esc(RN.label)} <a class="small" href="#/especies?resp=${sp.resp}">(ver todas)</a><br><span class="small muted">${esc(RN.explicaEspecie && estatusWcvp(W) ? RN.explicaEspecie.replace("{estatus}", estatusWcvp(W)) : RN.explica)}${R?.d ? ` Documentada por: ${esc(R.d)}.` : ""}</span></dd>` : ""}
           <dt>Familia</dt><dd><a href="#/familia/${encodeURIComponent(sp.family)}">${esc(sp.family)}</a></dd>
-          <dt>Género</dt><dd><a href="#/especies?genus=${encodeURIComponent(sp.genus)}"><i>${esc(sp.genus)}</i></a> (${fmt(DB.genera.get(sp.genus).length)} especies en Venezuela)</dd>
+          <dt>Género</dt><dd><a href="#/especies?genus=${encodeURIComponent(sp.genus)}"><i>${esc(sp.genus)}</i></a> (${fmt((DB.genera.get(sp.genus) || []).length)} especies en Venezuela${sp.cuenta ? "" : ", sin contar esta"})</dd>
           <dt>Grupo</dt><dd>${esc(sp.clade)}</dd>
           ${nombreCatalogoBlock(CN, sp, W)}
           ${W?.hy ? `<dt>Origen híbrido</dt><dd>${esc(W.hy === "g" ? "Híbrido entre dos géneros (notogénero)" : "Híbrido entre dos especies (notoespecie)")}${W.hf || W.hfg ? `: ${formulaHibrido(W.hf || W.hfg)}` : ""} <span class="muted">(según WCVP${!W.hf && W.hfg ? ", fórmula del género" : ""})</span><br><span class="muted">El signo «×» del nombre lo indica.</span></dd>` : ""}
@@ -156,7 +156,7 @@ export async function render(root, { args }) {
         <p class="sentence">${states.length ? `${statesPres.length ? `Presente en <strong>${fmt(statesPres.length)}</strong> de 24 entidades federales${txtSoloDud ? ` (más ${txtSoloDud})` : ""}` : `Sin presencia confirmada en ninguna entidad federal: solo ${txtSoloDud}`}, según ${fmt(evKeys.length)} tipo${evKeys.length === 1 ? "" : "s"} de evidencia${evKeys.length === 1 ? "" : ", uno por columna. La coordenada y el estado declarado de un mismo ejemplar van en columnas distintas"}.` : "Sin evidencia por estado."}</p>
         ${states.length ? `<div class="table-wrap"><table class="ev-matrix">
           <thead><tr><th>Estado</th>${evKeys.map((k) => { const d = evidenceDef(k); return `<th title="${esc(d.desc)}"><span class="sw" style="background:${d.color}"></span>${esc(d.short)}</th>`; }).join("")}</tr></thead>
-          <tbody>${states.map((st) => `<tr><th><a href="#/mapa?area=estado:${st}&q=${encodeURIComponent(sp.name)}">${esc(STATES[st] || st)}</a></th>${evKeys.map((k) => {
+          <tbody>${states.map((st) => `<tr><th><a href="#/mapa?area=estado:${st}&q=${encodeURIComponent(sp.name)}${sp.cuenta ? "" : `&resp=${sp.resp}`}">${esc(STATES[st] || st)}</a></th>${evKeys.map((k) => {
             const v = matrix.get(st)[k];
             if (v == null) return "<td></td>";
             if (k === "reg") return `<td class="yes" title="${esc(v.map((o) => obraCite(obras, o)).join("; "))}">${fmt(v.length)} obra${v.length > 1 ? "s" : ""}</td>`;
@@ -255,7 +255,7 @@ export async function render(root, { args }) {
         <div><b>${fmt((F.regionales || []).length)}</b><span>obras regionales</span></div>
         <div><b>${fmt(sp.synonyms.length)}</b><span>sinónimos</span></div>
       </div>
-      <a class="btn-primary block" href="#/mapa?q=${encodeURIComponent(sp.name)}&capas=estados,gps">Abrir en el mapa</a>
+      <a class="btn-primary block" href="#/mapa?q=${encodeURIComponent(sp.name)}${sp.cuenta ? "" : `&resp=${sp.resp}`}&capas=estados,gps">Abrir en el mapa</a>
     </aside>
   </div>`;
 

@@ -311,6 +311,10 @@ def c6_nombres_cuestionados() -> None:
         firme = lambda v: any(a[0] in nq.CLASES_FIRMES for a in v.get("q") or [])
         malas = [k for k, v in sp.items() if v["n"] != 1 and (v["n"] == 4) != (firme(v) and not v.get("qp"))]
         n4 = sum(1 for v in sp.values() if v["n"] == 4)
+        R = json.loads(rj.read_text(encoding="utf-8"))["meta"]
+        total = len(json.loads((ROOT / "docs" / "data" / "flora.json").read_text(encoding="utf-8"))["species"])
+        check(R.get("niveles_sin_contar") == [4] and R.get("especies_contadas") == total - n4,
+              f"total del portal: {R.get('especies_contadas')} especies = {total} de flora.json − {n4} cuestionadas")
         check(not malas, f"respaldo.json: {n4} especies de nivel 4, todas con afirmación firme y sin obra posterior"
                          + (f"; incoherentes: {malas[:5]}" if malas else ""))
 

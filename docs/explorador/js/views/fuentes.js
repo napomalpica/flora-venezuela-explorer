@@ -6,11 +6,11 @@
 // referencias se generan desde la configuración (config.js) y los datos, nunca a mano.
 // Las secciones se numeran solas (SECCIONES): las remisiones internas usan num(id).
 // =============================================================================
-import { DB, getEvidence, loadJSON, getPdfCitas, getObras, getProtologos, getRespaldo, getInvasoras, nivelesRespaldo, estatusOpciones, matchOne, taxonHref } from "../store.js";
+import { DB, getEvidence, loadJSON, getPdfCitas, getObras, getProtologos, getRespaldo, getInvasoras, nivelesRespaldo, respSinContar, estatusOpciones, matchOne, taxonHref } from "../store.js";
 import { BIO_ESTATUS, EVIDENCE, LAYERS, STATES, REFS, CONS, RESPALDO_NIVELES, CUESTIONADA_POWO, INVASORAS, GRADOS_INVASION, refFull, refIn, refName, citaProyecto } from "../config.js";
 import { metodoHTML as metodoEsfuerzo } from "./mapa_esfuerzo.js";
 import { evidenceDef } from "../evidence.js";
-import { $, $$, esc, safeUrl, fmt, evBadge, downloadCSV, ICONS } from "../ui.js";
+import { $, $$, esc, safeUrl, fmt, evBadge, downloadCSV, ICONS, notaSinContar } from "../ui.js";
 
 const REPO = "https://github.com/napomalpica/flora-venezuela-explorer";
 
@@ -74,7 +74,7 @@ export async function render(root, { query = {} } = {}) {
   const noLoc = DB.species.filter((s) => !DB.locatedIds.has(s.id)).length;
   const M = DB.meta;
   const evCount = {};
-  for (const e of Object.values(ev.raw.species)) for (const k of Object.keys(e)) evCount[k] = (evCount[k] || 0) + 1;
+  for (const [id, e] of Object.entries(ev.raw.species)) if (DB.byId.get(Number(id))?.cuenta) for (const k of Object.keys(e)) evCount[k] = (evCount[k] || 0) + 1;
   // Plantas vasculares amenazadas: entradas de la lista del Libro Rojo frente a especies del explorador
   // (contadas por lista_roja_2020.py → meta.libro_rojo_lista)
   const LRL = M.libro_rojo_lista || {};
@@ -101,7 +101,7 @@ export async function render(root, { query = {} } = {}) {
   const descGbif = descIdx && /GBIF/.test(descIdx.meta?.fuente || "");
   // Respaldo de la presencia (respaldo.json → sp.resp; niveles en config.js → RESPALDO_NIVELES)
   const respN = {};
-  for (const s of DB.species) if (s.resp != null) respN[s.resp] = (respN[s.resp] || 0) + 1;
+  for (const s of DB.todas) if (s.resp != null) respN[s.resp] = (respN[s.resp] || 0) + 1;
   const respDoc = {};
   for (const r of Object.values(resp?.species || {})) if (r.n === 2 && r.d) respDoc[r.d] = (respDoc[r.d] || 0) + 1;
   // Especies que POWO registra en Venezuela y la bibliografía cuestiona (respaldo.json → n = 1 con q)
@@ -120,7 +120,8 @@ export async function render(root, { query = {} } = {}) {
         <div><b>${fmt(m.puntos_gps_total)}</b><span>coordenadas de herbario y observación</span></div>
         <div><b>${fmt(obras.length)}</b><span>obras florísticas regionales</span></div>
         <div><b>${fmt(protoList.length)}</b><span>protólogos y revisiones taxonómicas</span></div>
-      </div></header>
+      </div>
+      ${DB.cuestionadas.length ? `<p class="small muted">${notaSinContar(DB.cuestionadas.length, `#/especies?resp=${respSinContar()}`)} (sección ${num("respaldo")}).</p>` : ""}</header>
 
     <section class="claves"><h2>Cinco principios del método</h2>
       <ol class="claves-list">
@@ -347,16 +348,17 @@ function seccionRespaldo({ respN, respDoc, nPowoNativas, RM, nPowoCuest }) {
   const docTxt = { obra: "solo por una obra", herbario: "solo por ejemplares de herbario", "obra y herbario": "por una obra y por ejemplares" };
   const docs = Object.entries(respDoc).map(([d, n]) => `${fmt(n)} ${docTxt[d] || esc(d)}`).join(", ").replace(/, ([^,]*)$/, " y $1");
   return `<section id="respaldo">${h2("respaldo")}
-      ${enPocas("el explorador incluye toda especie que al menos una de sus fuentes registra en Venezuela: POWO/WCVP, el Nuevo Catálogo, otra obra venezolana o ejemplares de herbario. A cada especie se le asigna un nivel según la fuente que sostiene su presencia en el país o la obra que la cuestiona.")}
-      <p>Por eso la lista es más larga que la de POWO: ${nPowoNativas != null ? `POWO da <b>${fmt(nPowoNativas)}</b> especies como nativas de Venezuela, y el explorador reúne <b>${fmt(total)}</b>` : `el explorador reúne <b>${fmt(total)}</b> especies`}. La diferencia son plantas introducidas o cultivadas y especies que documentan el Nuevo Catálogo, otras obras venezolanas o los herbarios, pero que POWO no registra en el país.</p>
+      ${enPocas("el explorador recoge toda especie que al menos una de sus fuentes registra en Venezuela: POWO/WCVP, el Nuevo Catálogo, otra obra venezolana o ejemplares de herbario. Las que cuestiona la bibliografía (nivel 4) tienen ficha, pero no cuentan en ningún total. A cada especie se le asigna un nivel según la fuente que sostiene su presencia en el país o la obra que la cuestiona.")}
+      <p>Por eso la lista es más larga que la de POWO: ${nPowoNativas != null ? `POWO da <b>${fmt(nPowoNativas)}</b> especies como nativas de Venezuela, y el explorador cuenta <b>${fmt(total)}</b>` : `el explorador cuenta <b>${fmt(total)}</b> especies`} (niveles 1 a 3). La diferencia son plantas introducidas o cultivadas y especies que documentan el Nuevo Catálogo, otras obras venezolanas o los herbarios, pero que POWO no registra en el país.</p>
       ${diagramaRespaldo(respN)}
       <div class="table-wrap"><table class="data-table"><thead><tr><th>Nivel</th><th>Qué significa</th><th>Especies</th></tr></thead><tbody>
         ${nivelesRespaldo().map(([n, d]) => `<tr><td><b>${n}. ${esc(d.label)}</b></td><td class="small">${esc(d.explica)}${n === "2" && docs ? ` Documentadas ${docs}.` : ""}</td><td>${respN[n] ? `<a href="#/especies?resp=${n}">${fmt(respN[n])}</a>` : "0"}</td></tr>`).join("")}
       </tbody></table></div>
       ${detalle(`<ul class="plain-list">
         <li><b>Un ejemplar de herbario es un registro.</b> Por eso el herbario y la bibliografía venezolana van en el mismo nivel: las obras se basan, a su vez, en ejemplares. Para el nivel 2, el herbario necesita al menos ${fmt(U.ejemplares ?? 2)} ejemplares, ${fmt(U.gps ?? 1)} con coordenadas válidas, de una especie nativa en un país vecino${vecinos ? ` (${esc(vecinos)})` : ""} según POWO. Las listas nacionales de Colombia y Brasil no cuentan aquí: sirven para las notas de endemismo, pero no documentan la presencia en Venezuela. No basta si la bibliografía cuestiona el nombre en Venezuela: el ejemplar es justamente lo que está en duda.</li>
+        <li><b>El nivel 4 no cuenta en los totales.</b> Sus ${fmt(DB.cuestionadas.length)} especies quedan fuera del número de especies del país, de cada estado, familia o zona, de los gráficos y del mapa. No se borran: se encuentran en el buscador, conservan su ficha con los ejemplares y la obra que las cuestiona, y se ven al marcar su nivel en el filtro «Respaldo de la presencia». Si una obra posterior las documenta en Venezuela, vuelven a contar.</li>
         <li><b>Se siguen las revisiones taxonómicas (nivel 4).</b> Si el ${esc(refName("catalogo"))} excluye un nombre de la flora de Venezuela (sección «Sinónimos y nombres excluidos»), o una revisión posterior dice que está mal aplicado en el país o excluye la especie, esa afirmación deja sin valor, como respaldo, a los ejemplares de herbario y a las obras anteriores o del mismo año que citan el nombre. Si una obra posterior a la afirmación vuelve a documentar la especie en Venezuela, cuenta esa obra, y la ficha muestra las dos. Si POWO registra la especie en Venezuela, sigue en el nivel 1 y cuenta como presente (POWO manda), pero la ficha lleva la etiqueta «${esc(CUESTIONADA_POWO.short)}» y una nota con la obra, la página y la frase${nPowoCuest ? ` (${fmt(nPowoCuest)} especies)` : ""}. Un «registro dudoso» del Catálogo no es una exclusión: no anula ninguna obra, pero el herbario solo ya no basta para el nivel 2, y si nada más documenta la especie queda en el nivel 3, con la nota del Catálogo en la ficha.</li>
-        <li><b>Sin corroborar no es lo mismo que ausente.</b> Las especies del nivel 3 cuentan en todos los totales del sitio, igual que las demás. La ficha avisa de que hay que corroborar su identificación, con el número de ejemplares, si tienen coordenadas y la distribución que da POWO.</li>
+        <li><b>Sin corroborar no es lo mismo que ausente.</b> Las especies del nivel 3 cuentan en todos los totales del sitio, igual que las de los niveles 1 y 2. La ficha avisa de que hay que corroborar su identificación, con el número de ejemplares, si tienen coordenadas y la distribución que da POWO.</li>
         <li><b>Control de las colecciones de herbario.</b> Una especie que solo aportan GBIF o PteridoPortal, y que ni el Catálogo ni otra fuente curada ni POWO registran en Venezuela, solo entra si POWO la da como nativa de Sudamérica o el Caribe. Si POWO la registra en Venezuela como introducida, entra siempre. Así se descartan ejemplares con una identificación o una etiqueta probablemente errónea (por ejemplo, helechos que POWO solo conoce en el Pacífico)${ex.especies ? `: hoy quedan fuera ${fmt(ex.especies)} especies${exCol ? ` (${exCol}; una especie puede venir de las dos)` : ""}. La lista, con el motivo de cada una, está en el repositorio (<code>${esc(ex.archivo || "")}</code>)` : ""}.</li>
         <li><b>El nivel resume; no sustituye a las fuentes.</b> Cada fuente sigue por separado en la ficha y en el mapa. El filtro «Respaldo de la presencia» del catálogo y del mapa permite ver o excluir cada nivel, y la descarga del catálogo incluye la columna <code>respaldo_presencia</code>.</li>
       </ul>`)}
@@ -483,5 +485,5 @@ function diagramaRespaldo(respN) {
         ${bw ? `<rect x="${x0}" y="${y + 6}" width="${bw}" height="22" rx="3" fill="${d.color || "#999"}"${duda ? ' stroke="#7a3b10" stroke-dasharray="4 3"' : ""}/>` : ""}
         <text x="${x0 + bw + 8}" y="${y + 22}" class="d-tag" fill="#333">${fmt(v)}</text>`;
     }).join("")}
-  </svg><figcaption>Especies por nivel. En el 1 y el 2 la presencia está documentada; en el 3 hay que corroborarla; en el 4 la bibliografía cuestiona el nombre. Todas cuentan en los totales.</figcaption></figure>`;
+  </svg><figcaption>Especies por nivel. En el 1 y el 2 la presencia está documentada; en el 3 hay que corroborarla; en el 4 la bibliografía cuestiona el nombre, y por eso no cuentan en el total de especies.</figcaption></figure>`;
 }

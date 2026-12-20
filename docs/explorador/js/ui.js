@@ -120,13 +120,20 @@ export function consBadge(code, scheme) {
 export function respaldoAyuda(niveles) {
   return `<details class="facet-help"><summary>¿Qué significa cada nivel?</summary><dl>${niveles
     .map(([n, d]) => `<dt>${n}. ${esc(d.label)}</dt><dd>${esc(d.explica)}</dd>`).join("")}</dl>
-    <p>Todas las especies cuentan en los totales del portal; el nivel resume sus fuentes, que la ficha muestra por separado.</p></details>`;
+    <p>El nivel resume las fuentes de cada especie, que la ficha muestra por separado.</p></details>`;
 }
 // Estatus biogeográfico (config.js → BIO_ESTATUS) y sus subcategorías (INVASORAS): opciones de store.js → estatusOpciones
 export function estatusAyuda(opciones) {
   return `<details class="facet-help"><summary>¿Qué significa cada estatus?</summary><dl>${opciones
     .map(([v, l, sub]) => `<dt${sub ? ' class="sub"' : ""}>${esc(l)}</dt><dd${sub ? ' class="sub"' : ""}>${esc(sub ? INVASORAS[v.split(".")[1]].explica : BIO_ESTATUS[v].explica)}</dd>`).join("")}</dl>
     <p>El estatus dice de dónde viene la planta. Si su presencia en Venezuela está bien documentada o en duda lo dice el «Respaldo de la presencia».</p></details>`;
+}
+/** Aviso de las especies cuestionadas que cumplen los filtros: cuántas quedan fuera del total y cómo verlas. */
+export function notaSinContar(n, href) {
+  if (!n) return "";
+  return n === 1
+    ? `No se cuenta 1 especie cuya presencia en Venezuela cuestiona la bibliografía. <a href="${esc(href)}">Verla</a>`
+    : `No se cuentan ${fmt(n)} especies cuya presencia en Venezuela cuestiona la bibliografía. <a href="${esc(href)}">Verlas</a>`;
 }
 export function respaldoPill(n, larga = false) {
   const d = RESPALDO_NIVELES[n];

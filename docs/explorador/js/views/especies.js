@@ -1,9 +1,9 @@
 // Catálogo de especies con facetas (conteos exactos, excluyendo la propia faceta).
-import { DB, facetPools, FILTER_DEFAULTS, getEvidence, getConservacion, getRespaldo, getInvasoras, nivelesRespaldo, estatusOpciones, estatusLabel, leerFiltros, matchOne, multi, toggleValue, norm, taxonHref } from "../store.js";
+import { DB, facetPools, FILTER_DEFAULTS, getEvidence, getConservacion, getRespaldo, getInvasoras, nivelesRespaldo, nivelLabel, respSinContar, estatusOpciones, estatusLabel, leerFiltros, matchOne, multi, toggleValue, norm, taxonHref } from "../store.js";
 import { setQuery } from "../nav.js";
 import { evidenceDef } from "../evidence.js";
 import { CONS, CONS_ORDER, PAGE_SIZE, BIO_COLORS, STATE_LIST_KEYS, consLabel, csvCons, refName, RESPALDO_NIVELES, INVASORAS } from "../config.js";
-import { $, $$, esc, fmt, sciName, sciAuth, consBadge, evBadge, pager, downloadCSV, ICONS, debounce, mqCompact, respaldoAyuda, respaldoPill, estatusAyuda } from "../ui.js";
+import { $, $$, esc, fmt, sciName, sciAuth, consBadge, evBadge, pager, downloadCSV, ICONS, debounce, mqCompact, respaldoAyuda, respaldoPill, notaSinContar, estatusAyuda } from "../ui.js";
 
 let st = { f: FILTER_DEFAULTS(), page: 1, sort: "name", famQ: "", res: [], P: null };
 let root;
@@ -12,7 +12,7 @@ let respaldoDB = null, invasorasDB = null;
 
 const FACETS = [
   { key: "bio", label: "Estatus biogeográfico", values: estatusOpciones, test: (s, v) => matchOne("bio", v, s), color: (v) => BIO_COLORS[v], help: () => estatusAyuda(estatusOpciones()) },
-  { key: "resp", label: "Respaldo de la presencia", values: () => nivelesRespaldo().map(([n, d]) => [n, `${n}. ${d.label}`]), get: (s) => String(s.resp), help: () => respaldoAyuda(nivelesRespaldo()) },
+  { key: "resp", label: "Respaldo de la presencia", values: () => nivelesRespaldo().map(([n]) => [n, nivelLabel(n)]), get: (s) => String(s.resp), help: () => respaldoAyuda(nivelesRespaldo()) },
   { key: "clade", label: "Grupo", values: () => DB.meta.clados.map((l, i) => [String(i), l]), get: (s) => String(s.cladeIdx) },
   { key: "habit", label: "Forma de vida", values: () => DB.meta.habitos.map((l, i) => [String(i), l]), get: (s) => String(s.habitIdx) },
   { key: "threat", label: "Amenaza", values: () => [["lr", `Amenazada · ${refName("libroRojo")}`], ["iu", "Amenazada · UICN"], ["any", "Amenazada · cualquiera"]], test: (s, v) => (v === "lr" ? s.lrThreat : v === "iu" ? s.iuThreat : s.lrThreat || s.iuThreat) },
@@ -152,6 +152,7 @@ function drawResults() {
         <div>
           <h1>${fmt(res.length)} especies</h1>
           <p class="muted">${active.length ? chips.map(([k, one]) => `<span class="chip">${chipLabel(k, one)} <button type="button" data-unset="${k}" data-val="${esc(one)}" aria-label="Quitar">×</button></span>`).join(" ") + ' <button type="button" class="link" id="clear-all">Limpiar todo</button>' : "Sin filtros: catálogo completo."}</p>
+          ${notaConteo(res)}
         </div>
         <div class="results-tools">
           <button type="button" class="btn-ghost filters-toggle" id="filters-open" aria-controls="facets" aria-expanded="${document.body.classList.contains("filters-open")}">${ICONS.filter} Filtros${chips.length ? ` <b class="n-active">(${fmt(chips.length)} activo${chips.length > 1 ? "s" : ""})</b>` : ""}</button>
@@ -162,6 +163,17 @@ function drawResults() {
       </header>
       <ol class="result-list">${slice.map(row).join("")}</ol>
       ${res.length ? pager(st.page, pages) : `<p class="empty">No hay especies con esta combinación de filtros.</p>`}`;
+}
+
+// Qué especies quedan fuera del total (o, si el lector marcó su nivel, cuáles de la lista no cuentan)
+function notaConteo(res) {
+  const dentro = res.filter((s) => !s.cuenta).length;
+  const fuera = st.f.resp ? 0 : st.P.pool("resp").filter((s) => !s.cuenta).length;
+  const href = `#/especies?${new URLSearchParams(Object.entries({ ...st.f, resp: respSinContar() }).filter(([, v]) => v !== ""))}`;
+  const txt = dentro
+    ? `${dentro === res.length ? "Estas especies no cuentan" : `${fmt(dentro)} de ellas no cuenta${dentro === 1 ? "" : "n"}`} en el total de ${fmt(DB.species.length)} especies de Venezuela: la bibliografía cuestiona su presencia en el país.`
+    : notaSinContar(fuera, href);
+  return txt ? `<p class="small muted nota-conteo">${txt}</p>` : "";
 }
 
 function openFilters(open) {

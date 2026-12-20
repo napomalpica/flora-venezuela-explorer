@@ -499,6 +499,23 @@ for (const [OID, CORTA] of [["flora_llanos_duno_2007", "Flora de los Llanos"], [
   check(!malas.length, `R16 cada obra de localidad puntual cuenta en su propio punto${malas.length ? `; no cuentan: ${malas.join(", ")}` : ""}`);
 }
 
+// --- R19: las especies cuestionadas por la bibliografía (respaldo.json, nivel 4) no cuentan en ningún total y
+// solo aparecen al marcar su nivel. Recálculo independiente desde respaldo.json y flora.json.
+{
+  const resp = JSON.parse(fs.readFileSync(path.join(EXP, "data", "respaldo.json"), "utf8")).species;
+  const q = new Set([...FLORA.keys()].filter((id) => resp[String(id)]?.n === 4));
+  const { DB, applyFilters, facetPools, FILTER_DEFAULTS } = store;
+  const F = (o) => ({ ...FILTER_DEFAULTS(), ...o });
+  const ids = (l) => new Set(l.map((s) => s.id)), limpia = (l) => l.every((s) => !q.has(s.id));
+  check(DB.species.length === FLORA.size - q.size && limpia(DB.species) && DB.byId.size === FLORA.size, `R19 total: ${DB.species.length} = ${FLORA.size} − ${q.size} cuestionadas, que conservan su ficha`);
+  const enFam = [...DB.families.values()].flat(), enGen = [...DB.genera.values()].flat();
+  check(enFam.length === DB.species.length && enGen.length === DB.species.length && limpia(enFam) && limpia(enGen), "R19 familias y géneros suman el total, sin cuestionadas");
+  check(limpia(applyFilters(F({}))) && limpia(applyFilters(F({ bio: "1" }))) && eqSet(ids(applyFilters(F({ resp: "4" }))), q), "R19 sin marcar el nivel 4 no aparece ninguna; al marcarlo, todas");
+  const claves = ["family", "bio", "resp", "clade", "src"];
+  const P = facetPools(F({}), claves), P4 = facetPools(F({ resp: "4", bio: "1" }), claves);
+  check(limpia(P.res) && limpia(P.pool("bio")) && P.pool("resp").length === FLORA.size && P4.res.length === applyFilters(F({ resp: "4", bio: "1" })).length, "R19 conteos de los filtros coherentes con la lista");
+}
+
 // --- R18: esfuerzo de muestreo (esfuerzo.geojson). Recálculo independiente: ejemplares desde
 // ocurrencias_gps.json, especies por obra desde evidencia.json y nivel desde los umbrales del meta.
 {
@@ -531,9 +548,10 @@ for (const [OID, CORTA] of [["flora_llanos_duno_2007", "Flora de los Llanos"], [
     }
     return mejor;
   };
+  const cuenta = (sp) => store.DB.byId.get(sp)?.cuenta;
   for (const [sp, lat, lon, , n] of oc) {
     const f = G.features.find((x) => cerca(x, lon, lat, 0) && T.booleanPointInPolygon([lon, lat], x)) || masProximo(lon, lat);
-    if (f) { f._ej += n; f._sp.add(sp); dentro += n; }
+    if (f) { f._ej += n; if (cuenta(sp)) f._sp.add(sp); dentro += n; }
   }
   // Las coordenadas publicadas están redondeadas: un punto del borde entre dos cuadros puede cambiar de cuadro
   const tot = G.features.reduce((s, f) => s + f.properties.ej, 0);

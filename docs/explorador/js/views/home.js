@@ -1,6 +1,6 @@
-import { DB, getObras, taxonHref } from "../store.js";
+import { DB, getObras, taxonHref, respSinContar } from "../store.js";
 import { attachSuggest } from "../nav.js";
-import { $, esc, fmt, pct, stackBar, sciName, barList } from "../ui.js";
+import { $, esc, fmt, pct, stackBar, sciName, barList, notaSinContar } from "../ui.js";
 import { BIO_COLORS, REFS, refName } from "../config.js";
 import { tarjetaPortada } from "./muestreo.js";
 
@@ -54,6 +54,7 @@ export async function render(root) {
       <h2>Estatus biogeográfico</h2>
       <p class="muted">De las ${fmt(S.length)} especies, ${fmt(natives)} son nativas (${pct(natives, S.length)}) y ${fmt(bio[0].value)} son endémicas del país (${pct(bio[0].value, S.length)}).</p>
       ${stackBar(bio)}
+      ${DB.cuestionadas.length ? `<p class="small muted">${notaSinContar(DB.cuestionadas.length, `#/especies?resp=${respSinContar()}`)}</p>` : ""}
     </article>
     <article class="card">
       <h2>Grandes grupos</h2>

@@ -36,7 +36,7 @@ export function attachSuggest(input, box, { onPick } = {}) {
     if (!items.length) { box.hidden = true; return; }
     box.innerHTML = items.map((it, i) => `<button type="button" class="sg${i === sel ? " sel" : ""}" data-i="${i}">
       <span class="sg-name">${it.t === "fam" || it.t === "gen" ? esc(it.label) : it.t === "vern" ? esc(it.label) : it.t === "sp" ? sciAuth(it.label, it.sp.author) : sciName(it.label)}</span>
-      <span class="sg-meta">${TYPE[it.t]}${it.sp && it.t !== "sp" ? ` → ${sciName(it.sp.name)}` : ""}${it.sp ? ` · ${esc(it.sp.family)}` : ""}</span></button>`).join("")
+      <span class="sg-meta">${TYPE[it.t]}${it.sp && it.t !== "sp" ? ` → ${sciName(it.sp.name)}` : ""}${it.sp ? ` · ${esc(it.sp.family)}` : ""}${it.sp && !it.sp.cuenta ? " · cuestionada, no se cuenta" : ""}</span></button>`).join("")
       + `<button type="button" class="sg sg-all" data-all="1">Ver todos los resultados para «${esc(input.value)}»</button>`;
     box.hidden = false;
   };

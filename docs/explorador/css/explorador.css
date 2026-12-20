@@ -190,6 +190,7 @@ body[data-route="mapa"] { overflow: hidden; }
 .filters input, .filters select, .facet-search input, .facet-search select, .list-tools input, .list-tools select, .results-tools select, .results-tools input { font: inherit; font-size: 13px; text-transform: none; letter-spacing: 0; color: var(--ink); height: 32px; padding: 0 8px; border: 1px solid var(--line); border-radius: 3px; background: #fff; }
 .filters input:focus, .filters select:focus { outline: none; border-color: var(--green); }
 #filter-scope { margin: 10px 16px 0; }
+#filter-nota { margin: 4px 16px 0; }
 .filter-count { padding: 10px 16px 0; margin: 0; font-size: 13px; }
 .filter-count b { font-size: 18px; font-weight: 500; color: var(--green-dd); }
 

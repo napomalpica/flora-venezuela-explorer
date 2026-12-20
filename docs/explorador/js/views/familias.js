@@ -46,8 +46,9 @@ function drawIndex() {
 }
 
 function drawFamily(fam) {
-  const list = DB.families.get(fam);
-  if (!list) { root.innerHTML = `<div class="page"><div class="alert">Familia no encontrada: ${esc(fam)}</div></div>`; return; }
+  const list = DB.families.get(fam) || [];
+  const cuest = DB.cuestionadas.filter((s) => s.family === fam).sort((a, b) => a.name.localeCompare(b.name));
+  if (!list.length && !cuest.length) { root.innerHTML = `<div class="page"><div class="alert">Familia no encontrada: ${esc(fam)}</div></div>`; return; }
   const st = famStats(list);
   const M = DB.meta;
   const bio = M.bio_statuses.map((label, i) => ({ label, value: list.filter((s) => s.bio === i).length, color: BIO_COLORS[i] }));
@@ -70,5 +71,8 @@ function drawFamily(fam) {
       <summary><i>${esc(g)}</i> <span class="muted">${fmt(sps.length)} especie${sps.length > 1 ? "s" : ""}${sps.some((s) => s.bio === 0) ? ` · ${fmt(sps.filter((s) => s.bio === 0).length)} endémica(s)` : ""}</span></summary>
       <ul>${sps.sort((a, b) => a.name.localeCompare(b.name)).map((s) => `<li><a href="${taxonHref(s)}">${sciAuth(s.name, s.author)}</a>${s.bio === 0 ? ' <span class="pill pill-end">Endémica</span>' : ""}</li>`).join("")}</ul>
     </details>`).join("")}</div>
+    ${cuest.length ? `<h2 class="sec-title">Cuestionadas por la bibliografía, fuera de los totales (${fmt(cuest.length)})</h2>
+    <p class="small muted">Hay ejemplares con ${cuest.length === 1 ? "este nombre" : "estos nombres"}, pero la bibliografía cuestiona su presencia en Venezuela. La ficha cita la obra.</p>
+    <ul class="plain-list">${cuest.map((s) => `<li><a href="${taxonHref(s)}">${sciAuth(s.name, s.author)}</a></li>`).join("")}</ul>` : ""}
   </div>`;
 }

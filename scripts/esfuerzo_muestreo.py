@@ -20,6 +20,8 @@ uno y siempre POR SEPARADO:
 Un sitio (polígono, punto o municipio que imprime la obra) cuenta en los cuadros que contienen al menos
 MIN_PARTE_SITIO de él y siempre en el que tiene la parte mayor. Las obras sin ningún sitio (solo dan el estado)
 no se reparten entre cuadros: van en meta.obras_sin_sitio. Las plantas cultivadas no cuentan.
+Las especies cuestionadas por la bibliografía (respaldo.json → meta.niveles_sin_contar) no cuentan como especies; sus
+colectas sí, porque la planta se colectó aunque el nombre esté en duda.
 
 Salida: docs/explorador/data/esfuerzo.geojson (sellado). Verificado con R18 (verificar_analisis_areas.mjs).
 """
@@ -139,10 +141,10 @@ def ejemplares():
                     yield lon, lat, sp, anio(row), clave_colecta(row, sp)
 
 
-def completitud(especies: Counter):
-    """Especies registradas / esperadas (Chao1 con corrección de sesgo), en %."""
+def completitud(especies: Counter, colectas: int):
+    """Especies registradas / esperadas (Chao1 con corrección de sesgo), en %; solo con MIN_COLECTAS o más."""
     n, s = sum(especies.values()), len(especies)
-    if n < MIN_COLECTAS:
+    if colectas < MIN_COLECTAS or not n:
         return None
     f1 = sum(v == 1 for v in especies.values())
     f2 = sum(v == 2 for v in especies.values())
@@ -192,9 +194,13 @@ def main():
     mun = {f["properties"]["id"]: en_metros(f["geometry"]) for f in leer(DATOS / "municipios.geojson")["features"]}
     M = leer(DATOS / "municipios_especies.json")
     evid = leer(DATOS / "evidencia.json")["species"]
+    R = leer(DATOS / "respaldo.json")
+    fuera = {int(sid) for sid, v in R["species"].items() if v["n"] in R["meta"]["niveles_sin_contar"]}
     obras = {o["id_obra"]: o for o in leer(DATOS / "obras.json")["obras"]}
     por_obra, por_lugar = defaultdict(set), defaultdict(set)
     for sid, r in evid.items():
+        if int(sid) in fuera:
+            continue
         for x in r.get("reg", []):
             por_obra[x[0]].add(int(sid))
             for lugar in (x[2] if len(x) > 2 else []):
@@ -205,6 +211,8 @@ def main():
         sitios.append((o, en_metros(f["geometry"]), por_lugar[o, lugar] if lugar else por_obra[o]))
     de_mun, de_cita = defaultdict(set), defaultdict(set)
     for sid, ms in M["species"].items():
+        if int(sid) in fuera:
+            continue
         for m, v in ms.items():
             for o in v.get("r", []):
                 de_mun[o, m].add(int(sid))
@@ -269,8 +277,9 @@ def main():
     for i, (g, d) in enumerate(zip(cuadros, D)):
         km2 = g.area / 1e6
         n = sum(d["esp"].values())
+        esp = Counter({s: v for s, v in d["esp"].items() if s not in fuera})
         biblio = set().union(*d["ob"].values()) if d["ob"] else set()
-        comp, dens = completitud(d["esp"]), 100 * n / km2
+        comp, dens = completitud(esp, n), 100 * n / km2
         k, kb = nivel(dens, comp, len(biblio))
         niveles[k] += 1
         ests = sorted(((g.intersection(e).area, s) for s, e in est.items() if g.intersects(e)), reverse=True)
@@ -280,11 +289,11 @@ def main():
         feats.append({"type": "Feature", "geometry": geo, "properties": {
             "id": i, "km2": round(km2), "est": [s for a, s in ests if a >= 0.02 * g.area],
             "mun": [nom[m] for a, m in muns if a >= 0.1 * g.area],
-            "ej": d["ej"], "n": n, "d": round(dens, 2), "s": len(d["esp"]), "c": comp, "y": d["y"],
+            "ej": d["ej"], "n": n, "d": round(dens, 2), "s": len(esp), "c": comp, "y": d["y"],
             "dec": {str(a): v for a, v in sorted(d["dec"].items())},
             "ob": sorted(([o, len(v)] for o, v in d["ob"].items()), key=lambda x: (-x[1], x[0])),
             "b": len(biblio), "pr": sorted([p, len(v)] for p, v in d["pr"].items()), "am": sorted(d["am"]),
-            "st": len(biblio | set(d["esp"])), "k": k, "kb": kb}})
+            "st": len(biblio | set(esp)), "k": k, "kb": kb}})
     payload = {"type": "FeatureCollection", "meta": {
         "lado_km": LADO_KM, "min_colectas": MIN_COLECTAS, "min_parte_sitio": MIN_PARTE_SITIO, "umbrales": UMBRALES,
         "ejemplares": len(E), "ejemplares_en_cuadros": len(q), "colectas": sum(f["properties"]["n"] for f in feats),

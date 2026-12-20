@@ -35,7 +35,7 @@ const RESOLVERS = {
   // aparece aquí sin tocar código.
   async pais() {
     const out = new Map();
-    for (const sp of DB.species) {
+    for (const sp of DB.todas) {   // las cuestionadas solo se ven con su filtro (store.js → applyFilters)
       const r = rec();
       for (const i of sp.src) r.keys.add(`src${i}`);
       out.set(sp.id, r);

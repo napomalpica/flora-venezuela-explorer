@@ -16,7 +16,7 @@ Information on the Venezuelan flora is scattered across a printed national catal
 
 This project:
 
-1. **Compiles** those sources into a single list of accepted vascular plant species (19,494 species and 4,626 synonyms in the current build; `docs/data/flora.json → meta.total`, `meta.total_synonyms`).
+1. **Compiles** those sources into a single list of accepted vascular plant species (19,403 species and 4,630 synonyms in the current build; `docs/explorador/data/respaldo.json → meta.especies_contadas`, `docs/data/flora.json → meta.total_synonyms`). Another 127 species whose presence in Venezuela is questioned by the literature keep their page but are left out of every total.
 2. **Reconciles scientific names** against the World Checklist of Vascular Plants (WCVP / POWO, Royal Botanic Gardens, Kew), so that a species recorded under different names in different sources is treated as one taxon.
 3. **Intersects records spatially** with states, protected areas, river basins, vegetation formations, landscape units and elevation.
 4. **Publishes the result** as a map-based website for botanists, students and the general public, where the origin of every figure is shown.
@@ -268,9 +268,9 @@ Comments, corrections and new sources are welcome.
 
 **Flora Vascular de Venezuela** es una web estática y un flujo de datos para consultar **qué plantas vasculares hay en Venezuela, dónde se han registrado y con qué evidencia**. Reúne el *Nuevo Catálogo de la Flora Vascular de Venezuela* (Hokche et al. 2008), la WCVP/POWO (Kew), ejemplares de herbario de GBIF y PteridoPortal, el *Libro Rojo de la Flora Venezolana* (2003 y 2020), la Lista Roja de la UICN, el *Libro Rojo de los Ecosistemas Terrestres* (2010) y 81 obras florísticas regionales, además de protólogos y revisiones taxonómicas.
 
-- **Alcance:** 19.412 especies aceptadas y 4.525 sinónimos en la versión actual (`flora.json → meta`), con nombres reconciliados contra WCVP/POWO. Territorio = áreas TDWG VEN + VNA.
+- **Alcance:** 19.403 especies aceptadas y 4.630 sinónimos en la versión actual (`respaldo.json → meta.especies_contadas`, `flora.json → meta`), con nombres reconciliados contra WCVP/POWO. Territorio = áreas TDWG VEN + VNA.
 - **Regla central:** cada fuente de evidencia se guarda, se cuenta y se muestra por separado. Un registro GPS no es una cita del Catálogo, ni un ejemplar sin coordenada, ni una cita bibliográfica. Lo «potencial» nunca cuenta como presencia, y lo «sin desglose» se muestra para poder auditarlo.
-- **Respaldo de la presencia:** cada especie tiene un nivel (1: reconocida por POWO, 16.962; 2: documentada en Venezuela fuera de POWO, 1.362; 3: registro de herbario sin corroborar, 1.088; 4: cuestionada por la bibliografía, 127).
+- **Respaldo de la presencia:** cada especie tiene un nivel (1: reconocida por POWO, 16.970; 2: documentada en Venezuela fuera de POWO, 1.397; 3: registro de herbario sin corroborar, 1.036; 4: cuestionada por la bibliografía, 127). Las del nivel 4 conservan su ficha, pero no cuentan en ningún total.
 - **Funciones:** mapa con capas (riqueza, GPS, formaciones vegetales, paisaje, relieve, áreas protegidas, cuencas, municipios); análisis de cualquier zona (estado, municipio, formación, franja de altitud o polígono propio en KML/KMZ/GeoJSON/GPX/Shapefile); fichas de especie con cada dato citado; exportación CSV.
 - **Tecnología:** pipeline en Python (pandas, Shapely, GeoPandas, PyMuPDF, rasterio); web en JavaScript sin compilación con MapLibre GL y Turf; publicada en Cloudflare Pages.
 - **Uso local:** `python actualizar_portal.py servidor` y abrir http://localhost:8000/explorador/. Las guías paso a paso están en [`guias/`](guias/README.md), en español.
