@@ -6,8 +6,8 @@
 // referencias se generan desde la configuración (config.js) y los datos, nunca a mano.
 // Las secciones se numeran solas (SECCIONES): las remisiones internas usan num(id).
 // =============================================================================
-import { DB, getEvidence, loadJSON, getPdfCitas, getObras, getProtologos, getRespaldo, getInvasoras, taxonHref } from "../store.js";
-import { EVIDENCE, LAYERS, STATES, REFS, CONS, RESPALDO_NIVELES, CUESTIONADA_POWO, INVASORAS, GRADOS_INVASION, refFull, refIn, refName, citaProyecto } from "../config.js";
+import { DB, getEvidence, loadJSON, getPdfCitas, getObras, getProtologos, getRespaldo, getInvasoras, nivelesRespaldo, estatusOpciones, matchOne, taxonHref } from "../store.js";
+import { BIO_ESTATUS, EVIDENCE, LAYERS, STATES, REFS, CONS, RESPALDO_NIVELES, CUESTIONADA_POWO, INVASORAS, GRADOS_INVASION, refFull, refIn, refName, citaProyecto } from "../config.js";
 import { metodoHTML as metodoEsfuerzo } from "./mapa_esfuerzo.js";
 import { evidenceDef } from "../evidence.js";
 import { $, $$, esc, safeUrl, fmt, evBadge, downloadCSV, ICONS } from "../ui.js";
@@ -20,11 +20,12 @@ const SECCIONES = [
   ["Lo esencial", [
     ["construccion", "Cómo se integran las fuentes de datos"],
     ["nombres", "Normalización de los nombres científicos según POWO/WCVP"],
+    ["estatus", "Estatus biogeográfico: endémicas, nativas, introducidas e invasoras"],
     ["respaldo", "Qué especies incluye el explorador y con qué respaldo"],
     ["evidencia", "Tipos de registro que sitúan una especie en un lugar"],
     ["areas", "Cómo se obtiene la lista de especies de un área"]]],
   ["Más detalle", [
-    ["conservacion", "Origen de las categorías de amenaza y del endemismo"],
+    ["conservacion", "Origen de las categorías de amenaza"],
     ["ecosistemas", "Origen de los mapas de vegetación y de paisaje"],
     ["fichas", "Origen de las descripciones y fotografías de las fichas"],
     ["esfuerzo", "Cómo se mide el esfuerzo de muestreo"],
@@ -126,7 +127,7 @@ export async function render(root, { query = {} } = {}) {
         <li><b>Nombres normalizados según POWO/WCVP.</b> Una misma especie puede figurar con nombres distintos en obras de distintas épocas. Cada nombre se remite al nombre aceptado en POWO/WCVP (Jardines Botánicos de Kew), y la especie se cuenta una sola vez. El explorador no propone ni modifica nombres.</li>
         <li><b>Cada dato conserva su fuente.</b> Los registros del Nuevo Catálogo, de los herbarios y de cada obra regional se guardan y se muestran por separado; nunca se fusionan. En el mapa y en las fichas se puede elegir qué fuentes ver.</li>
         <li><b>Presencia y presencia potencial son cosas distintas.</b> Hay presencia cuando un registro (una coordenada de herbario o la cita de una obra para el estado) sitúa la especie en el lugar. Una especie «potencial» no tiene ningún registro en el lugar: solo es compatible con él por su estado y su altitud, y nunca se cuenta como presente.</li>
-        <li><b>Cada especie tiene un nivel de respaldo.</b> Va del 1 (la reconoce POWO en Venezuela) al 5 (la bibliografía cuestiona el nombre en el país) y dice qué fuente sostiene su presencia (sección ${num("respaldo")}).</li>
+        <li><b>Cada especie tiene un nivel de respaldo.</b> Va del 1 (la reconoce POWO en Venezuela) al 4 (la bibliografía cuestiona el nombre en el país) y dice qué fuente sostiene su presencia (sección ${num("respaldo")}).</li>
         <li><b>Todo es verificable.</b> Cada dato tomado de una obra lleva su cita y su página, y el código y las tablas de curación son públicos (sección ${num("codigo")}).</li>
       </ol>
       <p class="small muted">Cada sección empieza con un resumen («En pocas palabras»). El método completo de cada paso se abre en «Detalle técnico».</p>
@@ -156,6 +157,8 @@ export async function render(root, { query = {} } = {}) {
       </tbody></table></div>`)}
     </section>
 
+    ${seccionEstatus({ M, invas })}
+
     ${resp ? seccionRespaldo({ respN, respDoc, nPowoNativas, RM, nPowoCuest }) : ""}
 
     <section id="evidencia">${h2("evidencia")}
@@ -181,16 +184,10 @@ export async function render(root, { query = {} } = {}) {
     </section>
 
     <section id="conservacion">${h2("conservacion")}
-      ${enPocas("la categoría de amenaza de cada especie es la del Libro Rojo de la Flora Venezolana (2020); la de la Lista Roja de la UICN se muestra aparte. Una especie es «endémica» cuando, según la WCVP, solo crece de forma natural en Venezuela.")}
+      ${enPocas("la categoría de amenaza de cada especie es la del Libro Rojo de la Flora Venezolana (2020); la de la Lista Roja de la UICN se muestra aparte.")}
       <p><b>Estado de conservación.</b> La fuente principal es el ${esc(refName("libroRojo"))}: su lista roja completa se transcribió y se verificó entrada por entrada contra el libro impreso. Al lado, siempre por separado, se muestran la Lista Roja de la UICN (${esc(refIn("iucn"))}), la categoría de la edición anterior del Libro Rojo (${esc(refIn("libroRojo2003"))}) y la ${esc(refName("arbolesEndemicos"))}.${amenTxt}</p>
-      <p><b>Endemismo.</b> Una especie es endémica de Venezuela cuando su distribución natural conocida está únicamente en el territorio venezolano (incluidas sus islas), según la WCVP/POWO. Si la WCVP la registra como nativa de otro país, no se presenta como endémica, aunque una obra nacional lo diga; la ficha explica la diferencia y cita la página de esa obra.</p>
       ${detalle(`<ul class="plain-list">
         <li>Si el Libro Rojo evaluó una especie bajo varios nombres (sinónimos o variedades) con categorías distintas, se usa la de mayor amenaza y la ficha lo explica.</li>
-        <li>El asterisco de endemismo de una variedad no hace endémica a la especie: la nota de la ficha lo dice tal cual.</li>
-        <li>En esas notas se citan además las listas nacionales de Colombia (${esc(refIn("paisCO"))}) y de Brasil (${esc(refIn("paisBR"))}) cuando registran la especie como nativa, con sus departamentos o estados (hoy en ${fmt(M.listas_vecinas?.notas_con_cita ?? 0)} de ${fmt(M.notas_endemismo_vetado ?? 0)} notas). Son solo una cita de apoyo: no cambian el endemismo ni el estatus (manda POWO) y no son evidencia de presencia en Venezuela. Un nombre de esas listas se une a la especie solo si es su nombre aceptado o un sinónimo de la WCVP que lleva a ella sola, y nunca si los autores no tienen ningún apellido en común (posible homónimo).</li>
-        <li><b>Especies exóticas e invasoras.</b> La ficha indica, como fuente aparte, si el ${esc(refName("griis"))} (${esc(refIn("griis"))}) registra la especie como exótica en Venezuela y si la da como invasora (hoy ${fmt(M.griis?.cruzadas_flora ?? 0)} especies del explorador, ${fmt(Object.values(M.griis?.especies || {}).filter((v) => v[1]).length)} invasoras). El estatus sigue a POWO: cuando la WCVP registra la especie como nativa de Venezuela, la ficha muestra la marca de GRIIS y dice que el estatus es el de POWO. Solo si la WCVP no la registra en Venezuela, la marca de exótica de GRIIS la hace figurar como introducida (hoy ${fmt(M.griis?.estatus_por_griis?.length ?? 0)} especies).</li>
-        ${invas ? `<li id="invasoras"><b>Invasoras y naturalizadas.</b> El estatus dice de dónde viene la planta (manda POWO); esta etiqueta, cómo se comporta en Venezuela según la bibliografía. Una planta invasora es siempre introducida, nunca nativa. La fuente principal es ${esc(refIn("invasoras2021"))}, que solo incluye plantas introducidas que se reproducen solas y les da un grado de 1 a 5 (su lista deja fuera el grado 1 y las malezas que solo crecen en cultivos): ${Object.entries(GRADOS_INVASION).map(([g, t]) => `<b>${g}</b>, ${esc(t)}`).join("; ")}. Un «,5» indica invasividad intensa dentro del grado. Esa obra llama invasoras a todas; aquí la palabra se reserva para el grado 3 o más y para las que así llama otra fuente. Grupos: ${Object.entries(INVASORAS).filter(([k]) => invas.meta.clases[k]).map(([k, d]) => `<a href="#/especies?inv=${k}">${esc(d.label.toLowerCase().replace("powo", "POWO"))}</a> (${fmt(invas.meta.clases[k])})`).join(", ")}. Además de esa obra se leyeron otras ${fmt(Object.keys(invas.meta.obras).length - 1)}, que la ficha cita con su página. Que una especie no lleve la etiqueta no significa que no sea invasora: solo que estas obras no la citan.</li>` : ""}
-        <li><b>Especies sin estatus en la WCVP.</b> Si la WCVP no registra una especie en Venezuela y la da como nativa solo fuera de la región neotropical (Sudamérica, Centroamérica, el Caribe y México), no puede ser nativa del país: figura como introducida, con una nota en la ficha (hoy ${fmt(M.griis?.estatus_fuera_neotropico?.length ?? 0)} especies, casi todas citadas por el Nuevo Catálogo).</li>
         <li>Categorías de amenaza (las de la UICN, que usa también el Libro Rojo): ${["CR", "EN", "VU"].map((c) => `${c} = ${esc(CONS[c].label.toLowerCase())}`).join(", ")} son las amenazadas. En las cifras de especies amenazadas según el Libro Rojo se suman las que este da por extintas: ${["EX", "ER"].map((c) => `${c} = ${esc(CONS[c].label.toLowerCase())}`).join(", ")}. Las demás no cuentan como amenazadas: ${["NT", "LC", "DD"].map((c) => `${c} = ${esc(CONS[c].label.toLowerCase())}`).join(", ")}.</li>
       </ul>`)}
     </section>
@@ -227,7 +224,7 @@ export async function render(root, { query = {} } = {}) {
         
         <li><b>Especies sin ubicación.</b> ${fmt(noLoc)} especies están registradas para Venezuela, pero ninguna fuente confirma en qué estado ni en qué punto (a lo sumo tienen un registro dudoso o sin desglose). Se pueden listar con el filtro <a href="#/especies?ubic=no">«Sin ubicación precisa»</a>.</li>
         ${respN[3] ? `<li><b>Registros de herbario sin corroborar.</b> ${fmt(respN[3])} especies solo las documentan ejemplares de herbario que ninguna otra fuente corrobora (sección ${num("respaldo")}). Cuentan en todos los totales, pero hay que corroborar su identificación; la ficha lo avisa y se pueden listar con el filtro <a href="#/especies?resp=3">«${esc(RESPALDO_NIVELES[3].label)}»</a>.</li>` : ""}
-        ${respN[5] ? `<li><b>Nombres cuestionados por la bibliografía.</b> ${fmt(respN[5])} especies figuran en Venezuela por ejemplares de herbario u obras que la bibliografía posterior corrige: el ${esc(refName("catalogo"))} las excluye, o una revisión dice que el nombre está mal aplicado (sección ${num("respaldo")}). Cuentan en los totales, pero la ficha lo avisa con la cita y la página, y se pueden listar con el filtro <a href="#/especies?resp=5">«${esc(RESPALDO_NIVELES[5].label)}»</a>.</li>` : ""}
+        ${respN[4] ? `<li><b>Nombres cuestionados por la bibliografía.</b> ${fmt(respN[4])} especies figuran en Venezuela por ejemplares de herbario u obras que la bibliografía posterior corrige: el ${esc(refName("catalogo"))} las excluye, o una revisión dice que el nombre está mal aplicado (sección ${num("respaldo")}). Cuentan en los totales, pero la ficha lo avisa con la cita y la página, y se pueden listar con el filtro <a href="#/especies?resp=4">«${esc(RESPALDO_NIVELES[4].label)}»</a>.</li>` : ""}
         <li><b>Mapas a escala nacional.</b> Los mapas de formaciones vegetales y de paisaje sirven para comparar regiones, no para saber qué vegetación hay en una parcela concreta.</li>
         <li><b>Nombres comunes.</b> Los de la UICN pueden incluir nombres usados en otros países. Aparte, con su página, se muestran los de la <i>Flora de los Llanos</i> y los del ${esc(refName("pittier1926"))} (${esc(refIn("pittier1926"))}): el nombre de cada entrada, sus sinónimos vulgares con la región que da la obra y los nombres que remiten a ella. Pittier escribe los nombres científicos de su época; la ficha dice con qué nombre lo trata.</li>
       </ul>
@@ -306,7 +303,8 @@ const GLOSARIO = [
   ["Ocurrencia", "Un ejemplar u observación con las coordenadas del lugar donde se recolectó o se vio."],
   ["Protólogo", "Todo lo que se publicó junto con la descripción original de un nombre: el texto, las figuras y el ejemplar tipo."],
   ["Ejemplar tipo", "El ejemplar al que queda ligado un nombre científico. Los <i>paratipos</i> y el <i>material examinado</i> son otros ejemplares que cita la misma obra."],
-  ["Nativa, introducida, cultivada, por confirmar", "Nativa: crece de forma natural en el país. Introducida: llegó por acción humana y vive sin cultivo. Cultivada: solo se conoce sembrada. Si el Nuevo Catálogo dice «Nativa y cultivada» o «Introducida y cultivada», la ficha lo dice así. Por confirmar: POWO no la registra en Venezuela y nada corrobora su presencia. O solo la documentan ejemplares de herbario (de una especie nativa lejos del país, fuera de los países vecinos, las Antillas Menores, Panamá y Ecuador, o con un registro que el Nuevo Catálogo da como dudoso), o la bibliografía cuestiona el nombre."],
+  ["Nativa, introducida, cultivada", "Nativa: crece de forma natural en el país. Introducida: llegó por acción humana y vive sin cultivo. Cultivada: solo se conoce sembrada. Si el Nuevo Catálogo dice «Nativa y cultivada» o «Introducida y cultivada», la ficha lo dice así."],
+  ["Invasora", "Planta introducida que se extiende sola por ambientes naturales o seminaturales, según una obra citada en la ficha. Es una parte de las introducidas: que una planta sea introducida no basta para llamarla invasora."],
   ["Endémica", "Especie que, según la WCVP, solo crece de forma natural en Venezuela."],
   ["Presencia", "Hay un registro que sitúa la especie en el área: una coordenada, un ejemplar o una cita de una obra para un estado que el área cubre entero."],
   ["Potencial", "La especie podría estar en el área (está citada en un estado que el área cubre solo en parte y su altitud coincide), pero ningún registro lo confirma. Nunca cuenta como presencia."],
@@ -315,6 +313,28 @@ const GLOSARIO = [
   ["Formación vegetal", "Un tipo de vegetación del mapa nacional (por ejemplo, bosques siempreverdes o herbazales tepuyanos), con su riesgo de desaparecer según el Libro Rojo de los Ecosistemas."],
   ["Unidad de paisaje", "Una región natural del país con relieve, clima y vegetación propios, según el mapa del Libro Rojo de los Ecosistemas."],
 ];
+
+// Estatus biogeográfico: nombres de flora.json → meta.bio_statuses; subcategorías y textos de config.js
+// (INVASORAS, BIO_ESTATUS). Cifras contadas de los datos.
+function seccionEstatus({ M, invas }) {
+  const n = (v) => DB.species.filter((s) => matchOne("bio", v, s)).length;
+  return `<section id="estatus">${h2("estatus")}
+      ${enPocas("el estatus dice de dónde viene la planta: endémica, nativa, introducida o cultivada. Las invasoras son una parte de las introducidas. Cada especie tiene un solo estatus, que sigue a POWO/WCVP.")}
+      <div class="table-wrap"><table class="data-table tabla-estatus"><thead><tr><th>Estatus</th><th>Qué significa</th><th>Especies</th></tr></thead><tbody>
+        ${estatusOpciones().map(([v, l, sub]) => `<tr${sub ? ' class="sub"' : ""}><td>${sub ? esc(l) : `<span class="sw" style="background:${BIO_ESTATUS[v].color}"></span> <b>${esc(l)}</b>`}</td><td class="small">${esc(sub ? INVASORAS[v.split(".")[1]].explica : BIO_ESTATUS[v].explica)}</td><td><a href="#/especies?bio=${v}">${fmt(n(v))}</a></td></tr>`).join("")}
+      </tbody></table></div>
+      <p class="small muted">Las subcategorías ya están contadas dentro de su estatus.</p>
+      <p><b>Estatus y respaldo son preguntas distintas.</b> El estatus no dice si la presencia de la especie en Venezuela está bien documentada: eso lo dice el nivel de respaldo (sección ${num("respaldo")}). Una especie que POWO no registra en el país y que ninguna fuente da como introducida ni cultivada figura como nativa por defecto; si además su presencia está en duda, lo avisan su nivel de respaldo y su ficha.</p>
+      <p><b>Endemismo.</b> Una especie es endémica de Venezuela cuando su distribución natural conocida está únicamente en el territorio venezolano (incluidas sus islas), según la WCVP/POWO. Si la WCVP la registra como nativa de otro país, no se presenta como endémica, aunque una obra nacional lo diga; la ficha explica la diferencia y cita la página de esa obra.</p>
+      ${detalle(`<ul class="plain-list">
+        <li>El asterisco de endemismo de una variedad no hace endémica a la especie: la nota de la ficha lo dice tal cual.</li>
+        <li>En esas notas se citan además las listas nacionales de Colombia (${esc(refIn("paisCO"))}) y de Brasil (${esc(refIn("paisBR"))}) cuando registran la especie como nativa, con sus departamentos o estados (hoy en ${fmt(M.listas_vecinas?.notas_con_cita ?? 0)} de ${fmt(M.notas_endemismo_vetado ?? 0)} notas). Son solo una cita de apoyo: no cambian el endemismo ni el estatus (manda POWO) y no son evidencia de presencia en Venezuela. Un nombre de esas listas se une a la especie solo si es su nombre aceptado o un sinónimo de la WCVP que lleva a ella sola, y nunca si los autores no tienen ningún apellido en común (posible homónimo).</li>
+        <li><b>Especies exóticas e invasoras.</b> La ficha indica, como fuente aparte, si el ${esc(refName("griis"))} (${esc(refIn("griis"))}) registra la especie como exótica en Venezuela y si la da como invasora (hoy ${fmt(M.griis?.cruzadas_flora ?? 0)} especies del explorador, ${fmt(Object.values(M.griis?.especies || {}).filter((v) => v[1]).length)} invasoras). El estatus sigue a POWO: cuando la WCVP registra la especie como nativa de Venezuela, la ficha muestra la marca de GRIIS y dice que el estatus es el de POWO. Solo si la WCVP no la registra en Venezuela, la marca de exótica de GRIIS la hace figurar como introducida (hoy ${fmt(M.griis?.estatus_por_griis?.length ?? 0)} especies).</li>
+        ${invas ? `<li id="invasoras"><b>Invasoras y naturalizadas.</b> Son subcategorías de «Introducida / Naturalizada»: dicen cómo se comporta la planta en Venezuela según la bibliografía. Una planta invasora es siempre introducida, nunca nativa; si POWO da nativa una especie que una obra trata como invasora, figura aparte, dentro de las nativas. La fuente principal es ${esc(refIn("invasoras2021"))}, que solo incluye plantas introducidas que se reproducen solas y les da un grado de 1 a 5 (su lista deja fuera el grado 1 y las malezas que solo crecen en cultivos): ${Object.entries(GRADOS_INVASION).map(([g, t]) => `<b>${g}</b>, ${esc(t)}`).join("; ")}. Un «,5» indica invasividad intensa dentro del grado. Esa obra llama invasoras a todas; aquí la palabra se reserva para el grado 3 o más y para las que así llama otra fuente. Grupos: ${Object.entries(INVASORAS).filter(([k]) => invas.meta.clases[k]).map(([k, d]) => `<a href="#/especies?bio=${d.bio}.${k}">${esc(d.label.toLowerCase().replace("powo", "POWO"))}</a> (${fmt(invas.meta.clases[k])})`).join(", ")}. Además de esa obra se leyeron otras ${fmt(Object.keys(invas.meta.obras).length - 1)}, que la ficha cita con su página. Que una especie no figure en estos grupos no significa que no sea invasora: solo que estas obras no la citan.</li>` : ""}
+        <li><b>Especies sin estatus en la WCVP.</b> Si la WCVP no registra una especie en Venezuela y la da como nativa solo fuera de la región neotropical (Sudamérica, Centroamérica, el Caribe y México), no puede ser nativa del país: figura como introducida, con una nota en la ficha (hoy ${fmt(M.griis?.estatus_fuera_neotropico?.length ?? 0)} especies, casi todas citadas por el Nuevo Catálogo).</li>
+      </ul>`)}
+    </section>`;
+}
 
 // Sección del respaldo de la presencia de cada especie en Venezuela. Cifras de respaldo.json y flora.json;
 // nombres y explicaciones de config.js → RESPALDO_NIVELES (nada escrito a mano aquí).
@@ -327,15 +347,15 @@ function seccionRespaldo({ respN, respDoc, nPowoNativas, RM, nPowoCuest }) {
   const docTxt = { obra: "solo por una obra", herbario: "solo por ejemplares de herbario", "obra y herbario": "por una obra y por ejemplares" };
   const docs = Object.entries(respDoc).map(([d, n]) => `${fmt(n)} ${docTxt[d] || esc(d)}`).join(", ").replace(/, ([^,]*)$/, " y $1");
   return `<section id="respaldo">${h2("respaldo")}
-      ${enPocas("el explorador incluye toda especie que al menos una de sus fuentes registra en Venezuela: POWO/WCVP, el Nuevo Catálogo, otra obra venezolana o ejemplares de herbario. A cada especie se le asigna uno de cinco niveles según la fuente que sostiene su presencia en el país o la obra que la cuestiona.")}
+      ${enPocas("el explorador incluye toda especie que al menos una de sus fuentes registra en Venezuela: POWO/WCVP, el Nuevo Catálogo, otra obra venezolana o ejemplares de herbario. A cada especie se le asigna un nivel según la fuente que sostiene su presencia en el país o la obra que la cuestiona.")}
       <p>Por eso la lista es más larga que la de POWO: ${nPowoNativas != null ? `POWO da <b>${fmt(nPowoNativas)}</b> especies como nativas de Venezuela, y el explorador reúne <b>${fmt(total)}</b>` : `el explorador reúne <b>${fmt(total)}</b> especies`}. La diferencia son plantas introducidas o cultivadas y especies que documentan el Nuevo Catálogo, otras obras venezolanas o los herbarios, pero que POWO no registra en el país.</p>
       ${diagramaRespaldo(respN)}
       <div class="table-wrap"><table class="data-table"><thead><tr><th>Nivel</th><th>Qué significa</th><th>Especies</th></tr></thead><tbody>
-        ${Object.entries(RESPALDO_NIVELES).map(([n, d]) => `<tr><td><b>${n}. ${esc(d.label)}</b></td><td class="small">${esc(d.explica)}${n === "2" && docs ? ` Documentadas ${docs}.` : ""}</td><td>${respN[n] ? `<a href="#/especies?resp=${n}">${fmt(respN[n])}</a>` : "0"}</td></tr>`).join("")}
+        ${nivelesRespaldo().map(([n, d]) => `<tr><td><b>${n}. ${esc(d.label)}</b></td><td class="small">${esc(d.explica)}${n === "2" && docs ? ` Documentadas ${docs}.` : ""}</td><td>${respN[n] ? `<a href="#/especies?resp=${n}">${fmt(respN[n])}</a>` : "0"}</td></tr>`).join("")}
       </tbody></table></div>
       ${detalle(`<ul class="plain-list">
         <li><b>Un ejemplar de herbario es un registro.</b> Por eso el herbario y la bibliografía venezolana van en el mismo nivel: las obras se basan, a su vez, en ejemplares. Para el nivel 2, el herbario necesita al menos ${fmt(U.ejemplares ?? 2)} ejemplares, ${fmt(U.gps ?? 1)} con coordenadas válidas, de una especie nativa en un país vecino${vecinos ? ` (${esc(vecinos)})` : ""} según POWO. Las listas nacionales de Colombia y Brasil no cuentan aquí: sirven para las notas de endemismo, pero no documentan la presencia en Venezuela. No basta si la bibliografía cuestiona el nombre en Venezuela: el ejemplar es justamente lo que está en duda.</li>
-        <li><b>Se siguen las revisiones taxonómicas (nivel 5).</b> Si el ${esc(refName("catalogo"))} excluye un nombre de la flora de Venezuela (sección «Sinónimos y nombres excluidos»), o una revisión posterior dice que está mal aplicado en el país o excluye la especie, esa afirmación deja sin valor, como respaldo, a los ejemplares de herbario y a las obras anteriores o del mismo año que citan el nombre. Si una obra posterior a la afirmación vuelve a documentar la especie en Venezuela, cuenta esa obra, y la ficha muestra las dos. Si POWO registra la especie en Venezuela, sigue en el nivel 1 y cuenta como presente (POWO manda), pero la ficha lleva la etiqueta «${esc(CUESTIONADA_POWO.short)}» y una nota con la obra, la página y la frase${nPowoCuest ? ` (${fmt(nPowoCuest)} especies)` : ""}. Una especie del nivel 5 que solo por defecto figuraba como nativa pasa a «Por confirmar». Un «registro dudoso» del Catálogo no es una exclusión: no anula ninguna obra, pero el herbario solo ya no basta para el nivel 2, y si nada más documenta la especie queda en el nivel 3, con la nota del Catálogo en la ficha.</li>
+        <li><b>Se siguen las revisiones taxonómicas (nivel 4).</b> Si el ${esc(refName("catalogo"))} excluye un nombre de la flora de Venezuela (sección «Sinónimos y nombres excluidos»), o una revisión posterior dice que está mal aplicado en el país o excluye la especie, esa afirmación deja sin valor, como respaldo, a los ejemplares de herbario y a las obras anteriores o del mismo año que citan el nombre. Si una obra posterior a la afirmación vuelve a documentar la especie en Venezuela, cuenta esa obra, y la ficha muestra las dos. Si POWO registra la especie en Venezuela, sigue en el nivel 1 y cuenta como presente (POWO manda), pero la ficha lleva la etiqueta «${esc(CUESTIONADA_POWO.short)}» y una nota con la obra, la página y la frase${nPowoCuest ? ` (${fmt(nPowoCuest)} especies)` : ""}. Un «registro dudoso» del Catálogo no es una exclusión: no anula ninguna obra, pero el herbario solo ya no basta para el nivel 2, y si nada más documenta la especie queda en el nivel 3, con la nota del Catálogo en la ficha.</li>
         <li><b>Sin corroborar no es lo mismo que ausente.</b> Las especies del nivel 3 cuentan en todos los totales del sitio, igual que las demás. La ficha avisa de que hay que corroborar su identificación, con el número de ejemplares, si tienen coordenadas y la distribución que da POWO.</li>
         <li><b>Control de las colecciones de herbario.</b> Una especie que solo aportan GBIF o PteridoPortal, y que ni el Catálogo ni otra fuente curada ni POWO registran en Venezuela, solo entra si POWO la da como nativa de Sudamérica o el Caribe. Si POWO la registra en Venezuela como introducida, entra siempre. Así se descartan ejemplares con una identificación o una etiqueta probablemente errónea (por ejemplo, helechos que POWO solo conoce en el Pacífico)${ex.especies ? `: hoy quedan fuera ${fmt(ex.especies)} especies${exCol ? ` (${exCol}; una especie puede venir de las dos)` : ""}. La lista, con el motivo de cada una, está en el repositorio (<code>${esc(ex.archivo || "")}</code>)` : ""}.</li>
         <li><b>El nivel resume; no sustituye a las fuentes.</b> Cada fuente sigue por separado en la ficha y en el mapa. El filtro «Respaldo de la presencia» del catálogo y del mapa permite ver o excluir cada nivel, y la descarga del catálogo incluye la columna <code>respaldo_presencia</code>.</li>
@@ -450,18 +470,18 @@ function diagramaArea() {
 }
 
 // Niveles de respaldo: una barra por nivel, proporcional al número de especies (respaldo.json).
-// Los niveles 3 y 4 (los que hay que corroborar) van en color cálido y con borde discontinuo.
+// Los niveles con aviso (los que hay que corroborar) van en color cálido y con borde discontinuo.
 function diagramaRespaldo(respN) {
-  const niveles = Object.entries(RESPALDO_NIVELES);
+  const niveles = nivelesRespaldo();
   const max = Math.max(1, ...niveles.map(([n]) => respN[n] || 0));
   const h = 40, x0 = 350, w = 370;
   return `<figure class="diagrama"><svg viewBox="0 0 800 ${niveles.length * h + 16}" role="img" aria-label="Número de especies en cada nivel de respaldo de su presencia en Venezuela">
     ${niveles.map(([n, d], i) => {
-      const y = 8 + i * h, v = respN[n] || 0, bw = v ? Math.max(3, (v / max) * w) : 0, duda = Number(n) >= 3;
+      const y = 8 + i * h, v = respN[n] || 0, bw = v ? Math.max(3, (v / max) * w) : 0, duda = !!d.aviso;
       return `<text x="${x0 - 12}" y="${y + 21}" text-anchor="end" class="d-t">${n}. ${esc(d.label)}</text>
         <rect x="${x0}" y="${y + 6}" width="${w}" height="22" rx="3" fill="#f4f4f0"/>
         ${bw ? `<rect x="${x0}" y="${y + 6}" width="${bw}" height="22" rx="3" fill="${d.color || "#999"}"${duda ? ' stroke="#7a3b10" stroke-dasharray="4 3"' : ""}/>` : ""}
         <text x="${x0 + bw + 8}" y="${y + 22}" class="d-tag" fill="#333">${fmt(v)}</text>`;
     }).join("")}
-  </svg><figcaption>Especies por nivel. En el 1 y el 2 la presencia está documentada; en el 3 y el 4 hay que corroborarla; en el 5 la bibliografía cuestiona el nombre. Todas cuentan en los totales.</figcaption></figure>`;
+  </svg><figcaption>Especies por nivel. En el 1 y el 2 la presencia está documentada; en el 3 hay que corroborarla; en el 4 la bibliografía cuestiona el nombre. Todas cuentan en los totales.</figcaption></figure>`;
 }

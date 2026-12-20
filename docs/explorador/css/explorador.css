@@ -189,6 +189,7 @@ body[data-route="mapa"] { overflow: hidden; }
 .filters label, .facet-search { display: flex; flex-direction: column; gap: 3px; font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
 .filters input, .filters select, .facet-search input, .facet-search select, .list-tools input, .list-tools select, .results-tools select, .results-tools input { font: inherit; font-size: 13px; text-transform: none; letter-spacing: 0; color: var(--ink); height: 32px; padding: 0 8px; border: 1px solid var(--line); border-radius: 3px; background: #fff; }
 .filters input:focus, .filters select:focus { outline: none; border-color: var(--green); }
+#filter-scope { margin: 10px 16px 0; }
 .filter-count { padding: 10px 16px 0; margin: 0; font-size: 13px; }
 .filter-count b { font-size: 18px; font-weight: 500; color: var(--green-dd); }
 
@@ -495,6 +496,9 @@ body[data-route="mapa"] { overflow: hidden; }
 /* Subcategoría de un estatus (p. ej. invasoras, dentro de «Introducida / Naturalizada») */
 .facet label.sub, .fgroup > label.sub { margin-left: 22px; border-left: 2px solid var(--line); padding-left: 8px; border-radius: 0 3px 3px 0; }
 .facet-help .sub { margin-left: 14px; }
+.sub-estatus { margin-top: 8px; padding-left: 10px; border-left: 2px solid var(--line); }
+.tabla-estatus .sub td:first-child { padding-left: 30px; }
+.tabla-estatus .sw { display: inline-block; vertical-align: -1px; }
 .fgroup > label .fl { flex: 1; }
 .fgroup > label b { font-weight: 400; font-size: 11.5px; color: var(--muted); }
 .fgroup input[type=checkbox], .facet input[type=checkbox] { accent-color: var(--green-d); margin: 0; }

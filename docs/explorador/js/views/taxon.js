@@ -123,9 +123,10 @@ export async function render(root, { args }) {
     <div class="taxon-main">
       <section id="sec-general" class="t-sec">
         <h2>Información general</h2>
-        ${AV && R && R.n !== 5 ? respaldoNotice(R, AV, W) : ""}
+        ${AV && R && R.n !== 4 ? respaldoNotice(R, AV, W) : ""}
         ${R?.q ? cuestionadaBlock(R, RN, obras, sp) : ""}
         <dl class="facts">
+          <dt>Estatus biogeográfico</dt><dd>${esc(bioLabel)}${CC ? `<br><span class="small">${esc(refIn("catalogo"))}${CC[1].length ? `, p. ${esc(CC[1].join(", "))}` : ""}: «${esc(CC[0])}».</span>` : ""}${endSources.length ? `<br><span class="muted">Endemismo documentado en: ${endSources.map(esc).join(", ")}</span>` : ""}${notaFuera(sp, P)}${griisNota(G, sp, W)}${notaZonaCercana(sp, W, wcvp?.areas, M)}${invasoraBlock(IV, invDB, sp)}</dd>
           ${RN ? `<dt>Respaldo de la presencia</dt><dd>${esc(RN.label)} <a class="small" href="#/especies?resp=${sp.resp}">(ver todas)</a><br><span class="small muted">${esc(RN.explicaEspecie && estatusWcvp(W) ? RN.explicaEspecie.replace("{estatus}", estatusWcvp(W)) : RN.explica)}${R?.d ? ` Documentada por: ${esc(R.d)}.` : ""}</span></dd>` : ""}
           <dt>Familia</dt><dd><a href="#/familia/${encodeURIComponent(sp.family)}">${esc(sp.family)}</a></dd>
           <dt>Género</dt><dd><a href="#/especies?genus=${encodeURIComponent(sp.genus)}"><i>${esc(sp.genus)}</i></a> (${fmt(DB.genera.get(sp.genus).length)} especies en Venezuela)</dd>
@@ -134,8 +135,6 @@ export async function render(root, { args }) {
           ${W?.hy ? `<dt>Origen híbrido</dt><dd>${esc(W.hy === "g" ? "Híbrido entre dos géneros (notogénero)" : "Híbrido entre dos especies (notoespecie)")}${W.hf || W.hfg ? `: ${formulaHibrido(W.hf || W.hfg)}` : ""} <span class="muted">(según WCVP${!W.hf && W.hfg ? ", fórmula del género" : ""})</span><br><span class="muted">El signo «×» del nombre lo indica.</span></dd>` : ""}
           <dt>Forma de vida</dt><dd>${esc(sp.habit)} <span class="muted">(base del proyecto)</span>${W?.lf && W.lf.toLowerCase() !== (sp.habit || "").toLowerCase() ? `<br><span class="muted">Según WCVP: ${esc(W.lf)}</span>` : ""}</dd>
           ${W?.cl ? `<dt>Clima donde vive</dt><dd>${esc(W.cl)} <span class="muted">(según WCVP)</span></dd>` : ""}
-          <dt>Estatus en Venezuela</dt><dd>${esc(bioLabel)}${CC ? `<br><span class="small">${esc(refIn("catalogo"))}${CC[1].length ? `, p. ${esc(CC[1].join(", "))}` : ""}: «${esc(CC[0])}».</span>` : ""}${endSources.length ? `<br><span class="muted">Endemismo documentado en: ${endSources.map(esc).join(", ")}</span>` : ""}${notaFuera(sp, P)}${griisNota(G, sp, W)}${notaZonaCercana(sp, W, wcvp?.areas, M, R)}</dd>
-          ${invasoraBlock(IV, invDB, sp)}
           <dt>Altitud</dt><dd>${altText(sp.altMin, sp.altMax)}${sp.altMin != null || sp.altMax != null ? ` <span class="muted">(todas las fuentes; ver «Altitud por fuente»)</span>` : ""}</dd>
           ${sp.note ? `<dt>Nota de curación</dt><dd>${esc(sp.note)}</dd>` : ""}
         </dl>
@@ -286,7 +285,7 @@ function cuestionadaBlock(R, RN, obras, sp) {
   const soloDuda = R.q.every(([clase]) => clase === "dudosa");
   const items = R.q.map(([clase, obra, , pag, texto, nombre]) => `<li>${obra === "catalogo" ? `${esc(obraTxt(obra))}${pag ? `, p. ${esc(pag)}` : ""}` : `<span class="cite">${esc(obra)}</span>${pag ? ` (p. ${esc(pag)})` : ""}`}: ${soloDuda ? "" : esc(NOMBRES_CUESTIONADOS[clase] || clase)}${nombre && nombre !== sp.name ? `${soloDuda ? "" : " "}(como ${sciName(nombre)}, que POWO une a esta especie)` : ""}${soloDuda && !(nombre && nombre !== sp.name) ? "" : "."}${texto ? ` <span class="small muted">«${esc(texto)}»</span>` : ""}</li>`).join("");
   const cls = RN?.aviso ? RN.aviso.alertCls : "respaldo-warn";
-  const cab = R.n === 5
+  const cab = R.n === 4
     ? `<strong>${esc(RN.label)}:</strong>`
     : R.n === 1
       ? `<strong>${esc(CUESTIONADA_POWO.titulo)}</strong>`
@@ -294,7 +293,7 @@ function cuestionadaBlock(R, RN, obras, sp) {
         ? `<strong>${esc(REGISTRO_DUDOSO.titulo)}</strong>`
         : `<strong>La bibliografía cuestionó este nombre en Venezuela.</strong>`;
   const post = R.qp?.length ? `<p>La documenta en Venezuela una obra posterior: ${R.qp.map((x) => esc(ref(x))).join("; ")}.</p>` : "";
-  const pie = R.n === 5 && RN?.aviso ? RN.aviso.nota : R.n === 1 ? CUESTIONADA_POWO.nota : soloDuda ? REGISTRO_DUDOSO.nota : "";
+  const pie = R.n === 4 && RN?.aviso ? RN.aviso.nota : R.n === 1 ? CUESTIONADA_POWO.nota : soloDuda ? REGISTRO_DUDOSO.nota : "";
   return `<div class="respaldo-box ${cls}">${cab}<ul>${items}</ul>${post}${pie ? `<p>${esc(pie)}</p>` : ""}</div>`;
 }
 
@@ -593,8 +592,8 @@ function altitudeBySource(F, E, obras, P = []) {
   return `<h3>Altitud por fuente</h3><table class="alt-table"><tbody>${rows.map(([l, a, b]) => `<tr><th>${esc(l)}</th><td>${altText(a, b)}</td></tr>`).join("")}</tbody></table>`;
 }
 
-// Citada como invasora (scripts/invasoras.py): grupo, grado de la escala y cada obra con su página. Es un
-// dato aparte del estatus: si POWO la da nativa, se dice y el estatus no cambia.
+// Subcategoría del estatus (scripts/invasoras.py): invasora o naturalizada, con el grado de la escala y cada
+// obra con su página. El estatus sigue a POWO: si la da nativa y una obra la llama invasora, se dice.
 function invasoraBlock(I, db, sp) {
   if (!I?.o) return "";
   const d = INVASORAS[I.c];
@@ -609,8 +608,8 @@ function invasoraBlock(I, db, sp) {
     const txt = bits.join(". ");
     return `<li>${txt.charAt(0).toUpperCase()}${txt.slice(1)}. <span class="cite">${esc(o.cita)}${url && !o.cita.includes(o.url) ? ` <a href="${esc(url)}" target="_blank" rel="noopener">Ver</a>` : ""}</span> (p. ${esc(pag)})</li>`;
   };
-  return `<dt>${esc(d.titulo)}</dt><dd>${esc(d.label)}. <span class="small muted">${esc(d.explica)}</span> <a class="small" href="#/especies?inv=${I.c}">(ver todas)</a>
-    <ul class="plain-list small">${I.o.map(obra).join("")}</ul></dd>`;
+  return `<div class="sub-estatus"><b>${esc(d.label)}</b> <a class="small" href="#/especies?bio=${d.bio}.${I.c}">(ver todas)</a><br><span class="small muted">${esc(d.explica)}</span>
+    <ul class="plain-list small">${I.o.map(obra).join("")}</ul></div>`;
 }
 
 // GRIIS Venezuela: la ficha dice cómo la registra (exótica, invasora) y con qué nombre; si POWO/WCVP la da
@@ -622,29 +621,19 @@ function griisNota(G, sp, W) {
   return `<br><span class="small">${esc(refIn("griis"))} la registra como especie exótica${G[1] ? " <b>invasora</b>" : ""} en Venezuela${nombre}.${nativaPowo ? ` Según ${esc(refName("wcvp"))} es nativa de Venezuela: el estatus sigue a POWO.` : ""}</span>`;
 }
 
-// Especie sin estatus WCVP en Venezuela (decisión del autor, 2026-12-08; scripts/territorio.py →
-// ZONA_CERCANA, copiada en flora.json → meta.por_confirmar.zona_cercana): si es «Nativa», dice en qué
-// zonas cercanas la da nativa POWO; si es «Por confirmar» (bio 4, auditar_respaldo_especies.py), por qué:
-// presencia cuestionada por la bibliografía (respaldo nivel 5), registro dudoso del Catálogo sin corroborar
-// (nivel 3 con afirmación «dudosa»; decisión del autor, 2026-12-12) o área nativa lejana.
-function notaZonaCercana(sp, W, areas, M, R) {
-  if (sp.bio === 4 && R?.q) {
-    const porQue = R.n === 5
-      ? "la bibliografía cuestiona el nombre en Venezuela y ninguna obra posterior la documenta (ver «Información general»)"
-      : "el Nuevo Catálogo da su registro de Venezuela como dudoso y solo la documentan ejemplares de herbario que ninguna otra fuente corrobora";
-    return `<br><span class="note">${esc(refName("wcvp"))} no la registra en Venezuela; ${esc(porQue)}. Su estatus en Venezuela queda por confirmar.</span>`;
-  }
-  const Z = M.por_confirmar?.zona_cercana;
-  if (!W || !areas || !Z || Object.keys(W.ven || {}).length || !(sp.bio === 1 || sp.bio === 4)) return "";
-  const zona = new Set(Z);
+// Especie «Nativa» que la WCVP no registra en Venezuela (scripts/territorio.py → ZONA_CERCANA, copiada en
+// flora.json → meta.zona_cercana): es nativa por defecto, y la ficha dice en qué zonas cercanas la da nativa
+// POWO o que solo lo es lejos del país. Si su presencia está en duda (respaldo 3 o 4), remite al respaldo:
+// el estatus no lo mezcla (decisión del autor, 2026-12-20).
+function notaZonaCercana(sp, W, areas, M) {
+  const Z = M.zona_cercana;
+  if (!W || !areas || !Z || sp.bio !== 1 || Object.keys(W.ven || {}).length) return "";
+  const zona = new Set(Z.codigos);
   const cerca = (W.nat || []).map((it) => areas[Array.isArray(it) ? it[0] : it]).filter((a) => zona.has(a[0])).map((a) => a[1]);
-  if (sp.bio === 1 && cerca.length) {
-    return `<br><span class="small">La WCVP no la registra en Venezuela; sí como nativa en ${esc(cerca.sort((a, b) => a.localeCompare(b, "es")).join(", "))}.</span>`;
-  }
-  if (sp.bio === 4) {
-    return `<br><span class="note">${esc(refName("wcvp"))} no la registra en Venezuela y la da como nativa solo lejos del país (fuera de ${esc(M.por_confirmar.zona_cercana_nombres.join(", "))}). Solo la documentan ejemplares de herbario que ninguna otra fuente corrobora: puede tratarse de una identificación errónea. Su estatus en Venezuela queda por confirmar.</span>`;
-  }
-  return "";
+  const duda = RESPALDO_NIVELES[sp.resp]?.aviso ? " Figura como nativa por defecto; su presencia en el país está en duda (ver «Respaldo de la presencia»)." : "";
+  if (cerca.length) return `<br><span class="small">La WCVP no la registra en Venezuela; sí como nativa en ${esc(cerca.sort((a, b) => a.localeCompare(b, "es")).join(", "))}.${duda}</span>`;
+  if (!W.nat?.length) return duda ? `<br><span class="small">La WCVP no la registra en Venezuela.${duda}</span>` : "";
+  return `<br><span class="note">La WCVP no la registra en Venezuela y la da como nativa solo lejos del país (fuera de ${esc(Z.nombres.join(", "))}).${duda}</span>`;
 }
 
 // Estatus en Venezuela según la WCVP (wcvp.json → ven: {VEN|VNA: "n"|"i"}): «introducida en Venezuela»,

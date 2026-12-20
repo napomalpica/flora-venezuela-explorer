@@ -4,7 +4,7 @@
 // scripts/build_web_data.py (species_payload) y se decodifica aquí en un único
 // lugar para mantener la coherencia Python ↔ JS.
 // =============================================================================
-import { PATHS, THREAT_LR, THREAT_IUCN, STATES, NATIONAL_SOURCES, STATE_LIST_KEYS, COUNTED_KEYS, EVIDENCE, cuentaComoPresencia, usarMetaEnCitas } from "./config.js";
+import { PATHS, THREAT_LR, THREAT_IUCN, STATES, NATIONAL_SOURCES, STATE_LIST_KEYS, COUNTED_KEYS, EVIDENCE, cuentaComoPresencia, usarMetaEnCitas, RESPALDO_NIVELES, INVASORAS } from "./config.js";
 
 const cache = new Map();
 

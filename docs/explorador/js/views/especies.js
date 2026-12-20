@@ -190,7 +190,7 @@ function row(s) {
   const bio = DB.meta.bio_statuses[s.bio];
   return `<li class="result">
     <div class="r-name"><a href="${taxonHref(s)}">${sciAuth(s.name, s.author)}</a>${s.vern ? ` <span class="vern">${esc(s.vern.split(/[,;]/)[0])}</span>` : ""}</div>
-    <div class="r-meta"><a href="#/familia/${encodeURIComponent(s.family)}">${esc(s.family)}</a> · ${esc(s.habit)} · <span class="bio bio-${s.bio}">${esc(bio)}</span>${s.synCount ? ` · ${fmt(s.synCount)} sinónimo${s.synCount > 1 ? "s" : ""}` : ""}</div>
+    <div class="r-meta"><a href="#/familia/${encodeURIComponent(s.family)}">${esc(s.family)}</a> · ${esc(s.habit)} · <span class="bio bio-${s.bio}">${esc(bio)}${INVASORAS[s.inv] ? ` › ${esc(estatusLabel(`${s.bio}.${s.inv}`))}` : ""}</span>${s.synCount ? ` · ${fmt(s.synCount)} sinónimo${s.synCount > 1 ? "s" : ""}` : ""}</div>
     <div class="r-badges">${s.lr !== "NE" ? consBadge(s.lr, refName("libroRojo")) : ""}${s.iu !== "NE" ? consBadge(s.iu, "UICN") : ""}${s.src.map((i) => evBadge(evidenceDef(`src${i}`))).join("")}${respaldoPill(s.resp)}</div>
   </li>`;
 }
