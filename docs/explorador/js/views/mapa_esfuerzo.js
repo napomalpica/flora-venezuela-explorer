@@ -90,8 +90,11 @@ export function createEsfuerzo(ctx) {
   function resumenCuadro(i) {
     const p = cuadro(i);
     const v = vista(), k = clase(v, p[v.prop]);
-    return `${esc(k < 0 ? v.nulo.label : v.id === "nivel" ? v.clases[k] : `${v.label}: ${v.clases[k]}`)}<br>${fmt(p.n)} colectas · ${fmt(p.ob.length)} ${p.ob.length === 1 ? "estudio" : "estudios"}`;
+    return `${esc(k < 0 ? v.nulo.label : v.id === "nivel" ? v.clases[k] : `${v.label}: ${v.clases[k]}`)}<br>${fmt(p.n)} colectas · ${fmt(p.ob.length)} ${p.ob.length === 1 ? "estudio de un lugar concreto" : "estudios de lugares concretos"} en el explorador${p.am.length ? `<br>${cubren(p)}` : ""}`;
   }
+
+  // Obras cuya área de estudio incluye el cuadro pero es mayor que él (p. ej. la Flora de los Llanos)
+  const cubren = (p) => p.am.length === 1 ? "1 obra de área más amplia cubre la zona" : `${fmt(p.am.length)} obras de área más amplia cubren la zona`;
 
   const obraLi = (id, extra = "") => {
     const o = S.obras.get(id);
@@ -129,7 +132,7 @@ export function createEsfuerzo(ctx) {
         ${widget("Estudios publicados del lugar", p.ob.length ? `
           <p class="sentence"><strong>${fmt(p.ob.length)}</strong> ${p.ob.length === 1 ? "obra cita" : "obras citan"} <strong>${fmt(p.b)}</strong> especies en lugares que están en este cuadro o lo tocan.</p>
           <ul class="plain-list esf-obras">${p.ob.map(([id, k]) => obraLi(id, ` <b>${fmt(k)} ${k === 1 ? "especie" : "especies"}</b>`)).join("")}</ul>`
-          : `<p class="sentence">Ninguna obra regional del explorador estudia un lugar concreto de este cuadro.</p>`,
+          : `<p class="sentence">Ninguna obra regional del explorador estudia un lugar concreto de este cuadro.${p.am.length ? ` ${cubren(p)}, sin decir qué plantas se vieron justo aquí: están más abajo.` : ""}</p>`,
           { info: "Obras cuyo lugar de estudio (o el municipio que dan) no es mayor que un cuadro. Si el lugar queda entre dos cuadros, cuenta en ambos cuando cada uno tiene al menos la cuarta parte." })}
         ${p.pr.length ? widget("Protólogos y revisiones", `<p class="small">Citan plantas en un municipio que toca este cuadro:</p><ul class="plain-list esf-obras">${p.pr.map(([c, k]) => `<li>${esc(M.citas[c])} <b>${fmt(k)} ${k === 1 ? "especie" : "especies"}</b></li>`).join("")}</ul>`) : ""}
         ${p.n && p.b ? `<p class="small esf-union">Entre ejemplares y estudios hay <b>${fmt(p.st)}</b> especies distintas registradas.</p>` : ""}

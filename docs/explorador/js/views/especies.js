@@ -1,9 +1,9 @@
 // Catálogo de especies con facetas (conteos exactos, excluyendo la propia faceta).
-import { DB, facetPools, FILTER_DEFAULTS, getEvidence, getConservacion, getRespaldo, getInvasoras, multi, toggleValue, norm, taxonHref } from "../store.js";
+import { DB, facetPools, FILTER_DEFAULTS, getEvidence, getConservacion, getRespaldo, getInvasoras, nivelesRespaldo, estatusOpciones, estatusLabel, leerFiltros, matchOne, multi, toggleValue, norm, taxonHref } from "../store.js";
 import { setQuery } from "../nav.js";
 import { evidenceDef } from "../evidence.js";
 import { CONS, CONS_ORDER, PAGE_SIZE, BIO_COLORS, STATE_LIST_KEYS, consLabel, csvCons, refName, RESPALDO_NIVELES, INVASORAS } from "../config.js";
-import { $, $$, esc, fmt, sciName, sciAuth, consBadge, evBadge, pager, downloadCSV, ICONS, debounce, mqCompact, respaldoAyuda, respaldoPill, invasorasAyuda } from "../ui.js";
+import { $, $$, esc, fmt, sciName, sciAuth, consBadge, evBadge, pager, downloadCSV, ICONS, debounce, mqCompact, respaldoAyuda, respaldoPill, estatusAyuda } from "../ui.js";
 
 let st = { f: FILTER_DEFAULTS(), page: 1, sort: "name", famQ: "", res: [], P: null };
 let root;
@@ -11,7 +11,8 @@ let renderTok = 0;
 let respaldoDB = null, invasorasDB = null;
 
 const FACETS = [
-  { key: "bio", label: "Estatus biogeográfico", values: () => DB.meta.bio_statuses.map((l, i) => [String(i), l]), get: (s) => String(s.bio), color: (v) => BIO_COLORS[v] },
+  { key: "bio", label: "Estatus biogeográfico", values: estatusOpciones, test: (s, v) => matchOne("bio", v, s), color: (v) => BIO_COLORS[v], help: () => estatusAyuda(estatusOpciones()) },
+  { key: "resp", label: "Respaldo de la presencia", values: () => nivelesRespaldo().map(([n, d]) => [n, `${n}. ${d.label}`]), get: (s) => String(s.resp), help: () => respaldoAyuda(nivelesRespaldo()) },
   { key: "clade", label: "Grupo", values: () => DB.meta.clados.map((l, i) => [String(i), l]), get: (s) => String(s.cladeIdx) },
   { key: "habit", label: "Forma de vida", values: () => DB.meta.habitos.map((l, i) => [String(i), l]), get: (s) => String(s.habitIdx) },
   { key: "threat", label: "Amenaza", values: () => [["lr", `Amenazada · ${refName("libroRojo")}`], ["iu", "Amenazada · UICN"], ["any", "Amenazada · cualquiera"]], test: (s, v) => (v === "lr" ? s.lrThreat : v === "iu" ? s.iuThreat : s.lrThreat || s.iuThreat) },
@@ -19,8 +20,6 @@ const FACETS = [
   { key: "iu", label: "Lista Roja de la UICN", values: () => CONS_ORDER.map((c) => [c, consLabel(c)]), get: (s) => s.iu, color: (v) => CONS[v]?.color },
   { key: "ubic", label: "Ubicación en Venezuela", values: () => [["si", "Con estado o coordenadas"], ["no", "Sin ubicación precisa (solo registro nacional)"]], test: (s, v) => DB.locatedIds && (v === "si" ? DB.locatedIds.has(s.id) : !DB.locatedIds.has(s.id)) },
   { key: "src", label: "Fuente nacional", values: () => DB.meta.fuentes.map((l, i) => [String(i), l]), test: (s, v) => s.src.includes(Number(v)) },
-  { key: "resp", label: "Respaldo de la presencia en Venezuela", values: () => Object.entries(RESPALDO_NIVELES).map(([n, d]) => [n, `${n}. ${d.label}`]), get: (s) => String(s.resp), help: respaldoAyuda },
-  { key: "inv", label: "Invasoras y naturalizadas", values: () => Object.entries(INVASORAS).map(([k, d]) => [k, d.label]), get: (s) => s.inv, help: invasorasAyuda },
 ];
 
 export async function render(r, { query }) {
@@ -41,8 +40,7 @@ export function update({ query }) {
 export function destroy() { renderTok++; document.body.classList.remove("filters-open"); }
 
 function readQuery(q) {
-  st.f = FILTER_DEFAULTS();
-  for (const k of Object.keys(st.f)) if (q[k] != null) st.f[k] = q[k];
+  st.f = leerFiltros(q);
   st.page = Math.max(1, Math.trunc(Number(q.p)) || 1);   // nunca una página negativa (auditoría H2)
   st.sort = q.orden || "name";
 }
@@ -123,9 +121,9 @@ function drawFacets() {
         const cur = multi(st.f[fc.key]) || new Set();
         const items = fc.values().filter(([v]) => counts[v] > 0 || cur.has(v));
         if (!items.length) return "";
-        return `<fieldset class="facet"><legend>${esc(fc.label)}</legend>${items.map(([v, l]) => `
-          <label class="${cur.has(v) ? "on" : ""}"><input type="checkbox" data-key="${fc.key}" value="${esc(v)}" ${cur.has(v) ? "checked" : ""}/>
-          ${fc.color ? `<span class="sw" style="background:${fc.color(v)}"></span>` : ""}<span class="fl">${esc(l)}</span><b>${fmt(counts[v])}</b></label>`).join("")}
+        return `<fieldset class="facet"><legend>${esc(fc.label)}</legend>${items.map(([v, l, sub]) => `
+          <label class="${cur.has(v) ? "on" : ""}${sub ? " sub" : ""}"><input type="checkbox" data-key="${fc.key}" value="${esc(v)}" ${cur.has(v) ? "checked" : ""}/>
+          ${fc.color?.(v) ? `<span class="sw" style="background:${fc.color(v)}"></span>` : ""}<span class="fl">${esc(l)}</span><b>${fmt(counts[v])}</b></label>`).join("")}
           ${cur.size ? `<button type="button" class="link" data-clear="${fc.key}">Quitar</button>` : ""}${fc.help ? fc.help() : ""}</fieldset>`;
       }).join("")}
       <p class="small muted">Dentro de un grupo, las opciones marcadas se suman («o»); entre grupos distintos, se combinan («y»).</p>`;
@@ -180,11 +178,10 @@ function chipLabel(k, v) {
   const M = DB.meta;
   const map = {
     q: `«${esc(v)}»`, family: esc(v), genus: `<i>${esc(v)}</i>`, clade: esc(M.clados[v]), habit: esc(M.habitos[v]),
-    bio: esc(M.bio_statuses[v]), lr: `Libro Rojo: ${esc(consLabel(v))}`, iu: `UICN: ${esc(consLabel(v))}`, src: esc(M.fuentes[v]),
+    bio: esc(estatusLabel(v)), lr: `Libro Rojo: ${esc(consLabel(v))}`, iu: `UICN: ${esc(consLabel(v))}`, src: esc(M.fuentes[v]),
     threat: { lr: "Amenazada (Libro Rojo)", iu: "Amenazada (UICN)", any: "Amenazada" }[v],
     ubic: v === "no" ? "Sin ubicación precisa" : "Con ubicación",
     resp: RESPALDO_NIVELES[v] ? esc(RESPALDO_NIVELES[v].label) : esc(v),
-    inv: esc(INVASORAS[v]?.label || v),
   };
   return map[k] || esc(v);
 }

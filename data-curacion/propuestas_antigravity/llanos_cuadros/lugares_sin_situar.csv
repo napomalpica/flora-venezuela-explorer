@@ -1,0 +1,31 @@
+id_obra,lugar,nombre,estados,alt_min,alt_max,pagina,nota
+bosques_llanos_aymard_2007,tucupido,Selva del río Tucupido,PO,,,14,
+bosques_llanos_aymard_2007,norte_guanare,Norte de Guanare,PO,,,15,
+bosques_llanos_aymard_2007,la_yuca,Cuenca media-alta del río La Yuca,BA,,,15,
+bosques_llanos_aymard_2007,santa_barbara,Al ESE de Santa Bárbara de Barinas,BA,,,16,
+bosques_llanos_aymard_2007,las_caldas,"Quebrada Las Caldas, al norte de Guanare",PO,,,16-17,"Observación de L. Alvarado (1911), con los nombres actualizados por los autores."
+bosques_llanos_aymard_2007,rio_guanare,Planicie del río Guanare,BA PO,,,17,El río es límite entre Portuguesa y Barinas en parte de su curso y la obra no dice el estado.
+bosques_llanos_aymard_2007,rio_portuguesa,Cuenca media del río Portuguesa,PO,,,17,
+bosques_llanos_aymard_2007,maporales,Maporales del sur de Portuguesa,PO,,,17,
+bosques_llanos_aymard_2007,dolores_arismendi,"Dolores, Libertad y Arismendi",BA,,,17,
+bosques_llanos_aymard_2007,saman_apure,Alrededores de Samán de Apure,AP,,,17,
+bosques_llanos_aymard_2007,rio_caicara,Río Caicara y caños Mavoncito y Caucagua,AP,,,17,
+bosques_llanos_aymard_2007,cunaviche,Río Cunaviche,AP,,,18,
+bosques_llanos_aymard_2007,capanaparo_cinaruco,Entre los ríos Capanaparo y Cinaruco-Riecito,AP,,,18,
+bosques_llanos_aymard_2007,apure_meridional,Planicies eólicas del Apure meridional,AP,,,21,
+bosques_llanos_aymard_2007,palmar_camaguan,De El Sombrero a los esteros de Camaguán,GU,,,19,
+bosques_llanos_aymard_2007,guarico_orituco,Entre los ríos Guárico y Orituco,GU,,,19,
+bosques_llanos_aymard_2007,el_sombrero,Sur de El Sombrero,GU,,,19,
+bosques_llanos_aymard_2007,morichal_calabozo,Alrededores de Calabozo y vía a Cazorla,GU,,,19,
+bosques_llanos_aymard_2007,el_baul,"Río Pao, al norte de El Baúl",CO,,,19,
+bosques_llanos_aymard_2007,caramacatales,"Margen izquierda del Orinoco, sur de Guárico",GU,,,20,
+bosques_llanos_aymard_2007,mesas_orientales,Vegas y terrazas de los Llanos Orientales,AN MO,,,21,
+bosques_llanos_aymard_2007,secos_orientales,Bosques secos de los Llanos Orientales,AN MO,,,22,
+bosques_llanos_aymard_2007,noroeste_monagas,Noroeste de Monagas,MO,,,22,
+bosques_llanos_aymard_2007,norte_maturin,Norte-noroeste de Maturín,MO,,,22,
+bosques_llanos_aymard_2007,jusepin,Norte de Jusepín,MO,,,22,
+bosques_llanos_aymard_2007,guanipa,"Antiguo lecho del río Guanipa, sur-sureste de Maturín",MO,,,22,
+bosques_llanos_aymard_2007,orinoco_mesa,Contacto de la Mesa con el valle del Orinoco,AN MO,,,22,
+morichales_llanos_fernandez_2007,oritupano,Morichales del río Oritupano,MO,,,49,Datos no publicados de Fernández.
+morichales_llanos_fernandez_2007,tigre,Morichales del río Tigre,AN,,,49,Datos no publicados de Fernández.
+morichales_llanos_fernandez_2007,morichal_cojedes,Morichales antrópicos de Cojedes,CO,,,51,Datos de Delascio (1999). El moriche y el mango son plantados y no se toman.

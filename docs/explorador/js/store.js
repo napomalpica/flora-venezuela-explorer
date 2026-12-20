@@ -246,12 +246,13 @@ export async function getRespaldo() {
     }
     const def = R.meta?.nivel_por_defecto ?? 1;
     for (const sp of DB.species) sp.resp = R.species[String(sp.id)]?.n ?? def;
+    DB.respConteos = R.meta?.conteos || null;
     R._aplicado = true;
   }
   return R;
 }
 // Plantas citadas como invasoras (scripts/invasoras.py → invasoras.json): al cargarlo, cada especie citada
-// recibe su clase en sp.inv (config.js → INVASORAS; filtro «inv»). Sin el archivo, el filtro no se aplica.
+// recibe su clase en sp.inv (config.js → INVASORAS), subcategoría del filtro «bio». Sin el archivo no se ofrecen.
 export async function getInvasoras() {
   const I = await loadJSON("invasoras").catch(() => null);
   if (I && !DB.invLoaded) {
@@ -316,7 +317,7 @@ export async function getEcoFlora() {
 
 // -- Filtros taxonómicos globales --------------------------------------------
 export const FILTER_DEFAULTS = () => ({
-  q: "", family: "", genus: "", clade: "", habit: "", bio: "", lr: "", iu: "", src: "", threat: "", ubic: "", resp: "", inv: "",
+  q: "", family: "", genus: "", clade: "", habit: "", bio: "", lr: "", iu: "", src: "", threat: "", ubic: "", resp: "",
 });
 
 // Los filtros admiten VARIOS valores separados por comas (selección múltiple):
@@ -324,9 +325,38 @@ export const FILTER_DEFAULTS = () => ({
 export const multi = (v) => (v === "" || v == null ? null : new Set(String(v).split(",").filter((x) => x !== "")));
 export const toggleValue = (cur, val) => {
   const s = multi(cur) || new Set();
-  if (s.has(val)) s.delete(val); else s.add(val);
+  if (s.has(val)) s.delete(val);
+  else {
+    // Subcategorías («2.natural»): marcar una quita su categoría («2»), y al revés; si no, la suma las taparía
+    for (const x of [...s]) if (x.startsWith(`${val}.`) || val.startsWith(`${x}.`)) s.delete(x);
+    s.add(val);
+  }
   return [...s].join(",");
 };
+
+/** Niveles de respaldo con alguna especie, [n, definición]: un nivel vacío no se muestra en la web. */
+export const nivelesRespaldo = () => Object.entries(RESPALDO_NIVELES).filter(([n]) => !DB.respConteos || DB.respConteos[n] > 0);
+
+/** Estatus biogeográfico y sus subcategorías de invasoras: [valor del filtro, nombre, es subcategoría]. */
+export const estatusOpciones = () => DB.meta.bio_statuses.flatMap((l, i) => [
+  [String(i), l, false],
+  ...(DB.invLoaded ? Object.entries(INVASORAS).filter(([, d]) => d.bio === i).map(([k, d]) => [`${i}.${k}`, d.label, true]) : []),
+]);
+export const estatusLabel = (v) => {
+  const [b, c] = String(v).split(".");
+  return INVASORAS[c]?.label || DB.meta.bio_statuses[b] || v;
+};
+
+/** Filtros de la dirección. Descarta estatus y niveles que no existen y traduce el filtro «inv» de enlaces antiguos. */
+export function leerFiltros(q) {
+  const f = FILTER_DEFAULTS();
+  for (const k of Object.keys(f)) if (q[k] != null) f[k] = q[k];
+  const validos = (v, ok) => String(v).split(",").filter(ok).join(",");
+  f.bio = validos(f.bio, (v) => { const [b, c] = v.split("."); return DB.meta.bio_statuses[b] && (c == null || INVASORAS[c]?.bio === Number(b)); });
+  f.resp = validos(f.resp, (v) => RESPALDO_NIVELES[v]);
+  for (const c of multi(q.inv) || []) if (INVASORAS[c]) { const v = `${INVASORAS[c].bio}.${c}`; if (!multi(f.bio)?.has(v)) f.bio = toggleValue(f.bio, v); }
+  return f;
+}
 
 /** ¿La especie cumple un valor concreto de un filtro? (para contar opciones) */
 export function matchOne(key, v, sp) {
@@ -335,14 +365,13 @@ export function matchOne(key, v, sp) {
     case "genus": return sp.genus === v;
     case "clade": return String(sp.cladeIdx) === v;
     case "habit": return String(sp.habitIdx) === v;
-    case "bio": return String(sp.bio) === v;
+    case "bio": { const [b, c] = v.split("."); return String(sp.bio) === b && (c == null || sp.inv === c); }
     case "lr": return sp.lr === v;
     case "iu": return sp.iu === v;
     case "src": return sp.src.includes(Number(v));
     case "threat": return v === "lr" ? sp.lrThreat : v === "iu" ? sp.iuThreat : sp.lrThreat || sp.iuThreat;
     case "ubic": return DB.locatedIds ? (v === "si") === DB.locatedIds.has(sp.id) : true;
     case "resp": return sp.resp == null ? true : String(sp.resp) === v;
-    case "inv": return sp.inv == null ? true : sp.inv === v;
     default: return false;
   }
 }
@@ -351,13 +380,13 @@ export function applyFilters(f, list = DB.species) {
   const q = norm(f.q);
   const synHit = q ? new Set(DB.synonyms.filter((s) => (s._q ?? norm(s.name)).includes(q)).map((s) => s.accId)) : null;
   const fam = multi(f.family), gen = multi(f.genus), cla = multi(f.clade), hab = multi(f.habit), bio = multi(f.bio);
-  const lr = multi(f.lr), iu = multi(f.iu), src = multi(f.src), thr = multi(f.threat), ubic = multi(f.ubic), resp = multi(f.resp), inv = multi(f.inv);
+  const lr = multi(f.lr), iu = multi(f.iu), src = multi(f.src), thr = multi(f.threat), ubic = multi(f.ubic), resp = multi(f.resp);
   return list.filter((sp) => {
     if (fam && !fam.has(sp.family)) return false;
     if (gen && !gen.has(sp.genus)) return false;
     if (cla && !cla.has(String(sp.cladeIdx))) return false;
     if (hab && !hab.has(String(sp.habitIdx))) return false;
-    if (bio && !bio.has(String(sp.bio))) return false;
+    if (bio && ![...bio].some((v) => matchOne("bio", v, sp))) return false;
     if (lr && !lr.has(sp.lr)) return false;
     if (iu && !iu.has(sp.iu)) return false;
     if (src && !sp.src.some((i) => src.has(String(i)))) return false;
@@ -367,7 +396,6 @@ export function applyFilters(f, list = DB.species) {
       if (!((ubic.has("si") && loc) || (ubic.has("no") && !loc))) return false;
     }
     if (resp && sp.resp != null && !resp.has(String(sp.resp))) return false;
-    if (inv && sp.inv != null && !inv.has(sp.inv)) return false;
     if (q) {
       const n = sp._q || { name: norm(sp.name), family: norm(sp.family), vern: sp.vern ? norm(sp.vern) : "" };
       const hit = n.name.includes(q) || n.family.includes(q) || (n.vern && n.vern.includes(q)) || synHit.has(sp.id);

@@ -3,10 +3,10 @@
 //   carril de grupos | menú de capas/filtros | mapa | leyenda | panel de análisis
 // =============================================================================
 import { LAYERS, LAYER_GROUPS, ESFUERZO_VISTAS, BASEMAPS, DEFAULT_BASEMAP, STATES, CONS, CONS_ORDER, BIO_COLORS, EVIDENCE, EVIDENCE_BY_KEY, PAGE_SIZE, WORK_KEYS, DEFAULT_EV_KEYS, CHOR_DEFAULT_KEYS, COUNTED_KEYS, cuentaComoPresencia, REGIONES_PAISAJE, RESPALDO_NIVELES, INVASORAS, iucnDownloadDate, consLabel, consInk, csvCons, refName, refCite, refParen, refIn, citaEnTexto, REFS } from "../config.js";
-import { DB, loadJSON, getEvidence, getGpsPoints, getCultivadas, getEcoFlora, getObras, getRespaldo, getInvasoras, applyFilters, facetPools, FILTER_DEFAULTS, filtersActive, norm, multi, toggleValue, matchOne, taxonHref } from "../store.js";
+import { DB, loadJSON, getEvidence, getGpsPoints, getCultivadas, getEcoFlora, getObras, getRespaldo, getInvasoras, nivelesRespaldo, estatusOpciones, estatusLabel, leerFiltros, applyFilters, facetPools, FILTER_DEFAULTS, filtersActive, norm, multi, toggleValue, matchOne, taxonHref } from "../store.js";
 import { resolveArea, countEvidence, evidenceDef, matchEvidence, orderedKeys, presenceClass } from "../evidence.js";
 import { setQuery } from "../nav.js";
-import { $, $$, esc, fmt, pct, h, sciName, sciAuth, consBadge, evBadge, barList, stackBar, widget, pager, downloadCSV, slug, toast, ICONS, loadVendor, mqPhone, mapTouchOptions, MAP_LOCALE, respaldoAyuda, invasorasAyuda } from "../ui.js";
+import { $, $$, esc, fmt, pct, h, sciName, sciAuth, consBadge, evBadge, barList, stackBar, widget, pager, downloadCSV, slug, toast, ICONS, loadVendor, mqPhone, mapTouchOptions, MAP_LOCALE, respaldoAyuda, estatusAyuda } from "../ui.js";
 import { createAnalyzer } from "./mapa_analisis.js";
 import { perfilTerritorio } from "../analisis.js";
 import { perfilHTML } from "../perfil.js";
@@ -70,14 +70,17 @@ export async function render(root, { query }) {
   <div class="map-app">
     <nav class="map-rail" aria-label="Menú del mapa">
       ${LAYER_GROUPS.map((g) => `<button type="button" data-menu="${g.id}" title="${esc(g.label)}">${ICONS[g.icon]}<span>${esc(g.label)}</span></button>`).join("")}
-      <button type="button" data-menu="filtros" class="rail-filter" title="Filtros taxonómicos">${ICONS.filter}<span>Filtros</span><em id="rail-filter-n" hidden></em></button>
+      <button type="button" data-menu="filtros" class="rail-filter" title="Elegir qué plantas cuentan en el mapa y en el panel">${ICONS.filter}<span>Filtrar plantas</span><em id="rail-filter-n" hidden></em></button>
     </nav>
     <aside class="map-menu" id="map-menu" hidden></aside>
     <div class="map-wrap">
       <div id="map" aria-label="Mapa de Venezuela"></div>
       <div class="map-loading" id="map-loading"><div class="spinner"></div><span>Cargando capas…</span></div>
       <div class="legend" id="legend"></div>
-      <div class="map-hint" id="map-hint">Haz clic en un estado o en un polígono de una capa activa para analizar el área</div>
+      <div class="map-top">
+        <div class="map-hint" id="map-hint">Haz clic en un estado o en un polígono de una capa activa para analizar el área</div>
+        <div class="map-filter" id="map-filter" role="status" hidden></div>
+      </div>
       <div class="rel-readout" id="rel-readout" hidden></div>
       <div class="basemap-box" id="basemap-box">
         <button type="button" class="basemap-btn" id="basemap-btn" aria-expanded="false" aria-controls="basemap-list">${ICONS.basemap}<span>Mapa base: <b id="basemap-cur">${esc(BASEMAPS[S.basemap].label)}</b></span></button>
@@ -165,8 +168,7 @@ export function destroy() {
 // ---------------------------------------------------------------------------
 // URL <-> estado
 function readQuery(q) {
-  S.filters = FILTER_DEFAULTS();
-  for (const k of Object.keys(S.filters)) if (q[k] != null) S.filters[k] = q[k];
+  S.filters = leerFiltros(q);
   S.active = new Set((q.capas || LAYERS.filter((l) => l.defaultOn).map((l) => l.id).join(",")).split(",").filter((id) => LAYERS.some((l) => l.id === id)));
   S.basemap = BASEMAPS[q.base] ? q.base : DEFAULT_BASEMAP;
   S.metric = q.metrica || "total";
@@ -853,13 +855,12 @@ function filterSentence() {
   if (f.genus) bits.push(`del género ${list("genus", (v) => `<i>${esc(v)}</i>`)}`);
   if (f.clade) bits.push(`del grupo ${list("clade", (v) => esc(M.clados[v]))}`);
   if (f.habit) bits.push(`con forma de vida ${list("habit", (v) => `«${esc(M.habitos[v])}»`)}`);
-  if (f.bio) bits.push(`con estatus ${list("bio", (v) => `«${esc(M.bio_statuses[v])}»`)}`);
+  if (f.bio) bits.push(`con estatus ${list("bio", (v) => `«${esc(estatusLabel(v))}»`)}`);
   if (f.lr) bits.push(`en ${list("lr", esc)} del Libro Rojo`);
   if (f.iu) bits.push(`en ${list("iu", esc)} de la UICN`);
   if (f.threat) bits.push(`amenazadas (${list("threat", (v) => ({ lr: "Libro Rojo", iu: "UICN", any: "cualquiera" }[v]))})`);
   if (f.src) bits.push(`registradas en ${list("src", (v) => esc(M.fuentes[v]))}`);
   if (f.ubic) bits.push(list("ubic", (v) => (v === "no" ? "sin ubicación precisa" : "con ubicación estatal o GPS")));
-  if (f.inv) bits.push(`en el grupo ${list("inv", (v) => `«${esc(INVASORAS[v]?.label || v)}»`)}`);
   if (f.resp) bits.push(`con respaldo ${list("resp", (v) => `«${esc(RESPALDO_NIVELES[v]?.label || v)}»`)}`);
   if (f.q) bits.push(`que coinciden con «${esc(f.q)}»`);
   return bits.length ? ` ${bits.join(", ")}` : "";
@@ -1269,7 +1270,8 @@ function bindEcoSelector(menu) {
 function filterGroups() {
   const M = DB.meta;
   return [
-    { key: "bio", label: "Estatus biogeográfico", items: M.bio_statuses.map((l, i) => [String(i), l, BIO_COLORS[i]]) },
+    { key: "bio", label: "Estatus biogeográfico", items: estatusOpciones().map(([v, l, sub]) => [v, l, BIO_COLORS[v], sub]), help: () => estatusAyuda(estatusOpciones()) },
+    { key: "resp", label: "Respaldo de la presencia", items: nivelesRespaldo().map(([n, d]) => [n, `${n}. ${d.label}`]), help: () => respaldoAyuda(nivelesRespaldo()) },
     { key: "clade", label: "Grupo", items: M.clados.map((l, i) => [String(i), l]) },
     { key: "habit", label: "Forma de vida", items: M.habitos.map((l, i) => [String(i), l]) },
     { key: "threat", label: "Amenaza", items: [["lr", `Amenazada · ${refName("libroRojo")}`], ["iu", "Amenazada · UICN"]] },
@@ -1277,8 +1279,6 @@ function filterGroups() {
     { key: "iu", label: "Lista Roja de la UICN", items: CONS_ORDER.map((c) => [c, consLabel(c), CONS[c].color]) },
     { key: "src", label: "Fuente nacional", items: M.fuentes.map((l, i) => [String(i), l, evidenceDef(`src${i}`).color]) },
     { key: "ubic", label: "Ubicación en Venezuela", items: [["si", "Con estado o coordenadas"], ["no", "Sin ubicación precisa"]] },
-    { key: "resp", label: "Respaldo de la presencia", items: Object.entries(RESPALDO_NIVELES).map(([n, d]) => [n, `${n}. ${d.label}`]), help: respaldoAyuda },
-    { key: "inv", label: "Invasoras y naturalizadas", items: Object.entries(INVASORAS).map(([k, d]) => [k, d.label]), help: invasorasAyuda },
   ];
 }
 
@@ -1298,7 +1298,8 @@ function filtersMenu() {
   const P = facetPools(f, ["family", ...groups.map((g) => g.key)]);   // un solo pase para todos los conteos
   for (const sp of P.pool("family")) famCounts.set(sp.family, (famCounts.get(sp.family) || 0) + 1);
   const famList = [...new Set([...famCounts.keys(), ...famSel])].sort((a, b) => (famSel.has(b) - famSel.has(a)) || a.localeCompare(b));
-  return `<header><h3>Filtros taxonómicos</h3><button type="button" class="icon-btn" data-close aria-label="Cerrar el menú">${ICONS.close}</button></header>
+  return `<header><h3>Filtrar plantas</h3><button type="button" class="icon-btn" data-close aria-label="Cerrar el menú">${ICONS.close}</button></header>
+    <p class="small muted" id="filter-scope">${esc(alcanceFiltro())}</p>
     <p class="filter-count"><b>${fmt(n)}</b> de ${fmt(DB.species.length)} especies</p>
     <div class="filters" id="filters">
       <label>Texto<input name="q" type="search" value="${esc(f.q)}" placeholder="Nombre, sinónimo, nombre común"/></label>
@@ -1311,7 +1312,7 @@ function filtersMenu() {
         const counts = groupCounts(g.key, g.items, P.pool(g.key));
         const items = g.items.filter(([v]) => counts[v] > 0 || cur.has(v));
         return `<details class="fgroup" ${cur.size ? "open" : ""}><summary>${esc(g.label)}${cur.size ? ` <em>${fmt(cur.size)}</em>` : ""}</summary>
-          ${items.map(([v, l, c]) => `<label class="${cur.has(v) ? "on" : ""}"><input type="checkbox" data-key="${g.key}" value="${esc(v)}" ${cur.has(v) ? "checked" : ""}/>${c ? `<span class="sw" style="background:${c}"></span>` : ""}<span class="fl">${esc(l)}</span><b>${fmt(counts[v])}</b></label>`).join("")}
+          ${items.map(([v, l, c, sub]) => `<label class="${cur.has(v) ? "on" : ""}${sub ? " sub" : ""}"><input type="checkbox" data-key="${g.key}" value="${esc(v)}" ${cur.has(v) ? "checked" : ""}/>${c ? `<span class="sw" style="background:${c}"></span>` : ""}<span class="fl">${esc(l)}</span><b>${fmt(counts[v])}</b></label>`).join("")}
           ${g.help ? g.help() : ""}
         </details>`;
       }).join("")}
@@ -1354,7 +1355,35 @@ function onFiltersChanged(keepMenu = false) {
   }
 }
 
+// Capas cuyo dibujo cambia al filtrar plantas: la riqueza por estado y los puntos de ejemplares
+const capaDePlantas = () => S.active.has("estados") || Object.keys(POINT_LAYERS).some((id) => S.active.has(id));
+// El esfuerzo de muestreo cuenta todas las plantas: solo, el filtro no tiene nada que cambiar en el mapa
+const soloEsfuerzo = () => S.active.has("esfuerzo") && !capaDePlantas() && ["pais", "esfuerzo"].includes(S.area.type);
+
+function alcanceFiltro() {
+  if (soloEsfuerzo()) return "La capa «Esfuerzo de muestreo» cuenta todas las plantas y no usa este filtro.";
+  return capaDePlantas() ? "Cambia el mapa y las plantas del panel."
+    : "Cambia las plantas del panel, no el dibujo del mapa. Para verlo en el mapa, activa en «Biodiversidad» la riqueza por estado o los ejemplares.";
+}
+
+// Botón del filtro y aviso sobre el mapa con el filtro puesto
+function renderFiltroActivo() {
+  const btn = $(".map-rail .rail-filter"), box = $("#map-filter");
+  if (!btn || !box) return;
+  btn.hidden = soloEsfuerzo();
+  if (btn.hidden && S.menu === "filtros") { S.menu = null; renderMenu(); }
+  const scope = $("#filter-scope");
+  if (scope) scope.textContent = alcanceFiltro();
+  box.hidden = !filtersActive(S.filters);
+  if (box.hidden) { box.innerHTML = ""; return; }
+  const n = S.filtered.length;
+  box.innerHTML = `<div><b>${fmt(n)}</b> ${n === 1 ? "especie" : "especies"}${filterSentence()}${capaDePlantas() ? "" : `<small>${esc(alcanceFiltro())}</small>`}</div>
+    <button type="button" id="map-filter-off">Quitar filtro</button>`;
+  $("#map-filter-off", box).addEventListener("click", () => { S.filters = FILTER_DEFAULTS(); onFiltersChanged(); });
+}
+
 function renderLegend() {
+  renderFiltroActivo();
   const lg = $("#legend");
   if (!lg) return;
   const cards = [];

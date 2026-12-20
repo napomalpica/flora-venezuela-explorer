@@ -1,5 +1,5 @@
 // Utilidades de interfaz (sin dependencias).
-import { CONS, RESPALDO_NIVELES, INVASORAS } from "./config.js";
+import { CONS, RESPALDO_NIVELES, INVASORAS, BIO_ESTATUS } from "./config.js";
 
 const NF = new Intl.NumberFormat("es-VE");
 export const fmt = (n) => (n == null || Number.isNaN(n) ? "—" : NF.format(n));
@@ -117,16 +117,16 @@ export function consBadge(code, scheme) {
 
 // Respaldo de la presencia en Venezuela (config.js → RESPALDO_NIVELES): explicación desplegable de los
 // niveles para los selectores del catálogo y del mapa, y distintivo de los niveles con aviso.
-export function respaldoAyuda() {
-  return `<details class="facet-help"><summary>¿Qué significa cada nivel?</summary><dl>${Object.entries(RESPALDO_NIVELES)
+export function respaldoAyuda(niveles) {
+  return `<details class="facet-help"><summary>¿Qué significa cada nivel?</summary><dl>${niveles
     .map(([n, d]) => `<dt>${n}. ${esc(d.label)}</dt><dd>${esc(d.explica)}</dd>`).join("")}</dl>
     <p>Todas las especies cuentan en los totales del portal; el nivel resume sus fuentes, que la ficha muestra por separado.</p></details>`;
 }
-// Plantas invasoras (config.js → INVASORAS): explicación del filtro del catálogo y del mapa
-export function invasorasAyuda() {
-  return `<details class="facet-help"><summary>¿Qué significa cada grupo?</summary><dl>${Object.values(INVASORAS)
-    .map((d) => `<dt>${esc(d.label)}</dt><dd>${esc(d.explica)}</dd>`).join("")}</dl>
-    <p>Una planta invasora es siempre una planta introducida; que sea introducida no basta para llamarla invasora. La ficha cita la obra y la página.</p></details>`;
+// Estatus biogeográfico (config.js → BIO_ESTATUS) y sus subcategorías (INVASORAS): opciones de store.js → estatusOpciones
+export function estatusAyuda(opciones) {
+  return `<details class="facet-help"><summary>¿Qué significa cada estatus?</summary><dl>${opciones
+    .map(([v, l, sub]) => `<dt${sub ? ' class="sub"' : ""}>${esc(l)}</dt><dd${sub ? ' class="sub"' : ""}>${esc(sub ? INVASORAS[v.split(".")[1]].explica : BIO_ESTATUS[v].explica)}</dd>`).join("")}</dl>
+    <p>El estatus dice de dónde viene la planta. Si su presencia en Venezuela está bien documentada o en duda lo dice el «Respaldo de la presencia».</p></details>`;
 }
 export function respaldoPill(n, larga = false) {
   const d = RESPALDO_NIVELES[n];

@@ -154,7 +154,6 @@ button { font-family: inherit; }
 .bio-pill.bio-0 { background: #fbe9e4; color: #9a3a26; }
 .bio-pill.bio-1 { background: #eef5dc; color: #3e5f12; }
 .bio-pill.bio-2, .bio-pill.bio-3 { background: #fdf3dc; color: #7a5a0c; }
-.bio-pill.bio-4 { background: #efeaf6; color: #54407a; }
 
 /* ---------- Mapa (GFW) ---------- */
 body[data-route="mapa"] { overflow: hidden; }
@@ -165,6 +164,7 @@ body[data-route="mapa"] { overflow: hidden; }
 .map-rail button:hover { color: #fff; background: rgba(255,255,255,.05); }
 .map-rail button.on { color: #fff; background: #3a3a3a; border-left-color: var(--green); }
 .map-rail .rail-filter { margin-top: auto; border-top: 1px solid #3d3d3d; }
+.map-rail .rail-filter[hidden] { display: none; }
 .map-rail em { position: absolute; top: 6px; right: 14px; background: var(--green); color: #1d2a14; font-style: normal; font-size: 10px; font-weight: 700; border-radius: 8px; padding: 0 5px; }
 .map-menu { position: absolute; left: 76px; top: 0; bottom: 0; width: 320px; background: #fff; border-right: 1px solid var(--line); overflow-y: auto; z-index: 7; box-shadow: 6px 0 18px rgba(0,0,0,.12); }
 .map-menu[hidden] { display: none; }
@@ -196,8 +196,13 @@ body[data-route="mapa"] { overflow: hidden; }
 #map { position: absolute; inset: 0; }
 .map-loading { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: rgba(247,247,244,.75); z-index: 3; color: var(--ink-2); }
 .map-loading[hidden] { display: none; }
-.map-hint { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); background: rgba(43,43,43,.86); color: #fff; font-size: 12.5px; padding: 6px 12px; border-radius: 14px; z-index: 2; pointer-events: none; width: max-content; max-width: calc(100% - 100px); text-align: center; }
-.map-hint[hidden] { display: none; }
+.map-top { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 2; pointer-events: none; width: max-content; max-width: calc(100% - 100px); display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.map-hint { background: rgba(43,43,43,.86); color: #fff; font-size: 12.5px; padding: 6px 12px; border-radius: 14px; text-align: center; }
+.map-hint[hidden], .map-filter[hidden] { display: none; }
+.map-filter { display: flex; align-items: center; gap: 12px; max-width: 560px; background: #fff; color: var(--ink); font-size: 13px; line-height: 1.35; padding: 7px 8px 7px 14px; border-radius: var(--radius); box-shadow: var(--shadow); border-left: 4px solid var(--green); pointer-events: auto; }
+.map-filter small { display: block; color: var(--ink-2); font-size: 12px; margin-top: 2px; }
+.map-filter button { flex: 0 0 auto; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: var(--radius); padding: 6px 10px; font-size: 12.5px; cursor: pointer; }
+.map-filter button:hover { background: #f3f3ee; }
 .basemap-switch { position: absolute; bottom: 30px; right: 10px; display: flex; background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; z-index: 2; }
 .basemap-switch button { border: 0; background: #fff; padding: 6px 10px; font-size: 11.5px; cursor: pointer; color: var(--ink-2); border-right: 1px solid var(--line); }
 .basemap-switch button:last-child { border-right: 0; }
@@ -453,7 +458,7 @@ body[data-route="mapa"] { overflow: hidden; }
 .tag-regt { background: #fdf0e6; color: #a0522d; }
 .tag-rev { background: #f3ecf6; color: #5f3a74; }
 @media print {
-  .topbar, .map-rail, .map-menu, .legend, .basemap-switch, .tabs, .head-actions, .map-hint { display: none !important; }
+  .topbar, .map-rail, .map-menu, .legend, .basemap-switch, .tabs, .head-actions, .map-top { display: none !important; }
   body[data-route="mapa"] { overflow: visible; }
   .map-app { display: block; height: auto; }
   .map-wrap { height: 380px; }
@@ -487,6 +492,9 @@ body[data-route="mapa"] { overflow: hidden; }
 .fgroup summary em { font-style: normal; background: var(--green); color: #1d2a14; border-radius: 8px; padding: 0 6px; font-size: 10.5px; margin-left: 4px; }
 .fgroup > label { display: flex !important; flex-direction: row !important; align-items: center; gap: 6px; font-size: 12.5px !important; text-transform: none !important; letter-spacing: 0 !important; color: var(--ink) !important; padding: 3px 4px; border-radius: 3px; cursor: pointer; }
 .fgroup > label.on { background: #eaf2d6; }
+/* Subcategoría de un estatus (p. ej. invasoras, dentro de «Introducida / Naturalizada») */
+.facet label.sub, .fgroup > label.sub { margin-left: 22px; border-left: 2px solid var(--line); padding-left: 8px; border-radius: 0 3px 3px 0; }
+.facet-help .sub { margin-left: 14px; }
 .fgroup > label .fl { flex: 1; }
 .fgroup > label b { font-weight: 400; font-size: 11.5px; color: var(--muted); }
 .fgroup input[type=checkbox], .facet input[type=checkbox] { accent-color: var(--green-d); margin: 0; }
@@ -908,7 +916,10 @@ abbr.hib { text-decoration: underline dotted; text-underline-offset: 2px; cursor
   .basemap-box { right: 8px; bottom: 30px; }
   .basemap-btn { min-width: 44px; min-height: 44px; justify-content: center; }
   .basemap-btn > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .map-hint { top: 8px; left: 8px; transform: none; font-size: 12px; max-width: calc(100% - 66px); text-align: left; }
+  .map-top { top: 8px; left: 8px; transform: none; max-width: calc(100% - 66px); align-items: flex-start; }
+  .map-hint { font-size: 12px; text-align: left; }
+  .map-filter { font-size: 12.5px; gap: 8px; }
+  .map-filter button { min-height: 40px; }
   .panel-head { padding: 14px 16px 10px; }
   .panel-head h2 { font-size: 22px; }
   .panel-body { padding: 10px; }

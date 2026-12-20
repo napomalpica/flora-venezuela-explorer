@@ -627,7 +627,7 @@ export const LAYER_GROUPS = [
 // Nivel de conocimiento botánico de cada cuadro (campo «k» de esfuerzo.geojson, 0 a 3). Los umbrales están en
 // scripts/esfuerzo_muestreo.py → UMBRALES y llegan en meta.umbrales: aquí solo los nombres y colores.
 export const NIVELES_CONOCIMIENTO = [
-  { label: "Casi sin explorar", color: "#fdf1b8", frase: "Casi no hay colectas ni estudios publicados de este lugar." },
+  { label: "Casi sin explorar", color: "#fdf1b8", frase: "El explorador casi no tiene colectas ni estudios de este lugar; puede haber estudios publicados que aún no incluye." },
   { label: "Poco explorado", color: "#c2dc80", frase: "Hay algunas colectas o estudios de este lugar." },
   { label: "Conocido a medias", color: "#5fa346", frase: "Hay una base de colectas o de estudios, y aún quedan especies por registrar." },
   { label: "Mejor conocido", color: "#17501c", frase: "Tiene muchas colectas y la mayoría de las especies esperadas ya están registradas." },
@@ -764,9 +764,16 @@ export const consInk = (code) => CONS[code]?.ink || "#222";
 export const THREAT_LR = ["EX", "ER", "CR", "EN", "VU"];
 export const THREAT_IUCN = ["EX", "EW", "CR", "EN", "VU"];
 
-// Un color por estatus de flora.json → meta.bio_statuses (el 4, «Por confirmar», lo asigna
-// scripts/auditar_respaldo_especies.py)
-export const BIO_COLORS = ["#c8553d", "#6c9a1f", "#d9a21b", "#8a8a8a", "#8e7bb5"];
+// Estatus biogeográfico: de dónde viene la planta. Mismo orden que flora.json → meta.bio_statuses (nombres).
+// Las plantas invasoras y naturalizadas son subcategorías del estatus (INVASORAS[c].bio), no otra clasificación;
+// que la presencia esté más o menos documentada es otra pregunta: RESPALDO_NIVELES (decisión del autor, 2026-12-20).
+export const BIO_ESTATUS = [
+  { color: "#c8553d", explica: "Solo crece de forma natural en Venezuela, según la WCVP." },
+  { color: "#6c9a1f", explica: "Crece de forma natural en Venezuela y también en otros países. Incluye las especies que POWO no registra en Venezuela y que ninguna fuente da como introducidas ni cultivadas." },
+  { color: "#d9a21b", explica: "Llegó por acción humana y vive sin cultivo. Si una obra o el registro GRIIS dice cómo se comporta, figura en una de sus subcategorías." },
+  { color: "#8a8a8a", explica: "En Venezuela solo se conoce sembrada." },
+];
+export const BIO_COLORS = BIO_ESTATUS.map((e) => e.color);
 
 // Estados: nombres y región (de ESTADOS_META del portal original).
 export const STATES = {
@@ -815,20 +822,9 @@ export const RESPALDO_NIVELES = {
       nota: "Ninguna otra fuente corrobora el ejemplar: conviene revisar su identificación antes de darla por presente.",
     },
   },
-  4: {
-    color: "#c8553d",   // diagrama de «Fuentes y método»
-    label: "Fuera de su área conocida",
-    explica: "Solo la documentan ejemplares de herbario y POWO no la da nativa en el Neotrópico (Sudamérica, Centroamérica, Caribe y México).",
-    aviso: {
-      short: "Fuera de su área",
-      cls: "pill-doubt",
-      alertCls: "respaldo-doubt",
-      nota: "Puede ser una identificación errónea, un error de etiqueta o una introducción que POWO no recoge.",
-    },
-  },
   // Decisión del autor (2026-12-12): se siguen las revisiones taxonómicas. scripts/nombres_cuestionados.py
   // (afirmaciones) y scripts/auditar_respaldo_especies.py (regla cronológica).
-  5: {
+  4: {
     color: "#8e3b2a",   // diagrama de «Fuentes y método»
     label: "Cuestionada por la bibliografía",
     explica: "POWO no la registra en Venezuela y el Nuevo Catálogo excluye el nombre, o una revisión dice que está mal aplicado en el país o excluye la especie. Ninguna obra posterior la documenta en Venezuela.",
@@ -837,6 +833,18 @@ export const RESPALDO_NIVELES = {
       cls: "pill-doubt",
       alertCls: "respaldo-doubt",
       nota: "Los registros del portal pueden ser de otra especie: conviene revisar los ejemplares con la obra que cuestiona el nombre.",
+    },
+  },
+  // Control: hoy ninguna especie está en este nivel y la web no lo muestra (store.js → nivelesRespaldo)
+  5: {
+    color: "#c8553d",   // diagrama de «Fuentes y método»
+    label: "Fuera de su área conocida",
+    explica: "Solo la documentan ejemplares de herbario y POWO no la da nativa en el Neotrópico (Sudamérica, Centroamérica, Caribe y México).",
+    aviso: {
+      short: "Fuera de su área",
+      cls: "pill-doubt",
+      alertCls: "respaldo-doubt",
+      nota: "Puede ser una identificación errónea, un error de etiqueta o una introducción que POWO no recoge.",
     },
   },
 };
@@ -862,22 +870,23 @@ export const CUESTIONADA_POWO = {
   nota: "Cuenta como presente porque el portal sigue a POWO. Si la obra tiene razón, los registros venezolanos pueden ser de otra especie.",
 };
 // Plantas citadas como invasoras (scripts/invasoras.py → data/invasoras.json; decisión del autor, 2026-12-19).
-// Etiqueta aparte del estatus, que sigue a POWO/WCVP. Única declaración de las clases en la web.
+// Subcategorías del estatus `bio` (índice de BIO_ESTATUS), que sigue a POWO/WCVP. Única declaración en la web:
+// en el filtro son los valores «bio.clase» (store.js → estatusOpciones), p. ej. bio=2.natural.
 export const INVASORAS = {
   natural: {
-    titulo: "Planta invasora", label: "Invasora de ambientes naturales", short: "Invasora", cls: "pill-doubt",
+    bio: 2, titulo: "Planta invasora", label: "Invasora de ambientes naturales", short: "Invasora", cls: "pill-doubt",
     explica: "Planta introducida de grado 3 o más en la escala de Grande Allende (2021): se ha extendido por ambientes naturales o seminaturales de Venezuela.",
   },
   alterado: {
-    titulo: "Planta naturalizada", label: "Naturalizada en ambientes alterados", short: "Citada como invasora de ambientes alterados", cls: "pill-warn",
+    bio: 2, titulo: "Planta naturalizada", label: "Naturalizada en ambientes alterados", short: "Citada como invasora de ambientes alterados", cls: "pill-warn",
     explica: "Planta introducida de grado 2 o 2,5 en la escala de Grande Allende (2021): se reproduce sola en bordes de camino, barbechos o plantaciones forestales. Esa obra usa «invasora» en sentido amplio; aquí se reserva para las que invaden ambientes naturales o así las llama otra fuente.",
   },
   otra: {
-    titulo: "Planta invasora", label: "Citada como invasora por otra fuente", short: "Citada como invasora", cls: "pill-warn",
+    bio: 2, titulo: "Planta invasora", label: "Citada como invasora por otra fuente", short: "Citada como invasora", cls: "pill-warn",
     explica: "Otra obra o el registro GRIIS la citan como invasora; Grande Allende (2021) no le da un grado, o le da menos de 3.",
   },
   nativa: {
-    titulo: "Opinión distinta sobre su origen", label: "Nativa según POWO, exótica según otra obra", short: "Nativa; otra obra la cita como exótica o invasora", cls: "pill-warn",
+    bio: 1, titulo: "Opinión distinta sobre su origen", label: "Nativa según POWO, exótica según otra obra", short: "Nativa; otra obra la cita como exótica o invasora", cls: "pill-warn",
     explica: "Una obra la trata como exótica o invasora, pero POWO la da nativa de Venezuela. El estatus sigue a POWO y aquí no se considera invasora.",
   },
 };

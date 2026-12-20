@@ -1,0 +1,85 @@
+cuadro,estados,municipios,lat_min,lat_max,lon_min,lon_max,colectas,nivel
+45,SU MO,Benítez; Mariño; Maturín,10.151,10.605,-62.807,-62.346,3,0
+55,CO YA CA,Nirgua; Ezequiel Zamora; Tinaquillo,9.704,10.159,-68.737,-68.278,127,1
+61,MI GU AN,Pedro Gual; San José de Guaribe; Páez,9.713,10.399,-66.0,-65.544,1085,1
+62,AN MI,Manuel Ezequiel Bruzual; Fernando de Peñalver; Juan Manuel Cajigal,9.712,10.172,-65.544,-65.088,172,1
+63,AN,Simón Bolívar; Fernando de Peñalver; Libertad,9.711,10.312,-65.089,-64.631,191,1
+64,AN SU,Libertad; Simón Bolívar,9.709,10.163,-64.633,-64.176,533,1
+68,MO SU,Maturín,9.698,10.153,-62.811,-62.353,91,1
+77,PO LA,Ospino; Araure; Esteller,9.246,9.701,-69.645,-69.185,960,1
+79,CO,Rómulo Gallegos; Tinaco; Ricaurte,9.252,9.707,-68.733,-68.275,73,1
+80,CO GU,Pao de San Juan Bautista; Ortíz,9.255,9.709,-68.278,-67.82,129,1
+81,GU,Ortíz,9.257,9.711,-67.822,-67.365,55,1
+82,GU AR,Julián Mellado; Juan Germán Roscio; Ortíz,9.258,9.712,-67.367,-66.91,44,0
+83,AR GU,Urdaneta; José Tadeo Monagas,9.26,9.713,-66.911,-66.455,10,0
+84,GU,Chaguaramas; José Tadeo Monagas; Leonardo Infante,9.26,9.713,-66.456,-66.0,26,0
+85,GU AN,José Félix Ribas; Leonardo Infante; San José de Guaribe,9.26,9.713,-66.0,-65.544,0,0
+86,AN GU,Pedro Zaraza; Juan Manuel Cajigal; Sir Arthur Mc Gregor,9.26,9.713,-65.545,-65.089,13,0
+87,AN,Aragua,9.258,9.712,-65.09,-64.633,22,0
+88,AN,Pedro María Freites; Anaco; Libertad,9.257,9.711,-64.635,-64.178,45,0
+91,MO,Maturín,9.249,9.704,-63.27,-62.811,98,1
+108,GU,Francisco de Miranda; Julián Mellado,8.806,9.26,-67.365,-66.909,35,0
+109,GU,Francisco de Miranda; Las Mercedes,8.808,9.26,-66.91,-66.454,5,0
+110,GU,Leonardo Infante; Las Mercedes; Chaguaramas,8.808,9.261,-66.455,-66.0,63,1
+111,GU,El Socorro; José Félix Ribas; Leonardo Infante,8.808,9.261,-66.0,-65.545,30,0
+112,GU AN,Pedro Zaraza; Santa María de Ipire,8.808,9.26,-65.546,-65.09,2,0
+113,AN GU,Sir Arthur Mc Gregor; Aragua; Pedro Zaraza,8.806,9.26,-65.091,-64.635,10,0
+114,AN,Pedro María Freites; Aragua; Francisco de Miranda,8.805,9.258,-64.637,-64.18,169,1
+117,MO,Maturín,8.797,9.252,-63.273,-62.815,67,1
+128,BA,Barinas; Pedraza; Obispos,8.334,8.79,-70.545,-70.086,209,1
+130,BA PO,Sosa; Rojas; Papelón,8.342,8.797,-69.636,-69.178,9,0
+131,PO BA,Guanarito; Papelón,8.345,8.8,-69.181,-68.724,9,0
+132,BA CO PO,Arismendi; Girardot; Guanarito,8.348,8.803,-68.727,-68.27,2,0
+134,GU,Francisco de Miranda,8.353,8.806,-67.818,-67.362,156,1
+135,GU,Francisco de Miranda,8.354,8.808,-67.363,-66.908,61,1
+136,GU,Las Mercedes; Francisco de Miranda,8.355,8.808,-66.909,-66.454,32,0
+137,GU,Leonardo Infante; Las Mercedes,8.356,8.809,-66.454,-66.0,136,1
+138,GU,Leonardo Infante; El Socorro,8.356,8.809,-66.0,-65.546,2,0
+139,GU AN,Santa María de Ipire; José Gregorio Monagas,8.355,8.808,-65.546,-65.091,18,0
+142,AN,Independencia; San José de Guanipa; Francisco de Miranda,8.351,8.805,-64.184,-63.728,38,0
+143,AN,Independencia,8.348,8.803,-63.73,-63.273,35,0
+144,AN MO,Independencia; Libertador,8.345,8.8,-63.276,-62.819,159,1
+153,ME BA,Arzobispo Chacón; Aricagua; Ezequiel Zamora,7.872,8.329,-71.449,-70.989,224,1
+155,BA,Pedraza; Barinas; Antonio José de Sucre,7.882,8.338,-70.54,-70.082,23,0
+157,BA AP,Sosa; Muñoz; Barinas,7.89,8.345,-69.632,-69.174,21,0
+158,BA PO AP,Sosa; Guanarito; Muñoz,7.893,8.348,-69.178,-68.721,1,0
+159,BA AP,Arismendi,7.896,8.351,-68.724,-68.267,3,0
+160,BA,Arismendi,7.899,8.353,-68.27,-67.814,2,0
+161,GU BA AP,Camaguán; Arismendi; San Gerónimo de Guayabal,7.901,8.354,-67.816,-67.36,37,0
+162,GU,San Gerónimo de Guayabal; Francisco de Miranda,7.902,8.355,-67.362,-66.907,54,1
+163,GU,Las Mercedes; Francisco de Miranda,7.903,8.356,-66.908,-66.453,7,0
+164,GU,Leonardo Infante; Las Mercedes,7.904,8.356,-66.454,-66.0,249,2
+165,GU,Leonardo Infante; El Socorro,7.904,8.356,-66.0,-65.546,15,0
+166,AN GU,José Gregorio Monagas; Santa María de Ipire,7.903,8.356,-65.547,-65.092,12,0
+167,AN,José Gregorio Monagas,7.902,8.355,-65.093,-64.638,41,0
+169,AN BO,Francisco de Miranda; Heres; Independencia,7.899,8.353,-64.186,-63.73,84,1
+180,TA,Fernández Feo; Córdoba,7.409,7.867,-72.351,-71.891,1524,2
+181,TA BA ME AP,Libertador; Andrés Eloy Blanco; Uribante,7.415,7.872,-71.897,-71.437,1206,2
+182,BA TA ME,Ezequiel Zamora; Andrés Eloy Blanco,7.42,7.877,-71.443,-70.984,70,1
+184,BA AP,Pedraza; Páez; Antonio José de Sucre,7.43,7.886,-70.535,-70.077,1,0
+185,AP BA,Páez; Muñoz; José Antonio Páez,7.434,7.89,-70.082,-69.624,10,0
+186,AP,Muñoz,7.438,7.893,-69.628,-69.171,310,2
+188,AP,Achaguas,7.444,7.899,-68.721,-68.265,8,0
+189,AP,Achaguas; Pedro Camejo,7.447,7.901,-68.267,-67.812,11,0
+190,AP,Pedro Camejo; Biruaca; San Fernando,7.449,7.902,-67.814,-67.359,28,0
+191,AP GU,San Fernando; San Gerónimo de Guayabal,7.45,7.903,-67.36,-66.906,70,1
+192,AP GU,San Fernando; San Gerónimo de Guayabal,7.451,7.904,-66.907,-66.453,48,0
+195,BO AN GU,Cedeño,7.451,7.904,-65.547,-65.093,584,2
+206,AP TA,Páez,7.013,7.415,-72.344,-71.886,287,1
+208,AP BA,Páez,6.974,7.426,-71.437,-70.979,8,0
+210,AP,Páez; Rómulo Gallegos,6.923,7.434,-70.531,-70.073,0,0
+211,AP,Rómulo Gallegos; Páez,6.982,7.438,-70.077,-69.621,1,0
+212,AP,Rómulo Gallegos; Muñoz,6.986,7.441,-69.624,-69.168,18,0
+213,AP,Achaguas; Muñoz; Rómulo Gallegos,6.989,7.444,-69.171,-68.715,5,0
+214,AP,Achaguas,6.992,7.447,-68.718,-68.263,5,0
+215,AP,Pedro Camejo; Achaguas,6.995,7.449,-68.265,-67.81,6,0
+216,AP,Pedro Camejo,6.997,7.45,-67.812,-67.358,243,1
+218,BO AP,Cedeño; San Fernando,6.999,7.452,-66.906,-66.453,548,2
+233,AP,Rómulo Gallegos,6.533,6.986,-70.073,-69.617,167,1
+234,AP,Rómulo Gallegos,6.534,6.989,-69.621,-69.165,175,1
+235,AP,Rómulo Gallegos; Achaguas,6.537,6.992,-69.168,-68.713,48,0
+236,AP,Achaguas,6.54,6.995,-68.715,-68.261,7,0
+237,AP,Pedro Camejo; Achaguas,6.543,6.997,-68.263,-67.808,195,1
+254,AP,Rómulo Gallegos; Pedro Camejo,6.081,6.537,-69.764,-69.162,4,0
+255,AP,Pedro Camejo; Rómulo Gallegos,6.149,6.54,-69.165,-68.711,306,1
+257,AP,Pedro Camejo,6.193,6.545,-68.261,-67.808,259,2

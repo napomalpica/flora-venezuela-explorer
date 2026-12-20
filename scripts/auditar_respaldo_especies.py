@@ -10,7 +10,7 @@ ejemplares de GBIF/PteridoPortal (`data-fuentes/adicionales/` +
 `data-curacion/auditoria_taxonomia.csv`) y las claves `gbifID` originales de
 `data-fuentes/gbif_venezuela.zip`.
 
-Clasifica cada especie en una escala de 4 niveles de respaldo de su presencia en
+Clasifica cada especie en una escala de niveles de respaldo de su presencia en
 Venezuela (definida en `NIVELES_RESPALDO`), sin eliminar especies ni alterar
 parámetros del pipeline:
   1. Reconocida por POWO (nativa o introducida en VEN/VNA).
@@ -19,19 +19,18 @@ parámetros del pipeline:
      u obra y herbario). Un ejemplar es evidencia primaria y las obras se basan
      en ejemplares: por eso van en el mismo nivel.
   3. Registro de herbario sin corroborar.
-  4. Fuera de su área conocida (la WCVP no la da nativa en la región neotropical).
-  5. Cuestionada por la bibliografía (decisión del autor, 2026-12-12): el Nuevo Catálogo excluye el
+  4. Cuestionada por la bibliografía (decisión del autor, 2026-12-12): el Nuevo Catálogo excluye el
      nombre, o una revisión dice que está mal aplicado en Venezuela o excluye la especie (`scripts/nombres_cuestionados.py`), y ninguna obra POSTERIOR a esa afirmación
      documenta la especie en Venezuela. La afirmación anula como respaldo al herbario y a las obras
      anteriores o del mismo año; se evalúa justo después del nivel 1 (POWO manda). Un «registro
-     dudoso» del Catálogo no lleva al nivel 5: solo impide que el herbario baste para el nivel 2.
+     dudoso» del Catálogo no lleva al nivel 4: solo impide que el herbario baste para el nivel 2.
+  5. Fuera de su área conocida (la WCVP no la da nativa en la región neotropical). Es un control: el
+     filtro de herbario de `build_web_data.py` lo deja en 0 y la web solo lo muestra si tiene especies.
 Las fuentes siguen por separado en sus columnas: el nivel es un resumen.
 
-Además asigna el estatus «Por confirmar» (decisión del autor, 2026-12-08): especie «Nativa» solo por
-defecto (sin estatus WCVP en Venezuela), con respaldo de nivel 3 y que POWO da nativa solo fuera de
-`territorio.ZONA_CERCANA`, o con respaldo de nivel 5 (presencia cuestionada por la bibliografía), o de nivel 3 con un registro que el Catálogo da como dudoso. Es lo único que escribe en `flora.json` (campo 23 y `meta.por_confirmar`)
-y en `mega_flora_venezuela_valida.csv`; ids y sello `flora_hash` no cambian. Lista de revisión de las
-nativas de área lejana, con la decisión del autor: `data-curacion/revision_nativas_area_lejana.csv`.
+Solo lectura sobre `flora.json`: el nivel no cambia el estatus biogeográfico. Estatus (de dónde viene la
+planta) y respaldo (qué sostiene que esté en el país) son preguntas distintas; el estatus «Por confirmar»
+(2026-12-08) las mezclaba y se retiró (decisión del autor, 2026-12-20).
 
 Genera:
   - `data-curacion/auditoria_respaldo_especies.csv` (conserva `decision` y
@@ -58,6 +57,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import flora_hash as fh_mod  # noqa: E402
 import nombres_cuestionados as nq  # noqa: E402
+import invasoras  # noqa: E402  (obras que citan exóticas en Venezuela)
 import leer_gbif  # noqa: E402  (lectura única de GBIF)
 from territorio import AREAS_VENEZUELA, FLAG_DUDOSA, PAISES_VECINOS, ZONA_CERCANA, areas_neotropicales, nombre_area  # noqa: E402
 
@@ -79,17 +79,10 @@ GBIF_ZIP = ROOT / "data-fuentes" / "gbif_venezuela.zip"
 
 PROTOLOGOS_CSV = ROOT / "data-curacion" / "protologos_ubicacion.csv"
 OBRAS_JSON = ROOT / "docs" / "explorador" / "data" / "obras.json"
-# Año de las fuentes venezolanas que no llevan cita propia (para la regla cronológica del nivel 5)
+# Año de las fuentes venezolanas que no llevan cita propia (para la regla cronológica del nivel 4)
 ANIO_FUENTE = {"Catálogo 2008": 2008, "LR2020": 2020, "LR2020(ficha)": 2020, "ÁrbolesEndémicos": 2022, "LRE2010": 2010}
 OUT_CSV = ROOT / "data-curacion" / "auditoria_respaldo_especies.csv"
 OUT_WEB_JSON = ROOT / "docs" / "explorador" / "data" / "respaldo.json"
-MEGA_CSV = ROOT / "data-curacion" / "mega_flora_venezuela_valida.csv"
-# Nativas (sin estatus WCVP en Venezuela) que POWO da nativas solo fuera de territorio.ZONA_CERCANA,
-# con su decisión (decisión del autor, 2026-12-08). La columna `decision` del autor manda:
-# «nativa» la deja Nativa; «por_confirmar» la marca Por confirmar aunque tenga otro nivel.
-REVISION_LEJANAS_CSV = ROOT / "data-curacion" / "revision_nativas_area_lejana.csv"
-BIO_NATIVA = 1
-BIO_POR_CONFIRMAR = 4      # flora.json → meta.bio_statuses[4] = «Por confirmar» (build_web_data.py)
 
 MIN_EJEMPLARES_HERBARIO = 2   # mismo umbral que MIN_EJEMPLARES_GBIF (altitud de respaldo)
 MIN_GPS_HERBARIO = 1
@@ -101,7 +94,7 @@ CLAVES_NO_PRESENCIA_ESTADO = frozenset({"catQ", "proQ", "res", "hgc", "hpc", "pr
 FLAG_EXTINTO = 1
 MAX_GBIF_IDS_POR_FILA = 200
 
-# Escala de 4 niveles (única fuente de verdad, evaluada en orden de prioridad)
+# Escala de niveles (única fuente de verdad, evaluada en orden de prioridad)
 NIVELES_RESPALDO = [
     {
         "num": 1,
@@ -110,7 +103,7 @@ NIVELES_RESPALDO = [
         "regla": lambda c: c["powo_nativa_ven"] or c["powo_introducida_ven"],
     },
     {
-        "num": 5,
+        "num": 4,
         "nombre": "Cuestionada por la bibliografía",
         "descripcion": (
             "El Nuevo Catálogo excluye el nombre, o una revisión dice que está mal aplicado en Venezuela o "
@@ -125,7 +118,7 @@ NIVELES_RESPALDO = [
             "POWO no la registra en Venezuela, pero la documenta una obra venezolana (Catálogo 2008, "
             "obras regionales, protólogos, Libros Rojos) o el herbario (silvestre con "
             f">= {MIN_EJEMPLARES_HERBARIO} ejemplares, >= {MIN_GPS_HERBARIO} punto GPS válido y nativa en un país vecino según la WCVP, "
-            "sin que la bibliografía cuestione el nombre en Venezuela: nivel 5)."
+            "sin que la bibliografía cuestione el nombre en Venezuela: nivel 4)."
         ),
         "regla": lambda c: bool(c["documentacion"]),
     },
@@ -140,7 +133,7 @@ NIVELES_RESPALDO = [
         "regla": lambda c: not (c["bio_idx"] != 3 and c["fuera_region"]),
     },
     {
-        "num": 4,
+        "num": 5,
         "nombre": "Fuera de su área conocida",
         "descripcion": "Solo herbario, y la WCVP no la registra como nativa en la región neotropical (Sudamérica, Centroamérica, Caribe y México).",
         "regla": lambda c: c["bio_idx"] != 3 and c["fuera_region"],
@@ -345,7 +338,7 @@ def respaldos_fechados(srcs, e, lr_code, en_lre, pro_por_pid, pid, anio_obra) ->
 
 def construir_motivo(ctx: dict, nivel_num: int, detalle_biblio: list[str]) -> str:
     """Genera una explicación corta y legible del respaldo de la especie."""
-    if nivel_num == 5:
+    if nivel_num == 4:
         return "; ".join(f"{'Nuevo Catálogo (Hokche et al. 2008)' if a['obra'] == 'catalogo' else a['obra']}"
                          f"{', p. ' + str(a['pagina']) if a['pagina'] else ''}: {a['clase'].replace('_', ' ')}"
                          for a in ctx["afirmaciones"])
@@ -356,7 +349,7 @@ def construir_motivo(ctx: dict, nivel_num: int, detalle_biblio: list[str]) -> st
         if ctx["herbario_suficiente"]:
             partes.append(f"herbario: {ctx['n_ejemplares_total']} ej., {ctx['puntos_gps_validos']} GPS, nativa en país vecino")
         return "; ".join(partes)
-    if nivel_num == 4:
+    if nivel_num == 5:
         return f"no nativa en la región neotropical según la WCVP; {ctx['n_ejemplares_total']} ej., {ctx['puntos_gps_validos']} GPS"
     if ctx["bio_idx"] == 3:
         return "cultivada solo por GBIF (sin cita en obras venezolanas)"
@@ -413,50 +406,6 @@ def leer_decisiones_previas() -> dict[str, dict]:
             if dec or nota:
                 previas[r["powo_id"]] = {"decision": dec, "nota_revision": nota, "nombre": r.get("nombre", "")}
     return previas
-
-
-def aplicar_por_confirmar(flora: dict, cambios_bio: dict, lejanas: list) -> None:
-    """Escribe el estatus «Por confirmar» en flora.json (campo 23 y meta.por_confirmar) y en
-    mega_flora_venezuela_valida.csv, y la lista de revisión de las nativas de área lejana. No cambia
-    ids ni powo_id: el sello flora_hash no se altera."""
-    meta = flora["meta"]
-    if len(meta["bio_statuses"]) <= BIO_POR_CONFIRMAR:
-        sys.exit("[ERROR] flora.json no tiene el estatus «Por confirmar»: ejecute build_web_data.py.")
-    for s in flora["species"]:
-        if s[0] in cambios_bio:
-            s[23] = cambios_bio[s[0]]
-    n_pc = sum(1 for s in flora["species"] if s[23] == BIO_POR_CONFIRMAR)
-    meta["por_confirmar"] = {
-        "especies": n_pc,
-        "zona_cercana": sorted(ZONA_CERCANA),
-        "zona_cercana_nombres": sorted(nombre_area(c, c) for c in ZONA_CERCANA),
-        "fuente": "scripts/auditar_respaldo_especies.py",
-    }
-    FLORA_JSON.write_text(json.dumps(flora, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-
-    etiquetas = {s[0]: meta["bio_statuses"][s[23]] for s in flora["species"]}
-    if MEGA_CSV.exists():
-        with MEGA_CSV.open(encoding="utf-8-sig", newline="") as fh:
-            rd = csv.DictReader(fh)
-            campos, filas = rd.fieldnames, list(rd)
-        for r in filas:
-            r["estatus_biogeografico"] = etiquetas.get(int(r["id"]), r["estatus_biogeografico"])
-        with MEGA_CSV.open("w", encoding="utf-8-sig", newline="") as fh:
-            wtr = csv.DictWriter(fh, fieldnames=campos)
-            wtr.writeheader()
-            wtr.writerows(filas)
-
-    campos_rev = ["nombre", "powo_id", "familia", "areas_nativas_wcvp", "nivel_respaldo", "documentacion",
-                  "biblio_venezolana_detalle", "n_ejemplares", "puntos_gps_validos", "estatus_asignado",
-                  "decision", "nota_revision"]
-    with REVISION_LEJANAS_CSV.open("w", encoding="utf-8-sig", newline="") as fh:
-        wtr = csv.DictWriter(fh, fieldnames=campos_rev, extrasaction="ignore")
-        wtr.writeheader()
-        wtr.writerows(sorted(lejanas, key=lambda r: (r["nivel_respaldo"], r["nombre"])))
-    por_niv = Counter((r["nivel_respaldo"], r["estatus_asignado"]) for r in lejanas)
-    print(f"Estatus «Por confirmar»: {n_pc:,} especies en flora.json ({len(cambios_bio):,} cambios en esta ejecución). "
-          f"Nativas de área lejana (fuera de ZONA_CERCANA): {len(lejanas):,} -> {dict(por_niv)} "
-          f"[{REVISION_LEJANAS_CSV.relative_to(ROOT)}]")
 
 
 def main() -> None:
@@ -517,21 +466,20 @@ def main() -> None:
                     sys.exit(f"[ERROR] protologos_ubicacion.csv: sin año en la cita de {r['nombre_aceptado']}")
                 if (r["cita"], a) not in pro_por_pid[r["powo_id"]]:
                     pro_por_pid[r["powo_id"]].append((r["cita"], a))
+    # Obras que citan la especie como exótica en Venezuela (invasoras_venezuela.csv), con su año
+    inv_por_pid: dict[str, list] = defaultdict(list)
+    filas_inv, obras_inv = invasoras.leer()
+    for r in filas_inv:
+        c = obras_inv[r["obra_id"]]["cita"]
+        a = nq.anio_de_cita(c)
+        if a is None:
+            sys.exit(f"[ERROR] obras_invasoras.csv: sin año en la cita de {r['obra_id']}")
+        if (c, a) not in inv_por_pid[r["powo_id"]] and (c, a) not in pro_por_pid.get(r["powo_id"], []):
+            inv_por_pid[r["powo_id"]].append((c, a))
     anio_obra = {o["id_obra"]: anio_texto(o.get("anio")) for o in json.loads(OBRAS_JSON.read_text(encoding="utf-8"))["obras"]}
     cuestionadas_con_posterior = []
 
     registros = []
-    lejanas = []
-    cambios_bio = {}
-    decisiones_lejanas = {}
-    if REVISION_LEJANAS_CSV.exists():
-        with REVISION_LEJANAS_CSV.open(encoding="utf-8-sig", newline="") as fh:
-            for r in csv.DictReader(fh):
-                d = (r.get("decision") or "").strip()
-                if d not in ("", "nativa", "por_confirmar"):
-                    sys.exit(f"[ERROR] {REVISION_LEJANAS_CSV.name}: decisión inválida «{d}» en {r['nombre']}")
-                if d or (r.get("nota_revision") or "").strip():
-                    decisiones_lejanas[r["powo_id"]] = {"decision": d, "nota_revision": r.get("nota_revision", "")}
     ven_dudosas_wcvp = []
     truncadas_excel = Counter()
     sin_conteo_gbif = []
@@ -585,19 +533,21 @@ def main() -> None:
             ven_dudosas_wcvp.append((nombre, pid, fuentes_txt, estatus, areas_txt))
 
         det_biblio = detalle_biblio_venezolana(srcs, e, lr_code, sp_id in lre_ids)
+        if inv_por_pid.get(pid):
+            det_biblio.append(f"obra sobre plantas exóticas({len(inv_por_pid[pid])})")
         en_biblio_ve = bool(det_biblio)
-        # Regla cronológica (nivel 5): la exclusión del propio Catálogo no cuenta si el Catálogo también
+        # Regla cronológica (nivel 4): la exclusión del propio Catálogo no cuenta si el Catálogo también
         # acepta la especie (otro nombre suyo lleva a ella); una obra posterior a la última afirmación la
         # vuelve a documentar
         afirm = [a for a in afirm_por_pid.get(pid, []) if not (a["obra"] == "catalogo" and 0 in srcs)]
-        # Solo las afirmaciones firmes (excluida, mal aplicado) anulan a las obras y llevan al nivel 5; un
+        # Solo las afirmaciones firmes (excluida, mal aplicado) anulan a las obras y llevan al nivel 4; un
         # «registro dudoso» solo impide que el herbario baste para el nivel 2 (decisión del autor, 2026-12-12)
         firmes = [a for a in afirm if a["clase"] in nq.CLASES_FIRMES]
         posteriores = []
         if firmes:
             tope = max(a["anio"] for a in firmes)
             posteriores = [f for f in respaldos_fechados(srcs, e, lr_code, sp_id in lre_ids, pro_por_pid, pid, anio_obra)
-                           if f[1] > tope]
+                           + [(c, a, ["cita", c]) for c, a in inv_por_pid.get(pid, [])] if f[1] > tope]
         cuestionada = bool(firmes) and not posteriores
         herbario_suficiente = (
             bio_idx != 3
@@ -629,36 +579,6 @@ def main() -> None:
         motivo = construir_motivo(ctx, niv["num"], det_biblio)
         if afirm and posteriores:
             cuestionadas_con_posterior.append((nombre, niv["num"], afirm, posteriores))
-
-        # Estatus «Por confirmar» (decisión del autor, 2026-12-08): «Nativa» solo por defecto (sin estatus
-        # WCVP en Venezuela), POWO la da nativa solo fuera de la zona cercana y su respaldo es de nivel 3
-        # (ejemplares de herbario sin corroborar). Se parte del estatus de build_web_data (1), nunca de otro.
-        nativa_cercana = bool(areas_conf & ZONA_CERCANA)
-        lejana = (bio_idx in (BIO_NATIVA, BIO_POR_CONFIRMAR) and not powo_nativa_ven and not powo_introducida_ven
-                  and bool(areas_conf) and not nativa_cercana)
-        dec_lejana = decisiones_lejanas.get(pid, {}).get("decision", "")
-        # Nivel 5: una especie «Nativa» solo por defecto cuya presencia cuestiona la bibliografía
-        # y nivel 3 con un registro que el Catálogo da como dudoso (decisión del autor, 2026-12-12)
-        dudosa_sin_corroborar = niv["num"] == 3 and any(a["clase"] == "dudosa" for a in afirm)
-        cuestionada_nativa = ((niv["num"] == 5 or dudosa_sin_corroborar) and bio_idx in (BIO_NATIVA, BIO_POR_CONFIRMAR)
-                              and not powo_nativa_ven and not powo_introducida_ven)
-        if cuestionada_nativa:
-            bio_nuevo = BIO_NATIVA if dec_lejana == "nativa" else BIO_POR_CONFIRMAR
-        if lejana and not cuestionada_nativa:
-            pc = dec_lejana == "por_confirmar" or (niv["num"] == 3 and dec_lejana != "nativa")
-            bio_nuevo = BIO_POR_CONFIRMAR if pc else BIO_NATIVA
-            lejanas.append({"nombre": nombre, "powo_id": pid, "familia": fam,
-                            "nivel_respaldo": niv["num"], "documentacion": documentacion,
-                            "biblio_venezolana_detalle": "; ".join(det_biblio),
-                            "areas_nativas_wcvp": areas_txt, "n_ejemplares": n_gbif + n_pt,
-                            "puntos_gps_validos": gps_validos,
-                            "estatus_asignado": bio_statuses[bio_nuevo],
-                            **decisiones_lejanas.get(pid, {"decision": "", "nota_revision": ""})})
-        elif not cuestionada_nativa:
-            bio_nuevo = BIO_NATIVA if bio_idx == BIO_POR_CONFIRMAR else bio_idx
-        if bio_nuevo != bio_idx:
-            cambios_bio[sp_id] = bio_nuevo
-            estatus = bio_statuses[bio_nuevo]
 
         gids_txt, trunc = formatear_gbif_ids(gbif_ids_por_powo.get(pid, []))
         if trunc:
@@ -704,6 +624,7 @@ def main() -> None:
             "n_areas_wcvp": len(areas_conf),
             "nativa_pais_vecino": nativa_vecino,
             "nativa_en_pais_vecino": "sí" if nativa_vecino else "no",
+            "nativa_en_zona_cercana": "" if not areas_conf else ("sí" if areas_conf & ZONA_CERCANA else "no"),
             "nombre_mal_aplicado_en_venezuela": "; ".join(
                 f"{'Catálogo 2008' if a['obra'] == 'catalogo' else a['obra'][:60]} ({a['anio']}): {a['clase']}" for a in afirm),
             "obras_posteriores": "; ".join(f[0] for f in posteriores),
@@ -722,7 +643,7 @@ def main() -> None:
         "puntos_gps_validos", "puntos_gps_gbif", "puntos_gps_pterido",
         *[f"est_{k}" for k in claves_estado],
         "tiene_evidencia_estado", "documentacion", "biblio_venezolana_detalle",
-        "areas_nativas_wcvp", "nativa_en_pais_vecino",
+        "areas_nativas_wcvp", "nativa_en_pais_vecino", "nativa_en_zona_cercana",
         "nombre_mal_aplicado_en_venezuela", "obras_posteriores", "en_neotropico_wcvp", "estado_wcvp_en_venezuela",
         "nivel_num", "nivel_respaldo", "motivo_respaldo",
         "gbif_occurrence_keys", "decision", "nota_revision",
@@ -751,6 +672,7 @@ def main() -> None:
                 "biblio_venezolana_detalle": r["biblio_venezolana_detalle"],
                 "areas_nativas_wcvp": r["areas_nativas_wcvp"],
                 "nativa_en_pais_vecino": r["nativa_en_pais_vecino"],
+                "nativa_en_zona_cercana": r["nativa_en_zona_cercana"],
                 "nombre_mal_aplicado_en_venezuela": r["nombre_mal_aplicado_en_venezuela"],
                 "obras_posteriores": r["obras_posteriores"],
                 "en_neotropico_wcvp": r["en_neotropico_wcvp"],
@@ -784,8 +706,6 @@ def main() -> None:
         "species": web_avisos,
     }, h=hash_ok)
     OUT_WEB_JSON.write_text(json.dumps(payload_web, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-
-    aplicar_por_confirmar(flora, cambios_bio, lejanas)
 
     # Informe reproducible
     print("=" * 78)

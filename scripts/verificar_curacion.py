@@ -32,7 +32,7 @@ definición de cada regla (altitud_obras.cargar, build_explorador_data.load_prot
   C6  Nombres cuestionados por la bibliografía (scripts/nombres_cuestionados.py): frases de control del
       Catálogo clasificadas como se espera, año en cada cita de revisión que cuestiona un nombre,
       catalogo_2008_nombres_cuestionados.csv coherente (clase válida, powo_id si aplica) y respaldo.json
-      coherente con la regla cronológica (nivel 5 ⇔ afirmación sin obra posterior).
+      coherente con la regla cronológica (nivel 4 ⇔ afirmación sin obra posterior).
   C7  Altitudes publicadas (auditorías E1 y D1, 2026-12-12): ninguna por encima del techo de Venezuela
       (territorio.TECHO_ALTITUD_M) en flora.json ni en fichas_detalle.json, y toda especie con altitud en
       la cabecera de su ficha tiene al menos una fuente de altitud visible en la ficha (Catálogo, respaldo,
@@ -309,9 +309,9 @@ def c6_nombres_cuestionados() -> None:
     if rj.exists():
         sp = json.loads(rj.read_text(encoding="utf-8"))["species"]
         firme = lambda v: any(a[0] in nq.CLASES_FIRMES for a in v.get("q") or [])
-        malas = [k for k, v in sp.items() if v["n"] != 1 and (v["n"] == 5) != (firme(v) and not v.get("qp"))]
-        n5 = sum(1 for v in sp.values() if v["n"] == 5)
-        check(not malas, f"respaldo.json: {n5} especies de nivel 5, todas con afirmación firme y sin obra posterior"
+        malas = [k for k, v in sp.items() if v["n"] != 1 and (v["n"] == 4) != (firme(v) and not v.get("qp"))]
+        n4 = sum(1 for v in sp.values() if v["n"] == 4)
+        check(not malas, f"respaldo.json: {n4} especies de nivel 4, todas con afirmación firme y sin obra posterior"
                          + (f"; incoherentes: {malas[:5]}" if malas else ""))
 
 
@@ -460,6 +460,12 @@ def c13_invasoras() -> None:
     real = json.loads(invasoras.SALIDA.read_text(encoding="utf-8"))
     check(real == esperado, f"invasoras.json = lo que genera el CSV ({len(esperado['species'])} especies); si falla: python scripts/invasoras.py")
     bio = {s[19]: s[23] for s in flora["species"]}
+    # La web muestra cada grupo como subcategoría de un estatus (config.js → INVASORAS[c].bio)
+    por_id = {str(s[0]): s[23] for s in flora["species"]}
+    mal = [k for k, e in real["species"].items() if por_id.get(k) != (1 if e["c"] == "nativa" else 2)]
+    check(not mal, "cada grupo de invasoras cae en un solo estatus (nativa → Nativa; las demás → Introducida)" + (f"; no: {mal[:5]}" if mal else ""))
+    n_est = len(flora["meta"]["bio_statuses"])
+    check(n_est == 4 and all(0 <= b < n_est for b in por_id.values()), f"flora.json: {n_est} estatus biogeográficos y ninguna especie fuera de ellos")
     with open(ROOT / "data-curacion" / "cultivadas_naturalizadas.csv", encoding="utf-8", newline="") as f:
         nat = list(csv.DictReader(l for l in f if not l.startswith("#")))
     mal = [r["especie"] for r in nat if bio.get(r["powo_id"]) != 2]

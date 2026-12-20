@@ -1,0 +1,4 @@
+# Entradas aceptadas del Nuevo Catálogo impreso (Hokche et al. 2008) que faltan en la transcripción del Excel base y cuya especie no llegaba por otro nombre.
+# Leídas del PDF del libro; mismas columnas que catalogo_2008_escaneo.csv. Las carga scripts/build_web_data.py (_filas_escaneo).
+nombre,autor,publicacion,grupo,familia,pagina,estados,dudosos,alt_min,alt_max,alt_texto,alt_rara,endemica,endemica_dudosa,frase_estatus,clase_estatus,completa,sin_localidad,pendiente,texto
+Eragrostis cilianensis,(All. ex Janch.) Link.,"Mitt. Naturwiss. Vereins Univ. Wien, n.s. 5: 110. 1907",angiospermas,POACEAE,795,CO FA LA ME PO TR,,100,1000,(100) 200–600 (-1000) m,0,0,0,,sin_estatus,1,0,0,"Eragrostis cilianensis (All. ex Janch.) Link., Mitt. Naturwiss. Vereins Univ. Wien, n.s. 5: 110. 1907. Poa cilianensis All., Fl. Pedemont. 2: 246. 1785. Hierba. (100) 200–600 (-1000) m CO FA LA ME PO TR"

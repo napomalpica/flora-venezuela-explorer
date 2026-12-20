@@ -109,9 +109,6 @@ BIO_STATUS_LIST = [
     "Nativa de Venezuela (No Endémica)",
     "Introducida / Naturalizada",
     "Cultivada",
-    # Solo lo asigna auditar_respaldo_especies.py (paso final de todos los flujos): sin estatus WCVP
-    # en Venezuela, respaldo de nivel 3 y nativa según POWO solo fuera de territorio.ZONA_CERCANA
-    "Por confirmar",
 ]
 
 DATA_FUENTES_DIR = os.path.join(BASE_DIR, "data-fuentes")
@@ -498,7 +495,7 @@ def construir_trazabilidad_lr(acc_name, lr_entries):
 # ==========================================================================
 # Territorio venezolano en las áreas TDWG de la WCVP (VEN + VNA): ver scripts/territorio.py
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from territorio import AREAS_VENEZUELA, TECHO_ALTITUD_M  # noqa: E402
+from territorio import AREAS_VENEZUELA, TECHO_ALTITUD_M, ZONA_CERCANA, nombre_area  # noqa: E402
 from autores import COINCIDE, ORDEN, comparar  # noqa: E402  (regla 8: homónimos)
 import coordenadas_relleno  # noqa: E402  (centro del país o de un estado: no es un punto GPS)
 import calidad_gbif  # noqa: E402  (regla única de calidad de GBIF: conflicto de estado, cultivo, incertidumbre, altitud)
@@ -1295,6 +1292,8 @@ def _habito_impreso(texto):
     return next((f for f in texto.split(". ") if HABITO_PTERIDO.match(f)), "")
 
 
+# entradas aceptadas del libro que el Excel base omitió (leídas del PDF)
+OMITIDAS_EXCEL_CSV = os.path.join(CARPETA_CURACION, "catalogo_2008_omitidas_excel.csv")
 REUBICADOS_ESCANEO_CSV = os.path.join(CARPETA_CURACION, "catalogo_2008_escaneo_reubicados.csv")
 
 
@@ -1302,16 +1301,17 @@ def _filas_escaneo():
     """Entradas completas de data-curacion/catalogo_2008_escaneo.csv (sin los encabezados de especies con
     variedades) y los híbridos escritos como fórmula, que se dejan fuera."""
     filas, formulas = [], []
-    if not os.path.exists(ESCANEO_CATALOGO_CSV):
-        return filas, formulas
-    with open(ESCANEO_CATALOGO_CSV, encoding="utf-8", newline="") as f:
-        for r in csv.DictReader(line for line in f if not line.startswith("#")):
-            if r["completa"] != "1":
-                continue
-            if "×" in r["nombre"].split()[2:3]:
-                formulas.append(r["nombre"])
-                continue
-            filas.append(r)
+    for ruta in (ESCANEO_CATALOGO_CSV, OMITIDAS_EXCEL_CSV):
+        if not os.path.exists(ruta):
+            continue
+        with open(ruta, encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(line for line in f if not line.startswith("#")):
+                if r["completa"] != "1":
+                    continue
+                if "×" in r["nombre"].split()[2:3]:
+                    formulas.append(r["nombre"])
+                    continue
+                filas.append(r)
     return filas, formulas
 
 
@@ -1419,7 +1419,7 @@ def leer_catalogo_escaneo(reubicados=None):
             "alt_max": max(b for _, b in alts) if alts else None,
             "estados": firmes,
             "nota": nota,
-            "clado_id": inferir_clado_id(fam, {"pteridofitos": 2, "gimnospermas": 3}[filas[0]["grupo"]]),
+            "clado_id": inferir_clado_id(fam, {"pteridofitos": 2, "gimnospermas": 3, "angiospermas": 0}[filas[0]["grupo"]]),
             "estados_dudosos": dudosos,
             "correccion_catalogo": "",
             "escaneo_catalogo": True,
@@ -1428,7 +1428,7 @@ def leer_catalogo_escaneo(reubicados=None):
         print(f"  [Catálogo, escaneo] híbridos escritos como fórmula, sin nombre en la WCVP: {', '.join(formulas)}")
     por_grupo = Counter(r["clado_id"] for r in recs)
     print(f"  Catálogo, transcripción del escaneo (pp. 113–182): {len(recs):,} registros "
-          f"(pteridófitos y licófitos {por_grupo[2]:,}; gimnospermas {sum(por_grupo.values()) - por_grupo[2]:,}; "
+          f"(pteridófitos y licófitos {por_grupo[2]:,}; gimnospermas {por_grupo[3]:,}; omitidas en el Excel {por_grupo[0] + por_grupo[1]:,}; "
           f"variedades unidas a otra especie {sum(1 for c in por_clave if c in reubicados)})")
     return recs
 
@@ -1481,7 +1481,7 @@ def leer_fuentes_adicionales():
     Las colecciones de herbario (GBIF y PteridoPortal: fuente «… (Herbario)») van a la lista de
     herbario, que pasa por el filtro neotropical de la FASE 3; las demás, a la de fuentes curadas
     (FASE 1). Antes PteridoPortal entraba como fuente curada y creaba especies sin filtro (p. ej.
-    helechos que la WCVP solo da en el Pacífico; auditar_respaldo_especies.py, nivel 4).
+    helechos que la WCVP solo da en el Pacífico; auditar_respaldo_especies.py, nivel 5).
     """
     if not os.path.isdir(CARPETA_ADICIONALES):
         return [], []
@@ -2906,6 +2906,8 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
             "habitos": habitos_unicos,
             "clados": CLADOS_LISTA,
             "bio_statuses": BIO_STATUS_LIST,
+            # Área de territorio.ZONA_CERCANA: la ficha dice si POWO da nativa cerca una especie que no registra en Venezuela
+            "zona_cercana": {"codigos": sorted(ZONA_CERCANA), "nombres": sorted(nombre_area(c, c) for c in ZONA_CERCANA)},
             "fuentes": fuentes_lista,
             # Correcciones revisadas aplicadas al Excel base (detalle en
             # data-curacion/correcciones_catalogo_aplicadas.csv)

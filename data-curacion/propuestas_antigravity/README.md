@@ -301,3 +301,50 @@ Los 120 grupos con `decision_aplicada` = `pendiente` de `data-curacion/conflicto
 #### Regla para las tareas 6 a 9
 
 Antes de entregar, elige 20 filas al azar, vuelve a abrir la fuente de cada una y anota el resultado en `INFORME.md` (fila, qué dice la fuente, si coincide). Si falla más de una, revisa la tabla entera. Orden: 6, 7, 8 y 9, cada una con su `INFORME.md`.
+
+### 11. `llanos_cuadros`: estudios que faltan en los Llanos (pedida por el autor el 2026-12-20)
+
+La capa «Esfuerzo de muestreo» tiene 84 cuadros de 50 × 50 km en los Llanos sin ningún estudio integrado de un lugar concreto. Eso no significa que no existan estudios: hay que buscarlos. Material de partida, ya en `llanos_cuadros/`:
+
+- `cuadros.csv`: los 84 cuadros, con estados, municipios, límites en grados, colectas y nivel (0 = casi sin explorar).
+- `lugares_sin_situar.csv`: lugares de dos obras ya integradas (bosques, Aymard & González 2007; morichales, Fernández 2007) que no tienen posición en el mapa.
+
+Haz las tres partes en orden, sin esperar respuesta entre ellas, cada una en su subcarpeta de `llanos_cuadros/`.
+
+**Parte A. Búsqueda (`A_busqueda/candidatas.csv`).** Por cada cuadro, busca por municipio, pueblos, ríos, hatos, parques y reservas, en español y en inglés. Temas: inventario florístico, composición florística o botánica, bosque, sabana, morichal, estero, banco-bajío-estero, malezas, pastizales, árboles, plantas acuáticas, palmas, helechos, plantas medicinales recolectadas en el sitio, fitosociología. Dónde: Saber UCV (*Acta Botanica Venezuelica*, *Ernstia*, *Acta Biologica Venezuelica*, tesis), Saber UDO, SciELO, Redalyc, Zenodo, Saber ULA, UNELLEZ (*BioLlania*), LUZ, *Zootecnia Tropical*, *Agronomía Tropical*, *Revista Forestal Venezolana*, *Mem. Fund. La Salle*, *Bol. Soc. Venez. Ci. Nat.*, *Caldasia*. Revisa también la bibliografía citada por las obras que encuentres.
+
+```
+cita,doi_o_url,acceso,estados,municipio,lugar,coordenadas_impresas,cuadros,tipo,especies_declaradas,publica_lista,leida,prioridad,nota
+```
+
+- `publica_lista`: `si` solo si has visto la tabla o el anexo, con su página en `nota`; `no`, o `sin_comprobar` si solo leíste el resumen.
+- `acceso`: abierto / restringido / no_en_linea. Anota también las obras sin acceso: el autor puede conseguirlas.
+- `cuadros`: ids de `cuadros.csv`, solo si el lugar cae en ellos por coordenadas o topónimo. Si la obra solo da el municipio o el estado, déjalo vacío y dilo.
+- Comprueba antes que la obra no esté ya en `docs/explorador/data/obras.json` ni entre las «No se usan» de `CLAUDE.md`.
+- Entrega además `cuadros_revisados.csv`: `cuadro,busquedas_hechas,candidatas,resultado`, con los 84 cuadros. «No encontré nada» es un resultado válido; «no hay estudios» no lo es.
+
+Punto de partida, ya localizado por Claude Code:
+
+- Miliani et al. (2008), *Zootecnia Trop.* 26(3): 211-214, San José de Guaribe, GU. Cuadro 1 con las especies leñosas de dos bosques: https://ve.scielo.org/pdf/zt/v26n3/art10.pdf
+- Rengifo et al., *Zootecnia Trop.* 26(3): 207-210, San José de Guaribe, GU. Dos fincas, 26 especies en cada una; comprobar el año impreso (el registro dice 2013 y el archivo, 2008): https://saber.ucv.ve/jspui/handle/10872/3070
+- Peña-Colmenarez & Gordon-Colón, *Acta Biol. Venez.* 39(2): 137-228, morichal del alto río Tigre, AN. 218 especies; comprobar si publica la lista y el año (2019 o 2021): https://saber.ucv.ve/ojs/index.php/revista_abv/article/view/21519
+- Zoppi de Roa et al. (2012), *Acta Biol. Venez.* 29(1-2): 69-83, hato La Iguana, Mantecal, AP. 11 especies: https://saber.ucv.ve/ojs/index.php/revista_abv/article/view/1531
+- Galán de Mera et al. (2006), *Acta Bot. Malacitana* 31: 97-129, sobre todo Hato El Frío, AP. Solo valen los inventarios propios de los autores en Venezuela: sus tablas mezclan inventarios de Castroviejo & López (1985) y de Cuba, Paraguay, Perú y las Antillas.
+- No la transcribas: Díaz-P. (2009), tercer puente sobre el Orinoco, ya está integrada.
+
+**Parte B. Transcripción (`B_transcripciones/<id_obra>/`).** Las candidatas abiertas con `publica_lista` = `si`, empezando por las de cuadros con nivel 0 y más especies. CSV y ficha con el formato de este README. Además:
+
+- Solo especies vistas en el lugar por los autores. No las citadas de otros estudios ni las que la obra da para «los Llanos» en general.
+- `sp.`, `cf.` y `aff.` se transcriben tal cual. Las cultivadas, con `cultivada según la obra` en `nota`.
+- Si la obra separa sitios, una fila por especie y sitio, con `lugar`.
+- Nombre común sin nombre científico: no hay fila.
+
+**Parte C. Situar los lugares (`C_lugares/propuestas.csv`).** Para cada fila de `lugares_sin_situar.csv`: `id_obra,lugar,nombre,propuesta,lat,lon,fuente,prueba,confianza,nota`.
+
+- `propuesta`: `punto`, `poligono` (nombre exacto en las capas de áreas protegidas, cuencas o municipios) o `no_se_puede`.
+- La `prueba` es una coordenada impresa en una obra, con página, o al menos dos ejemplares de GBIF **de colectas distintas** cuya etiqueta nombre esa localidad (enlaces). Comprueba que caen en el estado que da la obra.
+- Un lugar amplio («Entre los ríos Guárico y Orituco», «Bosques secos de los Llanos Orientales») no se reduce a un punto: `no_se_puede`, con el motivo.
+
+**Descargas.** El autor autoriza descargar los PDF de acceso abierto que necesites, en `llanos_cuadros/pdfs_abiertos/` (no se sube a GitHub). Si un sitio pide contraseña, pago o CAPTCHA, o bloquea la descarga, no lo rodees: anótalo como restringido. No recorras un repositorio entero con un script.
+
+**Antes de entregar:** abre de nuevo la fuente de 20 filas al azar de la parte B y de 10 citas de la parte A, y anota el resultado en `llanos_cuadros/INFORME.md` (fila, qué dice la fuente, si coincide). Si falla más de una, revisa la tabla entera.

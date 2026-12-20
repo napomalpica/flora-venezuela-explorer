@@ -47,7 +47,7 @@ EVIDENCIA_REVISION = {
 # Clases de afirmación (las mismas en el Catálogo y en las revisiones); texto llano para la web en
 # config.js → NOMBRES_CUESTIONADOS
 CLASES = ("excluida", "mal_aplicado", "dudosa")
-# Firmes: niegan la presencia y llevan al nivel 5 de respaldo, con la regla cronológica. «dudosa» (el
+# Firmes: niegan la presencia y llevan al nivel 4 de respaldo, con la regla cronológica. «dudosa» (el
 # Catálogo no pudo confirmar el registro) solo impide que el herbario baste para el nivel 2: la especie
 # queda en el nivel 3 si nada más la documenta (decisión del autor, 2026-12-12).
 CLASES_FIRMES = ("excluida", "mal_aplicado")
