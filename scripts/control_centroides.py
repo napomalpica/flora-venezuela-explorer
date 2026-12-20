@@ -12,8 +12,10 @@ Motivos, por separado (un registro puede tener varios):
   incertidumbre     incertidumbre declarada > 10 km
   redondeada        latitud y longitud en grados o medios grados exactos
   centro            a < 2 km del centro geométrico del país, de un estado o de un municipio
-«fuerte» = no es un punto según la regla (todos los motivos menos «centro» solo, que es una sospecha
-que hay que comprobar con la etiqueta).
+«fuerte» = no es un punto según la regla: sin_localidad, solo_region o incertidumbre. «redondeada» y
+«centro» solos son sospechas que hay que comprobar con la etiqueta: una coordenada redondeada cuya
+etiqueta nombra un lugar concreto no es un centroide (decisión del autor, 2026-12-20; p. ej. 287
+registros de «17 km E of El Pauji by road…» en 4,5 / −61,5).
 
 Uso: python scripts/control_centroides.py [salida.csv]
 """
@@ -40,6 +42,7 @@ MAX_INCERTIDUMBRE_M = 10_000
 RADIO_CENTRO_KM = 2.0
 # Regiones amplias que nombra la tarea 12; solas no sitúan un ejemplar
 REGIONES = {"gran sabana", "la gran sabana", "llanos", "los llanos", "alto orinoco", "guayana", "andes", "los andes"}
+MOTIVOS_FUERTES = {"sin_localidad", "solo_region", "incertidumbre"}
 DIVISION = {"municipio", "mun", "mpio", "distrito", "distr", "dist", "dto", "departamento", "depto", "dept"}
 
 
@@ -128,7 +131,7 @@ def main():
             continue
         total += 1
         motivos, c = evaluar(row, lat, lon, lista, municipios)
-        fuerte = any(m != "centro" for m in motivos)
+        fuerte = any(m in MOTIVOS_FUERTES for m in motivos)
         k = (sp, round(lat, 3), round(lon, 3))
         puntos[k] += 1
         malos[k] += fuerte

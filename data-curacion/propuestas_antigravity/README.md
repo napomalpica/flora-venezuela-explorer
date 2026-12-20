@@ -401,7 +401,7 @@ Una coordenada **no es un punto** si cumple una sola de estas condiciones; la fi
 1. La localidad de la etiqueta está vacía o solo nombra el país, un estado, un municipio, un distrito o una región amplia («Gran Sabana», «Llanos», «Andes», «Alto Orinoco»), aunque la coordenada tenga muchos decimales.
 2. Es la misma coordenada de localidades claramente distintas.
 3. Su incertidumbre declarada o estimada supera los 10 km.
-4. Está redondeada al grado o al medio grado.
+4. Está redondeada al grado o al medio grado **y la etiqueta no nombra un lugar concreto**. Si lo nombra («17 km E of El Paují by road»), no es un centroide: sitúa el lugar con la etiqueta (`origen_coordenada` = `georreferenciada`) y anota en `nota` la coordenada redondeada; si no se puede situar a 10 km o menos, sin punto (decisión del autor, 2026-12-20).
 5. Cae fuera del estado de la etiqueta, en el mar o a una altitud incompatible con la etiqueta.
 
 Si está a menos de 2 km del centro geométrico del país, de un estado (`docs/explorador/data/estados.geojson`) o de un municipio (`municipios.geojson`), es **sospechosa**: solo se acepta si la etiqueta nombra un lugar concreto que está ahí, con su prueba. En la duda, sin punto.
