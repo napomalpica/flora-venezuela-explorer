@@ -43,6 +43,8 @@
 //   R18 Esfuerzo de muestreo (esfuerzo.geojson): ejemplares, especies y nivel de cada cuadro de 50 km, y
 //       todas las obras repartidas en tres grupos (con lugar, de área amplia, sin lugar).
 //   R20 Una obra no cuenta en un estado que no incluye aunque su área de estudio roce el límite.
+//   R21 Mapa de calor (js/calor.js): el número de cada lugar es el de especies distintas del filtro con un
+//       punto GPS a menos del radio (recálculo directo, por distancia de círculo máximo con Turf).
 //   R3  Fuentes separadas: cada clave bibliográfica sale solo de sus obras;
 //       los contadores de cada filtro (cualquiera / exclusivamente) coinciden
 //       con las especies que devuelve el filtro; la partición por clase de
@@ -586,6 +588,32 @@ for (const [OID, CORTA] of [["flora_llanos_duno_2007", "Flora de los Llanos"], [
   const obrasTodas = new Set(leer("explorador/data/obras.json").obras.map((o) => o.id_obra));
   const rep = [...M.obras_localizadas, ...M.obras_solo_amplias, ...M.obras_sin_sitio];
   check(rep.length === obrasTodas.size && rep.every((o) => obrasTodas.has(o)), `R18 todas las obras (${obrasTodas.size}) están en la capa: ${M.obras_localizadas.length} con lugar, ${M.obras_solo_amplias.length} de área amplia y ${M.obras_sin_sitio.length} sin lugar`);
+}
+
+// --- R21: mapa de calor, recálculo directo en lugares repartidos por la rejilla
+{
+  const cal = await imp("calor.js"), R = cfg.CALOR.radioKm;
+  const pts = GPS, porSp = new Map();
+  for (const p of pts) { if (!porSp.has(p[0])) porSp.set(p[0], []); porSp.get(p[0]).push(p); }
+  const G = cal.crearRejilla([-73.3657, 0.6493, -59.7958, 12.1951], cfg.CALOR.paso);
+  for (const a of cfg.CALOR.accesos) {
+    const sel = new Set(store.applyFilters({ ...store.FILTER_DEFAULTS(), bio: a.bio, threat: a.threat }).map((s) => s.id));
+    const { valores, especies } = cal.contarEspecies(G, porSp, sel, R);
+    let mal = 0, n = 0, suma = 0;
+    for (let c = 137; c < valores.length; c += 397) {
+      const lon = G.lon(c % G.nx), lat = G.lats[Math.floor(c / G.nx)], S1 = new Set(), S2 = new Set();
+      for (const p of pts) {
+        if (!sel.has(p[0]) || Math.abs(p[1] - lat) > 0.3 || Math.abs(p[2] - lon) > 0.3) continue;
+        const d = turf.distance([lon, lat], [p[2], p[1]]);
+        if (d <= R - 0.05) S1.add(p[0]);
+        if (d <= R + 0.05) S2.add(p[0]);
+      }
+      n++; suma += valores[c];
+      if (valores[c] < S1.size || valores[c] > S2.size) mal++;   // 50 m de margen: distancia plana frente a esférica
+    }
+    const conGps = [...sel].filter((id) => porSp.has(id)).length;
+    check(!mal && suma > 0 && especies === conGps, `R21 mapa de calor «${a.label}»: ${n - mal} de ${n} lugares coinciden; ${especies} de ${sel.size} especies con coordenadas`);
+  }
 }
 
 console.log(`\n${fails ? `${fails} comprobación(es) FALLIDA(S)` : "Todas las comprobaciones correctas"}.`);

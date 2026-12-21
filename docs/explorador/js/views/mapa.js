@@ -13,6 +13,7 @@ import { perfilHTML, perfilBreve } from "../perfil.js";
 import { createRelief } from "./mapa_relieve.js";
 import { createEsfuerzo } from "./mapa_esfuerzo.js";
 import { obraHeader, obraResumen, lineaObra, csvObra, cargarFichas, fichasListas } from "./mapa_obra.js";
+import { createCalor } from "./mapa_calor.js";
 import { createListaObras } from "./mapa_obras_lista.js";
 import { dibujarEsequibo, bajarEsequibo } from "../esequibo.js";
 
@@ -20,9 +21,10 @@ let AN = null;
 let REL = null;
 let ESF = null;
 let LISTA = null;
+let CALOR = null;
 
 const RAMP = ["#eef5dc", "#cfe39a", "#a9cf5e", "#7fb135", "#57891d", "#36600f", "#1f3d07"];
-const AREA_PRIORITY = ["esfuerzo", "zonas", "anp", "cuencas", "municipios", "ecosistemas", "paisajes", "estados"];
+const AREA_PRIORITY = ["esfuerzo", "zonas", "anp", "cuencas", "municipios", "ecosistemas", "paisajes", "estados", "calor"];
 const ECO_EXTRA_COLOR = "#cfcfc6";
 // Colores para «colorear por formación» (paleta cualitativa; se asignan por orden alfabético de
 // los nombres de la capa). Agua e intervenidas llevan colores fijos para no confundirse.
@@ -120,6 +122,7 @@ export async function render(root, { query }) {
   REL = createRelief({ S, writeQuery, renderLegend, renderMenu, disableLayer, analizarZona: (z) => AN.runZona(z) });
   REL.readQuery(query);
   LISTA = createListaObras({ S, abrirObra, fitObras });
+  CALOR = createCalor({ S, onFiltersChanged });
   ESF = createEsfuerzo({ S, selectArea, renderLegend, renderMenu, writeQuery, analizar: (a) => AN.runFromLayerArea(a) });
   if (S.menu === "analizar" || S.menu === "relieve") renderMenu();   // menú abierto mientras cargaba el mapa
   try {
@@ -153,6 +156,7 @@ export async function update({ query }) {
   await REL.restore();
   updateChoropleth();
   refreshPointLayers();
+  CALOR.pintar();
   renderLegend();
   renderMenu();
   const zq = S.zonaQ, cur = prevArea.type === "custom" ? AN.zoneQuery(prevArea) : {};
@@ -168,7 +172,7 @@ export async function update({ query }) {
 export function destroy() {
   S.token++;
   if (REL) REL.destroy();
-  AN = null; REL = null; ESF = null;   // se crean de nuevo con el mapa de la próxima visita
+  AN = null; REL = null; ESF = null; CALOR = null;   // se crean de nuevo con el mapa de la próxima visita
   if (S.offDocClick) S.offDocClick();
   if (S.map) { S.map.remove(); S.map = null; }
   S.mapReady = null;   // las acciones aplazadas hasta el estilo (mapa_analisis.js) no se repiten sobre un mapa cerrado
@@ -321,6 +325,11 @@ async function enableLayer(id, persist = true) {
   const m = S.map;
   if (POINT_LAYERS[id]) {
     await ensurePointsLayer(id);
+  } else if (id === "calor") {
+    if (m.getSource("src-calor")) { setLayerVisibility(id, true); CALOR.pintar(); }
+    else await CALOR.activar(["cultivadas-pts", "gps-pts"].find((l) => m.getLayer(l)));
+    if (S.map !== m) return;   // se salió del mapa mientras cargaban los puntos
+    if (!S.active.has(id)) setLayerVisibility(id, false);   // o se apagó la capa
   } else if (!m.getSource(`src-${id}`)) {
     const gj = id === "estados" ? S.geo.estados : await loadLayerGeo(L);
     m.addSource(`src-${id}`, { type: "geojson", data: gj, promoteId: id === "estados" ? "id" : "_i" });
@@ -390,7 +399,7 @@ function applyEcoStyle() {
 }
 
 function sublayers(id) {
-  const ids = { estados: ["estados-fill", "estados-line", "estados-hl"], ecosistemas: ["ecosistemas-fill", "ecosistemas-line", "ecosistemas-hl"], paisajes: ["paisajes-fill", "paisajes-line", "paisajes-hl"], anp: ["anp-fill", "anp-line", "anp-hl"], cuencas: ["cuencas-fill", "cuencas-line", "cuencas-hl"], municipios: ["municipios-fill", "municipios-line", "municipios-hl"], esfuerzo: ["esfuerzo-fill", "esfuerzo-line", "esfuerzo-est", "esfuerzo-hl"], zonas: ["zonas-fill", "zonas-line", "zonas-pt", "zonas-hl"], gps: ["gps-pts"], cultivadas: ["cultivadas-pts"] }[id] || [];
+  const ids = { estados: ["estados-fill", "estados-line", "estados-hl"], ecosistemas: ["ecosistemas-fill", "ecosistemas-line", "ecosistemas-hl"], paisajes: ["paisajes-fill", "paisajes-line", "paisajes-hl"], anp: ["anp-fill", "anp-line", "anp-hl"], cuencas: ["cuencas-fill", "cuencas-line", "cuencas-hl"], municipios: ["municipios-fill", "municipios-line", "municipios-hl"], esfuerzo: ["esfuerzo-fill", "esfuerzo-line", "esfuerzo-est", "esfuerzo-hl"], calor: ["calor-img", "calor-fill", "calor-line"], zonas: ["zonas-fill", "zonas-line", "zonas-pt", "zonas-hl"], gps: ["gps-pts"], cultivadas: ["cultivadas-pts"] }[id] || [];
   return ids.filter((l) => S.map && S.map.getLayer(l));
 }
 
@@ -406,7 +415,7 @@ function disableLayer(id) {
 
 function orderLayers() {
   // Orden de dibujo: estados < ecosistemas < cuencas < anp < zonas < gps < resaltes
-  const order = ["estados", "esfuerzo", "paisajes", "ecosistemas", "municipios", "cuencas", "anp", "zonas"];
+  const order = ["estados", "calor", "esfuerzo", "paisajes", "ecosistemas", "municipios", "cuencas", "anp", "zonas"];
   for (const id of order) for (const l of sublayers(id)) if (!l.endsWith("-hl")) S.map.moveLayer(l);
   for (const id of Object.keys(POINT_LAYERS)) for (const l of sublayers(id)) S.map.moveLayer(l);
   for (const id of order) if (S.map.getLayer(`${id}-hl`)) S.map.moveLayer(`${id}-hl`);
@@ -421,6 +430,7 @@ function setOpacity(id, v) {
   const base = { "estados-fill": 0.78, "ecosistemas-fill": 0.55, "paisajes-fill": 0.55, "anp-fill": 0.28, "cuencas-fill": 0.12, "municipios-fill": 0.06, "zonas-fill": 0.18, "esfuerzo-fill": ESF?.OPACIDAD ?? 0.85 };
   for (const l of sublayers(id)) {
     if (base[l] != null) S.map.setPaintProperty(l, "fill-opacity", base[l] * v);
+    if (l === "calor-img") S.map.setPaintProperty(l, "raster-opacity", v);
     if (l.endsWith("-pts")) S.map.setPaintProperty(l, "circle-opacity", 0.75 * v);
   }
 }
@@ -563,7 +573,7 @@ function featureAt(point) {
 function areaFromFeature(id, f) {
   const L = layerDef(id);
   const p = f.properties || {};
-  if (id === "estados") return { type: "estado", id: p.id, name: STATES[p.id] || p.name, props: p, layer: id };
+  if (id === "estados" || id === "calor") return { type: "estado", id: p.id, name: STATES[p.id] || p.name, props: p, layer: id };
   return { type: L.areaType, id: String(p._i), name: p[L.nameProp] || p.titulo || p.id_obra || `Polígono ${p._i}`, props: p, layer: id };
 }
 
@@ -585,6 +595,7 @@ function onMapHover(e) {
   const a = areaFromFeature(hit.id, hit.f);
   let extra = "";
   if (hit.id === "estados" && S.chor) extra = `<b>${fmt(S.chor.vals[a.id])}</b> especies`;
+  if (hit.id === "calor" && CALOR) extra = CALOR.resumen(e.lngLat);
   if (hit.id === "municipios") extra = esc([STATES[a.props.estado] || a.props.estado, a.props.nota].filter(Boolean).join(". "));
   if (hit.id === "esfuerzo") extra = ESF.resumenCuadro(Number(a.id));
   if (hit.id === "anp") extra = esc(a.props.categoria || "");
@@ -625,7 +636,7 @@ async function resolveAreaMeta(area) {
   if (area.type === "pais" || area.type === "custom") return area;
   if (area.type === "estado") {
     const f = S.geo.estados.features.find((x) => x.properties.id === area.id);
-    return { ...area, name: STATES[area.id] || area.id, props: f?.properties || {}, layer: "estados", geom: f?.geometry };
+    return { ...area, name: STATES[area.id] || area.id, props: f?.properties || {}, layer: S.active.has("calor") ? "calor" : "estados", geom: f?.geometry };
   }
   const L = LAYERS.find((l) => l.areaType === area.type);
   if (!L) return { type: "pais", id: "VE", name: "Venezuela" };
@@ -687,7 +698,7 @@ async function selectArea(area, { fly = true, fromUrl = false, keepSel = false }
 // Al analizar una formación vegetal se ve solo esa formación: las demás quedan ocultas (mismo
 // filtro que el selector de formaciones) y se apagan las capas de áreas que la tapan. Al salir de
 // la formación se restaura lo que había antes (S.vistaPrev). Petición del autor, 2026-12-03.
-const CAPAS_QUE_TAPAN = ["estados", "esfuerzo", "municipios", "anp", "cuencas", "zonas"];
+const CAPAS_QUE_TAPAN = ["estados", "calor", "esfuerzo", "municipios", "anp", "cuencas", "zonas"];
 // Unidad de paisaje analizada sola (clic en la capa o selector): su id en celdas.json
 const upDeZona = (a) => (a.type === "custom" && a.zona?.items.length === 1 && a.zona.items[0].tipo === "up" && !a.zona.alt && !a.zona.formaciones ? a.zona.items[0].id : null);
 async function vistaFormacion(area) {
@@ -1319,8 +1330,14 @@ function renderMenu() {
   bindEcoSelector(menu);
   if (S.menu === "literatura" && LISTA) { LISTA.bind(menu, renderMenu); LISTA.marcar(); }
   $$("input[data-layer]", menu).forEach((i) => i.addEventListener("change", async () => {
-    if (i.checked) { i.disabled = true; await enableLayer(i.dataset.layer); i.disabled = false; if (i.dataset.layer === "esfuerzo" && S.active.has("estados")) disableLayer("estados"); } else disableLayer(i.dataset.layer);
+    if (i.checked) { i.disabled = true; await enableLayer(i.dataset.layer); i.disabled = false; if (i.dataset.layer === "esfuerzo" && S.active.has("estados")) disableLayer("estados"); unSoloFondo(i.dataset.layer); } else disableLayer(i.dataset.layer);
   }));
+}
+
+// El mapa de calor cubre el país entero: no convive con la riqueza por estado ni con el esfuerzo de muestreo
+function unSoloFondo(id) {
+  const fuera = id === "calor" ? ["estados", "esfuerzo"] : ["estados", "esfuerzo"].includes(id) ? ["calor"] : [];
+  for (const x of fuera) if (S.active.has(x)) disableLayer(x);
 }
 
 // Selector de formaciones vegetales (capa «Formaciones vegetales» activa): color por riesgo o por
@@ -1444,6 +1461,7 @@ function onFiltersChanged(keepMenu = false) {
   S.page = 1;
   updateChoropleth();
   refreshPointLayers();
+  CALOR?.pintar();
   writeQuery();
   renderPanel();
   renderLegend();
@@ -1453,15 +1471,15 @@ function onFiltersChanged(keepMenu = false) {
   }
 }
 
-// Capas cuyo dibujo cambia al filtrar plantas: la riqueza por estado y los puntos de ejemplares
-const capaDePlantas = () => S.active.has("estados") || Object.keys(POINT_LAYERS).some((id) => S.active.has(id));
+// Capas cuyo dibujo cambia al filtrar plantas: la riqueza por estado, el mapa de calor y los puntos de ejemplares
+const capaDePlantas = () => S.active.has("estados") || S.active.has("calor") || Object.keys(POINT_LAYERS).some((id) => S.active.has(id));
 // El esfuerzo de muestreo cuenta todas las plantas: solo, el filtro no tiene nada que cambiar en el mapa
 const soloEsfuerzo = () => S.active.has("esfuerzo") && !capaDePlantas() && ["pais", "esfuerzo"].includes(S.area.type);
 
 function alcanceFiltro() {
   if (soloEsfuerzo()) return "La capa «Esfuerzo de muestreo» cuenta todas las plantas y no usa este filtro.";
   return capaDePlantas() ? "Cambia el mapa y las plantas del panel."
-    : "Cambia las plantas del panel, no el dibujo del mapa. Para verlo en el mapa, activa en «Distribución» la riqueza por estado o los ejemplares.";
+    : "Cambia las plantas del panel, no el dibujo del mapa. Para verlo en el mapa, activa en «Distribución» la riqueza por estado, el mapa de calor o los ejemplares.";
 }
 
 // Botón del filtro y aviso sobre el mapa con el filtro puesto
@@ -1476,7 +1494,14 @@ function renderFiltroActivo() {
   if (box.hidden) { box.innerHTML = ""; return; }
   const n = S.filtered.length;
   box.innerHTML = `<div><b>${fmt(n)}</b> ${n === 1 ? "especie" : "especies"}${filterSentence()}${capaDePlantas() ? "" : `<small>${esc(alcanceFiltro())}</small>`}</div>
+    ${["estados", "calor"].some((id) => S.active.has(id)) ? `<div class="seg map-modo" role="group" aria-label="Cómo verlas en el mapa">${[["estados", "Por estado"], ["calor", "Mapa de calor"]].map(([id, l]) => `<button type="button" data-modo="${id}" aria-pressed="${S.active.has(id)}" class="${S.active.has(id) ? "on" : ""}">${l}</button>`).join("")}</div>` : ""}
     <button type="button" id="map-filter-off">Quitar filtro</button>`;
+  $$("[data-modo]", box).forEach((b) => b.addEventListener("click", async () => {
+    if (S.active.has(b.dataset.modo)) return;
+    b.disabled = true;
+    await enableLayer(b.dataset.modo);
+    unSoloFondo(b.dataset.modo);
+  }));
   $("#map-filter-off", box).addEventListener("click", () => { S.filters = FILTER_DEFAULTS(); onFiltersChanged(); });
 }
 
@@ -1514,6 +1539,7 @@ function renderLegend() {
     else if (id === "anp") body = `<ul class="lg-items"><li><span class="sq" style="background:#3f7d20;opacity:.6"></span>Área protegida</li></ul>`;
     else if (id === "cuencas") body = `<ul class="lg-items"><li><span class="sq line" style="border-color:#2b6f9e"></span>Límite de cuenca</li></ul>`;
     else if (id === "municipios") body = `<ul class="lg-items"><li><span class="sq line" style="border-color:#e0a030"></span>Límite de municipio</li></ul>`;
+    else if (id === "calor") body = CALOR ? CALOR.leyendaHTML() : "";
     else if (id === "esfuerzo") body = ESF ? ESF.leyendaHTML() : "";
     else if (id === "zonas") body = `<ul class="lg-items"><li><span class="sq line dash" style="border-color:#a33f2a"></span>Área de estudio</li></ul>`;
     cards.push(`<article class="lg-card" data-id="${id}">
@@ -1533,6 +1559,7 @@ function renderLegend() {
   lg.hidden = !cards.length;
   if (relCard) REL.bindLegend(lg);
   if (ESF) ESF.bindVistas(lg);
+  if (CALOR) CALOR.bind(lg);
   $$("[data-off]", lg).forEach((b) => b.addEventListener("click", () => disableLayer(b.dataset.off)));
   $("[data-eco-menu]", lg)?.addEventListener("click", () => { S.menu = "ecosistemas"; renderMenu(); });
   $$("[data-op]", lg).forEach((r) => r.addEventListener("input", () => setOpacity(r.dataset.op, Number(r.value))));

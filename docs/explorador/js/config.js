@@ -696,6 +696,20 @@ export const ESFUERZO_VISTAS = [
     clases: ["ninguno", "solo de un área mayor que incluye el cuadro", "1 de un lugar del cuadro", "2 a 4", "5 a 9", "10 o más"], nota: "Obras publicadas que estudian el cuadro o un lugar de él." },
 ];
 
+// Mapa de calor de las plantas del filtro (js/calor.js, js/views/mapa_calor.js). El radio es el que dice la leyenda.
+export const CALOR = {
+  radioKm: 25,
+  paso: 0.05,   // grados por celda (unos 5,5 km)
+  rampa: ["#ffe9a8", "#fdc25e", "#f58b35", "#dc4c25", "#a81d24", "#5e0a22"],
+  accesos: [
+    { label: "Todas", bio: "", threat: "" },
+    { label: "Endémicas", bio: "0", threat: "" },
+    { label: "Amenazadas (Libro Rojo)", bio: "", threat: "lr" },
+    { label: "Amenazadas (UICN)", bio: "", threat: "iu" },
+    { label: "Endémicas y amenazadas (Libro Rojo)", bio: "0", threat: "lr" },
+  ],
+};
+
 export const LAYERS = [
   {
     id: "estados", group: "biodiversidad", areaType: "estado", selectable: true, defaultOn: true,
@@ -703,6 +717,12 @@ export const LAYERS = [
     source: "estados", path: "data/estados.geojson", idProp: "id", nameProp: "name",
     citation: `Límites estatales: ${refCite("provitaEstados")}. Modelo de elevación SRTM: ${refCite("srtm")}.`,
     info: "Número de especies con al menos una de las evidencias activas en cada estado, tras aplicar los filtros taxonómicos.",
+  },
+  {
+    id: "calor", group: "biodiversidad", areaType: "estado", selectable: true, defaultOn: false,
+    label: "Mapa de calor",
+    citation: `${refCite("gbif")}; ${refCite("pterido")}. Límites estatales: ${refCite("provitaEstados")}.`,
+    info: `Dónde se concentran las plantas elegidas en «Filtrar plantas», por ejemplo las endémicas o las amenazadas. Cuenta especies distintas con ejemplares a menos de ${CALOR.radioKm} km de cada lugar; las que no tienen coordenadas no aparecen.`,
   },
   {
     id: "esfuerzo", group: "exploracion", areaType: "esfuerzo", selectable: true, defaultOn: false,
