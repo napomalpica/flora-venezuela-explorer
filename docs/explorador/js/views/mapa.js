@@ -2,7 +2,7 @@
 // Vista Mapa (inspirada en Global Forest Watch):
 //   carril de grupos | menú de capas/filtros | mapa | leyenda | panel de análisis
 // =============================================================================
-import { LAYERS, LAYER_GROUPS, ESFUERZO_VISTAS, BASEMAPS, DEFAULT_BASEMAP, STATES, CONS, CONS_ORDER, BIO_COLORS, EVIDENCE, EVIDENCE_BY_KEY, PAGE_SIZE, WORK_KEYS, EVIDENCE_GROUPS, NOMBRE_LLANO, DEFAULT_EV_KEYS, CHOR_DEFAULT_KEYS, COUNTED_KEYS, cuentaComoPresencia, REGIONES_PAISAJE, RESPALDO_NIVELES, INVASORAS, iucnDownloadDate, consLabel, consInk, csvCons, refName, citaEnTexto, REFS } from "../config.js";
+import { LAYERS, LAYER_GROUPS, ESFUERZO_VISTAS, BASEMAPS, DEFAULT_BASEMAP, STATES, CONS, CONS_ORDER, BIO_COLORS, EVIDENCE, EVIDENCE_BY_KEY, PAGE_SIZE, WORK_KEYS, EVIDENCE_GROUPS, NOMBRE_LLANO, DEFAULT_EV_KEYS, CHOR_DEFAULT_KEYS, COUNTED_KEYS, cuentaComoPresencia, REGIONES_PAISAJE, RESPALDO_NIVELES, INVASORAS, iucnDownloadDate, consLabel, consInk, csvCons, refName, citaEnTexto, REFS, ESEQUIBO } from "../config.js";
 import { DB, loadJSON, getEvidence, getGpsPoints, getCultivadas, getEcoFlora, getObras, getRespaldo, getInvasoras, nivelesRespaldo, nivelLabel, respSinContar, estatusOpciones, estatusLabel, leerFiltros, applyFilters, facetPools, FILTER_DEFAULTS, filtersActive, norm, multi, toggleValue, matchOne, taxonHref } from "../store.js";
 import { resolveArea, countEvidence, evidenceDef, matchEvidence, orderedKeys, presenceClass } from "../evidence.js";
 import { setQuery } from "../nav.js";
@@ -14,6 +14,7 @@ import { createRelief } from "./mapa_relieve.js";
 import { createEsfuerzo } from "./mapa_esfuerzo.js";
 import { obraHeader, obraResumen, lineaObra, csvObra, cargarFichas, fichasListas } from "./mapa_obra.js";
 import { createListaObras } from "./mapa_obras_lista.js";
+import { dibujarEsequibo, bajarEsequibo } from "../esequibo.js";
 
 let AN = null;
 let REL = null;
@@ -242,7 +243,7 @@ function initMap() {
         ...(b.labels ? [{ id: "labels", type: "raster", source: "labels" }] : []),
       ],
     },
-    bounds: [[-73.5, 0.5], [-59.5, 12.4]],
+    bounds: [[-73.5, 0.5], [-58, 12.4]],
     fitBoundsOptions: { padding: 20 },
     attributionControl: { compact: true },
     maxZoom: 15,
@@ -257,6 +258,7 @@ function initMap() {
     S.map.once("style.load", ok);
     const iv = setInterval(() => { if (!S.map) return clearInterval(iv); if (S.map.isStyleLoaded()) { clearInterval(iv); ok(); } }, 200);
   });
+  S.mapReady.then(() => S.map && dibujarEsequibo(S.map, { antes: S.map.getStyle().layers.find((l) => !["bg", "base"].includes(l.id))?.id }));
   $("#map").dataset.dark = b.dark ? "1" : "";
   S.map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
   S.map.addControl(new maplibregl.ScaleControl({ unit: "metric" }), "bottom-right");
@@ -408,6 +410,7 @@ function orderLayers() {
   for (const id of order) for (const l of sublayers(id)) if (!l.endsWith("-hl")) S.map.moveLayer(l);
   for (const id of Object.keys(POINT_LAYERS)) for (const l of sublayers(id)) S.map.moveLayer(l);
   for (const id of order) if (S.map.getLayer(`${id}-hl`)) S.map.moveLayer(`${id}-hl`);
+  bajarEsequibo(S.map);
   if (REL) REL.raise();
   if (S.map.getLayer("labels")) S.map.moveLayer("labels");
   for (const l of ["ana-sel-fill", "ana-sel-line", "ana-hits", "ana-draw-fill", "ana-draw-line", "ana-draw-pt"]) if (S.map.getLayer(l)) S.map.moveLayer(l);
@@ -675,7 +678,7 @@ async function selectArea(area, { fly = true, fromUrl = false, keepSel = false }
   if (fly && area.type === "custom") { const b = area.report.bbox; S.map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: 50, maxZoom: 12, duration: 700 }); }
   else if (fly && area.toda) fitObras([area.props.id_obra]);
   else if (fly && area.geom) S.map.fitBounds(bboxOf(area.geom), { padding: { top: 40, bottom: 40, left: 40, right: 40 }, maxZoom: 9, duration: 700 });
-  if (area.type === "pais" && fly) S.map.fitBounds([[-73.5, 0.5], [-59.5, 12.4]], { padding: 20, duration: 600 });
+  if (area.type === "pais" && fly) S.map.fitBounds([[-73.5, 0.5], [-58, 12.4]], { padding: 20, duration: 600 });
   $("#map-hint").hidden = area.type !== "pais";
   writeQuery();
   renderPanel();
@@ -802,8 +805,10 @@ function areaHeader() {
     // Formación vegetal: su ficha arriba (la altitud la explica el informe, con su cita)
     if (fz) lines.push(...formacionLines(fz, { altitud: false }));
     if (a.zona?.items.some((x) => x.tipo === "poligono")) lines.push(`<span class="small muted">El polígono dibujado o subido no se guarda en el enlace: descárgalo si quieres conservarlo.</span>`);
+    // Menos del 5 %: diferencias de trazado entre capas en la frontera
+    if (a.esequiba >= 0.05 && !soloEsequiba()) lines.push(`<span class="note-inline">El ${pct(a.esequiba, 1)} ${esc(ESEQUIBO.notaZona)}</span>`);
   } else if (a.type === "pais") {
-    lines.push("Pulsa un estado, o usa «Analizar», para ver las plantas de una zona.");
+    lines.push("Pulsa un estado, o usa «Analizar», para ver las plantas de una zona.", `<span class="small">${esc(ESEQUIBO.nota)}</span>`);
   }
   return `<div class="panel-head">
     ${a.type !== "pais" ? `<button type="button" class="back-link" id="area-reset">‹ Venezuela</button>` : ""}
@@ -844,7 +849,7 @@ function renderPanel() {
     : S.tab === "especies"
     ? fuentesWidget(ev, base, sel.length, { plegado: true }) + speciesList(sel)
     : (S.area.type === "pais" ? "" : cifrasWidget(base, sel.length)) + fuentesWidget(ev, base, sel.length) + paisajeWidget()
-      + summaryWidgets(scoped(sel)) + (S.area.type === "custom" ? AN.reportWidgets() : "");
+      + (soloEsequiba() ? "" : summaryWidgets(scoped(sel))) + (S.area.type === "custom" ? AN.reportWidgets() : "");
   $$("details[data-fold]", body).forEach((d) => {
     if (S.folds.has(d.dataset.fold)) d.open = S.folds.get(d.dataset.fold);
     $("summary", d).addEventListener("click", () => S.folds.set(d.dataset.fold, !d.open));
@@ -882,7 +887,9 @@ const plantas = (n) => `${fmt(n)} ${plural(n, "planta", "plantas")}`;
 
 /** Las cifras del área. Tres grupos que no se mezclan: georreferenciadas dentro del polígono, citadas sin
  *  coordenadas y, aparte, posibles. Solo las dos primeras suman «plantas registradas». */
+const soloEsequiba = () => S.area.esequiba >= 0.05 && !S.area.report?.states.length;
 function cifrasWidget(base, nLista) {
+  if (soloEsequiba()) return widget("Guayana Esequiba", `<p>${esc(ESEQUIBO.notaZonaEntera)}</p>`);
   const c = { geo: [], cita: [], potencial: [], dudoso: [], cultivada: [] };
   for (const id of base) {
     const r = S.evMap.get(id), k = presenceClass(r);
@@ -987,6 +994,7 @@ function soloLink(k, n, texto = plural(n, "solo está en esta fuente", "solo est
 const ordenPais = (ev) => [...ev.present.filter((k) => /^src\d+$/.test(k)), ...ev.present.filter((k) => !/^src\d+$/.test(k)).sort((a, b) => ev.count[b] - ev.count[a])];
 function fuentesWidget(ev, base, selN, { plegado = false } = {}) {
   const titulo = "¿De dónde salen estos datos?";
+  if (soloEsequiba()) return "";
   if (!ev.present.length) return widget(titulo, `<p class="muted">No hay plantas${filterSentence()} en esta zona.</p>`);
   const filas = (keys) => barList(keys.map((k) => {
     const d = evidenceDef(k), obras = d.works ? nObras(k, base) : 0;
@@ -1453,7 +1461,7 @@ const soloEsfuerzo = () => S.active.has("esfuerzo") && !capaDePlantas() && ["pai
 function alcanceFiltro() {
   if (soloEsfuerzo()) return "La capa «Esfuerzo de muestreo» cuenta todas las plantas y no usa este filtro.";
   return capaDePlantas() ? "Cambia el mapa y las plantas del panel."
-    : "Cambia las plantas del panel, no el dibujo del mapa. Para verlo en el mapa, activa en «Biodiversidad» la riqueza por estado o los ejemplares.";
+    : "Cambia las plantas del panel, no el dibujo del mapa. Para verlo en el mapa, activa en «Distribución» la riqueza por estado o los ejemplares.";
 }
 
 // Botón del filtro y aviso sobre el mapa con el filtro puesto

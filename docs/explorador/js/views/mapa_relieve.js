@@ -209,7 +209,7 @@ export function createRelief(ctx) {
       // Solo al activarlo el usuario: al restaurar desde la URL se respeta lo que diga «capas».
       if (!fromUrl && S.active.has("estados")) {
         ctx.disableLayer("estados");
-        toast("Se ocultó la coropleta de riqueza por estado para ver el relieve. Puedes reactivarla en «Biodiversidad».", 5000);
+        toast("Se ocultó la coropleta de riqueza por estado para ver el relieve. Puedes reactivarla en «Distribución».", 5000);
       }
     }
     R.on = on;

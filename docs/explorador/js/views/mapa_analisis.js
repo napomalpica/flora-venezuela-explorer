@@ -7,6 +7,7 @@ import { STATES, CONS, refFull, refName, refCite, refIn, consLabel } from "../co
 import { DB } from "../store.js";
 import { analyzeSelection, selectionSummary, territoryCatalog, municipioNombre, getCeldas, TERRITORY_TYPES, citaPagina, readUploadedFile, normalizeUpload, FULL_COVER_PCT, ALT_BAND_M, BORDE_FORMACION_PCT } from "../analisis.js";
 import { altitudExtremos } from "../perfil.js";
+import { parteEnEsequiba } from "../esequibo.js";
 import { $, $$, esc, fmt, fold, toast, downloadCSV, slug, ICONS, articuloPlural } from "../ui.js";
 
 export function createAnalyzer(ctx) {
@@ -193,7 +194,8 @@ export function createAnalyzer(ctx) {
       const formFuera = kept ? all.filter((f) => !kept.has(f.idx)).map((f) => f.name) : [];
       // El nombre lleva el recorte de altitud, si lo hay («Venezuela · 2.000–3.000 m», «Bolívar · desde 1.000 m»)
       const altNom = zona.alt ? zona.alt[1] == null ? ` · desde ${fmt(zona.alt[0] ?? 0)} m` : ` · ${fmt(zona.alt[0] ?? 0)}–${fmt(zona.alt[1])} m` : "";
-      const area = { type: "custom", id: "custom", name: zoneName(zona.items) + altNom, formFuera, source: "zona", notas: notes, geom: report.feature, report, zona: { ...zona, items: [...zona.items] }, opts: { disabledWorks: new Set(), includeNoAlt: S.includeNoAlt || false } };
+      const esequiba = report.outsideM2 > 1e6 ? await parteEnEsequiba(report.feature) : 0;
+      const area = { type: "custom", id: "custom", name: zoneName(zona.items) + altNom, formFuera, esequiba, source: "zona", notas: notes, geom: report.feature, report, zona: { ...zona, items: [...zona.items] }, opts: { disabledWorks: new Set(), includeNoAlt: S.includeNoAlt || false } };
       await ctx.selectArea(area, opts);
     } catch (err) {
       console.error(err);

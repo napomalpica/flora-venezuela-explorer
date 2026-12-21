@@ -221,8 +221,7 @@ def aplicar(payload: dict, path: str = LISTA_CSV, audit_path: str = AUDIT_CSV, e
         elif previa != "NE":
             a[I_LR] = "NE"
             a[I_LR_EXTRA] = ""
-            a[I_LR_TRACE] = (f"El Excel base le asignaba {previa}, pero la especie no figura en la lista "
-                             f"publicada ({REF}); se descarta ese valor (posible fila desplazada)")
+            a[I_LR_TRACE] = (f"No figura en la lista roja publicada ({REF}): sin categoría")
             stats["excel_descartado_no_figura_en_lista"] += 1
             stats[f"cambio_{previa}->NE"] += 1
             stats["especies_que_cambian"] += 1

@@ -34,6 +34,7 @@ from flora_hash import sellar  # noqa: E402  (sello de coherencia de ids)
 import coordenadas_relleno  # noqa: E402  (centro del país o de un estado: no da altitud)
 import leer_gbif  # noqa: E402  (lectura única de GBIF: TSV sin comillas, sin ausencias ni fósiles)
 from territorio import TECHO_ALTITUD_M  # noqa: E402
+import citas  # noqa: E402  (notas publicadas sin repetir la cita de la obra)
 import calidad_gbif  # noqa: E402  (regla única de calidad de GBIF: cultivo, altitud, conflicto de estado)
 
 try:
@@ -699,6 +700,8 @@ def main():
         obras_list = raw_idx if isinstance(raw_idx, list) else (raw_idx.get("obras") or raw_idx.get("catalogos") or [])
 
         total_reg_links = 0
+        with (ROOT / "data-curacion" / "citas_obras.csv").open("r", encoding="utf-8-sig", newline="") as f:
+            citas_completas = {r["id_obra"]: r["cita_completa"] for r in csv.DictReader(f)}
         desfasados = 0          # filas cuyo baseId guardado ya no apunta a la especie de ese nombre
         for meta in obras_list:
             oid = meta.get("id_obra")
@@ -749,7 +752,7 @@ def main():
                     "states": parsed["states"],
                     "alt_min": parsed["alt_min"],
                     "alt_max": parsed["alt_max"],
-                    "notas": parsed["notas"],
+                    "notas": citas.nota_publica(parsed["notas"], citas_completas.get(oid, "")),
                     "nombre_obra": parsed["nombre_obra"],
                 }
                 if parsed["lugares"]:

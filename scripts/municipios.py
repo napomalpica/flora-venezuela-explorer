@@ -40,7 +40,7 @@ from pathlib import Path
 
 import numpy as np
 import shapely
-from shapely.geometry import mapping
+from shapely.geometry import mapping, shape
 from shapely.ops import unary_union
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -49,6 +49,7 @@ CAPA = (ROOT / "data-fuentes" / "gis" / "municipios" / "Limites_municipales_de_v
 CAPA_INE = ROOT / "data-fuentes" / "gis" / "municipios" / "INE_2001_parroquias_sucre" / "sucre_parroquias.shp"
 F_DISTRITOS = ROOT / "data-curacion" / "distritos_municipios.csv"
 SALIDA = ROOT / "docs" / "explorador" / "data" / "municipios.geojson"
+SALIDA_ESEQUIBO = SALIDA.with_name("guayana_esequiba.geojson")
 CITA = ("Instituto Geográfico de Venezuela Simón Bolívar (IGVSB). 2016. Límites municipales de Venezuela. "
         "Capa vectorial (WGS84). Límite entre Andrés Mata y Bermúdez (Sucre): Instituto Nacional de Estadística "
         "(INE). 2001. Límites de parroquias del estado Sucre. Capa vectorial.")
@@ -237,6 +238,26 @@ def _redondear(c):
     return [_redondear(x) for x in c]
 
 
+def escribir_esequibo() -> None:
+    """Contorno de la Guayana Esequiba (territorio en reclamación; dm_cent 26 de la capa del IGVSB, 2016) para
+    dibujarla vacía en los mapas. El estudio no la incluye: ningún dato ni conteo usa este polígono."""
+    import geopandas as gpd
+    d = gpd.read_file(CAPA).to_crs(4326)
+    g = shapely.make_valid(d[d.dm_cent == "26"].geometry.union_all())
+    estados = json.loads(SALIDA.with_name("estados.geojson").read_text(encoding="utf-8"))["features"]
+    g = _poligonos(g.simplify(TOL_SIMPLIFICAR).difference(unary_union([shapely.make_valid(shape(f["geometry"])) for f in estados])))
+    # fuera las astillas que deja la diferencia de trazado entre las dos capas
+    g = max(g.geoms, key=lambda p: p.area) if g.geom_type == "MultiPolygon" else g
+    c = shapely.maximum_inscribed_circle(g).coords[0]   # centro de la parte más ancha: ahí cabe el rótulo
+    geo = mapping(g)
+    feat = {"type": "Feature", "properties": {"name": "Guayana Esequiba", "rotulo": [round(c[0], 3), round(c[1], 3)]},
+            "geometry": {"type": geo["type"], "coordinates": _redondear(geo["coordinates"])}}
+    with SALIDA_ESEQUIBO.open("w", encoding="utf-8") as f:
+        json.dump({"type": "FeatureCollection", "meta": {"cita": CITA.split(" Límite entre")[0]}, "features": [feat]}, f,
+                  ensure_ascii=False, separators=(",", ":"))
+    print(f"{SALIDA_ESEQUIBO.relative_to(ROOT)}: {SALIDA_ESEQUIBO.stat().st_size / 1e3:.0f} KB")
+
+
 def escribir_geojson(m: Municipios) -> None:
     # coverage_simplify simplifica una sola vez los límites comunes: los municipios vecinos siguen encajando
     simples = shapely.coverage_simplify(m.geoms, TOL_SIMPLIFICAR)
@@ -254,3 +275,4 @@ def escribir_geojson(m: Municipios) -> None:
 
 if __name__ == "__main__":
     escribir_geojson(Municipios())
+    escribir_esequibo()

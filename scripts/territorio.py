@@ -86,3 +86,25 @@ def nombre_area(code: str, nombre_wcvp: str) -> str:
 # calidad_gbif.py, build_explorador_data.py y asignar_poligonos_regionales.py.
 TOLERANCIA_FRONTERA_KM = 0.5
 TOLERANCIA_FRONTERA_GRADOS = TOLERANCIA_FRONTERA_KM / 111.0
+
+# Guayana Esequiba: el estudio no la incluye y los mapas la dibujan vacía (decisión del autor, 2026-12-21).
+# Un punto dentro de su contorno y a más de esta distancia de todo estado no se publica (mismo umbral que el
+# conflicto de estado, calidad_gbif.py). Más cerca se conserva: en la zona del Roraima los trazados de las
+# capas de estados y de municipios difieren unos kilómetros.
+DIST_ESEQUIBO_KM = 10.0
+
+
+def en_esequiba(puntos) -> list[bool]:
+    """Para cada (lat, lon): si queda dentro de la Guayana Esequiba, lejos del límite de los estados."""
+    import json
+    from pathlib import Path
+
+    import shapely
+    from shapely.geometry import shape
+    datos = Path(__file__).resolve().parents[1] / "docs" / "explorador" / "data"
+    leer = lambda n: [shape(f["geometry"]) for f in json.loads((datos / n).read_text(encoding="utf-8"))["features"]]  # noqa: E731
+    puntos = list(puntos)
+    dentro = shapely.contains_xy(leer("guayana_esequiba.geojson")[0], [p[1] for p in puntos], [p[0] for p in puntos])
+    estados = leer("estados.geojson")
+    return [bool(d) and min(e.distance(shapely.Point(p[1], p[0])) for e in estados) * 111.0 > DIST_ESEQUIBO_KM
+            for d, p in zip(dentro, puntos)]

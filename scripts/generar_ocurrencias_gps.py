@@ -19,6 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from flora_hash import sellar  # noqa: E402  (sello de coherencia de ids)
+import territorio
 import coordenadas_relleno  # noqa: E402  (centro del país o de un estado: no es un punto GPS)
 import leer_gbif  # noqa: E402  (lectura única de GBIF)
 import calidad_gbif  # noqa: E402  (regla única de calidad de GBIF: conflicto de estado, cultivo, incertidumbre, altitud)
@@ -402,6 +403,8 @@ def main():
         correcciones_spp[sp_id].append(e)
 
     points = [[sp_id, lat, lon, src, cnt] for (sp_id, lat, lon, src), cnt in grid_counts.items()]
+    fuera = territorio.en_esequiba((p[1], p[2]) for p in points)   # el estudio no incluye la Guayana Esequiba
+    points = [p for p, f in zip(points, fuera) if not f]
     unique_species = len({p[0] for p in points})
     gbif_spp = len({p[0] for p in points if p[3] == "G"})
     pter_spp = len({p[0] for p in points if p[3] == "P"})
@@ -413,6 +416,7 @@ def main():
             "gbif_species": gbif_spp,
             "pterido_species": pter_spp,
             "precision_dec": 3,
+            "esequiba_excluidos": sum(fuera),
             "gbif_coordenadas_relleno_excluidas": dict(excluidas),
             "gbif_calidad_excluidas": dict(sorted(excluidas_calidad.items())),
             "pterido_coordenadas_relleno_excluidas": dict(excluidas_relleno_p),

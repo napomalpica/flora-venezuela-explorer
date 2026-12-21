@@ -27,6 +27,8 @@ import csv
 import json
 from pathlib import Path
 
+import citas
+
 ROOT = Path(__file__).resolve().parents[1]
 ENTRADA = ROOT / "data-curacion" / "altitud_formaciones.csv"
 SALIDA = ROOT / "docs" / "explorador" / "data" / "formaciones_alt.json"
@@ -50,7 +52,7 @@ def generar() -> dict:
             a1 = int(r["alt_max"]) if r["alt_max"].strip() else None
             if a1 is not None and a0 >= a1:
                 raise ValueError(f"altitud_formaciones.csv: fila incompleta o rango inválido para «{f}»")
-            out[f] = {"alt_min": a0, "alt_max": a1, "cita": r["cita"].strip(), "pagina": r["pagina"].strip(), "nota": r["nota"].strip()}
+            out[f] = {"alt_min": a0, "alt_max": a1, "cita": r["cita"].strip(), "pagina": r["pagina"].strip(), "nota": citas.nota_publica(r["nota"])}
     payload = {"meta": {"fuente": "data-curacion/altitud_formaciones.csv (rangos de la bibliografía, con página)",
                         "sin_rango": sorted(sin_rango)}, "formaciones": out}
     SALIDA.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

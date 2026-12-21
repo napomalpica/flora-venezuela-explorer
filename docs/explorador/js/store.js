@@ -72,6 +72,7 @@ export async function initCore(onMsg = () => {}) {
       bio: Number(a[23] ?? 1),
       lrTrace: a[24] || "",
       author: a[25] || "",   // autor del nombre aceptado según la WCVP (POWO manda)
+      habitSrc: a[26] ?? 2,  // fuente de la forma de vida: 0 Nuevo Catálogo, 1 WCVP, 2 ninguna (familia o sin dato)
       synonyms: [],
     };
     sp.endemic = sp.bio === 0;

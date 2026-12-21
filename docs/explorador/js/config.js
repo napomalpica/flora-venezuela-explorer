@@ -79,7 +79,7 @@ export const REFS = {
   // al cargar una versión nueva, la cita cambia sola. Se rellenan con rellenarCita().
   iucn: {
     nombre: "Lista Roja de Especies Amenazadas de la UICN",
-    corta: "UICN ({iucn_anio})",
+    corta: "IUCN ({iucn_anio})",
     completa: "IUCN. {iucn_anio}. The IUCN Red List of Threatened Species. Version {iucn_lista_version}. https://www.iucnredlist.org. https://doi.org/{iucn_doi} (copia en GBIF.org; datos descargados: {iucn_fecha}).",
   },
   arbolesEndemicos: {
@@ -165,8 +165,8 @@ export const REFS = {
   },
   provitaEstados: {
     nombre: "Límites estatales",
-    corta: "Provita (s. f.)",
-    completa: "Provita. s. f. Límites estatales de Venezuela. Geoportal de Provita.",
+    corta: "Provita (s. f. b)",
+    completa: "Provita. s. f. b. Límites estatales de Venezuela. Geoportal de Provita.",
   },
   provitaANP: {
     nombre: "Áreas naturales protegidas",
@@ -175,8 +175,8 @@ export const REFS = {
   },
   provitaCuencas: {
     nombre: "Cuencas hidrográficas",
-    corta: "Provita (s. f.)",
-    completa: "Provita. s. f. Cuencas hidrográficas de Venezuela. Geoportal de Provita.",
+    corta: "Provita (s. f. a)",
+    completa: "Provita. s. f. a. Cuencas hidrográficas de Venezuela. Geoportal de Provita.",
   },
   division1961: {
     nombre: "Código de la división político-territorial de la República",
@@ -312,12 +312,22 @@ export const CITAS = {
   gps: `${refIn("gbif")}; ${refIn("pterido")}`,
 };
 
+// Guayana Esequiba: se dibuja vacía en los mapas (js/esequibo.js); ningún dato ni conteo la incluye
+export const ESEQUIBO = {
+  nombre: "Guayana Esequiba",
+  rotulo: ["Territorio en reclamación", "sin datos"],
+  nota: "Este estudio no incluye la Guayana Esequiba, territorio en reclamación por Venezuela: aparece rayada en los mapas, sin datos.",
+  notaZona: "de esta zona está en la Guayana Esequiba, territorio en reclamación por Venezuela que este estudio no incluye. No hay datos de esa parte.",
+  notaZonaEntera: "Esta zona está en la Guayana Esequiba, territorio en reclamación por Venezuela que este estudio no incluye. Que no haya datos no significa que no haya plantas.",
+};
+
 export const PATHS = {
   flora: PORTAL + "flora.json",
   fichas: PORTAL + "fichas_detalle.json",
   gps: PORTAL + "ocurrencias_gps.json",
   ecoFlora: PORTAL + "ecosistemas_flora.json",
   estados: "data/estados.geojson",
+  esequibo: "data/guayana_esequiba.geojson",
   evidencia: "data/evidencia.json",
   areasGps: "data/areas_gps.json",
   wcvp: "data/wcvp.json",
@@ -365,7 +375,7 @@ export const EVIDENCE = [
   {
     base: true, key: "cat", short: refCite("catalogo"), label: refName("catalogo"),
     color: "#2f6fb5", method: "Literatura de referencia nacional",
-    desc: `El estado figura en la distribución de la especie según el ${refName("catalogo")}. La distribución se toma del Excel base del proyecto, una transcripción manual del Catálogo hecha por el autor entre 2015 y 2020; las filas cotejadas con el PDF del Catálogo y halladas erróneas se corrigen (data-curacion/correcciones_catalogo.csv, con la página de cada corrección).`,
+    desc: `El estado figura en la distribución de la especie según el ${refName("catalogo")}. La distribución es una transcripción del libro impreso, cotejada con él fila a fila; cada error corregido está documentado con su página (data-curacion/correcciones_catalogo.csv).`,
     scopes: ["estado", "custom"], stateList: true, presence: "area",
   },
   {
@@ -648,7 +658,7 @@ export const FALLBACK_PALETTE = ["#5b8db8", "#b5651d", "#7a9e3b", "#9b59b6", "#c
 export const LAYER_GROUPS = [
   { id: "analizar", label: "Analizar", icon: "polygon" },
   { id: "relieve", label: "Relieve", icon: "mountain" },
-  { id: "biodiversidad", label: "Biodiversidad", icon: "leaf" },
+  { id: "biodiversidad", label: "Distribución", icon: "leaf" },
   { id: "ecosistemas", label: "Ecosistemas", icon: "eco" },
   { id: "conservacion", label: "Áreas protegidas", icon: "shield" },
   { id: "agua", label: "Hidrografía", icon: "water" },
@@ -691,63 +701,63 @@ export const LAYERS = [
     id: "estados", group: "biodiversidad", areaType: "estado", selectable: true, defaultOn: true,
     label: "Riqueza de especies por estado",
     source: "estados", path: "data/estados.geojson", idProp: "id", nameProp: "name",
-    citation: "Provita (s. f.), límites estatales; USGS (2014), modelo de elevación SRTM.",
+    citation: `Límites estatales: ${refCite("provitaEstados")}. Modelo de elevación SRTM: ${refCite("srtm")}.`,
     info: "Número de especies con al menos una de las evidencias activas en cada estado, tras aplicar los filtros taxonómicos.",
   },
   {
     id: "esfuerzo", group: "exploracion", areaType: "esfuerzo", selectable: true, defaultOn: false,
     label: "Esfuerzo de muestreo",
     path: "data/esfuerzo.geojson", nameProp: "nombre",
-    citation: "Ejemplares: GBIF.org (2026) y PteridoPortal (2026). Estudios: obras regionales, protólogos y revisiones del explorador. Completitud: estimador Chao1 (Chao 1984).",
+    citation: `Ejemplares: ${refCite("gbif")} y ${refCite("pterido")}. Estudios: obras regionales, protólogos y revisiones del explorador. Completitud: estimador Chao1 ${refParen("chao1")}.`,
     info: "Dónde se ha muestreado más la flora y dónde menos, en cuadros de 50 × 50 km: cuanto más oscuro, más conocido. Haz clic en un cuadro para ver sus colectas y sus estudios.",
   },
   {
     id: "municipios", group: "biodiversidad", areaType: "municipios", selectable: true, defaultOn: false,
     label: "Municipios",
     path: "data/municipios.geojson", nameProp: "name",
-    citation: "Instituto Geográfico de Venezuela Simón Bolívar (IGVSB, 2016), límites municipales de Venezuela; líneas simplificadas para dibujarlas.",
+    citation: `${refCite("igvsbMunicipios")}; líneas simplificadas para dibujarlas.`,
     info: "Haz clic en un municipio para ver las plantas registradas en él. Las zonas donde los límites se solapan no tienen municipio asignado. El límite entre Andrés Mata y Bermúdez (Sucre) es el del INE (2001).",
   },
   {
     id: "gps", group: "biodiversidad", type: "points", defaultOn: false,
     label: "Ocurrencias georreferenciadas",
     source: "gps",
-    citation: "GBIF.org (2026), descarga 0007594-261118162104854; PteridoPortal (2026). Coordenadas redondeadas a 3 decimales (ocurrencias_gps.json).",
+    citation: `${refCite("gbif")}; ${refCite("pterido")}. Coordenadas redondeadas a 3 decimales (ocurrencias_gps.json).`,
     info: "Cada punto es una coordenada única (≈110 m) de un taxón; el tamaño refleja el nº de registros. Respeta los filtros taxonómicos.",
   },
   {
     id: "cultivadas", group: "biodiversidad", type: "points", defaultOn: false,
     label: "Ejemplares cultivados (GBIF y PteridoPortal)",
     source: "cultivadas",
-    citation: "GBIF.org (2026), descarga 0007594-261118162104854; PteridoPortal (2026). Ejemplares de plantas cultivadas (jardín botánico, vivero, arboreto, ejemplar vivo; scripts/calidad_gbif.py). Coordenadas redondeadas a 3 decimales (ocurrencias_cultivadas.json).",
+    citation: `${refCite("gbif")}; ${refCite("pterido")}. Ejemplares de plantas cultivadas (jardín botánico, vivero, arboreto, ejemplar vivo; scripts/calidad_gbif.py). Coordenadas redondeadas a 3 decimales (ocurrencias_cultivadas.json).`,
     info: "Dónde se ha recolectado cada especie como planta cultivada. No es presencia silvestre: estos puntos no cuentan en los análisis de área ni dan altitud. Respeta los filtros taxonómicos.",
   },
   {
     id: "ecosistemas", group: "ecosistemas", areaType: "ecosistemas", selectable: true, defaultOn: false,
     label: "Formaciones vegetales",
     path: PORTAL + "Altura_ecosistemas_estados_web.geojson", nameProp: "ecosistema",
-    citation: "Mapa: Huber & Oliveira-Miranda (2010). Categoría de riesgo: Oliveira-Miranda et al. (2010). Ambos en Rodríguez et al. (eds., 2010), Libro Rojo de los Ecosistemas Terrestres de Venezuela.",
+    citation: `Mapa: ${refCite("ecosistemas")}. Categoría de riesgo: ${refCite("ecoFichas")}. Ambos en ${refCite("libroRojoEco")}.`,
     info: "Las 20 formaciones vegetales naturales de Venezuela. El color indica su riesgo de desaparecer a escala nacional según el Libro Rojo. Haz clic en una para ver su descripción, altitud y plantas.",
   },
   {
     id: "paisajes", group: "ecosistemas", areaType: "paisajes", selectable: true, defaultOn: false,
     label: "Unidades de paisaje",
     path: "data/paisajes.geojson", nameProp: "unidad",
-    citation: "Huber & Oliveira-Miranda (2010), Unidades de paisaje de Venezuela 2010 (pp. 54–85), en Rodríguez et al. (eds., 2010), Libro Rojo de los Ecosistemas Terrestres de Venezuela; capa del Geoportal de Provita.",
+    citation: `${refIn("ecosistemas")}, pp. 54-85, en ${refCite("libroRojoEco")}; capa del Geoportal de Provita.`,
     info: "Clasificación de los paisajes vegetales de Venezuela en regiones (costas e islas, llanuras bajas, colinas y montañas) y subregiones. El color indica la región. Haz clic en una unidad para analizar sus plantas.",
   },
   {
     id: "anp", group: "conservacion", areaType: "anp", selectable: true, defaultOn: false,
     label: "Áreas naturales protegidas",
     path: PORTAL + "parques_nacionales.geojson", nameProp: "nombre",
-    citation: "Provita (2017), capa de áreas naturales protegidas de Venezuela (Geoportal de Provita).",
+    citation: `${refCite("provitaANP")}.`,
     info: "Parques nacionales, monumentos naturales y otras figuras. El clic abre el informe completo del área, con los mismos criterios que cualquier zona.",
   },
   {
     id: "cuencas", group: "agua", areaType: "cuencas", selectable: true, defaultOn: false,
     label: "Cuencas hidrográficas",
     path: PORTAL + "cuencas_hidrograficas.geojson", nameProp: "Nombre",
-    citation: "Provita (s. f.), cuencas hidrográficas de Venezuela (Geoportal de Provita).",
+    citation: `${refCite("provitaCuencas")}.`,
     info: "El clic abre el informe completo de la cuenca, con los mismos criterios que cualquier zona.",
   },
   {

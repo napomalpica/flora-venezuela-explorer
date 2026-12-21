@@ -33,6 +33,7 @@ from shapely.strtree import STRtree
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from flora_hash import sellar  # noqa: E402
 import coordenadas_relleno  # noqa: E402  (centro del país o de un estado: no es un punto GPS)
+import citas  # noqa: E402  (notas tal como se publican)
 import leer_gbif  # noqa: E402  (lectura única de GBIF)
 import calidad_gbif  # noqa: E402  (regla única de calidad de GBIF: conflicto de estado, cultivo, incertidumbre, altitud)
 
@@ -519,7 +520,7 @@ def main():
             "cat": f["categoria"],
             "criterio": f["criterio"],
             "catPagina": f["pagina_categoria"],
-            "catCita": f["cita_categoria"],
+            "catCita": citas.nota_publica(f["cita_categoria"]),
             "desc": f["descripcion"],
             "descPagina": f["pagina_descripcion"],
             "speciesTotal": counts_tot[name],

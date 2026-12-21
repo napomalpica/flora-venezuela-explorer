@@ -279,7 +279,7 @@ def main():
             "estados": " ".join(ests),
             "alt_min": amin,
             "alt_max": amax,
-            "habito": "Hierba",
+            "habito": "",   # el portal no da la forma de vida (antes se escribía «Hierba» para toda especie)
             "fuente": FUENTE_NOMBRE,
             "n_registros": entry["n_reg"],
             "estatus_origen": estatus_orig,

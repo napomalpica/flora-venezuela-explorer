@@ -7,7 +7,7 @@
 // Las secciones se numeran solas (SECCIONES): las remisiones internas usan num(id).
 // =============================================================================
 import { DB, getEvidence, loadJSON, getPdfCitas, getObras, getProtologos, getRespaldo, getInvasoras, nivelesRespaldo, respSinContar, estatusOpciones, matchOne, taxonHref } from "../store.js";
-import { BIO_ESTATUS, EVIDENCE, LAYERS, STATES, REFS, CONS, RESPALDO_NIVELES, CUESTIONADA_POWO, INVASORAS, GRADOS_INVASION, refFull, refIn, refName, citaProyecto } from "../config.js";
+import { BIO_ESTATUS, EVIDENCE, LAYERS, STATES, REFS, CONS, RESPALDO_NIVELES, CUESTIONADA_POWO, INVASORAS, GRADOS_INVASION, refFull, refIn, refParen, refName, citaProyecto, ESEQUIBO } from "../config.js";
 import { metodoHTML as metodoEsfuerzo } from "./mapa_esfuerzo.js";
 import { evidenceDef } from "../evidence.js";
 import { $, $$, esc, safeUrl, fmt, evBadge, downloadCSV, ICONS, notaSinContar } from "../ui.js";
@@ -165,7 +165,7 @@ export async function render(root, { query = {} } = {}) {
     <section id="evidencia">${h2("evidencia")}
       ${enPocas("los registros difieren en precisión. Una coordenada da el punto de recolección; la cita de una obra o la etiqueta de un ejemplar dan solo el estado; la presencia potencial no se apoya en ningún registro del lugar. El explorador muestra cada tipo por separado, ordenados del más preciso al menos preciso.")}
       ${diagramaEvidencia()}
-      <p>En el mapa, las fuentes se leen en cuatro grupos: el <b>Nuevo Catálogo de la Flora Vascular de Venezuela</b> (Hokche et al. 2008), los <b>herbarios</b>, la <b>bibliografía</b> (floras, inventarios, revisiones de especialistas y los lugares que citan las listas rojas) y, aparte, las plantas <b>posibles, dudosas y cultivadas</b>. Cada grupo se abre para ver y marcar sus fuentes una a una. La WCVP no aparece porque solo da la distribución por país. Los registros dudosos se pueden añadir, pero nunca cuentan como presencia.</p>
+      <p>En el mapa, las fuentes se leen en cuatro grupos: el <b>Nuevo Catálogo de la Flora Vascular de Venezuela</b> ${esc(refParen("catalogo"))}, los <b>herbarios</b>, la <b>bibliografía</b> (floras, inventarios, revisiones de especialistas y los lugares que citan las listas rojas) y, aparte, las plantas <b>posibles, dudosas y cultivadas</b>. Cada grupo se abre para ver y marcar sus fuentes una a una. La WCVP no aparece porque solo da la distribución por país. Los registros dudosos se pueden añadir, pero nunca cuentan como presencia.</p>
       ${detalle(`<p>${fmt(EVIDENCE.length)} tipos de evidencia, ${fmt(presencia)} de ellos de presencia. La columna «Especies» cuenta las especies con al menos un registro de ese tipo en todo el país.</p>
         <div class="table-wrap"><table class="data-table"><thead><tr><th>Evidencia</th><th>Qué significa</th><th>Especies</th></tr></thead><tbody>
           ${EVIDENCE.map((e) => `<tr><td>${evBadge(e)}</td><td class="small">${esc(e.desc)}</td><td>${evCount[e.key] != null ? fmt(evCount[e.key]) : "<span class=\"muted\">según el área</span>"}</td></tr>`).join("")}
@@ -217,6 +217,7 @@ export async function render(root, { query = {} } = {}) {
     <section id="limites">${h2("limites")}
       ${enPocas("lo que conviene tener en cuenta al usar los datos.")}
       <ul class="plain-list">
+        <li><b>Territorio estudiado.</b> ${esc(ESEQUIBO.nota)} El límite es el de la capa del ${esc(refIn("igvsbMunicipios"))}.</li>
         <li><b>La escala del estado.</b> El Catálogo, los ejemplares de herbario sin coordenadas y la mayoría de la bibliografía solo dicen en qué estado está una planta. Por eso solo documentan la presencia en un área que cubre el estado entero; si lo cubre en parte (como casi todas las áreas protegidas y cuencas), la especie figura como potencial.</li>
         <li><b>Áreas muy pequeñas.</b> Al analizar una zona muy pequeña (por ejemplo, un polígono de 1 km²), la lista puede incluir especies que no están en ese lugar concreto, porque muchos registros solo indican el estado. Para áreas pequeñas, los registros con coordenadas son lo más fiable.</li>
         <li><b>La precisión de las coordenadas.</b> Se redondean a unos 110 m: un punto en el borde entre dos zonas puede caer en una u otra. No se usan como puntos las coordenadas de herbario con mucha incertidumbre, las que están a más de 1.000 m de todos los demás puntos de la especie (un frailejón a 100 m) ni las aproximadas: si la altitud que anotó el colector no cabe en ningún terreno alrededor de la coordenada, dentro de su margen de imprecisión (radio de incertidumbre, ${esc(refIn("georref"))}), la coordenada no marca el lugar de colecta. En ese caso el ejemplar cuenta en el estado de su etiqueta y su altitud se usa, porque es el dato tomado en el campo; solo se descarta una altitud de etiqueta atípica para la especie (más de 1.000 m lejos de todas las demás), probable errata.</li>
@@ -273,7 +274,7 @@ export async function render(root, { query = {} } = {}) {
       ${enPocas(`referencias completas de las fuentes principales de datos, agrupadas por tema. Las obras regionales y los protólogos están en las secciones ${num("obras")} y ${num("protologos")}.`)}
       ${comoLeerCita()}
       ${referenciasAgrupadas(M)}
-      <p class="small muted">Capas del mapa: ${LAYERS.map((l) => `${esc(l.label)} (${esc(l.citation)})`).join("; ")}.</p>
+      <p class="small muted">Capas del mapa: ${LAYERS.map((l) => `${esc(l.label)} (${esc(l.citation.replace(/\.$/, ""))})`).join("; ")}.</p>
     </section>
 
     <section id="codigo">${h2("codigo")}

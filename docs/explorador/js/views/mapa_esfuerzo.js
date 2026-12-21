@@ -65,7 +65,9 @@ export function createEsfuerzo(ctx) {
     if (!L.length) return "";
     const antes = L.filter(([a]) => a < 1940).reduce((s, [, n]) => s + n, 0);
     const rows = antes ? [{ label: "Antes de 1940", value: antes }] : [];
-    for (let a = 1940; a <= 2020; a += 10) rows.push({ label: `${a}–${a + 9}`, value: dec[a] || 0 });
+    // La última década acaba en el año de la descarga de los ejemplares (config.js → REFS.gbif): 2020–2026
+    const fin = Number(refIn("gbif").match(/\d{4}/)[0]);
+    for (let a = 1940; a <= fin; a += 10) rows.push({ label: `${a}–${Math.min(a + 9, fin)}`, value: dec[a] || 0 });
     return barList(rows.map((r) => ({ ...r, color: "#e67f2b" })));
   };
 

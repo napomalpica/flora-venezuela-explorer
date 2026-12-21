@@ -502,6 +502,7 @@ import calidad_gbif  # noqa: E402  (regla única de calidad de GBIF: conflicto d
 import griis_venezuela  # noqa: E402  (GRIIS Venezuela: exóticas e invasoras, fuente aparte; regla 5)
 import invasoras  # noqa: E402  (obras que citan plantas naturalizadas o invasoras; regla 5c)
 import leer_gbif  # noqa: E402  (lectura única de la descarga de GBIF: TSV sin comillas)
+from citas import nota_publica  # noqa: E402  (notas de curación tal como se publican)
 import nombres_cuestionados  # noqa: E402  (nombres que el Catálogo excluye o da como dudosos)
 
 
@@ -1238,6 +1239,7 @@ def leer_fuente_excel_principal(ruta_excel):
             "nombre_crudo": "" if pd.isna(row["Especie"]) else str(row["Especie"]).replace("\n", " ").strip(),
             "familia_original": fam,
             "habito": classify_functional_habit(row.get("Forma de vida", ""), fam),
+            "habito_impreso": "" if pd.isna(row.get("Forma de vida", "")) else str(row.get("Forma de vida", "")).strip(),
             "end_cat": end_cat,
             "end_lr": end_lr,
             "lr_code": lr_code,
@@ -1413,6 +1415,7 @@ def leer_catalogo_escaneo(reubicados=None):
             "nombre_crudo": filas[0]["nombre"],
             "familia_original": fam,
             "habito": classify_functional_habit(_habito_impreso(filas[0]["texto"]), fam),
+            "habito_impreso": _habito_impreso(filas[0]["texto"]),
             "end_cat": int(all(r["endemica"] == "1" for r in filas)),
             "end_lr": 0, "lr_code": "NE", "lr_extra": [],
             "alt_min": min(a for a, _ in alts) if alts else None,
@@ -1704,10 +1707,10 @@ def leer_especies_nuevas_bibliografia():
         nota = (f"Añadida por la bibliografía: {r['obra']}, p. {r['pagina']}, la cita en Venezuela como "
                 f"«{r['nombre_en_obra'].strip()}»")
         if (r.get("nota") or "").strip():
-            nota += f" ({r['nota'].strip()})"
+            nota += f" ({nota_publica(r['nota'])})"
         nota += f". Estatus según la obra: {estatus}"
         if estatus != "Nativa" and (r.get("nota_revision") or "").strip():
-            nota += f" ({r['obra']}, {r['nota_revision'].strip()})"
+            nota += f" ({r['obra']}, {nota_publica(r['nota_revision']).rstrip('.')})"
         recs.append({
             "fuentes": [FUENTE_BIBLIOGRAFIA], "tiene_lr": False, "solo_lr": False, "es_gbif": False,
             "cruce_aproximado": False, "n_registros": 1,
@@ -2152,8 +2155,11 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
                 entry["fuentes"].add(fn)
         if acc_id in backbone.ven_native_ids:
             entry["fuentes"].add("WCVP / POWO (Kew)")
-        if rec["habito"] != "No especificado":
-            entry["habitos_cand"].append(rec["habito"])
+        # Forma de vida: solo la que imprime el Nuevo Catálogo; si no la da, la de la WCVP (ver habito_final)
+        if FUENTE_CATALOGO in rec["fuentes"] and rec.get("habito_impreso"):
+            hab_cat = classify_functional_habit(rec["habito_impreso"])
+            if hab_cat != "No especificado":
+                entry["habitos_cand"].append(rec["habito"])
         if rec["end_cat"]:
             entry["end_cat_raw"] = 1
         if rec["end_lr"]:
@@ -2595,9 +2601,11 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
 
     for x in lista_validas:
         if x["habitos_cand"]:
-            x["habito_final"] = Counter(x["habitos_cand"]).most_common(1)[0][0]
-        else:
-            x["habito_final"] = classify_functional_habit(x["wcvp_lifeform"], x["family"])
+            x["habito_final"], x["habito_fuente"] = Counter(x["habitos_cand"]).most_common(1)[0][0], 0
+        elif classify_functional_habit(x["wcvp_lifeform"]) != "No especificado":
+            x["habito_final"], x["habito_fuente"] = classify_functional_habit(x["wcvp_lifeform"], x["family"]), 1
+        else:   # ninguna fuente la da: «Palma» si la familia es Arecaceae; si no, «No especificado»
+            x["habito_final"], x["habito_fuente"] = classify_functional_habit("", x["family"]), 2
 
     habitos_unicos = sorted({x["habito_final"] for x in lista_validas})
     hab_to_idx = {h: i for i, h in enumerate(habitos_unicos)}
@@ -2774,7 +2782,8 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
         # 10:iu_acc, 11:iu_tipo, 12:iu_url, 13:amn, 14:amx, 15:ests,
         # 16:nota, 17:clado_id, 18:iu_vern,
         # 19:powo_id, 20:src_idxs, 21:end_powo, 22:syn_count, 23:bio_status,
-        # 24:lr_trace, 25:autor del nombre aceptado según la WCVP (taxon_authors; POWO manda)
+        # 24:lr_trace, 25:autor del nombre aceptado según la WCVP (taxon_authors; POWO manda),
+        # 26:fuente de la forma de vida (0 Nuevo Catálogo, 1 WCVP, 2 ninguna: deducida de la familia o sin dato)
         species_payload.append([
             idx_num,
             fam_to_idx[x["family"]],
@@ -2802,6 +2811,7 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
             bio_status,
             lr_trace,
             backbone.acc_by_id.get(x["acc_id"], {}).get("authors", ""),
+            x["habito_fuente"],
         ])
 
         validas_csv_rows.append({
@@ -2815,6 +2825,7 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
             "estatus_biogeografico": BIO_STATUS_LIST[bio_status],
             "clado": CLADOS_LISTA[x["clado_id"]],
             "forma_de_vida": x["habito_final"],
+            "fuente_forma_de_vida": ("Nuevo Catálogo (2008)", "WCVP", "")[x["habito_fuente"]],
             "fuentes": " | ".join(fuentes_lista[i] for i in src_idxs),
             "endemica_catalogo_2008": end_cat_f,
             "endemica_libro_rojo_2020": end_lr_f,

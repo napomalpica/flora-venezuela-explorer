@@ -30,6 +30,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from flora_hash import flora_hash  # noqa: E402
+import citas  # noqa: E402
 
 INVASORAS = ROOT / "data-curacion" / "invasoras_venezuela.csv"
 OBRAS = ROOT / "data-curacion" / "obras_invasoras.csv"
@@ -47,7 +48,7 @@ def _filas(ruta: Path) -> list[dict]:
 
 def leer() -> tuple[list[dict], dict[str, dict]]:
     """Filas y obras validadas; se detiene ante una categoría, un grado o una obra desconocidos."""
-    obras = {o["obra_id"]: {"cita": o["cita"], "url": o["url"]} for o in _filas(OBRAS)}
+    obras = {o["obra_id"]: {"cita": o["cita"], "corta": citas.corta(o["cita"]), "url": o["url"]} for o in _filas(OBRAS)}
     filas, vistas, malas = _filas(INVASORAS), set(), []
     for r in filas:
         clave = (r["powo_id"], r["obra_id"])

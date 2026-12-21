@@ -33,6 +33,8 @@ import csv
 import re
 from pathlib import Path
 
+import citas
+
 ROOT = Path(__file__).resolve().parents[1]
 CUR = ROOT / "data-curacion"
 EXCLUIDOS_CSV = [CUR / "catalogo_2008_pdf_excluidos.csv", CUR / "catalogo_2008_escaneo_excluidos.csv"]
@@ -190,5 +192,5 @@ def afirmaciones() -> dict[str, list[dict]]:
                     raise SystemExit(f"[ERROR] protologos_ubicacion.csv: sin año en la cita de {r['nombre_aceptado']}")
                 out.setdefault(r["powo_id"], []).append({
                     "clase": c, "obra": r["cita"], "anio": anio, "pagina": r["pagina"],
-                    "texto": r["nota"], "nombre": r["nombre_aceptado"]})
+                    "texto": citas.nota_publica(r["nota"]), "nombre": r["nombre_aceptado"]})
     return out

@@ -214,6 +214,16 @@ def c4_citas() -> None:
         obras_csv = {r["id_obra"]: r for r in csv.DictReader(f)}
     n = sum(revisar(f"citas_obras.csv {k}", r["cita_completa"]) for k, r in obras_csv.items())
     check(n == 0, f"citas_obras.csv: {len(obras_csv)} obras en estilo botánico")
+    # La cita del texto tiene que llevar a una sola referencia de la lista
+    mal = [k for k, r in obras_csv.items() if r["cita_corta"].strip() != citas.corta(r["cita_completa"].strip())]
+    check(not mal, "citas_obras.csv: cita_corta = la que corresponde a la referencia completa (citas.corta)"
+                   + (f"; difieren {mal[:6]}" if mal else ""))
+    cortas_refs = dict(re.findall(r'\n  (\w+): \{\n(?:    (?!corta).*\n)*?    corta: "([^\n]*)",\n',
+                                  (ROOT / "docs/explorador/js/config.js").read_text(encoding="utf-8").replace("\r\n", "\n")))
+    siglas = {"iucn", "arbolesEndemicos", "srtm", "igvsbMunicipios", "gbif", "wcvpDatos"}   # autor institucional con sigla
+    mal = {k: (cortas_refs.get(k), citas.corta(rellenar(c))) for k, c in refs.items()
+           if k not in siglas and rellenar(cortas_refs.get(k, "")) != citas.corta(rellenar(c))}
+    check(not mal, f"config.js: cita corta de REFS = la de su referencia completa" + (f"; difieren {mal}" if mal else ""))
     publicadas = json.loads((EXP / "obras.json").read_text(encoding="utf-8"))["obras"]
     distintas = [o["id_obra"] for o in publicadas
                  if o.get("id_obra") in obras_csv and o.get("cita_completa") != obras_csv[o["id_obra"]]["cita_completa"].strip()]
@@ -229,6 +239,12 @@ def c4_citas() -> None:
     n = sum(revisar("citas_protologos.csv", r["cita"]) for r in filas)
     check(n == 0, f"citas_protologos.csv: {len(filas)} citas en estilo botánico "
                   f"({sum(r['estado'] == 'incompleta' for r in filas)} marcadas como incompletas)")
+    por_corta: dict[str, set] = {}
+    for c in {*(r["cita_completa"].strip() for r in obras_csv.values()), *(r["cita"] for r in filas)}:
+        por_corta.setdefault(citas.corta(c), set()).add(c)
+    dobles = {k: sorted(v) for k, v in por_corta.items() if len(v) > 1}
+    check(not dobles, "ninguna cita del texto lleva a dos obras distintas (2009a, 2009b…)"
+                      + (f"; {[(k, [x[:110] for x in v]) for k, v in dobles.items()]}" if dobles else ""))
     with (CUR / "protologos_ubicacion.csv").open("r", encoding="utf-8-sig", newline="") as f:
         usadas = {r["cita"] for r in csv.DictReader(f)}
     nuevas = {r["cita"] for r in filas}
@@ -410,6 +426,12 @@ def c10_municipios() -> None:
     usados = {m for x in d["species"].values() for m in x}
     check(usados <= set(capa) and all(d["municipios"][i][:2] == [capa[i]["name"], capa[i]["estado"]] for i in capa),
           f"municipios_especies.json: {len(d['species'])} especies en {len(usados)} municipios de los {len(capa)} de la capa")
+    # La Guayana Esequiba se dibuja vacía: ningún punto publicado cae en ella (territorio.en_esequiba)
+    from territorio import en_esequiba
+    pts = [(p[1], p[2]) for n in ("docs/data/ocurrencias_gps.json", "docs/explorador/data/ocurrencias_cultivadas.json")
+           for p in json.loads((ROOT / n).read_text(encoding="utf-8"))["points"]]
+    dentro = sum(en_esequiba(pts))
+    check(len(pts) > 0 and dentro == 0, f"Guayana Esequiba sin datos: 0 de {len(pts)} puntos publicados dentro" + (f"; hay {dentro}" if dentro else ""))
 
 
 def c11_publicado() -> None:
@@ -422,6 +444,11 @@ def c11_publicado() -> None:
         t = re.sub(r"https?://[^\s\"'<>]+", "", p.read_text(encoding="utf-8", errors="replace"))
         for m in re.findall(r"[\w\-.]+\.pdf\b", t, re.I):
             malos.append(f"{p.relative_to(ROOT)}: {m}")
+    interno = re.compile(r"Antigravity|Claude Code|[Ee]xcel base|base del proyecto|[Dd]ecisión del autor")
+    con_interno = [f"{p.relative_to(ROOT)}: {m}" for p in sorted((ROOT / "docs").rglob("*.json"))
+                   for m in interno.findall(p.read_text(encoding="utf-8"))]
+    check(not con_interno, "docs/: ninguna nota interna del trabajo en los datos publicados (citas.nota_publica)"
+                           + (f"; {len(con_interno)}: {sorted(set(con_interno))}" if con_interno else ""))
     check(not malos, "docs/: ningún nombre de archivo .pdf fuera de un enlace" + (f"; {len(malos)}: {malos[:5]}" if malos else ""))
 
 

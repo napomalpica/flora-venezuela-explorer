@@ -119,6 +119,82 @@ def desde_crossref(m: dict, tabla: dict | None = None) -> tuple[str, list[str]]:
     return cita, avisos
 
 
+# --- Cita en el texto --------------------------------------------------------------------
+_CORTE_ANIO = re.compile(r"(?:^|\s)((?:1[6-9]|20)\d\d(?:-\d{2,4})?[a-z]?(?: \[(?:1[6-9]|20)\d\d\])?|s\. f\.(?: [a-z])?)\.?(?:\s|$)")
+_MAY = "A-ZÁÉÍÓÚÑÜÖ"
+_INICIALES = re.compile(rf"^(?:[{_MAY}][a-z]?\.-?\s?|d[aeo]s? (?=[{_MAY}]\.))+")
+# Inicial del segundo apellido («Díaz P., W. A.», «A. Lárez R.»): la cita en el texto no la lleva
+_INICIAL_FINAL = re.compile(rf"(?<=[a-záéíóúñü])(?<! d[aeo])(?<! dos) (?:[{_MAY}][a-z]?\.)(?: [{_MAY}]\.)*(?=,|$| &| \(eds)")
+
+
+def partes_autores(cita: str) -> tuple[str, str]:
+    """(autores, año) de una cita completa; («», «») si no tiene año."""
+    m = _CORTE_ANIO.search(cita)
+    return (cita[:m.start()].strip(), m.group(1)) if m else ("", "")
+
+
+def corta(cita: str) -> str:
+    """Cita narrativa que corresponde a una cita completa: «Autor (año)», «Autor & Autor (año)» o, con
+    tres autores o más, «Autor et al. (año)». Es la única forma admitida (verificar_curacion.py, C4)."""
+    aut, anio = partes_autores(cita)
+    if not aut:
+        return ""
+    aut = re.sub(r"\s*\(eds?\.\)\.?$", "", aut)
+    lista = re.split(rf", (?=[{_MAY}][a-z]?\.)| & ", aut)
+    primero = lista[0].split(",")[0].rstrip(".")
+    n = max(1, len(lista) - 1) if " & " in aut or len(lista) > 1 else 1
+    if "et al" in aut or n > 2:
+        return f"{re.sub(r' et al$', '', primero)} et al. ({anio})"
+    if n == 2:
+        return f"{primero} & {_INICIALES.sub('', lista[2]).rstrip('.')} ({anio})"
+    return f"{primero} ({anio})"
+
+
+def revisar_autores(cita: str) -> list[str]:
+    """Problemas que impiden que la cita en el texto coincida con la lista de referencias."""
+    aut, _ = partes_autores(cita)
+    p = []
+    if "†" in aut:
+        p.append("signo «†» en los autores")
+    if _INICIAL_FINAL.search(re.sub(r"\.$", ".", aut)):
+        p.append("inicial del segundo apellido en los autores")
+    if re.search(rf"[{_MAY}]\.[{_MAY}]\.", aut.replace("U.S. Geological", "")):
+        p.append("iniciales sin espacio")
+    if re.search(r", pp\. \d|\bIn: ", cita):
+        p.append("capítulo: va «Título. Pp. 1-10. En: …»")
+    return p
+
+
+
+# --- Notas que se publican ---------------------------------------------------------------
+_PREFIJO_OBRA = re.compile(rf"^((?:Cerro )?[{_MAY}][^\d;:.(«]{{2,70}}?(?: et al\.)?) ((?:1[89]|20)\d\d)[a-z]?(?: \[\d{{4}}\])?(?:, | (?=\())")
+
+
+def nota_publica(nota: str, cita: str = "") -> str:
+    """Nota de curación tal como la lee el público: sin menciones a quién o con qué se preparó la fila, sin la
+    fecha de las decisiones y, si se da la cita de la obra a la que acompaña, sin repetirla al principio
+    («Díaz & Rosales 2006, Tabla 1 (PDF p. 5)» → «Tabla 1 (PDF p. 5)»). Los CSV conservan la nota entera."""
+    t = (nota or "").strip()
+    t = re.sub(r"\s*(?:Transcrito por Antigravity|Revisión de Claude Code)[^.;|]*(?:\.|(?=[;|]|$))", "", t)
+    t = re.sub(r"\s*\([Dd]ecisión del autor(?:, [\d-]+)?\)", "", t)
+    t = re.sub(r"que la decisión del autor (para [^()]*?) \([\d-]+\)", r"que \1", t)
+    t = re.sub(r"decisión del autor,? ?[\d-]+: ", "", t)
+    t = re.sub(r"(?:, | por )decisión del autor(?: \([\d-]+\)|, [\d-]+)?", "", t)
+    t = re.sub(r"\s*Decisión del autor(?: \([\d-]+\)|, [\d-]+)?(?::\s*(\w)|\.?)",
+               lambda m: f" {m.group(1).upper()}" if m.group(1) else "", t)
+    if cita and " · " in t:   # varias lecturas de la misma obra
+        return " · ".join(nota_publica(x, cita) for x in t.split(" · "))
+    if cita:
+        aut, anio = partes_autores(cita)
+        m = _PREFIJO_OBRA.match(t)
+        if m and (m.group(2) in anio or _clave(m.group(1)).split()[0] == _clave(aut).split()[0]):
+            t = t[m.end():]
+            t = re.sub(r"^\((PDF )?(pp?\. [^()]*)\)", lambda x: x.group(2) + (" del PDF" if x.group(1) else ""), t)
+            t = t[:1].upper() + t[1:] if not t.startswith("p") else t
+    t = re.sub(r"\.\)\.", ".)", re.sub(r"\s+([.;,)])", r"\1", re.sub(r"\.{2,}", ".", t)))
+    return re.sub(r"\s{2,}", " ", t).strip(" ;")
+
+
 # --- Revisión de una cita ya escrita ------------------------------------------------------
 _APA_ANIO = re.compile(r"^[^.(]{2,200}?\(\s*\d{4}[a-z]?(?:\s*\[\d{4}\])?\s*\)\.")   # «Autor, A. (2008).»
 _ANIO = re.compile(r"(?:^|\.\s|\)\s)((?:1[6-9]|20)\d\d(?:-\d{2,4})?[a-z]?(?: \[(?:1[6-9]|20)\d\d\])?)\.(?:\s|$)")
@@ -148,4 +224,4 @@ def revisar(cita: str, tabla: dict | None = None) -> list[str]:
         if clave in _clave(c) and _clave(abrev) not in _clave(c):
             que = "abreviatura no normalizada" if fuente.startswith("variante") else "revista sin abreviar"
             p.append(f"{que}: va «{abrev}»")
-    return p
+    return p + revisar_autores(c)

@@ -1047,3 +1047,9 @@ abbr.hib { text-decoration: underline dotted; text-underline-offset: 2px; cursor
 .obras-list li.on { background: #eaf2d6; box-shadow: inset 3px 0 0 var(--green-d); }
 .obras-list li.on .eco-go { font-weight: 600; color: var(--green-dd); }
 .obras-list li[hidden] { display: none; }
+
+/* Guayana Esequiba: rótulo sobre el rayado de los mapas (js/esequibo.js) y nota de la portada */
+.esequibo-rotulo { pointer-events: none; text-align: center; white-space: nowrap; font-size: 11px; line-height: 1.25; color: #222; background: rgba(255,255,255,.78); padding: 2px 6px; border-radius: 3px; }
+.esequibo-rotulo b { display: block; font-size: 12px; font-weight: 600; }
+.esequibo-rotulo span { display: block; }
+.hero-alcance { font-size: 13.5px; color: #e3ead8; max-width: 760px; margin: -14px 0 20px; }

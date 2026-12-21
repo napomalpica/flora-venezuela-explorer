@@ -1,7 +1,7 @@
 import { DB, getObras, taxonHref, respSinContar } from "../store.js";
 import { attachSuggest } from "../nav.js";
 import { $, esc, fmt, pct, stackBar, sciName, barList, notaSinContar } from "../ui.js";
-import { BIO_COLORS, REFS, refName } from "../config.js";
+import { BIO_COLORS, REFS, refName, ESEQUIBO } from "../config.js";
 import { tarjetaPortada } from "./muestreo.js";
 
 let renderTok = 0;
@@ -29,6 +29,7 @@ export async function render(root) {
       <p class="eyebrow">Explorador botánico y geoespacial</p>
       <h1>Plantas vasculares de Venezuela</h1>
       <p class="lead">${fmt(S.length)} especies, con los nombres de la lista mundial de Kew (WCVP y POWO). Reúne el <i>${REFS.catalogo.nombre}</i>${nObras ? `, ${fmt(nObras)} estudios florísticos regionales` : ""}, ejemplares de herbario (GBIF y PteridoPortal), el <i>${REFS.libroRojo.nombre}</i> y la Lista Roja de la UICN. <a class="lead-link" href="#/fuentes">Fuentes y método</a></p>
+      <p class="hero-alcance">${esc(ESEQUIBO.nota)}</p>
       <div class="hero-search" role="search">
         <input id="hero-q" type="search" placeholder="Escribe un nombre científico, sinónimo, nombre común, género o familia" autocomplete="off" aria-label="Buscar en la flora" />
         <button id="hero-go" type="button">Buscar</button>

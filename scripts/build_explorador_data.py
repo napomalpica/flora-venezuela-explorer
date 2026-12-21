@@ -484,6 +484,7 @@ def load_protologos(flora, valid_states):
     La columna cultivada = «si» marca el material que la obra cita de plantas cultivadas (huertos,
     jardines): sus estados van a la evidencia proC («Cultivada · revisión»), aparte de la presencia
     silvestre (decisión del autor, 2026-12-08)."""
+    import citas
     estados = defaultdict(set)  # una fila sin estado (la obra no lo da) solo va al detalle
     dudosos = defaultdict(set)
     cultivados = defaultdict(set)
@@ -521,7 +522,8 @@ def load_protologos(flora, valid_states):
         det[s[0]].append({k: v for k, v in {
             "est": sts, "estQ": stq, "cult": 1 if cult else 0, "fuera": (r.get("fuera_de_venezuela") or "").strip(), "loc": r["localidad"], "alt": [int(a0), int(a1)] if a0 else None,
             "ev": r["evidencia"], "ej": r["ejemplares"], "cita": r["cita"], "p": r["pagina"],
-            "url": r["url"], "leido": leido_publico(r["leido_en"]), "nota": r["nota"],
+            "url": r["url"], "leido": leido_publico(r["leido_en"]), "nota": citas.nota_publica(r["nota"]),
+            "corta": citas.corta(r["cita"]),
         }.items() if v})
     if descartadas:
         log(f"   AVISO protólogos sin cruce exacto (powo_id + nombre aceptado), no se usan: {', '.join(descartadas)}")
@@ -707,7 +709,7 @@ def build_evidence(states_full, flora, fichas, points):
             "proQ": "data-curacion/protologos_ubicacion.csv, estados con «?» (dudosos; no son presencia)",
             "proC": "data-curacion/protologos_ubicacion.csv, filas con cultivada = si (material de plantas cultivadas; no es presencia silvestre)",
             "res": "docs/data/flora.json campo 15 menos todas las anteriores",
-            "catAlt": "Excel base (Hoja1, Altitud min/max) con la limpieza de build_web_data.py",
+            "catAlt": "Transcripción del Nuevo Catálogo (Hoja1, Altitud min/max) con la limpieza de build_web_data.py",
             "altRef": ("Altitud de RESPALDO solo para especies con estados del Catálogo y sin altitud del "
                        "Catálogo: [mín, máx, «gbif»] (rango GBIF validado contra el DEM, con al menos 2 ejemplares; fichas_detalle.json) o "
                        "[mín, máx, «reg», [obras]] (bibliografía regional). Nunca sustituye a catAlt."),
