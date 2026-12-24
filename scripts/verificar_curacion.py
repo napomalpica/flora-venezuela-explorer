@@ -503,6 +503,20 @@ def c13_invasoras() -> None:
     check(not mal, f"cultivadas_naturalizadas.csv: {len(nat)} especies figuran como introducidas" + (f"; no: {mal}" if mal else ""))
 
 
+def c15_especies_gbif() -> None:
+    print("\n== C15 especie de los ejemplares de GBIF según la WCVP (data-curacion/especies_gbif_vs_wcvp.csv)")
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import leer_gbif
+    with open(ROOT / "data-curacion" / "especies_gbif_vs_wcvp.csv", encoding="utf-8-sig", newline="") as f:
+        filas = list(csv.DictReader(f))
+    malas = [r["nombre_ejemplar"] for r in filas
+             if r["estado"] != ("aplicada" if r["familia_gbif"] == r["familia_wcvp"] else "familia_distinta")
+             or r["decision"] not in ("", "aceptar", "rechazar") or r["especie_gbif"] == r["especie_wcvp"]]
+    claves = {(r["nombre_ejemplar"], r["especie_gbif"]) for r in filas}
+    check(not malas and len(claves) == len(filas), f"{len(filas)} nombres, {len(leer_gbif.especies_wcvp())} aplicados, "
+          "sin cambios de familia ni nombres repetidos" + (f"; mal: {malas[:5]}" if malas else ""))
+
+
 def c14_nombres_cuencas() -> None:
     print("\n== C14 nombres de las cuencas (data-curacion/nombres_cuencas.csv)")
     gj = json.loads((ROOT / "docs" / "data" / "cuencas_hidrograficas.geojson").read_text(encoding="utf-8"))
@@ -528,6 +542,7 @@ def main() -> int:
     c12_coordenadas_y_redeterminaciones()
     c13_invasoras()
     c14_nombres_cuencas()
+    c15_especies_gbif()
     print()
     if fallos:
         print(f"{len(fallos)} comprobaciones fallidas.")

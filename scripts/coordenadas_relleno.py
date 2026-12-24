@@ -18,6 +18,9 @@ procesar_ecosistemas.py, siempre con este módulo):
   2. Localidad que solo nombra un estado («Bolívar», «Edo. Mérida») -> coordenada de relleno.
   3. Coordenada repetida en ≥ MIN_REGISTROS registros, de los que ≥ MIN_FRACCION tienen la
      localidad vacía o solo administrativa (país o estado)      -> todos sus registros son de relleno.
+  4. Coordenada a ≤ RADIO_CENTRO_KM de uno de los CENTROS_PAIS (el mismo centro con otros decimales:
+     CJBG, 7,1225 / −66,16944, 127 ejemplares; FSU, 20; 2026-12-24) -> coordenada de relleno. El estado
+     del registro («Bolivar State» en CJBG) sale de esa coordenada: solo vale el que nombre la localidad.
 Un registro de relleno:
   - no cuenta como punto GPS («GPS · GBIF») ni da altitud (el DEM de un centroide no dice nada);
   - cuenta para un estado («Herbario · GBIF») solo si el propio registro nombra ese estado
@@ -31,6 +34,7 @@ import collections
 import csv
 import io
 import json
+import math
 import os
 import re
 import unicodedata
@@ -40,6 +44,8 @@ import leer_gbif  # lectura única de GBIF (TSV sin comillas)
 
 MIN_REGISTROS = 100     # decisión del autor (2026-12-03)
 MIN_FRACCION = 0.80     # decisión del autor (2026-12-03)
+CENTROS_PAIS = ((7.0758, -65.9119), (7.122449, -66.169564))   # centros de Venezuela que usan F y NHMUK
+RADIO_CENTRO_KM = 2.5
 DECIMALES_CLAVE = 4     # misma coordenada = iguales a 4 decimales (~11 m)
 
 # Nombre normalizado -> sigla del Nuevo Catálogo (2008). DF = antiguo Distrito Federal
@@ -84,9 +90,22 @@ def localidad_administrativa(localidad):
     return None
 
 
+def centro_del_pais(lat, lon):
+    """¿Está la coordenada a ≤ RADIO_CENTRO_KM del centro del país? (regla 4)"""
+    try:
+        lat, lon = float(lat), float(lon)
+    except (TypeError, ValueError):
+        return False
+    return any(math.hypot((lat - a) * 110.6, (lon - o) * 111.3 * math.cos(math.radians(a))) <= RADIO_CENTRO_KM
+               for a, o in CENTROS_PAIS)
+
+
 def estado_declarado(row):
     """Sigla del estado que nombra el propio registro (stateProvince o localidad), o None."""
-    for texto in (row.get("stateProvince"), row.get("locality")):
+    textos = [row.get("stateProvince"), row.get("locality")]
+    if centro_del_pais(row.get("decimalLatitude"), row.get("decimalLongitude")):
+        textos = textos[1:]   # el estado del registro se dedujo del centroide
+    for texto in textos:
         a = localidad_administrativa(texto)
         if a not in (None, "vacia", "pais"):
             return a
@@ -160,6 +179,8 @@ def motivo(row, lat, lon, relleno):
         return "localidad_solo_estado"
     if clave(lat, lon) in relleno:
         return "coordenada_repetida_sin_localidad"
+    if centro_del_pais(lat, lon):
+        return "centro_del_pais"
     return None
 
 

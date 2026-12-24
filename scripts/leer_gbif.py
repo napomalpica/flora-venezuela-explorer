@@ -12,11 +12,14 @@ csv, esa comilla absorbía varias líneas en un solo campo y se perdían en sile
   * es_registro_valido(row): descarta los registros de ausencia (occurrenceStatus = ABSENT) y los
     fósiles (basisOfRecord = FOSSIL_SPECIMEN), como procesar_gbif.py.
   * filas(stream, delimitador): las filas válidas del lector.
+  * La especie (`species`) es la de la WCVP cuando GBIF une el nombre del ejemplar a otra
+    (data-curacion/especies_gbif_vs_wcvp.csv, generado por especies_gbif_wcvp.py; POWO manda).
 
 La calidad (calidad_gbif.py) y las coordenadas de relleno (coordenadas_relleno.py) se aplican
 después, en cada script, sobre estas mismas filas.
 """
 import csv
+import os
 import sys
 
 # Única descarga de GBIF que usa el portal. Cualquier otra que haya en el repositorio (p. ej. gbif_venezuela_completa.zip,
@@ -26,9 +29,42 @@ ZIP_PORTAL = "gbif_venezuela.zip"
 csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
 
 
-def lector(stream, delimitador="\t"):
+RUTA_ESPECIES_WCVP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data-curacion", "especies_gbif_vs_wcvp.csv")
+_especies_wcvp = None
+
+
+def se_aplica(fila):
+    """¿Se aplica esta fila de especies_gbif_vs_wcvp.csv? La `decision` del autor manda."""
+    decision = (fila.get("decision") or "").strip().lower()
+    return decision == "aceptar" or (fila["estado"] == "aplicada" and decision != "rechazar")
+
+
+def especies_wcvp():
+    """{(nombre del ejemplar, especie de GBIF): especie de la WCVP} que se aplica."""
+    global _especies_wcvp
+    if _especies_wcvp is None:
+        with open(RUTA_ESPECIES_WCVP, encoding="utf-8-sig", newline="") as f:
+            _especies_wcvp = {(r["nombre_ejemplar"], r["especie_gbif"]): r["especie_wcvp"]
+                              for r in csv.DictReader(f) if se_aplica(r)}
+    return _especies_wcvp
+
+
+class _LectorGBIF(csv.DictReader):
+    """Lector del TSV de GBIF con la especie de la WCVP (la de GBIF queda en `species_gbif`)."""
+
+    def __next__(self):
+        row = super().__next__()
+        sp = (row.get("species") or "").strip()
+        nueva = especies_wcvp().get(((row.get("scientificName") or "").strip(), sp))
+        if nueva:
+            row["species_gbif"], row["species"] = sp, nueva
+        return row
+
+
+def lector(stream, delimitador="\t", especie_wcvp=True):
     if delimitador == "\t":
-        return csv.DictReader(stream, delimiter="\t", quoting=csv.QUOTE_NONE)
+        clase = _LectorGBIF if especie_wcvp else csv.DictReader
+        return clase(stream, delimiter="\t", quoting=csv.QUOTE_NONE)
     return csv.DictReader(stream, delimiter=delimitador)
 
 
@@ -40,8 +76,8 @@ def es_registro_valido(row):
     return True
 
 
-def filas(stream, delimitador="\t"):
-    for row in lector(stream, delimitador):
+def filas(stream, delimitador="\t", especie_wcvp=True):
+    for row in lector(stream, delimitador, especie_wcvp):
         if es_registro_valido(row):
             yield row
 
@@ -137,13 +173,13 @@ def filas_pteridoportal(ruta_zip, interno=None, validar=True):
                 yield normalizar_pteridoportal(row)
 
 
-def filas_gbif_zip(ruta_zip, interno=None, validar=True):
+def filas_gbif_zip(ruta_zip, interno=None, validar=True, especie_wcvp=True):
     """Filas de la descarga de GBIF (zip con un TSV)."""
     with zipfile.ZipFile(ruta_zip) as zf:
         interno = interno or next(n for n in zf.namelist() if n.lower().endswith((".csv", ".txt", ".tsv")))
         with zf.open(interno) as raw:
             t = io.TextIOWrapper(raw, encoding="utf-8", errors="ignore", newline="")
-            yield from (filas(t, "\t") if validar else lector(t, "\t"))
+            yield from (filas if validar else lector)(t, "\t", especie_wcvp)
 
 
 def filas_zip(ruta_zip, interno=None, fuente="gbif", validar=True):

@@ -44,6 +44,7 @@ PIPELINES = {
         "invasoras.py",                   # invasoras.json: lee el estatus final de flora.json
     ],
     "base": [
+        "especies_gbif_wcvp.py",          # ejemplares que GBIF une a otra especie que la WCVP (los aplica leer_gbif.py)
         "procesar_gbif.py",
         "procesar_pteridoportal.py",
         "build_web_data.py",

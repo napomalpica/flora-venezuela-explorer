@@ -1,0 +1,31 @@
+codigo,nombre_impreso,estado,pagina,especies,propuesta,fuente,nota
+agua_muerta,Agua Muerta,DA,303,1,sin situar,GBIF (1 registro en Delta Amacuro sin coordenadas),Localidad de Delta Amacuro sin coordenadas verificadas.
+campamento_la_reforma_cvg,Campamento La Reforma-CVG,BO,276,1,sin situar,GBIF (12 registros en Bolívar sin coordenadas),No confundir con la_reforma en Amazonas (AM). Campamento histórico CVG en Río Toro/Imataca (BO).
+cano_cabeza_de_manteco,Caño Cabeza de Manteco,AM,264,1,"punto 4.86, -67.49","GBIF (F. J. Guánchez, Á. Fernández; 11 registros con coord. en afluente del Río Autana)",Afluente del Río Autana; se descarta 5.87 (errata de 1° en un registro).
+cano_guachapana,Caño Guachapana,AM,324,1,"punto 3.87, -67.08","GBIF (O. Huber & S. Tillett, F. Guánchez, H. Rodríguez; 4 registros en Laja/caserío Guachapana)","Atabapo, ~20 km río arriba de confluencia Orinoco-Ventuari."
+cano_pasa,Caño Pasa,AM,265,1,"punto 5.06, -67.78","GBIF (L. M. Campbell & G. A. Romero; 2 registros en Caño Pasa, vía Puerto Ayacucho-Samariapo)","Atures, al este de la carretera Puerto Ayacucho-Samariapo hacia Cerro Sipapo."
+cano_pato_alto_orinoco,upper Río Orinoco opposite Caño Pato,AM,258,1,sin situar,sin registros con coordenadas en GBIF,Tramo del alto Orinoco frente a Caño Pato sin coordenadas verificadas.
+caripo,Caripo,BO,265,1,sin situar,sin registros con coordenadas en Bolívar,"No confundir con Caño Caripo en Amazonas (Alto Casiquiare, 3.08, -65.86)."
+cerro_arimagua,Cerro Arimagua southeast of Báquiro,BO,316,1,"punto 7.68, -62.98","GBIF (E. Briceño, L. Tovar, A. Fernández; 3 registros en Cerro Arimagua, Mun. Raúl Leoni/Guri)",Reserva de hierro cercana al embalse de Guri.
+cerro_muribata,Cerro Muribata,BO,295,1,sin situar,sin registros en GBIF,Localidad sin coordenadas comprobadas.
+cerro_muru_aravinquen,Cerro Murú near Aravinquén,BO,241,1,"punto 5.26, -61.96","GBIF (F. Cardona Puig; 6 registros en Cerro Murú, Gran Sabana)",Cerro en la Gran Sabana.
+distrito_cedeno,Distrito Cedeño,BO,295,1,sin situar,división administrativa extensa,División político-administrativa amplia (Municipio Cedeño); nunca usar centroide.
+entre_el_dorado_y_santa_elena_de_uairen,between El Dorado and Santa Elena de Uairén,BO,263,1,sin situar,tramo de carretera extenso (~300 km),Tramo extenso; nunca usar centroide.
+entre_el_pao_y_san_felix,between El Pao and San Félix,BO,297,1,sin situar,tramo de carretera entre El Pao y San Félix,Tramo entre dos localidades; sin polígono.
+entre_rio_icabaru_y_uaiparu,between Río Icabarú and Uaiparú,BO,285,1,sin situar,tramo entre dos localidades,Zona entre Río Icabarú y Uaiparú; sin centroide.
+entre_samariapo_y_san_fernando_de_atabapo,between Samariapo and San Fernando de Atabapo,AM,333,1,sin situar,tramo extenso entre dos localidades,Tramo fluvial/terrestre extenso (>100 km); no asignar centroide.
+entre_solano_y_san_carlos_de_rio_negro,between Solano and San Carlos de Río Negro,AM,264,1,sin situar,tramo entre dos localidades,Tramo de carretera/bosque entre Solano y San Carlos de Río Negro; sin polígono.
+jaua_sarisarinama,Jaua-Sarisariñama massif,BO,"279,313",2,sin situar,macizo compuesto por Cerro Jaua y Cerro Sarisariñama (ya en lugares_obras.csv),Propuesta: unión de polígonos cerro_jaua + cerro_sarisarinama; sin centroide.
+km_93_al_sur_de_el_dorado,93 km south of El Dorado,BO,302,1,sin situar,sin registros con coordenadas verificadas en GBIF para km 93 El Dorado,Punto kilométrico carretera El Dorado-Santa Elena; sin coordenadas comprobadas.
+la_escalera_cerro_venamo,La Escalera to Cerro Venamo region,BO,"241,254,258,275,276,279,284,290,302,303,307,311,313,315,321",19,sin situar,región entre la_escalera y cerro_venamo (ambos en lugares_obras.csv),Corredor Sierra de Lema / La Escalera–Cerro Venamo citado en 19 especies; sin centroide.
+rapidos_chalimana_rio_paragua,Chalimana rapids on upper Río Paragua,BO,258,1,sin situar,sin coordenadas verificadas sobre el Río Paragua,Separado de Salto Chalimano en Río Paramichi para no confundir dos cuencas.
+raudal_caballete_rio_padamo,Río Padamo at Raudal Caballete,AM,258,1,sin situar,sin registros con coordenadas en GBIF,Raudal puntual sobre el Río Padamo sin coordenadas verificadas.
+raudal_rabipelado,Raudal Rabipelado,AM,287,1,"punto 6.42, -67.42",GBIF (A. Castillo S.; 12 registros en Río Cataniapo / Raudal Rabipelado),"Río Cataniapo, Dpto. Atures."
+raudal_remo_rio_siapa,Raudal Remo on Río Siapa,AM,301,1,sin situar,sin pruebas en GBIF para Río Siapa,"No confundir con Raudal Remo en Atures/Autana (4.57, -67.30)."
+rio_aonda_auyan_tepui,Río Aonda on Auyán-tepui,BO,276,1,"punto 5.97, -62.65","GBIF (F. A. Michelangeli; 7 registros en Valle/Río Aonda, sector NW de Auyán-tepui)",Sector noroccidental del Auyán-tepui.
+rio_churun_guarimba,Río Churún near Guarimba,BO,"232,254,263",3,sin situar,"registros GBIF de Río Churún corresponden a la cumbre de Auyán-tepui (>1600 m), no a Guarimba (500-600 m)",Sin coordenadas verificadas para el tramo bajo cerca de Guarimba.
+rio_cuntinamo,Río Cuntinamo,AM,258,1,sin situar,GBIF (6 registros sin coordenadas),Río afluente del Padamo; requiere trazado de cuenca/río.
+rio_maurak_el_pauji,Río Maurak headwaters near El Paují,BO,287,1,sin situar,"GBIF muestra coordenadas contradictorias (5.43, -61.58 vs 4.58, -61.18)","Discrepancia de ~100 km entre etiquetas GBIF; en la duda, sin situar."
+rio_uiri_yuk,Río Uiri-yuk in Río Cuyuní basin,BO,231,1,sin situar,GBIF (12 registros sin coordenadas en cuenca del Río Cuyuní),Afluente de la cuenca alta del Río Cuyuní; sin coordenadas comprobadas.
+rio_yameduaka_cerro_duida,upper Río Yameduaka near Cerro Duida,AM,301,1,"punto 3.63, -65.47","GBIF (R. L. Liesner; 12 registros en Río Yameduaka arriba, ladera Cerro Marahuaka/Duida)","Atabapo, quebrada/río en el complejo Duida-Marahuaka."
+salto_chalimano,Salto Chalimano on Río Paramichi,BO,274,1,"punto 4.03, -62.97","GBIF (J. A. Steyermark; 12 registros en Salto de Chalimano, Río Paramichi)",18 km al norte de la frontera venezolano-brasileña sobre Río Paramichi.

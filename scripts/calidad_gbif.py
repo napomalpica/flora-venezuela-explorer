@@ -222,7 +222,7 @@ FUENTES = {
 RUTA_ERRONEAS = os.path.join(BASE_DIR, "data-curacion", "coordenadas_erroneas_gbif.csv")
 RUTA_REDETERMINACIONES = os.path.join(BASE_DIR, "data-curacion", "redeterminaciones_gbif.csv")
 RUTA_EXTRANJERAS = os.path.join(BASE_DIR, "data-curacion", "localidades_fuera_de_venezuela.csv")
-VERSION_REGLA = 5   # 5: tolerancia de 0,5 km en la costa y la frontera (2026-12-19); 4: franja del punto leída del SRTM (franjas_srtm.py, 2026-12-16); 3: coordenada aproximada y altitud de etiqueta atípica (B+D, 2026-12-12)
+VERSION_REGLA = 7   # 7: centro del país con otros decimales (coordenadas_relleno, regla 4, 2026-12-24); 6: especie de la WCVP si GBIF une el nombre a otra (especies_gbif_wcvp.py, 2026-12-24); 5: tolerancia de 0,5 km en la costa y la frontera (2026-12-19); 4: franja del punto leída del SRTM (franjas_srtm.py, 2026-12-16); 3: coordenada aproximada y altitud de etiqueta atípica (B+D, 2026-12-12)
 
 
 def _norm(texto):
@@ -248,6 +248,8 @@ def estado_declarado(row):
     e = coordenadas_relleno.estado_declarado(row)
     if e:
         return e
+    if coordenadas_relleno.centro_del_pais(row.get("decimalLatitude"), row.get("decimalLongitude")):
+        return None   # el estado del registro se dedujo del centro del país (regla 4)
     sp = _norm(row.get("stateProvince"))
     if not sp:
         return None
@@ -415,6 +417,7 @@ def _firma(ruta_zip, interno, ref, decisiones, decisiones_nicho, fuente="gbif"):
             coordenadas_relleno.MIN_REGISTROS, coordenadas_relleno.MIN_FRACCION,
             _hash(ref), _hash(extranjeras),
             _hash(sorted(leer_erroneas(fuente))),
+            _hash(sorted([*k, v] for k, v in leer_gbif.especies_wcvp().items())) if fuente == "gbif" else "",
             _hash({k: v["decision"] for k, v in decisiones.items() if v["decision"]}),
             _hash({k: v["decision"] for k, v in decisiones_nicho.items() if v["decision"]})]
 

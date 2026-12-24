@@ -1,5 +1,5 @@
 # Puntos de GBIF con una altitud incoherente con el resto de la especie (scripts/calidad_gbif.py, motivo altitud_fuera_de_nicho). Generado: solo se editan «decision» (mantener = el punto cuenta con normalidad) y «nota_revision».
-# Regla: especie con >= 6 puntos distintos; la franja DEM del punto queda a más de 1000 m de todos los demás y fuera del rango del Nuevo Catálogo ± 500 m. Puntos: 182.
+# Regla: especie con >= 6 puntos distintos; la franja DEM del punto queda a más de 1000 m de todos los demás y fuera del rango del Nuevo Catálogo ± 500 m. Puntos: 180.
 especie,lat,lon,altitud_franja,otros_min,otros_max,puntos_especie,catalogo_alt,registros,gbif_ids,decision,nota_revision
 Abrus precatorius,10.542,-66.88,2100,100,100,8,0-500,1,2268817702,,
 Abuta steyermarkii,0.817,-66.0,2300,100,1100,9,,1,1261469538,,
@@ -27,7 +27,6 @@ Cenchrus purpureus,7.983,-72.05,3300,100,1700,13,0-1730,1,1260313994,,
 Chamaecrista glandulosa,8.573,-70.989,3900,100,700,12,50-2300,1,3091255869,,
 Chimarrhis microcarpa,5.898,-61.445,1500,100,300,8,0-600,1,4905620527,mantener,"Auditoría de etiquetas, 2026-12-19: la etiqueta (1350 m) coincide con el relieve y queda a 750 m del rango conocido."
 Chryselium gnaphalioides,10.317,-72.783,1300,2500,3900,6,2800-4325,1,2516931555,,
-Clusia flavida,7.567,-72.417,2500,100,1100,63,50-1300,1,2516984864,,
 Coccoloba caracasana,10.406,-67.289,1700,100,500,19,100-500,1,1928128712,,
 Coccoloba llewelynii,9.339,-70.08,1900,100,700,9,50-800,4,4603440656 4603440723 1257512215 1257512206,,
 Cordia naidophila,7.967,-72.083,2900,100,1700,26,100-130,5,2515207039 2251691151 2251693834 1455996853 1456417852,mantener,"Auditoría de etiquetas, 2026-12-19: la etiqueta (2425 m) coincide con el relieve y queda a 725 m del rango conocido."
@@ -36,13 +35,13 @@ Coussapoa trinervia,3.45,-65.733,1300,100,100,14,50-200,1,1260477636,,
 Coussarea revoluta,2.45,-63.93,1300,100,100,7,100-200,1,1456073588,,
 Ctenodon minimus,8.633,-71.183,2700,100,1500,23,50-400,2,4905611626 1260175567,,
 Cuphea denticulata,11.0,-64.0,100,1300,2100,6,700-1800,1,1260561415,,
-Cyclanthera leptostachya,7.517,-66.733,100,1500,2300,6,,1,1057256567,,
 Cystopteris fragilis,9.469,-70.51,500,1700,3100,9,1900-4100,1,1828859632,,
 Dalea carthagenensis,8.483,-71.183,2700,100,1300,14,0-1500,2,4905611728 1260575445,,
 Datura innoxia,10.141,-63.879,1700,100,300,9,0-1000,2,1936320952 4905632904,mantener,"Auditoría de etiquetas, 2026-12-19: la etiqueta (1425 m) coincide con el relieve y queda a 425 m del rango conocido."
 Dichapetalum rugosum,8.75,-70.667,2500,100,700,8,100-800,4,2517312647 2515963067 2515282730 2517728331,,
 Dioscorea amazonum,7.517,-72.4,2700,100,500,29,50-400,1,1260415407,,
 Discocarpus spruceanus,3.346,-65.603,1700,100,100,10,100-200,1,1144596273,,
+Drosera biflora,5.92,-66.38,1700,100,300,10,100-200,1,1949827789,,
 Drymaria cordata,7.517,-72.4,2700,300,1500,11,100-900,1,1260828695,mantener,"Auditoría de etiquetas, 2026-12-19: la etiqueta (2225 m) coincide con el relieve y queda a 725 m del rango conocido."
 Drymonia coccinea,0.82,-66.0,2300,100,900,15,100-1600,2,1318815802 1322747123,,
 Echinochloa crus-pavonis,8.87,-70.72,3100,100,1300,7,0-1000,1,3005750248,,
@@ -95,9 +94,7 @@ Malvastrum americanum,8.417,-71.333,2300,100,1100,26,100-1500,1,4603432417,,
 Mandevilla pachyphylla,1.93,-67.05,100,1500,2300,6,900-2430,1,2447311917,mantener,"Auditoría de etiquetas, 2026-12-19: la etiqueta (119 m) coincide con el relieve y queda a 781 m del rango conocido."
 Mandevilla rugellosa,5.8,-61.63,1500,100,300,9,100-600,1,1455977223,,
 Mandevilla scabra,9.465,-70.256,1900,100,500,60,90-1100,1,2447359089,mantener,"Auditoría de etiquetas, 2026-12-19: la etiqueta (1942 m) coincide con el relieve y queda a 842 m del rango conocido."
-Matayba inelegans,5.644,-61.377,1300,100,100,21,100-400,4,1563290990 1563291426 1563342601 4905663557,mantener,"Auditoría de etiquetas, 2026-12-19: la etiqueta (1264 m) coincide con el relieve y queda a 864 m del rango conocido."
 Megaskepasma erythrochlamys,9.0,-70.5,3300,300,1700,7,50-2000,1,4603437357,,
-Miconia arbutifolia,7.122,-66.169,100,1500,3100,18,1300-3200,1,1144633189,,
 Miconia glanduliflora,3.346,-65.603,1700,100,100,14,50-200,1,1144627567,,
 Miconia jahnii,7.217,-70.217,100,2100,3100,15,2600-3200,1,2517204238,,
 Miconia lancifolia,3.346,-65.603,1700,100,300,27,50-200,4,1144992341 1144992342 1144992345 1144992360,,
@@ -128,6 +125,7 @@ Palicourea acuminata,10.367,-67.667,1700,100,500,16,0-800,1,6115639849,mantener,
 Palicourea grandiflora,3.417,-65.667,1700,100,500,35,100-400,1,1260553754,,
 Palicourea grandifolia,9.23,-70.18,3100,100,1300,35,100-1000,1,1702825440,,
 Palicourea maguireorum,4.8,-64.53,1700,100,500,13,50-200,1,1455990142,,
+Paradrymonia glabra,10.55,-66.77,2100,100,900,7,,1,1319759623,,
 Parinari maguirei,5.2,-60.83,2300,700,1100,6,700-900,1,1456030662,,
 Passiflora moritziana,10.417,-67.283,2100,100,900,10,1-1500,3,4061025536 4061789194 1257601027,,
 Passiflora serrulata,10.417,-67.283,2100,100,500,21,0-800,1,1257584326,,
@@ -171,15 +169,15 @@ Tetrapterys discolor,7.9,-72.3,1700,100,500,21,50-900,7,2284266016 4062026047 40
 Tillandsia balbisiana,8.717,-71.083,2500,100,1100,25,0-1500,1,4905651580,,
 Tontelea passiflora,5.78,-61.78,1900,100,300,11,0-1200,1,1456237505,,
 Torenia crustacea,8.483,-71.183,2700,100,500,33,40-250,1,4905612057,,
-Trichomanes procerum,9.333,-63.0,100,1500,1900,6,,1,1500129014,,
+Trichomanes robustum,9.333,-63.0,100,1500,1900,6,1000-2300,1,1500129014,,
 Triumfetta lappula,8.75,-70.667,2500,100,1100,9,0-1300,5,2517031388 2517723638 2517693602 2515538048 1321552579,,
 Tyleria grandiflora,3.5,-65.433,300,2100,2700,9,1800-2500,1,1936146735,,
 Ugni myricoides,8.533,-71.083,4500,100,3100,36,1850-3000,1,4905662491,,
-Unonopsis guatterioides,3.667,-65.75,1500,100,300,14,120-500,1,2517355684,,
+Unonopsis guatterioides,3.667,-65.75,1500,100,300,13,120-500,1,2517355684,,
 Vaccinium meridionale,4.233,-65.967,500,1700,3700,21,1500-3400,1,4603434181,,
 Vachellia tortuosa,8.417,-71.333,2300,100,700,10,0-800,1,6326060398,,
 Valeriana phylicoides,9.83,-72.25,100,2500,4100,9,2285-4200,1,1843532305,,
-Varronia bullata,9.667,-70.083,2700,100,1100,26,50-1500,1,1259168148,mantener,"Auditoría de etiquetas, 2026-12-19: la etiqueta (2300 m) coincide con el relieve y queda a 800 m del rango conocido."
+Varronia bullata,9.667,-70.083,2700,100,900,10,50-1500,1,1259168148,mantener,"Auditoría de etiquetas, 2026-12-19: la etiqueta (2300 m) coincide con el relieve y queda a 800 m del rango conocido."
 Xylopia calophylla,3.667,-65.75,1500,100,300,9,100-600,2,2515379777 2515401731,,
 Zapoteca caracasana,8.75,-70.667,2500,100,900,8,200-1300,3,2516135959 2515411299 2517659165,,
 Zornia diphylla,10.393,-66.975,1700,100,500,7,50-200,1,4905628025,,

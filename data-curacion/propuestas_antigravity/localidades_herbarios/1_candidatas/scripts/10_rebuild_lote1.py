@@ -43,7 +43,14 @@ with open(os.path.join(CACHE, "open_portals_100.json"), encoding="utf-8") as f:
 
 active_cands = prep["active_cands"]
 excl_cands = prep["excl_cands"]
-pubs_by_powo = prep["pubs_by_powo"]
+pubs_by_powo = dict(prep["pubs_by_powo"])
+# Excluir falsos positivos de publicaciones por homónimo de distinto autor:
+# - Ocotea cymbarum Kunth = Mespilodaphne cymbarum (77198011-1), NO Cryptocarya moschata (Ocotea cymbarum Spreng. ex Nees)
+# - Cordia globosa (Jacq.) Kunth = Varronia globosa, NO Varronia oaxacana
+pubs_by_powo["464021-1"] = [p for p in pubs_by_powo.get("464021-1", []) if "ocotea cymbarum" not in p.lower()]
+for k_ex, plist in list(pubs_by_powo.items()):
+    if any("cordia globosa" in p.lower() for p in plist):
+        pubs_by_powo[k_ex] = [p for p in plist if "cordia globosa" not in p.lower()]
 selected_specs = sel["selected_specs"]
 occ_by_pid = occ_data["occ"]
 media_map = occ_data["media"]
@@ -88,55 +95,59 @@ def inst_norm(r):
 CULT_RE = re.compile(r"\b(?:jard[ií]n\s+bot[aá]nico|botanical\s+garden|cultivad[ao]s?|cultivated|vivero|invernadero|greenhouse|arboretum|huerto)\b", re.I)
 SP_CF_RE = re.compile(r"\b(?:sp\.|spp\.|cf\.|aff\.|indet\.)\b", re.I)
 
-# Ensure each active candidate's selected_specs includes any newly confirmed HTTP 200 ficha_museo specimen
-# (without creating collector+number duplicates or sp./cf./aff.)
+def collector_surname(s):
+    t = norm(s)
+    if not t: return ""
+    if "," in (s or ""):
+        pre = norm((s or "").split(",", 1)[0])
+        toks = [w for w in pre.split() if len(w) >= 3]
+        if toks: return toks[0]
+    toks = [w for w in t.split() if len(w) >= 3 and w not in ("del", "las", "los", "van", "von", "leg", "coll")]
+    return toks[-1] if toks else t.split()[0]
+
+# Deduplicate active_specs strictly by collector_surname + recordNumber, prioritizing confirmed ficha_museo
 active_specs = {}
 for c in active_cands:
     powo = c["powo_id"]
     pid = c["plant_name_id"]
-    recs = list(selected_specs.get(powo, []))
-    if not any(is_open_ficha_confirmed(r["gbifID"]) for r in recs):
-        # Search all occurrences of this species for one confirmed in pcache
+    cand_pool = list(selected_specs.get(powo, []))
+    if not any(is_open_ficha_confirmed(r["gbifID"]) for r in cand_pool):
         for r in occ_by_pid.get(pid, []):
             gid = r["gbifID"]
             if not is_open_ficha_confirmed(gid):
                 continue
             if SP_CF_RE.search(r.get("scientificName", "")) or SP_CF_RE.search(r.get("verbatimIdentification", "")) or SP_CF_RE.search(r.get("identificationQualifier", "")):
                 continue
-            # Check collector+number duplicate against existing recs
-            c0 = norm(r.get("recordedBy", "")).split()[0] if norm(r.get("recordedBy", "")) else ""
-            n0 = (r.get("recordNumber") or "").strip().lower()
-            is_dup = False
-            for idx_e, ex in enumerate(recs):
-                ec0 = norm(ex.get("recordedBy", "")).split()[0] if norm(ex.get("recordedBy", "")) else ""
-                en0 = (ex.get("recordNumber") or "").strip().lower()
-                if n0 and n0 not in ("s.n.", "sn") and c0 == ec0 and n0 == en0:
-                    # Replace existing duplicate with the open-ficha specimen!
-                    nr = dict(r)
-                    nr["inst_norm"] = inst_norm(nr)
-                    nr["img_url"] = media_map.get(gid, "")
-                    nr["dup_gids"] = list({ex["gbifID"]} | set(ex.get("dup_gids", [])) - {gid})
-                    nr["is_cult"] = (
-                        nr.get("basisOfRecord", "").upper() == "LIVING_SPECIMEN"
-                        or nr.get("establishmentMeans", "").upper() in ("MANAGED", "CULTIVATED")
-                        or bool(CULT_RE.search(nr.get("locality", "") + " " + nr.get("verbatimLocality", "") + " " + nr.get("habitat", "") + " " + nr.get("occurrenceRemarks", "")))
-                    )
-                    recs[idx_e] = nr
-                    is_dup = True
-                    break
-            if not is_dup:
-                nr = dict(r)
-                nr["inst_norm"] = inst_norm(nr)
-                nr["img_url"] = media_map.get(gid, "")
-                nr["dup_gids"] = []
-                nr["is_cult"] = (
-                    nr.get("basisOfRecord", "").upper() == "LIVING_SPECIMEN"
-                    or nr.get("establishmentMeans", "").upper() in ("MANAGED", "CULTIVATED")
-                    or bool(CULT_RE.search(nr.get("locality", "") + " " + nr.get("verbatimLocality", "") + " " + nr.get("habitat", "") + " " + nr.get("occurrenceRemarks", "")))
-                )
-                recs.append(nr)
+            nr = dict(r)
+            nr["inst_norm"] = inst_norm(nr)
+            nr["img_url"] = media_map.get(gid, "")
+            nr["dup_gids"] = []
+            nr["is_cult"] = (
+                nr.get("basisOfRecord", "").upper() == "LIVING_SPECIMEN"
+                or nr.get("establishmentMeans", "").upper() in ("MANAGED", "CULTIVATED")
+                or bool(CULT_RE.search(nr.get("locality", "") + " " + nr.get("verbatimLocality", "") + " " + nr.get("habitat", "") + " " + nr.get("occurrenceRemarks", "")))
+            )
+            cand_pool.append(nr)
             break
-    active_specs[powo] = recs
+    # Group by (collector_surname, number) and keep the single best specimen per collection event
+    by_ev = collections.defaultdict(list)
+    for r in cand_pool:
+        cs = collector_surname(r.get("recordedBy", ""))
+        n0 = (r.get("recordNumber") or "").strip().lower()
+        gk = (cs, n0) if (n0 and n0 not in ("s.n.", "sn", "[ilegible]")) else ("gid", r["gbifID"])
+        by_ev[gk].append(r)
+    deduped = []
+    for gk, grp in by_ev.items():
+        grp.sort(key=lambda x: (0 if is_open_ficha_confirmed(x["gbifID"]) else 1, 0 if x.get("identifiedBy") else 1, x["gbifID"]))
+        best = dict(grp[0])
+        extra_dups = set(best.get("dup_gids", []))
+        for other in grp[1:]:
+            extra_dups.add(other["gbifID"])
+            extra_dups.update(other.get("dup_gids", []))
+        extra_dups.discard(best["gbifID"])
+        best["dup_gids"] = sorted(extra_dups)
+        deduped.append(best)
+    active_specs[powo] = deduped
 
 gv = GeoValidator()
 muni_lookup = {(st, norm(nm)): nm for mid, nm, st, g, pg in gv.municipios}
@@ -258,6 +269,7 @@ def has_ambiguous_range(loc_raw):
 
 MANUAL_COORD_DISCARD = {
     "2515252016": ("pais", "Coord. descartada (7.76694, -72.22500 = ciudad de San Cristóbal, Táchira): contradice '30 km SW of Mérida' (~130 km de desfase) y el estado Táchira vs Mérida; nivel=pais."),
+    "1260188514": ("pais", "Contradicción estado vs localidad (stateProvince=Bolívar vs localidad menciona Mérida); baja a nivel=pais y dudas."),
 }
 
 def parse_alt(r):

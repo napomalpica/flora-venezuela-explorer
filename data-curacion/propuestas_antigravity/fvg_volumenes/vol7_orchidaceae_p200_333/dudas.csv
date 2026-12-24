@@ -1,0 +1,24 @@
+pagina,taxon,que_pasa,que_se_hizo
+232,Aganisia pulchella,"La nota del libro menciona una planta con inflorescencia vieja en Caño Ucata (AM) que encaja con la descripción, sin confirmación plena.",Se incluyen solo las 4 localidades confirmadas de Bolívar y se anota la mención de Caño Ucata en 'nota'.
+237,Baskervilla colombiana,El libro advierte que el material venezolano podría representar una especie aún no descrita.,Se mantiene la fila de BO (macizo_del_chimanta) con la advertencia en 'nota'.
+244,Brachionidium julianii,Ortografía impresa con doble 'i' final; en WCVP aparece como Brachionidium juliani.,Se conserva la ortografía literal del libro sin corregirla.
+244,Brachionidium renzii,El libro la menciona en la introducción de Brachionidium como casi segura en el área (conocida del lado guyanés de Roraima-tepui).,Excluida del CSV por especie esperada y documentada en control_generos.csv.
+253,Bulbophyllum kegelii; B. aristatum; B. bracteolatum,El libro las cita en la introducción de Bulbophyllum como especies esperadas en el área de la flora.,Excluidas del CSV por regla de especies 'expected' y documentadas en control_generos.csv.
+254,Bulbophyllum geraense,El libro indica que se conoce en el área de un único ejemplar posiblemente mal determinado.,Se incluye la fila de BO (roraima_tepui) dejando constancia de la reserva en 'nota'.
+258,Campylocentrum nataliae,Nombre no encontrado literalmente en WCVP (wcvp_names.csv).,Se conserva la ortografía literal impresa en el libro (p. 258) sin corregirla.
+262,Catasetum bicallosum,El libro no imprime rango altitudinal; conocida solo del tipo del alto Río Orinoco.,Se deja alt_min y alt_max vacíos y se registra AM (rio_orinoco_amazonas) con 'nota'.
+264,Catasetum ×roseo-album,Ortografía impresa con guion y sin espacio tras ×; en WCVP aparece como Catasetum × roseoalbum.,Se conserva la ortografía literal del libro sin corregirla.
+270,Cattleya eldorado,El libro la menciona como probable/esperada cerca de la frontera con Brasil.,Excluida del CSV por ser especie esperada y documentada en control_generos.csv.
+279,Cleistes lepida,El libro advierte que las colecciones venezolanas podrían representar una especie diferente.,Se mantiene la fila de BO (torono_tepui) con la advertencia en 'nota'.
+281,Clowesia warczewiczii,Ortografía impresa con 'c' (warczewiczii); en WCVP figura como Clowesia warczewitzii.,Se conserva la ortografía literal del libro sin corregirla.
+291,Cryptocentrum peruvianum subsp. peruvianum,WCVP registra la especie sin el autónimo subespecífico; el libro trata solo esta subespecie en Venezuela.,Se mantiene el nombre subespecífico literal del libro y no se crea fila redundante para la especie.
+291,Cyclopogon (3.ª especie estéril),Los autores mencionan material vivo estéril no identificado cerca de la base del Cerro Marahuaka.,Excluido del CSV por no estar determinado a especie y documentado en control_generos.csv.
+294,Cycnoches chlorochilon,"El libro menciona polinarios atribuibles a esta especie en abejas Eulaema cingulata en Río Cataniapo (AM), sin ejemplar vegetal.",Se incluye solo BO (rio_cuchivero) y se anota la observación de polinarios en 'nota'.
+295,Cycnoches lusiae,El libro no imprime altitud y solo cita 'Bolívar (Distrito Cedeño)'.,Se deja alt_min y alt_max vacíos y se asigna lugar 'distrito_cedeno' (sin situar en lugares_nuevos.csv; sin centroide).
+295,Cycnoches thurstonorum,Ortografía impresa 'thurstonorum' (en WCVP: Cycnoches thurstonii) y determinación tentativa según el libro.,Se conserva la ortografía literal del libro y se anota la reserva en 'nota'.
+304,Dichaea tachirensis,Incluida por el libro con base en Dunsterville & Garay (1979); los autores indican que no vieron material del área.,Se incluye la fila de AM (cerro_marahuaka) dejando constancia en 'nota'.
+313,Elleanthus gracilis,El libro incluye el material de San Carlos de Río Negro (ca. 100 m) con reserva por estar en mal estado y fuera de bosque nublado.,Se incluye la fila de AM (san_carlos_de_rio_negro) con la reserva explícita en 'nota'.
+315,Elleanthus malpighiiflorus,El libro indica 'Known only from the Brazilian side of Sierra de la Neblina' (2300-2400 m).,Excluida del CSV de Venezuela y documentada en control_generos.csv.
+320,Encyclia diurna,El libro señala que el material del área casi con certeza pertenece a otra especie distinta a la Cordillera de la Costa.,Se incluye la fila de BO (serrania_de_imataca_bolivar) con la advertencia en 'nota'.
+321,Encyclia ivonae,Ortografía impresa 'ivonae' (en WCVP figura como Encyclia ivoniae).,Se conserva la ortografía literal del libro sin corregirla.
+333,Epidendrum althausenii,El tratamiento comienza al final de la p. 333 (última página del PDF parte 1) y su distribución continúa en la p. 334 (parte 2).,Excluida del Lote 1 para procesarse completa en el Lote 2; documentada en control_generos.csv e INFORME.md.

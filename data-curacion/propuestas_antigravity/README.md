@@ -485,3 +485,62 @@ La fase 1 entrega además `candidatas.csv`: `nombre_gbif,nombre_aceptado_wcvp,po
 - **Antes de entregar cada lote**, abre de nuevo la **foto o la ficha del museo** (no el zip de GBIF) de 20 filas al azar y de todos los puntos, y anota en `INFORME.md` qué dice la fuente y si coincide. Si falla más de una, revisa la tabla entera. El informe da también los totales por nivel y por herbario, las especies que ganan estado o punto, y las dudas.
 - Si no puedes reabrir una fuente, escribe «no reabierta», nunca «Sí». Si se agota la cuota, para y entrega lo que tengas, diciendo hasta dónde llegaste.
 - **La revisión la haces tú; Claude Code solo comprueba una muestra.** Cada lote lleva `scripts/comprobar.py`, que valida sin red: columnas y valores permitidos; `lat`, `lon` e `incertidumbre_m` solo con `nivel` = `punto`; cada `gbif_id`, su colector y su número contra el zip; punto dentro de su estado y su municipio; centroides; altitud contra el SRTM; duplicados; y que los totales del informe salgan de las tablas. Se entrega con 0 fallos. El `INFORME.md` cabe en una página: totales, dudas que decide el autor y las 10 filas que ves más débiles.
+
+### 13. `fvg_volumenes`: capítulos nuevos de la *Flora of the Venezuelan Guayana* (pedida por el autor el 2026-12-24)
+
+**Objetivo:** pasar los escaneos nuevos del autor a filas de especie, estado, lugar y altitud, listas para integrar sin volver a leerlos. Están integrados los vols. 2, 3 y 5 y las Clusiaceae del 4: no los repitas. **Empieza por las Orchidaceae.**
+
+**Escaneos:** `data-fuentes/biblioteca_referencia/flora_venezuelan_guayana/` (`FVG_t<vol>_parteNN.pdf`). Para leerlos, usa `herramientas_fvg/preparar_fvg.py`, que ya existe. Solo en esta tarea puede escribir en `preparado_claude/` y `work_ocr/`; no sobrescribas los lotes anteriores (`--job` nuevo). Los PDF, el texto leído y las imágenes nunca van a `data-curacion/`: el libro tiene derechos de autor.
+
+**Lo que hay (copiado del Drive del autor el 2026-12-24; páginas impresas leídas en la primera y la última imagen de cada parte):**
+
+| Archivo | Páginas impresas | Imágenes | Contenido |
+|---|---|---|---|
+| `FVG_t7_parte01_p333.pdf` | 200-333 | 126 | Orchidaceae, del comienzo de la familia a *Epidendrum* |
+| `FVG_t7_parte02_p454.pdf` | 334-445 (el nombre dice 454: es una errata) | 101 | Orchidaceae, de *Epidendrum* a *Maxillaria* |
+| `FVG_t6_parte01_p219.pdf` | 1-219 | 175 | Liliaceae a Malvaceae; empieza Marantaceae |
+| `FVG_t6_parte02_p432.pdf` | 220-432 | 160 | Marantaceae a Melastomataceae |
+| `FVG_t6_parte03_p628.pdf` | 468-628 | 120 | Melastomataceae a Mimosaceae |
+| `FVG_t6_parte04_p776.pdf` | 641-776 | 114 | Mimosaceae al apéndice (fin del volumen) |
+
+Hay menos imágenes que páginas: el autor suele saltarse las láminas. Compruébalo en cada salto (números de figura y texto que continúa) y lista los que puedan llevar texto, sobre todo las pp. 433-467 y 629-640 del vol. 6. Del vol. 7 faltan las pp. 1-199 y las posteriores a la 445: las Orchidaceae quedan incompletas, así que sus totales de familia no cuadrarán; contrasta por género.
+
+**Orden de los lotes:** (1) vol. 7, pp. 200-333; (2) vol. 7, pp. 334-445; (3 a 6) las cuatro partes del vol. 6.
+
+**Tamaño:** de 100 a 150 páginas, por géneros o familias completos; si uno queda cortado entre dos partes, dilo. Entrega uno, PARA y espera la revisión antes de seguir.
+
+#### Cómo se lee
+1. **Inventario primero.** Volumen, primera y última página impresas, familias, páginas que faltan o no se leen, y relación entre página impresa y página del PDF. Saca la cita de la portada escaneada (editores, título del volumen y año); si no está, dilo.
+2. **Ninguna especie perdida.** El libro tiene dos columnas y la lectura óptica se come cabeceras. Para cada género, compara tres listas: las especies de la **clave**, las **numeradas** en el texto y el **total** que imprime la familia o el género. Deben cuadrar; cada diferencia se explica con su página.
+3. **Una fila por especie, estado y lugar.** Solo de la frase de distribución de esa especie en la Guayana venezolana. Todo lo que sigue a un estado pertenece a ese estado hasta que aparece el siguiente. La distribución en otros países no se toma.
+4. **Cuidado con los sinónimos.** Los nombres impresos bajo la especie aceptada no son especies. Si la lectura deja la distribución bajo un sinónimo, es de la aceptada: míralo en la imagen.
+5. **Altitud:** los extremos impresos para la especie en el área de la obra. Si no se lee, vacío y a las dudas.
+6. **Fuera:** las especies «expected», las «sp. A», y los «aff.» y «cf.». Un estado con «?» va a las dudas. Las cultivadas, con «cultivada según la obra».
+7. **Si la especie se reparte en variedades** con distribución propia, una fila por variedad y ninguna para la especie.
+
+#### Lugares
+- Usa el código que ya tiene cada lugar en `data-curacion/lugares_obras.csv` (columna `lugar` de las obras `flora_guayana_vol*`). **Solo si es el mismo nombre y el mismo estado:** antes se confundieron Maipures con Atures y Caño Mánamo con Caño Manamito. Hay tres ríos parecidos y distintos: Manapiare (AM), Maniapure (BO) y Manapire (GU).
+- Los lugares nuevos van en `lugares_nuevos.csv` (`codigo,nombre_impreso,estado,pagina,especies,propuesta,fuente,nota`). Propón un punto solo si varias etiquetas de herbario nombran esa localidad o si está en el mapa del libro (`mapas_fotos/`). **Nunca un centroide**: sin prueba, se queda sin situar.
+- «Widespread in Bolívar» y frases parecidas dan el estado, con el lugar vacío.
+
+#### Comprobación, antes de entregar
+- `comprobar.py`: totales por género y familia, estados solo AM, BO o DA, altitudes entre 0 y 3.100 m y mínimo ≤ máximo, sin filas repetidas, cada código de lugar con su estado, y cada nombre buscado en la WCVP (los que no estén, listados: no los corrijas).
+- **Muestra a ojo:** 40 especies al azar contra la **imagen** de la página, no contra el texto leído: nombre, estados, lugares y altitud. Si fallan más de 2, revisa el lote entero y repite con otras 40.
+- Todas las dudas de la herramienta se resuelven mirando la imagen. Lo ilegible se declara.
+
+#### Entrega (en `fvg_volumenes/<volumen>_<familia o páginas>/`)
+- `<id_obra>.csv`, con las columnas de una transcripción. `id_obra` = `flora_guayana_vol<N>_<año>`. En `pagina_pdf` va la **página impresa**, como en los volúmenes anteriores. El autor solo se escribe en los nombres que la WCVP tiene para varias especies.
+- `lugares_nuevos.csv`, `dudas.csv` (`pagina,taxon,que_pasa,que_se_hizo`), `control_generos.csv` (`familia,genero,en_clave,numeradas,total_impreso,filas,diferencia`) y `scripts/`.
+- `INFORME.md`, de una página: cita, páginas leídas y faltantes, totales, resultado de la muestra y lo que queda sin resolver.
+- **Orquídeas:** la localidad exacta de una especie muy buscada por coleccionistas no se afina más de lo que imprime el libro.
+
+#### Revisión del lote 1 (Claude Code, 2026-12-24): aceptado
+- **Cotejo propio con la imagen:** pp. 257, 263, 264 y 279, elegidas al azar; 23 especies, todas correctas (nombre, estados, lugares y altitud). Los códigos de lugar existen y son del mismo estado.
+- **Se integrará junto con el lote 2.** No cambies ya `flora_guayana_vol7_2003.csv` del lote 1.
+
+**Para el lote 2 (`FVG_t7_parte02_p454.pdf`, pp. 334-445):**
+1. Mismo método, en `vol7_orchidaceae_p334_445/`. *Epidendrum* se controla con la clave de las pp. 326-333. Incluye *E. althausenii* (pp. 333-334).
+2. Reutiliza también los códigos de `lugares_nuevos.csv` del lote 1, sin repetirlos.
+3. «Salto de Chalimano» y los «rápidos Chalimana» del río Paragua parecen el mismo sitio con dos grafías. Mira las dos páginas y las etiquetas, y propón unirlos o no, con la prueba.
+4. Un macizo formado por lugares que ya tienen código (Jaua-Sarisariñama) no queda «sin situar»: di qué códigos lo componen. Un tramo de carretera o de río, sí.
+5. En cada punto propuesto, escribe el `gbifID` de al menos dos etiquetas, la distancia entre ellas y la altitud. Hazlo también con los nueve puntos del lote 1, en `puntos_lote1.csv`.
