@@ -426,6 +426,20 @@ Si está a menos de 2 km del centro geométrico del país, de un estado (`docs/e
 2. Buscar **en los portales de los museos** por país = Venezuela, no solo por especie, los ejemplares que no están en GBIF.
 3. De cada candidata que quede, leer la etiqueta: que sea de Venezuela, silvestre o cultivada, quién la determinó y cuándo. Es una candidata, no una especie nueva: la decide el autor.
 
+**Lote 1 de la fase 1, revisado por Claude Code el 2026-12-24.** Datos, puntos y formato correctos, pero no está listo para decidir:
+
+- **28 de las 100 candidatas ya las excluye el portal a propósito** (`data-curacion/gbif_excluidas_filtro_biogeo.csv`): Kew solo las da nativas lejos de Venezuela (p. ej. *Satyria warszewiczii*, *Piper arieianum*). Van aparte, en `excluidas_a_revisar.csv`, y solo cuentan si una publicación o un especialista del grupo las confirma en Venezuela. Aplica ese filtro antes de elegir candidatas.
+- `publicacion_que_la_cita` está vacía en las 100. Busca cada nombre, sus sinónimos y sus variedades en `data-fuentes/regionales/compilado/` (sin unir), `protologos_ubicacion.csv` e `infraespecificos_obras_regionales.csv`. Ya aparecen allí, por ejemplo, *Frangula polymorpha* (Meier 2004; Cuello & Cleef 2009; Cardozo 2012), *Aa leucantha*, *Euphorbia ophthalmica*, *Crepinella eximia* y *Vismia latifolia*. Un hallazgo así vale más que otro ejemplar.
+- 246 de 286 filas no se leyeron fuera de GBIF y ninguna en la foto. En las candidatas que queden, lee al menos la foto o la ficha de un ejemplar de cada una. Las filas de nivel `pais` no sostienen una candidata.
+
+**Fase 1b. Ejemplares escondidos bajo otro nombre** (`1b_nombre_antiguo/`; pedida por el autor el 2026-12-24). GBIF une a veces un nombre a una especie distinta de la que acepta la WCVP, y su ejemplar no llega a la ficha correcta. Caso modelo: *Bletia cobra* no tenía ningún ejemplar, pero su holotipo (Dunsterville 572, AMES, «El Hatillo (Oripoto)») estaba en GBIF como *Bletia wageneri* var. *cobra*, unido a *B. campanulata*. Ya está integrado.
+
+1. Para cada especie de `especies_objetivo.csv`, reúne sus sinónimos y su basónimo de la WCVP (`data-wcvp/wcvp (3).zip`: `accepted_plant_name_id`, `basionym_plant_name_id`), **variedades y subespecies incluidas**.
+2. Búscalos por nombre exacto y autor en `gbif_venezuela_completa.zip`: `scientificName`, el nombre literal de `verbatim/` y las identificaciones. No uses la columna `species` de GBIF para cruzar: es la que falla.
+3. Quédate con los que GBIF asigna a otra especie. Primero las endémicas y los tipos (`typeStatus`). Un homónimo sin autor va a las dudas.
+4. Entrega `ejemplares.csv` (mismo formato) y `nombre_antiguo.csv`: `powo_id,nombre_portal,nombre_en_ejemplar,especie_segun_gbif,ejemplares,tipos,estados_nuevos,nota`.
+5. Lista aparte, `endemismo_a_revisar.csv`: endémicas cuyo único respaldo es la WCVP y cuyo basónimo el *Nuevo Catálogo* trata como sinónimo de una especie que no es endémica (como *B. cobra*; mira también *Duckeella linearilabia*). Columnas: `powo_id,nombre,basonimo,tratado_como,obra,pagina,fuera_de_venezuela_prueba,url,nota`. Solo pruebas: el endemismo lo decide POWO.
+
 **Fase 2. Plantas sin ubicación** (`2_sin_ubicacion/`): primero las de prioridad 1 (sin estado), luego las de prioridad 2 (con estado, sin punto), con las endémicas delante, en lotes de 100 especies. Hasta 10 ejemplares por especie, primero los tipos y los de estados distintos.
 
 **Fase 3. Ubicaciones nuevas para las demás** (`3_ubicaciones_nuevas/`): ejemplares sin coordenadas y con localidad escrita en `gbif_venezuela_completa.zip`. Un programa los agrupa por localidad, para situar cada lugar una sola vez, y deja solo los que dan a la especie un estado que no tiene en `docs/explorador/data/evidencia.json`; después, los que dan un punto lejos (> 25 km) de los que ya tiene. Se leen las etiquetas de los estados nuevos, no todas.
