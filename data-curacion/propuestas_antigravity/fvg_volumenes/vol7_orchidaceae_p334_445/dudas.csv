@@ -1,0 +1,32 @@
+pagina,taxon,que_pasa,que_se_hizo
+336,Epidendrum commelinispathum,El libro indica 'Amazonas (expected on Sierra de la Neblina). Brazil (known only from the Brazilian side of the summit of Serra da Neblina)'.,Excluida del CSV de Venezuela (esperada / conocida solo de Brasil) y documentada en control_generos.csv.
+338,Epidendrum ibaguense × Epidendrum secundum,Fórmula híbrida interspecífica no listada como nombre binomial en WCVP.,Se conserva la fórmula impresa en el libro y se incluye en el CSV (híbrido natural declarado en p. 326).
+339,Epidendrum leucochilum Klotzsch,Conocida en el área solo por un ejemplar cultivado en México presuntamente colectado en Río Carrao; el libro señala que su presencia sigue siendo dudosa.,"Se mantiene la fila BO (rio_carrao, 400-700 m) con la advertencia explícita en 'nota'."
+339,Epidendrum microphyllum,El libro no imprime rango altitudinal en la p. 340.,Se dejan alt_min y alt_max vacíos y se anota 'sin altitud impresa'.
+341,Epidendrum purpurascens,El libro no imprime rango altitudinal en la p. 341.,Se dejan alt_min y alt_max vacíos y se anota 'sin altitud impresa'.
+345,Epidendrum sp. A,Entidad innominada ('sp. A') en p. 345.,Excluida del CSV por regla de 'sp. A' y documentada en control_generos.csv.
+354,Epistephium elatum,El libro asigna el material de la Guayana a E. elatum con reserva por incertidumbre respecto a poblaciones andinas.,Se mantienen las filas de BO con la reserva en 'nota'.
+367,Galeandra stylomisantha,Ortografía impresa con una 'l' (stylomisantha); en WCVP figura como Galeandra styllomisantha.,Se conserva la ortografía literal del libro sin corregirla.
+371,Gongora pleiochroma,El libro indica que pertenece a un grupo difícil y la determinación es tentativa.,Se mantienen las filas con la reserva en 'nota'.
+376,Habenaria amambayensis,El libro indica 'Expected to occur in the savannas of Bolívar and Amazonas'.,Excluida del CSV por especie esperada y documentada en control_generos.csv.
+377,Habenaria ayangannensis,El libro indica 'Expected to occur in the savannas of Bolívar'.,Excluida del CSV por especie esperada y documentada en control_generos.csv.
+378,Habenaria ernestii,El libro imprime 'Sierra Parima' dentro del paréntesis de Bolívar (errata geográfica: Sierra Parima pertenece a Amazonas).,Se omite Sierra Parima en BO para no asignar un código de AM a BO; se mantienen las demás localidades de BO y AM.
+379,Habenaria leprieuri,Ortografía impresa con una 'i' final (leprieuri); en WCVP figura como Habenaria leprieurii.,Se conserva la ortografía literal del libro sin corregirla.
+381,Habenaria pratensis var. parviflora,Sin altitud impresa; el libro cita 'Bolívar (cited by J. Renz 1992)' e indica que los autores no vieron material auténtico de Venezuela.,"Se incluye fila BO sin lugar ni altitud, con advertencia explícita en 'nota'."
+381,Habenaria quinqueseta,Los autores indican que no vieron material auténtico del área de la flora.,"Se incluye BO (rio_caroni, ca. 100 m) con la advertencia en 'nota'."
+382,Habenaria setacea var. setacea,Autónimo varietal no listado por separado en WCVP; es la única variedad presente en el área de la flora.,Se conserva el nombre varietal literal del libro sin fila redundante de especie.
+382,Habenaria sp. A; Habenaria sp. B,"Dos entidades innominadas ('sp. A' p. 382, 'sp. B' p. 383).",Excluidas del CSV por regla de 'sp. A/B' y documentadas en control_generos.csv.
+388,Hexisea imbricata,"El libro imprime 'upper Río Caura basin near Santa Elena de Uairén' sin coma entre ambas localidades (Santa Elena pertenece a la cuenca Caroní/Uairén, no Caura).",Se registran rio_caura y santa_elena_de_uairen en BO dejando constancia de la frase literal en 'nota'.
+401,Koellensteinia roraimae,El libro indica 'Habitat and elevation not indicated' (conocida solo del tipo destruido en Berlín en 1943).,Se dejan alt_min y alt_max vacíos y se incluye BO (roraima_tepui) con 'nota'.
+410,Ligeophila juruensis,Ortografía impresa 'juruensis'; en WCVP figura como Ligeophila juruenensis.,Se conserva la ortografía literal del libro sin corregirla.
+413,Liparis nervosa subsp. A,Subespecie innominada ('subsp. A') en p. 413.,Excluida del CSV por innominada; solo se incluye Liparis nervosa subsp. nervosa y se documenta en control_generos.csv.
+414,Lockhartia acuta,Citada para Delta Amacuro sin localidad por Foldats (1970) con anotación 'Woolley' de origen incierto.,Se incluye DA sin lugar (0-50 m) con la advertencia en 'nota'.
+418,Lyroglossa grisebachii,El libro indica 'elevation not known; Bolívar (locality not given)' citando a Schlechter (1919).,Se incluye BO sin lugar ni altitud con la referencia en 'nota'.
+422,Malaxis maguirei,El libro advierte que el material venezolano podría representar una especie no descrita.,Se mantienen las filas con la reserva en 'nota'.
+424,Masdevallia guayanensis,El libro no imprime rango altitudinal en p. 424.,Se dejan alt_min y alt_max vacíos y se anota 'sin altitud impresa'.
+437,Maxillaria eburnea,El libro indica 'elevation uncertain but probably high' y no ha sido recolectada de nuevo.,Se dejan alt_min y alt_max vacíos y se incluye AM (cerro_marahuaka) con 'nota'.
+438,Maxillaria guadalupensis,El libro imprime 'Sierra Parima' dentro del paréntesis de Bolívar (errata geográfica: Sierra Parima pertenece a Amazonas).,"Se omite Sierra Parima en BO para no asignar código de AM a BO; se mantienen La Escalera-Venamo, Ptari-tepui (BO) y Cerro Marahuaka (AM)."
+440,Maxillaria meridensis; Maxillaria quelchii,El libro indica 'highlands of the whole flora area' (1300-2500 m) y 'tepui tops in the flora area' (1600-2000 m) sin nombrar estados.,Se asignan a BO y AM (únicos estados con tierras altas/tepuyes >1300 m; se excluye DA cuya cota máxima es ~700 m).
+442,Maxillaria pterocarpa,Conocida de una sola colecta; el libro señala que podría representar otro taxón posiblemente no descrito.,"Se incluye BO (cerro_guaiquinima, ca. 700 m) con la reserva en 'nota'."
+443,Maxillaria schlechteri,No recolectada desde el siglo pasado; el libro advierte que podría ser M. meridensis mal determinada.,"Se incluye BO (roraima_tepui, ca. 2000 m) con la reserva en 'nota'."
+443,Maxillaria scorpioidea,"Registro basado en planta cultivada ('probably from Bolívar state'), sin altitud ni localidad silvestre.",Excluida del CSV por planta cultivada + estado incierto ('probably Bolívar') y documentada en control_generos.csv.

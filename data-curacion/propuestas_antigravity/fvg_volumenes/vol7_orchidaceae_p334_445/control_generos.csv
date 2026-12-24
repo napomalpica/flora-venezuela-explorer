@@ -1,0 +1,39 @@
+familia,genero,en_clave,numeradas,total_impreso,filas,diferencia
+Orchidaceae,Epidendrum,66,64,66,234,"Continúa del Lote 1 (2 completas en p. 333: E. agathosmicum, E. alsum). En Lote 2 hay 64 fichas (incl. E. althausenii pp. 333-334 y el híbrido E. ibaguense × E. secundum); se excluyen E. commelinispathum (p. 336, solo lado brasileño / expected) y E. sp. A (p. 345) -> 62 taxones en CSV Lote 2"
+Orchidaceae,Epistephium,7,7,7,28,
+Orchidaceae,Eriopsis,3,3,3,11,
+Orchidaceae,Erycina,2,2,2,10,
+Orchidaceae,Erythrodes,2,2,2,5,
+Orchidaceae,Eulophia,0,1,1,4,Sin clave (1 especie)
+Orchidaceae,Eurystyles,0,1,1,1,Sin clave (1 especie)
+Orchidaceae,Galeandra,10,10,10,18,
+Orchidaceae,Galeottia,2,2,2,24,
+Orchidaceae,Gomphichis,2,2,2,5,
+Orchidaceae,Gongora,2,2,2,10,"Libro declara 3-5 en Venezuela, 2 tratadas y en clave del área (p. 371)"
+Orchidaceae,Guanchezia,0,1,1,7,"Sin clave (1 especie, monotípico)"
+Orchidaceae,Habenaria,31,31,30,74,"Libro declara 30 en el área (p. 372), imprime 31 fichas (incluye 2 esperadas: H. amambayensis p. 376, H. ayangannensis p. 377; y 2 innominadas: H. sp. A p. 382, H. sp. B p. 383), todas excluidas -> 27 taxones en CSV"
+Orchidaceae,Helonoma,3,3,3,11,
+Orchidaceae,Hexisea,2,2,2,11,
+Orchidaceae,Houlletia,2,2,2,12,
+Orchidaceae,Huntleya,0,1,1,2,Sin clave (1 especie)
+Orchidaceae,Hylaeorchis,0,1,1,4,"Sin clave (1 especie, monotípico)"
+Orchidaceae,Ionopsis,2,2,2,11,
+Orchidaceae,Isochilus,0,1,1,2,Sin clave (1 especie)
+Orchidaceae,Jacquiniella,3,3,3,11,
+Orchidaceae,Kegeliella,0,1,1,1,Sin clave (1 especie)
+Orchidaceae,Koellensteinia,6,6,6,21,
+Orchidaceae,Leochilus,0,1,1,1,Sin clave (1 especie)
+Orchidaceae,Lepanthes,10,10,10,30,"Libro menciona material adicional no identificado en herbarios (p. 403), excluido"
+Orchidaceae,Lepanthopsis,4,4,4,19,
+Orchidaceae,Leucohyle,0,1,1,2,Sin clave (1 especie)
+Orchidaceae,Ligeophila,3,3,3,9,
+Orchidaceae,Liparis,3,3,3,6,"L. nervosa dividida en subsp. nervosa (incluida) y subsp. A (p. 413, excluida por innominada)"
+Orchidaceae,Lockhartia,3,3,3,9,
+Orchidaceae,Lueddemannia,0,1,1,1,Sin clave (1 especie)
+Orchidaceae,Lycaste,2,2,2,2,
+Orchidaceae,Lyroglossa,0,1,1,1,Sin clave (1 especie)
+Orchidaceae,Macradenia,3,3,3,4,
+Orchidaceae,Macroclinium,2,2,2,9,
+Orchidaceae,Malaxis,0,1,1,5,Sin clave (1 especie)
+Orchidaceae,Masdevallia,6,6,6,18,
+Orchidaceae,Maxillaria,60,60,60,216,"Género completo en p. 445 (59 especies + 1 híbrido M. ×dunstervillei = 60); M. scorpioidea (p. 443, planta cultivada, estado incierto 'probably Bolívar') excluida a dudas.csv -> 59 taxones en CSV"

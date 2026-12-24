@@ -394,6 +394,14 @@ OBRAS = {
         "diferencia": "Cotejado género por género con los totales del libro: no se usan las especies que la obra solo espera encontrar "
                       "ni las «sp. A»; Acalypha villosa (pp. 84-85) y una de las dos Hura no tienen distribución legible en el escaneo; en las pp. 616-795, algunos lugares de Cypella linearis, Humiria balsamifera var. subsessilis, Leretia cordata, Pleurisanthes emarginata, Persea fluviatilis y Gustavia hexapetala (altitud) no se leen.",
     },
+    "flora_guayana_vol7_2003": {
+        "cita": "Berry et al. 2003",
+        "con_autor": True,   # solo en los homónimos de la WCVP
+        "pagina": "p.",   # página impresa del libro
+        "especies": 0, "fuente_total": "Orchidaceae, pp. 200-445 (Acacallis a Maxillaria); el resto del volumen no está leído",
+        "diferencia": "Cotejado género por género con el número de especies que da el libro: no se usan las especies que la obra solo "
+                      "espera encontrar ni las «sp. A».",
+    },
     "bosques_llanos_aymard_2007": {
         "cita": "Aymard & González 2007",
         "especies": 0, "fuente_total": "la obra no declara un total: describe la vegetación lugar por lugar",
@@ -801,6 +809,10 @@ def main():
             # «cf. Aspidosperma megalocarpon»: la obra pone la marca delante del género
             resto = t[q_inicial.end():].split(None, 1)
             t = f"{resto[0]} {q_inicial.group(1)}. {resto[1] if len(resto) > 1 else ''}".strip()
+        # «Catasetum ×tapiriceps»: híbrido con nombre propio, que la WCVP trata como una especie más
+        hibrido = re.match(r"^([A-Z][a-zë]+)\s+(?:×\s*|x\s+)(?=[a-z]{3})", t)
+        if hibrido:
+            t = f"{hibrido.group(1)} {t[hibrido.end():]}"
         mt = RE_TAXON.match(t)
         if mt and re.match(r"^\S+\s+[a-z\-]+\s+[×x]\s", t):
             # fórmula de híbrido entre dos especies («H. juniperinum × cardonae»): no es una especie
@@ -814,6 +826,9 @@ def main():
             solo_genero.append(t)
             continue
         nombre = f"{mt['gen']} {mt['ep']}"
+        if hibrido:
+            nombre = f"{mt['gen']} x {mt['ep']}"
+            t = t.replace(f"{mt['gen']} ", f"{mt['gen']} x ", 1)
         if mt["q"]:
             q = mt["q"].strip().rstrip(".") + "."
             nombre = f"{mt['gen']} {q} {mt['ep']}"

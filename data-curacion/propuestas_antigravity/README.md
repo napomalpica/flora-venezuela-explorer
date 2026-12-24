@@ -544,3 +544,30 @@ Hay menos imágenes que páginas: el autor suele saltarse las láminas. Comprué
 3. «Salto de Chalimano» y los «rápidos Chalimana» del río Paragua parecen el mismo sitio con dos grafías. Mira las dos páginas y las etiquetas, y propón unirlos o no, con la prueba.
 4. Un macizo formado por lugares que ya tienen código (Jaua-Sarisariñama) no queda «sin situar»: di qué códigos lo componen. Un tramo de carretera o de río, sí.
 5. En cada punto propuesto, escribe el `gbifID` de al menos dos etiquetas, la distancia entre ellas y la altitud. Hazlo también con los nueve puntos del lote 1, en `puntos_lote1.csv`.
+
+#### Revisión del lote 2 (Claude Code, 2026-12-24): aceptado con correcciones, integrado con el lote 1
+- **Cotejo propio:** seis páginas al azar contra la imagen y las altitudes de los 414 taxones de los dos lotes contra el texto leído; las 60 que no coincidían, en la imagen. **Un error:** *Lepanthopsis vinacea* (p. 408), 1.300-2.000 m; el libro imprime «ca. 2000 m» (era la altitud de otra especie).
+- **Estados deducidos, no impresos:** *Maxillaria meridensis* y *M. quelchii* («flora area»). Si el libro no nombra ningún estado, `estados` = `-`.
+- **Puntos no usados:** Raudal Rabipelado (la coordenada de sus etiquetas, 6,42° N, cae fuera de Amazonas; se usa la cuenca del Cataniapo), Cerro Arimagua (las dos etiquetas distan 26 km) y río Aonda (las etiquetas son de la cumbre, a 1.650 m, y el libro da 50-600 m).
+- *Epidendrum leucochilum* y *Lockhartia acuta* quedan sin estado: la propia obra duda de su procedencia.
+
+**Lote 3, vol. 6 completo** (`flora_guayana_vol6_2001`; comprueba el año y las familias en la portada, si está en el escaneo, o en mobot.org): `FVG_t6_parte01_p219.pdf`, `parte02_p432`, `parte03_p628` y `parte04_p776`, cada uno en su carpeta `vol6_p<inicio>_<fin>/`. **Las cuatro partes seguidas, sin parar entre ellas**; si se acaba el crédito, entrega las que estén completas.
+1. Mismo método y mismo formato que el lote 2. Reutiliza los códigos de `lugares_obras.csv`, que ya incluye los del vol. 7.
+2. **Cotejo automático de todas las filas, no solo de la muestra:** `comprobar.py` busca cada altitud y cada lugar en el texto leído de su especie; lo que no aparezca se mira en la imagen y va a `cotejo.csv` (`pagina,taxon,campo,entregado,leido,visto_en_imagen`). La muestra de 40 no detectó el error de *Lepanthopsis*.
+3. Un punto solo vale si cae dentro del estado, sus dos etiquetas distan menos de 10 km y su altitud es compatible con la que da el libro.
+4. Familia por familia, el número de especies que da el libro frente a las filas entregadas; cada diferencia, explicada.
+5. Las pp. 433-467 y 629-640 no están escaneadas: di si son láminas o si se pierde texto (una especie cortada, un salto en la clave).
+
+#### Revisión del lote 3, vol. 6 (Claude Code, 2026-12-24): devuelto, no se integra
+Las listas de especies y el control por familias son útiles y se conservan. **Los lugares no valen:** salieron de un programa sobre la lectura óptica sin corregir, aunque los informes digan «0 errores».
+- **1.055 «lugares nuevos»** (299 + 396 + 189 + 171) en cuatro partes. De ellos, unos 147 son erratas de un lugar que ya tiene código («Puerto *Wacucho», «Cerro Duidn», «Cerro Mara. huaka», «Río Cagiquiare», «Serranid de los Pijiguuos»), 21 tienen exactamente el nombre de uno existente (Auyán-tepui, La Esmeralda, Río Caura; si el estado no coincide, el estado está mal leído) y otros no son lugares: «1700–2000 m», «C016n», «ana», «base obtuse or rounded-trun- blina», «El Miconia 403 paujf», «between Inga 62.3 LR Esmeralda and Mnvnca», «leaf shapes of Mouriri nervosa and M. sideroxylon overlap».
+- **Casi todas las notas están vacías** (4.598 de 4.636 filas): no queda constancia de lo que se corrigió.
+
+**Qué hay que hacer (las cuatro partes, en sus mismas carpetas):**
+1. Revisa **todas** las filas cuyo lugar está en `lugares_nuevos.csv` mirando la imagen de la página. Escribe el nombre como lo imprime el libro, no como lo leyó el programa.
+2. Si el lugar ya tiene código en `lugares_obras.csv`, usa ese código. Las erratas de lectura nunca son lugares nuevos. **Cuidado con los parecidos que son distintos:** Cerro Parima y Akurimá, Río Asita y Asisa, Cuyubini y Cuyuní, Manapiare y Maniapure, «between Upata and San Félix» y «between El Pao and San Félix». Solo la imagen decide.
+3. «Lower», «upper», «middle», «near», «base of», «summit of», «slopes of» delante de un lugar con código: usa el código y escribe la frase impresa en `nota` («impreso lower Río Ventuari»). Solo son lugares nuevos los tramos entre dos sitios y las distancias («35 km southeast of…»), sin situar.
+4. Una frase con varios lugares («Cerro Huachamacari, slopes of Cerro Marahuaka»; «Puerto Ayacucho and Samariapo») son varias filas.
+5. Un texto que no sea un lugar indica que la frase de distribución se leyó mal: rehaz **toda** la especie desde la imagen, con sus estados, lugares y altitud.
+6. Un solo `lugares_nuevos.csv` para el volumen, en `fvg_volumenes/vol6_lugares_nuevos.csv`, ordenado por nombre y sin repetidos entre partes. Léelo entero antes de entregar: ningún nombre puede llevar cifras sueltas, asteriscos, puntos en medio ni palabras de la descripción. Como referencia, el vol. 7 tuvo 59 lugares nuevos en 414 taxones.
+7. Muestra final: 60 especies al azar, 15 por parte, contra la imagen, con la tabla de lo impreso y lo entregado en `muestra.csv`.
