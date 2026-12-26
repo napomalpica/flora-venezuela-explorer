@@ -52,9 +52,14 @@
 //
 // Uso (desde la raíz del repositorio; Node ≥ 22, sin dependencias):
 //     node scripts/verificar_analisis_areas.mjs
+// Los lugares de R15 y los puntos de R16 crecen con cada obra y son independientes entre sí: el script los
+// reparte entre procesos auxiliares (él mismo con «--auxiliar») mientras hace el resto, y al final exige que
+// se hayan comprobado todos. PARTES=1 en el entorno usa un solo auxiliar (equipos con poca memoria).
 // Sale con código 1 si alguna comprobación falla.
 // =============================================================================
 import fs from "node:fs";
+import os from "node:os";
+import { fork } from "node:child_process";
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -91,6 +96,7 @@ const check = (ok, msg) => { if (!ok) fails++; console.log(`  ${ok ? "OK  " : "F
 const eqSet = (a, b) => a.size === b.size && [...a].every((x) => b.has(x));
 
 async function runCase(name, items, recorte = {}, { enableRev = false } = {}) {
+  await new Promise(setImmediate);   // cede el turno: así los procesos auxiliares reciben su siguiente tarea
   const t0 = performance.now();
   const rep = await ana.analyzeSelection({ items, recorte });
   const ms = performance.now() - t0;
@@ -229,6 +235,110 @@ async function runCase(name, items, recorte = {}, { enableRev = false } = {}) {
   check(Object.values(part).reduce((a, b) => a + b, 0) === c.total, `R3 partición por clase suma el total: ${JSON.stringify(part)}`);
   return { rep, m, c, ms };
 }
+
+// --- Comprobaciones repartidas entre procesos: lugares de R15 y puntos de R16 ---
+const OBRAS_CON_LUGARES = [
+  ["vegetacion_guayana_huber_1995", "Huber (1995)", ["duida", "guaiquinima", "yapacana", "neblina", "auyan", "chimanta", "jaua", "sarisarinama", "aracamuni", "huachamacari", "yavi", "guanay", "marahuaka", "paru", "yutaje"]],
+  ["pantepui_huber_rull_2019", "Huber & Rull (2019)", ["marahuaka", "aracamuni", "huachamacari", "yavi", "guanay", "chimanta"]],
+  ["flora_guayana_vol2_1995", "Berry et al. (1995)", ["auyan_tepui", "macizo_del_chimanta", "cerro_duida", "cerro_yapacana", "cerro_guaiquinima", "cerro_autana", "rio_caura"]],
+  ["flora_guayana_vol3_1997", "Berry et al. (1997)", ["auyan_tepui", "macizo_del_chimanta", "cerro_duida", "cerro_sipapo", "cerro_guaiquinima"]],
+  ["flora_guayana_vol4_1998", "Berry et al. (1998)", ["cerro_duida", "cerro_sipapo", "cerro_guaiquinima", "sierra_de_la_neblina"]],
+  ["flora_guayana_vol5_1999", "Berry et al. (1999)", ["auyan_tepui", "macizo_del_chimanta", "cerro_duida", "sierra_de_la_neblina", "cerro_guaiquinima"]],
+  ["flora_guayana_vol6_2001", "Berry et al. (2001)", ["auyan_tepui", "macizo_del_chimanta", "cerro_duida", "sierra_de_la_neblina", "cerro_guaiquinima"]],
+  ["flora_guayana_vol7_2003", "Berry et al. (2003)", ["auyan_tepui", "macizo_del_chimanta", "cerro_duida", "sierra_de_la_neblina", "cerro_guaiquinima"]],
+  ["margarita_gonzalez_2007", "González (2007)", ["copey", "matasiete", "restinga", "marites"]],
+  ["vegetacion_herbacea_guayana_huber_2006", "Huber (2006)", ["chimanta", "duida", "yavi", "guaiquinima", "autana"]],
+  ["flora_llanos_duno_2007", "Duno de Stefano et al. (2007)", ["caparo", "ticoporo", "cinaruco_capanaparo", "aguaro_guariquito", "guarapiche"]],
+  ["adiciones_llanos_aymard_2017", "Aymard (2017)", ["caparo", "ticoporo", "cinaruco_capanaparo", "aguaro_guariquito", "guarapiche"]],
+];
+const especiesDeLugar = (OID, ks) => new Set(Object.entries(RAW).filter(([, e]) => ((e.reg || []).find((r) => r[0] === OID)?.[2] || []).some((k) => ks.includes(k))).map(([s]) => Number(s)));
+
+// R15: cada polígono, en sus propias cotas: solo los lugares cuyo polígono se cruza con él en esas cotas. El
+// informe depende solo del polígono: el mismo cerro en varias obras se analiza una vez y se comprueba en cada una.
+async function r15Poligono({ f, usos }) {
+  const r = await runCase(`Lugar de ${usos.map((u) => u.CORTA).join(", ")}: ${f.properties.nombre}`, [{ tipo: "poligono", id: usos[0].k, nombre: usos[0].k, geom: { type: "Feature", properties: {}, geometry: f.geometry } }]);
+  for (const { OID, CORTA, k } of usos) {
+    const deLugar = (ks) => especiesDeLugar(OID, ks);
+    const w = r.rep.works.find((x) => x.id === OID);
+    // más las de otro lugar cuyo polígono se solapa con este (la cuenca del Caura entra en el monumento Guaiquinima)
+    const otros = ZONAS.features.filter((x) => x.properties.id_obra === OID && turf.booleanIntersects(x, f)).map((x) => x.properties.lugar);
+    const todos = deLugar(otros);
+    check(w && [...deLugar([k])].every((id) => w.ids.includes(id)) && w.ids.every((id) => todos.has(id)), `R15 ${CORTA}, ${k}: ${w?.ids.length} especies = las que la obra nombra allí (${deLugar([k]).size}) o en un lugar que se solapa (${otros.filter((x) => x !== k).join(", ") || "ninguno"})`);
+    check(w && w.potIds.every((id) => !deLugar([k]).has(id)), `R15 ${CORTA}, ${k}: ninguna de ellas figura además como potencial`);
+  }
+}
+
+// R16: una obra situada por un punto cuenta en el área que contiene el punto, aunque la franja de altitud de su
+// celda no coincida con la cota de la obra. Muchas obras (y volúmenes de una misma flora) comparten sitio: el
+// informe de un recuadro no depende de la obra, así que se analiza una vez por coordenada y se mira cada obra.
+function puntosR16(obras) {
+  const citados = new Set();   // obra#lugar con alguna especie como presencia silvestre
+  for (const e of Object.values(RAW)) for (const r of e.reg || []) for (const l of r[2] || []) citados.add(`${r[0]}#${l}`);
+  const sitios = new Map();
+  for (const f of ZONAS.features) {
+    const { id_obra: oid, lugar } = f.properties;
+    if (f.geometry.type !== "Point" || !obras.has(oid)) continue;
+    // un lugar del que la obra solo cita plantas cultivadas no tiene presencia silvestre que contar
+    if (lugar && !citados.has(`${oid}#${lugar}`)) continue;
+    const c = f.geometry.coordinates, key = c.join(",");
+    if (!sitios.has(key)) sitios.set(key, { c, obras: [] });
+    sitios.get(key).obras.push([oid, lugar]);
+  }
+  return [...sitios.values()];
+}
+async function r16Sitio({ c: [x, y], obras }) {
+  const d = 0.02;
+  const geom = { type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [[[x - d, y - d], [x + d, y - d], [x + d, y + d], [x - d, y + d], [x - d, y - d]]] } };
+  const rep = await ana.analyzeSelection({ items: [{ tipo: "poligono", id: "punto", nombre: "punto", geom }], recorte: {} });
+  return obras.filter(([oid]) => !rep.works.some((w) => w.id === oid && w.ids.length)).map(([oid, lugar]) => `${oid}${lugar ? `#${lugar}` : ""}`);
+}
+
+const POLIGONOS_R15 = new Map();
+for (const [OID, CORTA, ks] of OBRAS_CON_LUGARES) for (const k of ks) {
+  const f = ZONAS.features.find((x) => x.properties.id_obra === OID && x.properties.lugar === k), key = JSON.stringify(f.geometry);
+  if (!POLIGONOS_R15.has(key)) POLIGONOS_R15.set(key, { f, usos: [] });
+  POLIGONOS_R15.get(key).usos.push({ OID, CORTA, k });
+}
+const SITIOS_R16 = puntosR16(await store.getObras());
+// Cola de tareas, la misma en todos los procesos: primero los polígonos con más vértices (los más lentos)
+const TAREAS = [...[...POLIGONOS_R15].sort((a, b) => b[0].length - a[0].length).map(([, x]) => ({ r15: x })), ...SITIOS_R16.map((x) => ({ r16: x }))];
+if (process.argv[2] === "--auxiliar") {   // hace las tareas que le da el proceso principal y le devuelve cada resultado
+  process.on("message", async (n) => {
+    if (n === null) process.exit(0);
+    const lineas = [], log = console.log;
+    console.log = (x) => lineas.push(x);
+    fails = 0;
+    const { r15, r16 } = TAREAS[n];
+    const malas = r15 ? (await r15Poligono(r15), []) : await r16Sitio(r16);
+    console.log = log;
+    process.send({ n, fails, malas, texto: lineas.join("\n") });
+  });
+  process.send({ listo: true });
+  await new Promise(() => {});
+}
+const N_PARTES = Math.max(1, Number(process.env.PARTES) || Math.min(3, os.availableParallelism() - 1));
+const RESULTADOS = new Map();
+let siguiente = 0;
+const partes = Array.from({ length: N_PARTES }, () => new Promise((fin) => {
+  const h = fork(fileURLToPath(import.meta.url), ["--auxiliar"]);
+  h.on("message", (m) => {
+    if (m.n !== undefined) RESULTADOS.set(m.n, m);
+    h.send(siguiente < TAREAS.length ? siguiente++ : null);
+  });
+  h.on("error", (e) => fin(String(e)));
+  h.on("close", fin);
+}));
+async function volcarPartes() {
+  const codigos = await Promise.all(partes);
+  const rs = [...RESULTADOS.values()].sort((a, b) => a.n - b.n), malas = rs.flatMap((r) => r.malas);
+  for (const r of rs) { if (r.texto) console.log(r.texto); fails += r.fails; }
+  console.log("\n== R15 y R16, comprobaciones repartidas");
+  check(codigos.every((c) => c === 0) && RESULTADOS.size === TAREAS.length, `${RESULTADOS.size} de ${TAREAS.length} tareas hechas en ${N_PARTES} procesos auxiliares (códigos de salida: ${codigos.join(", ")})`);
+  const usos = (l, k) => l.reduce((x, y) => x + y[k].length, 0);
+  console.log(`   R15: ${usos([...POLIGONOS_R15.values()], "usos")} lugares en ${POLIGONOS_R15.size} polígonos distintos`);
+  check(!malas.length, `R16 cada obra de localidad puntual cuenta en su propio punto: ${usos(SITIOS_R16, "obras")} en ${SITIOS_R16.length} coordenadas distintas${malas.length ? `; no cuentan: ${malas.join(", ")}` : ""}`);
+}
+
 
 // --- Coherencia de ids: flora_hash de flora.json = el de cada derivado ------------
 // Los ids de flora.json cambian si entran especies; un derivado generado con otro flora.json
@@ -409,35 +519,12 @@ await runCase("Mérida, solo páramo, 3.000–4.600 m (recorte por formación y 
 }
 
 // --- R15: obras con lugares --------------------------------------------------------
-for (const [OID, CORTA, LUGARES] of [
-  ["vegetacion_guayana_huber_1995", "Huber (1995)", ["duida", "guaiquinima", "yapacana", "neblina", "auyan", "chimanta", "jaua", "sarisarinama", "aracamuni", "huachamacari", "yavi", "guanay", "marahuaka", "paru", "yutaje"]],
-  ["pantepui_huber_rull_2019", "Huber & Rull (2019)", ["marahuaka", "aracamuni", "huachamacari", "yavi", "guanay", "chimanta"]],
-  ["flora_guayana_vol2_1995", "Berry et al. (1995)", ["auyan_tepui", "macizo_del_chimanta", "cerro_duida", "cerro_yapacana", "cerro_guaiquinima", "cerro_autana", "rio_caura"]],
-  ["flora_guayana_vol3_1997", "Berry et al. (1997)", ["auyan_tepui", "macizo_del_chimanta", "cerro_duida", "cerro_sipapo", "cerro_guaiquinima"]],
-  ["flora_guayana_vol4_1998", "Berry et al. (1998)", ["cerro_duida", "cerro_sipapo", "cerro_guaiquinima", "sierra_de_la_neblina"]],
-  ["flora_guayana_vol5_1999", "Berry et al. (1999)", ["auyan_tepui", "macizo_del_chimanta", "cerro_duida", "sierra_de_la_neblina", "cerro_guaiquinima"]],
-  ["flora_guayana_vol6_2001", "Berry et al. (2001)", ["auyan_tepui", "macizo_del_chimanta", "cerro_duida", "sierra_de_la_neblina", "cerro_guaiquinima"]],
-  ["flora_guayana_vol7_2003", "Berry et al. (2003)", ["auyan_tepui", "macizo_del_chimanta", "cerro_duida", "sierra_de_la_neblina", "cerro_guaiquinima"]],
-  ["margarita_gonzalez_2007", "González (2007)", ["copey", "matasiete", "restinga", "marites"]],
-  ["vegetacion_herbacea_guayana_huber_2006", "Huber (2006)", ["chimanta", "duida", "yavi", "guaiquinima", "autana"]],
-  ["flora_llanos_duno_2007", "Duno de Stefano et al. (2007)", ["caparo", "ticoporo", "cinaruco_capanaparo", "aguaro_guariquito", "guarapiche"]],
-  ["adiciones_llanos_aymard_2017", "Aymard (2017)", ["caparo", "ticoporo", "cinaruco_capanaparo", "aguaro_guariquito", "guarapiche"]],
-]) {
+await volcarPartes();
+for (const [OID, CORTA] of OBRAS_CON_LUGARES) {
   const L = (await store.getObras()).get(OID).lugares;
-  const deLugar = (ks) => new Set(Object.entries(RAW).filter(([, e]) => ((e.reg || []).find((r) => r[0] === OID)?.[2] || []).some((k) => ks.includes(k))).map(([s]) => Number(s)));
+  const deLugar = (ks) => especiesDeLugar(OID, ks);
   const sinCat = Object.entries(RAW).filter(([, e]) => ((e.reg || []).find((r) => r[0] === OID)?.[2] || []).some((k) => !L[k])).length;
   check(sinCat === 0, `R15 todos los lugares de evidencia.json están en obras.json (${sinCat} sin catalogar)`);
-  // Cada polígono, en sus propias cotas: solo los lugares cuyo polígono se cruza con él en esas cotas
-  for (const k of LUGARES) {
-    const f = ZONAS.features.find((x) => x.properties.id_obra === OID && x.properties.lugar === k);
-    const r = await runCase(`Lugar de ${CORTA}: ${f.properties.nombre}`, [{ tipo: "poligono", id: k, nombre: k, geom: { type: "Feature", properties: {}, geometry: f.geometry } }]);
-    const w = r.rep.works.find((x) => x.id === OID);
-    // más las de otro lugar cuyo polígono se solapa con este (la cuenca del Caura entra en el monumento Guaiquinima)
-    const otros = ZONAS.features.filter((x) => x.properties.id_obra === OID && turf.booleanIntersects(x, f)).map((x) => x.properties.lugar);
-    const todos = deLugar(otros);
-    check(w && [...deLugar([k])].every((id) => w.ids.includes(id)) && w.ids.every((id) => todos.has(id)), `R15 ${k}: ${w?.ids.length} especies = las que la obra nombra allí (${deLugar([k]).size}) o en un lugar que se solapa (${otros.filter((x) => x !== k).join(", ") || "ninguno"})`);
-    check(w && w.potIds.every((id) => !deLugar([k]).has(id)), `R15 ${k}: ninguna de ellas figura además como potencial`);
-  }
   if (!Object.values(L).some((x) => x.estados.includes("DA"))) continue;
   const e = await runCase("Delta Amacuro completo", [{ tipo: "estado", id: "DA" }]);
   const w = e.rep.works.find((x) => x.id === OID);
@@ -495,24 +582,6 @@ for (const [OID, CORTA] of [["flora_llanos_duno_2007", "Flora de los Llanos"], [
   const u = q.rep.works.find((x) => x.id === OID);
   const rio = new Set(Object.entries(RAW).filter(([, e]) => { const r = (e.reg || []).find((x) => x[0] === OID); return r?.[2]?.length === 1 && r[2][0] === "rio_orinoco_amazonas" && r[1].length === 1; }).map(([s]) => Number(s)));
   check(rio.size && ![...rio].some((id) => u?.ids.includes(id) || u?.potIds.includes(id)), `R15 lejos del Orinoco: ninguna de las ${rio.size} especies citadas solo en el río (Amazonas) sale en el área`);
-}
-
-// --- R16: una obra situada por un punto cuenta en el área que contiene el punto, aunque la franja de altitud
-// de su celda no coincida con la cota de la obra ------------------------------------------------------------
-{
-  const obras = await store.getObras();
-  const malas = [];
-  for (const f of ZONAS.features.filter((x) => x.geometry.type === "Point")) {
-    const [x, y] = f.geometry.coordinates, d = 0.02, oid = f.properties.id_obra;
-    if (!obras.has(oid)) continue;
-    // un lugar del que la obra solo cita plantas cultivadas no tiene presencia silvestre que contar
-    const lug = f.properties.lugar;
-    if (lug && !Object.values(RAW).some((e) => (e.reg || []).some((r) => r[0] === oid && (r[2] || []).includes(lug)))) continue;
-    const geom = { type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [[[x - d, y - d], [x + d, y - d], [x + d, y + d], [x - d, y + d], [x - d, y - d]]] } };
-    const rep = await ana.analyzeSelection({ items: [{ tipo: "poligono", id: oid, nombre: oid, geom }], recorte: {} });
-    if (!rep.works.some((w) => w.id === oid && w.ids.length)) malas.push(`${oid}${f.properties.lugar ? `#${f.properties.lugar}` : ""}`);
-  }
-  check(!malas.length, `R16 cada obra de localidad puntual cuenta en su propio punto${malas.length ? `; no cuentan: ${malas.join(", ")}` : ""}`);
 }
 
 // --- R19: las especies cuestionadas por la bibliografía (respaldo.json, nivel 4) no cuentan en ningún total y

@@ -73,11 +73,22 @@ function inside(parts, x, y) {
   return false;
 }
 
+// Una celda puede tener más de mil trozos dispersos: solo se cruzan los que caen en el recuadro del área (los
+// demás no aportan superficie). f._trozos guarda el recuadro de cada uno.
+function trozosCerca(f, bb) {
+  if (f.geometry.type !== "MultiPolygon") return f;
+  f._trozos = f._trozos || f.geometry.coordinates.map((c) => ({ c, bb: T().bbox({ type: "Polygon", coordinates: c }) }));
+  const cerca = f._trozos.filter((x) => bboxOverlap(bb, x.bb));
+  if (!cerca.length) return null;
+  return cerca.length === f._trozos.length ? f : { type: "Feature", properties: {}, geometry: { type: "MultiPolygon", coordinates: cerca.map((x) => x.c) } };
+}
+
 function interArea(parts, f, fbb) {
   let a = 0;
   for (const { p, bb } of parts) {
     if (!bboxOverlap(bb, fbb)) continue;
-    const inter = safe(() => T().intersect(p, f));
+    const g = trozosCerca(f, bb);
+    const inter = g && safe(() => T().intersect(p, g));
     if (inter) a += safe(() => T().area(inter), 0);
   }
   return a;
@@ -683,6 +694,12 @@ export async function analyzeSelection(sel, { onProgress = () => {} } = {}) {
       enRango = (ci) => C.celdas[ci][2] === techo;
     }
     zoneArea.set(key, (zoneArea.get(key) || 0) + Z.celdas.reduce((x, [ci, a]) => x + (enRango(ci) ? a : 0), 0));
+    // ¿La zona toca el territorio k? No depende de la celda: se calcula una vez por zona
+    const tocaZ = new Map();
+    const toca = (k) => {
+      if (!tocaZ.has(k)) tocaZ.set(k, pg.get(k).some(({ p, bb }) => bboxOverlap(bb, z._bbox) && safe(() => t.booleanIntersects(p, z), false)));
+      return tocaZ.get(k);
+    };
     for (const [ci, a] of Z.celdas) {
       const c = cells.get(ci);
       if (!c || !enRango(ci)) continue;
@@ -690,7 +707,7 @@ export async function analyzeSelection(sel, { onProgress = () => {} } = {}) {
       // el territorio; la superficie se acota por la de la pieza (aproximación conservadora).
       let s = 0;
       if (c.whole && !c.aprox) s = a;
-      else if (c.parts.some((k) => pg.get(k).some(({ p }) => safe(() => t.booleanIntersects(p, z), false)))) s = Math.min(a, c.area);
+      else if (c.parts.some(toca)) s = Math.min(a, c.area);
       if (s > 1) { spatialHit.add(key); hitArea.set(key, (hitArea.get(key) || 0) + s); }
     }
   });

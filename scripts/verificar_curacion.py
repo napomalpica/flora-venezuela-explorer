@@ -528,6 +528,7 @@ def c14_nombres_cuencas() -> None:
 
 
 def main() -> int:
+    sys.stdout.reconfigure(encoding="utf-8")   # la consola de Windows (cp1252) no tiene «−»
     c1_estructura()
     c2_altitud_obras()
     c3_protologos()
