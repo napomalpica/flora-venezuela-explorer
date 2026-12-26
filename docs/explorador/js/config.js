@@ -269,6 +269,7 @@ export const PROYECTO = {
   anio: "2026",
   titulo: "Flora vascular de Venezuela: explorador botánico y geoespacial",
   repositorio: "https://github.com/napomalpica/flora-venezuela-explorer",
+  sitio: "https://flora-venezuela-explorer.pages.dev",   // páginas para buscadores (scripts/paginas_buscadores.mjs)
   correo: "napomalpica@gmail.com",
 };
 // «Avisar de un error» de cada ficha: correo o aviso público en GitHub, con la especie y su dirección ya escritas

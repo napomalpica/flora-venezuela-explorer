@@ -22,6 +22,14 @@ Si el despliegue sale en rojo, pulsa *View details* para ver el registro. La web
 
 Basta con mandar la dirección. Todo lo que hay en `docs/` es público: antes de añadir un archivo ahí, comprueba que su licencia permite publicarlo (en la Lista Roja de la UICN, solo la categoría y el nombre común, sin logotipos ni insignias; ver `CLAUDE.md`).
 
+## Que Google encuentre las plantas
+
+`docs/plantas/` tiene una página por género y otra por cada especie endémica o amenazada, y `docs/sitemap.xml` las enumera todas. Se generan con `node scripts/paginas_buscadores.mjs`, último paso de los flujos de la guía 2.
+
+Para que Google las lea antes, una sola vez: entra en https://search.google.com/search-console, añade la dirección de la web como propiedad de tipo «Prefijo de la URL», verifícala y envía `sitemap.xml` en *Sitemaps*.
+
+**Límite de archivos:** Cloudflare Pages admite 20.000 en el plan gratuito. El script dice cuántos hay y falla si se pasa.
+
 ## Cuidados
 
 - **Variable sobrante:** desde que se quitó la contraseña (2026-12-12), la variable `CLAVE_SITIO` de *Settings → Variables and secrets* ya no se usa y se puede borrar.

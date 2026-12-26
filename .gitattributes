@@ -11,5 +11,6 @@
 # excluyen para que la barra refleje tu trabajo real en Python y JavaScript.
 docs/data/**                      linguist-generated
 docs/explorador/data/**           linguist-generated
+docs/plantas/**                   linguist-generated
 docs/explorador/vendor/**         linguist-vendored
 *.geojson                         linguist-generated

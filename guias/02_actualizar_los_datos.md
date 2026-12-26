@@ -49,6 +49,7 @@ Cada caso ejecuta solo lo necesario. Si dudas, ejecuta `base`: rehace casi todo 
 
 ### Avisos que hay que atender
 
+- **Páginas para buscadores que no coinciden con los datos:** ejecuta `node scripts/paginas_buscadores.mjs`. Los flujos lo hacen solos si Node está instalado.
 - **C16, bloques de las fichas que no coinciden:** ejecuta `python scripts/fichas_bloques.py`. Los flujos lo hacen solos; hace falta si ejecutaste un script suelto.
 - **`baseId` desfasados:** ejecuta `python actualizar_portal.py regionales`.
 - **Término de WCVP sin traducir:** añade la traducción en `data-curacion/tdwg_es.csv` o en `scripts/traducir_wcvp.py` y repite.

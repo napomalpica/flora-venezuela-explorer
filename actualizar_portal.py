@@ -12,6 +12,7 @@ Cuál usar en cada caso y cómo comprobar el resultado: guias/02_actualizar_los_
 """
 
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -33,6 +34,7 @@ PIPELINES = {
         "esfuerzo_muestreo.py",           # cuadros de 50 km: colectas y obras por cuadro (lee municipios_especies.json y respaldo.json)
         "invasoras.py",                   # invasoras.json: lee el estatus final de flora.json
         "fichas_bloques.py",              # data/ficha/: los datos de cada ficha, en bloques (después de todo lo anterior)
+        "paginas_buscadores.mjs",         # docs/plantas/ y sitemap.xml: páginas para buscadores (Node)
     ],
     "gis": [
         "actualizar_capa_ecosistemas.py",
@@ -44,6 +46,7 @@ PIPELINES = {
         "esfuerzo_muestreo.py",           # cuadros de 50 km: colectas y obras por cuadro (lee municipios_especies.json y respaldo.json)
         "invasoras.py",                   # invasoras.json: lee el estatus final de flora.json
         "fichas_bloques.py",              # data/ficha/: los datos de cada ficha, en bloques (después de todo lo anterior)
+        "paginas_buscadores.mjs",         # docs/plantas/ y sitemap.xml: páginas para buscadores (Node)
     ],
     "base": [
         "especies_gbif_wcvp.py",          # ejemplares que GBIF une a otra especie que la WCVP (los aplica leer_gbif.py)
@@ -62,6 +65,7 @@ PIPELINES = {
         "esfuerzo_muestreo.py",           # cuadros de 50 km: colectas y obras por cuadro (lee municipios_especies.json y respaldo.json)
         "invasoras.py",                   # invasoras.json: lee el estatus final de flora.json
         "fichas_bloques.py",              # data/ficha/: los datos de cada ficha, en bloques (después de todo lo anterior)
+        "paginas_buscadores.mjs",         # docs/plantas/ y sitemap.xml: páginas para buscadores (Node)
         "auditar_griis_venezuela.py",     # solo lectura: meta.griis de flora.json y wcvp.json
     ],
 }
@@ -75,7 +79,11 @@ def run_step(script_name: str):
     print(f"\n>>> Ejecutando {script_name}...")
     # PYTHONUTF8: los scripts escriben «→», «≥»… y en Windows, con la salida redirigida a un archivo,
     # la consola cp1252 los rechaza y detiene el paso
-    res = subprocess.run([sys.executable, str(path)], cwd=str(ROOT), env={**os.environ, "PYTHONUTF8": "1"})
+    programa = "node" if path.suffix == ".mjs" else sys.executable
+    if programa == "node" and not shutil.which("node"):
+        print(f"[AVISO] Falta Node: {script_name} no se ejecuta. Instálalo (guía 1) y ejecuta: node scripts/{script_name}")
+        return
+    res = subprocess.run([programa, str(path)], cwd=str(ROOT), env={**os.environ, "PYTHONUTF8": "1"})
     if res.returncode != 0:
         print(f"\n[ERROR] Falló {script_name} (código {res.returncode}). Proceso detenido.")
         sys.exit(res.returncode)

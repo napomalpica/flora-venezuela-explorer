@@ -6,7 +6,8 @@
 #      (si no, alguien cambió el CSV y no regeneró).
 #   2. La curación manual (scripts/verificar_curacion.py): estructura de los CSV, altitud de las
 #      obras y protólogos frente a protologos.json y evidencia.json.
-#   3. El analizador de áreas y el sello flora_hash (scripts/verificar_analisis_areas.mjs, R1–R12).
+#   3. Que las páginas para buscadores (docs/plantas/, sitemap.xml) coinciden con los datos.
+#   4. El analizador de áreas y el sello flora_hash (scripts/verificar_analisis_areas.mjs, R1–R12).
 # Cómo leer un fallo: guias/06_verificacion_automatica.md
 
 name: Verificar datos
@@ -52,6 +53,9 @@ jobs:
 
       - name: Curación manual
         run: python scripts/verificar_curacion.py
+
+      - name: Páginas para buscadores
+        run: node scripts/paginas_buscadores.mjs --comprobar
 
       - name: Analizador de áreas y sello flora_hash
         run: node scripts/verificar_analisis_areas.mjs
