@@ -32,6 +32,7 @@ PIPELINES = {
         "auditar_respaldo_especies.py",   # respaldo.json: lee evidencia.json y wcvp.json
         "esfuerzo_muestreo.py",           # cuadros de 50 km: colectas y obras por cuadro (lee municipios_especies.json y respaldo.json)
         "invasoras.py",                   # invasoras.json: lee el estatus final de flora.json
+        "fichas_bloques.py",              # data/ficha/: los datos de cada ficha, en bloques (después de todo lo anterior)
     ],
     "gis": [
         "actualizar_capa_ecosistemas.py",
@@ -42,6 +43,7 @@ PIPELINES = {
         "auditar_respaldo_especies.py",   # respaldo.json: lee evidencia.json y wcvp.json
         "esfuerzo_muestreo.py",           # cuadros de 50 km: colectas y obras por cuadro (lee municipios_especies.json y respaldo.json)
         "invasoras.py",                   # invasoras.json: lee el estatus final de flora.json
+        "fichas_bloques.py",              # data/ficha/: los datos de cada ficha, en bloques (después de todo lo anterior)
     ],
     "base": [
         "especies_gbif_wcvp.py",          # ejemplares que GBIF une a otra especie que la WCVP (los aplica leer_gbif.py)
@@ -59,6 +61,7 @@ PIPELINES = {
         "auditar_respaldo_especies.py",   # respaldo.json: lee evidencia.json y wcvp.json
         "esfuerzo_muestreo.py",           # cuadros de 50 km: colectas y obras por cuadro (lee municipios_especies.json y respaldo.json)
         "invasoras.py",                   # invasoras.json: lee el estatus final de flora.json
+        "fichas_bloques.py",              # data/ficha/: los datos de cada ficha, en bloques (después de todo lo anterior)
         "auditar_griis_venezuela.py",     # solo lectura: meta.griis de flora.json y wcvp.json
     ],
 }

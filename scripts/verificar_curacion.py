@@ -43,6 +43,7 @@ definición de cada regla (altitud_obras.cargar, build_explorador_data.load_prot
   C9  Claves de evidencia que no son presencia por estado: la lista de Python
       (auditar_respaldo_especies.CLAVES_NO_PRESENCIA_ESTADO) = las de config.js marcadas como dudosas,
       de auditoría o cultivadas (auditoría B4): la web y el respaldo cuentan lo mismo.
+  C16 Bloques de las fichas (scripts/fichas_bloques.py): copia exacta de sus archivos de origen.
 
 Uso: python scripts/verificar_curacion.py      (sale con código 1 si alguna comprobación falla)
 """
@@ -527,6 +528,17 @@ def c14_nombres_cuencas() -> None:
     check(not mal, f"{len(filas)} nombres corregidos en la web, cada uno con su motivo" + (f"; no: {mal}; python scripts/convertir_gis_web.py --nombres" if mal else ""))
 
 
+def c16_fichas() -> None:
+    print("\n== C16 bloques de las fichas (docs/explorador/data/ficha/) = sus archivos de origen")
+    import fichas_bloques
+    try:
+        mal = fichas_bloques.diferencias()
+    except fichas_bloques.Desfase as e:
+        mal = [str(e)]
+    check(not mal, "cada bloque es copia exacta de sus fuentes" if not mal
+          else f"{len(mal)} archivos no coinciden ({', '.join(mal[:4])}): ejecuta python scripts/fichas_bloques.py")
+
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")   # la consola de Windows (cp1252) no tiene «−»
     c1_estructura()
@@ -544,6 +556,7 @@ def main() -> int:
     c13_invasoras()
     c14_nombres_cuencas()
     c15_especies_gbif()
+    c16_fichas()
     print()
     if fallos:
         print(f"{len(fallos)} comprobaciones fallidas.")

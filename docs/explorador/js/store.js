@@ -235,17 +235,6 @@ export async function getGpsPoints() {
   return g;
 }
 
-// Puntos GPS de una especie: índice por id de especie, construido una sola vez (no recorrer todos los
-// puntos en cada ficha). Cada punto conserva la forma de gps.points: [id, lat, lon, fuente, n].
-export async function getGpsPointsOf(spId) {
-  const g = await getGpsPoints();
-  if (!g._bySp) {
-    g._bySp = new Map();
-    for (const p of g.points) { const l = g._bySp.get(p[0]); if (l) l.push(p); else g._bySp.set(p[0], [p]); }
-  }
-  return g._bySp.get(spId) || [];
-}
-
 export async function getPdfCitas() { return loadJSON("pdfCitas").catch(() => null); }
 // Historia y fuentes de la categoría de amenaza (scripts/build_explorador_data.py → conservacion.json)
 export async function getConservacion() { return loadJSON("conservacion").catch(() => null); }
@@ -282,15 +271,6 @@ export async function getInvasoras() {
   }
   return I;
 }
-// Correcciones automáticas de registros de GBIF (calidad_gbif.py → correcciones_gbif.json), por id de especie
-export async function getCorreccionesGbif() {
-  const C = await loadJSON("correccionesGbif").catch(() => null);
-  if (C?.meta?.flora_hash && DB.meta?.flora_hash && C.meta.flora_hash !== DB.meta.flora_hash) {
-    console.warn("correcciones_gbif.json no corresponde a flora.json (flora_hash distinto): no se usa.");
-    return null;
-  }
-  return C;
-}
 // Municipios de cada especie (municipios_especies.py): species[id][municipio] = {G, P, Ge, Pe, Gd, Pd, r, z, p}
 export async function getMunicipios() {
   const C = await loadJSON("municipios").catch(() => null);
@@ -301,7 +281,7 @@ export async function getMunicipios() {
   return C;
 }
 // Ejemplares cultivados de GBIF con coordenada (generar_ocurrencias_gps.py → ocurrencias_cultivadas.json):
-// evidencia «Cultivada (herbario)», nunca presencia. Puntos [id, lat, lon, n]; índice por especie, una vez.
+// evidencia «Cultivada (herbario)», nunca presencia. Puntos [id, lat, lon, n]; una ficha los recibe en getFicha.
 export async function getCultivadas() {
   const C = await loadJSON("cultivadas").catch(() => null);
   if (C?.meta?.flora_hash && DB.meta?.flora_hash && C.meta.flora_hash !== DB.meta.flora_hash) {
@@ -310,18 +290,23 @@ export async function getCultivadas() {
   }
   return C;
 }
-export async function getCultivadasOf(spId) {
-  const C = await getCultivadas();
-  if (!C) return [];
-  if (!C._bySp) {
-    C._bySp = new Map();
-    for (const p of C.points) { const l = C._bySp.get(p[0]); if (l) l.push(p); else C._bySp.set(p[0], [p]); }
+/**
+ * Datos de la ficha de una especie (scripts/fichas_bloques.py → data/ficha/): solo su bloque, no los archivos
+ * completos. Devuelve cada fuente con la forma de su archivo ({ meta…, species: { id: entrada } }; en wcvp, taxa),
+ * con la entrada de esta especie, y sus puntos: gps [id, lat, lon, fuente, n] y cultivadas [id, lat, lon, n, fuente].
+ */
+export async function getFicha(sp) {
+  const comun = await loadJSON("fichaComun");
+  const clave = sp.powoId || `id:${sp.id}`;   // la misma regla que clave_y_bloque en fichas_bloques.py
+  const b = (sp.powoId ? parseInt(sp.powoId, 10) : sp.id) % comun.meta.n_bloques;
+  const d = (await loadJSON(`ficha_b${b}`, `data/ficha/b${String(b).padStart(3, "0")}.json`))[clave] || {};
+  const r = {};
+  for (const [fuente, tablas] of Object.entries(comun)) if (fuente !== "meta") {
+    r[fuente] = { ...tablas, [fuente === "wcvp" ? "taxa" : "species"]: d[fuente] ? { [sp.id]: d[fuente] } : {} };
   }
-  return C._bySp.get(spId) || [];
+  for (const k of ["gps", "cultivadas"]) r[k] = (d[k] || []).map((p) => [sp.id, ...p]);
+  return r;
 }
-export async function getWcvp() { return loadJSON("wcvp"); }
-export async function getCatalogoNombres() { return loadJSON("catalogoNombres").catch(() => null); }
-export async function getNombresComunes() { return loadJSON("nombresComunes").catch(() => null); }
 export async function getFichas() { return loadJSON("fichas"); }
 export async function getAreasGps() { return loadJSON("areasGps"); }
 export async function getEcoFlora() {

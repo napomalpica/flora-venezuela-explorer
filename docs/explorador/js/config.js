@@ -329,11 +329,9 @@ export const PATHS = {
   estados: "data/estados.geojson",
   esequibo: "data/guayana_esequiba.geojson",
   evidencia: "data/evidencia.json",
+  // Datos de cada ficha, repartidos en bloques por especie: tablas comunes; los bloques, en store.js → getFicha
+  fichaComun: "data/ficha/comun.json",
   areasGps: "data/areas_gps.json",
-  wcvp: "data/wcvp.json",
-  // Nombre, autor y publicación de cada especie tal como figuran en el Nuevo Catálogo (build_explorador_data.py, paso «catalogo»)
-  catalogoNombres: "data/catalogo_nombres.json",
-  nombresComunes: "data/nombres_comunes.json",
   obras: "data/obras.json",
   pdfCitas: "data/pdf_citas.json",
   conservacion: "data/conservacion.json",
@@ -343,8 +341,6 @@ export const PATHS = {
   respaldo: "data/respaldo.json",
   // Plantas citadas como invasoras, con cita y página (scripts/invasoras.py)
   invasoras: "data/invasoras.json",
-  // Correcciones automáticas de registros de GBIF por especie (scripts/calidad_gbif.py → generar_ocurrencias_gps.py)
-  correccionesGbif: "data/correcciones_gbif.json",
   // Ejemplares cultivados de GBIF con coordenada (generar_ocurrencias_gps.py): evidencia «Cultivada (herbario)»
   cultivadas: "data/ocurrencias_cultivadas.json",
   // Municipios donde está registrada cada especie, cada vía por separado (scripts/municipios_especies.py)

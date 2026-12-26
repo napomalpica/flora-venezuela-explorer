@@ -42,6 +42,7 @@ Lee `docs/data/*`, `data-curacion/auditoria_taxonomia.csv` y `data-wcvp/wcvp*.zi
 | `obras.json` | Índice de obras con citas corregidas y `estados_sin_poligono`. |
 | `conservacion.json` | Por especie: ficha del Libro Rojo 2020 (`lrf`: categoría, criterios, altitud, página), historia desde 2003 (`lr03`: cambio de categoría con su motivo, eliminación o nombre anterior) y lista de árboles endémicos 2022 (`arb`). Fuentes: `data-curacion/libro_rojo_2020_cambios_2003.csv`, `data-curacion/libro_rojo_2020_fichas_lara.csv`, `data-fuentes/listas_rojas/arboles_endemicos_provita_bgci_2022.csv`. Los nombres que no cruzan con el catálogo quedan en `data-curacion/auditoria_fuentes_conservacion.csv`. |
 | `pdf_citas.json` | Página del PDF donde cada obra cita cada especie (indexar_pdfs_regionales.py). |
+| `ficha/` | Los datos de cada ficha en 200 bloques por identificador POWO, más las tablas comunes (`scripts/fichas_bloques.py`). Copia exacta de los archivos anteriores, para que abrir una especie no los descargue enteros. |
 | `descripciones/` | Descripciones morfológicas publicadas, desde GBIF, con su obra, licencia e idioma (descargar_descripciones_gbif.py; POWO bloquea las descargas automáticas). |
 
 Ejecutarlo cada vez que cambien `flora.json`, `ocurrencias_gps.json`, `fichas_detalle.json` o las capas.

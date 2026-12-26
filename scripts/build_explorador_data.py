@@ -1397,6 +1397,13 @@ def main():
         build_obras(states_full)
         import altitud_formaciones   # rangos de altitud de las formaciones según la bibliografía
         log(f"   formaciones con altitud de la bibliografía: {len(altitud_formaciones.generar())}")
+    # Bloques de las fichas (copian archivos de este script y de otros). A mitad de un flujo, los que se generan
+    # después aún son del flora.json anterior: ahí los escribe el último paso de actualizar_portal.py
+    import fichas_bloques
+    try:
+        fichas_bloques.generar(log)
+    except fichas_bloques.Desfase as e:
+        log(f"   ficha/: sin regenerar todavía ({e}); ejecuta al final python scripts/fichas_bloques.py")
     log(f"Listo en {time.time()-t0:.1f}s")
 
 

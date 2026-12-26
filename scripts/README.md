@@ -42,6 +42,7 @@ Todos se ejecutan desde la carpeta raíz del proyecto: `python scripts/<nombre>.
 |---|---|
 | `build_explorador_data.py` | Genera los datos del explorador (`docs/explorador/data/`): estados, evidencia por especie y estado, especies por área, WCVP, capa de unidades de paisaje, celdas del analizador y obras. Se puede ejecutar por pasos: `--pasos estados,evidencia,areas,wcvp,altitud,celdas,obras`. |
 | `generar_detalle_fichas.py` | Cruza las coordenadas con estados, unidades de paisaje y formaciones para las fichas (`docs/data/fichas_detalle.json`). |
+| `fichas_bloques.py` | Reparte los datos de las fichas en bloques (`docs/explorador/data/ficha/`): siempre el último paso. |
 | `traducir_wcvp.py` | Traducción al español de forma de vida y bioma de WCVP. |
 | `altitud_formaciones.py` | Rango de altitud de cada formación vegetal según la bibliografía (`data-curacion/altitud_formaciones.csv`). |
 | `build_relieve.py` | Teselas y estadísticas del relieve a partir del modelo de elevación (SRTM). |

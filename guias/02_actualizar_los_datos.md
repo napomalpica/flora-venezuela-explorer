@@ -49,6 +49,7 @@ Cada caso ejecuta solo lo necesario. Si dudas, ejecuta `base`: rehace casi todo 
 
 ### Avisos que hay que atender
 
+- **C16, bloques de las fichas que no coinciden:** ejecuta `python scripts/fichas_bloques.py`. Los flujos lo hacen solos; hace falta si ejecutaste un script suelto.
 - **`baseId` desfasados:** ejecuta `python actualizar_portal.py regionales`.
 - **Término de WCVP sin traducir:** añade la traducción en `data-curacion/tdwg_es.csv` o en `scripts/traducir_wcvp.py` y repite.
 - **`_validar_fila_excel` detiene el pipeline:** el Excel tiene un valor imposible (altitud con texto, fuera de 0–5.000 m, mínimo mayor que máximo, endémica distinta de 0/1). Corrígelo en `data-curacion/correcciones_catalogo.csv` con la página del Catálogo (guía 3).

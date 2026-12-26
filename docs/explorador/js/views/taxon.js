@@ -1,6 +1,6 @@
 // Ficha de especie (inspirada en POWO): nomenclatura, distribución por fuente,
 // distribución global WCVP, conservación, ecología, bibliografía y sinónimos.
-import { DB, loadJSON, taxonHref, speciesFromArg, getEvidence, getWcvp, getCatalogoNombres, getNombresComunes, getMunicipios, getFichas, getObras, getEcoFlora, getGpsPointsOf, getCultivadasOf, getPdfCitas, getConservacion, getProtologos, getRespaldo, getInvasoras, getCorreccionesGbif } from "../store.js";
+import { DB, loadJSON, taxonHref, speciesFromArg, getFicha, getObras, getEcoFlora, getRespaldo, getInvasoras } from "../store.js";
 import { dibujarEsequibo } from "../esequibo.js";
 import { evidenceDef, orderedKeys } from "../evidence.js";
 import { STATES, CONS, BASEMAPS, EVIDENCE, REFS, refFull, STATE_LIST_KEYS, COUNTED_KEYS, AUDIT_KEYS, EVIDENCE_BY_KEY, cuentaComoPresencia, refName, refIn, refCite, refParen, citaEnTexto, synStatus, RESPALDO_NIVELES, NOMBRES_CUESTIONADOS, CUESTIONADA_POWO, REGISTRO_DUDOSO, INVASORAS, gradoInvasion, citaFicha, enlacesAviso, PROYECTO, CORRECCIONES_GBIF, ESTATUS_CULTIVADA } from "../config.js";
@@ -29,11 +29,12 @@ export async function render(root, { args }) {
     <div class="page taxon-body taxon-skel" aria-busy="true"><div class="taxon-main"><div class="t-sec panel-loading"><div class="spinner"></div><p>Cargando la ficha…</p></div></div><aside class="taxon-side"><div class="side-card skel-map"></div></aside></div>`;
   loadVendor("maplibre").catch(() => null);   // el minimapa se descarga a la vez que los datos
 
-  const [ev, wcvp, fichas, obras, eco, pdfc, desc, consDB, catNom, protoDB, respaldoDB, corrDB, vernDB, munDB, invDB] = await Promise.all([
-    getEvidence(), getWcvp().catch(() => null), getFichas().catch(() => null), getObras(), getEcoFlora().catch(() => null),
-    getPdfCitas(), getDescriptions(sp.id), getConservacion(), getCatalogoNombres(), getProtologos(), getRespaldo(),
-    getCorreccionesGbif(), getNombresComunes(), getMunicipios(), getInvasoras(),
+  // getFicha: solo el bloque de esta especie, con cada fuente en la misma forma que su archivo completo
+  const [ficha, obras, eco, desc, respaldoDB, invDB] = await Promise.all([
+    getFicha(sp), getObras(), getEcoFlora().catch(() => null), getDescriptions(sp.id), getRespaldo(), getInvasoras(),
   ]);
+  const { evidencia: ev, wcvp, fichas, pdfCitas: pdfc, conservacion: consDB, catalogoNombres: catNom, protologos: protoDB,
+    correccionesGbif: corrDB, nombresComunes: vernDB, municipios: munDB } = ficha;
   if (tok !== renderTok) return;
   const IV = invDB?.species[String(sp.id)] || null;   // citada como invasora (invasoras.json)
   const C = consDB?.species[String(sp.id)] || {};
@@ -44,7 +45,7 @@ export async function render(root, { args }) {
   const RN = sp.resp != null ? RESPALDO_NIVELES[sp.resp] || null : null;
   const AV = RN?.aviso ? RN : null;
   const pdfRefs = new Map((pdfc?.species[String(sp.id)] || []).map(([obra, hits]) => [obra, hits]));
-  const E = ev.raw.species[String(sp.id)] || {};
+  const E = ev.species[String(sp.id)] || {};
   const W = wcvp?.taxa[String(sp.id)] || null;
   // Cómo figura en el Nuevo Catálogo: [nombre, autor, publicación, página], tal como lo imprime el libro
   const CN = catNom?.species[String(sp.id)] || [];
@@ -277,7 +278,7 @@ export async function render(root, { args }) {
     document.getElementById(`sec-${a.dataset.sec}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
   }));
   referenciasFicha(root, invDB, IV);
-  drawMap(sp, matrix);
+  drawMap(ficha, matrix);
   loadGallery(sp);
 }
 
@@ -725,7 +726,7 @@ function ecologyBlock(sp, F, eco, obras) {
   return parts.length ? parts.join("") + `<p class="cite">Mapa de formaciones vegetales y unidades de paisaje: ${esc(refCite("ecosistemas"))}.</p>` : `<p class="muted">Sin asignación a formaciones vegetales ni unidades de paisaje.</p>`;
 }
 
-async function drawMap(sp, matrix) {
+async function drawMap(ficha, matrix) {
   const [estados] = await Promise.all([loadJSON("estados"), loadVendor("maplibre").catch(() => null)]);
   const el = document.getElementById("taxon-map");
   if (!el || !window.maplibregl || miniMap) return;
@@ -765,9 +766,9 @@ async function drawMap(sp, matrix) {
     miniMap.on("mouseleave", "st-fill", () => pop.remove());
     try {
       const feats = [];
-      for (const [, lat, lon, src, n] of await getGpsPointsOf(sp.id)) feats.push({ type: "Feature", properties: { src, n }, geometry: { type: "Point", coordinates: [lon, lat] } });
+      for (const [, lat, lon, src, n] of ficha.gps) feats.push({ type: "Feature", properties: { src, n }, geometry: { type: "Point", coordinates: [lon, lat] } });
       // Ejemplares cultivados de GBIF («Cultivada (herbario)»): se ven, con su color, pero no son presencia
-      const cult = await getCultivadasOf(sp.id);
+      const cult = ficha.cultivadas;
       for (const [, lat, lon, n, f] of cult) feats.push({ type: "Feature", properties: { src: "C" + (f || "G"), n }, geometry: { type: "Point", coordinates: [lon, lat] } });
       if (!miniMap) return;
       const colCult = EVIDENCE_BY_KEY.hgc?.color || "#b08d57";
