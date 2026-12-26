@@ -1,0 +1,27 @@
+# Informe — *Flora of the Venezuelan Guayana*, Vol. 6, Parte 4 (pp. 641–776)
+
+**Fuente:** `FVG_t6_parte04_p776.pdf` (114 imágenes; pp. 641–776), `id_obra = flora_guayana_vol6_2001` (Berry, Yatskievych & Holst, 2001).
+**Entregables:** [flora_guayana_vol6_2001.csv](file:///C:/proyectos/portal_web_flora_venezuela/data-curacion/propuestas_antigravity/fvg_volumenes/vol6_p641_776/flora_guayana_vol6_2001.csv), [flora_guayana_vol6_2001_ficha.md](file:///C:/proyectos/portal_web_flora_venezuela/data-curacion/propuestas_antigravity/fvg_volumenes/vol6_p641_776/flora_guayana_vol6_2001_ficha.md), [lugares_nuevos.csv](file:///C:/proyectos/portal_web_flora_venezuela/data-curacion/propuestas_antigravity/fvg_volumenes/vol6_p641_776/lugares_nuevos.csv), [dudas.csv](file:///C:/proyectos/portal_web_flora_venezuela/data-curacion/propuestas_antigravity/fvg_volumenes/vol6_p641_776/dudas.csv), [control_generos.csv](file:///C:/proyectos/portal_web_flora_venezuela/data-curacion/propuestas_antigravity/fvg_volumenes/vol6_p641_776/control_generos.csv), [control_familias.csv](file:///C:/proyectos/portal_web_flora_venezuela/data-curacion/propuestas_antigravity/fvg_volumenes/vol6_p641_776/control_familias.csv), [cotejo.csv](file:///C:/proyectos/portal_web_flora_venezuela/data-curacion/propuestas_antigravity/fvg_volumenes/vol6_p641_776/cotejo.csv).
+
+## 1. Totales y control por familia
+- **Filas entregadas:** **955** (`AM`: 450, `BO`: 436, `DA`: 68, `-`: 1 — *Musa ×paradisiaca*, p. 732, sin estados nombrados).
+- **Taxones únicos entregados:** **240** (en **44 géneros** y **10 familias**: 9 completas y el cierre de Mimosaceae, géneros 13–26 de 26).
+- **Declaradas por la obra en esta parte:** **230** especies. Diferencia neta **+10**, 100 % explicada:
+  - **Molluginaceae (2 → 2)**, **Monimiaceae (3 → 3)**, **Monotaceae (1 → 1)**, **Moringaceae (1 → 1)**, **Musaceae (1 → 1)** y **Myricaceae (1 → 1):** exactas (0 diferencias).
+  - **Mimosaceae, géneros 13–26 (77 → 81, +4):** -4 especies solo esperadas (*Mimosa invisa* pp. 650–651, *M. xanthocentra* p. 656, *Neptunia oleracea* p. 659, *Samanea saman* pp. 672–673); +8 taxones infraespecíficos en *Mimosa* (+6) y *Zygia latifolia* (+2). *(Con los 87 declarados de la Parte 3, Mimosaceae suma exactamente 164 especies en la obra.)*
+  - **Moraceae (62 → 67, +5):** +5 subespecies en *Brosimum utile* (p. 698), *Ficus insipida* (p. 708), *Maquira guianensis* (p. 722), *Sorocea muriculata* (p. 728) y *S. pubivena* (p. 728).
+  - **Myristicaceae (27 → 25, -2):** excluidas 2 especies innominadas (*Virola sp. A* y *Virola sp. B*, p. 747).
+  - **Myrsinaceae (55 → 58, +3):** +3 subespecies en *Cybianthus guyanensis* (+2, p. 760) y *Myrsine coriacea* (+1, p. 770).
+
+## 2. Revisión visual de lugares y corrección (2026-12-26)
+- Se inspeccionó visualmente en la **imagen JPG** original cada una de las **59 páginas** (148 taxones) que contenían lugares fuera de `lugares_obras.csv`.
+- **Reducción de lugares nuevos:** de **171** a **47** códigos (`-72,5 %`), al normalizar erratas tipográficas de la obra (`Río Guianía` → `rio_guainia`, `Río Manipiare` → `rio_manapiare_amazonas`, `Sierra de Magualida` → `sierra_de_maigualida`, `Altiplanice` → `Altiplanicie`, `Sanariapo` → `Samariapo`), desdoblar todos los tepuyes entre corchetes de `Macizo del Chimantá [...]` y pares `Río Pacimoni-Río Yatúa` en filas propias, absorber modificadores en códigos existentes de `lugares_obras.csv` (`16_km_al_no_de_kilometro_88`, `cano_cupaven`, `carretera_maroa_yavita`, `cerro_sipapo`, `canaima`, `guaniamo`, `el_cacaro`, `entre_solano_y_san_carlos_de_rio_negro`) y reutilizar códigos ya definidos en Partes 1–3 (`betania_on_santa_elena_de_uairen_to_icabaru`, `between_rio_horeda_near_ciudad_bolivar_and_cerro_gavilan`, `cacuri`, `el_palmar`, `la_margarita_puerto_miranda`, `paloma`, `puerto_ayacucho_to_samariapo`, `rio_mawela`).
+- **Reasignaciones de estado erróneo en la obra (documentadas en `nota`):** *Mollinedia ovata* (p. 690, `Cerro Aracamuni` → `AM`), *Virola elongata* (p. 745, `Caño Ucata`, `La Esmeralda` y `lower Río Siapa` → `AM`) y *Cybianthus duidae* (p. 759, `Cerro Guaiquinima` → `BO`). Todas las correcciones constan en `nota` (**400 filas**) y `cotejo.csv` (**101 registros**).
+- **WCVP:** 4 homónimos con autor; 6 nombres ausentes en WCVP con ortografía fiel al libro.
+- **Segunda revisión sobre imagen (`vol6_revisar.csv`, 54 filas):** corregidos 9 taxones (altitudes erróneas en *Mimosa myriadenia* y *Virola venosa*; estados o localidades añadidos en *Mimosa myriadenia*, *Piptadenia moniliformis*, *Ficus nymphaeifolia*, *Ficus obtusifolia*, *Ficus paludica*, *Ficus schumacheri*, *Ficus tepuiensis*, *Helicostylis tomentosa*, *Virola venosa*) y renombrados los códigos homónimos con estado (`el_carmen_bolivar`, `el_palmar_delta_amacuro`).
+
+## 3. Lugares nuevos y verificación de saltos (pp. 629–640)
+- **Lugares nuevos (`lugares_nuevos.csv`):** **48** códigos no presentes en `lugares_obras.csv` ni en Partes 1–3: **1 punto** auditado sobre etiquetas GBIF dentro del polígono estatal (`san_jose_del_orinoco`: 3.0833, -65.5833, 150 m, n=13) y **47 `sin situar`** (incluido `raudal_maveri_near_the_mouth_of_rio_uotamo`, p. 710).
+- **Salto no escaneado pp. 629–640 (12 pp.):** Confirmado visualmente como 100 % láminas de *Inga* (hasta `Fig. 541`), con **0 páginas de texto perdidas**.
+- **Dudas (`dudas.csv`):** **9** registros.
+- **Validación (`scripts/comprobar.py`):** **0 errores, 0 avisos**.

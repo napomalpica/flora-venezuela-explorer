@@ -1,0 +1,26 @@
+# Informe — *Flora of the Venezuelan Guayana*, Vol. 6, Parte 1 (pp. 1–219)
+
+**Fuente:** `FVG_t6_parte01_p219.pdf` (175 imágenes; pp. 1–219), `id_obra = flora_guayana_vol6_2001` (Berry, Yatskievych & Holst, 2001).
+**Entregables:** [flora_guayana_vol6_2001.csv](file:///C:/proyectos/portal_web_flora_venezuela/data-curacion/propuestas_antigravity/fvg_volumenes/vol6_p001_219/flora_guayana_vol6_2001.csv), [flora_guayana_vol6_2001_ficha.md](file:///C:/proyectos/portal_web_flora_venezuela/data-curacion/propuestas_antigravity/fvg_volumenes/vol6_p001_219/flora_guayana_vol6_2001_ficha.md), [lugares_nuevos.csv](file:///C:/proyectos/portal_web_flora_venezuela/data-curacion/propuestas_antigravity/fvg_volumenes/vol6_p001_219/lugares_nuevos.csv), [dudas.csv](file:///C:/proyectos/portal_web_flora_venezuela/data-curacion/propuestas_antigravity/fvg_volumenes/vol6_p001_219/dudas.csv), [control_generos.csv](file:///C:/proyectos/portal_web_flora_venezuela/data-curacion/propuestas_antigravity/fvg_volumenes/vol6_p001_219/control_generos.csv), [control_familias.csv](file:///C:/proyectos/portal_web_flora_venezuela/data-curacion/propuestas_antigravity/fvg_volumenes/vol6_p001_219/control_familias.csv), [cotejo.csv](file:///C:/proyectos/portal_web_flora_venezuela/data-curacion/propuestas_antigravity/fvg_volumenes/vol6_p001_219/cotejo.csv).
+
+## 1. Totales y control por familia
+- **Filas entregadas:** **1006** (`AM`: 512, `BO`: 380, `DA`: 114; `-`: 0).
+- **Taxones únicos entregados:** **312** (en **69 géneros** con filas / **70** en control y **10 familias completas**; Marantaceae solo inicia introducción en p. 219 y continúa en la Parte 2).
+- **Declaradas por la obra en estas 10 familias:** **317** especies. Diferencia neta **-5**, 100 % explicada:
+  - **Liliaceae (13 → 13)**, **Limnocharitaceae (2 → 2)**, **Lissocarpaceae (2 → 2)**, **Loasaceae (1 → 1)**, **Loganiaceae (25 → 25)**, **Magnoliaceae (2 → 2)**, **Malvaceae (55 → 55)**: exactas (0 diferencias).
+  - **Loranthaceae (37 → 36, -1):** excluida *Psittacanthus cucullaris* (esperada, sin registros en la zona, p. 50).
+  - **Lythraceae (27 → 28, +1):** excluida *Cuphea repens* (no hallada aún en el área, p. 70) y +2 taxones al desdoblar *Cuphea antisyphilitica* (2 var., pp. 64–65) y *C. curiosa* (2 var., p. 66).
+  - **Malpighiaceae (153 → 148, -5):** excluidas 5 especies solo esperadas (*Byrsonima christianeae* p. 116, *Dicella julianii* p. 134, *Heteropterys dichromocalyx* p. 144, *Pterandra guianensis* p. 174, *Stigmaphyllon convolvulifolium* p. 177) y *Byrsonima sp. A* (p. 125); +1 por 2 variedades de *Banisteriopsis martiniana* (p. 95).
+
+## 2. Revisión visual de lugares y corrección (2026-12-26)
+- Se inspeccionó visualmente en la **imagen JPG** original cada una de las **97 páginas** (189 taxones) que contenían lugares fuera de `lugares_obras.csv`.
+- **Reducción de lugares nuevos:** de **299** a **115** códigos (`-61,5 %`), al eliminar todas las erratas de OCR (`kamarka_wnrai_tepui` → `kamarkawarai_tepui`, `sierra_de_lema`, `serrania_de_imataca_*`, etc.), absorber modificadores (`lower`, `upper`, `middle`, `near`, `slopes of`, `base of`, `summit of`, `area of`, `basin of`, etc.) en el código existente dejando la frase impresa en `nota`, separar frases multi-lugar en filas independientes y unificar tramos sinónimos.
+- **Correcciones reales detectadas en imagen:** altitudes/localidades corregidas en *Hydrocleys nymphoides* (0–200 m, p. 17), *Strychnos davidsei* (200–300 m, p. 31), *Rotala mexicana* (añadidas 4 localidades de `AM`, p. 79), *Dugandiodendron chimantense* (1800–2300 m, p. 82), *Heteropterys atabapensis* (p. 143), *Hiraea affinis* (50–300 m, p. 150), *Hiraea faginea* (0–200 m, p. 151), *Mascagnia surinamensis* (100–200 m, p. 169) y *Peltaea speciosa* (p. 209, `Auyán-tepui` reasignado a `BO` con nota). Todas las correcciones quedan documentadas en `nota` (**397 filas**) y `cotejo.csv` (**100 registros**).
+- **WCVP:** 13 homónimos con autor; 5 nombres ausentes en WCVP con ortografía fiel al libro.
+- **Segunda revisión sobre imagen (`vol6_revisar.csv`, 98 filas):** corregidos 9 taxones (altitudes partidas/erróneas en *Echeandia bolivarensis*, *Bonyunia superba*, *Spigelia anthelmia*, *Cuphea pleiantha*, *Diacidia stipularis*; localidades o estados añadidos en *Eccremis coarctata*, *Bonyunia superba*, *Spigelia anthelmia*, *Tetrapterys aristeguietae*, *Tetrapterys mucronata*; y corrección de nombre *Struthanthus phyllyraeoides* → *Struthanthus eichlerianus* en p. 56) y renombrados los códigos homónimos con estado (`santa_barbara_bolivar`, `san_antonio_delta_amacuro`).
+
+## 3. Lugares nuevos y validación
+- **Lugares nuevos (`lugares_nuevos.csv`):** **117** códigos verificados sobre imagen: **8 puntos** respaldados por etiquetas GBIF dentro del polígono estatal (< 10 km, altitud compatible, sin centroides: `capure`, `cariche`, `cerro_morocoto_below_san_fernando_del_atabapo`, `salto_hacha`, `san_antonio_del_sipapo`, `santa_barbara_bolivar`, `temblador`, `uruyen`) y **109 `sin situar`** (incluidos `cerro_carichana` y `cerro_el_jobito`, p. 181).
+- **Saltos internos:** Todos los saltos de paginación en `parte01` corresponden a láminas ilustradas (0 páginas de texto perdidas).
+- **Dudas (`dudas.csv`):** **11** registros.
+- **Validación (`scripts/comprobar.py`):** **0 errores, 0 avisos**.

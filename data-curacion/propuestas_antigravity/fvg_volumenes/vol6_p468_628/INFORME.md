@@ -1,0 +1,27 @@
+# Informe — *Flora of the Venezuelan Guayana*, Vol. 6, Parte 3 (pp. 468–628)
+
+**Fuente:** `FVG_t6_parte03_p628.pdf` (120 imágenes; pp. 468–628), `id_obra = flora_guayana_vol6_2001` (Berry, Yatskievych & Holst, 2001).
+**Entregables:** [flora_guayana_vol6_2001.csv](file:///C:/proyectos/portal_web_flora_venezuela/data-curacion/propuestas_antigravity/fvg_volumenes/vol6_p468_628/flora_guayana_vol6_2001.csv), [flora_guayana_vol6_2001_ficha.md](file:///C:/proyectos/portal_web_flora_venezuela/data-curacion/propuestas_antigravity/fvg_volumenes/vol6_p468_628/flora_guayana_vol6_2001_ficha.md), [lugares_nuevos.csv](file:///C:/proyectos/portal_web_flora_venezuela/data-curacion/propuestas_antigravity/fvg_volumenes/vol6_p468_628/lugares_nuevos.csv), [dudas.csv](file:///C:/proyectos/portal_web_flora_venezuela/data-curacion/propuestas_antigravity/fvg_volumenes/vol6_p468_628/dudas.csv), [control_generos.csv](file:///C:/proyectos/portal_web_flora_venezuela/data-curacion/propuestas_antigravity/fvg_volumenes/vol6_p468_628/control_generos.csv), [control_familias.csv](file:///C:/proyectos/portal_web_flora_venezuela/data-curacion/propuestas_antigravity/fvg_volumenes/vol6_p468_628/control_familias.csv), [cotejo.csv](file:///C:/proyectos/portal_web_flora_venezuela/data-curacion/propuestas_antigravity/fvg_volumenes/vol6_p468_628/cotejo.csv).
+
+## 1. Totales y control por familia
+- **Filas entregadas:** **936** (`AM`: 489, `BO`: 367, `DA`: 80; `-`: 0).
+- **Taxones únicos entregados:** **270** (en **53 géneros** y **6 familias**: 4 completas y 2 parciales).
+- **Declaradas por la obra en esta parte:** **259** especies. Diferencia neta **+11**, 100 % explicada:
+  - **Mendonciaceae (10 → 10)** y **Menyanthaceae (1 → 1):** exactas (0 diferencias).
+  - **Melastomataceae, géneros 28–49 (104 → 109, +5):** +5 taxones infraespecíficos en *Tibouchina* (*T. aspera* +1 var. p. 505, *T. fraterna* +1 subsp. p. 506) y *Tococa* (*T. bolivarensis* +1 p. 515, *T. obovata* +1 p. 518, *T. tepuiensis* +1 p. 519).
+  - **Meliaceae (30 → 33, +3):** +3 subespecies en *Guarea macrophylla* (p. 536), *G. pubescens* (p. 540) y *Trichilia schomburgkii* (p. 546).
+  - **Menispermaceae (27 → 27, 0):** -1 por *Odontocarya sp. A* (p. 574) y +1 por 2 variedades de *O. tamoides* (pp. 572–574).
+  - **Mimosaceae, géneros 1–12 (87 → 92, +5):** -1 por *Inga salicifolia* (esperada en Amazonas, p. 626); +6 taxones infraespecíficos en *Abarema jupunba* (+1), *Calliandra laxa* (+2), *C. trinervia* (+1), *Hydrochorea marginata* (+1) e *Inga vera* (+1).
+
+## 2. Revisión visual de lugares y corrección (2026-12-26)
+- Se inspeccionó visualmente en la **imagen JPG** original cada una de las **73 páginas** (168 taxones) que contenían lugares fuera de `lugares_obras.csv`, incluida la página borrosa p. 492 (*Pterogastra*) y todas las especies contaminadas por texto descriptivo o erratas de OCR.
+- **Reducción de lugares nuevos:** de **189** a **69** códigos (`-63,5 %`), al rehacer por completo desde la imagen las especies afectadas por basura de OCR (*Mouriri nervosa* p. 475, *Inga leiocalycina* p. 622), normalizar erratas tipográficas de la obra (`Raudale de Atures` → `raudal_de_atures`, `Cuidad Bolívar` → `Ciudad Bolívar`, `Sanariapo` → `puerto_ayacucho_to_samariapo`, `Río Guianía` → `rio_guainia`, `Río Karuay` → `rio_caruay`), absorber modificadores en los códigos existentes con la frase impresa en `nota` y reutilizar los códigos ya existentes en `lugares_obras.csv` (`12_km_al_se_de_san_fernando_de_atabapo`, `el_cacaro`, `san_pedro_de_las_bocas`) y en Partes 1–2 (`cerro_ceita_in_hato_divina_pastora`, `guayapo_on_rio_caura`, `la_union`, `ocamo`, `rio_manaviche`, `uarama_tepui`).
+- **Reasignaciones de estado erróneo en la obra (documentadas en `nota`):** *Tococa nitens* (p. 518, `Río Parú` → `AM`), *Tococa oligantha* (p. 518, `Cerro Guanacoco` → `BO`), *Tococa tepuiensis* (p. 519, `Río Asisa` → `AM`), *Trichilia pleeana* (p. 545, `Cerro Yutajé` → `AM`) y *Trichilia schomburgkii subsp. schomburgkii* (p. 546, `Río Acure` → `DA`). Todas las correcciones quedan registradas en `nota` (**401 filas**) y `cotejo.csv` (**123 registros**).
+- **WCVP:** 7 homónimos con autor; 10 nombres ausentes en WCVP con ortografía fiel al libro.
+- **Segunda revisión sobre imagen (`vol6_revisar.csv`, 69 filas):** corregidos 9 taxones (altitudes partidas/erróneas en *Mouriri angulicosta*, *Mouriri pauciflora*, *Phainantha maguirei*, *Abuta rufescens*, *Chloroleucon eurycyclum*; estados o localidades añadidos en *Mouriri guianensis*, *Trichilia inaequilatera*, *Borismene japurensis*, *Inga edulis*) y renombrado el código homónimo con estado (`cano_colorado_bolivar`, ya definido en Parte 2; añadido `BO:la_ceiba` como `sin situar`).
+
+## 3. Lugares nuevos y verificación de saltos (pp. 433–467 y 629–640)
+- **Lugares nuevos (`lugares_nuevos.csv`):** **69** códigos no presentes en `lugares_obras.csv` ni en Partes 1–2: **2 puntos** auditados sobre etiquetas GBIF dentro del polígono estatal (< 10 km, altitud compatible, sin centroides: `isla_sebastian_in_rio_casiquiare`, `san_juan_de_puruname`) y **67 `sin situar`**.
+- **Saltos no escaneados pp. 433–467 (35 pp.) y pp. 629–640 (12 pp.):** Confirmados visualmente como 100 % láminas (*Miconia* `Fig. 316`–`389` e *Inga* hasta `Fig. 541`), con **0 páginas de texto perdidas**.
+- **Dudas (`dudas.csv`):** **9** registros.
+- **Validación (`scripts/comprobar.py`):** **0 errores, 0 avisos**.

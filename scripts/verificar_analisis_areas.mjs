@@ -416,6 +416,7 @@ for (const [OID, CORTA, LUGARES] of [
   ["flora_guayana_vol3_1997", "Berry et al. (1997)", ["auyan_tepui", "macizo_del_chimanta", "cerro_duida", "cerro_sipapo", "cerro_guaiquinima"]],
   ["flora_guayana_vol4_1998", "Berry et al. (1998)", ["cerro_duida", "cerro_sipapo", "cerro_guaiquinima", "sierra_de_la_neblina"]],
   ["flora_guayana_vol5_1999", "Berry et al. (1999)", ["auyan_tepui", "macizo_del_chimanta", "cerro_duida", "sierra_de_la_neblina", "cerro_guaiquinima"]],
+  ["flora_guayana_vol6_2001", "Berry et al. (2001)", ["auyan_tepui", "macizo_del_chimanta", "cerro_duida", "sierra_de_la_neblina", "cerro_guaiquinima"]],
   ["flora_guayana_vol7_2003", "Berry et al. (2003)", ["auyan_tepui", "macizo_del_chimanta", "cerro_duida", "sierra_de_la_neblina", "cerro_guaiquinima"]],
   ["margarita_gonzalez_2007", "González (2007)", ["copey", "matasiete", "restinga", "marites"]],
   ["vegetacion_herbacea_guayana_huber_2006", "Huber (2006)", ["chimanta", "duida", "yavi", "guaiquinima", "autana"]],
@@ -504,6 +505,9 @@ for (const [OID, CORTA] of [["flora_llanos_duno_2007", "Flora de los Llanos"], [
   for (const f of ZONAS.features.filter((x) => x.geometry.type === "Point")) {
     const [x, y] = f.geometry.coordinates, d = 0.02, oid = f.properties.id_obra;
     if (!obras.has(oid)) continue;
+    // un lugar del que la obra solo cita plantas cultivadas no tiene presencia silvestre que contar
+    const lug = f.properties.lugar;
+    if (lug && !Object.values(RAW).some((e) => (e.reg || []).some((r) => r[0] === oid && (r[2] || []).includes(lug)))) continue;
     const geom = { type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [[[x - d, y - d], [x + d, y - d], [x + d, y + d], [x - d, y + d], [x - d, y - d]]] } };
     const rep = await ana.analyzeSelection({ items: [{ tipo: "poligono", id: oid, nombre: oid, geom }], recorte: {} });
     if (!rep.works.some((w) => w.id === oid && w.ids.length)) malas.push(`${oid}${f.properties.lugar ? `#${f.properties.lugar}` : ""}`);

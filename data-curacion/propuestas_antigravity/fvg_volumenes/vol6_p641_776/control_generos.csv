@@ -1,0 +1,45 @@
+familia,genero,en_clave,numeradas,total_impreso,filas,diferencia
+Mimosaceae,Leucaena,0,1,1,2,0
+Mimosaceae,Macrosamanea,6,6,6,18,0
+Mimosaceae,Mimosa,30,34,30,72,"+4 (-2 esperadas: M. invisa p.650-651, M. xanthocentra p.656; +6 taxones infraespecíficos en M. microcephala +2, M. pudica +1, M. rufescens +1, M. schrankioides +1, M. somnians +1)"
+Mimosaceae,Neptunia,2,1,2,2,"-1 (N. oleracea esperada al sur del Orinoco, p.659)"
+Mimosaceae,Parkia,9,9,9,23,0
+Mimosaceae,Pentaclethra,0,1,1,2,0
+Mimosaceae,Piptadenia,4,4,4,6,0
+Mimosaceae,Pithecellobium,2,2,2,3,0
+Mimosaceae,Pseudopiptadenia,0,1,1,5,0
+Mimosaceae,Pseudosamanea,0,1,1,1,0
+Mimosaceae,Samanea,2,1,2,3,"-1 (S. saman esperada/cultivada, sin registros al sur del Orinoco, p.672-673)"
+Mimosaceae,Stryphnodendron,5,5,5,13,0
+Mimosaceae,Zapoteca,2,2,2,6,0
+Mimosaceae,Zygia,11,13,11,33,"+2 (Z. latifolia dividida en 3 variedades, pp.681-686)"
+Molluginaceae,Glinus,0,1,1,3,0
+Molluginaceae,Mollugo,0,1,1,3,0
+Monimiaceae,Mollinedia,3,3,3,22,0
+Monotaceae,Pakaraimaea,0,1,1,3,0
+Moraceae,Brosimum,7,8,7,34,"+1 (B. utile dividida en 2 subespecies, pp.696-698)"
+Moraceae,Castilla,0,1,1,1,0
+Moraceae,Clarisia,3,3,3,9,0
+Moraceae,Dorstenia,0,1,1,2,0
+Moraceae,Ficus,33,34,33,123,"+1 (F. insipida dividida en 2 subespecies, p.708)"
+Moraceae,Helianthostylis,0,1,1,3,0
+Moraceae,Helicostylis,3,3,3,15,0
+Moraceae,Maclura,0,1,1,2,0
+Moraceae,Maquira,4,5,4,17,"+1 (M. guianensis dividida en 2 subespecies, pp.721-722)"
+Moraceae,Naucleopsis,0,1,1,1,0
+Moraceae,Perebea,0,1,1,2,0
+Moraceae,Pseudolmedia,2,2,2,10,0
+Moraceae,Sorocea,3,5,3,11,"+2 (S. muriculata +1 subsp., S. pubivena +1 subsp., p.728)"
+Moraceae,Trymatococcus,0,1,1,2,0
+Moringaceae,Moringa,0,1,1,1,0
+Musaceae,Musa,0,1,1,1,0
+Myricaceae,Myrica,0,1,1,2,0
+Myristicaceae,Compsoneura,2,2,2,14,0
+Myristicaceae,Iryanthera,9,9,9,84,0
+Myristicaceae,Osteophloeum,0,1,1,17,0
+Myristicaceae,Virola,15,13,15,63,"-2 (Virola sp. A y Virola sp. B innominadas excluidas, p.747)"
+Myrsinaceae,Ardisia,0,1,1,7,0
+Myrsinaceae,Ctenardisia,0,1,1,4,0
+Myrsinaceae,Cybianthus,38,40,38,223,"+2 (C. guyanensis dividida en 3 subespecies, p.760)"
+Myrsinaceae,Myrsine,10,11,10,57,"+1 (M. coriacea dividida en 2 subespecies, p.770)"
+Myrsinaceae,Stylogyne,5,5,5,30,0

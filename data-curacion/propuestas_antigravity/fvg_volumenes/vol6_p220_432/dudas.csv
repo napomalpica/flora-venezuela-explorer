@@ -1,0 +1,11 @@
+pagina,taxon,que_pasa,que_se_hizo
+225,Calathea erecta,Obra indica 'Expected in Amazonas (near Sierra de la Neblina)',Excluida del CSV por regla de expected
+238,Maranta amplifolia,Obra indica 'expected to be found in Bolívar',Excluida del CSV por regla de expected
+276,Aciotis sp. A,Especie innominada (sp. A) en la obra,Excluida del CSV por regla de sp. A
+290,Bertolonia sp. A,Especie innominada (sp. A) en la obra,Excluida del CSV por regla de sp. A
+302,Clidemia micrantha,Obra declara 'Bolívar (elevation and distribution unknown)',Entregado BO sin lugar ni altitud
+328,Graffenrieda sessilifolia subsp. A,Subespecie innominada (subsp. A) en la obra,Excluida del CSV por regla de subsp. A
+385,Meriania neblinensis,Obra indica 'Amazonas (expected on Sierra de la Neblina)',Excluida del CSV por regla de expected
+406,Miconia cacumina,Obra indica 'Bolívar (expected on upper slopes of Roraima-tepui)',Excluida del CSV por regla de expected
+409,Miconia curta subsp. ptariensis,La obra no imprime rango altitudinal para esta subespecie,Altitud dejada vacía
+420,Miconia neblinensis,Obra indica 'Amazonas (expected)' (conocida solo de Brasil),Excluida del CSV por regla de expected

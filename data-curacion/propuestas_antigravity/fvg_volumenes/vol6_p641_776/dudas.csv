@@ -1,0 +1,10 @@
+pagina,taxon,que_pasa,que_se_hizo
+651,Mimosa invisa subsp. spiciflora var. spiciflora,Obra indica 'Bolívar (expected in the vicinity of Urimán)',Excluida del CSV por regla de expected
+654,Mimosa rufescens var. rufescens,Obra indica 'Delta Amacuro (expected)' además de Bolívar y Amazonas,Omitido DA; entregados BO y AM
+656,Mimosa xanthocentra subsp. xanthocentra var. xanthocentra,Obra indica 'to be expected in savannas south of Río Orinoco in northwestern Bolívar',Excluida del CSV por regla de expected
+659,Neptunia oleracea,Obra indica 'Bolívar (expected south of Río Orinoco)',Excluida del CSV por regla de expected
+659,Neptunia plena,Obra indica solo 'lowlands' sin rango numérico de altitud,Altitud dejada vacía
+673,Samanea saman,Obra indica 'Not yet collected from the flora area' / 'no present evidence south of Río Orinoco',Excluida del CSV por regla de expected
+732,Musa ×paradisiaca,Cultivada y persistente en toda el área sin nombrar estados ni altitud,Entregada con estados='-' y nota según regla de no deducir estados
+747,Virola sp. A,Especie innominada (sp. A) en la obra,Excluida del CSV por regla de sp. A
+747,Virola sp. B,Especie innominada (sp. B) en la obra,Excluida del CSV por regla de sp. B

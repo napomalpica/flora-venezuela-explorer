@@ -1,0 +1,10 @@
+pagina,taxon,que_pasa,que_se_hizo
+484,Ossaea micrantha,La obra no imprime rango altitudinal,Altitud dejada vacía
+512,Tibouchina spruceana,Obra indica 'Bolívar (expected)' además de Amazonas,Omitido BO; entregado solo AM
+540,Melia azedarach,"Obra indica 'Cultivated and naturalized in Delta Amacuro, Bolívar, and Amazonas' sin altitud",Entregado con nota de cultivada/naturalizada y altitud vacía
+544,Trichilia gamopetala,La obra no imprime rango altitudinal,Altitud dejada vacía
+568,Curarea candicans,Obra indica 'elevation not indicated' y 'need confirmation from fertile material',Entregados BO y AM sin altitud
+569,Disciphania ernstii var. ernstii,Obra indica 'presumably in Amazonas (collected once without precise locality)',Entregado AM con nota
+570,Hyperbaena domingensis,Obra indica 'elevation not indicated',Altitud dejada vacía
+574,Odontocarya sp. A,Especie innominada (sp. A) en la obra,Excluida del CSV por regla de sp. A
+626,Inga salicifolia,Obra indica 'Amazonas (expected)',Excluida del CSV por regla de expected

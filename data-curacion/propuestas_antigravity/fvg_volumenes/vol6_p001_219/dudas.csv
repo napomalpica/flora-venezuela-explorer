@@ -1,0 +1,12 @@
+pagina,taxon,que_pasa,que_se_hizo
+50,Psittacanthus cucullaris,Sin registros en la zona de la flora; obra indica 'to be expected',Excluida del CSV por regla de expected
+70,Cuphea repens,Obra indica 'not yet found in the flora area' (solo Apure fuera de Guayana),Excluida del CSV
+116,Byrsonima christianeae,Obra indica 'Expected in eastern Bolívar' (conocida solo de Guyana y Brasil),Excluida del CSV por regla de expected
+125,Byrsonima sp. A,Especie innominada (sp. A) en la obra,Excluida del CSV por regla de sp. A
+134,Dicella julianii,Solo conocida del lado brasileño de Sierra de la Neblina; 'to be expected on the Venezuelan side',Excluida del CSV por regla de expected
+144,Heteropterys dichromocalyx,Obra indica 'expected on the slopes of Sierra de la Neblina' (conocida solo de Brasil),Excluida del CSV por regla de expected
+153,Hiraea aff. ternifolia,Obra menciona un segundo taxón provisional 'Hiraea aff. ternifolia' en nota bajo H. ternifolia,Excluida del CSV por regla de aff.
+170,Mezia curranii,La obra no imprime rango altitudinal para esta especie (verificado en imagen p. 170),Altitud dejada vacía
+174,Pterandra guianensis,Conocida solo del tipo en Guyana; obra indica 'to be expected in La Gran Sabana',Excluida del CSV por regla de expected
+177,Stigmaphyllon convolvulifolium,Obra indica 'expected in Delta Amacuro adjacent to Guyana',Excluida del CSV por regla de expected
+182,Tetrapterys gracilis,Obra cita 'Bolívar?' con duda por un ejemplar anómalo (Stergios et al. 6266),Se entregó solo Amazonas y se omitió Bolívar dudoso

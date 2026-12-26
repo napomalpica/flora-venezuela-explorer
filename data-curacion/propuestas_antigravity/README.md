@@ -571,3 +571,16 @@ Las listas de especies y el control por familias son útiles y se conservan. **L
 5. Un texto que no sea un lugar indica que la frase de distribución se leyó mal: rehaz **toda** la especie desde la imagen, con sus estados, lugares y altitud.
 6. Un solo `lugares_nuevos.csv` para el volumen, en `fvg_volumenes/vol6_lugares_nuevos.csv`, ordenado por nombre y sin repetidos entre partes. Léelo entero antes de entregar: ningún nombre puede llevar cifras sueltas, asteriscos, puntos en medio ni palabras de la descripción. Como referencia, el vol. 7 tuvo 59 lugares nuevos en 414 taxones.
 7. Muestra final: 60 especies al azar, 15 por parte, contra la imagen, con la tabla de lo impreso y lo entregado en `muestra.csv`.
+
+#### Segunda revisión del lote 3, vol. 6 (Claude Code, 2026-12-26): lugares aceptados, faltan datos en algunas especies
+Los lugares ya valen: 344 nuevos, con nombres reales y códigos que existen. **No hay que volver a tocarlos.** El cotejo con el texto y la imagen encontró otro fallo: especies que pierden parte de su distribución cuando el libro la parte en dos líneas o la lectura óptica estropea el nombre del estado.
+- Rango partido en dos líneas («1600-/2000 m») entregado solo con la cota mayor: *Diacidia stipularis*, *Comolia montana*, *Mouriri angulicosta*.
+- Estado perdido entero: *Mayaca sellowiana* (Amazonas), *Miconia trinervia* (Amazonas), *Ficus schumacheri* (Bolívar y Amazonas), *Mimosa myriadenia* (Delta Amacuro y Amazonas; además, altitud de otra especie).
+- Lugares impresos y entregados sin lugar: *Ficus tepuiensis*, *Comolia prostrata*.
+
+**Qué hacer:** `fvg_volumenes/vol6_revisar.csv` (340 de 1.242 taxones). Para cada fila, leer la distribución completa **en la imagen** (columna `imagen`, y la página siguiente si el párrafo continúa) y comprobar estados, lugares y altitud. Corregir el CSV de su parte y rellenar en `vol6_revisar.csv` las columnas nuevas `impreso_libro` (la frase literal) y `resultado` (`correcto` / `corregido`). El `texto_optico` es solo una pista y a veces es de otra especie.
+- Un estado del que el libro solo dice «widespread», «scattered» o una parte («northern Bolívar») va sin lugar: eso está bien.
+- «Bolívar?» y «expected» no se entregan, como hasta ahora.
+- Ocho lugares nuevos repiten el código de un lugar homónimo de otro estado (`cano_colorado`, `cerro_el_sol`, `cerro_impacto`, `coromoto`, `el_carmen`, `el_palmar`, `san_antonio`, `santa_barbara`): añadir el estado al código nuevo (`coromoto_bolivar`), en las filas y en `vol6_lugares_nuevos.csv`. Antes, comprobar en la imagen que el estado es el impreso.
+
+**Resultado (2026-12-26): aceptado e integrado.** Tercera entrega: 340 filas releídas, 51 taxones corregidos; una muestra de ocho páginas coincide palabra por palabra. Desde ahora, cada volumen se entrega con la frase literal del libro por taxón (columna `impreso_libro` de `cotejo.csv`) y con estados, lugares y cotas ya comprobados contra ella.

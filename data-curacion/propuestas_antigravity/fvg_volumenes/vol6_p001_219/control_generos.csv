@@ -1,0 +1,71 @@
+familia,genero,en_clave,numeradas,total_impreso,filas,diferencia
+Liliaceae,Alstroemeria,0,1,1,1,0
+Liliaceae,Bomarea,0,1,1,2,0
+Liliaceae,Crinum,0,1,1,3,0
+Liliaceae,Curculigo,0,1,1,4,0
+Liliaceae,Eccremis,0,1,1,5,0
+Liliaceae,Echeandia,0,1,1,1,0
+Liliaceae,Hippeastrum,2,2,2,3,0
+Liliaceae,Hymenocallis,0,1,1,6,0
+Liliaceae,Isidrogalvia,2,2,2,3,0
+Liliaceae,Nietneria,2,2,2,8,0
+Limnocharitaceae,Hydrocleys,0,1,1,3,0
+Limnocharitaceae,Limnocharis,0,1,1,1,0
+Lissocarpaceae,Lissocarpa,2,2,2,15,0
+Loasaceae,Klaprothia,0,1,1,1,0
+Loganiaceae,Antonia,0,1,1,3,0
+Loganiaceae,Bonyunia,3,3,3,18,0
+Loganiaceae,Spigelia,5,5,5,13,0
+Loganiaceae,Strychnos,16,16,16,104,0
+Loranthaceae,Cladocolea,3,3,3,4,0
+Loranthaceae,Gaiadendron,0,1,1,2,0
+Loranthaceae,Oryctanthus,4,4,4,10,0
+Loranthaceae,Oryctina,0,1,1,3,0
+Loranthaceae,Phthirusa,8,8,8,17,0
+Loranthaceae,Psittacanthus,14,13,14,24,"-1 (P. cucullaris esperada, p.50)"
+Loranthaceae,Struthanthus,5,5,5,12,0
+Loranthaceae,Tripodanthus,0,1,1,4,0
+Lythraceae,Crenea,0,1,1,5,0
+Lythraceae,Cuphea,22,23,22,71,+1 (C. repens ausente p.70; +2 var. en C. antisyphilitica p.64-65 y C. curiosa p.66)
+Lythraceae,Lawsonia,0,1,1,3,0
+Lythraceae,Pehria,0,1,1,2,0
+Lythraceae,Rotala,2,2,2,10,0
+Magnoliaceae,Dugandiodendron,2,2,2,4,0
+Malpighiaceae,Banisteriopsis,10,11,10,51,"+1 (B. martiniana dividida en 2 variedades, p.95)"
+Malpighiaceae,Blepharandra,4,4,4,27,0
+Malpighiaceae,Bunchosia,6,6,6,19,0
+Malpighiaceae,Burdachia,2,2,2,7,0
+Malpighiaceae,Byrsonima,40,38,40,134,-2 (B. christianeae esperada p.116; Byrsonima sp. A innominada p.125)
+Malpighiaceae,Clonodia,0,1,1,3,0
+Malpighiaceae,Diacidia,10,10,10,19,0
+Malpighiaceae,Dicella,0,0,1,0,"-1 (D. julianii esperada, p.134)"
+Malpighiaceae,Diplopterys,0,1,1,2,0
+Malpighiaceae,Excentradenia,0,1,1,2,0
+Malpighiaceae,Glandonia,0,1,1,10,0
+Malpighiaceae,Heteropterys,20,19,20,61,"-1 (H. dichromocalyx esperada, p.144)"
+Malpighiaceae,Hiraea,10,10,10,30,0
+Malpighiaceae,Jubelina,2,2,2,8,0
+Malpighiaceae,Lophanthera,0,1,1,5,0
+Malpighiaceae,Lophopterys,2,2,2,4,0
+Malpighiaceae,Malpighia,2,2,2,6,0
+Malpighiaceae,Mascagnia,15,15,15,33,0
+Malpighiaceae,Mezia,4,4,4,7,0
+Malpighiaceae,Pterandra,3,2,3,7,"-1 (P. guianensis esperada, p.174)"
+Malpighiaceae,Spachea,0,1,1,5,0
+Malpighiaceae,Stigmaphyllon,5,4,5,16,"-1 (S. convolvulifolium esperada, p.177)"
+Malpighiaceae,Tetrapterys,11,11,11,32,0
+Malvaceae,Abelmoschus,0,1,1,2,0
+Malvaceae,Briquetia,0,1,1,4,0
+Malvaceae,Cienfuegosia,2,2,2,6,0
+Malvaceae,Gaya,0,1,1,1,0
+Malvaceae,Gossypium,2,2,2,7,0
+Malvaceae,Herissantia,0,1,1,3,0
+Malvaceae,Hibiscus,10,10,10,31,0
+Malvaceae,Malachra,4,4,4,7,0
+Malvaceae,Pavonia,9,9,9,21,0
+Malvaceae,Peltaea,4,4,4,9,0
+Malvaceae,Pseudabutilon,0,1,1,1,0
+Malvaceae,Sida,12,12,12,46,0
+Malvaceae,Sidastrum,0,1,1,1,0
+Malvaceae,Urena,2,2,2,9,0
+Malvaceae,Wissadula,4,4,4,5,0

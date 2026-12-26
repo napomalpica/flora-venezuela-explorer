@@ -1,5 +1,5 @@
 {
-  "total_obras": 157,
+  "total_obras": 158,
   "obras": [
     {
       "id_obra": "guaramacal_monocot_dorr_2014",
@@ -3414,6 +3414,35 @@
       "n_grafias_unidas": 0,
       "n_filas_cultivadas": 0,
       "resumen_obra": "Inventario regional correspondiente a Bosques ribereños del bajo Caura, desde su confluencia con el Orinoco hasta unos 260 km aguas arriba (Bolívar): 54 parcelas de 0,1 ha a ambos lados de los raudales de La Mura.",
+      "resumen_origen": "metadatos"
+    },
+    {
+      "id_obra": "flora_guayana_vol6_2001",
+      "titulo": "Flora of the Venezuelan Guayana, Vol. 6: Liliaceae-Myrsinaceae",
+      "autores": "P. E. Berry, K. Yatskievych & B. K. Holst (eds.)",
+      "anio": "2001",
+      "categoria": "Inventario regional",
+      "estados": [
+        "AM",
+        "BO",
+        "DA"
+      ],
+      "area_geografica": "Guayana venezolana (Amazonas, Bolívar y Delta Amacuro): de Liliaceae a Myrsinaceae, con la localidad de cada especie",
+      "alt_min": null,
+      "alt_max": null,
+      "alt_fuente": "sin_altitud",
+      "especies_reportadas": 1194,
+      "cita_completa": "Berry, P. E., K. Yatskievych & B. K. Holst (eds.). 2001. Flora of the Venezuelan Guayana, Vol. 6: Liliaceae-Myrsinaceae. Missouri Botanical Garden Press, St. Louis. 803 pp.",
+      "url": "",
+      "tiene_poligono": true,
+      "n_especies_powo": 1188,
+      "n_en_base": 1187,
+      "n_nuevas_para_portal": 1,
+      "n_aportan_estados": 13,
+      "n_sin_match": 2,
+      "n_grafias_unidas": 0,
+      "n_filas_cultivadas": 26,
+      "resumen_obra": "Inventario regional correspondiente a Guayana venezolana (Amazonas, Bolívar y Delta Amacuro): de Liliaceae a Myrsinaceae, con la localidad de cada especie.",
       "resumen_origen": "metadatos"
     },
     {
