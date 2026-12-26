@@ -90,3 +90,6 @@ data-curacion/propuestas_antigravity/*/*.txt
 data-curacion/propuestas_antigravity/tipos_nivel2/ia_txt_cache/
 data-curacion/propuestas_antigravity/tipos_nivel2/imagenes_verificacion/
 data-curacion/propuestas_antigravity/localidades_herbarios/**/cache/
+
+# Tablas de una versión citable (scripts/exportar_version.mjs): se revisan en local antes de publicarlas
+publicacion/
