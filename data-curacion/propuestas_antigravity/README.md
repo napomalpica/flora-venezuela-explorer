@@ -584,3 +584,56 @@ Los lugares ya valen: 344 nuevos, con nombres reales y códigos que existen. **N
 - Ocho lugares nuevos repiten el código de un lugar homónimo de otro estado (`cano_colorado`, `cerro_el_sol`, `cerro_impacto`, `coromoto`, `el_carmen`, `el_palmar`, `san_antonio`, `santa_barbara`): añadir el estado al código nuevo (`coromoto_bolivar`), en las filas y en `vol6_lugares_nuevos.csv`. Antes, comprobar en la imagen que el estado es el impreso.
 
 **Resultado (2026-12-26): aceptado e integrado.** Tercera entrega: 340 filas releídas, 51 taxones corregidos; una muestra de ocho páginas coincide palabra por palabra. Desde ahora, cada volumen se entrega con la frase literal del libro por taxón (columna `impreso_libro` de `cotejo.csv`) y con estados, lugares y cotas ya comprobados contra ella.
+
+### 14. `sin_ubicacion_profunda`: búsqueda profunda de ubicaciones (pedida por el autor el 2026-12-26)
+
+Objetivo: dar estado a las especies del portal que no tienen ninguno, con las endémicas delante. Sustituye a la fase 2 de la tarea 12 para las de prioridad 1 (sin estado). **Es un trabajo científico: «no se encontró» es un resultado válido, y vale más que un estado supuesto.**
+
+**Punto de partida (medido por Claude Code el 2026-12-26):** 1.245 especies sin estado, 170 de ellas endémicas. Claude Code ya resolvió 10 endémicas con su publicación (4 *Cephalocarpus*, *Cnidoscolus fimbriatus*, *Lepanthes dubbeldamii*, *Myoxanthus mejiae*, *Passiflora azulitensis*, *Callitriche hegelmaieriana* y *Croton lagunillae*). Quedan 1.235, en `sin_ubicacion_profunda/lista_trabajo.csv`, con las endémicas primero y una vía por especie:
+
+| `via` | Qué hay | Endémicas | Nativas | Introducidas | Cultivadas |
+|---|---|---:|---:|---:|---:|
+| A | Ejemplar en `gbif_venezuela_completa.zip` con un estado en la etiqueta | 46 | 203 | 18 | – |
+| B | IPNI transcribe el tipo con el estado: falta leer la publicación | 40 | – | – | – |
+| C | Ejemplar con localidad, sin estado reconocido por el programa | 20 | 99 | 1 | – |
+| D | Sin pista: buscar en revisiones y herbarios | 45 | 534 | 19 | – |
+| E | Ya leída en una obra que no da un estado firme (`ya_leido`): solo si aparece otra obra | 9 | 6 | – | – |
+| F | Cultivada: no se busca | – | – | – | 175 |
+| G | Cuestionada por la bibliografía: no se busca | – | 20 | – | – |
+
+Las columnas `estados_etiqueta`, `pista_ipni` y `estados_pista_ipni` las sacó un programa: **son pistas para buscar, nunca el resultado.** `gbif_ids` da hasta 8 ejemplares por especie, primero los tipos.
+
+#### Orden de trabajo (parar al final de cada fase y avisar al autor)
+
+1. **Fase 1. Endémicas, vías A y B (86).** Busca primero la **publicación** y después la etiqueta. Entrega las dos si existen: van en archivos distintos.
+2. **Fase 2. Endémicas, vías C y D (65).** Los nombres del siglo XIX (Schott, Kunth, Reichenbach, Linden) dan a menudo solo «Venezuela» o «Caracas»: busca la revisión moderna del género, que suele citar el tipo y más ejemplares.
+3. **Fase 3. Nativas e introducidas, vía A (221).** Su tipo suele ser de otro país: aquí manda la etiqueta del ejemplar venezolano y las revisiones con material examinado.
+4. **Fase 4. Nativas e introducidas, vías C y D (653),** en lotes de 100: consulta Plazi por programa y lee solo los tratamientos que citen Venezuela con un estado.
+
+#### Dónde buscar
+
+- **Plazi:** `https://tb.plazi.org/GgServer/search?taxonomicName.exactMatch=true&taxonomicName.isNomenclature=true&resultFormat=xml&taxonomicName.taxonomicName=<nombre>` y el tratamiento en `https://tb.plazi.org/GgServer/xml/<docId>`. Encuentra tratamientos que la API de GBIF no devuelve. Claude Code ya consultó las 170 endémicas por su nombre aceptado; faltan sus sinónimos y, en las nativas, 921 de 1.075 especies.
+- **Abiertas y comprobadas:** Internet Archive (texto completo de BHL), J. Bromeliad Soc. (bsi.org), SciELO, Redalyc.
+- **Intentadas sin éxito el 2026-12-26:** Pittieria (`erevistas.saber.ula.ve` no respondió; prueba otro día); la revisión de *Rhodospatha* (PalmArbor 2024-12, en `ucanr.edu`, devuelve 403); Croat & Hanson (2021), Novon 29(1): 287-304, DOI 10.3417/2021645 (la página abre, pero no el PDF). No se rodean: van a la lista para el autor.
+- **Los PDF de *Icones Orchidacearum* de la biblioteca (láminas 1359, 1366 y 1961) no contienen la lámina de su especie,** solo el índice y otras láminas. *Epidendrum morilloi*, *E. paniculovenezolanum* y *E. tamborense* siguen sin leer.
+
+#### Qué vale y qué no
+
+- **Vale una publicación** que imprima el estado, o una localidad que esté sin duda en un solo estado, para el tipo o para un ejemplar citado. Da la frase y la página.
+- **No vale como evidencia:** IPNI, POWO, Wikipedia, una lista de internet, la distribución «Venezuela» de una revisión, la localidad de otra especie del mismo colector ni el itinerario del colector.
+- **Plantas de vivero o cultivo.** Muchas orquídeas de Luer dicen «without collection data»: sin estado. Si la obra da el lugar donde se colectó la planta que luego floreció en cultivo, vale, y se dice en `nota`. Un lugar de compra no vale (*Lepanthes lymphosa*: «purchased by J. Hermans»; cópialo entero y márcalo como duda).
+- **Contradicciones ya vistas, para las dudas:** *Cypholoron convexum* figura en Barinas con «14 km south of San Cristóbal, near Santa Ana» (Táchira); *Gonolobus scaber* figura en Bolívar con «Caracas, cultivated in Berlin»; *Elleanthus galipanensis* figura en Miranda, La Guaira y Caracas (Galipán); *Masdevallia* × *wubbenii*, «30 km east of Colonia Tovar»; *Oncidium heinzelii* dice «Estado Amazonas: Auyan Tepui», que está en Bolívar.
+- **Relleno:** las coordenadas y el estado «Bolivar State» de Ginebra, 7,0758 / −65,9119 (Field Museum) y 7,1224 / −66,1696 (NHMUK) no dicen nada de la localidad.
+- Una identificación posterior manda sobre la anterior. Compara siempre el autor del nombre.
+- Si la publicación da la especie también en otro país, anótalo en `nota`: el endemismo lo decide POWO.
+
+#### Entrega (en `sin_ubicacion_profunda/fase_<n>/`)
+
+- `protologos.csv`, una fila por especie y estado, con las columnas de `data-curacion/protologos_ubicacion.csv`: `nombre_aceptado,powo_id,estados,localidad,alt_min,alt_max,evidencia,ejemplares,cita,pagina,url,leido_en,nota,fuera_de_venezuela,cultivada`. Añade al final `frase`: el texto literal de la localidad (máximo 30 palabras). Estado dudoso, con «?» (`BO?`). La cita, comprobada en Crossref o en la cabecera de la obra.
+- `ejemplares.csv`, con el formato de la tarea 12, para lo que solo sostiene la etiqueta. **No lo mezcles con `protologos.csv`:** el autor decide aparte si esos ejemplares cuentan.
+- `especies_revisadas.csv`: **todas** las especies de la fase, `powo_id,nombre,via,obras_consultadas,herbarios_consultados,resultado,nota`. `resultado` = `publicacion`, `etiqueta`, `solo_pais`, `sin_acceso` o `no_encontrada`.
+- `para_el_autor.csv`: lo que solo está en obras de pago o impresas, `powo_id,nombre,cita,pagina,doi_o_url,especies_que_resuelve`, ordenado por el número de especies que resuelve cada obra. *Orchids of Venezuela* (ed. 2, 2000; Carnevali & Romero) es la primera candidata.
+- `scripts/comprobar.py`, con 0 fallos: columnas, `powo_id` y nombre contra `flora.json`, siglas, altitudes, página no vacía, estado presente en `frase` o explicado en `nota`, y totales del informe sacados de las tablas.
+- `INFORME.md`, de una página: totales por fase y vía, dudas para el autor y las 10 filas más débiles.
+
+**Antes de entregar,** vuelve a abrir la fuente de 20 filas al azar y anota si coincide. Claude Code comprueba después una muestra contra la obra y decide qué se integra.
