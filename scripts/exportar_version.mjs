@@ -155,7 +155,7 @@ for (const sp of especies) for (const c of CORR.species[String(sp.id)] || []) co
 tabla("08_correcciones_herbario.csv", "Registros de GBIF y PteridoPortal corregidos o puestos en duda, sin sus coordenadas.", [...ID, ["fuente", "GBIF o PteridoPortal"], ["correccion", "Qué se hizo"], ["n_registros", "Registros afectados"],
   ["estado_declarado", "Estado de la etiqueta"], ["estado_de_la_coordenada", "Estado donde cae la coordenada"], ["institucion", "Sigla de la institución"], ["pistas", "Pruebas usadas para decidir"]], corr);
 const cues = [];
-for (const sp of especies) for (const [cl, , anio, p, t, n] of RESP.species[String(sp.id)]?.q || []) cues.push([...de(sp), sp.resp, siNo(sp.cuenta), C.NOMBRES_CUESTIONADOS[cl], anio, p, n, t]);
+for (const sp of especies) for (const [cl, , anio, p, t, n] of RESP.species[String(sp.id)]?.q || []) cues.push([...de(sp), sp.resp, siNo(sp.cuenta), C.NOMBRES_CUESTIONADOS[cl].tipo, anio, p, n, t]);
 tabla("09_nombres_cuestionados.csv", "Especies cuya presencia en Venezuela cuestiona alguna obra.", [...ID, ["nivel_respaldo", "Nivel final de la especie"], ["cuenta_en_el_total", "Si cuenta entre las especies de Venezuela"], ["que_dice_la_obra", "Sentido de la afirmación"], ["anio", "Año de la obra"], ["pagina", "Página"], ["nombre_en_la_obra", "Nombre cuestionado"], ["frase", "Frase de la obra"]], cues);
 const inv = [];
 for (const sp of especies) for (const [o, p, term, g] of INV.species[String(sp.id)]?.o || []) inv.push([...de(sp), C.INVASORAS[sp.inv].label, INV.meta.obras[o]?.corta || o, INV.meta.obras[o]?.cita || "", p, term, g]);

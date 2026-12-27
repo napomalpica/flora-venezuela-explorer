@@ -98,8 +98,8 @@ const altitud = (sp) => {
 };
 function avisos(sp) {
   const N = RESPALDO_NIVELES[sp.resp];
-  if (N?.aviso) return `${N.label}. ${N.aviso.nota}`;
-  return RESP[String(sp.id)]?.q ? `${CUESTIONADA_POWO.titulo.replace(/:$/, ".")} ${CUESTIONADA_POWO.nota}` : "";
+  if (N?.aviso) return `${N.aviso.titulo || N.label}. ${N.aviso.nota}`;
+  return RESP[String(sp.id)]?.q ? `${CUESTIONADA_POWO.titulo}. ${CUESTIONADA_POWO.nota}` : "";
 }
 const textoEstados = (sp) => {
   const { pres, cult } = estados(sp);

@@ -3,7 +3,7 @@
 import { DB, loadJSON, taxonHref, speciesFromArg, getFicha, getObras, getEcoFlora, getRespaldo, getInvasoras } from "../store.js";
 import { dibujarEsequibo } from "../esequibo.js";
 import { evidenceDef, orderedKeys } from "../evidence.js";
-import { STATES, CONS, BASEMAPS, EVIDENCE, REFS, refFull, STATE_LIST_KEYS, COUNTED_KEYS, AUDIT_KEYS, EVIDENCE_BY_KEY, cuentaComoPresencia, refName, refIn, refCite, refParen, citaEnTexto, synStatus, RESPALDO_NIVELES, NOMBRES_CUESTIONADOS, CUESTIONADA_POWO, REGISTRO_DUDOSO, INVASORAS, gradoInvasion, citaFicha, enlacesAviso, PROYECTO, CORRECCIONES_GBIF, ESTATUS_CULTIVADA } from "../config.js";
+import { STATES, CONS, BASEMAPS, EVIDENCE, REFS, refFull, STATE_LIST_KEYS, COUNTED_KEYS, AUDIT_KEYS, EVIDENCE_BY_KEY, cuentaComoPresencia, refName, refIn, refCite, refParen, citaEnTexto, synStatus, RESPALDO_NIVELES, NOMBRES_CUESTIONADOS, CUESTIONADA_DOCUMENTADA, CUESTIONADA_POWO, REGISTRO_DUDOSO, INVASORAS, gradoInvasion, citaFicha, enlacesAviso, PROYECTO, CORRECCIONES_GBIF, ESTATUS_CULTIVADA } from "../config.js";
 import { $, $$, esc, safeUrl, fmt, sciName, sciAuth, consBadge, evBadge, toast, ICONS, loadVendor, mapTouchOptions, MAP_LOCALE } from "../ui.js";
 
 let miniMap = null;
@@ -324,21 +324,31 @@ function respaldoNotice(R, RN, W) {
 function cuestionadaBlock(R, RN, obras, sp, P) {
   // Las obras que cuestionan el nombre están también en el bloque de protólogos y revisiones, con la referencia completa
   const corta = new Map(P.map((r) => [r.cita, citaEnTexto(r.corta)]));
-  const obraTxt = (o) => (o === "catalogo" ? refIn("catalogo") : corta.get(o) || o);
   const ref = ([t, v]) => (t === "ref" ? refIn(v) : t === "obra" ? citaEnTexto(obraCite(obras, v)) : corta.get(v) || v);
+  // «El Nuevo Catálogo… (Hokche et al. 2008, p. 394)» o «Dorr (2014, p. 7)»
+  const quien = (obra, pag) => {
+    const pg = pag ? `, p. ${pag}` : "";
+    return obra === "catalogo"
+      ? `El ${refName("catalogo").replace(/\)$/, `${pg})`)}`
+      : (corta.get(obra) || obra).replace(/ (\d{4}[a-z]?)$/, ` ($1${pg})`);
+  };
   const soloDuda = R.q.every(([clase]) => clase === "dudosa");
-  const items = R.q.map(([clase, obra, , pag, texto, nombre]) => `<li>${obra === "catalogo" ? `${esc(obraTxt(obra))}${pag ? `, p. ${esc(pag)}` : ""}` : `${esc(obraTxt(obra))}${pag ? `, p. ${esc(pag)}` : ""}`}: ${soloDuda ? "" : esc(NOMBRES_CUESTIONADOS[clase] || clase)}${nombre && nombre !== sp.name ? `${soloDuda ? "" : " "}(como ${sciName(nombre)}, que POWO une a esta especie)` : ""}${soloDuda && !(nombre && nombre !== sp.name) ? "" : "."}${texto ? ` <span class="small muted">«${esc(texto)}»</span>` : ""}</li>`).join("");
-  const cls = RN?.aviso ? RN.aviso.alertCls : "respaldo-warn";
-  const cab = R.n === 4
-    ? `<strong>${esc(RN.label)}:</strong>`
-    : R.n === 1
-      ? `<strong>${esc(CUESTIONADA_POWO.titulo)}</strong>`
-      : soloDuda
-        ? `<strong>${esc(REGISTRO_DUDOSO.titulo)}</strong>`
-        : `<strong>La bibliografía cuestionó este nombre en Venezuela.</strong>`;
-  const post = R.qp?.length ? `<p>La documenta en Venezuela una obra posterior: ${R.qp.map((x) => esc(ref(x))).join("; ")}.</p>` : "";
-  const pie = R.n === 4 && RN?.aviso ? RN.aviso.nota : R.n === 1 ? CUESTIONADA_POWO.nota : soloDuda ? REGISTRO_DUDOSO.nota : "";
-  return `<div class="respaldo-box ${cls}">${cab}<ul>${items}</ul>${post}${pie ? `<p>${esc(pie)}</p>` : ""}</div>`;
+  const items = R.q.map(([clase, obra, , pag, texto, nombre]) => {
+    const F = NOMBRES_CUESTIONADOS[clase];
+    const dice = nombre && nombre !== sp.name
+      ? `${esc(F.otroNombre).replace("{n}", sciName(nombre))}, que según POWO es esta misma especie`
+      : esc(F.frase);
+    // La frase del Catálogo es literal; la de una revisión es la nota de protologos_ubicacion.csv
+    const cita = !texto ? "" : ` <span class="small muted">${obra === "catalogo" ? `Texto del libro: «${esc(texto)}».` : esc(texto)}</span>`;
+    const autores = quien(obra, pag);   // «Funk et al. (2007) dicen»; «El Nuevo Catálogo…» y «Dorr (2014)», en singular
+    const plural = obra !== "catalogo" && / et al\b| & /.test(autores);
+    return `${esc(autores)} ${plural ? dice.replace(/^dice /, "dicen ").replace(/^no la acepta /, "no la aceptan ").replace(/^no acepta /, "no aceptan ") : dice}.${cita}`;
+  });
+  const T = R.n === 4 ? RN.aviso : R.n === 1 ? CUESTIONADA_POWO : R.n === 3 && soloDuda ? REGISTRO_DUDOSO : CUESTIONADA_DOCUMENTADA;
+  const post = R.qp?.length ? `${R.qp.length > 1 ? "Obras posteriores sí la citan" : "Una obra posterior sí la cita"} en Venezuela: ${R.qp.map((x) => esc(ref(x))).join("; ")}.` : "";
+  const pie = [post, post && T === CUESTIONADA_DOCUMENTADA ? "Por eso la contamos." : esc(T.nota)].filter(Boolean).join(" ");
+  return `<div class="respaldo-box ${RN?.aviso ? RN.aviso.alertCls : "respaldo-warn"}"><strong>${esc(T.titulo)}</strong>${
+    items.length > 1 ? `<ul>${items.map((x) => `<li>${x}</li>`).join("")}</ul>` : `<p>${items[0]}</p>`}<p>${pie}</p></div>`;
 }
 
 // --- Conservación: ficha del Libro Rojo 2020, historia desde 2003 y árboles endémicos 2022.

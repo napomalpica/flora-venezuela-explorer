@@ -985,7 +985,8 @@ export const RESPALDO_NIVELES = {
       short: "Cuestionada",
       cls: "pill-doubt",
       alertCls: "respaldo-doubt",
-      nota: "No se cuenta entre las especies de Venezuela. Los registros del portal pueden ser de otra especie: conviene revisar los ejemplares con la obra que cuestiona el nombre.",
+      titulo: "No la contamos entre las especies de Venezuela",
+      nota: "Los registros con este nombre pueden ser de otra planta.",
     },
   },
   // Control: hoy ninguna especie está en este nivel y la web no lo muestra (store.js → nivelesRespaldo)
@@ -1003,24 +1004,35 @@ export const RESPALDO_NIVELES = {
 };
 // Afirmaciones de la bibliografía que cuestionan la presencia de un nombre en Venezuela
 // (respaldo.json → species[id].q = [clase, obra, año, página, texto, nombre]; scripts/nombres_cuestionados.py)
+// `tipo` va en las tablas descargables; `frase` sigue a la obra en la ficha, y `otroNombre` la sustituye si la
+// obra habla de otro nombre ({n}) que POWO une a esta especie.
 export const NOMBRES_CUESTIONADOS = {
-  excluida: "excluye el nombre de la flora de Venezuela",
-  mal_aplicado: "dice que el nombre está mal aplicado en Venezuela",
-  dudosa: "da el registro de Venezuela como dudoso",
+  excluida: { tipo: "excluye el nombre de la flora de Venezuela",
+    frase: "no la acepta como planta de Venezuela", otroNombre: "no acepta para Venezuela el nombre {n}" },
+  mal_aplicado: { tipo: "dice que el nombre está mal aplicado en Venezuela",
+    frase: "dice que en Venezuela se ha usado este nombre, por error, para otra planta",
+    otroNombre: "dice que en Venezuela se ha usado el nombre {n}, por error, para otra planta" },
+  dudosa: { tipo: "da el registro de Venezuela como dudoso",
+    frase: "considera dudoso que crezca en Venezuela", otroNombre: "considera dudoso el registro en Venezuela de {n}" },
+};
+// Título y cierre del recuadro en los niveles 2 y 3 (el 1 está en CUESTIONADA_POWO y el 4 en RESPALDO_NIVELES)
+export const CUESTIONADA_DOCUMENTADA = {
+  titulo: "Las fuentes no coinciden sobre su presencia en Venezuela",
+  nota: "La contamos porque otra obra la documenta en el país.",
 };
 // Especie que POWO registra en Venezuela (nivel 1) pero que la bibliografía cuestiona: cuenta como presente
 // (POWO manda) y la ficha lo dice (decisión del autor, 2026-12-12). Etiqueta de la cabecera y nota.
 // Registro que el Nuevo Catálogo da como dudoso (clase «dudosa»): no anula ninguna obra; solo impide que el
 // herbario baste para el nivel 2 (decisión del autor, 2026-12-12). Cabecera de la nota de la ficha.
 export const REGISTRO_DUDOSO = {
-  titulo: "El Nuevo Catálogo da como dudoso el registro de Venezuela:",
-  nota: "Dudoso no es excluido: si una obra venezolana la documenta, la obra cuenta; con solo ejemplares de herbario, queda sin corroborar.",
+  titulo: "Su presencia en Venezuela es dudosa",
+  nota: "Solo hay ejemplares de herbario, y ninguna otra obra la confirma.",
 };
 export const CUESTIONADA_POWO = {
   short: "Cuestionada en la bibliografía",
   cls: "pill-warn",
-  titulo: "POWO la registra en Venezuela, pero la bibliografía lo cuestiona:",
-  nota: "Cuenta como presente porque el portal sigue a POWO. Si la obra tiene razón, los registros venezolanos pueden ser de otra especie.",
+  titulo: "Las fuentes no coinciden sobre su presencia en Venezuela",
+  nota: "La contamos porque POWO, la referencia mundial que sigue este portal, sí la registra en el país.",
 };
 // Plantas citadas como invasoras (scripts/invasoras.py → data/invasoras.json; decisión del autor, 2026-12-19).
 // Subcategorías del estatus `bio` (índice de BIO_ESTATUS), que sigue a POWO/WCVP. Única declaración en la web:
