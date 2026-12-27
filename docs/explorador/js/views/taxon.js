@@ -345,8 +345,8 @@ function cuestionadaBlock(R, RN, obras, sp, P) {
     return `${esc(autores)} ${plural ? dice.replace(/^dice /, "dicen ").replace(/^no la acepta /, "no la aceptan ").replace(/^no acepta /, "no aceptan ") : dice}.${cita}`;
   });
   const T = R.n === 4 ? RN.aviso : R.n === 1 ? CUESTIONADA_POWO : R.n === 3 && soloDuda ? REGISTRO_DUDOSO : CUESTIONADA_DOCUMENTADA;
-  const post = R.qp?.length ? `${R.qp.length > 1 ? "Obras posteriores sí la citan" : "Una obra posterior sí la cita"} en Venezuela: ${R.qp.map((x) => esc(ref(x))).join("; ")}.` : "";
-  const pie = [post, post && T === CUESTIONADA_DOCUMENTADA ? "Por eso la contamos." : esc(T.nota)].filter(Boolean).join(" ");
+  const post = R.qp?.length ? `${R.qp.length > 1 ? "Obras posteriores sí la citan" : "Una obra posterior sí la cita"} en Venezuela (${R.qp.map((x) => esc(ref(x))).join("; ")})` : "";
+  const pie = !post ? esc(T.nota) : T === CUESTIONADA_DOCUMENTADA ? `${post}, así que la especie se cuenta.` : `${post}. ${esc(T.nota).replace("sí la registra", "también la registra")}`;
   return `<div class="respaldo-box ${RN?.aviso ? RN.aviso.alertCls : "respaldo-warn"}"><strong>${esc(T.titulo)}</strong>${
     items.length > 1 ? `<ul>${items.map((x) => `<li>${x}</li>`).join("")}</ul>` : `<p>${items[0]}</p>`}<p>${pie}</p></div>`;
 }

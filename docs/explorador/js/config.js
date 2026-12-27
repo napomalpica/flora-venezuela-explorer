@@ -985,7 +985,7 @@ export const RESPALDO_NIVELES = {
       short: "Cuestionada",
       cls: "pill-doubt",
       alertCls: "respaldo-doubt",
-      titulo: "No la contamos entre las especies de Venezuela",
+      titulo: "Esta especie no se cuenta en la flora de Venezuela",
       nota: "Los registros con este nombre pueden ser de otra planta.",
     },
   },
@@ -1018,7 +1018,7 @@ export const NOMBRES_CUESTIONADOS = {
 // Título y cierre del recuadro en los niveles 2 y 3 (el 1 está en CUESTIONADA_POWO y el 4 en RESPALDO_NIVELES)
 export const CUESTIONADA_DOCUMENTADA = {
   titulo: "Las fuentes no coinciden sobre su presencia en Venezuela",
-  nota: "La contamos porque otra obra la documenta en el país.",
+  nota: "Otra obra sí la documenta en el país, así que la especie se cuenta.",
 };
 // Especie que POWO registra en Venezuela (nivel 1) pero que la bibliografía cuestiona: cuenta como presente
 // (POWO manda) y la ficha lo dice (decisión del autor, 2026-12-12). Etiqueta de la cabecera y nota.
@@ -1032,7 +1032,7 @@ export const CUESTIONADA_POWO = {
   short: "Cuestionada en la bibliografía",
   cls: "pill-warn",
   titulo: "Las fuentes no coinciden sobre su presencia en Venezuela",
-  nota: "La contamos porque POWO, la referencia mundial que sigue este portal, sí la registra en el país.",
+  nota: "POWO, la referencia mundial que sigue este portal, sí la registra en el país, así que la especie se cuenta.",
 };
 // Plantas citadas como invasoras (scripts/invasoras.py → data/invasoras.json; decisión del autor, 2026-12-19).
 // Subcategorías del estatus `bio` (índice de BIO_ESTATUS), que sigue a POWO/WCVP. Única declaración en la web:
