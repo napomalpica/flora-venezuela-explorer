@@ -429,6 +429,8 @@ def main():
             "alt_max": default_amax,
             "alt_fuente": alt_fuente,
             **({"alt_cita": alt_cita, "alt_pagina": alt_pagina} if alt_cita else {}),
+            # La obra da los estados y la altitud de cada especie en todo el país, no solo en su área de estudio
+            **({"distribucion_pais": True} if (o.get("distribucion_pais") or "").strip() == "SI" else {}),
             "especies_reportadas": parse_int_or_none(o.get("especies_reportadas")),
             "cita_completa": o["cita_completa"],
             "url": o.get("url", ""),

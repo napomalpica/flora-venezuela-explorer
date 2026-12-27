@@ -29,6 +29,8 @@ Reglas comunes:
   - altitud (`altitud`: True): la que la entrada da a la especie («…; 100-1200 m snm»), con los
     extremos impresos, paréntesis incluidos («(1500-) 1950-2600 m snm» → 1500–2600). Nunca el
     rango de la obra;
+  - estados (`estados_ve`: True): las siglas que la entrada imprime tras «VE» («VE ta, tr, me
+    (Mucubají)»); ver estados_impresos();
   - control: el número de especies distintas debe coincidir con el que declara la obra
     (OBRAS[...]["especies"], con su página) o la diferencia debe estar explicada en
     OBRAS[...]["diferencia"]; si no, el script se detiene.
@@ -131,6 +133,11 @@ OBRAS = {
         # «… bm, sub, (1500-) 1950-2600 m snm»: intervalo de la especie en todo el país (p. 91:
         # «se incluye la información disponible para toda el área de distribución de la especie en el país»)
         "altitud": True,
+        "estados_ve": True,                   # «VE tr, me (Pmo La Culata)»: estados de cada especie (p. 91)
+        "embebidas": {"Calamagrostis intermedia": ["C. killipii"]},
+        # No es entrada: «Foldats (1969) coloca las muestras andinas en Venezuela bajo Habenaria roraimensis
+        # Rolfe», comentario de H. gollmeri (p. 107)
+        "excluir": {"Habenaria roraimensis"},
     },
     "paramos_dicot_briceno_2002": {
         "pdf": "Briceno_2002_Catalogo_abreviado_plantas_flores_paramos_Venezuela_Parte.pdf",
@@ -141,10 +148,9 @@ OBRAS = {
         "genero_con_autor": True,             # «Cardamine L.» en un solo fragmento en negrita
         "especies": 917, "pagina_total": "Resumen",
         "cita": "Briceño & Morillo 2002, PDF de la revista",
-        "diferencia": "Se leen 909 especies y 3 entradas determinadas solo a género («C. sp. A», Asteraceae; "
-                      "«F. sp. A» y «F. sp. B», Theaceae): 912 frente a 917 del resumen; la suma de los "
-                      "encabezados de familia da 916 (la obra no cuadra en 1). Las 4-5 restantes no se han "
-                      "localizado. Los nombres entre corchetes son sinónimos y no se toman. Sin altitud legible "
+        "diferencia": "Se leen 915 especies y 3 entradas determinadas solo a género («C. sp. A», Asteraceae; "
+                      "«F. sp. A» y «F. sp. B», Theaceae): 918 frente a 917 del resumen; la suma de los "
+                      "encabezados de familia da 916 (la obra no cuadra en 1). Los nombres entre corchetes son sinónimos y no se toman. Sin altitud legible "
                       "en 6 entradas: Conyza perijaensis (no la da), Gamochaeta badillana («3000 m.», sin snm), "
                       "Siphocampylus penduliflorus («100-¿3300?»), Hypericum carinosum («2600-3288 (4500)»), "
                       "Weinmannia glabra («2000-37500», errata) y Gaultheria erecta («1700-2600 (3000 4000)»); "
@@ -153,6 +159,14 @@ OBRAS = {
         # «La altitud incluida en el catálogo constituye la información disponible para toda el área
         # de distribución de la especie en el país»)
         "altitud": True,
+        # «VE ta, tr, me (Piedras Blancas)»: estados de cada especie; la localidad entre paréntesis es de la
+        # última sigla (Materiales y métodos, PDF p. 4)
+        "estados_ve": True, "cultivada": r"\bCultivada\.",
+        # Entradas que el PDF pega a la anterior, sin línea propia (p. 21: «… CO, EC, PE. L. saxatilis
+        # V.M.Badillo, VE ta (Tamá)…»)
+        "embebidas": {"Lucilia kunthiana": ["L. saxatilis"], "Verbesina acuminata": ["V. negrensis"],
+                      "Centropogon alatus": ["C. australis"], "Passiflora mixta": ["P. truxillensis"],
+                      "Peperomia mollis": ["P. peruviana"], "Symplocos rigidissima": ["S. suaveolens"]},
     },
     "mucubaji_vivas_2011": {
         "pdf": "Vivas_2012_CATALOGO_PLANTAS_VASCULARES_VALLE_MORRENICO_MUCUBAJI_ESTADO.pdf",
@@ -864,6 +878,47 @@ def altitud(texto: str, punto_y_coma: bool = False):
     return (min(cifras), max(cifras)) if max(cifras) <= 5000 else ("", "")
 
 
+# Siglas de los estados en Briceño & Morillo (2002, PDF pp. 4-5; 2006, p. 91). Una sigla incompleta solo se
+# completa si lleva a un único estado («z» → zu, «l» → la); «m», «t» y «mr» no se asignan.
+SIGLAS_VE = set("am an ap ar ba bo ca co da df fa gu la me mi mo ne po su ta tr zu ya".split())
+SIGLAS_INCOMPLETAS = {"z": "zu", "l": "la"}
+
+
+def estados_impresos(texto: str) -> tuple[list[str], str]:
+    """(estados, nota) de una entrada «… [sinónimos] VE ta, tr, me (Mucubají) sub, 3400-4300 m snm…»: la primera
+    serie de siglas tras «VE», fuera de los corchetes. Sin siglas («VE, CO, EC») → [] (la obra no da el estado)."""
+    fuera = re.sub(r"\[[^\]]*?(?:\]|\)(?= ?VE\b)|(?= VE [a-z]{2}\b))", " ", re.sub(r"\s+", " ", texto))
+    ests, notas = [], []
+    for m in re.finditer(r"\bVE\b[\s:]*((?:¿?[a-z]{1,2}\??(?=[\s,.\-(])[\s,.\-]*)+)", fuera):
+        crudas = re.findall(r"¿?[a-z]+\??", m.group(1))
+        for k in crudas:
+            if k in SIGLAS_VE:
+                ests.append(k.upper())
+            elif k in SIGLAS_INCOMPLETAS:
+                ests.append(SIGLAS_INCOMPLETAS[k].upper())
+                notas.append(f"la obra imprime «{k}» por «{SIGLAS_INCOMPLETAS[k]}»")
+            elif "?" in k:
+                notas.append(f"la obra da {k.strip('¿?').upper()} con duda («{k}»): no se asigna")
+            elif k not in ("bm", "be", "mt"):   # abreviaturas de ecosistemas
+                notas.append(f"sigla «{k}», incompleta o errónea en la obra: no se asigna")
+        break
+    return list(dict.fromkeys(ests)), "; ".join(notas)
+
+
+def separar_embebidas(ents, embebidas: dict):
+    """Abre una entrada para cada especie que el PDF pega al final de la anterior."""
+    out = []
+    for n, pag, txt in ents:
+        for ab in embebidas.get(n, []):
+            i = txt.find(ab)
+            if i < 0:
+                raise SystemExit(f"«{ab}» no está en la entrada de {n}")
+            out.append((n, pag, txt[:i]))
+            n, txt = f"{n.split()[0]} {ab.split()[1]}", txt[i + len(ab):]
+        out.append((n, pag, txt))
+    return out
+
+
 def normalizar(ents, abreviado: bool = False):
     """[(nombre, página, texto)] de taxones: binomios completos y sus infraespecíficos. Con
     `abreviado`, «T. singularis» (tabla que abrevia el género repetido) cuenta como especie del
@@ -946,6 +1001,10 @@ def main():
     else:
         ents = lector(cfg, pdf)
     tax = normalizar(ents, abreviado=cfg.get("abreviado", False))
+    if cfg.get("embebidas"):
+        tax = separar_embebidas(tax, cfg["embebidas"])
+    if cfg.get("estados_ve"):
+        estados_fila = {n: estados_impresos(txt) for n, _, txt in tax}
     # «excluir»: cursivas que no son entradas (cabecera de página, título de una obra citada)
     tax = [x for x in tax if x[0] not in cfg.get("excluir", ())]
     especies = {" ".join([x for x in n.split() if x not in ("cf.", "aff.", "x")][:2]) for n, _, _ in tax}

@@ -856,13 +856,16 @@ function applicableWorks({ obras, ev, withGeom, spatialHit, fullCover, casiTodo 
       const shared = allowed.filter((s) => stSet.has(s));
       const oMin = meta.alt_min != null && !isNaN(meta.alt_min) ? Number(meta.alt_min) : null;
       const oMax = meta.alt_max != null && !isNaN(meta.alt_max) ? Number(meta.alt_max) : null;
-      const altOk = (oMin === null && oMax === null) || ((oMax === null || oMax >= demMin) && (oMin === null || oMin <= demMax));
+      // Una obra que da la distribución de cada especie en todo el país (páramos, Briceño & Morillo 2002 y 2006)
+      // no queda limitada a la altitud de su área de estudio: decide la altitud de cada especie, más abajo.
+      const altOk = meta.distribucion_pais || (oMin === null && oMax === null) || ((oMax === null || oMax >= demMin) && (oMin === null || oMin <= demMax));
       if (shared.length && altOk) {
         type = isRevision(meta) ? "rev" : "regt";
         reason = type === "rev"
           ? `Revisión taxonómica de alcance nacional que cita especímenes en ${shared.join(", ")}.`
           : partialGeom
             ? `La obra declara ${shared.join(", ")}, pero su polígono en zonas_regionales.geojson no cubre ese estado; se aplica el criterio por estado y altitud (estado + altitud compatible, ${fmtAlt(demMin)}–${fmtAlt(demMax)} m).`
+            : meta.distribucion_pais ? `La obra da los estados de cada especie, también fuera de su área de estudio: ${shared.join(", ")}.`
             : `Obra sin polígono delimitado que cubre ${shared.join(", ")} en un rango altitudinal compatible con el área (${fmtAlt(altitud.lo)}–${fmtAlt(altitud.hi)} m).`;
         if (type === "rev" && partialGeom) reason = `Revisión taxonómica que declara ${shared.join(", ")} (no cubierto por su polígono).`;
       }

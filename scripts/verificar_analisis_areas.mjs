@@ -487,10 +487,10 @@ await runCase("Mérida, solo páramo, 3.000–4.600 m (recorte por formación y 
   const clase = (keys) => evm.presenceClass({ keys: new Set(keys) });
   check(clase(["res"]) !== "area" && clase(["hgc"]) === "cultivada" && clase(["hpc"]) === "cultivada" && clase(["proC"]) === "cultivada" && clase(["catQ"]) === "dudoso",
     `clase de presencia: res → ${clase(["res"])}, hgc → ${clase(["hgc"])}, hpc → ${clase(["hpc"])}, proC → ${clase(["proC"])}, catQ → ${clase(["catQ"])}`);
-  // «Con ubicación»: recálculo independiente sobre evidencia.json
+  // «Con ubicación»: recálculo independiente sobre evidencia.json (una obra que cita la especie sin decir el estado no la ubica)
   const exp = new Set();
   for (const [sid, e] of Object.entries(RAW)) {
-    if (Object.entries(e).some(([k, v]) => cfg.cuentaComoPresencia(k) && (Array.isArray(v) ? v.length : v && typeof v === "object" && Object.keys(v).length))) exp.add(Number(sid));
+    if (Object.entries(e).some(([k, v]) => cfg.cuentaComoPresencia(k) && (k === "reg" ? v.some((r) => r[1].length) : Array.isArray(v) ? v.length : v && typeof v === "object" && Object.keys(v).length))) exp.add(Number(sid));
   }
   const got = store.DB.locatedIds;
   check(eqSet(exp, got), `«Con ubicación»: ${got.size} = especies con alguna presencia firme en evidencia.json (${exp.size})`);
