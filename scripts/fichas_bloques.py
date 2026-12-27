@@ -43,6 +43,7 @@ FUENTES = {
     "conservacion": (EXP / "conservacion.json", "species", ["meta"]),
     "catalogoNombres": (EXP / "catalogo_nombres.json", "species", ["meta"]),
     "protologos": (EXP / "protologos.json", "species", ["meta"]),
+    "ejemplaresEtiqueta": (EXP / "ejemplares_etiqueta.json", "species", ["meta"]),
     "correccionesGbif": (EXP / "correcciones_gbif.json", "species", ["meta"]),
     "nombresComunes": (EXP / "nombres_comunes.json", "species", ["meta"]),
     "municipios": (EXP / "municipios_especies.json", "species", ["meta", "municipios", "citas"]),

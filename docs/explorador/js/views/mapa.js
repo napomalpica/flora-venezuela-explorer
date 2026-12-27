@@ -3,7 +3,7 @@
 //   carril de grupos | menú de capas/filtros | mapa | leyenda | panel de análisis
 // =============================================================================
 import { LAYERS, LAYER_GROUPS, ESFUERZO_VISTAS, BASEMAPS, DEFAULT_BASEMAP, STATES, CONS, CONS_ORDER, BIO_COLORS, EVIDENCE, EVIDENCE_BY_KEY, PAGE_SIZE, WORK_KEYS, EVIDENCE_GROUPS, NOMBRE_LLANO, DEFAULT_EV_KEYS, CHOR_DEFAULT_KEYS, COUNTED_KEYS, cuentaComoPresencia, REGIONES_PAISAJE, RESPALDO_NIVELES, INVASORAS, iucnDownloadDate, consLabel, consInk, csvCons, refName, citaEnTexto, REFS, ESEQUIBO } from "../config.js";
-import { DB, loadJSON, getEvidence, getGpsPoints, getCultivadas, getEcoFlora, getObras, getRespaldo, getInvasoras, nivelesRespaldo, nivelLabel, respSinContar, estatusOpciones, estatusLabel, leerFiltros, applyFilters, facetPools, FILTER_DEFAULTS, filtersActive, norm, multi, toggleValue, matchOne, taxonHref } from "../store.js";
+import { DB, loadJSON, getEvidence, getGpsPoints, getCultivadas, getEjemplaresEtiqueta, getEcoFlora, getObras, getRespaldo, getInvasoras, nivelesRespaldo, nivelLabel, respSinContar, estatusOpciones, estatusLabel, leerFiltros, applyFilters, facetPools, FILTER_DEFAULTS, filtersActive, norm, multi, toggleValue, matchOne, taxonHref } from "../store.js";
 import { resolveArea, countEvidence, evidenceDef, matchEvidence, orderedKeys, presenceClass } from "../evidence.js";
 import { setQuery } from "../nav.js";
 import { $, $$, esc, fmt, pct, h, sciName, sciAuth, consBadge, evBadge, barList, stackBar, widget, fold, pager, downloadCSV, slug, toast, ICONS, loadVendor, mqPhone, mapTouchOptions, MAP_LOCALE, respaldoAyuda, notaSinContar, estatusAyuda } from "../ui.js";
@@ -327,13 +327,13 @@ async function enableLayer(id, persist = true) {
     await ensurePointsLayer(id);
   } else if (id === "calor") {
     if (m.getSource("src-calor")) { setLayerVisibility(id, true); CALOR.pintar(); }
-    else await CALOR.activar(["cultivadas-pts", "gps-pts"].find((l) => m.getLayer(l)));
+    else await CALOR.activar(["etiqueta-pts", "cultivadas-pts", "gps-pts"].find((l) => m.getLayer(l)));
     if (S.map !== m) return;   // se salió del mapa mientras cargaban los puntos
     if (!S.active.has(id)) setLayerVisibility(id, false);   // o se apagó la capa
   } else if (!m.getSource(`src-${id}`)) {
     const gj = id === "estados" ? S.geo.estados : await loadLayerGeo(L);
     m.addSource(`src-${id}`, { type: "geojson", data: gj, promoteId: id === "estados" ? "id" : "_i" });
-    const before = ["cultivadas-pts", "gps-pts"].find((l) => m.getLayer(l));
+    const before = ["etiqueta-pts", "cultivadas-pts", "gps-pts"].find((l) => m.getLayer(l));
     const op = S.opacity[id] ?? 1;
     if (id === "estados") {
       m.addLayer({ id: "estados-fill", type: "fill", source: "src-estados", paint: { "fill-color": ["coalesce", ["feature-state", "color"], "#f3f3ee"], "fill-opacity": 0.78 * op } }, before);
@@ -445,6 +445,11 @@ const POINT_LAYERS = {
     load: async () => ((await getCultivadas())?.points || []).map(([sp, lat, lon, n, f]) => [sp, lat, lon, "C" + (f || "G"), n]),
     color: ["match", ["get", "src"], "CP", EVIDENCE_BY_KEY.hpc?.color || "#c9a36b", EVIDENCE_BY_KEY.hgc?.color || "#b08d57"],
   },
+  // Punto aproximado, situado por la localidad de la etiqueta: anillo hueco, para no confundirlo con un GPS
+  etiqueta: {
+    load: async () => Object.entries((await getEjemplaresEtiqueta())?.species || {}).flatMap(([sp, l]) => l.filter((e) => e.pt).map((e) => [Number(sp), e.pt[0], e.pt[1], "E", 1])),
+    color: "#fff", borde: EVIDENCE_BY_KEY.het?.color,
+  },
 };
 S.ptsRaw = {};
 S.ptsCount = {};
@@ -458,9 +463,10 @@ async function ensurePointsLayer(id) {
       id: `${id}-pts`, type: "circle", source: `src-${id}`,
       paint: {
         "circle-color": POINT_LAYERS[id].color,
-        "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, ["min", 4, ["+", 1.2, ["*", 0.25, ["get", "n"]]]], 9, ["min", 9, ["+", 3, ["*", 0.4, ["get", "n"]]]]],
+        "circle-radius": POINT_LAYERS[id].borde ? ["interpolate", ["linear"], ["zoom"], 4, 4, 9, 7] : ["interpolate", ["linear"], ["zoom"], 4, ["min", 4, ["+", 1.2, ["*", 0.25, ["get", "n"]]]], 9, ["min", 9, ["+", 3, ["*", 0.4, ["get", "n"]]]]],
         "circle-opacity": 0.75 * (S.opacity[id] ?? 1),
-        "circle-stroke-color": "#fff", "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 5, 0, 8, 0.6],
+        "circle-stroke-color": POINT_LAYERS[id].borde || "#fff",
+        "circle-stroke-width": POINT_LAYERS[id].borde ? 2.2 : ["interpolate", ["linear"], ["zoom"], 5, 0, 8, 0.6],
       },
     });
   } else {
@@ -1529,6 +1535,8 @@ function renderLegend() {
       body = `<ul class="lg-items"><li><span class="dot" style="background:#6c9a1f"></span>GBIF</li><li><span class="dot" style="background:#138a72"></span>PteridoPortal</li></ul><p class="lg-note">${fmt(S.ptsCount.gps || 0)} coordenadas únicas visibles</p>`;
     } else if (id === "cultivadas") {
       body = `<ul class="lg-items"><li><span class="dot" style="background:${EVIDENCE_BY_KEY.hgc?.color}"></span>Ejemplar cultivado (GBIF)</li><li><span class="dot" style="background:${EVIDENCE_BY_KEY.hpc?.color}"></span>Ejemplar cultivado (PteridoPortal)</li></ul><p class="lg-note">${fmt(S.ptsCount.cultivadas || 0)} coordenadas únicas visibles. Planta cultivada: no cuenta como presencia silvestre.</p>`;
+    } else if (id === "etiqueta") {
+      body = `<ul class="lg-items"><li><span class="dot" style="background:#fff;border:2px solid ${EVIDENCE_BY_KEY.het?.color}"></span>Punto aproximado</li></ul><p class="lg-note">${fmt(S.ptsCount.etiqueta || 0)} ejemplares sin coordenadas, situados por la localidad de su etiqueta (margen de hasta 10 km). No son registros GPS.</p>`;
     } else if (id === "ecosistemas") {
       const vis = S.ecoNames.filter((n) => !S.ecoOff.has(n));
       body = S.ecoColor === "formacion"

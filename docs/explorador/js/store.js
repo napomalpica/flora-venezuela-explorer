@@ -290,6 +290,15 @@ export async function getCultivadas() {
   }
   return C;
 }
+// Ejemplares sin coordenadas con el estado de su etiqueta (ejemplares_etiqueta.json); «pt» = punto aproximado
+export async function getEjemplaresEtiqueta() {
+  const C = await loadJSON("ejemplaresEtiqueta").catch(() => null);
+  if (C?.meta?.flora_hash && DB.meta?.flora_hash && C.meta.flora_hash !== DB.meta.flora_hash) {
+    console.warn("ejemplares_etiqueta.json no corresponde a flora.json (flora_hash distinto): no se usa.");
+    return null;
+  }
+  return C;
+}
 /**
  * Datos de la ficha de una especie (scripts/fichas_bloques.py → data/ficha/): solo su bloque, no los archivos
  * completos. Devuelve cada fuente con la forma de su archivo ({ meta…, species: { id: entrada } }; en wcvp, taxa),

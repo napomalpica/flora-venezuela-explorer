@@ -637,3 +637,15 @@ Las columnas `estados_etiqueta`, `pista_ipni` y `estados_pista_ipni` las sacó u
 - `INFORME.md`, de una página: totales por fase y vía, dudas para el autor y las 10 filas más débiles.
 
 **Antes de entregar,** vuelve a abrir la fuente de 20 filas al azar y anota si coincide. Claude Code comprueba después una muestra contra la obra y decide qué se integra.
+
+**Fase 1, revisada e integrada por Claude Code el 2026-12-27.** 49 de las 86 especies tienen ya estado. Los estados de las publicaciones coinciden todos con la obra. Corregido al integrar, para que no se repita en las fases siguientes:
+
+- **Títulos que no son los de la obra (3 de 12).** Luer 1998 es el volumen XVI, no el XVII; el trabajo de *Psilochilus* (PeerJ 4: e2600) es de Kolanowska, Naczk y Jaskuła y se titula «Herbarium-based studies on taxonomy, biogeography and ecology of Psilochilus»; el título de *Kefersteinia carolorum* llevaba palabras de más. Copia el título, los autores y las páginas de Crossref o de la portada, nunca de memoria, y sin «…».
+- **Texto cortado del OCR.** Cuando el OCR no deja leer un número o una altitud, abre la imagen de la página: *Pleurothallis tenebrosa* (p. 26, 1500 m) y *Aulonemia notata* (Steyermark 57165, 2130-2285 m) se leían bien.
+- **Identificación tentativa.** Si la obra duda de la identificación, el ejemplar no va en `ejemplares.csv` como firme (*Amalophyllon roezlii*).
+- **Municipio.** Escríbelo solo si el círculo de incertidumbre del punto cabe entero en él; fallaba en 13 filas.
+- **Incertidumbre.** Tiene que abarcar las colectas que llevan ese topónimo (La Carbonera: 8 km, no 4).
+- **Etiqueta contra base de datos.** Si la localidad contradice el estado de GBIF, abre la imagen antes de mandarla a dudas: la de *Cypholoron convexum* dice Táchira. Mira también los duplicados de otros herbarios: dan la fecha o la altitud que falta.
+- `fuera_de_venezuela` es el **país donde la obra sitúa el tipo** cuando está fuera; no se rellena con «si» porque la obra cite además otro país.
+
+Siguen como dudas, sin integrar: *Gonolobus scaber*, *Anthurium chamberlainii*, *Lepanthes lymphosa*, *Masdevallia* × *wubbenii*, *Oncidium heinzelii* y *Ouratea chepelii*. Puedes empezar la fase 2.

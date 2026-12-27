@@ -144,7 +144,7 @@ def load_json(p: Path):
 
 # celdas.json no guarda ids de especie, pero su «gps_celda» va en paralelo, posición a posición, a
 # ocurrencias_gps.json: lleva el mismo sello para delatar que uno se regeneró sin el otro (auditoría C1).
-CON_IDS_DE_ESPECIE = {"evidencia.json", "conservacion.json", "protologos.json", "wcvp.json", "catalogo_nombres.json", "nombres_comunes.json", "areas_gps.json", "celdas.json"}
+CON_IDS_DE_ESPECIE = {"evidencia.json", "conservacion.json", "protologos.json", "ejemplares_etiqueta.json", "wcvp.json", "catalogo_nombres.json", "nombres_comunes.json", "areas_gps.json", "celdas.json"}
 
 
 def dump_json(obj, p: Path) -> None:
@@ -566,7 +566,7 @@ def build_evidence(states_full, flora, fichas, points):
     pid_to_id = {s[19]: s[0] for s in species}
     valid_states = set(states_full)
 
-    ev = defaultdict(lambda: {"cat": set(), "catQ": set(), "hg": set(), "hgc": set(), "hp": set(), "hpc": set(),
+    ev = defaultdict(lambda: {"cat": set(), "catQ": set(), "hg": set(), "hgc": set(), "hp": set(), "hpc": set(), "het": set(),
                               "lrf": set(), "arb": set(), "pro": set(), "proQ": set(), "proC": set(),
                               "gg": {}, "gp": {}, "reg": [], "regc": set(), "regcO": [], "res": set()})
 
@@ -615,8 +615,19 @@ def build_evidence(states_full, flora, fichas, points):
     for sp, sts in pro_cult.items():
         ev[sp]["proC"] |= sts
 
-    # 2b. GPS -> estado (punto en polígono)
     idx = PolyIndex(list(states_full.values()), list(states_full.keys()), TOLERANCIA_FRONTERA_GRADOS)
+
+    # 2a-quater. Ejemplares sin coordenadas, con el estado de su etiqueta (scripts/ejemplares_etiqueta.py)
+    import ejemplares_etiqueta
+    et_estados, et_datos = ejemplares_etiqueta.cargar(flora, lambda lon, lat: set(idx.hits(lon, lat)))
+    malas = {s for sts in et_estados.values() for s in sts} - valid_states
+    if malas:
+        sys.exit(f"ejemplares_etiqueta.csv: sigla de estado desconocida {sorted(malas)}")
+    for sp, sts in et_estados.items():
+        ev[sp]["het"] |= sts
+    dump_json(et_datos, OUT / "ejemplares_etiqueta.json")
+
+    # 2b. GPS -> estado (punto en polígono)
     by_state, placed = points_by_polygon(points, idx)
     for st, d in by_state.items():
         for src, key in (("G", "gg"), ("P", "gp")):
@@ -645,7 +656,7 @@ def build_evidence(states_full, flora, fichas, points):
     res_pairs = 0
     for s in species:
         e = ev[s[0]]
-        explained = e["cat"] | e["hg"] | e["hp"] | e["lrf"] | e["arb"] | e["pro"] | set(e["gg"]) | set(e["gp"])
+        explained = e["cat"] | e["hg"] | e["hp"] | e["lrf"] | e["arb"] | e["pro"] | e["het"] | set(e["gg"]) | set(e["gp"])
         # (las evidencias cultivadas, hgc, hpc y proC, no entran en el campo 15: no pueden explicar un residuo)
         for _, sts, *_ in e["reg"]:
             explained |= set(sts)
@@ -662,7 +673,7 @@ def build_evidence(states_full, flora, fichas, points):
         o = {}
         e["catQ"] -= e["cat"]  # si otra fila del Catálogo lo da como firme, prevalece la firme
         e["proQ"] -= e["pro"]  # idem con los protólogos
-        for k in ("cat", "catQ", "hg", "hgc", "hp", "hpc", "lrf", "arb", "pro", "proQ", "proC", "regc", "res"):
+        for k in ("cat", "catQ", "hg", "hgc", "hp", "hpc", "het", "lrf", "arb", "pro", "proQ", "proC", "regc", "res"):
             if e[k]:
                 o[k] = sorted(e[k])
         for k in ("gg", "gp"):
@@ -697,6 +708,8 @@ def build_evidence(states_full, flora, fichas, points):
                    "contradice, decide la regla de calidad de calidad_gbif.py)"),
             "hpc": ("data-curacion/auditoria_taxonomia.csv, columna estados_cultivados de PteridoPortal (ejemplares "
                     "cultivados; calidad_gbif.es_cultivado). No es presencia silvestre ni da altitud"),
+            "het": ("data-curacion/ejemplares_etiqueta.csv (ejemplares sin coordenadas, con el estado de su etiqueta, "
+                    "revisados uno a uno; detalle en ejemplares_etiqueta.json)"),
             "gg": "docs/data/ocurrencias_gps.json (src G) × estados.geojson",
             "gp": "docs/data/ocurrencias_gps.json (src P) × estados.geojson",
             "reg": "docs/data/fichas_detalle.json → regionales",

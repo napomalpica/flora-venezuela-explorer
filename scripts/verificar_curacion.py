@@ -43,6 +43,8 @@ definición de cada regla (altitud_obras.cargar, build_explorador_data.load_prot
   C9  Claves de evidencia que no son presencia por estado: la lista de Python
       (auditar_respaldo_especies.CLAVES_NO_PRESENCIA_ESTADO) = las de config.js marcadas como dudosas,
       de auditoría o cultivadas (auditoría B4): la web y el respaldo cuentan lo mismo.
+  C17 ejemplares_etiqueta.csv (scripts/ejemplares_etiqueta.py): validación de su lectura y coherencia con lo
+      publicado (ejemplares_etiqueta.json y la clave «het» de evidencia.json).
   C16 Bloques de las fichas (scripts/fichas_bloques.py): copia exacta de sus archivos de origen.
 
 Uso: python scripts/verificar_curacion.py      (sale con código 1 si alguna comprobación falla)
@@ -539,6 +541,30 @@ def c16_fichas() -> None:
           else f"{len(mal)} archivos no coinciden ({', '.join(mal[:4])}): ejecuta python scripts/fichas_bloques.py")
 
 
+def c17_ejemplares_etiqueta() -> None:
+    print("\n== C17 ejemplares sin coordenadas (scripts/ejemplares_etiqueta.py)")
+    from shapely.geometry import Point, shape
+    import ejemplares_etiqueta as ee
+    from territorio import TOLERANCIA_FRONTERA_KM
+    flora = json.loads((ROOT / "docs" / "data" / "flora.json").read_text(encoding="utf-8"))
+    capa = {f["properties"]["id"]: shape(f["geometry"])
+            for f in json.loads((EXP / "estados.geojson").read_text(encoding="utf-8"))["features"]}
+    en_estado = lambda lon, lat: {k for k, g in capa.items() if g.distance(Point(lon, lat)) * 111 <= TOLERANCIA_FRONTERA_KM}  # noqa: E731
+    try:
+        estados, datos = ee.cargar(flora, en_estado)
+    except SystemExit as e:
+        check(False, str(e))
+        return
+    publicado = json.loads((EXP / "ejemplares_etiqueta.json").read_text(encoding="utf-8"))
+    publicado["meta"].pop("flora_hash", None)
+    m = datos["meta"]
+    check(publicado == datos, f"ejemplares_etiqueta.json = lo que genera el CSV ({m['ejemplares']} ejemplares, {m['especies']} "
+                              f"especies, {m['con_punto']} con punto); si falla: build_explorador_data.py --pasos evidencia")
+    ev = json.loads((EXP / "evidencia.json").read_text(encoding="utf-8"))["species"]
+    check({int(k): set(e["het"]) for k, e in ev.items() if e.get("het")} == dict(estados) and set().union(*estados.values()) <= set(capa),
+          f"evidencia.json «het» = CSV ({sum(map(len, estados.values()))} pares especie-estado)")
+
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")   # la consola de Windows (cp1252) no tiene «−»
     c1_estructura()
@@ -557,6 +583,7 @@ def main() -> int:
     c14_nombres_cuencas()
     c15_especies_gbif()
     c16_fichas()
+    c17_ejemplares_etiqueta()
     print()
     if fallos:
         print(f"{len(fallos)} comprobaciones fallidas.")

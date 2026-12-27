@@ -33,13 +33,15 @@ export async function render(root, { args }) {
   const [ficha, obras, eco, desc, respaldoDB, invDB] = await Promise.all([
     getFicha(sp), getObras(), getEcoFlora().catch(() => null), getDescriptions(sp.id), getRespaldo(), getInvasoras(),
   ]);
-  const { evidencia: ev, wcvp, fichas, pdfCitas: pdfc, conservacion: consDB, catalogoNombres: catNom, protologos: protoDB,
+  const { evidencia: ev, wcvp, fichas, pdfCitas: pdfc, conservacion: consDB, catalogoNombres: catNom, protologos: protoDB, ejemplaresEtiqueta: etqDB,
     correccionesGbif: corrDB, nombresComunes: vernDB, municipios: munDB } = ficha;
   if (tok !== renderTok) return;
   const IV = invDB?.species[String(sp.id)] || null;   // citada como invasora (invasoras.json)
   const C = consDB?.species[String(sp.id)] || {};
   // Protólogo o literatura taxonómica: una entrada por lectura de la obra (protologos.json)
   const P = protoDB?.species[String(sp.id)] || [];
+  // Ejemplares sin coordenadas, con el estado de su etiqueta (ejemplares_etiqueta.json)
+  const ET = etqDB?.species[String(sp.id)] || [];
   // Respaldo de la presencia en Venezuela (respaldo.json → sp.resp; config.js → RESPALDO_NIVELES)
   const R = respaldoDB?.species[String(sp.id)] || null;
   const RN = sp.resp != null ? RESPALDO_NIVELES[sp.resp] || null : null;
@@ -170,8 +172,9 @@ export async function render(root, { args }) {
         ${AUDIT_KEYS.filter((k) => evKeys.includes(k)).map((k) => `<p class="note">«${esc(evidenceDef(k).short)}»: ${esc(evidenceDef(k).desc)}</p>`).join("")}
         ${municipiosBlock(munDB, sp, obras, P)}
         ${correccionesBlock(corrDB?.species[String(sp.id)] || [], corrDB?.meta)}
+        ${etiquetaBlock(ET, etqDB?.meta)}
         ${protologoBlock(P)}
-        ${altitudeBySource(F, E, obras, P)}
+        ${altitudeBySource(F, E, obras, P, ET)}
       </section>
 
       <section id="sec-global" class="t-sec">
@@ -278,7 +281,7 @@ export async function render(root, { args }) {
     document.getElementById(`sec-${a.dataset.sec}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
   }));
   referenciasFicha(root, invDB, IV);
-  drawMap(ficha, matrix);
+  drawMap(ficha, matrix, sp.id);
   loadGallery(sp);
 }
 
@@ -594,6 +597,22 @@ function municipiosBlock(D, sp, obras, P) {
     <p class="muted small">Solo los ejemplares y las obras que permiten saber el municipio; la especie puede vivir también en otros. El Nuevo Catálogo ${esc(refParen("catalogo"))} da el estado, no el municipio. Límites: ${esc(refIn("igvsbMunicipios"))}.</p>`;
 }
 
+// Ejemplares sin coordenadas (evidencia «het»): etiqueta, herbario y cómo se ha leído cada uno
+const LEIDO_ETIQUETA = { imagen: "etiqueta leída en la imagen", ficha: "según la ficha del herbario", gbif: "según el registro en GBIF" };
+function etiquetaBlock(ET, meta) {
+  if (!ET.length) return "";
+  const punto = ([, , m, origen]) => (origen === "etiqueta" ? "En el mapa: coordenadas impresas en la etiqueta." : `En el mapa: punto aproximado, situado por la localidad (margen de ${fmt(m / 1000)} km).`);
+  return `<h3>Ejemplares de herbario sin coordenadas</h3>
+    <ol class="biblio">${ET.map((e) => `<li>
+      <p><strong>${esc(STATES[e.est] || e.est)}</strong>${e.mun ? ` · municipio ${esc(e.mun)}` : ""}${e.alt ? ` · ${altText(e.alt[0], e.alt[1])}` : ""}</p>
+      <p class="small">«${esc(e.etq)}»</p>
+      <p class="small">${esc(e.col)}${e.fecha ? `, ${esc(e.fecha)}` : ""} · herbario ${esc(e.herb)}${e.tipo ? ` (${esc(e.tipo)})` : ""}${e.nombre ? `, como <i>${esc(e.nombre)}</i>` : ""} · ${LEIDO_ETIQUETA[e.leido]}. <a href="https://www.gbif.org/occurrence/${e.gbif}" target="_blank" rel="noopener">GBIF ↗</a>${safeUrl(e.url) ? ` · <a href="${esc(safeUrl(e.url))}" target="_blank" rel="noopener">${e.leido === "imagen" ? "Imagen" : "Herbario"} ↗</a>` : ""}</p>
+      ${e.pt ? `<p class="muted small">${punto(e.pt)}</p>` : ""}
+      ${e.nota ? `<p class="note">${esc(e.nota)}</p>` : ""}
+    </li>`).join("")}</ol>
+    <p class="muted small">${esc(evidenceDef("het").desc)} Registros de GBIF: <a href="${esc(safeUrl(meta.descarga.doi))}" target="_blank" rel="noopener">${esc(meta.descarga.doi)}</a>.</p>`;
+}
+
 function protologoBlock(P) {
   if (!P.length) return "";
   const d = evidenceDef("pro");
@@ -608,7 +627,7 @@ function protologoBlock(P) {
     <p class="muted small">${esc(d.desc)}</p>`;
 }
 
-function altitudeBySource(F, E, obras, P = []) {
+function altitudeBySource(F, E, obras, P = [], ET = []) {
   const rows = [];
   const fs = F.fuentes || {};
   // Altitud del Nuevo Catálogo (evidencia.json -> catAlt): es la que usa el analizador de áreas
@@ -628,6 +647,7 @@ function altitudeBySource(F, E, obras, P = []) {
   }
   if (fs.pterido && (fs.pterido.alt_min != null || fs.pterido.alt_max != null)) rows.push([`Ejemplares de PteridoPortal, altitud de la etiqueta (${refIn("pterido")})`, fs.pterido.alt_min, fs.pterido.alt_max]);
   for (const r of F.regionales || []) if (r.alt_min != null || r.alt_max != null) rows.push([`Obra regional: ${obraCite(obras, r.id)}`, r.alt_min, r.alt_max]);
+  for (const e of ET) if (e.alt) rows.push([`Ejemplar sin coordenadas: ${e.col} (${e.herb})`, e.alt[0], e.alt[1]]);
   for (const r of P) if (r.alt) rows.push([`Protólogo o revisión: ${r.corta}${r.p ? `, p. ${r.p}` : ""}`, r.alt[0], r.alt[1]]);
   if (!rows.length) return "";
   return `<h3>Altitud por fuente</h3><table class="alt-table"><tbody>${rows.map(([l, a, b]) => `<tr><th>${esc(l)}</th><td>${altText(a, b)}</td></tr>`).join("")}</tbody></table>`;
@@ -726,7 +746,7 @@ function ecologyBlock(sp, F, eco, obras) {
   return parts.length ? parts.join("") + `<p class="cite">Mapa de formaciones vegetales y unidades de paisaje: ${esc(refCite("ecosistemas"))}.</p>` : `<p class="muted">Sin asignación a formaciones vegetales ni unidades de paisaje.</p>`;
 }
 
-async function drawMap(ficha, matrix) {
+async function drawMap(ficha, matrix, spId) {
   const [estados] = await Promise.all([loadJSON("estados"), loadVendor("maplibre").catch(() => null)]);
   const el = document.getElementById("taxon-map");
   if (!el || !window.maplibregl || miniMap) return;
@@ -770,15 +790,20 @@ async function drawMap(ficha, matrix) {
       // Ejemplares cultivados de GBIF («Cultivada (herbario)»): se ven, con su color, pero no son presencia
       const cult = ficha.cultivadas;
       for (const [, lat, lon, n, f] of cult) feats.push({ type: "Feature", properties: { src: "C" + (f || "G"), n }, geometry: { type: "Point", coordinates: [lon, lat] } });
+      // Ejemplares sin coordenadas situados por la localidad de su etiqueta: anillo hueco, no son GPS
+      const etq = (ficha.ejemplaresEtiqueta?.species?.[String(spId)] || []).filter((e) => e.pt);
+      for (const e of etq) feats.push({ type: "Feature", properties: { src: "E", n: 1 }, geometry: { type: "Point", coordinates: [e.pt[1], e.pt[0]] } });
       if (!miniMap) return;
+      const colEtq = EVIDENCE_BY_KEY.het.color;
       const colCult = EVIDENCE_BY_KEY.hgc?.color || "#b08d57";
       miniMap.addSource("pts", { type: "geojson", data: { type: "FeatureCollection", features: feats } });
       const colCultP = EVIDENCE_BY_KEY.hpc?.color || "#c9a36b";
-      miniMap.addLayer({ id: "pts", type: "circle", source: "pts", paint: { "circle-radius": 3.5, "circle-color": ["match", ["get", "src"], "P", "#138a72", "CG", colCult, "CP", colCultP, "#e8590c"], "circle-stroke-color": "#fff", "circle-stroke-width": 1 } });
+      miniMap.addLayer({ id: "pts", type: "circle", source: "pts", paint: { "circle-radius": 3.5, "circle-color": ["match", ["get", "src"], "P", "#138a72", "CG", colCult, "CP", colCultP, "E", "#fff", "#e8590c"], "circle-stroke-color": ["match", ["get", "src"], "E", colEtq, "#fff"], "circle-stroke-width": ["match", ["get", "src"], "E", 2.2, 1] } });
       const lg = document.getElementById("gps-legend");
-      const nGps = feats.length - cult.length;
+      const nGps = feats.length - cult.length - etq.length;
       if (lg) lg.innerHTML = (nGps ? `<span class="dot" style="background:#e8590c"></span> GBIF · <span class="dot" style="background:#138a72"></span> PteridoPortal — ${fmt(nGps)} coordenadas únicas` : "Sin coordenadas georreferenciadas.")
-        + (cult.length ? `<br><span class="dot" style="background:${colCult}"></span> ${fmt(cult.length)} coordenada${cult.length === 1 ? "" : "s"} de ejemplares cultivados (no cuentan como presencia)` : "");
+        + (cult.length ? `<br><span class="dot" style="background:${colCult}"></span> ${fmt(cult.length)} coordenada${cult.length === 1 ? "" : "s"} de ejemplares cultivados (no cuentan como presencia)` : "")
+        + (etq.length ? `<br><span class="dot" style="background:#fff;border:2px solid ${colEtq}"></span> ${fmt(etq.length)} ejemplar${etq.length === 1 ? "" : "es"} sin coordenadas, situado${etq.length === 1 ? "" : "s"} por la localidad de su etiqueta (punto aproximado)` : "");
     } catch (err) { console.warn(err); }
   });
 }

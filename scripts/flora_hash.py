@@ -31,6 +31,7 @@ DERIVADOS = [
     "docs/explorador/data/evidencia.json",
     "docs/explorador/data/conservacion.json",
     "docs/explorador/data/protologos.json",
+    "docs/explorador/data/ejemplares_etiqueta.json",
     "docs/explorador/data/respaldo.json",
     "docs/explorador/data/invasoras.json",
     "docs/explorador/data/correcciones_gbif.json",

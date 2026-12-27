@@ -27,6 +27,7 @@ Los archivos son de tres tipos:
 | `altitud_obras.csv` | Rango de altitud (área de estudio) de obras regionales que no lo dan, con su fuente; `sin_altitud` anula un rango sin fuente; con `articulo`, `cita` y `pagina` son obligatorias y el informe del analizador las muestra. Nunca se copia a las especies. | `altitud_obras.py` |
 | `citas_obras.csv` | Cita completa verificada de cada obra regional. | `build_explorador_data.py` |
 | `obras_complemento.csv` | Cita, enlace y PDF de cada obra regional. | `build_explorador_data.py`, `indexar_pdfs_regionales.py` |
+| `ejemplares_etiqueta.csv` | Ejemplares de herbario sin coordenadas, con el estado que da su etiqueta y, si se puede situar la localidad, un punto aproximado. Un ejemplar por fila, revisado uno a uno. | `ejemplares_etiqueta.py`, `build_explorador_data.py` |
 | `tdwg_es.csv` | Nombres en español de las áreas geográficas de WCVP (TDWG). | `traducir_wcvp.py`, `build_explorador_data.py` |
 
 ## 🔁 Generados, con decisión del autor

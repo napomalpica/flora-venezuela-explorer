@@ -338,6 +338,8 @@ export const PATHS = {
   conservacion: "data/conservacion.json",
   // Localidad del tipo y material citado en la publicación original (build_explorador_data.py → protologos.json)
   protologos: "data/protologos.json",
+  // Ejemplares sin coordenadas, con el estado de su etiqueta (scripts/ejemplares_etiqueta.py): evidencia «het»
+  ejemplaresEtiqueta: "data/ejemplares_etiqueta.json",
   // Nivel de respaldo florístico para especies sin POWO ni bibliografía venezolana (auditar_respaldo_especies.py)
   respaldo: "data/respaldo.json",
   // Plantas citadas como invasoras, con cita y página (scripts/invasoras.py)
@@ -403,6 +405,13 @@ export const EVIDENCE = [
     base: true, key: "hp", short: "Herbario · PteridoPortal", label: `Espécimen de herbario · PteridoPortal ${refParen("pterido")} · estado declarado`,
     color: "#a8661c", method: "Estado escrito en la etiqueta del espécimen",
     desc: "El estado aparece declarado en especímenes de herbario de PteridoPortal. Si el ejemplar tiene coordenada y esta cae en otro estado, se decide con las mismas pistas que en GBIF (calidad_gbif.py): se usa el estado de la etiqueta, el de la coordenada o ninguno si no hay pistas suficientes. Los ejemplares cultivados van aparte.",
+    scopes: ["estado", "custom"], stateList: true, presence: "area",
+  },
+  {
+    // Decisión del autor (2026-12-26): cuenta como presencia en el estado, aparte de las demás fuentes de herbario
+    marcada: true, key: "het", short: "Herbario · etiqueta", label: "Espécimen de herbario sin coordenadas · estado de la etiqueta",
+    color: "#7a5c2e", method: "Estado escrito en la etiqueta, revisado ejemplar por ejemplar",
+    desc: "Ejemplares sin coordenadas cuya etiqueta (o la ficha del herbario) dice en qué estado se colectaron. Se buscaron y revisaron uno a uno para las especies que no tenían ninguna ubicación. Si la localidad se puede situar con 10 km o menos de margen, el mapa muestra un punto aproximado, que nunca se mezcla con los GPS.",
     scopes: ["estado", "custom"], stateList: true, presence: "area",
   },
   {
@@ -592,7 +601,7 @@ export const EVIDENCE_GROUPS = [
   { id: "herbario", nombre: "Herbarios", color: "#d9a21b", desc: "Plantas colectadas y guardadas en herbarios (GBIF y PteridoPortal).",
     nombres: {
       gg: "Con coordenadas dentro del polígono · GBIF", gp: "Con coordenadas dentro del polígono · PteridoPortal",
-      hg: "Colectadas en el estado · GBIF", hp: "Colectadas en el estado · PteridoPortal", mune: "La etiqueta nombra el municipio" } },
+      hg: "Colectadas en el estado · GBIF", hp: "Colectadas en el estado · PteridoPortal", het: "Sin coordenadas, con el estado en la etiqueta", mune: "La etiqueta nombra el municipio" } },
   { id: "estudios", nombre: "Bibliografía", color: "#c8553d", desc: "Floras, inventarios, revisiones de especialistas y listas rojas que citan cada planta.",
     nombres: {
       reg: "Floras e inventarios regionales", rega: "Estudios hechos en esta zona", regt: "Floras que citan la planta en el estado",
@@ -748,6 +757,13 @@ export const LAYERS = [
     source: "cultivadas",
     citation: `${refCite("gbif")}; ${refCite("pterido")}. Ejemplares de plantas cultivadas (jardín botánico, vivero, arboreto, ejemplar vivo; scripts/calidad_gbif.py). Coordenadas redondeadas a 3 decimales (ocurrencias_cultivadas.json).`,
     info: "Dónde se ha recolectado cada especie como planta cultivada. No es presencia silvestre: estos puntos no cuentan en los análisis de área ni dan altitud. Respeta los filtros taxonómicos.",
+  },
+  {
+    id: "etiqueta", group: "biodiversidad", type: "points", defaultOn: false,
+    label: "Ejemplares situados por su localidad",
+    source: "ejemplaresEtiqueta",
+    citation: `${refCite("gbif")} y fichas de los herbarios.`,
+    info: "Ejemplares sin coordenadas que se han situado por la localidad de su etiqueta. El punto es aproximado (margen de hasta 10 km) y no cuenta como registro GPS. Respeta los filtros taxonómicos.",
   },
   {
     id: "ecosistemas", group: "ecosistemas", areaType: "ecosistemas", selectable: true, defaultOn: false,
