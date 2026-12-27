@@ -43,6 +43,22 @@ export const REFS = {
     corta: "Govaerts (2026)",
     completa: "Govaerts, R. (ed.). 2026. WCVP: World Checklist of Vascular Plants. Royal Botanic Gardens, Kew. https://doi.org/10.34885/egs6-cp24",
   },
+  // Grupos de plantas (scripts/grupos_plantas.py): APG IV para las plantas con flores, PPG I para helechos y licófitos
+  apg4: {
+    nombre: "Angiosperm Phylogeny Group IV", sigla: "APG IV",
+    corta: "APG IV (2016)",
+    completa: "APG IV (The Angiosperm Phylogeny Group). 2016. An update of the Angiosperm Phylogeny Group classification for the orders and families of flowering plants: APG IV. Bot. J. Linn. Soc. 181(1): 1-20. https://doi.org/10.1111/boj.12385",
+  },
+  apg5: {
+    nombre: "Angiosperm Phylogeny Group V", sigla: "APG V",
+    corta: "APG V (2026)",
+    completa: "APG V (The Angiosperm Phylogeny Group). 2026. Large-scale nuclear and plastid phylogenomic analyses inform an updated Angiosperm Phylogeny Group classification: APG V. J. Syst. Evol. 64(5): 845-874. https://doi.org/10.1111/jse.70096",
+  },
+  ppg1: {
+    nombre: "Pteridophyte Phylogeny Group I", sigla: "PPG I",
+    corta: "PPG I (2016)",
+    completa: "PPG I (Pteridophyte Phylogeny Group). 2016. A community-derived classification for extant lycophytes and ferns. J. Syst. Evol. 54(6): 563-603. https://doi.org/10.1111/jse.12229",
+  },
   powo: {
     nombre: "Plants of the World Online", sigla: "POWO",
     corta: "POWO (2026)",
@@ -264,6 +280,53 @@ export const refNamed = refName;   // compatibilidad
 // Cita del propio explorador: los mismos datos que CITATION.cff (autor, año de publicación,
 // título y repositorio), en el estilo botánico del proyecto. La ficha de especie y «Fuentes y
 // método» la toman de aquí; con la fecha de consulta, porque los datos se actualizan.
+// --- Licencias ----------------------------------------------------------------
+// Única declaración de las licencias que muestra la web: pie de todas las páginas (pieLicencias),
+// «Fuentes y método» (sección «Licencias») y páginas para buscadores. Cada una se comprobó en la propia
+// fuente el 2026-12-27 (columna `visto`): API de GBIF, eml.xml o README de la descarga, o LICENSE del código.
+// `lic: null` = la fuente no declara una licencia de reutilización en la copia usada: se dice, no se supone.
+const CC = {
+  by4: ["CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/deed.es"],
+  by3: ["CC BY 3.0", "https://creativecommons.org/licenses/by/3.0/deed.es"],
+  bync4: ["CC BY-NC 4.0", "https://creativecommons.org/licenses/by-nc/4.0/deed.es"],
+  cc0: ["CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/deed.es"],
+  mit: ["MIT", "https://opensource.org/license/mit"],
+};
+export const LICENCIAS = [
+  { grupo: "Trabajo propio del explorador", filas: [
+    { que: "Código de la web y de los programas", lic: CC.mit, uso: "Uso libre, conservando el aviso de autoría.", visto: "LICENSE del repositorio" },
+    { que: "Tablas de curación y textos del autor", lic: CC.by4, uso: "Uso libre, citando el explorador. No cubre los datos de terceros que contengan.", visto: "data-curacion/LICENSE" },
+  ] },
+  { grupo: "Bases de datos", filas: [
+    { que: "Ejemplares de herbario de GBIF, con sus coordenadas", ref: "gbif", lic: CC.bync4, uso: "Prohibido el uso comercial. Hay que citar la descarga con su DOI. Los archivos de esta web que contienen esas coordenadas tienen la misma condición.", visto: "API de GBIF, descarga 10.15468/dl.ap459n" },
+    { que: "Ejemplares de PteridoPortal", ref: "pterido", lic: CC.cc0, uso: "Sin restricciones; se cita la fuente.", visto: "eml.xml de la descarga" },
+    { que: "Nombres y distribución mundial de la WCVP", ref: "wcvpDatos", lic: CC.by3, uso: "Uso libre, citando la fuente.", visto: "README_WCVP.xlsx de la descarga (versión 16)" },
+    { que: "Lista Roja de la UICN: categorías y nombres comunes", ref: "iucn", lic: CC.by4, uso: "Es la licencia de la copia publicada en GBIF. Para usar la Lista Roja misma rigen las condiciones de la UICN. Esta web no usa sus logotipos ni marcas, y la UICN no la patrocina ni la avala.", visto: "eml.xml y API de GBIF, 10.15468/0qnb58" },
+    { que: "Lista roja de los árboles endémicos de Venezuela", ref: "arbolesEndemicos", lic: CC.by4, uso: "Uso libre, citando la fuente.", visto: "API de GBIF, 10.15468/vfkuxf" },
+    { que: "Especies exóticas e invasoras de GRIIS", ref: "griis", lic: CC.by4, uso: "Uso libre, citando la fuente.", visto: "eml.xml de la descarga" },
+    { que: "Catálogo de Plantas y Líquenes de Colombia", ref: "paisCO", lic: CC.by4, uso: "Uso libre, citando la fuente.", visto: "eml.xml de la descarga" },
+    { que: "Flora e Funga do Brasil", ref: "paisBR", lic: CC.by4, uso: "Uso libre, citando la fuente.", visto: "eml.xml de la descarga" },
+  ] },
+  { grupo: "Libros y artículos", filas: [
+    { que: "Nuevo Catálogo, Libro Rojo, floras, inventarios y revisiones", lic: null, uso: "Los derechos son de sus autores y editores. Se toman datos (nombre, estado, altitud, categoría) y frases breves, con su cita y su página. Esta web no distribuye las obras.", visto: "sin licencia única" },
+    { que: "Descripciones de especies", lic: null, etiqueta: "La de cada texto", uso: "Solo textos con licencia CC0 o CC BY. La ficha indica la obra y su licencia.", visto: "API de GBIF, por texto" },
+    { que: "Fotografías de las fichas", lic: null, etiqueta: "La de cada foto", uso: "Se cargan de GBIF sin guardar copia. Cada foto lleva su autor y su licencia; algunas prohíben el uso comercial o las obras derivadas.", visto: "API de GBIF, por imagen" },
+  ] },
+  { grupo: "Mapas", filas: [
+    { que: "Estados, áreas protegidas, cuencas y ecosistemas del Geoportal de Provita", ref: "provitaEstados", lic: null, uso: "Los derechos son de sus autores. Se muestran con fines académicos y con su cita. Para reutilizar las capas, solicita permiso a su titular.", visto: "la copia usada no declara licencia" },
+    { que: "Límites municipales y de la Guayana Esequiba", ref: "igvsbMunicipios", lic: null, uso: "Los derechos son del instituto que los publica. Para reutilizar la capa, solicita permiso a su titular.", visto: "la copia usada no declara licencia" },
+    { que: "Modelo de elevación SRTM", ref: "srtm", lic: null, etiqueta: "Dominio público", uso: "Datos del gobierno de los Estados Unidos; se cita al USGS.", visto: "etiqueta de dominio público del catálogo de datos del USGS (doi 10.5066/F7PR7TFT)" },
+    { que: "Mapas de fondo de Esri y OpenStreetMap", lic: null, etiqueta: "La de cada servicio", uso: "Se cargan de sus servidores. La atribución aparece en la esquina del mapa.", visto: "atribución de cada servicio" },
+  ] },
+  { grupo: "Programas incluidos", filas: [
+    { que: "MapLibre GL JS (BSD de 3 cláusulas), Turf, shpjs y JSZip (MIT)", lic: null, etiqueta: "BSD y MIT", uso: "Conservan sus avisos en docs/explorador/vendor/.", visto: "archivos LICENSE" },
+  ] },
+];
+const enlaceLic = ([l, u]) => `<a href="${u}" target="_blank" rel="noopener license">${l}</a>`;
+export const licenciaHTML = (f) => (f.lic ? enlaceLic(f.lic) : f.etiqueta || "No declarada");
+// Pie de letra pequeña, igual en toda la web. `base`: "" en el explorador, "/explorador/" en docs/plantas/
+export const pieLicencias = (base = "") => `<p><b>Licencias.</b> Código: ${enlaceLic(CC.mit)}. Tablas de curación y textos del autor: ${enlaceLic(CC.by4)}. Los datos de terceros pertenecen a sus autores y conservan su licencia: ejemplares de GBIF, ${enlaceLic(CC.bync4)}; PteridoPortal, ${enlaceLic(CC.cc0)}; WCVP, ${enlaceLic(CC.by3)}; Lista Roja de la UICN (copia en GBIF), árboles endémicos y GRIIS, ${enlaceLic(CC.by4)}. Las obras citadas y las capas de mapas sin licencia declarada siguen siendo de sus titulares. <b>Los datos que incluyen coordenadas de GBIF no pueden usarse con fines comerciales.</b> Ni las instituciones ni los autores citados avalan este sitio. <a href="${base}#/fuentes?sec=licencias">Todas las licencias y condiciones</a>.</p>`;
+
 export const PROYECTO = {
   autores: "Malpica, N. H.",
   anio: "2026",

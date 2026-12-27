@@ -13,6 +13,7 @@ import altitud_obras
 ALTITUD_CURADA = altitud_obras.cargar()   # data-curacion/altitud_obras.csv
 import auditar_obras_regionales
 import grafias_obras_regionales
+import grupos_plantas
 import lugares_obras
 REVISION_OBRAS = auditar_obras_regionales.cargar_decisiones()   # data-curacion/revision_obras_regionales.csv
 
@@ -329,7 +330,7 @@ def main():
                     "genus": acc["genus"],
                     "powo_id": acc["powo_id"],
                     "habit": bwd.classify_functional_habit(acc.get("lifeform", ""), acc["family"]),
-                    "clado_id": bwd.inferir_clado_id(acc["family"], 0),
+                    "clado_id": grupos_plantas.grupo_id(acc["family"], 0),
                     "end_powo": 1 if acc_id in backbone.ven_endemic_ids else 0,
                     "bio_status": (
                         0 if acc_id in backbone.ven_endemic_ids

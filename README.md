@@ -253,6 +253,7 @@ When you use a specific datum (a distribution, a threat category, a record), als
 - **Code** (`scripts/`, `actualizar_portal.py`, the website in `docs/`): [MIT](LICENSE).
 - **Author's curation** (`data-curacion/`): [CC BY 4.0](data-curacion/LICENSE).
 - **Third-party data:** the website data files (`docs/data/`, `docs/explorador/data/`) include data derived from WCVP/POWO, GBIF, PteridoPortal, the IUCN Red List, Provita Geoportal layers and published works. Each source keeps its own licence and terms of use and must be cited as indicated on the *Fuentes y método* page.
+- **GBIF specimens:** the download is CC BY-NC 4.0, so any file that includes its coordinates (`docs/data/ocurrencias_gps.json` and others) must not be used commercially. The licence of every source, as checked on 27 December 2026, is listed on the *Fuentes y método* page (`docs/explorador/js/config.js → LICENCIAS`).
 - **IUCN Red List:** the IUCN Red List Unit allowed the project (December 2026) to show the Red List category and common name of each species. No IUCN Red List branding (logos) may be used; the list is cited as text and each species links to its assessment on iucnredlist.org.
 - **Bundled libraries** in `docs/explorador/vendor/` keep their own licences.
 

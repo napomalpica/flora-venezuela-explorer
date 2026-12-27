@@ -7,7 +7,7 @@
 // Las secciones se numeran solas (SECCIONES): las remisiones internas usan num(id).
 // =============================================================================
 import { DB, getEvidence, loadJSON, getPdfCitas, getObras, getProtologos, getRespaldo, getInvasoras, nivelesRespaldo, respSinContar, estatusOpciones, matchOne, taxonHref } from "../store.js";
-import { BIO_ESTATUS, EVIDENCE, LAYERS, STATES, REFS, CONS, RESPALDO_NIVELES, CUESTIONADA_POWO, INVASORAS, GRADOS_INVASION, refFull, refIn, refParen, refName, citaProyecto, ESEQUIBO } from "../config.js";
+import { BIO_ESTATUS, EVIDENCE, LAYERS, STATES, REFS, CONS, RESPALDO_NIVELES, CUESTIONADA_POWO, INVASORAS, GRADOS_INVASION, refFull, refIn, refParen, refName, citaProyecto, ESEQUIBO, LICENCIAS, licenciaHTML, PROYECTO } from "../config.js";
 import { metodoHTML as metodoEsfuerzo } from "./mapa_esfuerzo.js";
 import { evidenceDef } from "../evidence.js";
 import { $, $$, esc, safeUrl, fmt, evBadge, downloadCSV, ICONS, notaSinContar } from "../ui.js";
@@ -35,7 +35,8 @@ const SECCIONES = [
     ["obras", "Obras florísticas regionales utilizadas"],
     ["protologos", "Protólogos y revisiones taxonómicas utilizados"],
     ["referencias", "Referencias de las fuentes principales"],
-    ["codigo", "Código abierto y cómo citar el explorador"]]],
+    ["codigo", "Código abierto y cómo citar el explorador"],
+    ["licencias", "Licencias y condiciones de uso"]]],
 ];
 const ORDEN = SECCIONES.flatMap(([, s]) => s.map(([id]) => id));
 const TITULO = Object.fromEntries(SECCIONES.flatMap(([, s]) => s));
@@ -47,7 +48,7 @@ const detalle = (html, titulo = "Detalle técnico") => `<details class="method">
 // Referencias agrupadas por tema. Una referencia de REFS que no esté en ningún grupo va a «Otras»,
 // así la lista siempre está completa aunque se añadan fuentes nuevas.
 const GRUPOS_REF = [
-  ["Nombres de las plantas", ["wcvp", "wcvpDatos", "powo", "tdwg", "pittier1926"]],
+  ["Nombres de las plantas", ["wcvp", "wcvpDatos", "powo", "apg4", "apg5", "ppg1", "tdwg", "pittier1926"]],
   ["Distribución en Venezuela", ["catalogo", "gbif", "pterido", "pteridoArticulo"]],
   ["Conservación", ["libroRojo", "libroRojo2003", "iucn", "arbolesEndemicos"]],
   ["Endemismo: listas nacionales de los países vecinos", ["paisCO", "paisBR"]],
@@ -145,6 +146,7 @@ export async function render(root, { query = {} } = {}) {
     <section id="nombres">${h2("nombres")}
       ${enPocas(`el explorador no propone ni modifica nombres: los nombres de todas las fuentes se normalizan según la <strong>${esc(refName("wcvp"))}</strong>, la lista mundial de los Jardines Botánicos de Kew que publica ${esc(refName("powo"))}. Cada especie aparece con el nombre que POWO/WCVP acepta hoy.`)}
       <p>Si el Catálogo o una obra regional usan un nombre que POWO/WCVP trata hoy como sinónimo, la especie se cuenta bajo el nombre aceptado y el nombre de la fuente sigue siendo buscable. Tras esta normalización, el explorador reúne <strong>${fmt(DB.species.length)}</strong> especies aceptadas y <strong>${fmt(DB.synonyms.length)}</strong> <a href="#/sinonimos">sinónimos</a>.</p>
+      <p><b>Grupos de plantas.</b> La familia de cada especie es la de POWO/WCVP. Las familias se reúnen en grupos según ${esc(refIn("apg4"))} para las plantas con flores y ${esc(refIn("ppg1"))} para los helechos y los licófitos. Las antiguas «dicotiledóneas» no figuran porque no son un grupo natural: la mayoría son eudicotiledóneas, y las demás son magnólidas (laureles, anonas, pimientas) u otras líneas. «Otras angiospermas» tampoco es un grupo natural: reúne las familias que quedan fuera de los tres grandes grupos, como los nenúfares. La revisión ${esc(refIn("apg5"))} conserva la mayor parte de esa clasificación y todavía no se ha incorporado aquí.</p>
       ${detalle(`<ul class="plain-list">
         <li><b>La WCVP es el criterio de referencia.</b> Si la WCVP (y POWO, que la publica) trata dos nombres como especies distintas, aquí también se consideran distintas, aunque una obra los trate como una sola.</li>
         <li><b>No se fuerza ningún nombre.</b> Un nombre que la WCVP deja «sin ubicar» no se une a ningún otro. Un nombre que no aparece en la WCVP solo se considera igual a otro casi idéntico de la misma familia (como mucho dos letras de diferencia), y la ficha lo avisa. Los nombres mal aplicados (<i>auct., non</i>) no se usan para cruzar.</li>
@@ -228,7 +230,7 @@ export async function render(root, { query = {} } = {}) {
         
         <li><b>Especies sin ubicación.</b> ${fmt(noLoc)} especies están registradas para Venezuela, pero ninguna fuente confirma en qué estado ni en qué punto (a lo sumo tienen un registro dudoso o sin desglose). Se pueden listar con el filtro <a href="#/especies?ubic=no">«Sin ubicación precisa»</a>.</li>
         ${respN[3] ? `<li><b>Registros de herbario sin corroborar.</b> ${fmt(respN[3])} especies solo las documentan ejemplares de herbario que ninguna otra fuente corrobora (sección ${num("respaldo")}). Cuentan en todos los totales, pero hay que corroborar su identificación; la ficha lo avisa y se pueden listar con el filtro <a href="#/especies?resp=3">«${esc(RESPALDO_NIVELES[3].label)}»</a>.</li>` : ""}
-        ${respN[4] ? `<li><b>Nombres cuestionados por la bibliografía.</b> ${fmt(respN[4])} especies figuran en Venezuela por ejemplares de herbario u obras que la bibliografía posterior corrige: el ${esc(refName("catalogo"))} las excluye, o una revisión dice que el nombre está mal aplicado (sección ${num("respaldo")}). Cuentan en los totales, pero la ficha lo avisa con la cita y la página, y se pueden listar con el filtro <a href="#/especies?resp=4">«${esc(RESPALDO_NIVELES[4].label)}»</a>.</li>` : ""}
+        ${respN[4] ? `<li><b>Nombres cuestionados por la bibliografía.</b> ${fmt(respN[4])} especies figuran en Venezuela por ejemplares de herbario u obras que la bibliografía posterior corrige: el ${esc(refName("catalogo"))} las excluye, o una revisión dice que el nombre está mal aplicado (sección ${num("respaldo")}). No cuentan en ningún total; conservan su ficha, que lo avisa con la cita y la página, y se pueden listar con el filtro <a href="#/especies?resp=4">«${esc(RESPALDO_NIVELES[4].label)}»</a>.</li>` : ""}
         <li><b>Mapas a escala nacional.</b> Los mapas de formaciones vegetales y de paisaje sirven para comparar regiones, no para saber qué vegetación hay en una parcela concreta.</li>
         <li><b>Nombres comunes.</b> Los de la UICN pueden incluir nombres usados en otros países. Aparte, con su página, se muestran los de la <i>Flora de los Llanos</i> y los del ${esc(refName("pittier1926"))} (${esc(refIn("pittier1926"))}): el nombre de cada entrada, sus sinónimos vulgares con la región que da la obra y los nombres que remiten a ella. Pittier escribe los nombres científicos de su época; la ficha dice con qué nombre lo trata.</li>
       </ul>
@@ -282,10 +284,18 @@ export async function render(root, { query = {} } = {}) {
     <section id="codigo">${h2("codigo")}
       ${enPocas("el código y las tablas de curación son públicos: cualquiera puede revisar cómo se obtuvo cada cifra, repetir el proceso y proponer correcciones.")}
       <p>El código y los datos curados del explorador están en GitHub: <a href="${REPO}" target="_blank" rel="noopener">${REPO.replace("https://", "")} ↗</a>. Las decisiones de curación (correcciones del Catálogo con su página, equivalencias de nombres, altitudes de obras y formaciones) están en tablas abiertas, cada una con su justificación.</p>
-      <p>Los archivos de datos de esta web incluyen datos procesados de terceros (WCVP, GBIF, PteridoPortal, Lista Roja de la UICN, mapas del Geoportal de Provita, modelo de elevación SRTM del USGS y obras publicadas). Cada fuente conserva su licencia y sus condiciones de uso, y debe citarse como se indica en esta página. El código del proyecto tiene licencia MIT y la curación del autor, CC BY 4.0.</p>
+      <p>Los archivos de datos de esta web incluyen datos procesados de terceros (WCVP, GBIF, PteridoPortal, Lista Roja de la UICN, mapas del Geoportal de Provita, modelo de elevación SRTM del USGS y obras publicadas). Cada fuente conserva su licencia y sus condiciones de uso, y debe citarse como se indica en esta página. Todas las licencias están en la sección ${num("licencias")}.</p>
       <p><b>Cómo citar el explorador.</b></p>
       <p class="cita-bloque">${esc(citaProyecto())}</p>
       <p>Cada ficha de especie trae su propia cita, con su dirección permanente y la fecha de consulta. Si usas un dato concreto, cita también su fuente.</p>
+    </section>
+
+    <section id="licencias">${h2("licencias")}
+      ${enPocas("el trabajo propio se puede usar citando el explorador. Los datos tomados de otras fuentes siguen siendo de sus autores y conservan sus condiciones. Los que incluyen coordenadas de GBIF no pueden usarse con fines comerciales.")}
+      ${LICENCIAS.map((g) => `<h3>${esc(g.grupo)}</h3><div class="table-wrap"><table class="data-table tabla-lic"><thead><tr><th>Contenido</th><th>Licencia</th><th>Condiciones</th></tr></thead><tbody>${g.filas.map((f) => `<tr><td>${esc(f.que)}${f.ref ? ` <span class="muted">(${esc(refIn(f.ref))})</span>` : ""}</td><td>${licenciaHTML(f)}</td><td>${esc(f.uso)}</td></tr>`).join("")}</tbody></table></div>`).join("")}
+      <p><b>«No declarada»</b> significa que la copia usada no trae ninguna licencia de reutilización. No equivale a uso libre: para reutilizar ese material hay que consultar a su titular.</p>
+      <p>Los datos se ofrecen tal como están, sin garantía de que estén completos o libres de errores. Las instituciones y los autores citados no participan en este sitio ni avalan su contenido. Si eres titular de algún material y consideras que no se usa correctamente, escribe a <a href="mailto:${esc(PROYECTO.correo)}">${esc(PROYECTO.correo)}</a>.</p>
+      <p class="small muted">Licencias comprobadas en cada fuente el 27 de diciembre de 2026.</p>
     </section>
   </div>`;
 

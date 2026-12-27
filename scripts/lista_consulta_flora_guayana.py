@@ -36,7 +36,7 @@ VOLUMENES = [
     (8, "POACEAE", "Poaceae-Rubiaceae"),
     (9, "RUTACEAE", "Rutaceae-Zygophyllaceae"),
 ]
-GRUPOS = {2: "Helechos y licófitos", 3: "Gimnospermas"}
+GRUPOS = {2: "Helechos y licófitos", 6: "Helechos y licófitos", 3: "Gimnospermas"}
 MAX_NOMBRES = 4
 # Año de cada volumen: una especie descrita después no puede estar en él
 ANIO = {2: 1995, 3: 1997, 4: 1998, 5: 1999, 6: 2001, 7: 2003, 8: 2004, 9: 2005}

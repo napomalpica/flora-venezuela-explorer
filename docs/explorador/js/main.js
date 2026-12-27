@@ -10,6 +10,7 @@ import * as familias from "./views/familias.js";
 import * as fuentes from "./views/fuentes.js";
 import * as sinonimos from "./views/sinonimos.js";
 import * as muestreo from "./views/muestreo.js";
+import { pieLicencias } from "./config.js";
 
 const ROUTES = { "": home, mapa, especies, taxon, familias, familia: familias, fuentes, sinonimos, muestreo };
 let current = null;
@@ -25,6 +26,14 @@ let shownKey = null;   // clave de la entrada que se está mostrando
 let seq = 0;
 const keyOf = () => history.state?.k;
 const stamp = () => { if (!keyOf()) history.replaceState({ ...(history.state || {}), k: `${Date.now()}-${++seq}` }, "", location.href); };
+
+// Pie con las licencias, en toda página salvo el mapa (ocupa la pantalla: allí van en su atribución)
+function pintarPie(route) {
+  const pie = $("#pie");
+  if (!pie) return;
+  if (!pie.innerHTML) pie.innerHTML = pieLicencias();
+  pie.hidden = route === "mapa";
+}
 
 async function router() {
   const { route, args, query } = parseHash();
@@ -66,6 +75,7 @@ async function router() {
   }
   if (current !== cur) return;   // otra navegación empezó mientras esta pintaba
   cur.done = true;
+  pintarPie(route);
   if (back != null) window.scrollTo(0, back);
 }
 

@@ -249,7 +249,7 @@ function initMap() {
     },
     bounds: [[-73.5, 0.5], [-58, 12.4]],
     fitBoundsOptions: { padding: 20 },
-    attributionControl: { compact: true },
+    attributionControl: { compact: true, customAttribution: `<a href="#/fuentes?sec=licencias">Licencias de los datos</a>` },
     maxZoom: 15,
     ...mapTouchOptions(),
   });

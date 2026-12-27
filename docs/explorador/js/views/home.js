@@ -15,7 +15,7 @@ export async function render(root) {
   const natives = bio[0].value + bio[1].value;
   const lrT = S.filter((s) => s.lrThreat).length;
   const iuT = S.filter((s) => s.iuThreat).length;
-  const clades = M.clados.map((label, i) => ({ label, value: S.filter((s) => s.cladeIdx === i).length, color: ["#6c9a1f", "#2f6fb5", "#138a72", "#a8661c"][i] || "#999" }));
+  const clades = M.clados.map((label, i) => ({ label, value: S.filter((s) => s.cladeIdx === i).length, color: ["#6c9a1f", "#2f6fb5", "#138a72", "#a8661c", "#8a4fa3", "#6b7280", "#4aa3a0"][i] || "#999" })).sort((a, b) => b.value - a.value);
   const famTop = [...DB.families.entries()].map(([f, l]) => ({ label: f, value: l.length, color: "#97bd3d" }))
     .sort((a, b) => b.value - a.value).slice(0, 10);
   const featured = pickFeatured();

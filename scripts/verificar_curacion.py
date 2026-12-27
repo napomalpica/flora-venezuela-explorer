@@ -45,6 +45,8 @@ definición de cada regla (altitud_obras.cargar, build_explorador_data.load_prot
       de auditoría o cultivadas (auditoría B4): la web y el respaldo cuentan lo mismo.
   C17 ejemplares_etiqueta.csv (scripts/ejemplares_etiqueta.py): validación de su lectura y coherencia con lo
       publicado (ejemplares_etiqueta.json y la clave «het» de evidencia.json).
+  C18 grupos_familias.csv (scripts/grupos_plantas.py): grupo de cada familia según APG IV y PPG I, y el de
+      cada especie de flora.json.
   C16 Bloques de las fichas (scripts/fichas_bloques.py): copia exacta de sus archivos de origen.
 
 Uso: python scripts/verificar_curacion.py      (sale con código 1 si alguna comprobación falla)
@@ -223,7 +225,7 @@ def c4_citas() -> None:
                    + (f"; difieren {mal[:6]}" if mal else ""))
     cortas_refs = dict(re.findall(r'\n  (\w+): \{\n(?:    (?!corta).*\n)*?    corta: "([^\n]*)",\n',
                                   (ROOT / "docs/explorador/js/config.js").read_text(encoding="utf-8").replace("\r\n", "\n")))
-    siglas = {"iucn", "arbolesEndemicos", "srtm", "igvsbMunicipios", "gbif", "wcvpDatos"}   # autor institucional con sigla
+    siglas = {"iucn", "arbolesEndemicos", "srtm", "igvsbMunicipios", "gbif", "wcvpDatos", "apg4", "apg5", "ppg1"}   # autor institucional con sigla
     mal = {k: (cortas_refs.get(k), citas.corta(rellenar(c))) for k, c in refs.items()
            if k not in siglas and rellenar(cortas_refs.get(k, "")) != citas.corta(rellenar(c))}
     check(not mal, f"config.js: cita corta de REFS = la de su referencia completa" + (f"; difieren {mal}" if mal else ""))
@@ -541,6 +543,21 @@ def c16_fichas() -> None:
           else f"{len(mal)} archivos no coinciden ({', '.join(mal[:4])}): ejecuta python scripts/fichas_bloques.py")
 
 
+def c18_grupos() -> None:
+    print("\n== C18 grupos de plantas (scripts/grupos_plantas.py: APG IV y PPG I)")
+    import grupos_plantas as gp
+    try:
+        tabla = gp.cargar()
+    except SystemExit as e:
+        check(False, str(e))
+        return
+    flora = json.loads((ROOT / "docs" / "data" / "flora.json").read_text(encoding="utf-8"))
+    m = flora["meta"]
+    check(m["clados"] == gp.GRUPOS, "flora.json → meta.clados = grupos de grupos_plantas.py")
+    malas = sorted({m["familias"][s[1]] for s in flora["species"] if tabla.get(m["familias"][s[1]].upper()) != s[17]})
+    check(not malas, f"cada especie tiene el grupo de su familia ({len(tabla)} familias en la tabla)" + (f": {', '.join(malas[:8])}" if malas else ""))
+
+
 def c17_ejemplares_etiqueta() -> None:
     print("\n== C17 ejemplares sin coordenadas (scripts/ejemplares_etiqueta.py)")
     from shapely.geometry import Point, shape
@@ -584,6 +601,7 @@ def main() -> int:
     c15_especies_gbif()
     c16_fichas()
     c17_ejemplares_etiqueta()
+    c18_grupos()
     print()
     if fallos:
         print(f"{len(fallos)} comprobaciones fallidas.")

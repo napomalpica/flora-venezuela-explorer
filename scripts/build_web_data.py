@@ -206,54 +206,6 @@ PRIORIDAD_LR = {"EX": 1, "ER": 2, "CR": 3, "EN": 4, "VU": 5, "NT": 6, "LC": 7, "
 INFRA_RE = re.compile(r"\b(?:ssp\.?|subsp\.?|var\.?|f\.|forma|cv\.)\b", re.IGNORECASE)
 BRACKETS_RE = re.compile(r"\[[^\]]*\]")
 
-FAMILIAS_MONOCOT = {
-    "ALISMATACEAE", "ALSTROEMERIACEAE", "AMARYLLIDACEAE", "ARACEAE", "ARECACEAE",
-    "ASPARAGACEAE", "ASPHODELACEAE", "BROMELIACEAE", "BURMANNIACEAE", "CANNACEAE",
-    "COLCHICACEAE", "COMMELINACEAE", "COSTACEAE", "CYCLANTHACEAE", "CYMODOCEACEAE",
-    "CYPERACEAE", "DIOSCOREACEAE", "ERIOCAULACEAE", "HAEMODORACEAE", "HELICONIACEAE",
-    "HYDROCHARITACEAE", "HYPOXIDACEAE", "IRIDACEAE", "JUNCACEAE", "JUNCAGINACEAE",
-    "LILIACEAE", "LIMNOCHARITACEAE", "MARANTACEAE", "MAYACACEAE", "MELANTHIACEAE",
-    "MUSACEAE", "NARTHECIACEAE", "ORCHIDACEAE", "PANDANACEAE", "POACEAE",
-    "PONTEDERIACEAE", "POTAMOGETONACEAE", "RAPATEACEAE", "RUPPIACEAE", "SMILACACEAE",
-    "STEMONACEAE", "STRELITZIACEAE", "THURNIACEAE", "TOFIELDIACEAE", "TRIURIDACEAE",
-    "TYPHACEAE", "VELLOZIACEAE", "XANTHORRHOEACEAE", "XYRIDACEAE", "ZINGIBERACEAE"
-}
-
-FAMILIAS_PTERIDO = {
-    "ANEMIACEAE", "ASPLENIACEAE", "ATHYRIACEAE", "BLECHNACEAE", "CYATHEACEAE",
-    "CYSTOPTERIDACEAE", "DENNSTAEDTIACEAE", "DICKSONIACEAE", "DIPLAZIOPSIDACEAE",
-    "DRYOPTERIDACEAE", "EQUISETACEAE", "GLEICHENIACEAE", "HYMENOPHYLLACEAE",
-    "ISOETACEAE", "LINDSAEACEAE", "LOMARIOPSIDACEAE", "LONCHITIDACEAE",
-    "LYCOPODIACEAE", "LYGODIACEAE", "MARATTIACEAE", "MARSILEACEAE", "METAXYACEAE",
-    "NEPHROLEPIDACEAE", "OLEANDRACEAE", "OPHIOGLOSSACEAE", "OSMUNDACEAE",
-    "PLAGIOGYRIACEAE", "POLYPODIACEAE", "PSILOTACEAE", "PTERIDACEAE",
-    "SACCOLOMATACEAE", "SALVINIACEAE", "SCHIZAEACEAE", "SELAGINELLACEAE",
-    "TECTARIACEAE", "THELYPTERIDACEAE", "WOODSIACEAE"
-}
-
-FAMILIAS_GIMNO = {
-    "ARAUCARIACEAE", "CUPRESSACEAE", "CYCADACEAE", "EPHEDRACEAE", "GNETACEAE",
-    "PINACEAE", "PODOCARPACEAE", "TAXACEAE", "ZAMIACEAE"
-}
-
-CLADOS_LISTA = [
-    "Eudicotiledóneas y Dicotiledóneas",
-    "Monocotiledóneas",
-    "Pteridófitas y Licófitas",
-    "Gimnospermas",
-]
-
-
-def inferir_clado_id(fam_up, fallback_id=0):
-    if fam_up in FAMILIAS_MONOCOT:
-        return 1
-    if fam_up in FAMILIAS_PTERIDO:
-        return 2
-    if fam_up in FAMILIAS_GIMNO:
-        return 3
-    return fallback_id
-
-
 def normalizar_texto_estado(texto):
     s = str(texto or "").replace("\u00ad", "")
     s = unicodedata.normalize("NFD", s)
@@ -499,6 +451,7 @@ from territorio import AREAS_VENEZUELA, TECHO_ALTITUD_M, ZONA_CERCANA, nombre_ar
 from autores import COINCIDE, ORDEN, comparar  # noqa: E402  (regla 8: homónimos)
 import coordenadas_relleno  # noqa: E402  (centro del país o de un estado: no es un punto GPS)
 import calidad_gbif  # noqa: E402  (regla única de calidad de GBIF: conflicto de estado, cultivo, incertidumbre, altitud)
+import grupos_plantas  # noqa: E402  (grupo de cada familia: APG IV y PPG I)
 import griis_venezuela  # noqa: E402  (GRIIS Venezuela: exóticas e invasoras, fuente aparte; regla 5)
 import invasoras  # noqa: E402  (obras que citan plantas naturalizadas o invasoras; regla 5c)
 import leer_gbif  # noqa: E402  (lectura única de la descarga de GBIF: TSV sin comillas)
@@ -1248,7 +1201,7 @@ def leer_fuente_excel_principal(ruta_excel):
             "alt_max": None if np.isnan(alt_max_c[i]) else int(alt_max_c[i]),
             "estados": estados_firmes,
             "nota": "" if ("Unnamed: 17" not in df.columns or pd.isna(row["Unnamed: 17"])) else str(row["Unnamed: 17"]).strip(),
-            "clado_id": inferir_clado_id(fam, int(clados_raw[i])),
+            "clado_id": grupos_plantas.grupo_id(fam, int(clados_raw[i])),
             "estados_dudosos": estados_dudosos,
             "correccion_catalogo": "",
         }
@@ -1381,7 +1334,7 @@ def leer_catalogo_escaneo(reubicados=None):
       - endémica solo si todas sus entradas completas lo son (una variedad endémica no hace endémica a
         la especie, como el «*» del Libro Rojo); «Endémica?» no cuenta (endemica_dudosa);
       - clado según el grupo de la transcripción (pteridófitos 2, gimnospermas 3; Taxodiaceae del libro
-        no está en FAMILIAS_GIMNO porque POWO pone Taxodium en Cupressaceae);
+        no está en grupos_familias.csv porque POWO pone Taxodium en Cupressaceae);
       - un híbrido escrito como fórmula («Marsilea deflexa × polycarpa») no es un nombre de la WCVP y no
         se une a ninguno de sus progenitores: queda fuera, con aviso;
       - una variedad o subespecie que la WCVP lleva a otra especie (`reubicados`, o si es None
@@ -1422,7 +1375,7 @@ def leer_catalogo_escaneo(reubicados=None):
             "alt_max": max(b for _, b in alts) if alts else None,
             "estados": firmes,
             "nota": nota,
-            "clado_id": inferir_clado_id(fam, {"pteridofitos": 2, "gimnospermas": 3, "angiospermas": 0}[filas[0]["grupo"]]),
+            "clado_id": grupos_plantas.grupo_id(fam, {"pteridofitos": grupos_plantas.HELECHOS, "gimnospermas": grupos_plantas.GIMNOSPERMAS, "angiospermas": 0}[filas[0]["grupo"]]),
             "estados_dudosos": dudosos,
             "correccion_catalogo": "",
             "escaneo_catalogo": True,
@@ -1431,7 +1384,8 @@ def leer_catalogo_escaneo(reubicados=None):
         print(f"  [Catálogo, escaneo] híbridos escritos como fórmula, sin nombre en la WCVP: {', '.join(formulas)}")
     por_grupo = Counter(r["clado_id"] for r in recs)
     print(f"  Catálogo, transcripción del escaneo (pp. 113–182): {len(recs):,} registros "
-          f"(pteridófitos y licófitos {por_grupo[2]:,}; gimnospermas {por_grupo[3]:,}; omitidas en el Excel {por_grupo[0] + por_grupo[1]:,}; "
+          f"(helechos {por_grupo[grupos_plantas.HELECHOS]:,}; licófitos {por_grupo[grupos_plantas.LICOFITOS]:,}; gimnospermas {por_grupo[grupos_plantas.GIMNOSPERMAS]:,}; "
+          f"omitidas en el Excel {por_grupo[0] + por_grupo[1]:,}; "
           f"variedades unidas a otra especie {sum(1 for c in por_clave if c in reubicados)})")
     return recs
 
@@ -1575,7 +1529,7 @@ def leer_fuentes_adicionales():
                 "estados_cultivados": (clean_states_list(row[col_cult])
                                        if col_cult and pd.notna(row[col_cult]) else []),
                 "nota": "",
-                "clado_id": inferir_clado_id(fam, 0),
+                "clado_id": grupos_plantas.grupo_id(fam, 0),
             }
             if es_herbario:
                 registros_gbif.append(rec)
@@ -1719,7 +1673,7 @@ def leer_especies_nuevas_bibliografia():
             "habito": classify_functional_habit("", fam), "end_cat": 0, "end_lr": 0, "lr_code": "NE",
             "lr_extra": [], "alt_min": None, "alt_max": None,
             "estados": clean_states_list(r.get("estados") or ""), "nota": nota + ".",
-            "clado_id": inferir_clado_id(fam, 0),
+            "clado_id": grupos_plantas.grupo_id(fam, 0),
         })
     print(f"  Especies nuevas de la bibliografía aprobadas por el autor: {len(recs)} "
           f"({os.path.basename(ESPECIES_NUEVAS_BIBLIO_CSV)})")
@@ -2115,7 +2069,7 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
     gbif_stats = Counter()
     lr_stats = Counter()
 
-    def _crear_entrada(acc_id, acc, clado_fallback=0):
+    def _crear_entrada(acc_id, acc):
         return {
             "acc_id": acc_id,
             "name": acc["name"],
@@ -2135,7 +2089,7 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
             "pares_alt": [],
             "estados": set(),
             "notas": [],
-            "clado_id": inferir_clado_id(acc["family"], clado_fallback),
+            "clado_id": grupos_plantas.grupo_id(acc["family"]),   # sin respaldo: una familia sin grupo detiene el proceso
             "fuentes": set(),
             "nombres_para_iucn": [acc["name"].lower()],
             "sinonimos_nombres": [],
@@ -2146,7 +2100,7 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
         if acc_id not in validas_por_acc_id:
             if not crear_si_falta:
                 return False
-            validas_por_acc_id[acc_id] = _crear_entrada(acc_id, acc, rec["clado_id"])
+            validas_por_acc_id[acc_id] = _crear_entrada(acc_id, acc)
 
         entry = validas_por_acc_id[acc_id]
         # Solo fuentes florísticas (nunca se agrega "Libro Rojo (2020)" como catálogo florístico)
@@ -2345,7 +2299,7 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
             acc = backbone.acc_by_id.get(pid)
             if not acc:
                 continue
-            validas_por_acc_id[pid] = _crear_entrada(pid, acc, 0)
+            validas_por_acc_id[pid] = _crear_entrada(pid, acc)
             validas_por_acc_id[pid]["fuentes"].add("WCVP / POWO (Kew)")
             wcvp_nuevas_agregadas += 1
             wcvp_solo_ids.add(pid)
@@ -2823,7 +2777,7 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
             "autor_wcvp": backbone.acc_by_id.get(x["acc_id"], {}).get("authors", ""),
             "estatus_taxonomico": "Aceptado (POWO)",
             "estatus_biogeografico": BIO_STATUS_LIST[bio_status],
-            "clado": CLADOS_LISTA[x["clado_id"]],
+            "clado": grupos_plantas.GRUPOS[x["clado_id"]],
             "forma_de_vida": x["habito_final"],
             "fuente_forma_de_vida": ("Nuevo Catálogo (2008)", "WCVP", "")[x["habito_fuente"]],
             "fuentes": " | ".join(fuentes_lista[i] for i in src_idxs),
@@ -2915,7 +2869,7 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
             "iucn_lista": cita_iucn,
             "familias": familias_unicas,
             "habitos": habitos_unicos,
-            "clados": CLADOS_LISTA,
+            "clados": grupos_plantas.GRUPOS,
             "bio_statuses": BIO_STATUS_LIST,
             # Área de territorio.ZONA_CERCANA: la ficha dice si POWO da nativa cerca una especie que no registra en Venezuela
             "zona_cercana": {"codigos": sorted(ZONA_CERCANA), "nombres": sorted(nombre_area(c, c) for c in ZONA_CERCANA)},

@@ -1057,3 +1057,10 @@ abbr.hib { text-decoration: underline dotted; text-underline-offset: 2px; cursor
 .esequibo-rotulo b { display: block; font-size: 12px; font-weight: 600; }
 .esequibo-rotulo span { display: block; }
 .hero-alcance { font-size: 13.5px; color: #e3ead8; max-width: 760px; margin: -14px 0 20px; }
+
+/* Pie con las licencias (js/config.js → pieLicencias) */
+.pie { border-top: 1px solid var(--line); background: #fff; padding: 16px 24px 24px; }
+.pie[hidden] { display: none; }
+.pie p { max-width: 1140px; margin: 0 auto; font-size: 11.5px; line-height: 1.55; color: var(--muted); }
+.tabla-lic td:first-child { width: 34%; }
+.tabla-lic td:nth-child(2) { white-space: nowrap; }

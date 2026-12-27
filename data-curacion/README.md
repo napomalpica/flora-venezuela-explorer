@@ -28,6 +28,7 @@ Los archivos son de tres tipos:
 | `citas_obras.csv` | Cita completa verificada de cada obra regional. | `build_explorador_data.py` |
 | `obras_complemento.csv` | Cita, enlace y PDF de cada obra regional. | `build_explorador_data.py`, `indexar_pdfs_regionales.py` |
 | `ejemplares_etiqueta.csv` | Ejemplares de herbario sin coordenadas, con el estado que da su etiqueta y, si se puede situar la localidad, un punto aproximado. Un ejemplar por fila, revisado uno a uno. | `ejemplares_etiqueta.py`, `build_explorador_data.py` |
+| `grupos_familias.csv` | Grupo de cada familia (eudicotiledóneas, magnólidas, helechos…) según APG IV (2016) y PPG I (2016), con el número de la familia en la obra. | `grupos_plantas.py`, `build_web_data.py` |
 | `tdwg_es.csv` | Nombres en español de las áreas geográficas de WCVP (TDWG). | `traducir_wcvp.py`, `build_explorador_data.py` |
 
 ## 🔁 Generados, con decisión del autor

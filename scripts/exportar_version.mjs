@@ -206,7 +206,8 @@ Atribución 4.0 Internacional (CC BY 4.0): https://creativecommons.org/licenses/
 
 La licencia cubre la aportación del autor. Los datos tomados de otras fuentes siguen siendo de
 sus autores y deben citarse (11_bibliografia.csv):
-- WCVP (Kew), GRIIS, árboles endémicos (Provita & BGCI 2022), listas de Colombia y Brasil: CC BY.
+- WCVP (Kew): CC BY 3.0.
+- GRIIS, árboles endémicos (Provita & BGCI 2022), listas de Colombia y Brasil: CC BY.
 - Lista Roja de la UICN, versión ${IU.version}: copia publicada en GBIF con licencia CC BY 4.0
   (https://doi.org/${IU.doi}). No se usan logos ni marcas de la Lista Roja.
 - PteridoPortal: CC0.
