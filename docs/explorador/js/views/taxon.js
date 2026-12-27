@@ -3,7 +3,7 @@
 import { DB, loadJSON, taxonHref, speciesFromArg, getFicha, getObras, getEcoFlora, getRespaldo, getInvasoras } from "../store.js";
 import { dibujarEsequibo } from "../esequibo.js";
 import { evidenceDef, orderedKeys } from "../evidence.js";
-import { STATES, CONS, BASEMAPS, EVIDENCE, REFS, refFull, STATE_LIST_KEYS, COUNTED_KEYS, AUDIT_KEYS, EVIDENCE_BY_KEY, cuentaComoPresencia, refName, refIn, refCite, refParen, citaEnTexto, synStatus, RESPALDO_NIVELES, NOMBRES_CUESTIONADOS, CUESTIONADA_DOCUMENTADA, CUESTIONADA_POWO, REGISTRO_DUDOSO, INVASORAS, gradoInvasion, citaFicha, enlacesAviso, PROYECTO, CORRECCIONES_GBIF, ESTATUS_CULTIVADA } from "../config.js";
+import { STATES, CONS, BASEMAPS, EVIDENCE, REFS, refFull, STATE_LIST_KEYS, COUNTED_KEYS, AUDIT_KEYS, EVIDENCE_BY_KEY, cuentaComoPresencia, refName, refIn, refCite, refParen, citaEnTexto, notaPosterior, synStatus, RESPALDO_NIVELES, NOMBRES_CUESTIONADOS, CUESTIONADA_DOCUMENTADA, CUESTIONADA_POWO, REGISTRO_DUDOSO, INVASORAS, gradoInvasion, citaFicha, enlacesAviso, PROYECTO, CORRECCIONES_GBIF, ESTATUS_CULTIVADA } from "../config.js";
 import { $, $$, esc, safeUrl, fmt, sciName, sciAuth, consBadge, evBadge, toast, ICONS, loadVendor, mapTouchOptions, MAP_LOCALE } from "../ui.js";
 
 let miniMap = null;
@@ -78,7 +78,9 @@ export async function render(root, { args }) {
   ].filter(Boolean).join("; ");
 
   const endSources = [sp.endCat && refIn("catalogo"), sp.endLr && refIn("libroRojo"), sp.endPowo && refIn("wcvp")].filter(Boolean);
-  const powoUrl = sp.powoId ? `https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:${encodeURIComponent(sp.powoId)}` : null;
+  // Especie publicada después de la copia de la WCVP: POWO aún no tiene su página
+  const NP = sp.posterior;
+  const powoUrl = sp.powoId && !NP ? `https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:${encodeURIComponent(sp.powoId)}` : null;
   const ipniUrl = sp.powoId ? `https://www.ipni.org/n/${encodeURIComponent(sp.powoId)}` : null;
   const gbifUrl = `https://www.gbif.org/species/search?q=${encodeURIComponent(sp.name)}`;
   const tropicosUrl = `https://www.tropicos.org/name/Search?name=${encodeURIComponent(sp.name)}`;
@@ -108,9 +110,9 @@ export async function render(root, { args }) {
         <a href="#/especies?genus=${encodeURIComponent(sp.genus)}"><i>${esc(sp.genus)}</i></a>
       </nav>
       <h1>${sciName(sp.name)} ${sp.author || W?.a ? `<span class="author">${esc(sp.author || W.a)}</span>` : ""}</h1>
-      ${W?.pub ? `<p class="pub">Publicado por primera vez en <em>${esc(W.pub)}</em>${W.yr ? ` (${esc(W.yr)})` : ""}</p>` : ""}
+      ${W?.pub ? `<p class="pub">Publicado por primera vez en <em>${esc(W.pub)}</em>${W.yr ? ` (${esc(W.yr)})` : ""}</p>` : NP ? `<p class="pub">Publicado por primera vez en <em>${esc(NP.pub)}</em></p>` : ""}
       <div class="status-line">
-        <span class="pill pill-acc">Nombre aceptado · WCVP ${esc(refParen("wcvp"))}</span>
+        <span class="pill pill-acc">${NP ? `Publicada en ${esc(NP.fecha.slice(0, 4))} · aún no está en la WCVP` : `Nombre aceptado · WCVP ${esc(refParen("wcvp"))}`}</span>
         <span class="pill bio-pill bio-${sp.bio}"${CC ? ` title="${esc(`${refIn("catalogo")}: «${CC[0]}»`)}"` : ""}>${esc(bioLabel)}</span>
         ${IV?.o && INVASORAS[IV.c] ? `<a class="pill ${INVASORAS[IV.c].cls}" href="#sec-general" title="${esc(INVASORAS[IV.c].explica)}">${esc(INVASORAS[IV.c].short)}</a>` : ""}
         ${G ? `<span class="pill ${G[1] ? "pill-doubt" : "pill-warn"}" title="${esc(`Según ${refIn("griis")}`)}">${G[1] ? "Exótica invasora" : "Exótica"} · GRIIS</span>` : ""}
@@ -132,7 +134,7 @@ export async function render(root, { args }) {
         ${AV && R && R.n !== 4 ? respaldoNotice(R, AV, W) : ""}
         ${R?.q ? cuestionadaBlock(R, RN, obras, sp, P) : ""}
         <dl class="facts">
-          <dt>Estatus biogeográfico</dt><dd>${esc(bioLabel)}${CC ? `<br><span class="small">${esc(refIn("catalogo"))}${CC[1].length ? `, p. ${esc(CC[1].join(", "))}` : ""}: «${esc(CC[0])}».</span>` : ""}${endSources.length ? ` <span class="muted">(${endSources.map(esc).join("; ")})</span>` : ""}${notaFuera(sp, P)}${griisNota(G, sp, W)}${notaZonaCercana(sp, W, wcvp?.areas, M)}${invasoraBlock(IV, invDB, sp)}</dd>
+          <dt>Estatus biogeográfico</dt><dd>${esc(bioLabel)}${CC ? `<br><span class="small">${esc(refIn("catalogo"))}${CC[1].length ? `, p. ${esc(CC[1].join(", "))}` : ""}: «${esc(CC[0])}».</span>` : ""}${endSources.length ? ` <span class="muted">(${endSources.map(esc).join("; ")})</span>` : ""}${NP ? `<br><span class="note">${esc(notaPosterior(NP, M.nombres_posteriores.wcvp_fecha))}</span>` : ""}${notaFuera(sp, P)}${griisNota(G, sp, W)}${notaZonaCercana(sp, W, wcvp?.areas, M)}${invasoraBlock(IV, invDB, sp)}</dd>
           ${RN ? `<dt>Respaldo de la presencia</dt><dd>${esc(RN.label)} <a class="small" href="#/especies?resp=${sp.resp}">(ver todas)</a><br><span class="small muted">${esc(RN.explicaEspecie && estatusWcvp(W) ? RN.explicaEspecie.replace("{estatus}", estatusWcvp(W)) : RN.explica)}${R?.d ? ` Documentada por: ${esc(R.d)}.` : ""}</span></dd>` : ""}
           <dt>Familia</dt><dd><a href="#/familia/${encodeURIComponent(sp.family)}">${esc(sp.family)}</a></dd>
           <dt>Género</dt><dd><a href="#/especies?genus=${encodeURIComponent(sp.genus)}"><i>${esc(sp.genus)}</i></a> (${fmt((DB.genera.get(sp.genus) || []).length)} especies en Venezuela${sp.cuenta ? "" : ", sin contar esta"})</dd>
@@ -179,7 +181,7 @@ export async function render(root, { args }) {
 
       <section id="sec-global" class="t-sec">
         <h2>Distribución global</h2>
-        ${W ? globalDist(W, wcvp.areas, sp) : `<p class="muted">Sin datos WCVP cargados.</p>`}
+        ${W ? globalDist(W, wcvp.areas, sp) : NP ? `<p>${esc(notaPosterior(NP, M.nombres_posteriores.wcvp_fecha))}</p>` : `<p class="muted">Sin datos WCVP cargados.</p>`}
       </section>
 
       <section id="sec-conservacion" class="t-sec">

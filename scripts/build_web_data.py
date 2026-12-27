@@ -456,6 +456,7 @@ import griis_venezuela  # noqa: E402  (GRIIS Venezuela: exóticas e invasoras, f
 import invasoras  # noqa: E402  (obras que citan plantas naturalizadas o invasoras; regla 5c)
 import leer_gbif  # noqa: E402  (lectura única de la descarga de GBIF: TSV sin comillas)
 from citas import nota_publica  # noqa: E402  (notas de curación tal como se publican)
+import nombres_posteriores  # noqa: E402  (especies publicadas después de la copia de la WCVP)
 import nombres_cuestionados  # noqa: E402  (nombres que el Catálogo excluye o da como dudosos)
 
 
@@ -479,11 +480,14 @@ class WCVPBackbone:
         # pid -> nativa (cualquier marca) en la región neotropical: continente TDWG 8 (Sudamérica,
         # Centroamérica y Caribe) + región 79 (México), la misma definición de scripts/territorio.py
         self.nativa_neotropico_ids = set()
+        # especies publicadas después de esta copia (nombres_posteriores.py): id interno -> fila del CSV
+        self.posteriores = {}
 
     def cargar(self, nombres_objetivo_set, generos_objetivo_set, familias_objetivo_set):
         print(f"Cargando WCVP/POWO desde: {self.ruta_zip}")
         areas_nativas = defaultdict(set)      # pid -> áreas TDWG nativas (cualquier marca)
         nativas_dudosas = defaultdict(set)    # pid -> áreas nativas con location_doubtful
+        posteriores = {f["nombre"].lower(): f for f in nombres_posteriores.leer()}
 
         with zipfile.ZipFile(self.ruta_zip, "r") as zf:
             with zf.open("wcvp_distribution.csv") as raw:
@@ -558,6 +562,9 @@ class WCVPBackbone:
 
                     nl = tn.lower()
                     n_nox = nl.replace("× ", "").replace("×", "").strip()
+                    if posteriores.pop(nl, None):
+                        print(f"  AVISO: la WCVP ya trae «{tn}» ({st}): manda ella; su fila de "
+                              "nombres_posteriores_wcvp.csv sobra")
 
                     if rk == "Species":
                         if gen_l in generos_objetivo_set or fam_u in familias_objetivo_set:
@@ -573,6 +580,18 @@ class WCVPBackbone:
                         self.cands_by_name[nl].append(tup)
                         if n_nox != nl:
                             self.cands_by_name[n_nox].append(tup)
+
+        # Solo por nombre idéntico: no entran en names_by_genus, así que ningún otro nombre se les une por parecido
+        for nl, f in posteriores.items():
+            pid = nombres_posteriores.PREFIJO + f["ipni_id"]
+            self.posteriores[pid] = f
+            self.acc_by_id[pid] = {"id": pid, "name": f["nombre"], "family": f["familia"], "genus": f["nombre"].split()[0],
+                                   "powo_id": f["ipni_id"], "rank": "Species", "parent_id": "", "lifeform": "",
+                                   "authors": f["autor"], "geographic_area": ""}
+            self.cands_by_name[nl].append((pid, "Accepted", "Species", f["familia"], pid, f["nombre"]))
+            self.autores_pid[pid] = f["autor"]
+        if self.posteriores:
+            print(f"  Especies publicadas después de esta copia de la WCVP: {len(self.posteriores)}")
 
         print(
             f"  WCVP listo: {len(self.acc_by_id):,} nombres aceptados globales | "
@@ -2615,8 +2634,11 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
         # lo es, si no introducida, si no cultivada (leer_estatus_catalogo).
         clases_cat = {e["clase"] for _, e in x["estatus_catalogo"]}
         clase_cat = next((c for c in ("nativa", "introducida", "cultivada") if c in clases_cat), "")
+        posterior = backbone.posteriores.get(acc_id)
         if end_cat_f == 1 or end_lr_f == 1 or end_powo_f == 1:
             bio_status = 0  # Endémica de Venezuela
+        elif posterior and posterior["solo_venezuela"]:
+            bio_status = 0  # Endémica según la obra que la describe: la WCVP aún no la trae (nombres_posteriores.py)
         elif acc_id in backbone.ven_native_ids:
             bio_status = 1  # Nativa de Venezuela (No Endémica)
         elif acc_id in backbone.ven_introduced_ids:
@@ -2874,6 +2896,10 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
             # Área de territorio.ZONA_CERCANA: la ficha dice si POWO da nativa cerca una especie que no registra en Venezuela
             "zona_cercana": {"codigos": sorted(ZONA_CERCANA), "nombres": sorted(nombre_area(c, c) for c in ZONA_CERCANA)},
             "fuentes": fuentes_lista,
+            # Especies publicadas después de la copia de la WCVP (nombres_posteriores.py): powo_id → datos para la ficha
+            "nombres_posteriores": {"wcvp_fecha": nombres_posteriores.fecha_wcvp(ruta_wcvp), "especies": {
+                x["powo_id"]: nombres_posteriores.para_web(backbone.posteriores[x["acc_id"]])
+                for x in lista_validas if x["acc_id"] in backbone.posteriores}},
             # Correcciones revisadas aplicadas al Excel base (detalle en
             # data-curacion/correcciones_catalogo_aplicadas.csv)
             "correcciones_catalogo": dict(Counter(r["resultado"] for r in INFORME_CORRECCIONES_CATALOGO)),

@@ -921,12 +921,18 @@ export const THREAT_IUCN = ["EX", "EW", "CR", "EN", "VU"];
 // Las plantas invasoras y naturalizadas son subcategorías del estatus (INVASORAS[c].bio), no otra clasificación;
 // que la presencia esté más o menos documentada es otra pregunta: RESPALDO_NIVELES (decisión del autor, 2026-12-20).
 export const BIO_ESTATUS = [
-  { color: "#c8553d", explica: "Solo crece de forma natural en Venezuela, según la WCVP." },
+  { color: "#c8553d", explica: "Solo crece de forma natural en Venezuela, según la WCVP. Si la especie se publicó después de la copia de la WCVP que usa el explorador, según la obra que la describe." },
   { color: "#6c9a1f", explica: "Crece de forma natural en Venezuela y también en otros países. Incluye las especies que POWO no registra en Venezuela y que ninguna fuente da como introducidas ni cultivadas." },
   { color: "#d9a21b", explica: "Llegó por acción humana y vive sin cultivo. Si una obra o el registro GRIIS dice cómo se comporta, figura en una de sus subcategorías." },
   { color: "#8a8a8a", explica: "En Venezuela solo se conoce sembrada." },
 ];
 export const BIO_COLORS = BIO_ESTATUS.map((e) => e.color);
+
+// Especie publicada después de la copia de la WCVP que usa el explorador (flora.json → meta.nombres_posteriores;
+// scripts/nombres_posteriores.py). Única redacción de la nota: la usan la ficha y las páginas para buscadores.
+export const notaPosterior = (N, fechaWcvp) => `Especie publicada el ${fechaLarga(N.fecha)} (${citaEnTexto(N.corta)}). Todavía no está en la copia de la WCVP que usa el explorador, del ${fechaLarga(fechaWcvp)}: el nombre y el autor son los de IPNI. ${N.frase
+  ? `Figura como endémica porque esa obra solo la conoce de Venezuela («${N.frase}», p. ${N.p}); se revisará cuando POWO publique su distribución.`
+  : `Según esa obra, vive también en ${N.otros}.`}`;
 
 // Estados: nombres y región (de ESTADOS_META del portal original).
 export const STATES = {

@@ -63,7 +63,7 @@ const orden = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 const especies = [...DB.todas].sort((a, b) => orden(a.name, b.name));
 for (const sp of especies) if (!sp.powoId) throw new Error(`${sp.name}: sin powo_id`);
 const de = (sp) => [sp.powoId, sp.name];
-const ID = [["powo_id", "Identificador de la especie en POWO/IPNI; une todas las tablas"], ["nombre_aceptado", "Nombre aceptado según la WCVP"]];
+const ID = [["powo_id", "Identificador de la especie en POWO/IPNI; une todas las tablas"], ["nombre_aceptado", "Nombre aceptado según la WCVP; si la especie se publicó después de la copia usada, según IPNI"]];
 
 // --- Bibliografía: identificador de cada referencia --------------------------
 const refPro = new Map();   // cita completa → id

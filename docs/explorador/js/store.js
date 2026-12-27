@@ -76,6 +76,8 @@ export async function initCore(onMsg = () => {}) {
       synonyms: [],
     };
     sp.endemic = sp.bio === 0;
+    // Publicada después de la copia de la WCVP (scripts/nombres_posteriores.py): datos de la obra que la describe
+    sp.posterior = M.nombres_posteriores?.especies?.[sp.powoId] || null;
     sp.lrThreat = THREAT_LR.includes(lr);
     sp.iuThreat = THREAT_IUCN.includes(iu);
     return sp;

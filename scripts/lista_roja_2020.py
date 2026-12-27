@@ -70,7 +70,7 @@ AMENAZADAS = {"EX", "ER", "CR", "EN", "VU"}   # las mismas que THREAT_LR de la w
 PRIORIDAD = {"EX": 1, "EW": 2, "ER": 3, "CR": 4, "EN": 5, "VU": 6, "NT": 7, "LC": 8, "DD": 9, "NE": 99}
 REF = "Huérfano et al. 2020"   # cita en el texto, estilo botánico (ver REFS.libroRojo en config.js)
 # Posiciones en flora.json -> species (ver species_payload en build_web_data.py)
-I_ID, I_END_CAT, I_END_LR, I_NAME, I_LR, I_LR_EXTRA, I_NOTA, I_END_POWO, I_BIO, I_LR_TRACE = 0, 5, 6, 3, 7, 8, 16, 21, 23, 24
+I_ID, I_END_CAT, I_END_LR, I_NAME, I_LR, I_LR_EXTRA, I_NOTA, I_POWO, I_END_POWO, I_BIO, I_LR_TRACE = 0, 5, 6, 3, 7, 8, 16, 19, 21, 23, 24
 WCVP_JSON = os.path.join(BASE_DIR, "docs", "explorador", "data", "wcvp.json")
 
 INFRA = re.compile(r"\s+(var\.|subsp\.|f\.)\s+\S+.*$")
@@ -239,6 +239,8 @@ def aplicar(payload: dict, path: str = LISTA_CSV, audit_path: str = AUDIT_CSV, e
                     v = set((t.get("ven") or {}).values())     # VEN y VNA
                     if v:
                         nativa_ven[int(sid)] = 1 if "n" in v else 2
+    # endémicas según la obra que las describe, aún ausentes de la WCVP (scripts/nombres_posteriores.py)
+    posteriores = payload["meta"].get("nombres_posteriores", {}).get("especies", {})
     for a in species:
         entradas = asignadas.get(a[I_ID], [])
         base = _k(a[I_NAME])
@@ -265,7 +267,8 @@ def aplicar(payload: dict, path: str = LISTA_CSV, audit_path: str = AUDIT_CSV, e
             stats[f"endemica_lr_{a[I_END_LR]}->{nuevo}"] += 1
         a[I_END_LR] = nuevo
         # estatus biogeográfico con la regla de build_web_data.py (0 = endémica)
-        endemica = a[I_END_CAT] == 1 or a[I_END_LR] == 1 or a[I_END_POWO] == 1
+        endemica = (a[I_END_CAT] == 1 or a[I_END_LR] == 1 or a[I_END_POWO] == 1
+                    or bool(posteriores.get(a[I_POWO], {}).get("frase")))
         if endemica and a[I_BIO] != 0:
             stats[f"bio_status_{a[I_BIO]}->0"] += 1
             a[I_BIO] = 0

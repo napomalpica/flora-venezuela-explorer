@@ -47,6 +47,8 @@ definición de cada regla (altitud_obras.cargar, build_explorador_data.load_prot
       publicado (ejemplares_etiqueta.json y la clave «het» de evidencia.json).
   C18 grupos_familias.csv (scripts/grupos_plantas.py): grupo de cada familia según APG IV y PPG I, y el de
       cada especie de flora.json.
+  C19 nombres_posteriores_wcvp.csv (scripts/nombres_posteriores.py): especies publicadas después de la copia
+      de la WCVP; nunca se atribuyen a ella.
   C16 Bloques de las fichas (scripts/fichas_bloques.py): copia exacta de sus archivos de origen.
 
 Uso: python scripts/verificar_curacion.py      (sale con código 1 si alguna comprobación falla)
@@ -582,6 +584,25 @@ def c17_ejemplares_etiqueta() -> None:
           f"evidencia.json «het» = CSV ({sum(map(len, estados.values()))} pares especie-estado)")
 
 
+def c19_nombres_posteriores() -> None:
+    print("\n== C19 especies publicadas después de la copia de la WCVP (scripts/nombres_posteriores.py)")
+    import nombres_posteriores as np_
+    try:
+        filas = {r["ipni_id"]: r for r in np_.leer()}
+    except SystemExit as e:
+        check(False, str(e))
+        return
+    flora = json.loads((ROOT / "docs" / "data" / "flora.json").read_text(encoding="utf-8"))
+    pub = flora["meta"]["nombres_posteriores"]
+    esp = {s[19]: s for s in flora["species"]}
+    check(set(pub["especies"]) <= set(filas) and all(pub["especies"][k] == np_.para_web(filas[k]) for k in pub["especies"]),
+          f"flora.json → meta.nombres_posteriores = CSV ({len(pub['especies'])} especies; copia de la WCVP del {pub['wcvp_fecha']})")
+    iw = next(i for i, f in enumerate(flora["meta"]["fuentes"]) if "WCVP" in f)
+    malas = [k for k in pub["especies"] if k not in esp or esp[k][3] != filas[k]["nombre"] or iw in esp[k][20] or esp[k][21]
+             or esp[k][23] != (0 if filas[k]["solo_venezuela"] else 1)]
+    check(not malas, "ninguna se atribuye a la WCVP y su estatus es el de la obra" + (f": {malas}" if malas else ""))
+
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")   # la consola de Windows (cp1252) no tiene «−»
     c1_estructura()
@@ -602,6 +623,7 @@ def main() -> int:
     c16_fichas()
     c17_ejemplares_etiqueta()
     c18_grupos()
+    c19_nombres_posteriores()
     print()
     if fallos:
         print(f"{len(fallos)} comprobaciones fallidas.")

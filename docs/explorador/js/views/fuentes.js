@@ -332,6 +332,7 @@ const GLOSARIO = [
 // (INVASORAS, BIO_ESTATUS). Cifras contadas de los datos.
 function seccionEstatus({ M, invas }) {
   const n = (v) => DB.species.filter((s) => matchOne("bio", v, s)).length;
+  const nuevas = DB.species.filter((s) => s.posterior);
   return `<section id="estatus">${h2("estatus")}
       ${enPocas("el estatus dice de dónde viene la planta: endémica, nativa, introducida o cultivada. Las invasoras son una parte de las introducidas. Cada especie tiene un solo estatus, que sigue a POWO/WCVP.")}
       <div class="table-wrap"><table class="data-table tabla-estatus"><thead><tr><th>Estatus</th><th>Qué significa</th><th>Especies</th></tr></thead><tbody>
@@ -340,6 +341,7 @@ function seccionEstatus({ M, invas }) {
       <p class="small muted">Las subcategorías ya están contadas dentro de su estatus.</p>
       <p><b>Estatus y respaldo son preguntas distintas.</b> El estatus no dice si la presencia de la especie en Venezuela está bien documentada: eso lo dice el nivel de respaldo (sección ${num("respaldo")}). Una especie que POWO no registra en el país y que ninguna fuente da como introducida ni cultivada figura como nativa por defecto; si además su presencia está en duda, lo avisan su nivel de respaldo y su ficha.</p>
       <p><b>Endemismo.</b> Una especie es endémica de Venezuela cuando su distribución natural conocida está únicamente en el territorio venezolano (incluidas sus islas), según la WCVP/POWO. Si la WCVP la registra como nativa de otro país, no se presenta como endémica, aunque una obra nacional lo diga; la ficha explica la diferencia y cita la página de esa obra.</p>
+      ${nuevas.length ? `<p><b>Especies recién publicadas.</b> ${fmt(nuevas.length)} especies se publicaron después de la copia de la WCVP que usa el explorador, así que POWO aún no dice dónde viven. Se toman de la obra que las describe, con el nombre registrado en IPNI, y ${fmt(nuevas.filter((s) => s.bio === 0).length)} figuran como endémicas porque esa obra solo las conoce de Venezuela. La ficha de cada una lo avisa; cuando la WCVP las incluya, mandará ella: ${nuevas.map((s) => `<a href="${taxonHref(s)}"><i>${esc(s.name)}</i></a>`).join(", ")}.</p>` : ""}
       ${detalle(`<ul class="plain-list">
         <li>El asterisco de endemismo de una variedad no hace endémica a la especie: la nota de la ficha lo dice tal cual.</li>
         <li>En esas notas se citan además las listas nacionales de Colombia (${esc(refIn("paisCO"))}) y de Brasil (${esc(refIn("paisBR"))}) cuando registran la especie como nativa, con sus departamentos o estados (hoy en ${fmt(M.listas_vecinas?.notas_con_cita ?? 0)} de ${fmt(M.notas_endemismo_vetado ?? 0)} notas). Son solo una cita de apoyo: no cambian el endemismo ni el estatus (manda POWO) y no son evidencia de presencia en Venezuela. Un nombre de esas listas se une a la especie solo si es su nombre aceptado o un sinónimo de la WCVP que lleva a ella sola, y nunca si los autores no tienen ningún apellido en común (posible homónimo).</li>

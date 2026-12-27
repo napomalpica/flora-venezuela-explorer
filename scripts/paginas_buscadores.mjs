@@ -37,7 +37,7 @@ globalThis.fetch = async (url) => {
 };
 const imp = (f) => import(pathToFileURL(path.join(EXP, "js", f)).href);
 const { CONS, STATES, STATE_LIST_KEYS, COUNTED_KEYS, EVIDENCE_BY_KEY, ESTATUS_CULTIVADA, RESPALDO_NIVELES, CUESTIONADA_POWO,
-  PROYECTO, pieLicencias, ESEQUIBO, cuentaComoPresencia, refCite, refIn, refName } = await imp("config.js");
+  PROYECTO, pieLicencias, ESEQUIBO, cuentaComoPresencia, refCite, refIn, refName, notaPosterior } = await imp("config.js");
 const { DB, initCore, getRespaldo, taxonHref } = await imp("store.js");
 await initCore();
 const RESP = (await getRespaldo()).species;
@@ -146,7 +146,7 @@ function paginaEspecie(sp) {
   return pagina({
     url: urlEspecie(sp), titulo: `${sp.name}${sp.endemic ? ", planta endémica de Venezuela" : " en Venezuela"}`, descripcion: desc,
     migas: `<a href="/plantas/">Plantas</a> › <a href="/plantas/#${slug(sp.family)}">${cap(sp.family)}</a> › <a href="${urlGenero(sp.genus)}">${sci(sp.genus)}</a>`,
-    taxon: { name: sp.name, taxonRank: "species", parentTaxon: { "@type": "Taxon", name: sp.genus, taxonRank: "genus" }, ...(sp.powoId ? { sameAs: `https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:${sp.powoId}` } : {}) },
+    taxon: { name: sp.name, taxonRank: "species", parentTaxon: { "@type": "Taxon", name: sp.genus, taxonRank: "genus" }, ...(sp.powoId && !sp.posterior ? { sameAs: `https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:${sp.powoId}` } : {}) },
     cuerpo: `<h1>${sci(sp.name)} <span class="autor">${esc(sp.author)}</span></h1>
 ${aviso ? `<p class="aviso">${esc(aviso)}</p>` : ""}
 ${dl([
@@ -160,7 +160,7 @@ ${dl([
     ["Familia", esc(cap(sp.family))],
   ])}
 <p><a class="boton" href="${urlFicha(sp)}">Ver la ficha completa y el mapa</a></p>
-<p class="nota">La ficha dice de qué fuente sale cada dato. Nombre aceptado y autor según la ${esc(refName("wcvp"))}.</p>`,
+<p class="nota">La ficha dice de qué fuente sale cada dato. ${sp.posterior ? esc(notaPosterior(sp.posterior, DB.meta.nombres_posteriores.wcvp_fecha)) : `Nombre aceptado y autor según la ${esc(refName("wcvp"))}.`}</p>`,
   });
 }
 
