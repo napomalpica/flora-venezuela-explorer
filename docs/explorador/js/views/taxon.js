@@ -103,6 +103,7 @@ export async function render(root, { args }) {
     ["aviso", "Avisar de un error"],
   ];
 
+  const guayana = resumenGuayana(sp, F, rasgosDB, obras);
   root.innerHTML = `
   <div class="taxon-hero">
     <div class="page">
@@ -153,7 +154,7 @@ export async function render(root, { args }) {
 
       <section id="sec-descripcion" class="t-sec">
         <h2>Descripción</h2>
-        ${resumenGuayana(sp, F, rasgosDB, obras)}
+        ${guayana.como}
         ${descriptionBlock(sp, desc, powoUrl, gbif, obras, pdfRefs, pdfc)}
       </section>
 
@@ -214,7 +215,7 @@ export async function render(root, { args }) {
 
       <section id="sec-ecologia" class="t-sec">
         <h2>Ecología</h2>
-        ${ecologyBlock(sp, F, eco, obras)}
+        ${ecologyBlock(sp, F, eco, obras, guayana.donde)}
       </section>
 
       <section id="sec-bibliografia" class="t-sec">
@@ -487,15 +488,16 @@ function comoEs(R, sp) {
   if (!nombre) return partes.length ? `${mayus(partes.join("; "))}.` : "";
   return `${mayus(nombre)}${adj.length ? ` ${lista(adj, "o")}` : ""}${alto}${donde.length ? `${!porte.length && !alto && !adj.length ? "" : ","} que crece ${lista(donde, "o")}` : ""}${partes.length ? `, con ${partes.join(" y ")}` : ""}.`;
 }
+// { como, donde }: «cómo es» va en «Descripción» y los ambientes, en «Ecología», cada uno con su cita
 function resumenGuayana(sp, F, rasgosDB, obras) {
   const ids = new Set(rasgosDB?.meta?.obras || []);
   const vols = (F.regionales || []).filter((r) => ids.has(r.id));
-  if (!vols.length) return "";
-  const R = rasgosDB.species[String(sp.id)] || [];
-  const filas = [];
+  const R = rasgosDB?.species?.[String(sp.id)] || [];
+  if (!vols.length || !R.length) return { como: "", donde: "" };
+  const pags = [...new Set(R.map((r) => r.p))].sort((x, y) => x - y);
+  const cita = `<p class="cite">Datos tomados de la <i>Flora of the Venezuelan Guayana</i> (${esc(vols.map((r) => citaEnTexto(obraCite(obras, r.id))).join("; "))}${pags.length ? `, p. ${pags.join(", ")}` : ""}), resumidos para este portal.</p>`;
   // El porte solo ya está en «Forma de vida»: se dice si la obra añade algo más
   const como = R.some((r) => r.alt || r.flor || r.fruto || r.modo?.length) ? comoEs(R, sp) : "";
-  if (como) filas.push(["Cómo es", esc(como)]);
   // Ambientes y, si la obra lo dice, la cima, las laderas o la base de un lugar donde crece silvestre
   const amb = [...new Set(R.flatMap((r) => r.amb || []))].slice(0, 7);
   const sitios = Object.assign({}, ...R.map((r) => r.sitios || {}));
@@ -507,13 +509,11 @@ function resumenGuayana(sp, F, rasgosDB, obras) {
   const de = (n) => (/^(Río|Caño|Cerro|Macizo)\b|-tepui$/.test(n) ? "del " : /^(Sierra|Serranía|Altiplanicie)\b/.test(n) ? "de la " : "de ") + n;
   const enSitios = Object.keys(SITIO).map((s) => [SITIO[s], [...nombres].filter(([k]) => sitios[k] === s).map(([, n]) => de(n))])
     .filter(([, xs]) => xs.length).map(([s, xs]) => `${s} ${lista(xs)}`);
-  if (amb.length || enSitios.length) filas.push(["Dónde crece", esc(`${mayus([lista(amb), enSitios.join("; ")].filter(Boolean).join("; "))}.`)]);
-  if (!filas.length) return "";
-  const pags = [...new Set(R.map((r) => r.p))].sort((x, y) => x - y);
-  return `<article class="desc-src resumen-gy">
-      <dl class="desc-dl">${filas.map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join("")}</dl>
-      <p class="cite">Datos tomados de la <i>Flora of the Venezuelan Guayana</i> (${esc(vols.map((r) => citaEnTexto(obraCite(obras, r.id))).join("; "))}${pags.length ? `, p. ${pags.join(", ")}` : ""}), resumidos para este portal.</p>
-    </article>`;
+  const donde = [lista(amb), enSitios.join("; ")].filter(Boolean).join("; ");
+  return {
+    como: como && `<article class="desc-src resumen-gy"><p>${esc(como)}</p>${cita}</article>`,
+    donde: donde && `<h3>Ambientes donde crece en la Guayana venezolana</h3><p>${esc(mayus(donde))}.</p>${cita}`,
+  };
 }
 
 function descriptionBlock(sp, desc, powoUrl, gbif, obras, pdfRefs, pdfc) {
@@ -836,7 +836,7 @@ function formulaHibrido(f) {
   return String(f).split(/\s+×\s+/).map((x) => `<i>${esc(x)}</i>`).join(" × ");
 }
 
-function ecologyBlock(sp, F, eco, obras) {
+function ecologyBlock(sp, F, eco, obras, ambientes = "") {
   const parts = [];
   const ecoGps = (F.ecos_gps || []).map((e) => (typeof e === "string" ? e : e.name));
   // Bibliografía por formación, cada fuente con su nombre (ecosistemas_flora.json → libroRojo, inventarios)
@@ -851,7 +851,7 @@ function ecologyBlock(sp, F, eco, obras) {
   if (ecoGps.length) parts.push(`<h3>Formaciones vegetales donde hay registros con coordenadas</h3><ul class="tags">${ecoGps.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>`);
   if (ecoBib.length) parts.push(`<h3>Formaciones vegetales donde la cita la bibliografía</h3><ul class="dist-list">${ecoBib.map(({ n, fuentes }) => `<li><strong>${esc(n)}:</strong> ${esc(fuentes.join("; "))}</li>`).join("")}</ul><p class="muted small">«Libro Rojo de los Ecosistemas»: la especie aparece nombrada al describir la formación (descripción general o ficha) en el ${esc(refName("libroRojoEco"))}. Las demás son inventarios regionales hechos en esa formación.</p>`);
   if ((F.ups_gps || []).length) parts.push(`<h3>Unidades de paisaje donde hay registros con coordenadas</h3><ul class="tags">${F.ups_gps.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>`);
-  return parts.length ? parts.join("") + `<p class="cite">Mapa de formaciones vegetales y unidades de paisaje: ${esc(refCite("ecosistemas"))}.</p>` : `<p class="muted">Sin asignación a formaciones vegetales ni unidades de paisaje.</p>`;
+  return ambientes + (parts.length ? parts.join("") + `<p class="cite">Mapa de formaciones vegetales y unidades de paisaje: ${esc(refCite("ecosistemas"))}.</p>` : ambientes ? "" : `<p class="muted">Sin asignación a formaciones vegetales ni unidades de paisaje.</p>`);
 }
 
 async function drawMap(ficha, matrix, spId) {
