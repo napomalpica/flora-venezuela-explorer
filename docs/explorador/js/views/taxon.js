@@ -493,7 +493,8 @@ function resumenGuayana(sp, F, rasgosDB, obras) {
   if (!vols.length) return "";
   const R = rasgosDB.species[String(sp.id)] || [];
   const filas = [];
-  const como = comoEs(R, sp);
+  // El porte solo ya está en «Forma de vida»: se dice si la obra añade algo más
+  const como = R.some((r) => r.alt || r.flor || r.fruto || r.modo?.length) ? comoEs(R, sp) : "";
   if (como) filas.push(["Cómo es", esc(como)]);
   // Ambientes y, si la obra lo dice, la cima, las laderas o la base de un lugar donde crece silvestre
   const amb = [...new Set(R.flatMap((r) => r.amb || []))].slice(0, 7);
@@ -510,7 +511,6 @@ function resumenGuayana(sp, F, rasgosDB, obras) {
   if (!filas.length) return "";
   const pags = [...new Set(R.map((r) => r.p))].sort((x, y) => x - y);
   return `<article class="desc-src resumen-gy">
-      <h3>En pocas palabras, en la Guayana venezolana</h3>
       <dl class="desc-dl">${filas.map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join("")}</dl>
       <p class="cite">Datos tomados de la <i>Flora of the Venezuelan Guayana</i> (${esc(vols.map((r) => citaEnTexto(obraCite(obras, r.id))).join("; "))}${pags.length ? `, p. ${pags.join(", ")}` : ""}), resumidos para este portal.</p>
     </article>`;
