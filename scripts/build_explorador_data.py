@@ -144,7 +144,7 @@ def load_json(p: Path):
 
 # celdas.json no guarda ids de especie, pero su «gps_celda» va en paralelo, posición a posición, a
 # ocurrencias_gps.json: lleva el mismo sello para delatar que uno se regeneró sin el otro (auditoría C1).
-CON_IDS_DE_ESPECIE = {"evidencia.json", "conservacion.json", "protologos.json", "ejemplares_etiqueta.json", "wcvp.json", "catalogo_nombres.json", "nombres_comunes.json", "rasgos_fvg.json", "areas_gps.json", "celdas.json"}
+CON_IDS_DE_ESPECIE = {"evidencia.json", "conservacion.json", "protologos.json", "ejemplares_etiqueta.json", "wcvp.json", "catalogo_nombres.json", "nombres_comunes.json", "nombres_buscador.json", "rasgos_fvg.json", "areas_gps.json", "celdas.json"}
 
 
 def dump_json(obj, p: Path) -> None:
@@ -1333,7 +1333,7 @@ def _filas_con_powo(cfg):
         for campo in ("nombre_comun", "sinonimos", "remisiones"):
             for x in (r.get(campo) or "").split(";"):
                 x = x.strip()
-                if x and x.lower() not in vistos:
+                if x and x != "comp" and not x.startswith("(") and x.lower() not in vistos:
                     vistos.add(x.lower())
                     vern.append(x)
         taxon = (r.get("nombre_cruzado") or r["binomio"]).strip()
@@ -1341,8 +1341,66 @@ def _filas_con_powo(cfg):
         yield int(r["pagina"]), taxon, vern, {r["powo_id"]}
 
 
+def _fuentes_nombres_revisadas():
+    """Obras regionales, Flora of the Venezuelan Guayana y etiquetas de herbario leídas por
+    scripts/extraer_nombres_comunes.py, más las fichas del Libro Rojo 2020:
+    (id, cita breve, obra, alcance, [(pagina, taxon, nombres, {powo_id})])."""
+    citas_obras = {r["id_obra"]: r["cita_corta"] for r in _leer_csv(CUR / "citas_obras.csv")}
+    por_obra = defaultdict(list)
+    for r in _leer_csv(CUR / "nombres_comunes_obras.csv"):
+        if r["decision"] not in ("", "excluir"):
+            raise SystemExit(f"nombres_comunes_obras.csv: decision desconocida: {r['decision']}")
+        if not r["decision"]:
+            nombres = [n for n in (r["nombres_corregidos"] or r["nombres"]).split("; ") if n]
+            por_obra[r["id_obra"]].append((r["pagina"], r["taxon"], nombres, {r["powo_id"]}))
+    for oid, filas in por_obra.items():
+        m = load_json(ROOT / "data-fuentes" / "regionales" / "compilado" / f"{oid}.json")["meta"]
+        cita = re.sub(r" \((.*)\)$", r" \1", citas_obras[oid])      # «Dorr (2014)» -> «Dorr 2014», como las demás fuentes
+        yield oid, cita, m["titulo"], "nombres que la obra imprime junto a la especie", filas
+    lr = [(r["pagina_libro"], r["nombre"], [n.strip(" .") for n in r["nombre_comun"].split(",") if n.strip(" .")], r["nombre"])
+          for r in _leer_csv(F_LR_FICHAS) if r["nombre_comun"]]
+    yield "libro_rojo_2020", "Huérfano et al. 2020", "Libro Rojo de la Flora Venezolana", "nombres de la ficha de la especie (fichas del estado Lara)", lr
+    etq = defaultdict(list)
+    for r in _leer_csv(CUR / "nombres_comunes_etiquetas.csv"):
+        if r["decision"] not in ("", "excluir"):
+            raise SystemExit(f"nombres_comunes_etiquetas.csv: decision desconocida: {r['decision']}")
+        if not r["decision"]:
+            etq[(r["powo_id"], r["especie"])].append(r)
+    # Quinto campo: el ejemplar de cada nombre, en el mismo orden
+    yield "etiquetas", "GBIF", "Etiquetas de herbario", "nombre escrito por el colector en la etiqueta de un ejemplar de Venezuela", [
+        ("", e, [r["nombre"] for r in rs], {p}, [r["ejemplares"].split("; ")[0] for r in rs]) for (p, e), rs in etq.items()]
+
+
+def clave_nombre(n: str) -> str:
+    """Nombre común sin tildes, guiones, apóstrofos ni paréntesis: dos grafías con la misma clave son el mismo nombre."""
+    n = "".join(c for c in unicodedata.normalize("NFD", re.sub(r"\([^)]*\)", " ", n)) if not unicodedata.combining(c))
+    return " ".join(re.findall(r"[^\W_]+", n.lower()))
+
+
+def build_nombres_buscador(especies, flora):
+    """nombres_buscador.json: índice inverso para el buscador, [nombre, [id, nº de fuentes, …]]. Los de la UICN
+    no se repiten: ya van en flora.json (campo 18)."""
+    grafias, quien = defaultdict(Counter), defaultdict(lambda: defaultdict(set))
+    for sid, filas in especies.items():
+        for f in filas:
+            for n in f[3]:
+                k = clave_nombre(n)
+                if len(k) < 2:
+                    continue
+                limpio = " ".join(re.sub(r"\([^)]*\)", " ", n).split()).strip(" .,;")
+                grafias[k][limpio[:1].upper() + limpio[1:]] += 1
+                quien[k][int(sid)].add(f[0])
+    # La grafía que se muestra: la más usada; la que lleva tildes cuenta por tres, porque muchas obras y
+    # etiquetas las omiten
+    tildes = lambda n: sum(ord(c) > 127 for c in n)  # noqa: E731
+    nombres = [[max(grafias[k].items(), key=lambda x: (x[1] * (3 if tildes(x[0]) else 1), x[0]))[0],
+                [v for sid, o in sorted(quien[k].items(), key=lambda x: (-len(x[1]), x[0])) for v in (sid, len(o))]] for k in sorted(quien)]
+    dump_json({"meta": {"campos": ["nombre", "id_especie, numero_de_fuentes, ..."]}, "nombres": nombres}, OUT / "nombres_buscador.json")
+    log(f"   buscador: {len(nombres):,} nombres comunes distintos")
+
+
 def build_nombres_comunes(flora):
-    log("5c) Nombres comunes de las obras (Flora de los Llanos, Pittier 1926)...")
+    log("5c) Nombres comunes de las obras y de las etiquetas de herbario...")
     pid_to_id = {s[19]: s[0] for s in flora["species"]}
     out, meta = defaultdict(list), {}
     for oid, cfg in NOMBRES_COMUNES.items():
@@ -1369,7 +1427,25 @@ def build_nombres_comunes(flora):
             out[str(next(iter(ids)))].append([oid, pagina, taxon, vern])
         meta[oid] = {k: cfg[k] for k in ("cita", "obra", "alcance")}
         log(f"   {oid}: {n_tax} taxones con nombres comunes; {n_tax - n_sin} unidos a una especie, {n_sin} sin especie")
-    dump_json({"meta": {"fuentes": meta, "campos": ["obra", "pagina", "taxon_impreso", "nombres"]},
+    por_nombre = {s[3]: s[0] for s in flora["species"]}
+    sinon = defaultdict(set)
+    for x in flora["synonyms"]:
+        sinon[x[0]].add(x[1])
+    for oid, cita, obra, alcance, filas in _fuentes_nombres_revisadas():
+        n_sin = 0
+        for pagina, taxon, vern, pids, *resto in filas:
+            if isinstance(pids, str):       # el Libro Rojo da el nombre, no el identificador
+                ids = {por_nombre[pids]} if pids in por_nombre else sinon[" ".join(pids.split()[:2])]
+            else:
+                ids = {pid_to_id[p] for p in pids if p in pid_to_id}
+            if len(ids) != 1:
+                n_sin += 1
+                continue
+            out[str(next(iter(ids)))].append([oid, int(pagina) if str(pagina).isdigit() else pagina, taxon, vern, *resto])
+        meta[oid] = {"cita": cita, "obra": obra, "alcance": alcance}
+        log(f"   {oid}: {len(filas)} taxones con nombres comunes; {n_sin} sin especie")
+    build_nombres_buscador(out, flora)
+    dump_json({"meta": {"fuentes": meta, "campos": ["obra", "pagina", "taxon_impreso", "nombres", "ejemplares (solo etiquetas)"]},
                "species": dict(out)}, OUT / "nombres_comunes.json")
     log(f"   especies con nombres comunes: {len(out):,}")
 

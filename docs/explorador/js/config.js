@@ -406,6 +406,7 @@ export const PATHS = {
   endemismoDuda: "data/endemismo_en_duda.json",
   // Nivel de respaldo florístico para especies sin POWO ni bibliografía venezolana (auditar_respaldo_especies.py)
   respaldo: "data/respaldo.json",
+  nombresBuscador: "data/nombres_buscador.json",
   // Plantas citadas como invasoras, con cita y página (scripts/invasoras.py)
   invasoras: "data/invasoras.json",
   // Ejemplares cultivados de GBIF con coordenada (generar_ocurrencias_gps.py): evidencia «Cultivada (herbario)»

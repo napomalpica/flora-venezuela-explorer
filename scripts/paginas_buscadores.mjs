@@ -82,7 +82,7 @@ function estados(sp) {
 }
 const estatus = (sp) => (DB.meta.cultivada_catalogo?.[sp.powoId] && ESTATUS_CULTIVADA[sp.bio]) || DB.meta.bio_statuses[sp.bio];
 const nombresComunes = (sp) => [
-  ...(VERN.species[String(sp.id)] || []).map(([oid, pag, , noms]) => `${esc(noms.join(", "))} (${esc(VERN.meta.fuentes[oid]?.cita || oid)}, p. ${esc(pag)})`),
+  ...(VERN.species[String(sp.id)] || []).map(([oid, pag, , noms]) => `${esc(noms.join(", "))} (${oid === "etiquetas" ? "etiquetas de herbario" : `${esc(VERN.meta.fuentes[oid]?.cita || oid)}, p. ${esc(pag)}`})`),
   ...(sp.vern ? [`${esc(sp.vern)} (${esc(refIn("iucn"))})`] : []),
 ];
 const categorias = (sp) => [

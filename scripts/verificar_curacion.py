@@ -53,6 +53,8 @@ definición de cada regla (altitud_obras.cargar, build_explorador_data.load_prot
       caracteres ilegibles en los textos publicados.
   C22 rasgos_fvg.csv (scripts/rasgos_fvg.py): solo el vocabulario propio en español, nunca frases de la obra;
       lugares existentes, alturas posibles y todo lo publicado sale del CSV.
+  C23 nombres comunes (scripts/extraer_nombres_comunes.py): todo nombre publicado tiene obra y página, o el
+      ejemplar de su etiqueta, y sale de su CSV; el índice del buscador los contiene todos.
   C20 endemicas_en_duda.csv (scripts/endemismo_en_duda.py): filas válidas y publicadas, solo en especies que
       siguen siendo endémicas en flora.json (la nota no cambia el estatus).
   C16 Bloques de las fichas (scripts/fichas_bloques.py): copia exacta de sus archivos de origen.
@@ -690,6 +692,31 @@ def c22_rasgos_fvg() -> None:
     check(not extra, f"{len(pub)} especies publicadas, todas desde el CSV" + (f"; de más: {extra[:5]}" if extra else ""))
 
 
+def c23_nombres_comunes() -> None:
+    print("\n== C23 nombres comunes de las obras y de las etiquetas (scripts/extraer_nombres_comunes.py)")
+    from build_explorador_data import clave_nombre
+    from flora_hash import flora_hash_actual
+    exp = ROOT / "docs" / "explorador" / "data"
+    leer = lambda p: json.loads(p.read_text(encoding="utf-8"))  # noqa: E731
+    J, B = leer(exp / "nombres_comunes.json"), leer(exp / "nombres_buscador.json")
+    check(B["meta"]["flora_hash"] == J["meta"]["flora_hash"] == flora_hash_actual(), "sello de flora.json al día")
+    def filas(n):
+        with open(ROOT / "data-curacion" / n, encoding="utf-8") as fh:
+            return list(csv.DictReader(fh))
+    obras, etq = filas("nombres_comunes_obras.csv"), filas("nombres_comunes_etiquetas.csv")
+    sin = [r["taxon"] for r in obras if not r["pagina"] or not r["powo_id"]] + [r["especie"] for r in etq if not r["ejemplares"] or not r["powo_id"]]
+    check(not sin, f"{len(obras)} filas de obras con su página y {len(etq)} nombres de etiquetas con su ejemplar" + (f"; sin fuente: {sin[:5]}" if sin else ""))
+    csv_ok = {(r["id_obra"], n) for r in obras if not r["decision"] for n in (r["nombres_corregidos"] or r["nombres"]).split("; ")}
+    csv_ok |= {("etiquetas", r["nombre"]) for r in etq if not r["decision"]}
+    propias = {o for o, _ in csv_ok}
+    extra = [(f[0], n) for l in J["species"].values() for f in l if f[0] in propias for n in f[3] if (f[0], n) not in csv_ok]
+    sin_ref = [f[0] for l in J["species"].values() for f in l if f[0] not in J["meta"]["fuentes"] or not (f[1] or (f[0] == "etiquetas" and len(f[4]) == len(f[3])))]
+    check(not extra and not sin_ref, f"{len(J['species'])} especies con nombres, todos desde su fuente" + (f"; mal: {extra[:5]} {sin_ref[:5]}" if extra or sin_ref else ""))
+    idx = {clave_nombre(n): set(v[::2]) for n, v in B["nombres"]}
+    faltan = [n for s, l in J["species"].items() for f in l for n in f[3] if len(clave_nombre(n)) > 1 and int(s) not in idx.get(clave_nombre(n), ())]
+    check(not faltan, f"{len(idx)} nombres distintos en el índice del buscador" + (f"; faltan: {faltan[:5]}" if faltan else ""))
+
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")   # la consola de Windows (cp1252) no tiene «−»
     c1_estructura()
@@ -714,6 +741,7 @@ def main() -> int:
     c20_endemismo_en_duda()
     c21_descripciones()
     c22_rasgos_fvg()
+    c23_nombres_comunes()
     print()
     if fallos:
         print(f"{len(fallos)} comprobaciones fallidas.")

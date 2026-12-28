@@ -3,7 +3,7 @@
 //   carril de grupos | menú de capas/filtros | mapa | leyenda | panel de análisis
 // =============================================================================
 import { LAYERS, LAYER_GROUPS, ESFUERZO_VISTAS, BASEMAPS, DEFAULT_BASEMAP, STATES, CONS, CONS_ORDER, BIO_COLORS, EVIDENCE, EVIDENCE_BY_KEY, PAGE_SIZE, WORK_KEYS, EVIDENCE_GROUPS, NOMBRE_LLANO, VINCULOS_OBRA, DEFAULT_EV_KEYS, CHOR_DEFAULT_KEYS, COUNTED_KEYS, cuentaComoPresencia, REGIONES_PAISAJE, RESPALDO_NIVELES, INVASORAS, iucnDownloadDate, consLabel, consInk, csvCons, refName, citaEnTexto, REFS, ESEQUIBO } from "../config.js";
-import { DB, loadJSON, getEvidence, getGpsPoints, getCultivadas, getEjemplaresEtiqueta, getEcoFlora, getObras, getRespaldo, getInvasoras, nivelesRespaldo, nivelLabel, respSinContar, estatusOpciones, estatusLabel, leerFiltros, applyFilters, facetPools, FILTER_DEFAULTS, filtersActive, norm, multi, toggleValue, matchOne, taxonHref } from "../store.js";
+import { DB, loadJSON, getEvidence, getGpsPoints, getCultivadas, getEjemplaresEtiqueta, getEcoFlora, getObras, getRespaldo, getInvasoras, nivelesRespaldo, nivelLabel, respSinContar, estatusOpciones, estatusLabel, leerFiltros, applyFilters, facetPools, FILTER_DEFAULTS, filtersActive, norm, multi, toggleValue, matchOne, taxonHref, vernCoincide } from "../store.js";
 import { resolveArea, countEvidence, evidenceDef, matchEvidence, orderedKeys, presenceClass } from "../evidence.js";
 import { setQuery } from "../nav.js";
 import { $, $$, esc, fmt, pct, h, sciName, sciAuth, consBadge, evBadge, barList, stackBar, widget, fold, pager, downloadCSV, slug, toast, ICONS, loadVendor, mqPhone, mapTouchOptions, MAP_LOCALE, respaldoAyuda, notaSinContar, estatusAyuda } from "../ui.js";
@@ -1130,7 +1130,7 @@ function ecoNamesOf(id) {
 function speciesRows(sel) {
   const q = norm(S.listQ);
   let rows = sel.map((id) => ({ sp: DB.byId.get(id), r: S.evMap.get(id) }));
-  if (q) rows = rows.filter(({ sp }) => norm(sp.name).includes(q) || norm(sp.family).includes(q));
+  if (q) rows = rows.filter(({ sp }) => sp._q.name.includes(q) || sp._q.family.includes(q) || vernCoincide(sp, q));
   // Filtro altitudinal (solapamiento del rango de la especie con el intervalo elegido)
   const lo = S.altLo === "" ? null : Number(S.altLo), hi = S.altHi === "" ? null : Number(S.altHi);
   if (lo != null || hi != null) {
@@ -1179,7 +1179,7 @@ function speciesList(sel) {
   const slice = rows.slice((S.page - 1) * PAGE_SIZE, S.page * PAGE_SIZE);
   const body = `
     <div class="list-tools">
-      <input type="search" id="list-q" placeholder="Filtrar por nombre o familia" value="${esc(S.listQ)}" />
+      <input type="search" id="list-q" placeholder="Filtrar por nombre, nombre común o familia" value="${esc(S.listQ)}" />
       <label class="sort-lbl">Ordenar por
       <select id="list-sort" aria-label="Ordenar la lista por">
         ${[["name", "Nombre científico (A–Z)"], ["family", "Familia (A–Z)"], ["ev", "Registrada por más fuentes"], ["rec", "Más registros con coordenadas"]].slice(0, o ? 2 : 4).map(([v, l]) => `<option value="${v}" ${S.sort === v ? "selected" : ""}>${l}</option>`).join("")}

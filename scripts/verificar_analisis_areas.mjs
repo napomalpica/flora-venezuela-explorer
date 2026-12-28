@@ -733,5 +733,23 @@ for (const [OID, CORTA] of [["flora_llanos_duno_2007", "Flora de los Llanos"], [
   }
 }
 
+// --- R23: buscador por nombre común
+{
+  const { search, applyFilters, FILTER_DEFAULTS, coincidencia, DB } = store;
+  const lista = (q) => applyFilters({ ...FILTER_DEFAULTS(), q }).map((s) => [coincidencia(s, q), s]).sort((a, b) => a[0][0] - b[0][0] || a[0][1] - b[0][1]).map((x) => x[1].name);
+  for (const [q, sp] of [["Manaca", "Euterpe oleracea"], ["manaka", "Euterpe oleracea"], ["Manacas", "Euterpe oleracea"], ["moriche", "Mauritia flexuosa"], ["merey", "Anacardium occidentale"], ["guasimo", "Guazuma ulmifolia"]]) {
+    const s = search(q, 10);
+    check(s.slice(0, 2).some((x) => x.sp?.name === sp) && lista(q)[0] === sp, `R23 «${q}» → ${sp}, la primera en las sugerencias y en la lista`);
+  }
+  // Ninguna planta que cuenta queda fuera al buscar un nombre común suyo
+  let mal = 0, n = 0;
+  for (let i = 0; i < DB.vernIndex.length; i += 37) {
+    const e = DB.vernIndex[i], res = new Set(applyFilters({ ...FILTER_DEFAULTS(), q: e.label }));
+    n++; if (e.sps.some(([sp]) => sp.cuenta && !res.has(sp)) || !search(e.label, 10).some((x) => x.t === "vern" && x.k === e.k)) mal++;
+  }
+  check(!mal, `R23 ${n - mal} de ${n} nombres comunes encuentran todas sus plantas`);
+  check(search("Euterpe oleracea", 10)[0]?.sp?.name === "Euterpe oleracea" && search("arecaceae", 10)[0]?.t === "fam", "R23 un nombre científico o una familia siguen saliendo primero");
+}
+
 console.log(`\n${fails ? `${fails} comprobación(es) FALLIDA(S)` : "Todas las comprobaciones correctas"}.`);
 process.exit(fails ? 1 : 0);

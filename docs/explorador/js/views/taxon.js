@@ -1,6 +1,6 @@
 // Ficha de especie (inspirada en POWO): nomenclatura, distribución por fuente,
 // distribución global WCVP, conservación, ecología, bibliografía y sinónimos.
-import { DB, loadJSON, taxonHref, speciesFromArg, getFicha, getObras, getEcoFlora, getRespaldo, getInvasoras } from "../store.js";
+import { DB, loadJSON, taxonHref, speciesFromArg, getFicha, getObras, getEcoFlora, getRespaldo, getInvasoras, norm, clave } from "../store.js";
 import { dibujarEsequibo } from "../esequibo.js";
 import { evidenceDef, orderedKeys } from "../evidence.js";
 import { STATES, CONS, BASEMAPS, EVIDENCE, REFS, refFull, STATE_LIST_KEYS, COUNTED_KEYS, AUDIT_KEYS, EVIDENCE_BY_KEY, cuentaComoPresencia, refName, refIn, refCite, refParen, citaEnTexto, notaPosterior, synStatus, RESPALDO_NIVELES, NOMBRES_CUESTIONADOS, CUESTIONADA_DOCUMENTADA, ENDEMISMO_DUDA, CUESTIONADA_POWO, REGISTRO_DUDOSO, INVASORAS, gradoInvasion, citaFicha, enlacesAviso, PROYECTO, CORRECCIONES_GBIF, ESTATUS_CULTIVADA } from "../config.js";
@@ -124,8 +124,8 @@ export async function render(root, { args }) {
         ${sp.lr !== "NE" ? `<span class="pill-c">Libro Rojo ${consBadge(sp.lr, `${refName("libroRojo")}`)}</span>` : ""}
         ${sp.iu !== "NE" ? `<span class="pill-c">UICN ${consBadge(sp.iu, "UICN")}</span>` : ""}
       </div>
-      ${sp.vern ? `<p class="vern-line">Nombres comunes registrados por la UICN: ${esc(sp.vern)}</p>` : ""}
       ${nombresComunesObras(vernDB, sp)}
+      ${sp.vern ? `<p class="vern-line">Nombres comunes que registra la UICN, también de otros países: ${esc(sp.vern)}</p>` : ""}
     </div>
     <nav class="taxon-tabs"><div class="page">${sections.map(([id, l]) => `<a href="#sec-${id}" data-sec="${id}">${esc(l)}</a>`).join("")}</div></nav>
   </div>
@@ -286,7 +286,7 @@ export async function render(root, { args }) {
     e.preventDefault();
     document.getElementById(`sec-${a.dataset.sec}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
   }));
-  referenciasFicha(root, invDB, IV, ED);
+  referenciasFicha(root, invDB, IV, ED, obras);
   drawMap(ficha, matrix, sp.id);
   loadGallery(sp);
 }
@@ -294,7 +294,7 @@ export async function render(root, { args }) {
 // Lista de referencias de la ficha: se busca en el propio texto cada cita corta de REFS (y de las obras de
 // invasoras), así que toda cita «(Autor año)» tiene su referencia completa y no sobra ninguna. Las obras
 // regionales y los protólogos llevan la suya en su sección.
-function referenciasFicha(root, invDB, IV, ED) {
+function referenciasFicha(root, invDB, IV, ED, obras) {
   const ul = root.querySelector("#refs-ficha");
   if (!ul) return;
   const txt = root.querySelector(".taxon-hero").textContent + root.querySelector(".taxon-body").textContent;
@@ -302,6 +302,11 @@ function referenciasFicha(root, invDB, IV, ED) {
   const refs = new Set(Object.keys(REFS).filter((k) => citada(refCite(k))).map((k) => refFull(k)));
   for (const [id] of IV?.o || []) if (invDB.meta.obras[id]) refs.add(invDB.meta.obras[id].cita);
   for (const e of ED) if (e.r) refs.add(e.r);
+  // Obras de los nombres comunes que no citan la especie por estado: su referencia no está en otra sección
+  for (const id of (root.querySelector(".vern-obras")?.dataset.obras || "").split(" ")) {
+    const c = obras.get(id)?.cita_completa;
+    if (c && !txt.includes(c)) refs.add(c);
+  }
   ul.innerHTML = [...refs].sort((a, b) => a.localeCompare(b, "es")).map((r) => `<li class="cite">${esc(r)}</li>`).join("");
 }
 
@@ -949,14 +954,31 @@ function nombreCatalogoBlock(CN, sp, W) {
 }
 
 
-// Nombres comunes que imprime una obra junto al taxón (nombres_comunes.json; hoy la Flora de los
-// Llanos, cabecera de cada entrada): con su cita y página, y el taxón tal como lo imprime la obra si
-// no es el nombre aceptado (una variedad, un sinónimo).
+// Nombres comunes de las obras y de las etiquetas de herbario (nombres_comunes.json): arriba, cada nombre una vez,
+// primero los que dan más fuentes; plegado, quién lo dice, con la página o el ejemplar y el taxón tal como lo
+// imprime la obra si no es el nombre aceptado (una variedad, un sinónimo). Ninguna fuente se mezcla con otra.
 function nombresComunesObras(vernDB, sp) {
   const filas = vernDB?.species[String(sp.id)] || [];
-  return filas.map(([oid, pag, taxon, nombres]) => {
+  if (!filas.length) return "";
+  const M = new Map();
+  for (const [oid, pag, taxon, nombres, ejemplares] of filas) nombres.forEach((n, i) => {
+    const k = clave(n);
+    if (!k) return;
+    if (!M.has(k)) M.set(k, { grafias: new Map(), fuentes: new Map() });
+    const e = M.get(k), g = n.replace(/\s*\([^)]*\)/g, "").trim(), G = g.charAt(0).toUpperCase() + g.slice(1);
+    e.grafias.set(G, (e.grafias.get(G) || 0) + 1);
+    if (e.fuentes.has(oid)) return;
     const f = vernDB.meta.fuentes[oid] || {};
-    const como = taxon !== sp.name ? `, como ${sciName(taxon)}` : "";
-    return `<p class="vern-line" title="${esc(f.alcance || "")}">Nombres comunes según <i>${esc(f.obra || oid)}</i> (${esc(f.cita || "")}, p. ${pag}${como}): ${esc(nombres.join(", "))}</p>`;
-  }).join("");
+    const entre = n.match(/\(([^)]+)\)/)?.[1];   // la región o la lengua que da la obra
+    const como = taxon !== sp.name && oid !== "etiquetas" ? `, como ${sciName(taxon)}` : "";
+    e.fuentes.set(oid, oid === "etiquetas" ? `etiqueta de herbario: ${esc(ejemplares?.[i] || "")}${entre ? `, «${esc(entre)}»` : ""}`
+      : `<span title="${esc(`${f.obra || ""}. ${f.alcance || ""}`)}">${esc(f.cita || oid)}, p. ${esc(pag)}${entre ? `, «${esc(entre)}»` : ""}${como}</span>`);
+  });
+  const conTilde = (n) => (norm(n) === n.toLowerCase() ? 0 : 1);
+  const L = [...M.values()].map((e) => ({ label: [...e.grafias].sort((a, b) => b[1] - a[1] || conTilde(b[0]) - conTilde(a[0]))[0][0], fuentes: [...e.fuentes.values()] }))
+    .sort((a, b) => b.fuentes.length - a.fuentes.length || a.label.localeCompare(b.label, "es"));
+  const MAX = 12, resto = L.length - MAX;
+  return `<div class="vern-line vern-obras" data-obras="${esc([...new Set(filas.map((f) => f[0]))].join(" "))}">
+    <p>Nombres comunes en Venezuela: ${L.slice(0, MAX).map((e) => `<b>${esc(e.label)}</b>`).join(", ")}${resto > 0 ? ` y ${resto} más` : ""}</p>
+    <details><summary>Quién da cada nombre</summary><ul>${L.map((e) => `<li><a href="#/especies?q=${encodeURIComponent(e.label)}" title="Ver las plantas que llevan este nombre">${esc(e.label)}</a> <span>(${e.fuentes.join("; ")})</span></li>`).join("")}</ul></details></div>`;
 }

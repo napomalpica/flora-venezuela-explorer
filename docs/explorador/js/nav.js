@@ -28,15 +28,23 @@ export function attachSuggest(input, box, { onPick } = {}) {
     box.hidden = true;
     if (onPick) onPick(it);
     if (it.t === "fam") location.hash = `#/familia/${encodeURIComponent(it.label)}`;
+    else if (it.t === "vern" && !it.sp) location.hash = `#/especies?q=${encodeURIComponent(it.label)}`;   // lo llevan varias plantas
     else if (it.t === "gen") location.hash = `#/especies?genus=${encodeURIComponent(it.label)}`;
     else location.hash = taxonHref(it.sp);
     input.blur();
   };
+  // Un nombre común suele ser de varias plantas: el grupo dice cuántas y lleva a la lista; cada planta, a su ficha
+  const nombre = (it) => (it.de ? sciAuth(it.sp.name, it.sp.author) : it.t === "sp" ? sciAuth(it.label, it.sp.author) : it.t === "syn" ? sciName(it.label) : esc(it.label));
+  const detalle = (it) => {
+    if (it.de) return `${esc(it.label)} · ${esc(it.sp.family)}`;
+    if (it.t === "vern" && !it.sp) return `Nombre común de ${it.sps.length} plantas: ${it.sps.slice(0, 2).map((s) => sciName(s.name)).join(", ")}${it.sps.length > 2 ? "…" : ""}`;
+    return `${TYPE[it.t]}${it.sp && it.t !== "sp" ? ` → ${sciName(it.sp.name)}` : ""}${it.sp ? ` · ${esc(it.sp.family)}` : ""}`;
+  };
   const draw = () => {
     if (!items.length) { box.hidden = true; return; }
-    box.innerHTML = items.map((it, i) => `<button type="button" class="sg${i === sel ? " sel" : ""}" data-i="${i}">
-      <span class="sg-name">${it.t === "fam" || it.t === "gen" ? esc(it.label) : it.t === "vern" ? esc(it.label) : it.t === "sp" ? sciAuth(it.label, it.sp.author) : sciName(it.label)}</span>
-      <span class="sg-meta">${TYPE[it.t]}${it.sp && it.t !== "sp" ? ` → ${sciName(it.sp.name)}` : ""}${it.sp ? ` · ${esc(it.sp.family)}` : ""}${it.sp && !it.sp.cuenta ? " · cuestionada, no se cuenta" : ""}</span></button>`).join("")
+    box.innerHTML = items.map((it, i) => `<button type="button" class="sg${i === sel ? " sel" : ""}${it.de ? " sg-de" : ""}" data-i="${i}">
+      <span class="sg-name">${nombre(it)}</span>
+      <span class="sg-meta">${detalle(it)}${it.sp && !it.sp.cuenta ? " · cuestionada, no se cuenta" : ""}</span></button>`).join("")
       + `<button type="button" class="sg sg-all" data-all="1">Ver todos los resultados para «${esc(input.value)}»</button>`;
     box.hidden = false;
   };

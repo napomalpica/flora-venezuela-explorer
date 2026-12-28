@@ -41,6 +41,7 @@ DERIVADOS = [
     "docs/explorador/data/wcvp.json",
     "docs/explorador/data/catalogo_nombres.json",
     "docs/explorador/data/nombres_comunes.json",
+    "docs/explorador/data/nombres_buscador.json",
     "docs/explorador/data/rasgos_fvg.json",
     "docs/explorador/data/areas_gps.json",
     "docs/explorador/data/celdas.json",

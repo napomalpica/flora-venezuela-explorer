@@ -29,6 +29,7 @@ export const DB = {
   genera: new Map(),    // genus -> [sp]
   families: new Map(),  // family -> [sp]
   searchIndex: [],      // [{k: texto normalizado, t: tipo, sp, label}]
+  vernIndex: [],        // [{k, f, label, sps: [[sp, nº de fuentes], …]}]: cada nombre común y las plantas que lo llevan
   ready: false,
 };
 
@@ -37,6 +38,7 @@ export const norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, 
 export async function initCore(onMsg = () => {}) {
   onMsg("Cargando catálogo taxonómico…");
   loadJSON("respaldo").catch(() => null);   // en paralelo: decide qué especies cuentan (getRespaldo)
+  loadJSON("nombresBuscador").catch(() => null);   // nombres comunes de las obras y de las etiquetas
   const json = await loadJSON("flora");
   const M = json.meta;
   // Etiquetas de fuentes nacionales: se conserva la original del pipeline
@@ -105,12 +107,13 @@ export async function initCore(onMsg = () => {}) {
   }));
   // Textos normalizados una sola vez para la búsqueda por texto (applyFilters); no son datos nuevos,
   // solo la misma normalización que antes se repetía en cada búsqueda.
-  for (const sp of DB.todas) sp._q = { name: norm(sp.name), family: norm(sp.family), vern: sp.vern ? norm(sp.vern) : "" };
+  for (const sp of DB.todas) sp._q = { name: norm(sp.name), family: norm(sp.family), vern: [] };
   for (const s of DB.synonyms) s._q = norm(s.name);
   for (const s of DB.synonyms) {
     const p = DB.byId.get(s.accId);
     if (p) p.synonyms.push(s);
   }
+  buildVernIndex(await loadJSON("nombresBuscador").catch(() => null), json);
   buildSearchIndex();
   DB.ready = true;
   return DB;
@@ -130,40 +133,125 @@ export function speciesFromArg(arg) {
   return null;
 }
 
+// --- Nombres comunes -------------------------------------------------------------------------
+// Clave de un nombre común: sin tildes, guiones ni apóstrofos («Pata e'vaca» = «pata e vaca»). La forma
+// sonora iguala además las grafías que suenan igual y el plural (manaka, manacas → manaca; guásimo → guasimo).
+export const clave = (s) => norm(s).replace(/\([^)]*\)/g, " ").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+const sonora = (k) => k.split(" ").map((w) => (w.length > 4 ? w.replace(/([aeiou])s$/, "$1").replace(/([lnrdz])es$/, "$1") : w)
+  .replace(/ph/g, "f").replace(/ch/g, "ʃ").replace(/qu(?=[ei])|c(?![ei])|q/g, "k").replace(/z|c(?=[ei])/g, "s").replace(/v/g, "b")
+  .replace(/ll/g, "y").replace(/^[gh]u(?=[aeio])/, "w").replace(/g(?=[ei])/g, "j").replace(/h/g, "").replace(/(.)\1/g, "$1")).join(" ");
+
+// Une los nombres de la UICN (flora.json) y los de las obras y etiquetas (nombres_buscador.json, con cuántas
+// fuentes dan cada nombre a cada especie). El archivo lleva los ids de flora.json: si no coincide el sello, no se usa.
+function buildVernIndex(datos, flora) {
+  const m = new Map();
+  const pon = (label, sp, n) => {
+    const k = clave(label);
+    if (k.length < 2) return;
+    if (!m.has(k)) m.set(k, { k, f: sonora(k), label, sps: new Map() });
+    const e = m.get(k);
+    e.sps.set(sp, (e.sps.get(sp) || 0) + n);
+  };
+  if (datos && (!flora.meta.flora_hash || datos.meta?.flora_hash === flora.meta.flora_hash)) {
+    for (const [label, l] of datos.nombres) for (let i = 0; i < l.length; i += 2) if (DB.byId.has(l[i])) pon(label, DB.byId.get(l[i]), l[i + 1]);
+  }
+  for (const sp of DB.todas) for (const v of new Set((sp.vern || "").split(/[,;]/).map((x) => x.trim()))) if (v) pon(v, sp, 0.5);   // la UICN reúne nombres de varios países: pesa menos
+  DB.vernIndex = [...m.values()].map((e) => ({ ...e, sps: [...e.sps].sort((a, b) => b[0].cuenta - a[0].cuenta || b[1] - a[1] || a[0].name.localeCompare(b[0].name)) }));
+  for (const e of DB.vernIndex) for (const [sp, n] of e.sps) sp._q.vern.push([e, n]);
+}
+
+// Cómo coincide un texto con otro: 0 igual, 1 empieza por él, 2 empieza una palabra, 3 dentro de una palabra
+const NO = 9;
+function nivel(k, q) {
+  if (k === q) return 0;
+  const i = k.indexOf(q);
+  if (i < 0) return NO;
+  return i === 0 ? 1 : k.includes(` ${q}`) ? 2 : 3;
+}
+// En un nombre común cuenta además cómo suena: entero (0,5) o una de sus palabras (4)
+function nivelVern(e, q, f) {
+  const n = nivel(e.k, q);
+  if (n && f.length > 3 && e.f === f) return 0.5;      // el mismo nombre con otra grafía: manaka, guásimo / guácimo
+  if (n !== NO) return n;
+  return f.length > 3 && ` ${e.f} `.includes(` ${f} `) ? 4 : NO;
+}
+
+// Nombre común de la especie que mejor coincide con el texto buscado: {label, n: nivel, fuentes} o null
+export function vernCoincide(sp, q) {
+  const k = clave(q), f = sonora(k);
+  if (k.length < 2) return null;
+  let mejor = null;
+  for (const [e, nf] of sp._q.vern) {
+    const n = nivelVern(e, k, f);
+    if (n !== NO && (!mejor || n < mejor.n || (n === mejor.n && nf > mejor.fuentes))) mejor = { label: e.label, n, fuentes: nf };
+  }
+  return mejor;
+}
+
+// Nombre común que se muestra en las listas: el que dan más fuentes venezolanas y, si no hay, el primero de la UICN
+export function vernPrincipal(sp) {
+  let m = null;
+  for (const [e, n] of sp._q.vern) if (n >= 1 && (!m || n > m[1])) m = [e.label, n];
+  return m ? m[0] : (sp.vern || "").split(/[,;]/)[0].trim();
+}
+
+// Orden por coincidencia con el texto: nombre científico o común igual, luego el que empieza, luego el resto
+export function coincidencia(sp, q) {
+  const nq = norm(q), v = vernCoincide(sp, q);
+  const nc = Math.min(nivel(sp._q.name, nq), nivel(sp._q.family, nq), ...sp.synonyms.map((s) => nivel(s._q, nq) + 0.5));
+  return [Math.min(nc, v ? v.n : NO), v ? -v.fuentes : 0];
+}
+
 function buildSearchIndex() {
   const idx = [];
-  // Familias y géneros primero: el recorrido de búsqueda se corta al llenar el cupo.
   for (const f of DB.families.keys()) idx.push({ k: norm(f), t: "fam", label: f });
   for (const g of DB.genera.keys()) idx.push({ k: norm(g), t: "gen", label: g });
-  for (const sp of DB.todas) {
-    idx.push({ k: norm(sp.name), t: "sp", sp, label: sp.name });
-    if (sp.vern) {
-      for (const v of sp.vern.split(/[,;]/)) {
-        const vv = v.trim();
-        if (vv) idx.push({ k: norm(vv), t: "vern", sp, label: vv });
-      }
-    }
-  }
+  for (const sp of DB.todas) idx.push({ k: sp._q.name, t: "sp", sp, label: sp.name });
   for (const s of DB.synonyms) {
     const sp = DB.byId.get(s.accId);
-    if (sp) idx.push({ k: norm(s.name), t: "syn", sp, label: s.name });
+    if (sp) idx.push({ k: s._q, t: "syn", sp, label: s.name });
   }
   DB.searchIndex = idx;
 }
 
+// Sugerencias del buscador. Se recorre todo el índice (nunca se corta por orden de llegada) y se ordena por
+// cómo coincide. Un nombre común que llevan varias plantas sale una vez, como grupo (t: "vern", sps), y si es
+// justo lo que se escribió, seguido de sus plantas.
+// Las especies cuestionadas no entran en la cuenta de un nombre, salvo que solo lo lleven ellas
+const plantas = (e) => {
+  const l = e.sps.map((x) => x[0]), c = l.filter((s) => s.cuenta), sps = c.length ? c : l;
+  return { sps, sp: sps.length === 1 ? sps[0] : null };
+};
+const RANGO = { vern: 0, fam: 1, gen: 2, sp: 3, syn: 4 };
 export function search(q, limit = 12) {
-  const nq = norm(q);
+  const nq = norm(q), kq = clave(q), fq = sonora(kq);
   if (nq.length < 2) return [];
-  const starts = [], contains = [];
+  const hits = [];
   for (const e of DB.searchIndex) {
-    const i = e.k.indexOf(nq);
-    if (i === 0) starts.push(e);
-    else if (i > 0) contains.push(e);
-    if (starts.length >= limit * 3) break;
+    const n = nivel(e.k, nq);
+    if (n !== NO) hits.push([n, e]);
   }
-  const rank = { fam: 0, gen: 1, sp: 2, syn: 3, vern: 4 };
-  starts.sort((a, b) => rank[a.t] - rank[b.t] || a.k.length - b.k.length);
-  return starts.concat(contains).slice(0, limit);
+  const vern = [];
+  if (kq.length > 1) for (const e of DB.vernIndex) {
+    const n = nivelVern(e, kq, fq);
+    if (n !== NO) vern.push([n, { t: "vern", k: e.k, label: e.label, ...plantas(e), peso: e.sps[0][1] }]);
+  }
+  const orden = (a, b) => a[0] - b[0] || RANGO[a[1].t] - RANGO[b[1].t] || (b[1].peso || 0) - (a[1].peso || 0) || a[1].k.length - b[1].k.length || a[1].k.localeCompare(b[1].k);
+  hits.sort(orden); vern.sort(orden);
+  const justo = vern.length && vern[0][0] < 1 ? vern.shift()[1] : null;
+  const out = justo ? [justo, ...(justo.sps.length > 1 ? justo.sps.slice(0, limit - 4).map((sp) => ({ t: "vern", k: justo.k, label: justo.label, sp, sps: [sp], de: true })) : [])] : [];
+  // Mitad para nombres científicos y mitad para comunes mientras haya de ambos, sin repetir especie
+  const vistas = new Set(out.filter((x) => x.sp).map((x) => x.sp));
+  const quedan = limit - out.length;
+  const nc = Math.max(quedan - Math.min(vern.length, Math.ceil(quedan / 2)), Math.min(hits.length, Math.floor(quedan / 2)));
+  const resto = [...hits.slice(0, nc * 2), ...vern.slice(0, Math.max(quedan - Math.min(hits.length, nc), 0))].sort(orden);
+  for (const [, e] of resto) {
+    if (out.length >= limit) break;
+    if (e.sp && vistas.has(e.sp)) continue;
+    if (e.sp) vistas.add(e.sp);
+    out.push(e);
+  }
+  return out;
 }
 
 // -- Registro de evidencias de una especie en un área -------------------------
@@ -400,6 +488,7 @@ const listaBase = (f) => ([...(multi(f.resp) || [])].some(sinContar) ? DB.todas 
 
 export function applyFilters(f, list = listaBase(f)) {
   const q = norm(f.q);
+  const kq = clave(f.q), fq = sonora(kq);
   const synHit = q ? new Set(DB.synonyms.filter((s) => (s._q ?? norm(s.name)).includes(q)).map((s) => s.accId)) : null;
   const fam = multi(f.family), gen = multi(f.genus), cla = multi(f.clade), hab = multi(f.habit), bio = multi(f.bio);
   const lr = multi(f.lr), iu = multi(f.iu), src = multi(f.src), thr = multi(f.threat), ubic = multi(f.ubic), resp = multi(f.resp);
@@ -419,8 +508,8 @@ export function applyFilters(f, list = listaBase(f)) {
     }
     if (resp && sp.resp != null && !resp.has(String(sp.resp))) return false;
     if (q) {
-      const n = sp._q || { name: norm(sp.name), family: norm(sp.family), vern: sp.vern ? norm(sp.vern) : "" };
-      const hit = n.name.includes(q) || n.family.includes(q) || (n.vern && n.vern.includes(q)) || synHit.has(sp.id);
+      const n = sp._q;
+      const hit = n.name.includes(q) || n.family.includes(q) || synHit.has(sp.id) || (kq && n.vern.some(([e]) => nivelVern(e, kq, fq) !== NO));
       if (!hit) return false;
     }
     return true;

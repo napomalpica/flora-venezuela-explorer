@@ -1,5 +1,5 @@
 // Catálogo de especies con facetas (conteos exactos, excluyendo la propia faceta).
-import { DB, facetPools, FILTER_DEFAULTS, getEvidence, getConservacion, getRespaldo, getInvasoras, nivelesRespaldo, nivelLabel, respSinContar, estatusOpciones, estatusLabel, leerFiltros, matchOne, multi, toggleValue, norm, taxonHref } from "../store.js";
+import { DB, facetPools, FILTER_DEFAULTS, getEvidence, getConservacion, getRespaldo, getInvasoras, nivelesRespaldo, nivelLabel, respSinContar, estatusOpciones, estatusLabel, leerFiltros, matchOne, multi, toggleValue, norm, taxonHref, coincidencia, vernCoincide, vernPrincipal } from "../store.js";
 import { setQuery } from "../nav.js";
 import { evidenceDef } from "../evidence.js";
 import { CONS, CONS_ORDER, PAGE_SIZE, BIO_COLORS, STATE_LIST_KEYS, consLabel, csvCons, refName, RESPALDO_NIVELES, INVASORAS } from "../config.js";
@@ -64,6 +64,14 @@ const CMP = {
   family: (a, b) => a.family.localeCompare(b.family) || a.name.localeCompare(b.name),
   src: (a, b) => b.src.length - a.src.length || a.name.localeCompare(b.name),
 };
+// Con un texto de búsqueda y sin otro orden elegido, primero lo que mejor coincide: el nombre igual, luego el que
+// empieza por él; entre nombres comunes iguales, el que dan más fuentes.
+const porCoincidencia = () => st.f.q && st.sort === "name";
+function ordena() {
+  if (!porCoincidencia()) { st.res.sort(CMP[st.sort] || CMP.name); return; }
+  const c = new Map(st.res.map((s) => [s, coincidencia(s, st.f.q)]));
+  st.res.sort((a, b) => { const x = c.get(a), y = c.get(b); return x[0] - y[0] || b.cuenta - a.cuenta || x[1] - y[1] || CMP.name(a, b); });
+}
 
 // Esqueleto fijo de la vista: se pinta una vez. Los cambios de filtro repintan solo las facetas y
 // la lista (el campo de texto conserva el foco); el orden y la página repintan solo la lista.
@@ -94,7 +102,7 @@ function refresh() {
   const P = facetPools(st.f, ["family", ...FACETS.map((fc) => fc.key)]);
   st.P = P;
   st.res = P.res;
-  st.res.sort(CMP[st.sort] || CMP.name);
+  ordena();
   const fq = $("#fq", root);
   if (fq && document.activeElement !== fq && fq.value !== st.f.q) fq.value = st.f.q;
   drawFacets();
@@ -152,17 +160,26 @@ function drawResults() {
         <div>
           <h1>${nEspecies(res.length)}</h1>
           <p class="muted">${active.length ? chips.map(([k, one]) => `<span class="chip">${chipLabel(k, one)} <button type="button" data-unset="${k}" data-val="${esc(one)}" aria-label="Quitar">×</button></span>`).join(" ") + ' <button type="button" class="link" id="clear-all">Limpiar todo</button>' : "Sin filtros: catálogo completo."}</p>
+          ${notaNombreComun(res)}
           ${notaConteo(res)}
         </div>
         <div class="results-tools">
           <button type="button" class="btn-ghost filters-toggle" id="filters-open" aria-controls="facets" aria-expanded="${document.body.classList.contains("filters-open")}">${ICONS.filter} Filtros${chips.length ? ` <b class="n-active">(${fmt(chips.length)} activo${chips.length > 1 ? "s" : ""})</b>` : ""}</button>
-          <select id="sort" aria-label="Ordenar">${[["name", "Nombre"], ["family", "Familia"], ["src", "Nº de fuentes"]].map(([v, l]) => `<option value="${v}" ${st.sort === v ? "selected" : ""}>Ordenar: ${l}</option>`).join("")}</select>
+          <select id="sort" aria-label="Ordenar">${[["name", porCoincidencia() ? "Coincidencia" : "Nombre"], ["family", "Familia"], ["src", "Nº de fuentes"]].map(([v, l]) => `<option value="${v}" ${st.sort === v ? "selected" : ""}>Ordenar: ${l}</option>`).join("")}</select>
           <a class="btn-ghost" href="#/mapa?${new URLSearchParams(Object.fromEntries(active)).toString()}">Ver en el mapa</a>
           <button type="button" class="btn-ghost" id="csv">${ICONS.download} CSV</button>
         </div>
       </header>
       <ol class="result-list">${slice.map(row).join("")}</ol>
       ${res.length ? pager(st.page, pages) : `<p class="empty">No hay especies con esta combinación de filtros.</p>`}`;
+}
+
+// Un nombre común no identifica una planta: se dice cuántas lo llevan
+function notaNombreComun(res) {
+  if (!st.f.q) return "";
+  const iguales = res.map((s) => vernCoincide(s, st.f.q)).filter((v) => v?.n === 0);
+  if (!iguales.length) return "";
+  return `<p class="small muted nota-conteo">${iguales.length === 1 ? "Una planta se conoce" : `${fmt(iguales.length)} plantas distintas se conocen`} como «${esc(iguales[0].label)}»; van primero${iguales.length > 1 ? ", empezando por las que tienen ese nombre en más fuentes" : ""}.</p>`;
 }
 
 // Qué especies quedan fuera del total (o, si el lector marcó su nivel, cuáles de la lista no cuentan)
@@ -200,8 +217,10 @@ function chipLabel(k, v) {
 
 function row(s) {
   const bio = DB.meta.bio_statuses[s.bio];
+  const v = st.f.q ? vernCoincide(s, st.f.q) : null;     // el nombre común que coincide con lo buscado, no otro
+  const vern = v ? `<b>${esc(v.label)}</b>` : esc(vernPrincipal(s));
   return `<li class="result">
-    <div class="r-name"><a href="${taxonHref(s)}">${sciAuth(s.name, s.author)}</a>${s.vern ? ` <span class="vern">${esc(s.vern.split(/[,;]/)[0])}</span>` : ""}</div>
+    <div class="r-name"><a href="${taxonHref(s)}">${sciAuth(s.name, s.author)}</a>${vern ? ` <span class="vern">${vern}</span>` : ""}</div>
     <div class="r-meta"><a href="#/familia/${encodeURIComponent(s.family)}">${esc(s.family)}</a> · ${esc(s.habit)} · <span class="bio bio-${s.bio}">${esc(bio)}${INVASORAS[s.inv] ? ` › ${esc(estatusLabel(`${s.bio}.${s.inv}`))}` : ""}</span>${s.synCount ? ` · ${fmt(s.synCount)} sinónimo${s.synCount > 1 ? "s" : ""}` : ""}</div>
     <div class="r-badges">${s.lr !== "NE" ? consBadge(s.lr, refName("libroRojo")) : ""}${s.iu !== "NE" ? consBadge(s.iu, "UICN") : ""}${s.src.map((i) => evBadge(evidenceDef(`src${i}`))).join("")}${respaldoPill(s.resp)}</div>
   </li>`;
@@ -221,7 +240,7 @@ function bind() {
   el.addEventListener("change", (e) => {
     const i = e.target;
     if (i.matches(".facet input[type=checkbox]")) { st.f[i.dataset.key] = toggleValue(st.f[i.dataset.key], i.value); changed(); }
-    else if (i.id === "sort") { st.sort = i.value; st.res.sort(CMP[st.sort] || CMP.name); sync(); drawResults(); }
+    else if (i.id === "sort") { st.sort = i.value; ordena(); sync(); drawResults(); }
   });
   el.addEventListener("click", (e) => {
     const b = e.target.closest("button, [data-close-filters]");
