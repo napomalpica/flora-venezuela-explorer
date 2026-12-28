@@ -266,6 +266,9 @@ NOMENCL = re.compile(r"\b(?:1[789]\d\d|20[0-2]\d)\b")
 def describe(pre):
     """(texto de la descripción, frase del hábitat)."""
     pre = arregla(pre).strip(" ,.")
+    # «Meded. Bot. Mus. Herb. Rijks Univ. Utrecht», «Bull. Herb. Boissier», «Gray Herb.»: revistas, no una hierba
+    pre = re.sub(r"\bGray Herb\b|\bHerb(?=\.? (?:Rijks|Boiss|IS\b|Van\b|Utrecht|Pedem|P\b|Mexico|I\b|Fl\.|Charcov|Brit|Amb))", "Hb", pre)
+    pre = re.sub(r"\b([Ss])hrub is ?lands", r"\1hrublands", pre)
     tr = re.split(r"(?<=[a-z0-9)\]])[.:] +(?=[A-Z])", pre)
     hab = tr[-1]
     ini = None
@@ -281,6 +284,7 @@ def rasgos(x):
     des, hab = describe(x["pre"])
     des = des.lower() if des else ""
     p1 = re.split(r"[;.] | with ", des, maxsplit=1)[0][:160]
+    p1 = re.sub(r"mauritia palms?|palm (?:swamps?|stands?)", " ", p1)
     p1 = re.sub(r"(?:on|low on|lower|of|from|under) (?:\w+ )?(?:trees?|shrubs?|tree trunks?)\b|tree trunks?|on (?:\w+ )?branches", " ", p1)
     r = {}
     po = []
