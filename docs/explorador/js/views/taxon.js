@@ -461,15 +461,14 @@ function textoDesc(it) {
     ? `<div>${safeHtml(it.es)}</div><details class="desc-orig"><summary>Traducción automática ${DE_IDIOMA[it.idioma] || "del original"}; ver el original</summary>${original}</details>`
     : `<details class="desc-orig"><summary>Ver el texto original, en ${lengua}</summary>${original}</details>`;
 }
-// Resumen en lenguaje llano según la Flora of the Venezuelan Guayana: cómo es, dónde crece y dónde se encontró.
-// Rasgos: rasgos_fvg.json (scripts/rasgos_fvg.py; datos sueltos, nunca frases de la obra). Lugares, estados y
-// altitud: los de la obra en la bibliografía regional de la especie. Lo que la obra no dice no se escribe.
+// Resumen en lenguaje llano según la Flora of the Venezuelan Guayana: cómo es y dónde crece.
+// Rasgos: rasgos_fvg.json (scripts/rasgos_fvg.py; datos sueltos, nunca frases de la obra). Estados, altitud y
+// lista de lugares no se repiten aquí: están en «Distribución» y «Bibliografía regional». Lo que la obra no dice no se escribe.
 const lista = (xs, nexo = "y") => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} ${nexo === "y" && /^h?i(?!e)/i.test(xs.at(-1)) ? "e" : nexo === "o" && /^h?o/i.test(xs.at(-1)) ? "u" : nexo} ${xs.at(-1)}`);
 const mayus = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 const MODO_LUGAR = { "epífita": "sobre otras plantas", "sobre rocas": "sobre rocas", terrestre: "en el suelo" };
 const MODO_ADJ = { "acuática": "acuátic", "parásita": "parásit", "hemiparásita": "hemiparásit", "hemiepífita": "hemiepífit", anual: "anual", perenne: "perenne" };
 const SITIO = { cima: "en la cima", laderas: "en las laderas", base: "en la base" };
-const LUGARES_A_LA_VISTA = 6;
 function comoEs(R, sp) {
   const uni = (k) => [...new Set(R.flatMap((r) => r[k] || []))];
   const porte = uni("porte").slice(0, 4), modo = uni("modo");
@@ -496,43 +495,24 @@ function resumenGuayana(sp, F, rasgosDB, obras) {
   const filas = [];
   const como = comoEs(R, sp);
   if (como) filas.push(["Cómo es", esc(como)]);
-  // Ambientes y altitud
+  // Ambientes y, si la obra lo dice, la cima, las laderas o la base de un lugar donde crece silvestre
   const amb = [...new Set(R.flatMap((r) => r.amb || []))].slice(0, 7);
-  const mins = vols.map((r) => r.alt_min).filter((x) => x != null), maxs = vols.map((r) => r.alt_max).filter((x) => x != null);
-  const a = mins.length ? Math.min(...mins) : null, b = maxs.length ? Math.max(...maxs) : null;
-  const alt = b == null ? "" : a == null ? `hasta ${fmt(b)} m de altitud` : a === b ? `a unos ${fmt(b)} m de altitud` : a === 0 ? `desde el nivel del mar hasta ${fmt(b)} m de altitud` : `entre ${fmt(a)} y ${fmt(b)} m de altitud`;
-  if (amb.length || alt) filas.push(["Dónde crece", esc(`${mayus([lista(amb), alt].filter(Boolean).join(", "))}.`)]);
-  // Lugares por estado, primero las cimas; solo presencia silvestre
   const sitios = Object.assign({}, ...R.map((r) => r.sitios || {}));
-  const porEstado = new Map();
+  const nombres = new Map();
   for (const r of vols) {
     const lug = obras.get(r.id)?.lugares || {};
-    for (const st of r.states || []) {
-      if (!porEstado.has(st)) porEstado.set(st, new Map());
-      for (const k of r.lugares || []) if (lug[k] && lug[k].estados.includes(st)) porEstado.get(st).set(k, lug[k].nombre.replace(/ \((?:Amazonas|Bolívar|Delta Amacuro)\)$/, ""));
-    }
+    for (const k of r.lugares || []) if (SITIO[sitios[k]] && lug[k]?.estados.some((st) => (r.states || []).includes(st))) nombres.set(k, lug[k].nombre.replace(/ \((?:Amazonas|Bolívar|Delta Amacuro)\)$/, ""));
   }
-  const orden = { cima: 0, laderas: 1, base: 2 };
-  const nombreLugar = (k, n) => {
-    const s = SITIO[sitios[k]];
-    if (!s) return esc(/^(Al?|Del?|Entre|Cerca|Unos|Más|Base|Carretera|Orillas|Boca de(?:l| la) (?:Río|Caño)|Cabeceras|Afluentes|Bajo Río|Alto (?:Río|Caño)|Tierras|Islas del|Confluencia|Camino|Collado|Poblado|Sabanas)\b/.test(n) ? n.charAt(0).toLowerCase() + n.slice(1) : n);
-    const art = /^(Río|Caño|Cerro|Macizo)\b|-tepui$/.test(n) ? "del " : /^(Sierra|Serranía|Altiplanicie)\b/.test(n) ? "de la " : "de ";
-    return `<strong>${esc(s + " " + art + n)}</strong>`;
-  };
-  const lugares = [...porEstado].sort((x, y) => (STATES[x[0]] || x[0]).localeCompare(STATES[y[0]] || y[0], "es")).map(([st, m]) => {
-    const xs = [...m].sort((x, y) => (orden[sitios[x[0]]] ?? 9) - (orden[sitios[y[0]]] ?? 9)).map(([k, n]) => nombreLugar(k, n));
-    const resto = xs.length - LUGARES_A_LA_VISTA;
-    const txt = resto > 1 ? `${xs.slice(0, LUGARES_A_LA_VISTA).join(", ")} <details class="mas-lugares"><summary>y ${fmt(resto)} lugares más</summary>${xs.slice(LUGARES_A_LA_VISTA).join(", ")}</details>` : lista(xs);
-    return `<li><b>${esc(STATES[st] || st)}</b>${xs.length ? `: ${txt}` : ""}</li>`;
-  });
-  if (lugares.length) filas.push(["Dónde se encontró", `<ul class="plain">${lugares.join("")}</ul>`]);
-  // Solo altitud y estados: ya están en el resto de la ficha, así que el recuadro no se muestra
-  if (!como && !amb.length && ![...porEstado.values()].some((m) => m.size)) return "";
+  const de = (n) => (/^(Río|Caño|Cerro|Macizo)\b|-tepui$/.test(n) ? "del " : /^(Sierra|Serranía|Altiplanicie)\b/.test(n) ? "de la " : "de ") + n;
+  const enSitios = Object.keys(SITIO).map((s) => [SITIO[s], [...nombres].filter(([k]) => sitios[k] === s).map(([, n]) => de(n))])
+    .filter(([, xs]) => xs.length).map(([s, xs]) => `${s} ${lista(xs)}`);
+  if (amb.length || enSitios.length) filas.push(["Dónde crece", esc(`${mayus([lista(amb), enSitios.join("; ")].filter(Boolean).join("; "))}.`)]);
+  if (!filas.length) return "";
   const pags = [...new Set(R.map((r) => r.p))].sort((x, y) => x - y);
   return `<article class="desc-src resumen-gy">
       <h3>En pocas palabras, en la Guayana venezolana</h3>
       <dl class="desc-dl">${filas.map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join("")}</dl>
-      <p class="cite">Datos tomados de la <i>Flora of the Venezuelan Guayana</i> (${esc(vols.map((r) => citaEnTexto(obraCite(obras, r.id))).join("; "))}${pags.length ? `, p. ${pags.join(", ")}` : ""}), resumidos para este portal. Solo trata Amazonas, Bolívar y Delta Amacuro: la planta puede crecer también en otros estados.</p>
+      <p class="cite">Datos tomados de la <i>Flora of the Venezuelan Guayana</i> (${esc(vols.map((r) => citaEnTexto(obraCite(obras, r.id))).join("; "))}${pags.length ? `, p. ${pags.join(", ")}` : ""}), resumidos para este portal.</p>
     </article>`;
 }
 
