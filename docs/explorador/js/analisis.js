@@ -36,6 +36,10 @@ export const BORDE_FORMACION_PCT = 2;
 // autor, 2026-12-28). Si entra menos (la cuenca vecina que toca el límite, un parque mayor que la zona), no se sabe
 // cuáles de sus plantas se vieron dentro: son potenciales, con altitud compatible.
 export const ESTUDIO_EN_ZONA_PCT = 50;
+// Y si solo roza el límite, no cuenta ni como potencial (decisión del autor, 2026-12-28): dentro cae menos de esta parte
+// del área de estudio, y esa intersección es también menos de esta parte de la zona (un parque pequeño dentro de una
+// cuenca muy estudiada no es un roce).
+export const ESTUDIO_ROCE_PCT = 1;
 export const BUFFER_KM = 1;
 // Ancho de las bandas altitudinales de data/celdas.json (alt_min/alt_max).
 export const ALT_BAND_M = 200;
@@ -85,6 +89,22 @@ function trozosCerca(f, bb) {
   const cerca = f._trozos.filter((x) => bboxOverlap(bb, x.bb));
   if (!cerca.length) return null;
   return cerca.length === f._trozos.length ? f : { type: "Feature", properties: {}, geometry: { type: "MultiPolygon", coordinates: cerca.map((x) => x.c) } };
+}
+
+/** Superficie común (m²) de unos polígonos y los territorios del área, estimada con una rejilla de n × n puntos sobre
+ *  el solape de sus recuadros. Más rápida que cortar los polígonos con Turf (segundos en los de muchos vértices),
+ *  y no falla con geometrías que se cruzan consigo mismas. */
+function areaComun(parts, bb, territorios, n = 40) {
+  const tb = territorios.map((g) => g.bb);
+  const x0 = Math.max(bb[0], Math.min(...tb.map((b) => b[0]))), x1 = Math.min(bb[2], Math.max(...tb.map((b) => b[2])));
+  const y0 = Math.max(bb[1], Math.min(...tb.map((b) => b[1]))), y1 = Math.min(bb[3], Math.max(...tb.map((b) => b[3])));
+  if (!(x1 > x0 && y1 > y0)) return 0;
+  let k = 0;
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+    const lon = x0 + ((i + 0.5) / n) * (x1 - x0), lat = y0 + ((j + 0.5) / n) * (y1 - y0);
+    if (inside(parts, lon, lat) && territorios.some((g) => inside(g.parts, lon, lat))) k++;
+  }
+  return (k / (n * n)) * T().area(T().bboxPolygon([x0, y0, x1, y1]));
 }
 
 function interArea(parts, f, fbb) {
@@ -733,15 +753,21 @@ export async function analyzeSelection(sel, { onProgress = () => {} } = {}) {
   });
   // ¿El estudio se hizo en la zona? Sí, si al menos la mitad de su área de estudio (o de sus puntos) está dentro.
   const partePct = new Map([...puntosDentro].map(([k, x]) => [k, x * 100]));
+  const MITAD = ESTUDIO_EN_ZONA_PCT / 100, ROCE = ESTUDIO_ROCE_PCT / 100;
   for (const [key, sup] of hitArea) {
     const tot = zoneArea.get(key) || 0, inf = hitMin.get(key) || 0;
+    const roza = (a) => a < ROCE * tot && a < ROCE * areaM2;
     let x = sup;
-    if (inf / tot < ESTUDIO_EN_ZONA_PCT / 100 && sup / tot >= ESTUDIO_EN_ZONA_PCT / 100) {
-      let dentro = 0, area = 0;
-      for (const z of polis.get(key)) { area += safe(() => t.area(z), 0); for (const g of partialGeoms) dentro += interArea(g.parts, z, z._bbox); }
-      if (area > 0) x = Math.min(sup, Math.max(inf, (dentro / area) * tot));
+    // Las cotas no deciden si es la mitad, o si solo roza: se mide el solape con una rejilla de puntos
+    if ((inf < MITAD * tot && sup >= MITAD * tot) || (roza(inf) && !roza(sup))) {
+      const comun = polis.get(key).reduce((a, z) => a + areaComun(polysOf(z), z._bbox, partialGeoms), 0);
+      const area = polis.get(key).reduce((a, z) => a + safe(() => t.area(z), 0), 0);
+      if (area > 0) x = Math.min(sup, Math.max(inf, (comun / area) * tot));
     }
     partePct.set(key, tot > 0 ? Math.min(100, (x / tot) * 100) : 0);
+    // Un estado completo que la obra declara cuenta aunque su polígono apenas entre en él
+    const [oid, lugar] = key.split("#"), est = (lugar ? obras.get(oid)?.lugares?.[lugar]?.estados : obras.get(oid)?.estados) || [];
+    if (roza(x) && !est.some((e) => fullStates.includes(e))) spatialHit.delete(key);
   }
   const enZona = new Set([...partePct].filter(([, x]) => x >= ESTUDIO_EN_ZONA_PCT).map(([k]) => k));
   for (const [oid, a] of hitArea) if (zoneArea.get(oid) > 0 && a / zoneArea.get(oid) >= FULL_COVER_PCT / 100) fullCover.add(oid);

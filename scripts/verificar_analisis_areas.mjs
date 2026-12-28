@@ -44,7 +44,7 @@
 //       todas las obras repartidas en tres grupos (con lugar, de área amplia, sin lugar).
 //   R20 Una obra no cuenta en un estado que no incluye aunque su área de estudio roce el límite.
 //   R22 Un estudio solo cuenta como hecho en la zona (rega) si al menos ESTUDIO_EN_ZONA_PCT % de su área está
-//       dentro (recálculo con Turf); si entra menos, sus especies son potenciales. Una obra que estudia otra
+//       dentro (recálculo con Turf); si entra menos, son potenciales; si solo roza (ESTUDIO_ROCE_PCT), nada. Una obra que estudia otra
 //       región (páramos) se dice como tal, y nunca es presencia en un estado cubierto en parte.
 //   R21 Mapa de calor (js/calor.js): el número de cada lugar es el de especies distintas del filtro con un
 //       punto GPS a menos del radio (recálculo directo, por distancia de círculo máximo con Turf).
@@ -688,8 +688,15 @@ for (const [OID, CORTA] of [["flora_llanos_duno_2007", "Flora de los Llanos"], [
     check((w.type === "rega") === (pc >= ana.ESTUDIO_EN_ZONA_PCT), `R22 ${w.id}: ${pc.toFixed(1)} % de su área en el Caroní → ${w.type === "rega" ? "hecho en la zona" : "potencial"}`);
   }
   check(n > 0, `R22 estudios con polígono comprobados: ${n}`);
-  const caura = r.rep.works.find((w) => w.id === "caura_ven_rodriguez_2008");
-  check(caura?.parcial && !caura.ids.length && caura.potIds.length > 0, `R22 el estudio del Caura (cuenca vecina) no documenta presencia en el Caroní: ${caura?.ids.length} registradas, ${caura?.potIds.length} posibles`);
+  check(!r.rep.works.some((w) => w.id === "caura_ven_rodriguez_2008"), "R22 el estudio del Caura, que solo toca el límite del Caroní, no cuenta ni como potencial");
+  // Los estudios y lugares que solo rozan el límite (< ESTUDIO_ROCE_PCT % suyo y de la zona) no aportan nada
+  const v2 = r.rep.works.find((w) => w.id === "flora_guayana_vol2_1995");
+  const soloCaura = [...especiesDeLugar(v2.id, ["rio_caura"])].filter((id) => { const x = RAW[String(id)].reg.find((y) => y[0] === v2.id); return x[2].length === 1; });
+  check(soloCaura.length > 0 && soloCaura.every((id) => !v2.ids.includes(id) && !v2.potIds.includes(id)), `R22 las ${soloCaura.length} especies que el vol. 2 solo cita en el río Caura no cuentan en el Caroní`);
+  check(r.rep.works.find((w) => w.id === "varzeas_bajo_orinoco_diaz_2006")?.parcial, "R22 un estudio que entra en parte (várzeas, 16 %) sigue como potencial");
+  // Una zona pequeña dentro de un estudio mucho mayor no es un roce
+  const peq = await ana.analyzeSelection({ items: [box(-64.9, 6.9, -64.6, 7.2)], recorte: {} });
+  check(peq.works.find((w) => w.id === "caura_ven_rodriguez_2008")?.potIds.length > 0, "R22 en un recuadro dentro de la cuenca del Caura, su estudio da potenciales");
   const paramo = r.rep.works.find((w) => w.id === "paramos_monocot_briceno_2006");
   check(paramo?.vinculo === "otra" && !paramo.ids.length, `R22 el catálogo de páramos estudia otra región en el Caroní (${paramo?.vinculo}): solo posibles (${paramo?.potIds.length})`);
   const andes = await ana.analyzeSelection({ items: [{ tipo: "anp", id: "62" }], recorte: {} });
