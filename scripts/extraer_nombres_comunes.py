@@ -518,6 +518,7 @@ def leer_etiquetas() -> list[dict]:
                 continue
             vern = v("vernacularName") if v("datasetKey") in ETQ_VERNACULAR else ""
             quien = " ".join(v("recordedBy").split(";")[0].split(" & ")[0].split())[:60]
+            quien = quien.replace(",,", ",")
             quien = "" if quien.lower() == "undefined" else quien
             num = v("recordNumber").split("|")[-1].strip().replace("undefined", "")
             especies_num[(quien, num)].add(pid)

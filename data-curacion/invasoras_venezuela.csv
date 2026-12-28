@@ -96,7 +96,7 @@ powo_id,especie,nombre_impreso,categoria,grado,obra_id,pagina,frase_textual,luga
 1180620-2,Eragrostis pilosa,Eragrostis pilosa (L.) P. Beauv.,invasora,2,grande_allende_2021,226,,,,,
 1064189-2,Eragrostis tenuifolia,Eragrostis tenuifolia (A. Rich.) Hochst. ex Steud.,invasora,2,grande_allende_2021,226,,,,,
 401675-1,Eragrostis unioloides,Eragrostis unioloides (Retz.) Trin.,invasora,2,grande_allende_2021,226,,,,,
-401703-1,Eragrostis viscosa,Eragrostis amabilis (L.) Wight & Arn. ex Nees ; Eragrostis viscosa (Retz.) Trin.,invasora,2,grande_allende_2021,226,,,,,
+401703-1,Eragrostis viscosa,Eragrostis amabilis (L.) Wight & Arn. ex Nees; Eragrostis viscosa (Retz.) Trin.,invasora,2,grande_allende_2021,226,,,,,
 372219-1,Erodium cicutarium,Erodium cicutarium (L.) L'Her. ex Ait.,invasora,2.5,grande_allende_2021,222,,,,,
 372354-1,Erodium moschatum,Erodium moschatum (L.) L'Her. ex Ait.,invasora,2.5,grande_allende_2021,222,,,,,
 402472-1,Festuca bromoides,Vulpia bromoides (L.) Gray,invasora,3,grande_allende_2021,228,,,,,
@@ -165,7 +165,7 @@ powo_id,especie,nombre_impreso,categoria,grado,obra_id,pagina,frase_textual,luga
 561932-1,Malva sylvestris,Malva sylvestris L.,invasora,2,grande_allende_2021,222,,,,,
 805524-1,Maurandya scandens,Maurandya scandens (Cav.) Pers.,invasora,2,grande_allende_2021,223,,,,,
 60465997-2,Medicago polymorpha,Medicago polymorpha L.,invasora,2.5,grande_allende_2021,222,,,,,
-60426565-2,Megathyrsus maximus,Megathyrsus maximus (Jacq.) B.K. Simon & W.L. Jacobs var. maximus ; Megathyrsus maximus var. pubiglumis (K. Schum.) B.K. Simon & S.W.L. Jacobs,invasora,5,grande_allende_2021,"218, 227, 232, 234",Invading population of Megathyrsus maximus var. maximus in degraded deciduous forest near La Victoria (Aragua).,near La Victoria,AR,degraded deciduous forest; degraded forests; semishaded environments over anthropized epipedons,"Primer registro para Venezuela, según la obra."
+60426565-2,Megathyrsus maximus,Megathyrsus maximus (Jacq.) B.K. Simon & W.L. Jacobs var. maximus; Megathyrsus maximus var. pubiglumis (K. Schum.) B.K. Simon & S.W.L. Jacobs,invasora,5,grande_allende_2021,"218, 227, 232, 234",Invading population of Megathyrsus maximus var. maximus in degraded deciduous forest near La Victoria (Aragua).,near La Victoria,AR,degraded deciduous forest; degraded forests; semishaded environments over anthropized epipedons,"Primer registro para Venezuela, según la obra."
 408232-1,Melinis minutiflora,Melinis minutiflora P. Beauv.,invasora,5,grande_allende_2021,"218, 227, 234","Mountain ridge invaded by Melinis minutiflora in El Ávila National Park (pr. Caracas, Distrito Capital)",El Ávila National Park (pr. Caracas),DF,Mountain ridge; degraded forests,
 2945817-1,Melinis repens,Melinis repens (Willd.) Zizka,invasora,2.5,grande_allende_2021,227,,,,,
 451162-1,Mentha spicata,Mentha spicata L.,invasora,2,grande_allende_2021,222,,,,,"Primer registro como naturalizada en Venezuela, según la obra."
@@ -192,7 +192,7 @@ powo_id,especie,nombre_impreso,categoria,grado,obra_id,pagina,frase_textual,luga
 321964-2,Passiflora edulis,Passiflora edulis L.,invasora,2,grande_allende_2021,223,,,,,"Primer registro como naturalizada en Venezuela, según la obra."
 60433515-2,Persicaria capitata,Persicaria capitata (Buch.-Ham. ex D.Don) H.Gross,invasora,4,grande_allende_2021,223,,,,,
 60433515-2,Persicaria capitata,Persicaria capitata (Buch.-Ham. ex D.Don) H.Gross,invasora,,meier_2006,1 del PDF,P. Capitata domina localmente en la zona de los deslaves ocurridos en diciembre de 1999 en el Cerro El Ávila,"Parque Nacional El Ávila (Galipán, Hotel Humboldt); Colonia Tovar; Mérida",AR DF ME,zona de los deslaves; grietas de los muros y a lo largo de los caminos,
-60433514-2,Persicaria nepalensis,Persicaria nepalensis (Meisn.) H. Gross ; Polygonum capitatum Korth. ex Meisn.,invasora,4,grande_allende_2021,223,,,,,
+60433514-2,Persicaria nepalensis,Persicaria nepalensis (Meisn.) H. Gross; Polygonum capitatum Korth. ex Meisn.,invasora,4,grande_allende_2021,223,,,,,
 60433514-2,Persicaria nepalensis,Persicaria nepalensis (Meisn.) H.Gross,invasora,,meier_2006,1 del PDF,P. nepalensis es una maleza agresiva de los cultivos (especialmente en cultivos de fresa) y a lo largo de los caminos.,"Parque Nacional El Ávila (Galipán, El Junquito); Colonia Tovar; Quebrada Azul y Pregonero",AR DF TA,cultivos (especialmente en cultivos de fresa) y a lo largo de los caminos,
 415560-1,Phalaris aquatica,Phalaris aquatica L.,invasora,2,grande_allende_2021,227,,,,,
 415588-1,Phalaris canariensis,Phalaris canariensis L.,invasora,2,grande_allende_2021,227,,,,,
@@ -240,7 +240,7 @@ powo_id,especie,nombre_impreso,categoria,grado,obra_id,pagina,frase_textual,luga
 316947-2,Solanum lycopersicum,Solanum lycopersicum L.,invasora,2,grande_allende_2021,"215, 224","only three or four Solanaceae (viz., chilies [Capsicum annuum], tobacco [Nicotiana tabacum], tomato [Solanum lycopersicum], and probably Physalis peruviana) are now naturalized",,,,
 1003017-2,Sonchus asper,Sonchus asper (L.) Hill,invasora,2.5,grande_allende_2021,220,,,,,
 250268-1,Sonchus oleraceus,Sonchus oleraceus L.,invasora,2.5,grande_allende_2021,220,,,,,
-422090-1,Sorghum bicolor,Sorghum arundinaceum (Desv.) Stapf ; Sorghum bicolor (L.) Moench ; Sorghum × drummondii (Nees ex Steud.) Millsp. & Chase,invasora,2.5,grande_allende_2021,228,,,,,
+422090-1,Sorghum bicolor,Sorghum arundinaceum (Desv.) Stapf; Sorghum bicolor (L.) Moench; Sorghum × drummondii (Nees ex Steud.) Millsp. & Chase,invasora,2.5,grande_allende_2021,228,,,,,
 422139-1,Sorghum halepense,Sorghum halepense (L.) Pers.,invasora,2.5,grande_allende_2021,228,,,,,
 145463-1,Sphenoclea zeylanica,Sphenoclea zeylanica Gaertn.,invasora,3,grande_allende_2021,224,,,,,
 101594-1,Stapelia gigantea,Stapelia gigantea N.E. Br.,invasora,4.5,grande_allende_2021,"220, 234","Kalanchoe × houghtonii (previously reported as K. daigremontiana), Stapelia gigantea, and Euphorbia cf. candelabrum, all famous as ornamentals, are affecting xerophilous areas.",,,xerophilous areas,
