@@ -45,13 +45,13 @@ CAMPOS = ["pagina", "nombre_comun", "familia_impresa", "taxon_impreso", "binomio
           "sinonimos", "remisiones", "nombre_cruzado", "powo_id", "nombre_wcvp", "metodo", "decision", "nota_revision"]
 
 FAM = r"[A-ZÁÉÍÓÚ][a-záéíóúü]+(?:áceas|aceas|íneas|eas|as|ae)"
-RE_CAB = re.compile(rf"^([A-ZÁÉÍÓÚÑ¡][^.—]{{0,60}}?)\.\s+({FAM})\.?\s*$")
-RE_CAB_SOLA = re.compile(r"^([A-ZÁÉÍÓÚÑ][^.—]{0,60}?)\.\s*$")
+RE_CAB = re.compile(rf"^(?:[*;]\s*)?([A-ZÁÉÍÓÚÑ¡][^.—]{{0,60}}?)\.\s+({FAM})\.?\s*$")
+RE_CAB_SOLA = re.compile(r"^(?:[*;]\s*)?([A-ZÁÉÍÓÚÑ][^.—]{0,60}?)\.\s*$")
 RE_FAM_SOLA = re.compile(rf"^({FAM})\.?\s*$")
 RE_VEASE = re.compile(r"^([A-ZÁÉÍÓÚÑ][^—]{0,80}?)\s*[—-]+\s*V[ée]ase\s+(.+?)\.?\s*$")
 RE_SCI = re.compile(r"^([A-Z][a-zë]+)\s+(×\s*)?([a-zäëïöüáéíóúA-Z][a-zäëïöüáéíóú-]{2,})\s+((?:(?:var|subsp|forma|f)\.\s+[a-z-]+\s+)?)(.*)$")
 PRIMERA = 93
-FIN = 413   # última página de la enumeración (índice del libro: «Enumeración ... 93-413»)
+FIN = 414   # última página de la enumeración («Zorrocloco», p. 414; el índice del libro dice 93-413)
 RE_PAG = re.compile(r"^\s*(\d{2,3})\s*$")
 
 
@@ -134,6 +134,17 @@ def main():
         if ms:
             gen.add(ms.group(1).lower())
             nombres.add(f"{ms.group(1)} {plano(ms.group(3))}".lower())
+    # Géneros mal leídos por la óptica («Lunchocurpus»): el lector del Suplemento de 1939, que compara el
+    # binomio entero con los de la WCVP. Lo que no es idéntico queda como «grafia», a la espera de decisión.
+    from extraer_suplemento_pittier import Nombres
+    N, leidos = Nombres(), {}
+    for _, l in L:
+        t = limpio(l)
+        if re.search(r"\d", t) and re.match(r"[A-Z]", t):
+            x = N.lee(t)
+            if x and x[2] != "sin_cruce" and re.match(r"[A-Z(]", x[1]):
+                leidos[t] = x
+                nombres.add(x[0].lower())
     bb = bwd.WCVPBackbone(ruta)
     bb.cargar(nombres, gen, set())
     generos = {k.split(" ")[0] for k in bb.cands_by_name}
@@ -144,7 +155,7 @@ def main():
         for r in csv.DictReader(open(OUT, encoding="utf-8")):
             previas[(r["nombre_comun"], r["taxon_impreso"])] = (r["decision"], r["nota_revision"])
 
-    entradas, remisiones = [], []
+    entradas, remisiones, dudosos = [], [], set()
     i = 0
     while i < len(L):
         pag, l = L[i]
@@ -191,10 +202,15 @@ def main():
                 en_sin = sigue_sin(" ".join(sin))
                 continue
             ms = RE_SCI.match(t)
-            if ms and ms.group(1).lower() in generos - PROSA and (re.search(r"\d", t) or "," in t):
+            if ms and ms.group(1).lower() in generos - PROSA and (re.search(r"\d|,| L\.$", t)):
                 binom = f"{ms.group(1)} {plano(ms.group(3)).lower()}"
                 inf = limpio(ms.group(4))
                 scis.append((L[j - 1][0], t, binom, inf, autor_de(ms.group(5))))
+                continue
+            if t in leidos:
+                b, resto, _ = leidos[t]
+                scis.append((L[j - 1][0], t, b, "", autor_de(resto)))
+                dudosos.add(t)
                 continue
             if scis and not RE_CAB.match(t) and not RE_VEASE.match(t) and len(scis) and \
                     re.match(r"^[A-Z]?[a-z.\d]", t) and not t[0].isupper():
@@ -228,7 +244,7 @@ def main():
             continue
         for pag, impreso, binom, inf, autor in e["scis"]:
             res = bb.resolver(binom, "", overrides=overrides, allow_fuzzy=False, autor=autor)
-            metodo = "exacto"
+            metodo = "grafia" if impreso in dudosos and leidos[impreso][2] == "grafia" else "exacto"
             if not res.get("matched"):
                 res = bb.resolver(binom, "", overrides=overrides, allow_fuzzy=True, autor=autor)
                 metodo = "grafia" if res.get("matched") else "sin_cruce"

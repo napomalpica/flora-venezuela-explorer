@@ -1319,7 +1319,36 @@ NOMBRES_COMUNES = {
         "alcance": "nombre de la entrada, sus sinónimos vulgares («Sin.:», con la región entre paréntesis) "
                    "y los nombres que remiten a ella («Véase»)",
     },
+    # Su Suplemento de 1939 (scripts/extraer_suplemento_pittier.py); se cita aparte del Manual
+    "pittier_1939": {
+        "archivo": CUR / "pittier_1939_nombres.csv",
+        "con_powo": True,
+        "cita": "Pittier 1939",
+        "obra": "Suplemento a las plantas usuales de Venezuela",
+        "alcance": "lista de árboles y arbustos con sus nombres (pp. 29-60) y adiciones a los nombres "
+                   "vernaculares del Manual de 1926 (pp. 61-114)",
+    },
 }
+
+
+PITTIER_CORREGIDOS = {r["leido"].lower(): r["correcto"] for r in csv.DictReader(open(CUR / "pittier_nombres_corregidos.csv", encoding="utf-8"))}
+PITTIER_USADOS = set()
+
+
+def _separa_pittier(t):
+    """Nombres de una lista de Pittier: separados por punto y coma o por coma fuera de paréntesis. Lo que no es un
+    nombre o está mal leído se corrige en pittier_nombres_corregidos.csv («correcto» vacío: no es un nombre)."""
+    out = []
+    for x in re.split(r"[;,](?![^(]*\))|\s:\s", t):
+        x = x.strip(" .,")
+        base = re.sub(r"\s*\([^)]*\)?", "", x).strip()
+        k = base.lower()
+        if k in PITTIER_CORREGIDOS:
+            PITTIER_USADOS.add(k)
+            out += [y for y in PITTIER_CORREGIDOS[k].split("; ") if y]
+        elif base and base != "comp":
+            out.append(x if x.count("(") == x.count(")") else base)
+    return out
 
 
 def _filas_con_powo(cfg):
@@ -1331,9 +1360,8 @@ def _filas_con_powo(cfg):
             continue
         vern, vistos = [], set()
         for campo in ("nombre_comun", "sinonimos", "remisiones"):
-            for x in (r.get(campo) or "").split(";"):
-                x = x.strip()
-                if x and x != "comp" and not x.startswith("(") and x.lower() not in vistos:
+            for x in _separa_pittier(r.get(campo) or ""):
+                if x.lower() not in vistos:
                     vistos.add(x.lower())
                     vern.append(x)
         taxon = (r.get("nombre_cruzado") or r["binomio"]).strip()
@@ -1431,6 +1459,8 @@ def build_nombres_comunes(flora):
     sinon = defaultdict(set)
     for x in flora["synonyms"]:
         sinon[x[0]].add(x[1])
+    if sin_usar := set(PITTIER_CORREGIDOS) - PITTIER_USADOS:
+        raise SystemExit(f"pittier_nombres_corregidos.csv: no aparecen {sorted(sin_usar)}")
     for oid, cita, obra, alcance, filas in _fuentes_nombres_revisadas():
         n_sin = 0
         for pagina, taxon, vern, pids, *resto in filas:

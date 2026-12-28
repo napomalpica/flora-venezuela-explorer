@@ -158,6 +158,11 @@ export const REFS = {
     corta: "Pittier (1926)",
     completa: "Pittier, H. 1926. Manual de las plantas usuales de Venezuela. Litografía del Comercio, Caracas. 458 pp.",
   },
+  pittier1939: {
+    nombre: "Suplemento a las plantas usuales de Venezuela",
+    corta: "Pittier (1939)",
+    completa: "Pittier, H. 1939. Suplemento a las plantas usuales de Venezuela. Editorial Elite, Caracas. 129 pp.",
+  },
   georref: {
     nombre: "Georeferencing Best Practices (GBIF)",
     corta: "Chapman & Wieczorek (2020)",
