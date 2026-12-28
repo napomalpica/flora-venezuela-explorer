@@ -403,6 +403,7 @@ export const PATHS = {
   protologos: "data/protologos.json",
   // Ejemplares sin coordenadas, con el estado de su etiqueta (scripts/ejemplares_etiqueta.py): evidencia «het»
   ejemplaresEtiqueta: "data/ejemplares_etiqueta.json",
+  endemismoDuda: "data/endemismo_en_duda.json",
   // Nivel de respaldo florístico para especies sin POWO ni bibliografía venezolana (auditar_respaldo_especies.py)
   respaldo: "data/respaldo.json",
   // Plantas citadas como invasoras, con cita y página (scripts/invasoras.py)
@@ -1026,6 +1027,15 @@ export const NOMBRES_CUESTIONADOS = {
     otroNombre: "dice que en Venezuela se ha usado el nombre {n}, por error, para otra planta" },
   dudosa: { tipo: "da el registro de Venezuela como dudoso",
     frase: "considera dudoso que crezca en Venezuela", otroNombre: "considera dudoso el registro en Venezuela de {n}" },
+};
+// Endémica según POWO/WCVP que otras obras citan también fuera del país (scripts/endemismo_en_duda.py): sigue
+// contando como endémica (decisión del autor, 2026-12-28). Etiqueta de la cabecera y nota de la ficha.
+export const ENDEMISMO_DUDA = {
+  short: "Endemismo en duda",
+  titulo: { uno: "Otra obra la cita también fuera de Venezuela", varios: "Otras obras la citan también fuera de Venezuela", posible: "Una obra cree que también puede vivir fuera de Venezuela" },
+  intro: "Según POWO/WCVP, esta especie solo vive en Venezuela, así que aquí se cuenta como endémica. Lo que dice la bibliografía:",
+  posible: "la obra solo lo da como posible o probable",
+  nota: "La diferencia puede deberse a que cada obra entiende la especie de otra manera, o a que falta incorporar o comprobar esos registros.",
 };
 // Título y cierre del recuadro en los niveles 2 y 3 (el 1 está en CUESTIONADA_POWO y el 4 en RESPALDO_NIVELES)
 export const CUESTIONADA_DOCUMENTADA = {

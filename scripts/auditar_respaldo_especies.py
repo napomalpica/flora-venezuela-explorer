@@ -599,8 +599,8 @@ def main() -> None:
                 "m": motivo,
                 **({"d": documentacion} if documentacion else {}),
                 # afirmaciones que cuestionan la presencia: [clase, obra («catalogo» o cita), año, página,
-                # texto, nombre]; y las obras posteriores que la documentan ([tipo, valor], ver respaldos_fechados)
-                **({"q": [[a["clase"], a["obra"], a["anio"], a["pagina"], a["texto"], a["nombre"]] for a in afirm]}
+                # texto, nombre, 1 si el nombre solo es otra grafía]; y las obras posteriores que la documentan ([tipo, valor], ver respaldos_fechados)
+                **({"q": [[a["clase"], a["obra"], a["anio"], a["pagina"], a["texto"], a["nombre"], *([1] if a.get("grafia") else [])] for a in afirm]}
                    if afirm else {}),
                 **({"qp": [f[2] for f in posteriores]} if posteriores else {}),
             }

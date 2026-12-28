@@ -3,7 +3,7 @@
 import { DB, loadJSON, taxonHref, speciesFromArg, getFicha, getObras, getEcoFlora, getRespaldo, getInvasoras } from "../store.js";
 import { dibujarEsequibo } from "../esequibo.js";
 import { evidenceDef, orderedKeys } from "../evidence.js";
-import { STATES, CONS, BASEMAPS, EVIDENCE, REFS, refFull, STATE_LIST_KEYS, COUNTED_KEYS, AUDIT_KEYS, EVIDENCE_BY_KEY, cuentaComoPresencia, refName, refIn, refCite, refParen, citaEnTexto, notaPosterior, synStatus, RESPALDO_NIVELES, NOMBRES_CUESTIONADOS, CUESTIONADA_DOCUMENTADA, CUESTIONADA_POWO, REGISTRO_DUDOSO, INVASORAS, gradoInvasion, citaFicha, enlacesAviso, PROYECTO, CORRECCIONES_GBIF, ESTATUS_CULTIVADA } from "../config.js";
+import { STATES, CONS, BASEMAPS, EVIDENCE, REFS, refFull, STATE_LIST_KEYS, COUNTED_KEYS, AUDIT_KEYS, EVIDENCE_BY_KEY, cuentaComoPresencia, refName, refIn, refCite, refParen, citaEnTexto, notaPosterior, synStatus, RESPALDO_NIVELES, NOMBRES_CUESTIONADOS, CUESTIONADA_DOCUMENTADA, ENDEMISMO_DUDA, CUESTIONADA_POWO, REGISTRO_DUDOSO, INVASORAS, gradoInvasion, citaFicha, enlacesAviso, PROYECTO, CORRECCIONES_GBIF, ESTATUS_CULTIVADA } from "../config.js";
 import { $, $$, esc, safeUrl, fmt, sciName, sciAuth, consBadge, evBadge, toast, ICONS, loadVendor, mapTouchOptions, MAP_LOCALE } from "../ui.js";
 
 let miniMap = null;
@@ -34,12 +34,14 @@ export async function render(root, { args }) {
     getFicha(sp), getObras(), getEcoFlora().catch(() => null), getDescriptions(sp.id), getRespaldo(), getInvasoras(),
   ]);
   const { evidencia: ev, wcvp, fichas, pdfCitas: pdfc, conservacion: consDB, catalogoNombres: catNom, protologos: protoDB, ejemplaresEtiqueta: etqDB,
-    correccionesGbif: corrDB, nombresComunes: vernDB, municipios: munDB } = ficha;
+    correccionesGbif: corrDB, nombresComunes: vernDB, municipios: munDB, endemismoDuda: dudaDB } = ficha;
   if (tok !== renderTok) return;
   const IV = invDB?.species[String(sp.id)] || null;   // citada como invasora (invasoras.json)
   const C = consDB?.species[String(sp.id)] || {};
   // Protólogo o literatura taxonómica: una entrada por lectura de la obra (protologos.json)
   const P = protoDB?.species[String(sp.id)] || [];
+  // Endémica según POWO que otras obras citan también fuera del país (endemismo_en_duda.json)
+  const ED = dudaDB?.species[String(sp.id)] || [];
   // Ejemplares sin coordenadas, con el estado de su etiqueta (ejemplares_etiqueta.json)
   const ET = etqDB?.species[String(sp.id)] || [];
   // Respaldo de la presencia en Venezuela (respaldo.json → sp.resp; config.js → RESPALDO_NIVELES)
@@ -115,6 +117,7 @@ export async function render(root, { args }) {
         <span class="pill pill-acc">${NP ? `Publicada en ${esc(NP.fecha.slice(0, 4))} · aún no está en la WCVP` : `Nombre aceptado · WCVP ${esc(refParen("wcvp"))}`}</span>
         <span class="pill bio-pill bio-${sp.bio}"${CC ? ` title="${esc(`${refIn("catalogo")}: «${CC[0]}»`)}"` : ""}>${esc(bioLabel)}</span>
         ${IV?.o && INVASORAS[IV.c] ? `<a class="pill ${INVASORAS[IV.c].cls}" href="#sec-general" title="${esc(INVASORAS[IV.c].explica)}">${esc(INVASORAS[IV.c].short)}</a>` : ""}
+        ${ED.length ? `<a class="pill pill-warn" href="#sec-general" title="${esc(tituloDuda(ED))}">${esc(ENDEMISMO_DUDA.short)}</a>` : ""}
         ${G ? `<span class="pill ${G[1] ? "pill-doubt" : "pill-warn"}" title="${esc(`Según ${refIn("griis")}`)}">${G[1] ? "Exótica invasora" : "Exótica"} · GRIIS</span>` : ""}
         ${AV ? `<span class="pill ${AV.aviso.cls}" title="${esc(AV.explica)}">${esc(AV.label)}</span>` : ""}
         ${R?.q && R.n === 1 ? `<a class="pill ${CUESTIONADA_POWO.cls}" href="#sec-general" title="${esc(CUESTIONADA_POWO.titulo)}">${esc(CUESTIONADA_POWO.short)}</a>` : ""}
@@ -134,7 +137,7 @@ export async function render(root, { args }) {
         ${AV && R && R.n !== 4 ? respaldoNotice(R, AV, W) : ""}
         ${R?.q ? cuestionadaBlock(R, RN, obras, sp, P) : ""}
         <dl class="facts">
-          <dt>Estatus biogeográfico</dt><dd>${esc(bioLabel)}${CC ? `<br><span class="small">${esc(refIn("catalogo"))}${CC[1].length ? `, p. ${esc(CC[1].join(", "))}` : ""}: «${esc(CC[0])}».</span>` : ""}${endSources.length ? ` <span class="muted">(${endSources.map(esc).join("; ")})</span>` : ""}${NP ? `<br><span class="note">${esc(notaPosterior(NP, M.nombres_posteriores.wcvp_fecha))}</span>` : ""}${notaFuera(sp, P)}${griisNota(G, sp, W)}${notaZonaCercana(sp, W, wcvp?.areas, M)}${invasoraBlock(IV, invDB, sp)}</dd>
+          <dt>Estatus biogeográfico</dt><dd>${esc(bioLabel)}${CC ? `<br><span class="small">${esc(refIn("catalogo"))}${CC[1].length ? `, p. ${esc(CC[1].join(", "))}` : ""}: «${esc(CC[0])}».</span>` : ""}${endSources.length ? ` <span class="muted">(${endSources.map(esc).join("; ")})</span>` : ""}${NP ? `<br><span class="note">${esc(notaPosterior(NP, M.nombres_posteriores.wcvp_fecha))}</span>` : ""}${ED.length ? endemismoDudaBlock(ED) : notaFuera(sp, P)}${griisNota(G, sp, W)}${notaZonaCercana(sp, W, wcvp?.areas, M)}${invasoraBlock(IV, invDB, sp)}</dd>
           ${RN ? `<dt>Respaldo de la presencia</dt><dd>${esc(RN.label)} <a class="small" href="#/especies?resp=${sp.resp}">(ver todas)</a><br><span class="small muted">${esc(RN.explicaEspecie && estatusWcvp(W) ? RN.explicaEspecie.replace("{estatus}", estatusWcvp(W)) : RN.explica)}${R?.d ? ` Documentada por: ${esc(R.d)}.` : ""}</span></dd>` : ""}
           <dt>Familia</dt><dd><a href="#/familia/${encodeURIComponent(sp.family)}">${esc(sp.family)}</a></dd>
           <dt>Género</dt><dd><a href="#/especies?genus=${encodeURIComponent(sp.genus)}"><i>${esc(sp.genus)}</i></a> (${fmt((DB.genera.get(sp.genus) || []).length)} especies en Venezuela${sp.cuenta ? "" : ", sin contar esta"})</dd>
@@ -282,7 +285,7 @@ export async function render(root, { args }) {
     e.preventDefault();
     document.getElementById(`sec-${a.dataset.sec}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
   }));
-  referenciasFicha(root, invDB, IV);
+  referenciasFicha(root, invDB, IV, ED);
   drawMap(ficha, matrix, sp.id);
   loadGallery(sp);
 }
@@ -290,13 +293,14 @@ export async function render(root, { args }) {
 // Lista de referencias de la ficha: se busca en el propio texto cada cita corta de REFS (y de las obras de
 // invasoras), así que toda cita «(Autor año)» tiene su referencia completa y no sobra ninguna. Las obras
 // regionales y los protólogos llevan la suya en su sección.
-function referenciasFicha(root, invDB, IV) {
+function referenciasFicha(root, invDB, IV, ED) {
   const ul = root.querySelector("#refs-ficha");
   if (!ul) return;
   const txt = root.querySelector(".taxon-hero").textContent + root.querySelector(".taxon-body").textContent;
   const citada = (corta) => txt.includes(corta) || txt.includes(citaEnTexto(corta));
   const refs = new Set(Object.keys(REFS).filter((k) => citada(refCite(k))).map((k) => refFull(k)));
   for (const [id] of IV?.o || []) if (invDB.meta.obras[id]) refs.add(invDB.meta.obras[id].cita);
+  for (const e of ED) if (e.r) refs.add(e.r);
   ul.innerHTML = [...refs].sort((a, b) => a.localeCompare(b, "es")).map((r) => `<li class="cite">${esc(r)}</li>`).join("");
 }
 
@@ -335,9 +339,9 @@ function cuestionadaBlock(R, RN, obras, sp, P) {
       : (corta.get(obra) || obra).replace(/ (\d{4}[a-z]?)$/, ` ($1${pg})`);
   };
   const soloDuda = R.q.every(([clase]) => clase === "dudosa");
-  const items = R.q.map(([clase, obra, , pag, texto, nombre]) => {
+  const items = R.q.map(([clase, obra, , pag, texto, nombre, grafia]) => {
     const F = NOMBRES_CUESTIONADOS[clase];
-    const dice = nombre && nombre !== sp.name
+    const dice = nombre && nombre !== sp.name && !grafia
       ? `${esc(F.otroNombre).replace("{n}", sciName(nombre))}, que según POWO es esta misma especie`
       : esc(F.frase);
     // La frase del Catálogo es literal; la de una revisión es la nota de protologos_ubicacion.csv
@@ -537,13 +541,23 @@ function obraCite(obras, id) {
 
 // Localidad del tipo (y material citado) en la publicación original o en una revisión taxonómica,
 // con la cita, la página y dónde se leyó (evidencia «pro»; data-curacion/protologos_ubicacion.csv)
-// Obra que sitúa el tipo o el material fuera de Venezuela (protologos.json → fuera): la ficha
-// mantiene el estatus de POWO/WCVP, que manda, y lo dice junto al endemismo.
+// Endémica según POWO/WCVP, que manda, y citada en otro país por otras obras (config.js → ENDEMISMO_DUDA)
+const tituloDuda = (ED) => ENDEMISMO_DUDA.titulo[ED.every((e) => e.pos) ? "posible" : new Set(ED.map((e) => e.c)).size > 1 ? "varios" : "uno"];
+function endemismoDudaBlock(ED) {
+  const item = (e) => {
+    const cita = e.nac ? `lista nacional (${esc(e.c)})` : esc(e.p ? e.c.replace(/\)$/, `, ${/^\d/.test(e.p) ? "p. " : ""}${e.p})`) : e.c);
+    return `<li><b>${esc(e.en.join(", "))}</b>${e.lugar ? ` (${esc(e.lugar)})` : ""}: ${cita}${e.como ? `, como ${sciName(e.como)}` : ""}${e.end ? `, que la da como endémica de ${esc(e.en[0])}` : ""}${e.pos ? `; ${esc(ENDEMISMO_DUDA.posible)}` : ""}.${e.nota ? ` ${esc(e.nota)}` : ""}</li>`;
+  };
+  return `<div class="note"><b>${esc(tituloDuda(ED))}.</b> ${esc(ENDEMISMO_DUDA.intro)}<ul>${ED.map(item).join("")}</ul>${esc(ENDEMISMO_DUDA.nota)}</div>`;
+}
+
+// Obra que sitúa el tipo o el material fuera de Venezuela (protologos.json → fuera), en una especie que no
+// es endémica: se dice junto al estatus, que sigue a POWO/WCVP.
 function notaFuera(sp, P) {
   const R = P.filter((r) => r.fuera);
   if (!R.length) return "";
   const paises = [...new Set(R.map((r) => r.fuera))].join(", ");
-  return `<br><span class="note">${sp.bio === 0 ? "Endémica de Venezuela según POWO/WCVP, que manda en este proyecto; pero, según" : "Según"} la bibliografía, también existe fuera del país (${esc(paises)}): ${R.map((r) => `${esc(citaEnTexto(r.corta))}${r.p ? `, p. ${esc(r.p)}` : ""}`).join("; ")}. Detalle en «Publicación original».</span>`;
+  return `<br><span class="note">Según la bibliografía, también existe fuera del país (${esc(paises)}): ${R.map((r) => `${esc(citaEnTexto(r.corta))}${r.p ? `, p. ${esc(r.p)}` : ""}`).join("; ")}. Detalle en «Publicación original».</span>`;
 }
 
 // Nota de las correcciones automáticas de registros de herbario de GBIF y PteridoPortal (correcciones_gbif.json;

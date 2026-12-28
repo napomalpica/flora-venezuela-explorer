@@ -60,7 +60,7 @@ const GRUPOS_REF = [
 
 export async function render(root, { query = {} } = {}) {
   root.innerHTML = `<div class="page"><div class="panel-loading"><div class="spinner"></div></div></div>`;
-  const [ev, idx, pdfc, descIdx, proto, resp, invas, esfuerzo] = await Promise.all([getEvidence(), getObras(), getPdfCitas(), loadJSON("descripciones").catch(() => null), getProtologos(), getRespaldo(), getInvasoras(), loadJSON("layer_esfuerzo", "data/esfuerzo.geojson").catch(() => null)]);
+  const [ev, idx, pdfc, descIdx, proto, resp, invas, duda, esfuerzo] = await Promise.all([getEvidence(), getObras(), getPdfCitas(), loadJSON("descripciones").catch(() => null), getProtologos(), getRespaldo(), getInvasoras(), loadJSON("endemismoDuda").catch(() => null), loadJSON("layer_esfuerzo", "data/esfuerzo.geojson").catch(() => null)]);
   // Bibliografía de protólogos y literatura taxonómica: una fila por obra, con sus especies (protologos.json)
   const protoObras = new Map();
   for (const [id, lst] of Object.entries(proto?.species || {})) for (const r of lst) {
@@ -160,7 +160,7 @@ export async function render(root, { query = {} } = {}) {
       </tbody></table></div>`)}
     </section>
 
-    ${seccionEstatus({ M, invas })}
+    ${seccionEstatus({ M, invas, duda })}
 
     ${resp ? seccionRespaldo({ respN, respDoc, nPowoNativas, RM, nPowoCuest }) : ""}
 
@@ -330,7 +330,8 @@ const GLOSARIO = [
 
 // Estatus biogeográfico: nombres de flora.json → meta.bio_statuses; subcategorías y textos de config.js
 // (INVASORAS, BIO_ESTATUS). Cifras contadas de los datos.
-function seccionEstatus({ M, invas }) {
+function seccionEstatus({ M, invas, duda }) {
+  const enDuda = duda ? DB.species.filter((s) => duda.species[String(s.id)]) : [];
   const n = (v) => DB.species.filter((s) => matchOne("bio", v, s)).length;
   const nuevas = DB.species.filter((s) => s.posterior);
   return `<section id="estatus">${h2("estatus")}
@@ -341,6 +342,8 @@ function seccionEstatus({ M, invas }) {
       <p class="small muted">Las subcategorías ya están contadas dentro de su estatus.</p>
       <p><b>Estatus y respaldo son preguntas distintas.</b> El estatus no dice si la presencia de la especie en Venezuela está bien documentada: eso lo dice el nivel de respaldo (sección ${num("respaldo")}). Una especie que POWO no registra en el país y que ninguna fuente da como introducida ni cultivada figura como nativa por defecto; si además su presencia está en duda, lo avisan su nivel de respaldo y su ficha.</p>
       <p><b>Endemismo.</b> Una especie es endémica de Venezuela cuando su distribución natural conocida está únicamente en el territorio venezolano (incluidas sus islas), según la WCVP/POWO. Si la WCVP la registra como nativa de otro país, no se presenta como endémica, aunque una obra nacional lo diga; la ficha explica la diferencia y cita la página de esa obra.</p>
+      ${enDuda.length ? `<p><b>Endemismo en duda.</b> ${fmt(enDuda.length)} especies que POWO/WCVP da solo de Venezuela aparecen también en otro país en alguna de las obras leídas, entre ellas las listas nacionales de Colombia y Brasil (${fmt(duda.meta.solo_posible)}, solo como posibles). Siguen contando como endémicas, porque aquí manda POWO, y su ficha dice qué obra las cita fuera, dónde y en qué página.</p>
+      ${detalle(`<p class="small">${enDuda.map((s) => `<a href="${taxonHref(s)}"><i>${esc(s.name)}</i></a>`).join(", ")}</p>`, "Ver la lista")}` : ""}
       ${nuevas.length ? `<p><b>Especies recién publicadas.</b> ${fmt(nuevas.length)} especies se publicaron después de la copia de la WCVP que usa el explorador, así que POWO aún no dice dónde viven. Se toman de la obra que las describe, con el nombre registrado en IPNI, y ${fmt(nuevas.filter((s) => s.bio === 0).length)} figuran como endémicas porque esa obra solo las conoce de Venezuela. La ficha de cada una lo avisa; cuando la WCVP las incluya, mandará ella: ${nuevas.map((s) => `<a href="${taxonHref(s)}"><i>${esc(s.name)}</i></a>`).join(", ")}.</p>` : ""}
       ${detalle(`<ul class="plain-list">
         <li>El asterisco de endemismo de una variedad no hace endémica a la especie: la nota de la ficha lo dice tal cual.</li>

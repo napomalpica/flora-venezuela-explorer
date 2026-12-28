@@ -20,7 +20,8 @@ Dos fuentes de afirmaciones, cada una con su obra, página y año:
      «revisión: nombre mal aplicado en Venezuela» o «revisión: excluida de la flora de Venezuela».
 
 El cruce de los nombres del Catálogo con la WCVP lo hace build_web_data.py (calcular, con el
-resolutor ya cargado: nombre exacto, sin parecidos; el autor impreso decide los homónimos) y lo
+resolutor ya cargado: nombre exacto, sin parecidos; el autor impreso decide los homónimos; una grafía
+del libro que la WCVP no tiene, con la de catalogo_2008_grafias_cuestionados.csv, revisada a mano) y lo
 escribe en data-curacion/catalogo_2008_nombres_cuestionados.csv. La regla cronológica (una
 afirmación firme —excluida, mal aplicado— anula como respaldo a las fuentes anteriores o del mismo
 año que citan el nombre; una obra posterior que lo documenta vuelve a contar) la aplica
@@ -39,6 +40,10 @@ ROOT = Path(__file__).resolve().parents[1]
 CUR = ROOT / "data-curacion"
 EXCLUIDOS_CSV = [CUR / "catalogo_2008_pdf_excluidos.csv", CUR / "catalogo_2008_escaneo_excluidos.csv"]
 SALIDA_CSV = CUR / "catalogo_2008_nombres_cuestionados.csv"
+# Grafías del Catálogo que la WCVP escribe de otra forma («Anthurium walujewi» = A. walujewii), una a una:
+# misma familia y mismo autor. `decision` = rechazar anula la unión.
+GRAFIAS_CSV = CUR / "catalogo_2008_grafias_cuestionados.csv"
+MOTIVO_GRAFIA = "grafía del Catálogo"
 PROTOLOGOS_CSV = CUR / "protologos_ubicacion.csv"
 
 ANIO_CATALOGO = 2008
@@ -60,11 +65,11 @@ _DUDA = re.compile(
     r"excluida o dudosa|registros? dudosos?|(?:posibles?|probablemente|probable) errore?s? de (?:identificaci|determinaci)"
     r"|no ha sido verificada|sin verificar|identidad incierta|no bien definida|requiere confirmaci|debe ser confirmada"
     r"|no puede ser confirmada|sin registro certero|presencia (?:en Venezuela )?(?:es )?(?:incierta|dudosa)"
-    r"|probable su presencia|es posible su presencia", re.I)
+    r"|probable su presencia|es posible su presencia|no existe silvestre en Venezuela", re.I)
 _EXCLUSION = re.compile(
-    r"no (?:est[áa] )?presente en (?:Venezuela|Am[ée]rica)|no crece en Venezuela|no se encuentra en Venezuela"
+    r"no (?:est[áa] )?presente en ?(?:Venezuela|(?:Sur ?)?Am[ée]rica|el pa[íi]s)|no crece en Venezuela|no se encuentra en (?:Venezuela|el pa[íi]s)"
     r"|no (?:ha sido )?reportada (?:para|de|en) Venezuela|no conocida (?:para|de|en) Venezuela"
-    r"|excluida (?:de Venezuela|de la flora|para el pa[íi]s)|restringid[ao]s? (?:a|al) |presente s[óo]lo en"
+    r"|excluida (?:de Venezuela|de la flora|para (?:el pa[íi]s|Venezuela))|restringid[ao]s? (?:a|al) |presente s[óo]lo en"
     r"|especie (?:mesoamericana|centroamericana|del Paleotr|de Brasil|de Colombia|end[ée]mica (?:de|del|a) (?!Venezuela))"
     r"|reportada (?:para|de|en) (?!Venezuela)[A-ZÁÉÍÓÚ]"
     r"|(?<!posible )(?<!probable )(?<!probablemente )errore?s? de (?:identificaci|determinaci)"
@@ -121,9 +126,23 @@ def leer_excluidos() -> list[dict]:
     return filas
 
 
+def leer_grafias() -> dict[tuple[str, str], str]:
+    """(nombre impreso, página) → grafía de la WCVP. Se detiene si una fila no corresponde a ningún nombre."""
+    impresos = {(r["nombre"], r["pagina"]) for r in leer_excluidos()}
+    out = {}
+    with GRAFIAS_CSV.open(encoding="utf-8-sig", newline="") as fh:
+        for r in csv.DictReader(fh):
+            clave = (r["nombre_catalogo"], r["pagina"])
+            if clave not in impresos or clave in out or not r["nombre_wcvp"].strip() or r["decision"] not in ("", "rechazar"):
+                raise SystemExit(f"[ERROR] {GRAFIAS_CSV.name}: fila no válida: {r['nombre_catalogo']}, p. {r['pagina']}")
+            if r["decision"] != "rechazar":
+                out[clave] = r["nombre_wcvp"].strip()
+    return out
+
+
 def nombres_a_resolver() -> set[str]:
     """Nombres (y sus binomios) que build_web_data.py debe indexar al cargar la WCVP."""
-    out = set()
+    out = set(leer_grafias().values())
     for r in leer_excluidos():
         out.add(r["nombre"])
         out.add(" ".join(r["nombre"].split()[:2]))
@@ -136,12 +155,18 @@ def calcular(backbone, overrides) -> int:
     WCVP la lleva a una especie distinta de la de su binomio (la exclusión de una variedad no dice nada
     de la especie); si no, queda en el archivo con `aplica` = no."""
     salida = []
+    grafias = leer_grafias()
     for r in leer_excluidos():
         nombre, fam = r["nombre"], r["familia"]
-        res = backbone.resolver(nombre, fam, overrides=overrides, allow_fuzzy=False, autor=r["autor"])
+        grafia = grafias.get((nombre, r["pagina"]))
+        res = backbone.resolver(grafia or nombre, fam, overrides=overrides, allow_fuzzy=False, autor=r["autor"])
         especie = res["acc"]["name"] if res["matched"] and res["acc"] else ""
         pid = res["acc"]["powo_id"] if res["matched"] and res["acc"] else ""
         aplica, motivo = bool(pid), "" if pid else "sin nombre exacto en la WCVP"
+        if grafia:
+            if not pid:
+                raise SystemExit(f"[ERROR] {GRAFIAS_CSV.name}: «{grafia}» no está en la WCVP")
+            motivo = f"{MOTIVO_GRAFIA}: la WCVP escribe {grafia}"
         if pid and len(nombre.split()) > 2:
             b = backbone.resolver(" ".join(nombre.split()[:2]), fam, overrides=overrides, allow_fuzzy=False)
             if b["matched"] and b["acc_id"] == res["acc_id"]:
@@ -182,7 +207,8 @@ def afirmaciones() -> dict[str, list[dict]]:
                 if r["aplica"] == "si":
                     out.setdefault(r["powo_id"], []).append({
                         "clase": r["clase"], "obra": "catalogo", "anio": ANIO_CATALOGO,
-                        "pagina": r["pagina"], "texto": r["texto"], "nombre": r["nombre_catalogo"]})
+                        "pagina": r["pagina"], "texto": r["texto"], "nombre": r["nombre_catalogo"],
+                        "grafia": r["motivo"].startswith(MOTIVO_GRAFIA)})
     with PROTOLOGOS_CSV.open(encoding="utf-8-sig", newline="") as fh:
         for r in csv.DictReader(fh):
             c = EVIDENCIA_REVISION.get(r["evidencia"])

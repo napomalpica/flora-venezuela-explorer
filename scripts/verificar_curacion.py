@@ -49,6 +49,8 @@ definición de cada regla (altitud_obras.cargar, build_explorador_data.load_prot
       cada especie de flora.json.
   C19 nombres_posteriores_wcvp.csv (scripts/nombres_posteriores.py): especies publicadas después de la copia
       de la WCVP; nunca se atribuyen a ella.
+  C20 endemicas_en_duda.csv (scripts/endemismo_en_duda.py): filas válidas y publicadas, solo en especies que
+      siguen siendo endémicas en flora.json (la nota no cambia el estatus).
   C16 Bloques de las fichas (scripts/fichas_bloques.py): copia exacta de sus archivos de origen.
 
 Uso: python scripts/verificar_curacion.py      (sale con código 1 si alguna comprobación falla)
@@ -310,6 +312,8 @@ def c6_nombres_cuestionados() -> None:
         "Dryopteris subfusca Kuntze, posible error de identificación (Pittier et al. 1945–1947)": "dudosa",
         "Luziola spruceana auct. non Benth. ex Döll = Luziola subintegra": "excluida",
         "Ilex psammophila Reissek, probablemente error de identificación (Edwin 1965), no presente en Venezuela": "excluida",
+        "Philodendron modestum Schott, registro dudoso (TROPICOS), especie excluida, no presente en el país (Bunting 1979)": "excluida",
+        "Subpilocereus russelianus (Otto) Backeb., no existe silvestre en Venezuela. Está pendiente la aclaración": "dudosa",
         "Averrhoa bilimbi L., introducida y cultivada": "otra",
         "Asplenium aethiopicum (Burm.f.) Bech., aquí tratados como Asplenium praemorsum": "otra",
         "Abarema acreana (J.F.Macbr.) L.Rico = Hydrochorea acreana": "otra",
@@ -616,6 +620,29 @@ def c19_nombres_posteriores() -> None:
     check(not malas, "ninguna se atribuye a la WCVP y su estatus es el de la obra" + (f": {malas}" if malas else ""))
 
 
+def c20_endemismo_en_duda() -> None:
+    print("\n== C20 endémicas según POWO que otras obras citan fuera del país (scripts/endemismo_en_duda.py)")
+    import endemismo_en_duda as ed
+    from flora_hash import flora_hash
+    try:
+        obras = {o["id_obra"]: o["cita_completa"] for o in json.loads(ed.OBRAS.read_text(encoding="utf-8"))["obras"]}
+        filas = ed.leer_curado(obras)
+    except SystemExit as e:
+        check(False, str(e))
+        return
+    check(True, f"{ed.CSV_CURADO.name}: {len(filas)} filas válidas")
+    flora = json.loads(ed.FLORA.read_text(encoding="utf-8"))
+    d = json.loads(ed.SALIDA.read_text(encoding="utf-8"))
+    por_id = {str(s[0]): s for s in flora["species"]}
+    check(d["meta"]["flora_hash"] == flora_hash(flora), "endemismo_en_duda.json corresponde al flora.json actual")
+    malas = [k for k in d["species"] if por_id[k][23] != ed.ENDEMICA]
+    check(not malas, f"{len(d['species'])} especies con la nota, todas endémicas en flora.json" + (f"; mal: {malas[:5]}" if malas else ""))
+    pub = {(por_id[k][19], e.get("r"), e.get("p")) for k, l in d["species"].items() for e in l}
+    endem = {s[19] for s in flora["species"] if s[23] == ed.ENDEMICA}
+    faltan = [r["nombre_aceptado"] for r in filas if r["powo_id"] in endem and (r["powo_id"], r["cita"], r["pagina"]) not in pub]
+    check(not faltan, "cada fila del CSV está publicada" + (f"; faltan: {faltan[:5]}" if faltan else ""))
+
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")   # la consola de Windows (cp1252) no tiene «−»
     c1_estructura()
@@ -637,6 +664,7 @@ def main() -> int:
     c17_ejemplares_etiqueta()
     c18_grupos()
     c19_nombres_posteriores()
+    c20_endemismo_en_duda()
     print()
     if fallos:
         print(f"{len(fallos)} comprobaciones fallidas.")

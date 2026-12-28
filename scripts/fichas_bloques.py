@@ -44,6 +44,7 @@ FUENTES = {
     "catalogoNombres": (EXP / "catalogo_nombres.json", "species", ["meta"]),
     "protologos": (EXP / "protologos.json", "species", ["meta"]),
     "ejemplaresEtiqueta": (EXP / "ejemplares_etiqueta.json", "species", ["meta"]),
+    "endemismoDuda": (EXP / "endemismo_en_duda.json", "species", []),
     "correccionesGbif": (EXP / "correcciones_gbif.json", "species", ["meta"]),
     "nombresComunes": (EXP / "nombres_comunes.json", "species", ["meta"]),
     "municipios": (EXP / "municipios_especies.json", "species", ["meta", "municipios", "citas"]),

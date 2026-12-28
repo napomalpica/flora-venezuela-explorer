@@ -33,6 +33,7 @@ PIPELINES = {
         "auditar_respaldo_especies.py",   # respaldo.json: lee evidencia.json y wcvp.json
         "esfuerzo_muestreo.py",           # cuadros de 50 km: colectas y obras por cuadro (lee municipios_especies.json y respaldo.json)
         "invasoras.py",                   # invasoras.json: lee el estatus final de flora.json
+        "endemismo_en_duda.py",           # endemismo_en_duda.json: endémicas que otras obras citan fuera del país
         "fichas_bloques.py",              # data/ficha/: los datos de cada ficha, en bloques (después de todo lo anterior)
         "paginas_buscadores.mjs",         # docs/plantas/ y sitemap.xml: páginas para buscadores (Node)
     ],
@@ -45,6 +46,7 @@ PIPELINES = {
         "auditar_respaldo_especies.py",   # respaldo.json: lee evidencia.json y wcvp.json
         "esfuerzo_muestreo.py",           # cuadros de 50 km: colectas y obras por cuadro (lee municipios_especies.json y respaldo.json)
         "invasoras.py",                   # invasoras.json: lee el estatus final de flora.json
+        "endemismo_en_duda.py",           # endemismo_en_duda.json: endémicas que otras obras citan fuera del país
         "fichas_bloques.py",              # data/ficha/: los datos de cada ficha, en bloques (después de todo lo anterior)
         "paginas_buscadores.mjs",         # docs/plantas/ y sitemap.xml: páginas para buscadores (Node)
     ],
@@ -64,6 +66,7 @@ PIPELINES = {
         "auditar_respaldo_especies.py",   # respaldo.json: lee evidencia.json y wcvp.json
         "esfuerzo_muestreo.py",           # cuadros de 50 km: colectas y obras por cuadro (lee municipios_especies.json y respaldo.json)
         "invasoras.py",                   # invasoras.json: lee el estatus final de flora.json
+        "endemismo_en_duda.py",           # endemismo_en_duda.json: endémicas que otras obras citan fuera del país
         "fichas_bloques.py",              # data/ficha/: los datos de cada ficha, en bloques (después de todo lo anterior)
         "paginas_buscadores.mjs",         # docs/plantas/ y sitemap.xml: páginas para buscadores (Node)
         "auditar_griis_venezuela.py",     # solo lectura: meta.griis de flora.json y wcvp.json
