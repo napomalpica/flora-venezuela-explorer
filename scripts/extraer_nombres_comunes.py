@@ -497,8 +497,10 @@ def leer_etiquetas() -> list[dict]:
     lex = Lexico()
     # Especies que el portal ya no acepta para un ejemplar (identificación dudosa, coordenada…) siguen su propia vía:
     # aquí solo cuentan los ejemplares cuya especie de GBIF está en flora.json.
+    mal = {a: b for o, a, b in lex.erratas if o == "etiquetas"}
     z = zipfile.ZipFile(ZIP_GBIF)
     G = defaultdict(lambda: defaultdict(set))
+    especies_num = defaultdict(set)              # (colector, número) -> especies
     with z.open("occurrence.txt") as f:
         h = f.readline().decode().rstrip("\n").split("\t")
         I = {x: i for i, x in enumerate(h)}
@@ -515,17 +517,31 @@ def leer_etiquetas() -> list[dict]:
             if not pid:
                 continue
             vern = v("vernacularName") if v("datasetKey") in ETQ_VERNACULAR else ""
+            quien = " ".join(v("recordedBy").split(";")[0].split(" & ")[0].split())[:60]
+            quien = "" if quien.lower() == "undefined" else quien
+            num = v("recordNumber").split("|")[-1].strip().replace("undefined", "")
+            especies_num[(quien, num)].add(pid)
             for n in nombre_etiqueta(vern, v("occurrenceRemarks"), lex):
-                G[pid][n].add((v("gbifID"), v("institutionCode") if v("institutionCode") != "INBIO" else "PORT", f"{v('recordedBy').split(';')[0][:40]} {v('recordNumber').split('|')[-1].strip()}".strip(), v("year")))
+                G[pid][n].add((v("gbifID"), v("institutionCode") if v("institutionCode") != "INBIO" else "PORT", (quien, num), v("year")))
+    # El campo del número no es de fiar en parte de PORT: el mismo «52» de un colector sale en 95 especies. Un número
+    # repetido en más de dos especies no se cita, y sus ejemplares se cuentan por su registro de GBIF.
+    def cita(x):
+        (quien, num), ok = x[2], len(especies_num[x[2]]) <= 2
+        return f"{quien or 'Sin colector'}{' ' + num if num and ok else ''} ({', '.join(filter(None, (x[1], x[3])))})"
+    unico = lambda x: x[2] if x[2][0] and x[2][1] and len(especies_num[x[2]]) <= 2 else x[0]  # noqa: E731
     out = []
     for pid, ns in G.items():
         juntos = {}
-        for n, ej in ns.items():             # «Merey.» y «merey» son el mismo nombre
+        for n, ej in ns.items():             # erratas y textos que no son un nombre (nombres_comunes_erratas.csv)
+            n = mal.get(n, n.capitalize() if n.isupper() else n)
+            if not n:
+                continue
+            # «Merey.» y «merey» son el mismo nombre
             juntos.setdefault(plano(n), [n, set()])[1].update(ej)
         for n, ej in juntos.values():
             e = sorted(ej)
-            out.append({"powo_id": pid, "especie": lex.nombre[pid], "nombre": n, "n_ejemplares": len({x[2] or x[0] for x in e}),
-                        "herbarios": "; ".join(sorted({x[1] for x in e if x[1]})), "ejemplares": "; ".join(f"{x[2]} ({x[1]}{', ' + x[3] if x[3] else ''})" for x in e[:4]),
+            out.append({"powo_id": pid, "especie": lex.nombre[pid], "nombre": n, "n_ejemplares": len({unico(x) for x in e}),
+                        "herbarios": "; ".join(sorted({x[1] for x in e if x[1]})), "ejemplares": "; ".join(dict.fromkeys(cita(x) for x in e[:4])),
                         "gbif_ids": "; ".join(x[0] for x in e[:6])})
     return sorted(out, key=lambda r: (r["especie"], plano(r["nombre"])))
 
