@@ -187,7 +187,7 @@ def aplicar(payload, contradice_endemismo, path_cat=CAT_CSV):
                 continue
             (dudosas if fl & FLAG_DUDOSA else fuera).append(nombre)
         if fuera:
-            donde = f"la registra como nativa también en {_lista(fuera[:6])}" + (f" y {len(fuera) - 6} áreas más" if len(fuera) > 6 else "")
+            donde = f"la registra como nativa también en {_lista(fuera[:6])}" + (f" y {len(fuera) - 6} área{'' if len(fuera) == 7 else 's'} más" if len(fuera) > 6 else "")
         else:
             donde = "no la confirma como nativa exclusiva de Venezuela"
         if dudosas:

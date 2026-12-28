@@ -49,6 +49,8 @@ definición de cada regla (altitud_obras.cargar, build_explorador_data.load_prot
       cada especie de flora.json.
   C19 nombres_posteriores_wcvp.csv (scripts/nombres_posteriores.py): especies publicadas después de la copia
       de la WCVP; nunca se atribuyen a ella.
+  C21 descripciones de GBIF: ninguna obra excluida, cada hábitat en español, y enlaces a GBIF por clave; sin
+      caracteres ilegibles en los textos publicados.
   C20 endemicas_en_duda.csv (scripts/endemismo_en_duda.py): filas válidas y publicadas, solo en especies que
       siguen siendo endémicas en flora.json (la nota no cambia el estatus).
   C16 Bloques de las fichas (scripts/fichas_bloques.py): copia exacta de sus archivos de origen.
@@ -643,6 +645,24 @@ def c20_endemismo_en_duda() -> None:
     check(not faltan, "cada fila del CSV está publicada" + (f"; faltan: {faltan[:5]}" if faltan else ""))
 
 
+def c21_descripciones() -> None:
+    print("\n== C21 descripciones y enlaces de GBIF (scripts/descargar_descripciones_gbif.py)")
+    import descargar_descripciones_gbif as dg
+    exc = {f["fuente"] for f in dg.leer_csv(dg.EXCLUIDAS_CSV)}
+    tra = {f["huella"]: f["texto_es"] for f in dg.leer_csv(dg.TRADUCIDAS_CSV)}
+    items = [i for p in sorted(dg.OUT.glob("b*.json")) for v in json.loads(p.read_text(encoding="utf-8")).values() for i in v["d"]]
+    check(not [i for i in items if i["fuente"] in exc], f"{len(items)} textos, ninguno de las {len(exc)} obras excluidas")
+    check(not [i for i in items if "es" in i and tra.get(dg.huella(i["texto"])) != i["es"]], "cada traducción publicada es la de su original en el CSV")
+    sin = [i["texto"][:60] for i in items if i["tipo"] == "habitat" and i["idioma"] != "spa" and "es" not in i]
+    check(not sin, "todos los hábitats están en español" + (f"; sin traducir {len(sin)}: {sin[:3]}" if sin else ""))
+    claves = json.loads((dg.OUT.parent / "gbif_claves.json").read_text(encoding="utf-8"))["species"]
+    ids = {str(s[0]) for s in json.loads(dg.FLORA.read_text(encoding="utf-8"))["species"]}
+    malas = [k for k, c in claves.items() if k not in ids or not isinstance(c if isinstance(c, int) else c[0], int)]
+    check(not malas and len(claves) > 0.95 * len(ids), f"{len(claves)} de {len(ids)} especies enlazan a su página de GBIF por clave")
+    ilegibles = [p.name for p in (dg.ROOT / "docs").rglob("*.json") if "\ufffd" in p.read_text(encoding="utf-8")]
+    check(not ilegibles, "sin caracteres ilegibles en los datos publicados" + (f": {ilegibles[:5]}" if ilegibles else ""))
+
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")   # la consola de Windows (cp1252) no tiene «−»
     c1_estructura()
@@ -665,6 +685,7 @@ def main() -> int:
     c18_grupos()
     c19_nombres_posteriores()
     c20_endemismo_en_duda()
+    c21_descripciones()
     print()
     if fallos:
         print(f"{len(fallos)} comprobaciones fallidas.")

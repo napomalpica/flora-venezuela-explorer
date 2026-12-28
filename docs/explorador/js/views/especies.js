@@ -3,7 +3,7 @@ import { DB, facetPools, FILTER_DEFAULTS, getEvidence, getConservacion, getRespa
 import { setQuery } from "../nav.js";
 import { evidenceDef } from "../evidence.js";
 import { CONS, CONS_ORDER, PAGE_SIZE, BIO_COLORS, STATE_LIST_KEYS, consLabel, csvCons, refName, RESPALDO_NIVELES, INVASORAS } from "../config.js";
-import { $, $$, esc, fmt, sciName, sciAuth, consBadge, evBadge, pager, downloadCSV, ICONS, debounce, mqCompact, respaldoAyuda, respaldoPill, notaSinContar, estatusAyuda } from "../ui.js";
+import { $, $$, esc, fmt, nEspecies, sciName, sciAuth, consBadge, evBadge, pager, downloadCSV, ICONS, debounce, mqCompact, respaldoAyuda, respaldoPill, notaSinContar, estatusAyuda } from "../ui.js";
 
 let st = { f: FILTER_DEFAULTS(), page: 1, sort: "name", famQ: "", res: [], P: null };
 let root;
@@ -131,7 +131,7 @@ function drawFacets() {
   const fs = $(".facet-fam .facet-scroll", root);
   if (fs) fs.scrollTop = keep.fam;
   const n = activeValues().length;
-  $("#drawer-go", root).textContent = `Ver ${fmt(st.res.length)} especies`;
+  $("#drawer-go", root).textContent = `Ver ${nEspecies(st.res.length)}`;
   $("#drawer-clear", root).hidden = !n;
 }
 
@@ -150,7 +150,7 @@ function drawResults() {
   $("#results", root).innerHTML = `
       <header class="results-head">
         <div>
-          <h1>${fmt(res.length)} especies</h1>
+          <h1>${nEspecies(res.length)}</h1>
           <p class="muted">${active.length ? chips.map(([k, one]) => `<span class="chip">${chipLabel(k, one)} <button type="button" data-unset="${k}" data-val="${esc(one)}" aria-label="Quitar">×</button></span>`).join(" ") + ' <button type="button" class="link" id="clear-all">Limpiar todo</button>' : "Sin filtros: catálogo completo."}</p>
           ${notaConteo(res)}
         </div>

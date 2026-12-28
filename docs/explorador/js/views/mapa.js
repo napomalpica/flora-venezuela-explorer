@@ -266,6 +266,9 @@ function initMap() {
   $("#map").dataset.dark = b.dark ? "1" : "";
   S.map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
   S.map.addControl(new maplibregl.ScaleControl({ unit: "metric" }), "bottom-right");
+  // La leyenda y el selector de mapa base se apoyan sobre los créditos, que cambian de alto según el ancho
+  const creditos = $(".maplibregl-ctrl-attrib", $("#map"));
+  if (creditos) new ResizeObserver(() => $(".map-wrap")?.style.setProperty("--creditos", `${creditos.offsetHeight}px`)).observe(creditos);
   S.map.on("error", (e) => { if (e?.error?.status !== 404) console.warn("Mapa:", e?.error?.message || e); });
   S.popup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, className: "hover-pop", offset: 8 });
   S.map.on("click", onMapClick);

@@ -244,7 +244,8 @@ def frase(regs, citas):
         if not ar:
             donde = f"sin {uno} indicado"
         elif len(ar) > MAX_AREAS:
-            donde = f"{', '.join(ar[:MAX_AREAS])} y {len(ar) - MAX_AREAS} {varios} más"
+            resto = len(ar) - MAX_AREAS
+            donde = f"{', '.join(ar[:MAX_AREAS])} y {resto} {uno if resto == 1 else varios} más"
         else:
             donde = _lista(ar)
         como = f", como «{r['como']}»" if r["como"] else ""

@@ -2851,6 +2851,10 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
     for item in sorted(syn_agrupados.values(), key=lambda z: (z["syn_name"], z["acc_num"])):
         src_idxs = sorted(fuente_to_idx[f] for f in item["fuentes"] if f in fuente_to_idx)
         acc_sp = lista_validas[item["acc_num"]]
+        # Un nombre no es sinónimo de sí mismo: el cruce pasó por un registro ilegítimo del mismo nombre
+        # (Lecythis ollaria). Con otro autor es un homónimo y sí se muestra.
+        if item["syn_name"] == acc_sp["name"] and not autor_wcvp_sinonimo(item["syn_name"], item["acc_id"]):
+            continue
         synonyms_payload.append([
             item["syn_name"],
             item["acc_num"],

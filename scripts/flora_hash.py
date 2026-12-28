@@ -45,6 +45,7 @@ DERIVADOS = [
     "docs/explorador/data/celdas.json",
     "docs/explorador/data/pdf_citas.json",
     "docs/explorador/data/descripciones/indice.json",
+    "docs/explorador/data/gbif_claves.json",
     "docs/explorador/data/ficha/comun.json",
 ]
 

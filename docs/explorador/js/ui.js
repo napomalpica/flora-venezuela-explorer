@@ -3,6 +3,8 @@ import { CONS, RESPALDO_NIVELES, INVASORAS, BIO_ESTATUS } from "./config.js";
 
 const NF = new Intl.NumberFormat("es-VE");
 export const fmt = (n) => (n == null || Number.isNaN(n) ? "—" : NF.format(n));
+// «1 especie», «2 especies»
+export const nEspecies = (n) => `${fmt(n)} ${n === 1 ? "especie" : "especies"}`;
 // Artículo plural de un nombre de formación vegetal o tipo de vegetación: «las sabanas», «las áreas»,
 // «los bosques», «los herbazales» (los nombres de la capa empiezan por un sustantivo en plural)
 export const articuloPlural = (nombre) => (/as$/i.test(String(nombre).trim().split(/\s+/)[0]) ? "las" : "los");

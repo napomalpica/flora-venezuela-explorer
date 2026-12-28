@@ -894,7 +894,7 @@ def build_wcvp(flora):
         vol = (r.get("volume_and_page") or "").strip()
         taxa[sp] = {
             "a": (r.get("taxon_authors") or "").strip(),
-            "pub": (pub + (" " + vol if vol else "")).strip(),
+            "pub": re.sub(r"\s+,", ",", (pub + (" " + vol if vol else "")).strip()),
             "yr": (r.get("first_published") or "").strip().strip("()"),
             # Forma de vida y bioma en español (scripts/traducir_wcvp.py)
             "lf": forma_de_vida(r.get("lifeform_description") or ""),

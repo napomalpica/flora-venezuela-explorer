@@ -4,7 +4,7 @@ import { DB, loadJSON, taxonHref, speciesFromArg, getFicha, getObras, getEcoFlor
 import { dibujarEsequibo } from "../esequibo.js";
 import { evidenceDef, orderedKeys } from "../evidence.js";
 import { STATES, CONS, BASEMAPS, EVIDENCE, REFS, refFull, STATE_LIST_KEYS, COUNTED_KEYS, AUDIT_KEYS, EVIDENCE_BY_KEY, cuentaComoPresencia, refName, refIn, refCite, refParen, citaEnTexto, notaPosterior, synStatus, RESPALDO_NIVELES, NOMBRES_CUESTIONADOS, CUESTIONADA_DOCUMENTADA, ENDEMISMO_DUDA, CUESTIONADA_POWO, REGISTRO_DUDOSO, INVASORAS, gradoInvasion, citaFicha, enlacesAviso, PROYECTO, CORRECCIONES_GBIF, ESTATUS_CULTIVADA } from "../config.js";
-import { $, $$, esc, safeUrl, fmt, sciName, sciAuth, consBadge, evBadge, toast, ICONS, loadVendor, mapTouchOptions, MAP_LOCALE } from "../ui.js";
+import { $, $$, esc, safeUrl, fmt, nEspecies, sciName, sciAuth, consBadge, evBadge, toast, ICONS, loadVendor, mapTouchOptions, MAP_LOCALE } from "../ui.js";
 
 let miniMap = null;
 let renderTok = 0;   // una ficha que termina de cargar después de abrir otra no se pinta
@@ -84,7 +84,7 @@ export async function render(root, { args }) {
   const NP = sp.posterior;
   const powoUrl = sp.powoId && !NP ? `https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:${encodeURIComponent(sp.powoId)}` : null;
   const ipniUrl = sp.powoId ? `https://www.ipni.org/n/${encodeURIComponent(sp.powoId)}` : null;
-  const gbifUrl = `https://www.gbif.org/species/search?q=${encodeURIComponent(sp.name)}`;
+  const gbif = enlaceGbif(ficha.gbifClaves?.species?.[sp.id]);
   const tropicosUrl = `https://www.tropicos.org/name/Search?name=${encodeURIComponent(sp.name)}`;
   const aviso = enlacesAviso(sp.name, location.href.split(/[?#]/)[0] + taxonHref(sp));
   const iucnUrl = sp.iuUrl ? `https://www.iucnredlist.org/species/${sp.iuUrl.split("/").map(encodeURIComponent).join("/")}` : null;
@@ -140,7 +140,7 @@ export async function render(root, { args }) {
           <dt>Estatus biogeográfico</dt><dd>${esc(bioLabel)}${CC ? `<br><span class="small">${esc(refIn("catalogo"))}${CC[1].length ? `, p. ${esc(CC[1].join(", "))}` : ""}: «${esc(CC[0])}».</span>` : ""}${endSources.length ? ` <span class="muted">(${endSources.map(esc).join("; ")})</span>` : ""}${NP ? `<br><span class="note">${esc(notaPosterior(NP, M.nombres_posteriores.wcvp_fecha))}</span>` : ""}${ED.length ? endemismoDudaBlock(ED) : notaFuera(sp, P)}${griisNota(G, sp, W)}${notaZonaCercana(sp, W, wcvp?.areas, M)}${invasoraBlock(IV, invDB, sp)}</dd>
           ${RN ? `<dt>Respaldo de la presencia</dt><dd>${esc(RN.label)} <a class="small" href="#/especies?resp=${sp.resp}">(ver todas)</a><br><span class="small muted">${esc(RN.explicaEspecie && estatusWcvp(W) ? RN.explicaEspecie.replace("{estatus}", estatusWcvp(W)) : RN.explica)}${R?.d ? ` Documentada por: ${esc(R.d)}.` : ""}</span></dd>` : ""}
           <dt>Familia</dt><dd><a href="#/familia/${encodeURIComponent(sp.family)}">${esc(sp.family)}</a></dd>
-          <dt>Género</dt><dd><a href="#/especies?genus=${encodeURIComponent(sp.genus)}"><i>${esc(sp.genus)}</i></a> (${fmt((DB.genera.get(sp.genus) || []).length)} especies en Venezuela${sp.cuenta ? "" : ", sin contar esta"})</dd>
+          <dt>Género</dt><dd><a href="#/especies?genus=${encodeURIComponent(sp.genus)}"><i>${esc(sp.genus)}</i></a> (${nEspecies((DB.genera.get(sp.genus) || []).length)} en Venezuela${sp.cuenta ? "" : ", sin contar esta"})</dd>
           <dt>Grupo</dt><dd>${esc(sp.clade)}</dd>
           ${nombreCatalogoBlock(CN, sp, W)}
           ${W?.hy ? `<dt>Origen híbrido</dt><dd>${esc(W.hy === "g" ? "Híbrido entre dos géneros (notogénero)" : "Híbrido entre dos especies (notoespecie)")}${W.hf || W.hfg ? `: ${formulaHibrido(W.hf || W.hfg)}` : ""} <span class="muted">(${esc(refIn("wcvp"))}${!W.hf && W.hfg ? "; fórmula del género" : ""})</span><br><span class="muted">El signo «×» del nombre lo indica.</span></dd>` : ""}
@@ -153,7 +153,7 @@ export async function render(root, { args }) {
 
       <section id="sec-descripcion" class="t-sec">
         <h2>Descripción</h2>
-        ${descriptionBlock(sp, desc, powoUrl, obras, pdfRefs, pdfc)}
+        ${descriptionBlock(sp, desc, powoUrl, gbif, obras, pdfRefs, pdfc)}
       </section>
 
       <section id="sec-imagenes" class="t-sec">
@@ -240,7 +240,7 @@ export async function render(root, { args }) {
         <ul class="links">
           ${powoUrl ? `<li><a href="${powoUrl}" target="_blank" rel="noopener">Plants of the World Online (POWO) ↗</a> <span class="muted">ID ${esc(sp.powoId)}</span></li>` : ""}
           ${ipniUrl ? `<li><a href="${ipniUrl}" target="_blank" rel="noopener">IPNI ↗</a></li>` : ""}
-          <li><a href="${gbifUrl}" target="_blank" rel="noopener">GBIF ↗</a></li>
+          <li>${gbif}</li>
           <li><a href="${tropicosUrl}" target="_blank" rel="noopener">Tropicos ↗</a></li>
           ${iucnUrl ? `<li><a href="${iucnUrl}" target="_blank" rel="noopener">UICN ↗</a></li>` : ""}
         </ul>
@@ -438,10 +438,28 @@ const safeHtml = (t) => esc(t).replace(/&lt;(\/?)(i|em|b|strong|sub|sup)&gt;/gi,
 // (scripts/descargar_descripciones_gbif.py), cada uno con su obra, conjunto de datos, licencia e
 // idioma. El enlace a POWO (y a GBIF) se muestra siempre. POWO no admite descarga automática.
 const IDIOMA = { eng: "inglés", spa: "español", por: "portugués" };
-function descriptionBlock(sp, desc, powoUrl, obras, pdfRefs, pdfc) {
+const DE_IDIOMA = { eng: "del inglés", por: "del portugués" };
+// Enlace a la página de la especie en GBIF por su clave (gbif_claves.json). Nunca por búsqueda: gbif.org
+// ya no conserva el nombre buscado y abre la lista general. [clave, nombre] = GBIF la escribe con otra grafía.
+function enlaceGbif(c) {
+  if (!c) return `<span class="muted">GBIF no tiene esta especie con el nombre de la WCVP</span>`;
+  const [clave, nombre] = Array.isArray(c) ? c : [c, ""];
+  return `<a href="https://www.gbif.org/species/${encodeURIComponent(clave)}" target="_blank" rel="noopener">GBIF ↗</a>${nombre ? ` <span class="muted">(allí, como ${sciName(nombre)})</span>` : ""}`;
+}
+// Un texto: en español a la vista (original o traducido); en otro idioma, plegado y rotulado
+function textoDesc(it) {
+  const original = `<div lang="${esc((it.idioma || "").slice(0, 2))}">${safeHtml(it.texto)}</div>`;
+  if (it.idioma === "spa") return original;
+  const lengua = IDIOMA[it.idioma] || "otro idioma";
+  return it.es
+    ? `<div>${safeHtml(it.es)}</div><details class="desc-orig"><summary>Traducción automática ${DE_IDIOMA[it.idioma] || "del original"}; ver el original</summary>${original}</details>`
+    : `<details class="desc-orig"><summary>Ver el texto original, en ${lengua}</summary>${original}</details>`;
+}
+function descriptionBlock(sp, desc, powoUrl, gbif, obras, pdfRefs, pdfc) {
+  const tieneGbif = gbif.startsWith("<a");
+  const enlaces = [powoUrl && `<a href="${powoUrl}" target="_blank" rel="noopener">Plants of the World Online (POWO) ↗</a>`, tieneGbif && gbif].filter(Boolean);
   const parts = [];
-  const gbifUrl = desc?.gbif ? `https://www.gbif.org/species/${encodeURIComponent(desc.gbif)}` : `https://www.gbif.org/species/search?q=${encodeURIComponent(sp.name)}`;
-  parts.push(`<p class="desc-links">Consulta la especie en ${powoUrl ? `<a href="${powoUrl}" target="_blank" rel="noopener">Plants of the World Online (POWO) ↗</a> y en ` : ""}<a href="${gbifUrl}" target="_blank" rel="noopener">GBIF ↗</a>.</p>`);
+  parts.push(`<p class="desc-links">${enlaces.length ? `Consulta la especie en ${enlaces.join(" y en ")}. ` : ""}${tieneGbif ? "" : `${gbif}.`}</p>`);
   if (desc && desc.d.length) {
     const bySrc = new Map();
     for (const it of desc.d) { if (!bySrc.has(it.fuente)) bySrc.set(it.fuente, []); bySrc.get(it.fuente).push(it); }
@@ -453,8 +471,8 @@ function descriptionBlock(sp, desc, powoUrl, obras, pdfRefs, pdfc) {
       parts.push(`<article class="desc-src">
         <h3>${esc(src)}</h3>
         ${otroNombre ? `<p class="small muted">Descrita bajo el nombre ${sciName(limpio(first.asTaxon))}.</p>` : ""}
-        <dl class="desc-dl">${items.map((it) => `<dt>${esc(DESC_TYPES[it.tipo] || it.tipo)}</dt><dd lang="${esc((it.idioma || "").slice(0, 2))}">${safeHtml(it.texto)}</dd>`).join("")}</dl>
-        <p class="cite">Fuente: ${esc(src)}${first.dataset && first.dataset !== src ? ` (conjunto de datos «${esc(first.dataset)}»)` : ""}${first.license ? ` · Licencia: ${esc(first.license)}` : ""}. Obtenido de GBIF${first.datasetKey ? ` — <a href="https://www.gbif.org/dataset/${encodeURIComponent(first.datasetKey)}" target="_blank" rel="noopener">ver el conjunto de datos ↗</a>` : ""}.${idiomas.length ? ` Texto original en ${idiomas.join(" y ")}.` : ""}</p>
+        <dl class="desc-dl">${items.map((it) => `<dt>${esc(DESC_TYPES[it.tipo] || it.tipo)}</dt><dd>${textoDesc(it)}</dd>`).join("")}</dl>
+        <p class="cite">Fuente: ${esc(src)}${first.dataset && first.dataset !== src ? ` (conjunto de datos «${esc(first.dataset)}»)` : ""}${first.license ? ` · Licencia: ${esc(first.license)}` : ""}. Obtenido de GBIF${first.datasetKey ? ` — <a href="https://www.gbif.org/dataset/${encodeURIComponent(first.datasetKey)}" target="_blank" rel="noopener">ver el conjunto de datos ↗</a>` : ""}.${idiomas.length ? ` Texto original en ${idiomas.join(" y ")}${items.some((it) => it.es) ? "; el hábitat está traducido al español para este portal, sin las altitudes" : ""}.` : ""}</p>
       </article>`);
     }
     parts.push(`<p class="small muted">Estas descripciones vienen de monografías y revisiones publicadas, a menudo hechas con plantas de otros países: el hábitat y las medidas pueden no coincidir del todo con las poblaciones venezolanas.</p>`);

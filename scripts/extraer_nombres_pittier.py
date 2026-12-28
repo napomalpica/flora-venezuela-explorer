@@ -202,7 +202,7 @@ def main():
             break
         sinon = []
         for x in re.split(r"\s*;\s*", solo_nombres(" ".join(sin))):
-            x = limpio(x).rstrip(".,")
+            x = re.sub(r",(\s*,)+", ",", limpio(x)).rstrip(".,")   # coma repetida en la lectura óptica
             if x and plano(x).lower() != plano(cab).lower():   # la cabecera ya va en nombre_comun
                 sinon.append(x)
         entradas.append({"pagina": pag, "cab": cab, "fam": fam, "scis": scis, "sin": sinon})

@@ -17,6 +17,12 @@ Reglas:
     lo trata como sinónimo de otro nombre o no lo encuentra, no se usa ningún texto (no se fuerza).
   * Tipos aceptados (TIPOS): descripción morfológica y biología/ecología (hábitat). Textos de
     menos de MIN_CHARS caracteres se descartan (son etiquetas, no descripciones).
+  * Obras que no describen la planta (química, cultivo, historia…): data-curacion/
+    descripciones_fuentes_excluidas.csv, con el motivo. De los demás textos, limpiar() quita la
+    fenología, las altitudes, las notas y la distribución que GBIF trae pegadas.
+  * Español (petición del autor, 2026-12-28): los textos traducidos están en data-curacion/
+    descripciones_traducidas.csv, unidos por la huella del original limpio; si el original cambia, la
+    traducción deja de usarse. La ficha dice que es una traducción y conserva el original.
   * Licencias aceptadas: CC0 y CC BY (la del conjunto de datos de origen en GBIF).
   * Reanudable: cada respuesta se guarda en data-fuentes/gbif_descripciones/ (datos de terceros,
     fuera de git) y no se vuelve a pedir salvo con --refrescar.
@@ -33,6 +39,8 @@ Uso:
 from __future__ import annotations
 
 import argparse
+import csv
+import hashlib
 import json
 import sys
 import threading
@@ -44,6 +52,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from autores import COINCIDE, comparar  # noqa: E402
 from flora_hash import sellar  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -76,6 +85,50 @@ FUENTES_EXCLUIDAS = re.compile(r"^Species plantarum|checklist", re.I)
 MORFOLOGIA = re.compile(r"\b(herbs?|shrubs?|shrublets?|trees?|treelets?|lianas?|climbers?|vines?|leaves|leaf|lamina|stems?|petioles?|flowers?|inflorescences?|"
                         r"petals?|sepals?|calyx|corolla|stamens?|fruits?|capsules?|seeds?|hierbas?|arbustos?|árbol(es)?|hojas?|tallos?|flor(es)?|"
                         r"frutos?|semillas?|ervas?|folhas?)\b", re.I)
+EXCLUIDAS_CSV = ROOT / "data-curacion" / "descripciones_fuentes_excluidas.csv"
+TRADUCIDAS_CSV = ROOT / "data-curacion" / "descripciones_traducidas.csv"
+# Lo que GBIF trae pegado al texto y no se publica (regla del autor: ni fenología ni altitudes ni notas)
+FENOLOGIA = re.compile(r"\s*(?:\bPhenology\b|\bFlowering\s*(?:&|:|and fruiting|from|in|throughout|peaks|mainly|all year)).*?(?=\bHabitat\s*:|$)", re.S)
+NOTAS = re.compile(r"\s*\bNotes\s*:.*$", re.S)
+# Altitud en los dos formatos regulares («; elevation: 0 – 600 m», «At elevations of 0 – 150 m»), siempre al
+# final una vez quitada la fenología. En prosa no se toca: cortar la frase la dejaría sin sentido.
+ALTITUD = re.compile(r"\s*(?:;?\s*elevation: |\bAt (?:an )?elevations? (?:of|below) ).*$", re.S)
+DISTRIBUCION = re.compile(r"^(?:Widely distributed|Known from|Cited from|In tropical America, this species|This species occurs from|"
+                          r"Endemic to|Apresenta distribui)")
+PORTE = re.compile(r"\b(?:Trees?|Shrubs?|Treelets?)\b(?=[^.]*\d)")
+LATIN = re.compile(r"\b(?:differt|affinis|vel|foliis|folia|squamis|pinnis|laminis|ramulis|rachidibus)\b", re.I)
+
+
+def limpiar(tipo: str, texto: str) -> str:
+    """Texto publicable, o "" si no queda descripción ni hábitat."""
+    texto = re.sub(r"</?p>", "", texto).replace("\r", "\n").strip()
+    letras = [c for c in texto if c.isalpha()]
+    if sum(ord(c) > 0x24F for c in letras) > 0.2 * max(1, len(letras)):
+        return ""   # otro alfabeto, aunque GBIF lo marque como inglés
+    if len(LATIN.findall(texto[:400])) >= 3:
+        return ""   # diagnosis en latín marcada como inglés
+    if DISTRIBUCION.match(texto):
+        m = PORTE.search(texto)
+        texto = texto[m.start():] if m else ""
+    if tipo == "habitat":
+        texto = re.sub(r"^(?:Ecology\.?|Habitat(?: & Ecology)?\s*[.:-]?)\s*", "", texto)
+        texto = NOTAS.sub("", FENOLOGIA.sub("", texto))
+        texto = ALTITUD.sub("", texto)
+        texto = re.sub(r"^Habitat\s*:\s*", "", texto.strip())
+    return texto.strip(" ;,\n")
+
+
+def huella(texto: str) -> str:
+    return hashlib.sha1(texto.encode("utf-8")).hexdigest()[:12]
+
+
+def leer_csv(p: Path) -> list[dict]:
+    if not p.exists():
+        return []
+    with p.open(encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(x for x in f if not x.startswith("#")))
+
+
 LIC_TXT = {"publicdomain/zero/1.0": "CC0 1.0", "licenses/by/4.0": "CC BY 4.0", "licenses/by/3.0": "CC BY 3.0"}
 
 
@@ -140,11 +193,53 @@ def es_mismo_nombre(sp_nombre: str, match: dict) -> bool:
     return (match.get("canonicalName") or "").replace("×", "").split() == sp_nombre.replace("×", "").split() and match.get("status") == "ACCEPTED"
 
 
+BACKBONE = "d7dddbf4-2cf0-4f39-9b2a-bb099caae36c"   # taxonomía de GBIF
+
+
+def clave_por_autor(sp: dict, pausa: float) -> dict | None:
+    """Si el emparejamiento de GBIF no decide (varios nombres iguales de autores distintos), el registro
+    del mismo nombre cuyo autor es el de flora.json (autores.COINCIDE); solo si hay uno."""
+    q = urllib.parse.urlencode({"name": sp["nombre"].replace("× ", ""), "datasetKey": BACKBONE, "limit": 100})
+    res = (get(f"{API}/species?{q}", pausa) or {}).get("results", [])
+    con = [(comparar(sp["autor"], r.get("authorship") or ""), r) for r in res if r.get("kingdom") == "Plantae" and sp["autor"]]
+    for clase in COINCIDE:
+        hit = [r for c, r in con if c == clase]
+        if hit:
+            return {"usageKey": hit[0]["key"], "scientificName": hit[0]["scientificName"]} if len(hit) == 1 else None
+    return None
+
+
+def claves_gbif(especies: list[dict]) -> dict:
+    """Clave de cada especie en GBIF, para enlazar a su página: la búsqueda por nombre de gbif.org ya no
+    conserva el nombre y abre la lista general. {id: clave} si el nombre coincide; {id: [clave, nombre]} si
+    GBIF lo escribe con otra grafía. Sin entrada: GBIF no tiene la especie con ese nombre."""
+    r = {}
+    for sp in especies:
+        f = CACHE / f"{sp['powo_id']}.json"
+        if not f.exists():
+            continue
+        raw = json.loads(f.read_text(encoding="utf-8"))
+        m = raw.get("match") or {}
+        if raw.get("clave_autor"):
+            r[str(sp["id"])] = raw["clave_autor"]["usageKey"]
+            continue
+        if not m.get("usageKey") or m.get("rank") not in ("SPECIES", None):
+            continue
+        if m.get("matchType") == "EXACT":
+            r[str(sp["id"])] = m["usageKey"]
+        elif m.get("matchType") == "FUZZY":
+            r[str(sp["id"])] = [m["usageKey"], m.get("canonicalName") or ""]
+    return r
+
+
 def construir(especies: list[dict], pausa: float):
     ds_cache_f = CACHE / "_datasets.json"
     ds_cache = {int(k): v for k, v in json.loads(ds_cache_f.read_text(encoding="utf-8")).items()} if ds_cache_f.exists() else {}
     lotes: dict[int, dict] = {}
-    con, consultadas, sin_match, descartes = [], 0, 0, {"tipo": 0, "corto": 0, "idioma": 0, "fuente": 0, "seccion": 0, "no_morfologico": 0, "licencia": 0}
+    con, consultadas, sin_match, descartes = [], 0, 0, {"tipo": 0, "corto": 0, "idioma": 0, "fuente": 0, "seccion": 0, "no_morfologico": 0, "licencia": 0, "obra_excluida": 0, "sin_texto_util": 0}
+    excluidas = {f["fuente"] for f in leer_csv(EXCLUIDAS_CSV)}
+    traducidas = {f["huella"]: f["texto_es"] for f in leer_csv(TRADUCIDAS_CSV)}
+    usadas: set[str] = set()
     for sp in especies:
         cf = CACHE / f"{sp['powo_id']}.json"
         if not cf.exists():
@@ -180,6 +275,11 @@ def construir(especies: list[dict], pausa: float):
             lic = info.get("license", "")
             if not any(x in lic for x in LICENCIAS_OK):
                 descartes["licencia"] += 1; continue
+            if (r.get("source") or info.get("dataset") or "").strip() in excluidas:
+                descartes["obra_excluida"] += 1; continue
+            texto = limpiar(tipo, texto)
+            if len(texto) < 15 or (tipo == "general" and not MORFOLOGIA.search(texto)):
+                descartes["sin_texto_util"] += 1; continue
             clave = (tipo, texto[:200])
             if clave in vistos:
                 continue
@@ -191,6 +291,10 @@ def construir(especies: list[dict], pausa: float):
                 "idioma": r.get("language") or "", "via": "GBIF", "datasetKey": info.get("datasetKey", ""),
                 "asTaxon": info.get("asTaxon", ""),
             })
+            h = huella(texto)
+            if h in traducidas and items[-1]["idioma"] != "spa":
+                items[-1]["es"] = traducidas[h]
+                usadas.add(h)
         if not items:
             continue
         b = sp["id"] // BUCKET
@@ -212,6 +316,14 @@ def construir(especies: list[dict], pausa: float):
         "ids": sorted(con),
     })
     (OUT / "indice.json").write_text(json.dumps(indice, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    claves = claves_gbif(especies)
+    (OUT.parent / "gbif_claves.json").write_text(json.dumps(sellar({
+        "meta": {"fuente": "GBIF, API de especies (/v1/species/match): clave de la especie en la taxonomía de GBIF"},
+        "species": claves}), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"Claves de GBIF: {len(claves):,} especies de {len(especies):,}")
+    sobran = set(traducidas) - usadas
+    if sobran:
+        print(f"  aviso: {len(sobran)} traducciones no corresponden a ningún texto publicado: {sorted(sobran)[:5]}")
     print(f"Salida: {len(con):,} especies con descripción de {consultadas:,} consultadas "
           f"({sin_match:,} sin nombre aceptado idéntico en GBIF; textos descartados: {descartes}) -> {OUT.relative_to(ROOT)}")
 
@@ -226,7 +338,7 @@ def main():
     a = ap.parse_args()
 
     flora = json.loads(FLORA.read_text(encoding="utf-8"))
-    especies = [{"id": s[0], "nombre": s[3], "powo_id": s[19]} for s in flora["species"] if s[19]]
+    especies = [{"id": s[0], "nombre": s[3], "powo_id": s[19], "autor": s[25] or ""} for s in flora["species"] if s[19]]
     CACHE.mkdir(parents=True, exist_ok=True)
     if not a.solo_construir:
         pendientes = [s for s in especies if a.refrescar or not (CACHE / f"{s['powo_id']}.json").exists()]
@@ -249,6 +361,16 @@ def main():
 
         with ThreadPoolExecutor(max_workers=a.hilos) as ex:
             list(ex.map(tarea, pendientes))
+        # Especies que el emparejamiento por nombre no decide: por autor
+        def por_autor(sp):
+            f = CACHE / f"{sp['powo_id']}.json"
+            raw = json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
+            if raw and raw["match"].get("matchType") in ("NONE", "HIGHERRANK") and "clave_autor" not in raw:
+                raw["clave_autor"] = clave_por_autor(sp, a.pausa)
+                f.write_text(json.dumps(raw, ensure_ascii=False), encoding="utf-8")
+
+        with ThreadPoolExecutor(max_workers=a.hilos) as ex:
+            list(ex.map(por_autor, especies))
     construir(especies, a.pausa)
 
 
