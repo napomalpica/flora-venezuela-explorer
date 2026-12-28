@@ -737,10 +737,12 @@ for (const [OID, CORTA] of [["flora_llanos_duno_2007", "Flora de los Llanos"], [
 {
   const { search, applyFilters, FILTER_DEFAULTS, coincidencia, DB } = store;
   const lista = (q) => applyFilters({ ...FILTER_DEFAULTS(), q }).map((s) => [coincidencia(s, q), s]).sort((a, b) => a[0][0] - b[0][0] || a[0][1] - b[0][1]).map((x) => x[1].name);
-  for (const [q, sp] of [["Manaca", "Euterpe oleracea"], ["manaka", "Euterpe oleracea"], ["Manacas", "Euterpe oleracea"], ["moriche", "Mauritia flexuosa"], ["merey", "Anacardium occidentale"], ["guasimo", "Guazuma ulmifolia"]]) {
+  for (const [q, sp] of [["Manaca", "Euterpe oleracea"], ["barehua", "Theobroma grandiflorum"], ["Manacas", "Euterpe oleracea"], ["moriche", "Mauritia flexuosa"], ["merey", "Anacardium occidentale"], ["guasimo", "Guazuma ulmifolia"]]) {
     const s = search(q, 10);
     check(s.slice(0, 2).some((x) => x.sp?.name === sp) && lista(q)[0] === sp, `R23 «${q}» → ${sp}, la primera en las sugerencias y en la lista`);
   }
+  // «Manaka» es, tal cual, el nombre yanomami de Socratea exorrhiza (Gertsch et al. 2002); le sigue la manaca, que suena igual
+  check(lista("manaka").slice(0, 2).join() === "Socratea exorrhiza,Euterpe oleracea", `R23 «manaka» → Socratea exorrhiza (yanomami) y Euterpe oleracea: ${lista("manaka").slice(0, 3).join(", ")}`);
   // Ninguna planta que cuenta queda fuera al buscar un nombre común suyo
   let mal = 0, n = 0;
   for (let i = 0; i < DB.vernIndex.length; i += 37) {

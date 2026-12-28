@@ -428,6 +428,7 @@ def _firma(ruta_zip, interno, ref, decisiones, decisiones_nicho, fuente="gbif"):
             coordenadas_relleno.MIN_REGISTROS, coordenadas_relleno.MIN_FRACCION,
             _hash(ref), _hash(extranjeras),
             _hash(sorted(leer_erroneas(fuente))), _hash(sorted(leer_dudosas(fuente))),
+            _hash(sorted(leer_gbif.fuera_de_venezuela())) if fuente == "gbif" else "",
             _hash(sorted([*k, v] for k, v in leer_gbif.especies_wcvp().items())) if fuente == "gbif" else "",
             _hash({k: v["decision"] for k, v in decisiones.items() if v["decision"]}),
             _hash({k: v["decision"] for k, v in decisiones_nicho.items() if v["decision"]})]

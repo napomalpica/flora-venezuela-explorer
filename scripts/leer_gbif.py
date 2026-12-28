@@ -15,6 +15,8 @@ csv, esa comilla absorbía varias líneas en un solo campo y se perdían en sile
   * La especie (`species`) es la de la WCVP cuando GBIF une el nombre del ejemplar a otra
     (data-curacion/especies_gbif_vs_wcvp.csv, generado por especies_gbif_wcvp.py; POWO manda).
 
+  * Un ejemplar cuya localidad está en otro país (data-curacion/ejemplares_fuera_de_venezuela_gbif.csv) no se lee:
+    no cuenta en nada (la ficha lo dice).
   * La fecha es la corregida si la del registro es una errata comprobada (data-curacion/fechas_erroneas_gbif.csv).
 
 La calidad (calidad_gbif.py) y las coordenadas de relleno (coordenadas_relleno.py) se aplican
@@ -76,11 +78,27 @@ def _corregir_fecha(row):
                 row[campo] = str(int(v))
 
 
+RUTA_FUERA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data-curacion", "ejemplares_fuera_de_venezuela_gbif.csv")
+_fuera = None
+
+
+def fuera_de_venezuela():
+    """{gbifID: fila} de los ejemplares que GBIF da en Venezuela y cuya localidad está en otro país, leídos uno a uno
+    (`decision` = «mantener» lo anula)."""
+    global _fuera
+    if _fuera is None:
+        with open(RUTA_FUERA, encoding="utf-8-sig", newline="") as f:
+            _fuera = {r["gbif_id"]: r for r in csv.DictReader(f) if (r["decision"] or "").strip() != "mantener"}
+    return _fuera
+
+
 class _LectorGBIF(csv.DictReader):
     """Lector del TSV de GBIF con la especie de la WCVP (la de GBIF queda en `species_gbif`)."""
 
     def __next__(self):
         row = super().__next__()
+        while (row.get("gbifID") or "").strip() in fuera_de_venezuela():
+            row = super().__next__()
         sp = (row.get("species") or "").strip()
         nueva = especies_wcvp().get(((row.get("scientificName") or "").strip(), sp))
         if nueva:

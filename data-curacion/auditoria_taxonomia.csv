@@ -20569,7 +20569,7 @@ GBIF (Herbario),Aratitiyopea lopezii,Aratitiyopea lopezii,XYRIDACEAE,Exacto,Acce
 GBIF (Herbario),Araucaria heterophylla,Araucaria heterophylla,ARAUCARIACEAE,Exacto,Accepted,Araucaria heterophylla,Araucaria heterophylla,ARAUCARIACEAE,676669-1,DF,,,,NO
 GBIF (Herbario),Arawakia angustata,Arawakia angustata,CLUSIACEAE,Exacto,Synonym,Arawakia angustata,Arawakia weddelliana,CLUSIACEAE,77199692-1,BO MI,,,,NO
 GBIF (Herbario),Arawakia coriacea,Arawakia coriacea,CLUSIACEAE,Exacto,Synonym,Arawakia coriacea,Arawakia weddelliana,CLUSIACEAE,77199692-1,YA,,,,NO
-GBIF (Herbario),Arawakia weddelliana,Arawakia weddelliana,CLUSIACEAE,Exacto,Accepted,Arawakia weddelliana,Arawakia weddelliana,CLUSIACEAE,77199692-1,BO CA DF LA MI YA ZU,,,,NO
+GBIF (Herbario),Arawakia weddelliana,Arawakia weddelliana,CLUSIACEAE,Exacto,Accepted,Arawakia weddelliana,Arawakia weddelliana,CLUSIACEAE,77199692-1,BO CA DF LA MI YA,,,,NO
 GBIF (Herbario),Arberella venezuelae,Arberella venezuelae,POACEAE,Exacto,Accepted,Arberella venezuelae,Arberella venezuelae,POACEAE,301439-2,AM,,,,NO
 GBIF (Herbario),Archytaea angustifolia,Archytaea angustifolia,BONNETIACEAE,Exacto,Accepted,Archytaea angustifolia,Archytaea angustifolia,BONNETIACEAE,17684-2,AM,,,,NO
 GBIF (Herbario),Archytaea triflora,Archytaea triflora,BONNETIACEAE,Exacto,Accepted,Archytaea triflora,Archytaea triflora,BONNETIACEAE,828466-1,AM BO,,,,NO
@@ -21053,7 +21053,7 @@ GBIF (Herbario),Bejaria sprucei,Bejaria sprucei,ERICACEAE,Exacto,Accepted,Bejari
 GBIF (Herbario),Bejaria steyermarkii,Bejaria steyermarkii,ERICACEAE,Exacto,Accepted,Bejaria steyermarkii,Bejaria steyermarkii,ERICACEAE,30357-2,,,,,NO
 GBIF (Herbario),Bejaria tachirensis,Bejaria tachirensis,ERICACEAE,Exacto,Accepted,Bejaria tachirensis,Bejaria tachirensis,ERICACEAE,30359-2,AM,,,,NO
 GBIF (Herbario),Belencita nemorosa,Belencita nemorosa,CAPPARACEAE,Exacto,Synonym,Belencita nemorosa,Morisonia nemorosa,CAPPARACEAE,77183738-1,AN FA LA TR ZU,,,,NO
-GBIF (Herbario),Bellucia acutata,Bellucia acutata,MELASTOMATACEAE,Exacto,Accepted,Bellucia acutata,Bellucia acutata,MELASTOMATACEAE,273207-2,AM BO,,,,NO
+GBIF (Herbario),Bellucia acutata,Bellucia acutata,MELASTOMATACEAE,Exacto,Accepted,Bellucia acutata,Bellucia acutata,MELASTOMATACEAE,273207-2,AM,,,,NO
 GBIF (Herbario),Bellucia arborescens,Bellucia arborescens,MELASTOMATACEAE,Exacto,Accepted,Bellucia arborescens,Bellucia arborescens,MELASTOMATACEAE,566597-1,AM BO,,,,NO
 GBIF (Herbario),Bellucia beckii,Bellucia beckii,MELASTOMATACEAE,Exacto,Accepted,Bellucia beckii,Bellucia beckii,MELASTOMATACEAE,273209-2,AM,,,,NO
 GBIF (Herbario),Bellucia egensis,Bellucia egensis,MELASTOMATACEAE,Exacto,Accepted,Bellucia egensis,Bellucia egensis,MELASTOMATACEAE,77112284-1,AM BO ZU,,,,NO
@@ -21259,7 +21259,6 @@ GBIF (Herbario),Bonnetia paniculata,Bonnetia paniculata,BONNETIACEAE,Exacto,Acce
 GBIF (Herbario),Bonnetia ptariensis,Bonnetia ptariensis,BONNETIACEAE,Exacto,Accepted,Bonnetia ptariensis,Bonnetia ptariensis,BONNETIACEAE,273393-2,BO,,,,NO
 GBIF (Herbario),Bonnetia roraimae,Bonnetia roraimae,BONNETIACEAE,Exacto,Accepted,Bonnetia roraimae,Bonnetia roraimae,BONNETIACEAE,828491-1,BO,,,,NO
 GBIF (Herbario),Bonnetia roseiflora,Bonnetia roseiflora,BONNETIACEAE,Exacto,Accepted,Bonnetia roseiflora,Bonnetia roseiflora,BONNETIACEAE,34772-2,BO,,,,NO
-GBIF (Herbario),Bonnetia rubicunda,Bonnetia rubicunda,BONNETIACEAE,Exacto,Accepted,Bonnetia rubicunda,Bonnetia rubicunda,BONNETIACEAE,1073801-2,DA,,,,NO
 GBIF (Herbario),Bonnetia sessilis,Bonnetia sessilis,BONNETIACEAE,Exacto,Accepted,Bonnetia sessilis,Bonnetia sessilis,BONNETIACEAE,828493-1,AM BO,,,,NO
 GBIF (Herbario),Bonnetia steyermarkii,Bonnetia steyermarkii,BONNETIACEAE,Exacto,Accepted,Bonnetia steyermarkii,Bonnetia steyermarkii,BONNETIACEAE,34774-2,BO,,,,NO
 GBIF (Herbario),Bonnetia tepuiensis,Bonnetia tepuiensis,BONNETIACEAE,Exacto,Accepted,Bonnetia tepuiensis,Bonnetia tepuiensis,BONNETIACEAE,34776-2,BO,,,,NO
@@ -22318,7 +22317,7 @@ GBIF (Herbario),Chthonocephalus oldfieldianus,Chthonocephalus oldfieldianus,ASTE
 GBIF (Herbario),Chusquea angusta,Chusquea angusta,POACEAE,Exacto,Accepted,Chusquea angusta,Chusquea angusta,POACEAE,77105866-1,BO,,,,NO
 GBIF (Herbario),Chusquea angustifolia,Chusquea angustifolia,POACEAE,Exacto,Accepted,Chusquea angustifolia,Chusquea angustifolia,POACEAE,944722-1,LA ME TR ZU,,,,NO
 GBIF (Herbario),Chusquea aurea,Chusquea aurea,POACEAE,Exacto,Accepted,Chusquea aurea,Chusquea aurea,POACEAE,77136347-1,ME TA,,,,NO
-GBIF (Herbario),Chusquea diversiglumis,Chusquea diversiglumis,POACEAE,Exacto,Accepted,Chusquea diversiglumis,Chusquea diversiglumis,POACEAE,77105869-1,AM BO,,,,NO
+GBIF (Herbario),Chusquea diversiglumis,Chusquea diversiglumis,POACEAE,Exacto,Accepted,Chusquea diversiglumis,Chusquea diversiglumis,POACEAE,77105869-1,BO,,,,NO
 GBIF (Herbario),Chusquea fendleri,Chusquea fendleri,POACEAE,Exacto,Accepted,Chusquea fendleri,Chusquea fendleri,POACEAE,316735-2,AR DF ME SU TR,,,,NO
 GBIF (Herbario),Chusquea glomerata,Chusquea glomerata,POACEAE,Exacto,Accepted,Chusquea glomerata,Chusquea glomerata,POACEAE,77118220-1,BO TR,,,,NO
 GBIF (Herbario),Chusquea grandiflora,Chusquea grandiflora,POACEAE,Exacto,Accepted,Chusquea grandiflora,Chusquea grandiflora,POACEAE,274629-2,MI,,,,NO
@@ -22726,12 +22725,11 @@ GBIF (Herbario),Coniogramme intermedia,Coniogramme intermedia,PTERIDACEAE,Exclui
 GBIF (Herbario),Connarus araucanus,Connarus araucanus,CONNARACEAE,Exacto,Synonym,Connarus araucanus,Connarus venezuelanus,CONNARACEAE,264543-1,AM AP BA BO DA GU ME MO,,,,NO
 GBIF (Herbario),Connarus cordatus,Connarus cordatus,CONNARACEAE,Exacto,Accepted,Connarus cordatus,Connarus cordatus,CONNARACEAE,274855-2,AM,,,,NO
 GBIF (Herbario),Connarus coriaceus,Connarus coriaceus,CONNARACEAE,Exacto,Accepted,Connarus coriaceus,Connarus coriaceus,CONNARACEAE,64164-2,AM AN BO,,,,NO
-GBIF (Herbario),Connarus fasciculatus,Connarus fasciculatus,CONNARACEAE,Exacto,Accepted,Connarus fasciculatus,Connarus fasciculatus,CONNARACEAE,264345-1,AM,,,,NO
 GBIF (Herbario),Connarus lambertii,Connarus lambertii,CONNARACEAE,Exacto,Accepted,Connarus lambertii,Connarus lambertii,CONNARACEAE,64181-2,AM AN AP BO DA MO TA TR ZU,,,,NO
 GBIF (Herbario),Connarus panamensis,Connarus panamensis,CONNARACEAE,Exacto,Accepted,Connarus panamensis,Connarus panamensis,CONNARACEAE,264457-1,ZU,,,,NO
 GBIF (Herbario),Connarus patrisii,Connarus patrisii,CONNARACEAE,Exacto,Accepted,Connarus patrisii,Connarus patrisii,CONNARACEAE,264460-1,AM SU,,,,NO
 GBIF (Herbario),Connarus perrottetii,Connarus perrottetii,CONNARACEAE,Exacto,Accepted,Connarus perrottetii,Connarus perrottetii,CONNARACEAE,264466-1,AN BO DA,,,,NO
-GBIF (Herbario),Connarus punctatus,Connarus punctatus,CONNARACEAE,Exacto,Accepted,Connarus punctatus,Connarus punctatus,CONNARACEAE,264483-1,AM BO MO,,,,NO
+GBIF (Herbario),Connarus punctatus,Connarus punctatus,CONNARACEAE,Exacto,Accepted,Connarus punctatus,Connarus punctatus,CONNARACEAE,264483-1,BO MO,,,,NO
 GBIF (Herbario),Connarus ruber,Connarus ruber,CONNARACEAE,Exacto,Accepted,Connarus ruber,Connarus ruber,CONNARACEAE,264496-1,AM AP BO,,,,NO
 GBIF (Herbario),Connarus steyermarkii,Connarus steyermarkii,CONNARACEAE,Exacto,Accepted,Connarus steyermarkii,Connarus steyermarkii,CONNARACEAE,64215-2,CA SU YA,,,,NO
 GBIF (Herbario),Connarus venezuelanus,Connarus venezuelanus,CONNARACEAE,Exacto,Accepted,Connarus venezuelanus,Connarus venezuelanus,CONNARACEAE,264543-1,AM AN AP BO CO DA GU MO,,,,NO
@@ -24742,7 +24740,7 @@ GBIF (Herbario),Ernestia cataractae,Ernestia cataractae,MELASTOMATACEAE,Exacto,A
 GBIF (Herbario),Ernestia maguirei,Ernestia maguirei,MELASTOMATACEAE,Exacto,Accepted,Ernestia maguirei,Ernestia maguirei,MELASTOMATACEAE,96179-2,AM BO ME TA,,,,NO
 GBIF (Herbario),Ernestia tenella,Ernestia tenella,MELASTOMATACEAE,Exacto,Accepted,Ernestia tenella,Ernestia tenella,MELASTOMATACEAE,1019738-2,AM,,,,NO
 GBIF (Herbario),Erodium cicutarium,Erodium cicutarium,GERANIACEAE,Exacto,Accepted,Erodium cicutarium,Erodium cicutarium,GERANIACEAE,372219-1,ME,,,,NO
-GBIF (Herbario),Ertela trifolia,Ertela trifolia,RUTACEAE,Exacto,Accepted,Ertela trifolia,Ertela trifolia,RUTACEAE,96244-2,AM BA BO GU MO PO TA,,,,NO
+GBIF (Herbario),Ertela trifolia,Ertela trifolia,RUTACEAE,Exacto,Accepted,Ertela trifolia,Ertela trifolia,RUTACEAE,96244-2,AM BA BO MO PO TA,,,,NO
 GBIF (Herbario),Erucastrum varium,Erucastrum varium,BRASSICACEAE,Exacto,Accepted,Erucastrum varium,Erucastrum varium,BRASSICACEAE,283534-1,,,BO,,NO
 GBIF (Herbario),Erycina glossomystax,Erycina glossomystax,ORCHIDACEAE,Exacto,Accepted,Erycina glossomystax,Erycina glossomystax,ORCHIDACEAE,1021252-1,BO,,,,NO
 GBIF (Herbario),Erycina pusilla,Erycina pusilla,ORCHIDACEAE,Exacto,Accepted,Erycina pusilla,Erycina pusilla,ORCHIDACEAE,1021256-1,AM BO CA DA PO SU ZU,,,,NO
@@ -24820,7 +24818,7 @@ GBIF (Herbario),Eschweilera pedicellata,Eschweilera pedicellata,LECYTHIDACEAE,Ex
 GBIF (Herbario),Eschweilera perumbonata,Eschweilera perumbonata,LECYTHIDACEAE,Exacto,Accepted,Eschweilera perumbonata,Eschweilera perumbonata,LECYTHIDACEAE,97444-2,AR BO LA MI PO TR YA,,,,NO
 GBIF (Herbario),Eschweilera revoluta,Eschweilera revoluta,LECYTHIDACEAE,Exacto,Accepted,Eschweilera revoluta,Eschweilera revoluta,LECYTHIDACEAE,939631-1,AM,,,,NO
 GBIF (Herbario),Eschweilera rionegrense,Eschweilera rionegrense,LECYTHIDACEAE,Exacto,Accepted,Eschweilera rionegrense,Eschweilera rionegrense,LECYTHIDACEAE,939643-1,AM,,,,NO
-GBIF (Herbario),Eschweilera roraimensis,Eschweilera roraimensis,LECYTHIDACEAE,Exacto,Accepted,Eschweilera roraimensis,Eschweilera roraimensis,LECYTHIDACEAE,939648-1,AM BO,,,,NO
+GBIF (Herbario),Eschweilera roraimensis,Eschweilera roraimensis,LECYTHIDACEAE,Exacto,Accepted,Eschweilera roraimensis,Eschweilera roraimensis,LECYTHIDACEAE,939648-1,AM,,,,NO
 GBIF (Herbario),Eschweilera sagotiana,Eschweilera sagotiana,LECYTHIDACEAE,Exacto,Accepted,Eschweilera sagotiana,Eschweilera sagotiana,LECYTHIDACEAE,592631-1,AM BO,,,,NO
 GBIF (Herbario),Eschweilera subglandulosa,Eschweilera subglandulosa,LECYTHIDACEAE,Exacto,Accepted,Eschweilera subglandulosa,Eschweilera subglandulosa,LECYTHIDACEAE,592638-1,AM BO DA MO SU YA ZU,,,,NO
 GBIF (Herbario),Eschweilera tenax,Eschweilera tenax,LECYTHIDACEAE,Exacto,Accepted,Eschweilera tenax,Eschweilera tenax,LECYTHIDACEAE,592639-1,AM AN AR DF ME SU YA,,,,NO
@@ -27070,7 +27068,6 @@ GBIF (Herbario),Launaea intybacea,Launaea intybacea,ASTERACEAE,Exacto,Accepted,L
 GBIF (Herbario),Laurembergia tetrandra,Laurembergia tetrandra,HALORAGACEAE,Exacto,Accepted,Laurembergia tetrandra,Laurembergia tetrandra,HALORAGACEAE,430371-1,BO,,,,NO
 GBIF (Herbario),Lawsonia inermis,Lawsonia inermis,LYTHRACEAE,Exacto,Accepted,Lawsonia inermis,Lawsonia inermis,LYTHRACEAE,553638-1,BO CA DF FA GU LA ZU,,,,NO
 GBIF (Herbario),Lazarum liliifolium,Lazarum liliifolium,ARACEAE,Excluida GBIF (Fuera de Sudamérica/Caribe (WCVP)),Accepted,Lazarum liliifolium,Lazarum liliifolium,ARACEAE,77310077-1,BO,,,,EXCLUIDA_BIOGEO
-GBIF (Herbario),Lechea minor,Lechea minor,CISTACEAE,Excluida GBIF (Fuera de Sudamérica/Caribe (WCVP)),Accepted,Lechea minor,Lechea minor,CISTACEAE,279373-2,ZU,,,,EXCLUIDA_BIOGEO
 GBIF (Herbario),Lecointea amazonica,Lecointea amazonica,FABACEAE,Exacto,Accepted,Lecointea amazonica,Lecointea amazonica,FABACEAE,136896-2,AM BO,,,,NO
 GBIF (Herbario),Lecointea marcano-bertii,Lecointea marcano-bertii,FABACEAE,Exacto,Accepted,Lecointea marcano-bertii,Lecointea marcano-bertii,FABACEAE,938575-1,BA FA,,,,NO
 GBIF (Herbario),Lecythis minor,Lecythis minor,LECYTHIDACEAE,Exacto,Accepted,Lecythis minor,Lecythis minor,LECYTHIDACEAE,597290-1,CA PO ZU,,,,NO
@@ -28073,7 +28070,7 @@ GBIF (Herbario),Maxillaria setigera,Maxillaria setigera,ORCHIDACEAE,Exacto,Accep
 GBIF (Herbario),Maxillaria sophronitis,Maxillaria sophronitis,ORCHIDACEAE,Exacto,Accepted,Maxillaria sophronitis,Maxillaria sophronitis,ORCHIDACEAE,155290-2,FA YA,,,,NO
 GBIF (Herbario),Maxillaria spilotantha,Maxillaria spilotantha,ORCHIDACEAE,Exacto,Accepted,Maxillaria spilotantha,Maxillaria spilotantha,ORCHIDACEAE,643819-1,TA,,,,NO
 GBIF (Herbario),Maxillaria splendens,Maxillaria splendens,ORCHIDACEAE,Exacto,Accepted,Maxillaria splendens,Maxillaria splendens,ORCHIDACEAE,643821-1,AM,,,,NO
-GBIF (Herbario),Maxillaria subrepens,Maxillaria subrepens,ORCHIDACEAE,Exacto,Accepted,Maxillaria subrepens,Maxillaria subrepens,ORCHIDACEAE,77149732-1,AM AP BO MO TA,,,,NO
+GBIF (Herbario),Maxillaria subrepens,Maxillaria subrepens,ORCHIDACEAE,Exacto,Accepted,Maxillaria subrepens,Maxillaria subrepens,ORCHIDACEAE,77149732-1,AM AP BO TA,,,,NO
 GBIF (Herbario),Maxillaria superflua,Maxillaria superflua,ORCHIDACEAE,Exacto,Accepted,Maxillaria superflua,Maxillaria superflua,ORCHIDACEAE,643845-1,AM BO,,,,NO
 GBIF (Herbario),Maxillaria uncata,Maxillaria uncata,ORCHIDACEAE,Exacto,Accepted,Maxillaria uncata,Maxillaria uncata,ORCHIDACEAE,155331-2,AM,,,,NO
 GBIF (Herbario),Maxillaria valenzuelana,Maxillaria valenzuelana,ORCHIDACEAE,Exacto,Accepted,Maxillaria valenzuelana,Maxillaria valenzuelana,ORCHIDACEAE,155338-2,ME PO ZU,,,,NO
@@ -32652,7 +32649,6 @@ GBIF (Herbario),Roupala obtusata,Roupala obtusata,PROTEACEAE,Exacto,Accepted,Rou
 GBIF (Herbario),Roupala pseudocordata,Roupala pseudocordata,PROTEACEAE,Exacto,Accepted,Roupala pseudocordata,Roupala pseudocordata,PROTEACEAE,222690-2,AR DF LA ME MI TR,,,,NO
 GBIF (Herbario),Roupala sororopana,Roupala sororopana,PROTEACEAE,Exacto,Accepted,Roupala sororopana,Roupala sororopana,PROTEACEAE,222701-2,BO,,,,NO
 GBIF (Herbario),Roupala suaveolens,Roupala suaveolens,PROTEACEAE,Exacto,Accepted,Roupala suaveolens,Roupala suaveolens,PROTEACEAE,706397-1,AM BO,,,,NO
-GBIF (Herbario),Rourea accrescens,Rourea accrescens,CONNARACEAE,Exacto,Accepted,Rourea accrescens,Rourea accrescens,CONNARACEAE,222720-2,AM,,,,NO
 GBIF (Herbario),Rourea amazonica,Rourea amazonica,CONNARACEAE,Exacto,Accepted,Rourea amazonica,Rourea amazonica,CONNARACEAE,222722-2,AM TA,,,,NO
 GBIF (Herbario),Rourea cuspidata,Rourea cuspidata,CONNARACEAE,Exacto,Accepted,Rourea cuspidata,Rourea cuspidata,CONNARACEAE,264748-1,AM,,,,NO
 GBIF (Herbario),Rourea doniana,Rourea doniana,CONNARACEAE,Exacto,Accepted,Rourea doniana,Rourea doniana,CONNARACEAE,264755-1,AM,,,,NO
@@ -33836,7 +33832,6 @@ GBIF (Herbario),Souroubea dasystachya,Souroubea dasystachya,MARCGRAVIACEAE,Exact
 GBIF (Herbario),Souroubea guianensis,Souroubea guianensis,MARCGRAVIACEAE,Exacto,Accepted,Souroubea guianensis,Souroubea guianensis,MARCGRAVIACEAE,829493-1,AM AP BA BO CA DA MI MO PO TR YA ZU,,,,NO
 GBIF (Herbario),Souroubea sympetala,Souroubea sympetala,MARCGRAVIACEAE,Exacto,Accepted,Souroubea sympetala,Souroubea sympetala,MARCGRAVIACEAE,241005-2,BA MI TA TR ZU,,,,NO
 GBIF (Herbario),Spachea elegans,Spachea elegans,MALPIGHIACEAE,Exacto,Accepted,Spachea elegans,Spachea elegans,MALPIGHIACEAE,557422-1,BO,,,,NO
-GBIF (Herbario),Spachea lactescens,Spachea lactescens,MALPIGHIACEAE,Exacto,Accepted,Spachea lactescens,Spachea lactescens,MALPIGHIACEAE,77342384-1,AM,,,,NO
 GBIF (Herbario),Spachea longifolia,Spachea longifolia,MALPIGHIACEAE,Exacto,Accepted,Spachea longifolia,Spachea longifolia,MALPIGHIACEAE,77342385-1,AM,,,,NO
 GBIF (Herbario),Spananthe paniculata,Spananthe paniculata,APIACEAE,Exacto,Accepted,Spananthe paniculata,Spananthe paniculata,APIACEAE,849143-1,DF FA ME MI MO TA,,,,NO
 GBIF (Herbario),Sparattanthelium borororum,Sparattanthelium borororum,HERNANDIACEAE,Exacto,Accepted,Sparattanthelium borororum,Sparattanthelium borororum,HERNANDIACEAE,170916-1,BO,,,,NO
@@ -33951,7 +33946,7 @@ GBIF (Herbario),Staurogyne spraguei,Staurogyne spraguei,ACANTHACEAE,Exacto,Accep
 GBIF (Herbario),Staurogyne stolonifera,Staurogyne stolonifera,ACANTHACEAE,Exacto,Accepted,Staurogyne stolonifera,Staurogyne stolonifera,ACANTHACEAE,243619-2,GU,,,,NO
 GBIF (Herbario),Staurogyne trinitensis,Staurogyne trinitensis,ACANTHACEAE,Exacto,Accepted,Staurogyne trinitensis,Staurogyne trinitensis,ACANTHACEAE,243620-2,BO DA,,,,NO
 GBIF (Herbario),Stegolepis albiflora,Stegolepis albiflora,RAPATEACEAE,Exacto,Accepted,Stegolepis albiflora,Stegolepis albiflora,RAPATEACEAE,285512-2,BO,,,,NO
-GBIF (Herbario),Stegolepis angustata,Stegolepis angustata,RAPATEACEAE,Exacto,Accepted,Stegolepis angustata,Stegolepis angustata,RAPATEACEAE,243645-2,BO DA,,,,NO
+GBIF (Herbario),Stegolepis angustata,Stegolepis angustata,RAPATEACEAE,Exacto,Accepted,Stegolepis angustata,Stegolepis angustata,RAPATEACEAE,243645-2,BO,,,,NO
 GBIF (Herbario),Stegolepis breweri,Stegolepis breweri,RAPATEACEAE,Exacto,Accepted,Stegolepis breweri,Stegolepis breweri,RAPATEACEAE,243646-2,BO,,,,NO
 GBIF (Herbario),Stegolepis cardonae,Stegolepis cardonae,RAPATEACEAE,Exacto,Accepted,Stegolepis cardonae,Stegolepis cardonae,RAPATEACEAE,243647-2,BO,,,,NO
 GBIF (Herbario),Stegolepis celiae,Stegolepis celiae,RAPATEACEAE,Exacto,Accepted,Stegolepis celiae,Stegolepis celiae,RAPATEACEAE,243648-2,AM,,,,NO
@@ -33973,7 +33968,7 @@ GBIF (Herbario),Stegolepis neblinensis,Stegolepis neblinensis,RAPATEACEAE,Exacto
 GBIF (Herbario),Stegolepis parvipetala,Stegolepis parvipetala,RAPATEACEAE,Exacto,Accepted,Stegolepis parvipetala,Stegolepis parvipetala,RAPATEACEAE,243662-2,BO GU,,,,NO
 GBIF (Herbario),Stegolepis pauciflora,Stegolepis pauciflora,RAPATEACEAE,Exacto,Accepted,Stegolepis pauciflora,Stegolepis pauciflora,RAPATEACEAE,243664-2,AM,,,,NO
 GBIF (Herbario),Stegolepis perligulata,Stegolepis perligulata,RAPATEACEAE,Exacto,Accepted,Stegolepis perligulata,Stegolepis perligulata,RAPATEACEAE,243665-2,BO,,,,NO
-GBIF (Herbario),Stegolepis ptaritepuiensis,Stegolepis ptaritepuiensis,RAPATEACEAE,Exacto,Accepted,Stegolepis ptaritepuiensis,Stegolepis ptaritepuiensis,RAPATEACEAE,243666-2,BO DA,,,,NO
+GBIF (Herbario),Stegolepis ptaritepuiensis,Stegolepis ptaritepuiensis,RAPATEACEAE,Exacto,Accepted,Stegolepis ptaritepuiensis,Stegolepis ptaritepuiensis,RAPATEACEAE,243666-2,BO,,,,NO
 GBIF (Herbario),Stegolepis pulchella,Stegolepis pulchella,RAPATEACEAE,Exacto,Accepted,Stegolepis pulchella,Stegolepis pulchella,RAPATEACEAE,243667-2,AM BO,,,,NO
 GBIF (Herbario),Stegolepis pungens,Stegolepis pungens,RAPATEACEAE,Exacto,Accepted,Stegolepis pungens,Stegolepis pungens,RAPATEACEAE,243668-2,AM,,,,NO
 GBIF (Herbario),Stegolepis squarrosa,Stegolepis squarrosa,RAPATEACEAE,Exacto,Accepted,Stegolepis squarrosa,Stegolepis squarrosa,RAPATEACEAE,243669-2,BO,,,,NO

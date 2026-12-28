@@ -1375,6 +1375,22 @@ def _filas_con_powo(cfg):
         yield int(r["pagina"]), taxon, vern, {r["powo_id"]}
 
 
+# Estudios etnobotánicos que solo se usan por sus nombres (nombres_comunes_etnobotanica.csv, transcritos a mano y
+# vistos en la imagen de su tabla). No dan presencia por estado. Referencias: config.js → REFS.
+ETNOBOTANICA = {
+    "etno_aro_delascio_2020": ("Delascio-Chitty & Rivas 2020", "Plantas útiles de los Pemón y de las comunidades mestizas en la cuenca del río Aro",
+                               "nombres en español y en pemón de la cuenca del río Aro, Bolívar (Tabla 3 y texto)"),
+    "etno_warao_guanire_2010": ("Guanire et al. 2010", "Etnobotánica medicinal de los indígenas Warao de Tucupita y de la Isla de Araguabisi",
+                                "nombres en warao de Tucupita y Araguabisi, Delta Amacuro (Cuadros 4 y 5)"),
+    "etno_yanomami_gertsch_2002": ("Gertsch et al. 2002", "Use and significance of palms (Arecaceae) among the Yanomamï in southern Venezuela",
+                                   "nombres yanomami de las palmas del alto Orinoco, Amazonas (Tabla 1)"),
+    "etno_karina_diaz_2024": ("Díaz-Pérez & Rivero 2024", "Plantas utilizadas por la tribu Kariña en Pueblo Nuevo del Caris",
+                              "nombres en español usados en una comunidad kariña de Anzoátegui (Tabla 1)"),
+    "etno_piaroa_inces_2017": ("INCES Amazonas 2017", "5ta Feria del Copoazú y 3era de las Palmas Comestibles del Amazonas",
+                               "nombre piaroa del copoazú, Amazonas (nota de prensa en línea)"),
+}
+
+
 def _fuentes_nombres_revisadas():
     """Obras regionales, Flora of the Venezuelan Guayana y etiquetas de herbario leídas por
     scripts/extraer_nombres_comunes.py, más las fichas del Libro Rojo 2020:
@@ -1394,6 +1410,13 @@ def _fuentes_nombres_revisadas():
     lr = [(r["pagina_libro"], r["nombre"], [n.strip(" .") for n in r["nombre_comun"].split(",") if n.strip(" .")], r["nombre"])
           for r in _leer_csv(F_LR_FICHAS) if r["nombre_comun"]]
     yield "libro_rojo_2020", "Huérfano et al. 2020", "Libro Rojo de la Flora Venezolana", "nombres de la ficha de la especie (fichas del estado Lara)", lr
+    etno = defaultdict(list)
+    for r in _leer_csv(CUR / "nombres_comunes_etnobotanica.csv"):
+        etno[r["id_fuente"]].append((r["pagina"], r["taxon"], r["nombres"].split("; "), r["nombre_cruzado"] or r["taxon"]))
+    if set(etno) != set(ETNOBOTANICA):
+        raise SystemExit(f"nombres_comunes_etnobotanica.csv: fuentes sin declarar o sin filas: {set(etno) ^ set(ETNOBOTANICA)}")
+    for oid, (cita, obra, alcance) in ETNOBOTANICA.items():
+        yield oid, cita, obra, alcance, etno[oid]
     etq = defaultdict(list)
     for r in _leer_csv(CUR / "nombres_comunes_etiquetas.csv"):
         if r["decision"] not in ("", "excluir"):
@@ -1486,8 +1509,9 @@ def build_nombres_comunes(flora):
     for oid, cita, obra, alcance, filas in _fuentes_nombres_revisadas():
         n_sin = 0
         for pagina, taxon, vern, pids, *resto in filas:
-            if isinstance(pids, str):       # el Libro Rojo da el nombre, no el identificador
-                ids = {por_nombre[pids]} if pids in por_nombre else sinon[" ".join(pids.split()[:2])]
+            if isinstance(pids, str):       # el Libro Rojo y los estudios etnobotánicos dan el nombre, no el identificador
+                k = " ".join(pids.split()[:2])
+                ids = {por_nombre[n] for n in (pids, k) if n in por_nombre} or sinon[k]
             else:
                 ids = {pid_to_id[p] for p in pids if p in pid_to_id}
             if len(ids) != 1:

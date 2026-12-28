@@ -408,6 +408,15 @@ def main():
             e["det"] = ", ".join(x for x in (r["determinador"], r["anio"]) if x)
         correcciones_spp[sp_id].append(e)
 
+    # Ejemplares de otro país que GBIF da en Venezuela: leer_gbif.py no los lee; aquí solo su nota
+    fuera_ve = defaultdict(int)
+    for r in leer_gbif.fuera_de_venezuela().values():
+        sp_id = match_species_id({"species": r["especie"]}, exact_map, bino_map)
+        if sp_id is not None:
+            fuera_ve[(sp_id, r["institucion"], r["lugar_real"], r["pais"])] += 1
+    for (sp_id, inst, lugar, pais), n in sorted(fuera_ve.items()):
+        correcciones_spp[sp_id].append({"f": "G", "t": "otro_pais", "n": n, "inst": inst, "lugar": lugar, "pais": pais})
+
     points = [[sp_id, lat, lon, src, cnt] for (sp_id, lat, lon, src), cnt in grid_counts.items()]
     fuera = territorio.en_esequiba((p[1], p[2]) for p in points)   # el estudio no incluye la Guayana Esequiba
     points = [p for p, f in zip(points, fuera) if not f]

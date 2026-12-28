@@ -123,7 +123,7 @@ def detectar_coordenadas(ruta_zip, interno=None, fuente="gbif"):
     y se reutiliza mientras la descarga y los umbrales sean los mismos."""
     st = os.stat(ruta_zip)
     firma = [fuente, os.path.basename(str(ruta_zip)), st.st_size, int(st.st_mtime), interno, MIN_REGISTROS, MIN_FRACCION,
-             DECIMALES_CLAVE, sorted(PALABRAS_ADMIN)]
+             DECIMALES_CLAVE, sorted(PALABRAS_ADMIN), sorted(leer_gbif.fuera_de_venezuela()) if fuente == "gbif" else []]
     # Caché por fuente: GBIF y PteridoPortal (desde el 2026-12-12) se evalúan por separado
     cache = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data-fuentes", "adicionales",
                          "coordenadas_relleno.json" if fuente == "gbif" else f"coordenadas_relleno_{fuente}.json")

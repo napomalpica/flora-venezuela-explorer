@@ -657,6 +657,9 @@ function correccionesBlock(L, meta) {
     if (e.t === "coord_erronea") {
       return `<li><strong>${esc(tipo.label)}.</strong> ${fte(e)}: ${ej(e.n)}${e.inst ? ` de ${esc(e.inst)}` : ""} en ${coord(e)}. ${e.nota ? esc(e.nota) : `Otros ejemplares del mismo colector, del mismo día y de la misma localidad, están a ${fmt(e.km)} km, en ${est(e.estado)}.`} ${esc(tipo.efecto)}</li>`;
     }
+    if (e.t === "otro_pais") {
+      return `<li><strong>${esc(tipo.label)}.</strong> ${fte(e)}: ${ej(e.n)} de ${esc(e.inst)}, de ${esc(e.lugar)}, ${esc(e.pais)}. ${esc(tipo.efecto)}</li>`;
+    }
     if (e.t === "ident_dudosa") {
       return `<li><strong>${esc(tipo.label)}.</strong> ${fte(e)}: ${ej(e.n)}${e.inst ? ` de ${esc(e.inst)}` : ""} en ${coord(e)}. ${esc(e.nota)} ${esc(tipo.efecto)}</li>`;
     }
@@ -955,7 +958,7 @@ function nombresComunesObras(vernDB, sp) {
     if (lengua) e.lenguas.add(lengua); else e.sinLengua++;
     const como = taxon !== sp.name && oid !== "etiquetas" ? `, como ${sciName(taxon)}` : "";
     e.fuentes.set(oid, oid === "etiquetas" ? `etiqueta de herbario: ${esc(ejemplares?.[i] || "")}${entre ? `, «${esc(entre)}»` : ""}`
-      : `<span title="${esc(`${f.obra || ""}. ${f.alcance || ""}`)}">${esc(f.cita || oid)}, p. ${esc(pag)}${entre ? `, «${esc(entre)}»` : ""}${como}</span>`);
+      : `<span title="${esc(`${f.obra || ""}. ${f.alcance || ""}`)}">${esc(f.cita || oid)}${pag === "" ? "" : `, p. ${esc(pag)}`}${entre ? `, «${esc(entre)}»` : ""}${como}</span>`);
   });
   const conTilde = (n) => (norm(n) === n.toLowerCase() ? 0 : 1);
   const L = [...M.values()].map((e) => ({ label: [...e.grafias].sort((a, b) => b[1] - a[1] || conTilde(b[0]) - conTilde(a[0]))[0][0], fuentes: [...e.fuentes.values()],

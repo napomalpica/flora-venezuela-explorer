@@ -1,5 +1,5 @@
 # Puntos de GBIF con una altitud incoherente con el resto de la especie (scripts/calidad_gbif.py, motivo altitud_fuera_de_nicho). Generado: solo se editan «decision» (mantener = el punto cuenta con normalidad) y «nota_revision».
-# Regla: especie con >= 6 puntos distintos; la franja DEM del punto queda a más de 1000 m de todos los demás y fuera del rango del Nuevo Catálogo ± 500 m. Puntos: 180.
+# Regla: especie con >= 6 puntos distintos; la franja DEM del punto queda a más de 1000 m de todos los demás y fuera del rango del Nuevo Catálogo ± 500 m. Puntos: 179.
 especie,lat,lon,altitud_franja,otros_min,otros_max,puntos_especie,catalogo_alt,registros,gbif_ids,decision,nota_revision
 Abrus precatorius,10.542,-66.88,2100,100,100,8,0-500,1,2268817702,,
 Abuta steyermarkii,0.817,-66.0,2300,100,1100,9,,1,1261469538,,
@@ -30,7 +30,6 @@ Chryselium gnaphalioides,10.317,-72.783,1300,2500,3900,6,2800-4325,1,2516931555,
 Coccoloba caracasana,10.406,-67.289,1700,100,500,19,100-500,1,1928128712,,
 Coccoloba llewelynii,9.339,-70.08,1900,100,700,9,50-800,4,4603440656 4603440723 1257512215 1257512206,,
 Cordia naidophila,7.967,-72.083,2900,100,1700,26,100-130,5,2515207039 2251691151 2251693834 1455996853 1456417852,mantener,"Auditoría de etiquetas, 2026-12-19: la etiqueta (2425 m) coincide con el relieve y queda a 725 m del rango conocido."
-Cortaderia roraimensis,5.184,-66.024,100,1300,2700,33,1500-2800,1,2365698600,,
 Coussapoa trinervia,3.45,-65.733,1300,100,100,14,50-200,1,1260477636,,
 Coussarea revoluta,2.45,-63.93,1300,100,100,7,100-200,1,1456073588,,
 Ctenodon minimus,8.633,-71.183,2700,100,1500,23,50-400,2,4905611626 1260175567,,

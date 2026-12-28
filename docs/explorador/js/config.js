@@ -163,6 +163,32 @@ export const REFS = {
     corta: "Pittier (1939)",
     completa: "Pittier, H. 1939. Suplemento a las plantas usuales de Venezuela. Editorial Elite, Caracas. 129 pp.",
   },
+  // Estudios etnobotánicos: solo nombres comunes e indígenas (nombres_comunes_etnobotanica.csv)
+  etnoAro: {
+    nombre: "Plantas útiles de los Pemón y de las comunidades mestizas en la cuenca del río Aro",
+    corta: "Delascio-Chitty & Rivas (2020)",
+    completa: "Delascio-Chitty, F. & P. Rivas. 2020. Plantas útiles de los Pemón y de las comunidades mestizas en la cuenca del río Aro, estado Bolívar, Venezuela. Antropológica 61(131-134): 37-58. https://saber.ucv.ve/ojs/index.php/rev_ant/article/view/27737",
+  },
+  etnoWarao: {
+    nombre: "Etnobotánica medicinal de los indígenas Warao",
+    corta: "Guanire et al. (2010)",
+    completa: "Guanire, N., A. Aranguren & O. González Ñáñez. 2010. Etnobotánica medicinal de los indígenas Warao de Tucupita y de la Isla de Araguabisi en el estado Delta Amacuro, Venezuela. Bol. Antropol. 28(79): 139-158. https://www.redalyc.org/pdf/712/71224325003.pdf",
+  },
+  etnoYanomami: {
+    nombre: "Use and significance of palms among the Yanomamï",
+    corta: "Gertsch et al. (2002)",
+    completa: "Gertsch, J., F. W. Stauffer, A. Narváez & O. Sticher. 2002. Use and significance of palms (Arecaceae) among the Yanomamï in southern Venezuela. J. Ethnobiol. 22(2): 219-246.",
+  },
+  etnoKarina: {
+    nombre: "Plantas utilizadas por la tribu Kariña en Pueblo Nuevo del Caris",
+    corta: "Díaz-Pérez & Rivero (2024)",
+    completa: "Díaz-Pérez, W. A. & R. E. Rivero. 2024. Plantas utilizadas por la tribu Kariña en Pueblo Nuevo del Caris, estado Anzoátegui, Venezuela. Bol. Centro Invest. Biol. Univ. Zulia 58(2): 238-246. https://doi.org/10.5281/zenodo.14574743",
+  },
+  etnoPiaroa: {
+    nombre: "5ta Feria del Copoazú (nota de prensa)",
+    corta: "INCES Amazonas (2017)",
+    completa: "INCES Amazonas. 2017. Inces participó en la 5ta Feria del Copoazú y 3era de las Palmas Comestibles del Amazonas. CFS Cacique Aramare, 8 de septiembre de 2017. https://cfscaciquearamare.blogspot.com/2017/09/inces-participo-en-la-5ta-feria-del.html",
+  },
   georref: {
     nombre: "Georeferencing Best Practices (GBIF)",
     corta: "Chapman & Wieczorek (2020)",
@@ -1120,6 +1146,7 @@ export const CORRECCIONES_GBIF = {
     estado_localidad: { label: "Se cuenta en el estado de la localidad", efecto: "La localidad escrita en la etiqueta está en ese estado: ni el estado anotado ni la coordenada son correctos. El ejemplar cuenta en él, sin punto en el mapa." },
     pendiente: { label: "Sin decidir", efecto: "No hay pistas suficientes para saber qué dato está mal: el ejemplar no cuenta en ningún estado ni como punto en el mapa; sigue contando como ejemplar de la especie en Venezuela." },
     excluir: { label: "Fuera de Venezuela", efecto: "La localidad está fuera de Venezuela: el ejemplar no se cuenta." },
+    otro_pais: { label: "Fuera de Venezuela", efecto: "GBIF lo da en Venezuela por error: el ejemplar no se cuenta." },
     nicho: { label: "Punto fuera del rango de altitud de la especie", efecto: "El punto no se usa en el mapa; cuenta en su estado solo si la etiqueta declara ese mismo estado. La altitud de la etiqueta sí se usa." },
     coord_aprox: { label: "Coordenada aproximada", efecto: "La altitud anotada en la etiqueta no cabe en ningún terreno alrededor de la coordenada (dentro de su margen de imprecisión): la coordenada se asignó a partir de la localidad y no marca el lugar de colecta. El punto no se usa en el mapa; el ejemplar cuenta en el estado de su etiqueta y con la altitud de la etiqueta." },
     coord_erronea: { label: "Coordenada errónea", efecto: "El punto no se usa en el mapa; el ejemplar cuenta en el estado de la localidad que dice su etiqueta." },

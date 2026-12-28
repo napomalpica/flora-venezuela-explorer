@@ -487,6 +487,13 @@ def c12_coordenadas_y_redeterminaciones() -> None:
     # Fechas imposibles e identificaciones no creíbles (2026-12-28)
     import re
     import leer_gbif
+    # Ejemplares de otro país que GBIF da en Venezuela (2026-12-28)
+    with open(leer_gbif.RUTA_FUERA, encoding="utf-8-sig", newline="") as f:
+        filas = list(csv.DictReader(f))
+    malas = [r["gbif_id"] for r in filas if any(not r[c] for c in ("gbif_id", "institucion", "especie", "localidad", "lugar_real", "pais", "motivo"))
+             or r["decision"] not in ("", "mantener") or r["pais"] == "Venezuela"]
+    check(bool(filas) and not malas and len({r["gbif_id"] for r in filas}) == len(filas),
+          f"ejemplares_fuera_de_venezuela_gbif.csv: {len(filas)} filas completas y sin repetir" + (f"; mal: {malas}" if malas else ""))
     re_fecha = re.compile(r"^\d{4}(-\d{2}){0,2}$")
     for ruta, campos in ((leer_gbif.RUTA_FECHAS, ("gbif_id", "especie", "fecha_gbif", "fecha_corregida", "motivo")),
                          (calidad_gbif.RUTA_DUDOSAS, ("gbif_id", "especie", "lat", "lon", "estado_etiqueta", "motivo"))):
@@ -708,9 +715,12 @@ def c23_nombres_comunes() -> None:
     check(not sin, f"{len(obras)} filas de obras con su página y {len(etq)} nombres de etiquetas con su ejemplar" + (f"; sin fuente: {sin[:5]}" if sin else ""))
     csv_ok = {(r["id_obra"], n) for r in obras if not r["decision"] for n in (r["nombres_corregidos"] or r["nombres"]).split("; ")}
     csv_ok |= {("etiquetas", r["nombre"]) for r in etq if not r["decision"]}
+    etno = filas("nombres_comunes_etnobotanica.csv")
+    csv_ok |= {(r["id_fuente"], n) for r in etno for n in r["nombres"].split("; ")}
     propias = {o for o, _ in csv_ok}
     extra = [(f[0], n) for l in J["species"].values() for f in l if f[0] in propias for n in f[3] if (f[0], n) not in csv_ok]
-    sin_ref = [f[0] for l in J["species"].values() for f in l if f[0] not in J["meta"]["fuentes"] or not (f[1] or (f[0] == "etiquetas" and len(f[4]) == len(f[3])))]
+    en_linea = {r["id_fuente"] for r in etno if not r["pagina"] and r["nota"]}     # nota en línea, sin páginas: lo explica su fila
+    sin_ref = [f[0] for l in J["species"].values() for f in l if f[0] not in J["meta"]["fuentes"] or not (f[1] or f[0] in en_linea or (f[0] == "etiquetas" and len(f[4]) == len(f[3])))]
     check(not extra and not sin_ref, f"{len(J['species'])} especies con nombres, todos desde su fuente" + (f"; mal: {extra[:5]} {sin_ref[:5]}" if extra or sin_ref else ""))
     rev = {(r["id_obra"], r["taxon"], n) for r in filas("nombres_comunes_revisados.csv") for n in r["nombres"].split("; ")}
     en_obras = {(r["id_obra"], r["taxon"], n) for r in obras for n in r["nombres"].split("; ")}
