@@ -526,7 +526,8 @@ function resumenGuayana(sp, F, rasgosDB, obras) {
     return `<li><b>${esc(STATES[st] || st)}</b>${xs.length ? `: ${txt}` : ""}</li>`;
   });
   if (lugares.length) filas.push(["Dónde se encontró", `<ul class="plain">${lugares.join("")}</ul>`]);
-  if (!filas.length) return "";
+  // Solo altitud y estados: ya están en el resto de la ficha, así que el recuadro no se muestra
+  if (!como && !amb.length && ![...porEstado.values()].some((m) => m.size)) return "";
   const pags = [...new Set(R.map((r) => r.p))].sort((x, y) => x - y);
   return `<article class="desc-src resumen-gy">
       <h3>En pocas palabras, en la Guayana venezolana</h3>
