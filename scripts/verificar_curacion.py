@@ -51,6 +51,8 @@ definición de cada regla (altitud_obras.cargar, build_explorador_data.load_prot
       de la WCVP; nunca se atribuyen a ella.
   C21 descripciones de GBIF: ninguna obra excluida, cada hábitat en español, y enlaces a GBIF por clave; sin
       caracteres ilegibles en los textos publicados.
+  C22 rasgos_fvg.csv (scripts/rasgos_fvg.py): solo el vocabulario propio en español, nunca frases de la obra;
+      lugares existentes, alturas posibles y todo lo publicado sale del CSV.
   C20 endemicas_en_duda.csv (scripts/endemismo_en_duda.py): filas válidas y publicadas, solo en especies que
       siguen siendo endémicas en flora.json (la nota no cambia el estatus).
   C16 Bloques de las fichas (scripts/fichas_bloques.py): copia exacta de sus archivos de origen.
@@ -61,6 +63,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -663,6 +666,30 @@ def c21_descripciones() -> None:
     check(not ilegibles, "sin caracteres ilegibles en los datos publicados" + (f": {ilegibles[:5]}" if ilegibles else ""))
 
 
+def c22_rasgos_fvg() -> None:
+    print("\n== C22 cómo es la planta según la Flora of the Venezuelan Guayana (scripts/rasgos_fvg.py)")
+    import rasgos_fvg as rf
+    with open(rf.SALIDA, encoding="utf-8") as fh:
+        filas = list(csv.DictReader(l for l in fh if not l.startswith("#")))
+    voc = {"porte": {n for n, _ in rf.PORTE}, "modo": {n for n, _ in rf.MODO}, "ambientes": {n for n, _ in rf.AMB}}
+    colores = {rf.genero(c, g) for c in rf.COL.values() for g in "fm"} | {"o", "y"}
+    malas = [(r["taxon"], c) for r in filas for c, v in voc.items() if set(filter(None, r[c].split("; "))) - v]
+    malas += [(r["taxon"], c) for r in filas for c in ("flor", "fruto") if set(re.findall(r"\w+", r[c])) - colores]
+    check(not malas, f"{len(filas)} filas, solo con el vocabulario propio" + (f"; fuera: {malas[:5]}" if malas else ""))
+    with open(ROOT / "data-curacion" / "lugares_obras.csv", encoding="utf-8") as fh:
+        lugares = {(r["id_obra"], r["lugar"]) for r in csv.DictReader(l for l in fh if not l.startswith("#"))}
+    sit = [(r["taxon"], x) for r in filas for x in filter(None, r["sitios"].split("; "))
+           if (r["id_obra"], x.split("=")[0]) not in lugares or x.split("=")[1] not in rf.SITIO]
+    check(not sit, "cima, laderas y base: solo en lugares de la obra" + (f"; mal: {sit[:5]}" if sit else ""))
+    alt = [r["taxon"] for r in filas if r["altura_max"] and not (float(r["altura_min"] or 0) < float(r["altura_max"]) <= {"m": 60, "cm": 400}[r["unidad"]])]
+    alt += [r["taxon"] for r in filas if r["altura_de"] not in ("", *rf.PARTE) or (r["altura_de"] and not r["altura_max"])]
+    check(not alt, "alturas posibles" + (f"; mal: {alt[:5]}" if alt else ""))
+    csv_ok = {(r["id_obra"], r["pagina"], r["taxon"]) for r in filas if not r["decision"]}
+    pub = json.loads((ROOT / "docs" / "explorador" / "data" / "rasgos_fvg.json").read_text(encoding="utf-8"))["species"]
+    extra = [e["n"] for l in pub.values() for e in l if (e["o"], str(e["p"]), e["n"]) not in csv_ok]
+    check(not extra, f"{len(pub)} especies publicadas, todas desde el CSV" + (f"; de más: {extra[:5]}" if extra else ""))
+
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")   # la consola de Windows (cp1252) no tiene «−»
     c1_estructura()
@@ -686,6 +713,7 @@ def main() -> int:
     c19_nombres_posteriores()
     c20_endemismo_en_duda()
     c21_descripciones()
+    c22_rasgos_fvg()
     print()
     if fallos:
         print(f"{len(fallos)} comprobaciones fallidas.")

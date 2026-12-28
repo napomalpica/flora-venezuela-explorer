@@ -144,7 +144,7 @@ def load_json(p: Path):
 
 # celdas.json no guarda ids de especie, pero su «gps_celda» va en paralelo, posición a posición, a
 # ocurrencias_gps.json: lleva el mismo sello para delatar que uno se regeneró sin el otro (auditoría C1).
-CON_IDS_DE_ESPECIE = {"evidencia.json", "conservacion.json", "protologos.json", "ejemplares_etiqueta.json", "wcvp.json", "catalogo_nombres.json", "nombres_comunes.json", "areas_gps.json", "celdas.json"}
+CON_IDS_DE_ESPECIE = {"evidencia.json", "conservacion.json", "protologos.json", "ejemplares_etiqueta.json", "wcvp.json", "catalogo_nombres.json", "nombres_comunes.json", "rasgos_fvg.json", "areas_gps.json", "celdas.json"}
 
 
 def dump_json(obj, p: Path) -> None:
@@ -1374,7 +1374,42 @@ def build_nombres_comunes(flora):
     log(f"   especies con nombres comunes: {len(out):,}")
 
 
-PASOS = ("estados", "evidencia", "areas", "wcvp", "catalogo", "nombres", "altitud", "celdas", "obras")
+# ---------------------------------------------------------------------------
+# Cómo es la planta y dónde crece según la Flora of the Venezuelan Guayana: data-curacion/rasgos_fvg.csv
+# (scripts/rasgos_fvg.py, datos sueltos, nunca frases de la obra). Mismo cruce que los nombres comunes.
+def build_rasgos_fvg(flora):
+    log("5d) Rasgos de la Flora of the Venezuelan Guayana (rasgos_fvg.csv)...")
+    pid_to_id = {s[19]: s[0] for s in flora["species"]}
+    filas = defaultdict(list)
+    for r in _leer_csv(CUR / "rasgos_fvg.csv"):
+        if r["decision"] not in ("", "excluir"):
+            raise SystemExit(f"rasgos_fvg.csv: decision desconocida: {r['decision']}")
+        if not r["decision"]:
+            filas[r["id_obra"]].append(r)
+    lista = lambda x: [y for y in x.split("; ") if y]
+    # Todos los volúmenes integrados, también los que aún no tienen rasgos: la ficha da sus lugares
+    obras = sorted(f.stem for f in (ROOT / "data-fuentes" / "regionales" / "compilado").glob("flora_guayana_vol*.json"))
+    out, sin = defaultdict(list), 0
+    for oid, rs in filas.items():
+        por_nombre = defaultdict(set)
+        for sp in load_json(ROOT / "data-fuentes" / "regionales" / "compilado" / f"{oid}.json")["species"]:
+            for n in sp.get("origNames") or []:
+                por_nombre[n].add(sp["powoId"])
+        for r in rs:
+            ids = {pid_to_id[p] for p in por_nombre.get(r["taxon"], ()) if p in pid_to_id}
+            if len(ids) != 1:
+                sin += 1
+                continue
+            e = {"o": oid, "p": int(r["pagina"]), "n": r["taxon"], "porte": lista(r["porte"]), "modo": lista(r["modo"]),
+                 "alt": [float(r["altura_min"]) if r["altura_min"] else None, float(r["altura_max"]), r["unidad"], r["altura_de"]] if r["altura_max"] else None,
+                 "flor": r["flor"], "fruto": r["fruto"], "amb": lista(r["ambientes"]),
+                 "sitios": dict(x.split("=") for x in lista(r["sitios"]))}
+            out[str(next(iter(ids)))].append({k: v for k, v in e.items() if v})
+    dump_json({"meta": {"fuente": "data-curacion/rasgos_fvg.csv", "obras": obras}, "species": dict(out)}, OUT / "rasgos_fvg.json")
+    log(f"   especies: {len(out):,}; filas sin especie en flora.json: {sin}")
+
+
+PASOS = ("estados", "evidencia", "areas", "wcvp", "catalogo", "nombres", "rasgos", "altitud", "celdas", "obras")
 
 
 def main():
@@ -1400,6 +1435,8 @@ def main():
         build_catalogo_nombres(flora)
     if "nombres" in pasos:
         build_nombres_comunes(flora)
+    if "rasgos" in pasos:
+        build_rasgos_fvg(flora)
     if "altitud" in pasos:
         build_altitude_layer()
     if "celdas" in pasos:

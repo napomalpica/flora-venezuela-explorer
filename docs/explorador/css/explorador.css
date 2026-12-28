@@ -1068,3 +1068,7 @@ abbr.hib { text-decoration: underline dotted; text-underline-offset: 2px; cursor
 .pie p { max-width: 1140px; margin: 0 auto; font-size: 11.5px; line-height: 1.55; color: var(--muted); }
 .tabla-lic td:first-child { width: 34%; }
 .tabla-lic td:nth-child(2) { white-space: nowrap; }
+.resumen-gy .plain { margin: 0; padding: 0; list-style: none; }
+.mas-lugares { display: inline; }
+.mas-lugares > summary { display: inline; cursor: pointer; color: var(--green); margin-left: 4px; }
+.mas-lugares[open] > summary { display: block; margin-left: 0; }

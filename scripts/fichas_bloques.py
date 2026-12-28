@@ -47,6 +47,7 @@ FUENTES = {
     "endemismoDuda": (EXP / "endemismo_en_duda.json", "species", []),
     "correccionesGbif": (EXP / "correcciones_gbif.json", "species", ["meta"]),
     "nombresComunes": (EXP / "nombres_comunes.json", "species", ["meta"]),
+    "rasgosFvg": (EXP / "rasgos_fvg.json", "species", ["meta"]),
     "gbifClaves": (EXP / "gbif_claves.json", "species", ["meta"]),
     "municipios": (EXP / "municipios_especies.json", "species", ["meta", "municipios", "citas"]),
 }
