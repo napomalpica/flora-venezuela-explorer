@@ -473,6 +473,19 @@ def c12_coordenadas_y_redeterminaciones() -> None:
                  or r.get("tipo") == "duplicado" and not r["determinador"]]
         check(bool(filas) and not malas and len(ids) == len(set(ids)),
               f"{Path(ruta).name}: {len(filas)} filas completas y sin repetir" + (f"; mal: {malas}" if malas else ""))
+    # Fechas imposibles e identificaciones no creíbles (2026-12-28)
+    import re
+    import leer_gbif
+    re_fecha = re.compile(r"^\d{4}(-\d{2}){0,2}$")
+    for ruta, campos in ((leer_gbif.RUTA_FECHAS, ("gbif_id", "especie", "fecha_gbif", "fecha_corregida", "motivo")),
+                         (calidad_gbif.RUTA_DUDOSAS, ("gbif_id", "especie", "lat", "lon", "estado_etiqueta", "motivo"))):
+        with open(ruta, encoding="utf-8-sig", newline="") as f:
+            filas = list(csv.DictReader(f))
+        malas = [r["gbif_id"] for r in filas if any(not r[c] for c in campos) or r["decision"] not in ("", "mantener")
+                 or ("estado_etiqueta" in r and r["estado_etiqueta"] not in siglas)
+                 or ("fecha_corregida" in r and not re_fecha.match(r["fecha_corregida"]))]
+        check(bool(filas) and not malas and len({r["gbif_id"] for r in filas}) == len(filas),
+              f"{Path(ruta).name}: {len(filas)} filas completas y sin repetir" + (f"; mal: {malas}" if malas else ""))
 
 
 def c13_invasoras() -> None:

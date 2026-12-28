@@ -1,0 +1,4 @@
+gbif_id,institucion,especie,colector,numero,fecha_gbif,fecha_corregida,motivo,decision
+1261071649,B,Philodendron scitulum,Ronald L. Liesner,17771,1895-02-21,1985-02-21,"Cifras del año invertidas: los números 17772 a 17779 del mismo colector, en la misma localidad, son del 1985-02-21.",
+4031477433,MO,Philodendron scitulum,Ronald L. Liesner,17771,1895-02-21,1985-02-21,"Cifras del año invertidas: los números 17772 a 17779 del mismo colector, en la misma localidad, son del 1985-02-21.",
+1228533180,F,Senna bacillaris,J. A. Steyermark,60964,1819-12,1944-12,"Otro registro del mismo número y herbario (F) es de 1944-12, y los números 60961 a 60966 del mismo colector son del 1944-12-18.",

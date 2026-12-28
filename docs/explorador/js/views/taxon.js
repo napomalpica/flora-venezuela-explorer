@@ -564,6 +564,9 @@ function correccionesBlock(L, meta) {
     if (e.t === "coord_erronea") {
       return `<li><strong>${esc(tipo.label)}.</strong> ${fte(e)}: ${ej(e.n)}${e.inst ? ` de ${esc(e.inst)}` : ""} en ${coord(e)}. ${e.nota ? esc(e.nota) : `Otros ejemplares del mismo colector, del mismo día y de la misma localidad, están a ${fmt(e.km)} km, en ${est(e.estado)}.`} ${esc(tipo.efecto)}</li>`;
     }
+    if (e.t === "ident_dudosa") {
+      return `<li><strong>${esc(tipo.label)}.</strong> ${fte(e)}: ${ej(e.n)}${e.inst ? ` de ${esc(e.inst)}` : ""} en ${coord(e)}. ${esc(e.nota)} ${esc(tipo.efecto)}</li>`;
+    }
     if (e.t === "redeterminado") {
       const donde = e.dup ? `un duplicado del mismo ejemplar en ${esc(e.dup)} está determinado como ${sciName(e.como)} (${esc(e.det)})` : `la versión actual de ese registro en GBIF lo da como ${sciName(e.como)}`;
       return `<li><strong>${esc(tipo.label)}.</strong> ${fte(e)}: ${esc(e.col)}${e.inst ? ` (${esc(e.inst)})` : ""}; ${donde}. ${esc(tipo.efecto)}</li>`;
@@ -579,7 +582,7 @@ function correccionesBlock(L, meta) {
   };
   const n = L.reduce((s, e) => s + e.n, 0);
   const fts = [...new Set(L.map((e) => CORRECCIONES_GBIF.fuentes[e.f || "G"] || e.f))];
-  return `<div class="note correcciones-gbif"><p><strong>Datos de herbario corregidos.</strong> ${ej(n)} de esta especie (${esc(fts.join(" y "))}) tenían la coordenada en desacuerdo con el estado o la altitud de su etiqueta, o una altitud atípica para la especie, y se corrigieron automáticamente con reglas fijas (<a href="#/fuentes">Fuentes y método</a>).</p>
+  return `<div class="note correcciones-gbif"><p><strong>Datos de herbario corregidos.</strong> ${ej(n)} de esta especie (${esc(fts.join(" y "))}) tenían la coordenada en desacuerdo con el estado o la altitud de su etiqueta, una altitud atípica para la especie o una identificación en duda, y se corrigieron con reglas fijas o a mano (<a href="#/fuentes">Fuentes y método</a>).</p>
     <details><summary>Ver las correcciones (${fmt(L.length)})</summary><ul class="small">${L.map(item).join("")}</ul></details></div>`;
 }
 

@@ -382,7 +382,12 @@ def procesar_gbif():
                 if erronea:
                     stats["coordenada_erronea"] += 1
                     ubic = (calidad.estado_herbario(row, None), None, None)
-                sin_coordenada = conflicto or fuera_nicho or coord_aprox or erronea
+                # Identificación no creíble para el lugar (identificaciones_dudosas_gbif.csv): ni estado ni altitud
+                dudosa = "identificacion_dudosa" in motivos_calidad
+                if dudosa and ubic is not None:
+                    stats["identificacion_dudosa"] += 1
+                    ubic = ("", None, None)
+                sin_coordenada = conflicto or fuera_nicho or coord_aprox or erronea or dudosa
 
                 if ubic is None:
                     stats["fuera_de_poligonos_ve"] += 1
@@ -431,7 +436,7 @@ def procesar_gbif():
                     stats["descartadas_alta_incertidumbre"] += 1
                     continue
                 if not estado_ok and sin_coordenada:
-                    stats["ejemplar_sin_estado_por_" + ("conflicto" if conflicto else "nicho" if fuera_nicho else "coordenada_erronea" if erronea else "coordenada_aproximada")] += 1
+                    stats["ejemplar_sin_estado_por_" + ("conflicto" if conflicto else "nicho" if fuera_nicho else "coordenada_erronea" if erronea else "identificacion_dudosa" if dudosa else "coordenada_aproximada")] += 1
 
                 key = (fuente, sp_name)
                 if key not in agregado:

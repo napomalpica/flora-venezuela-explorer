@@ -164,7 +164,7 @@ NICHO_MARGEN_CATALOGO_M = 500.0
 NICHO_DECIMALES = 3            # punto distinto = coordenada a 3 decimales (~110 m), como ocurrencias_gps.json
 
 MOTIVOS = ("conflicto_estado", "cultivado", "incertidumbre", "altitud_discordante", "altitud_fuera_de_nicho",
-           "coordenada_erronea", "altitud_etiqueta_atipica")
+           "coordenada_erronea", "identificacion_dudosa", "altitud_etiqueta_atipica")
 MOTIVOS_SOLO_ALTITUD = ("altitud_etiqueta_atipica",)   # no impiden que el punto sea GPS
 DECISIONES = ("coordenada", "estado_declarado", "excluir")
 # Además, «estado:XX»: la localidad de la etiqueta está en otro estado venezolano (sigla XX), distinto del
@@ -221,6 +221,10 @@ FUENTES = {
 # está a más de 150 km en al menos otros 3 ejemplares. `decision` = «mantener» lo anula.
 RUTA_ERRONEAS = os.path.join(BASE_DIR, "data-curacion", "coordenadas_erroneas_gbif.csv")
 RUTA_REDETERMINACIONES = os.path.join(BASE_DIR, "data-curacion", "redeterminaciones_gbif.csv")
+# Ejemplares cuya identificación no es creíble para el lugar de su etiqueta (2026-12-28): la etiqueta y la coordenada
+# concuerdan, pero ninguna otra fuente da la especie allí. No dan estado, punto ni altitud; siguen contando como
+# ejemplar, como un conflicto pendiente. `decision` = «mantener» lo anula.
+RUTA_DUDOSAS = os.path.join(BASE_DIR, "data-curacion", "identificaciones_dudosas_gbif.csv")
 RUTA_EXTRANJERAS = os.path.join(BASE_DIR, "data-curacion", "localidades_fuera_de_venezuela.csv")
 VERSION_REGLA = 7   # 7: centro del país con otros decimales (coordenadas_relleno, regla 4, 2026-12-24); 6: especie de la WCVP si GBIF une el nombre a otra (especies_gbif_wcvp.py, 2026-12-24); 5: tolerancia de 0,5 km en la costa y la frontera (2026-12-19); 4: franja del punto leída del SRTM (franjas_srtm.py, 2026-12-16); 3: coordenada aproximada y altitud de etiqueta atípica (B+D, 2026-12-12)
 
@@ -388,6 +392,13 @@ def leer_erroneas(fuente="gbif"):
     return {r["gbif_id"]: r for r in _leer_csv_curacion(RUTA_ERRONEAS) if (r.get("decision") or "").strip() != "mantener"}
 
 
+def leer_dudosas(fuente="gbif"):
+    """{gbifID: fila} de identificaciones_dudosas_gbif.csv (solo GBIF), sin las anuladas con «mantener»."""
+    if fuente != "gbif":
+        return {}
+    return {r["gbif_id"]: r for r in _leer_csv_curacion(RUTA_DUDOSAS) if (r.get("decision") or "").strip() != "mantener"}
+
+
 def leer_redeterminaciones():
     """Ejemplares cuyo duplicado en otro herbario (o el propio registro, ya actualizado en GBIF) está
     determinado como otra especie (data-curacion/redeterminaciones_gbif.csv; auditoría del 2026-12-19). Solo
@@ -416,7 +427,7 @@ def _firma(ruta_zip, interno, ref, decisiones, decisiones_nicho, fuente="gbif"):
             NICHO_SALTO_M, NICHO_MIN_PUNTOS, NICHO_MARGEN_CATALOGO_M, NICHO_DECIMALES,
             coordenadas_relleno.MIN_REGISTROS, coordenadas_relleno.MIN_FRACCION,
             _hash(ref), _hash(extranjeras),
-            _hash(sorted(leer_erroneas(fuente))),
+            _hash(sorted(leer_erroneas(fuente))), _hash(sorted(leer_dudosas(fuente))),
             _hash(sorted([*k, v] for k, v in leer_gbif.especies_wcvp().items())) if fuente == "gbif" else "",
             _hash({k: v["decision"] for k, v in decisiones.items() if v["decision"]}),
             _hash({k: v["decision"] for k, v in decisiones_nicho.items() if v["decision"]})]
@@ -499,7 +510,7 @@ def _evaluar(ruta_zip, interno, ref, decisiones, decisiones_nicho, fuente="gbif"
             cache_dem[k] = dem.ubicar(lon, lat)
         return cache_dem[k]
 
-    erroneas = leer_erroneas(fuente)
+    erroneas = {**leer_erroneas(fuente), **leer_dudosas(fuente)}   # ninguno sirve de pista para los demás
     registros = {}
     grupos = {}
     gemelas = collections.defaultdict(collections.Counter)        # localidad -> {estado: registros}
@@ -800,6 +811,7 @@ class Calidad:
         self.decisiones = decisiones
         self.decisiones_nicho = decisiones_nicho
         self.erroneas = leer_erroneas(fuente)
+        self.dudosas = leer_dudosas(fuente)
         self.cuenta = collections.Counter()
 
     def _info(self, row):
@@ -822,6 +834,9 @@ class Calidad:
     def erronea(self, row):
         return self.erroneas.get((row.get("gbifID") or "").strip())
 
+    def dudosa(self, row):
+        return self.dudosas.get((row.get("gbifID") or "").strip())
+
     def estado_corregido(self, row):
         """Estado de la localidad cuando ni el declarado ni la coordenada sirven («estado:XX» o coordenada
         errónea comprobada), o None."""
@@ -836,6 +851,8 @@ class Calidad:
     def motivos(self, row):
         """Motivos vigentes del registro (un conflicto resuelto a favor de la coordenada no cuenta)."""
         info = self._info(row)
+        if self.dudosa(row):
+            return ["identificacion_dudosa"] + (["cultivado"] if info and "cultivado" in info[0] else [])
         if self.erronea(row):
             return ["coordenada_erronea"] + [x for x in (info[0] if info else []) if x in ("cultivado", "altitud_etiqueta_atipica")]
         if not info:
@@ -861,6 +878,8 @@ class Calidad:
         coordenada solo si la etiqueta declara ese mismo estado; si no, el de la coordenada (salvo
         incertidumbre alta)."""
         m = self.motivos(row)
+        if "identificacion_dudosa" in m:
+            return None
         if "coordenada_erronea" in m:
             return self.erronea(row)["estado"]
         if "incertidumbre" in m:
@@ -896,7 +915,7 @@ class Calidad:
         es cultivado, si la altitud es atípica para la especie o si hay un conflicto de estado pendiente o
         resuelto como «excluir»."""
         m = self.motivos(row)
-        if "cultivado" in m or "altitud_etiqueta_atipica" in m:
+        if {"cultivado", "altitud_etiqueta_atipica", "identificacion_dudosa"} & set(m):
             return False
         if "conflicto_estado" in m and not self.cuenta_por_etiqueta(row):
             return False
@@ -905,6 +924,8 @@ class Calidad:
     def correcciones(self, row):
         """Correcciones que se muestran en la ficha: [("conflicto", clave_grupo)], [("nicho", clave)] y/o
         [("coord_aprox", "")] (coordenada aproximada). Las altitudes atípicas van aparte (self.atipicas)."""
+        if self.dudosa(row):
+            return [("dudosa", (row.get("gbifID") or "").strip())]
         if self.erronea(row):
             return [("erronea", (row.get("gbifID") or "").strip())]
         info = self._info(row)

@@ -1107,6 +1107,7 @@ export const CORRECCIONES_GBIF = {
     nicho: { label: "Punto fuera del rango de altitud de la especie", efecto: "El punto no se usa en el mapa; cuenta en su estado solo si la etiqueta declara ese mismo estado. La altitud de la etiqueta sí se usa." },
     coord_aprox: { label: "Coordenada aproximada", efecto: "La altitud anotada en la etiqueta no cabe en ningún terreno alrededor de la coordenada (dentro de su margen de imprecisión): la coordenada se asignó a partir de la localidad y no marca el lugar de colecta. El punto no se usa en el mapa; el ejemplar cuenta en el estado de su etiqueta y con la altitud de la etiqueta." },
     coord_erronea: { label: "Coordenada errónea", efecto: "El punto no se usa en el mapa; el ejemplar cuenta en el estado de la localidad que dice su etiqueta." },
+    ident_dudosa: { label: "Registro dudoso para el lugar", efecto: "La identificación o los datos del registro son dudosos: el ejemplar no cuenta en ningún estado, ni como punto en el mapa ni para la altitud, hasta que alguien lo revise en el herbario." },
     redeterminado: { label: "Identificación en duda", efecto: "El registro conserva su nombre aquí, pero conviene revisar el ejemplar antes de citar la especie para Venezuela." },
     alt_atipica: { label: "Altitud de etiqueta atípica", efecto: "Probable errata (por ejemplo, pies por metros): esa altitud no se usa para el rango de la especie. El ejemplar sigue contando como siempre." },
   },

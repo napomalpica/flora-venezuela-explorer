@@ -15,6 +15,8 @@ csv, esa comilla absorbía varias líneas en un solo campo y se perdían en sile
   * La especie (`species`) es la de la WCVP cuando GBIF une el nombre del ejemplar a otra
     (data-curacion/especies_gbif_vs_wcvp.csv, generado por especies_gbif_wcvp.py; POWO manda).
 
+  * La fecha es la corregida si la del registro es una errata comprobada (data-curacion/fechas_erroneas_gbif.csv).
+
 La calidad (calidad_gbif.py) y las coordenadas de relleno (coordenadas_relleno.py) se aplican
 después, en cada script, sobre estas mismas filas.
 """
@@ -49,6 +51,31 @@ def especies_wcvp():
     return _especies_wcvp
 
 
+RUTA_FECHAS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data-curacion", "fechas_erroneas_gbif.csv")
+_fechas = None
+
+
+def fechas_corregidas():
+    """{gbifID: (fecha de GBIF, fecha corregida)}, sin las anuladas con `decision` = «mantener»."""
+    global _fechas
+    if _fechas is None:
+        with open(RUTA_FECHAS, encoding="utf-8-sig", newline="") as f:
+            _fechas = {r["gbif_id"]: (r["fecha_gbif"], r["fecha_corregida"]) for r in csv.DictReader(f)
+                       if (r["decision"] or "").strip() != "mantener"}
+    return _fechas
+
+
+def _corregir_fecha(row):
+    """Solo si GBIF conserva la fecha errónea: si una descarga nueva ya la trae bien, manda la de GBIF."""
+    c = fechas_corregidas().get((row.get("gbifID") or "").strip())
+    if c and (row.get("eventDate") or "").strip() == c[0]:
+        partes = c[1].split("-")
+        row["eventDate"] = c[1]
+        for campo, v in zip(("year", "month", "day"), partes):
+            if campo in row:
+                row[campo] = str(int(v))
+
+
 class _LectorGBIF(csv.DictReader):
     """Lector del TSV de GBIF con la especie de la WCVP (la de GBIF queda en `species_gbif`)."""
 
@@ -58,6 +85,7 @@ class _LectorGBIF(csv.DictReader):
         nueva = especies_wcvp().get(((row.get("scientificName") or "").strip(), sp))
         if nueva:
             row["species_gbif"], row["species"] = sp, nueva
+        _corregir_fecha(row)
         return row
 
 
