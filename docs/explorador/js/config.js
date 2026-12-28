@@ -569,9 +569,9 @@ export const EVIDENCE = [
   },
   // --- Evidencias exclusivas del analizador de áreas (polígonos dibujados o subidos) ---
   {
-    marcada: true, key: "rega", short: "Biblio. regional · en la zona", label: "Bibliografía regional: levantamiento florístico cuya área de estudio se cruza con la zona",
+    marcada: true, key: "rega", short: "Biblio. regional · en la zona", label: "Bibliografía regional: levantamiento florístico hecho en la zona",
     color: "#c8553d", method: "Intersección del área de estudio de la obra",
-    desc: "La especie está citada en un estudio regional cuya área o localidad de estudio está dentro de la zona o la toca.",
+    desc: "La especie está citada en un estudio regional cuya área o localidad de estudio está dentro de la zona, entera o al menos en su mitad.",
     scopes: ["custom"], presence: "area", works: true,
   },
   {
@@ -583,7 +583,7 @@ export const EVIDENCE = [
   {
     marcada: true, key: "regp", short: "Potencial (bibliografía regional)", label: "Potencial según bibliografía regional sin localidad (estado + altitud)",
     color: "#d9b8a8", method: "Proyección: estado de la cita + altitud de la especie frente a la del área",
-    desc: "Presencia no confirmada: la especie puede estar en el área o no. Una obra florística regional sin área de estudio delimitada cita la especie en un estado que el área cubre solo en parte, y la altitud de la especie (Catálogo o respaldo) es compatible con la del área. Es el mismo tipo de dato que «Potencial (Catálogo)» y se muestra por separado. Solo se asigna si la especie no tiene ninguna evidencia de presencia en el área.",
+    desc: "Presencia no confirmada: la especie puede estar en el área o no. Una obra florística regional cita la especie en un estado que el área cubre solo en parte, o su área de estudio entra en la zona en menos de la mitad, y la altitud de la especie (Catálogo o respaldo) es compatible con la del área. Es el mismo tipo de dato que «Potencial (Catálogo)» y se muestra por separado. Solo se asigna si la especie no tiene ninguna evidencia de presencia en el área.",
     scopes: ["custom"], inferred: true, works: true,
   },
   {
@@ -676,6 +676,12 @@ export const EVIDENCE_GROUPS = [
       pot: `Posibles según el ${refName("catalogo")}`, regp: "Posibles según floras regionales", revp: "Posibles según revisiones",
       catQ: `Dudosas («?») en el ${refName("catalogo")}`, proQ: "Dudosas («?») en otras publicaciones", res: "Sin fuente identificada",
       hgc: "Cultivadas · GBIF", hpc: "Cultivadas · PteridoPortal", proC: "Cultivadas · revisiones", regc: "Cultivadas · obras regionales" } },
+];
+// Por qué una obra solo da plantas posibles en una zona (analisis.js → works[].vinculo): títulos de su lista
+export const VINCULOS_OBRA = [
+  ["parte", "Su área de estudio entra en la zona solo en parte"],
+  ["estado", "Citan la planta en el estado, sin un sitio preciso en la zona"],
+  ["otra", "Estudian otra región, pero dan los estados de cada planta en todo el país"],
 ];
 export const NOMBRE_LLANO = Object.assign({}, ...EVIDENCE_GROUPS.map((g) => g.nombres));
 // Toda fuente declarada debe estar en un grupo, y en «aparte» solo las que no cuentan como presencia

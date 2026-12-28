@@ -2,7 +2,7 @@
 // Vista Mapa (inspirada en Global Forest Watch):
 //   carril de grupos | menú de capas/filtros | mapa | leyenda | panel de análisis
 // =============================================================================
-import { LAYERS, LAYER_GROUPS, ESFUERZO_VISTAS, BASEMAPS, DEFAULT_BASEMAP, STATES, CONS, CONS_ORDER, BIO_COLORS, EVIDENCE, EVIDENCE_BY_KEY, PAGE_SIZE, WORK_KEYS, EVIDENCE_GROUPS, NOMBRE_LLANO, DEFAULT_EV_KEYS, CHOR_DEFAULT_KEYS, COUNTED_KEYS, cuentaComoPresencia, REGIONES_PAISAJE, RESPALDO_NIVELES, INVASORAS, iucnDownloadDate, consLabel, consInk, csvCons, refName, citaEnTexto, REFS, ESEQUIBO } from "../config.js";
+import { LAYERS, LAYER_GROUPS, ESFUERZO_VISTAS, BASEMAPS, DEFAULT_BASEMAP, STATES, CONS, CONS_ORDER, BIO_COLORS, EVIDENCE, EVIDENCE_BY_KEY, PAGE_SIZE, WORK_KEYS, EVIDENCE_GROUPS, NOMBRE_LLANO, VINCULOS_OBRA, DEFAULT_EV_KEYS, CHOR_DEFAULT_KEYS, COUNTED_KEYS, cuentaComoPresencia, REGIONES_PAISAJE, RESPALDO_NIVELES, INVASORAS, iucnDownloadDate, consLabel, consInk, csvCons, refName, citaEnTexto, REFS, ESEQUIBO } from "../config.js";
 import { DB, loadJSON, getEvidence, getGpsPoints, getCultivadas, getEjemplaresEtiqueta, getEcoFlora, getObras, getRespaldo, getInvasoras, nivelesRespaldo, nivelLabel, respSinContar, estatusOpciones, estatusLabel, leerFiltros, applyFilters, facetPools, FILTER_DEFAULTS, filtersActive, norm, multi, toggleValue, matchOne, taxonHref } from "../store.js";
 import { resolveArea, countEvidence, evidenceDef, matchEvidence, orderedKeys, presenceClass } from "../evidence.js";
 import { setQuery } from "../nav.js";
@@ -971,7 +971,8 @@ function nObras(k, base) {
 }
 
 /** Qué estudios hay detrás de una fuente bibliográfica, con sus plantas en el área; cada uno abre su ficha
- *  (mapa_obra.js) si tiene área de estudio en el mapa, o deja leer su cita completa. */
+ *  (mapa_obra.js) si tiene área de estudio en el mapa, o deja leer su cita completa. En las plantas posibles, los
+ *  estudios van separados según por qué no cuentan como hechos en la zona (config.js → VINCULOS_OBRA). */
 function obrasDeFuente(k, base) {
   const n = new Map();
   for (const id of base) for (const o of S.evMap.get(id)?.obrasBy?.[k] || []) n.set(o, (n.get(o) || 0) + 1);
@@ -979,8 +980,13 @@ function obrasDeFuente(k, base) {
   const li = ({ id, v, o }) => `<li><div>${o?.tiene_poligono
     ? `<button type="button" class="link" data-obra="${esc(id)}" title="Ver la ficha del estudio">${esc(o.cita_corta)}</button>`
     : `<b>${esc(o?.cita_corta || id)}</b>`} <small>${esc(o?.titulo || "")}</small></div><span>${plantas(v)}</span></li>`;
+  const vinculo = new Map((EVIDENCE_BY_KEY[k]?.inferred && S.area.report?.works || []).map((w) => [w.id, w.vinculo]));
+  const ul = (rs) => `<ul class="obras-lista">${rs.map(li).join("")}</ul>`;
+  const listas = vinculo.size
+    ? VINCULOS_OBRA.map(([v, titulo]) => { const rs = rows.filter((r) => vinculo.get(r.id) === v); return rs.length ? `<h5 class="obras-grupo">${esc(titulo)}</h5>${ul(rs)}` : ""; }).join("")
+    : ul(rows);
   return `<details class="mas obras-de" data-fold="obras-${esc(k)}"><summary>${rows.length === 1 ? "Ver el estudio" : `Ver los ${fmt(rows.length)} estudios`}</summary>
-    <ul class="obras-lista">${rows.map(li).join("")}</ul></details>`;
+    ${listas}</details>`;
 }
 
 /** Abre la ficha de un estudio (su área de estudio; si nombra varios lugares, la obra entera). */

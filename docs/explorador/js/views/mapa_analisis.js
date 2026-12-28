@@ -5,7 +5,7 @@
 // =============================================================================
 import { STATES, CONS, refFull, refName, refCite, refIn, consLabel } from "../config.js";
 import { DB } from "../store.js";
-import { analyzeSelection, selectionSummary, territoryCatalog, municipioNombre, getCeldas, TERRITORY_TYPES, citaPagina, readUploadedFile, normalizeUpload, FULL_COVER_PCT, ALT_BAND_M, BORDE_FORMACION_PCT } from "../analisis.js";
+import { analyzeSelection, selectionSummary, territoryCatalog, municipioNombre, getCeldas, TERRITORY_TYPES, citaPagina, readUploadedFile, normalizeUpload, FULL_COVER_PCT, ESTUDIO_EN_ZONA_PCT, ALT_BAND_M, BORDE_FORMACION_PCT } from "../analisis.js";
 import { altitudExtremos } from "../perfil.js";
 import { parteEnEsequiba } from "../esequibo.js";
 import { $, $$, esc, fmt, fold, toast, downloadCSV, slug, ICONS, articuloPlural } from "../ui.js";
@@ -376,7 +376,8 @@ export function createAnalyzer(ctx) {
     return `<ul class="method-list">
       <li><b>Plantas georreferenciadas.</b> Tienen al menos un ejemplar de herbario (GBIF o PteridoPortal) con coordenadas dentro del polígono.</li>
       <li><b>Plantas citadas sin coordenadas.</b> Las nombra un estudio hecho en la zona, o una fuente que solo dice el estado (el ${refName("catalogo")}, la etiqueta de un ejemplar, una flora). Lo que solo dice el estado cuenta si la zona incluye el estado entero (al menos el ${FULL_COVER_PCT} %).</li>
-      <li><b>Plantas posibles.</b> Se citan para un estado del que la zona es solo una parte, y viven a una altitud que aquí existe. Pueden estar o no; por eso van aparte.</li>
+      <li><b>Estudios hechos en la zona.</b> Al menos el ${ESTUDIO_EN_ZONA_PCT} % de su área de estudio está dentro. Si entra menos, no se sabe cuáles de sus plantas se vieron aquí, y cuentan como posibles.</li>
+      <li><b>Plantas posibles.</b> Se citan para un estado del que la zona es solo una parte, o en un estudio que entra en ella solo en parte, y viven a una altitud que aquí existe. Pueden estar o no; por eso van aparte.</li>
       <li><b>Obras que cubren varios estados.</b> Si una obra no dice en cuál está cada planta, la planta solo cuenta cuando otra fuente la registra en el estado.</li>
       <li><b>La zona.</b> Se puede recortar por altitud (franjas de ${ALT_BAND_M} m, ${refCite("srtm")}) y por formación vegetal (${refCite("ecosistemas")}). Con un recorte, ningún estado cuenta como completo.</li>
     </ul>`;
@@ -406,6 +407,7 @@ export function createAnalyzer(ctx) {
     const works = rep.works;
     const dis = S.area.opts.disabledWorks;
     const tag = { rega: ["Estudio hecho en la zona", "tag-rega"], regt: ["Cita el estado", "tag-regt"], rev: ["Revisión de un grupo", "tag-rev"] };
+    const etiqueta = (w) => w.parcial ? ["Entra solo en parte", "tag-regt"] : w.vinculo === "otra" ? ["Estudia otra región", "tag-regt"] : tag[w.type];
     const plantas = (n, adj = "") => `${fmt(n)} ${n === 1 ? "planta" : "plantas"}${adj ? ` ${adj}${n === 1 ? "" : "s"}` : ""}`;
     const nSpp = (w) => [w.ids.length ? plantas(w.ids.length) : "", w.potIds.length ? plantas(w.potIds.length, "posible") : ""].filter(Boolean).join(" · ");
     // Aporte propio de estas obras: plantas que el Nuevo Catálogo no registra en el estado
@@ -416,7 +418,7 @@ export function createAnalyzer(ctx) {
       <div class="ana-bib-tools"><button type="button" class="link" data-bib="all">Marcar todos</button> · <button type="button" class="link" data-bib="none">Desmarcar todos</button></div>
       <ul class="ana-bib">${works.map((w) => `<li class="${dis.has(w.id) ? "off" : ""}"><label>
         <input type="checkbox" data-work="${esc(w.id)}" ${dis.has(w.id) ? "" : "checked"}/>
-        <div><p><span class="tag ${tag[w.type][1]}">${tag[w.type][0]}</span> <strong>${esc(w.meta.cita_corta)}</strong> · ${nSpp(w)}</p>
+        <div><p><span class="tag ${etiqueta(w)[1]}">${etiqueta(w)[0]}</span> <strong>${esc(w.meta.cita_corta)}</strong> · ${nSpp(w)}</p>
         <p class="small">${esc(w.meta.cita_completa)}</p><details class="small"><summary>Cómo se usa aquí</summary>${esc(w.reason)}</details></div></label></li>`).join("")}</ul>` : `<p class="muted">Ningún estudio de los que reúne el portal trata esta zona.</p>`, { sub: works.length ? `${fmt(activas)} de ${fmt(works.length)}` : "" });
     html += fold("metodo", "Cómo se hicieron las cuentas", methodHTML() + detalleCuentas());
     html += fold("referencias", "Referencias", referenciasHTML());

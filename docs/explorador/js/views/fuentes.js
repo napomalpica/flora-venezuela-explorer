@@ -178,7 +178,7 @@ export async function render(root, { query = {} } = {}) {
       ${enPocas("para cualquier zona de Venezuela (un estado, un área protegida, una cuenca, una formación vegetal o un polígono propio), el explorador lista las especies con registros en ella e indica, para cada una, qué tipo de registro la sitúa allí.")}
       <p>Para los cálculos, Venezuela está dividida en pequeñas piezas que combinan <b>estado</b>, <b>unidad de paisaje</b>, <b>franja de altitud de 200 m</b> y <b>formación vegetal</b>, cada una con su superficie real. La zona elegida es la suma de sus piezas, y por eso se puede recortar por altitud o por tipo de vegetación.</p>
       ${diagramaArea()}
-      <p>La regla clave es la del <b>estado completo</b>. El Catálogo y muchas obras regionales dicen en qué estado se ha registrado la especie, no en qué punto. Si la zona cubre un estado entero (al menos el 98 %), esos registros cuentan como presencia. Si lo cubre solo en parte, la especie queda como <b>potencial</b>, y solo cuando su rango de altitud coincide con el de la zona.</p>
+      <p>La regla clave es la del <b>estado completo</b>. El Catálogo y muchas obras regionales dicen en qué estado se ha registrado la especie, no en qué punto. Si la zona cubre un estado entero (al menos el 98 %), esos registros cuentan como presencia. Si lo cubre solo en parte, la especie queda como <b>potencial</b>, y solo cuando su rango de altitud coincide con el de la zona. Lo mismo vale para un inventario local: cuenta como hecho en la zona si al menos la mitad de su área de estudio está dentro; si entra menos (por ejemplo, el de una cuenca vecina), sus especies son potenciales.</p>
       ${detalle(`<ul class="plain-list">
         <li><b>Obras regionales sin desglose por especie.</b> Si una obra da los mismos estados para todas sus especies (por ejemplo, una flora de varios estados), en un área solo cuentan las especies que otra fuente registra en ese estado, con altitud compatible; nunca la obra entera.</li>
         <li><b>Altitud de cada especie.</b> La compatibilidad se mide con la altitud de la especie (la del Catálogo o, si falta, la de los ejemplares de GBIF o la de la bibliografía, y el sitio dice cuál), nunca con el rango de la obra entera.</li>
@@ -321,7 +321,7 @@ const GLOSARIO = [
   ["Invasora", "Planta introducida que se extiende sola por ambientes naturales o seminaturales, según una obra citada en la ficha. Es una parte de las introducidas: que una planta sea introducida no basta para llamarla invasora."],
   ["Endémica", "Especie que, según la WCVP, solo crece de forma natural en Venezuela."],
   ["Presencia", "Hay un registro que sitúa la especie en el área: una coordenada, un ejemplar o una cita de una obra para un estado que el área cubre entero."],
-  ["Potencial", "La especie podría estar en el área (está citada en un estado que el área cubre solo en parte y su altitud coincide), pero ningún registro lo confirma. Nunca cuenta como presencia."],
+  ["Potencial", "La especie podría estar en el área (la cita una obra en un estado que el área cubre solo en parte, o un estudio que entra en ella en menos de la mitad, y su altitud coincide), pero ningún registro lo confirma. Nunca cuenta como presencia."],
   ["Registro dudoso «?»", "La fuente no deja claro el estado (por ejemplo, una localidad en el límite entre dos estados). Se muestra, pero no cuenta como presencia."],
   ["Sin desglose", "Un estado de la distribución consolidada que ninguna fuente concreta explica. Se muestra para revisarlo, no cuenta como presencia."],
   ["Formación vegetal", "Un tipo de vegetación del mapa nacional (por ejemplo, bosques siempreverdes o herbazales tepuyanos), con su riesgo de desaparecer según el Libro Rojo de los Ecosistemas."],
@@ -435,7 +435,7 @@ function diagramaFlujo() {
 function diagramaEvidencia() {
   const filas = [
     ["#6c9a1f", "Coordenada dentro de la zona", "Un ejemplar de herbario u observación con sus coordenadas (GBIF, PteridoPortal)", "presencia"],
-    ["#c8553d", "Obra regional de la zona", "Un inventario publicado cuya área de estudio cae dentro de la zona", "presencia"],
+    ["#c8553d", "Obra regional de la zona", "Un inventario con al menos la mitad de su área de estudio dentro de la zona", "presencia"],
     ["#d9a21b", "Ejemplar de herbario por estado", "Recolectado en un estado que la zona cubre entero, según su etiqueta o coordenada", "presencia"],
     ["#2f6fb5", "Catálogo u obra por estado", "La obra cita la especie en un estado que la zona cubre entero", "presencia"],
     ["#b9b9ae", "Potencial (estado + altitud)", "Citada en un estado que la zona cubre solo en parte, con altitud compatible", "presencia no confirmada"],

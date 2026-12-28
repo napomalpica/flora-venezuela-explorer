@@ -32,6 +32,10 @@ export const FULL_COVER_PCT = 98;
 // franjas de 200 m con menos de este % de la superficie de la formación (decisión del autor,
 // 2026-12-02). Si el usuario fija la altitud en «Afinar», manda la suya.
 export const BORDE_FORMACION_PCT = 2;
+// Un estudio cuenta como hecho en la zona si al menos esta parte de su área de estudio cae dentro (decisión del
+// autor, 2026-12-28). Si entra menos (la cuenca vecina que toca el límite, un parque mayor que la zona), no se sabe
+// cuáles de sus plantas se vieron dentro: son potenciales, con altitud compatible.
+export const ESTUDIO_EN_ZONA_PCT = 50;
 export const BUFFER_KM = 1;
 // Ancho de las bandas altitudinales de data/celdas.json (alt_min/alt_max).
 export const ALT_BAND_M = 200;
@@ -637,6 +641,9 @@ export async function analyzeSelection(sel, { onProgress = () => {} } = {}) {
   onProgress("Seleccionando bibliografía regional aplicable…");
   const [ev, obras, zones] = await Promise.all([getEvidence(), getObras(), getZones()]);
   const withGeom = new Set(), spatialHit = new Set(), fullCover = new Set(), hitArea = new Map(), zoneArea = new Map();
+  // Parte del área de estudio que cae dentro de la zona: cota inferior (el cruce de una celda parcial no se conoce;
+  // hitArea es la superior) y polígonos de cada obra, para medirla con Turf si las cotas no bastan
+  const hitMin = new Map(), polis = new Map(), puntosDentro = new Map();
   // Obras de localidad puntual (Point o MultiPoint) en celdas que el territorio no cubre del todo (o solo
   // «aprox»): cuenta un punto que esté en ESA celda y dentro del territorio, no un punto de otra celda de
   // la obra (auditoría F1, 2026-12-12). Geometría de las celdas solo si hace falta.
@@ -683,7 +690,15 @@ export async function analyzeSelection(sel, { onProgress = () => {} } = {}) {
       // el dibujo ligero no conserva, cuenta si el punto cae dentro del territorio y pasa los recortes.
       const suelto = !hit && (Z.puntos.length ? !Z.puntos.some((ci) => cells.has(ci)) && Z.puntos.some(keep) : !anyCrop)
         && pts.some((q) => enParcial(q[0], q[1]));
-      if (hit || suelto) { spatialHit.add(key); fullCover.add(key); }
+      if (hit || suelto) {
+        spatialHit.add(key);
+        // varios puntos (parcelas): qué parte de ellos cae en la zona
+        const parte = pts.length === 1 || Z.puntos.every((ci) => cells.get(ci)?.whole && !cells.get(ci).aprox) ? 1
+          : geoC ? pts.filter((q) => enParcial(q[0], q[1]) || Z.puntos.some((ci) => cells.get(ci)?.whole && !cells.get(ci).aprox && enCelda(ci, q))).length / pts.length
+          : Z.puntos.filter((ci) => cells.has(ci)).length / Z.puntos.length;
+        puntosDentro.set(key, parte);
+        if (parte === 1) fullCover.add(key);
+      }
       return;
     }
     // Cumbre pequeña que la capa de franjas no recoge (p. ej. Aracamuni, Huachamacari): si todas las franjas del
@@ -708,13 +723,30 @@ export async function analyzeSelection(sel, { onProgress = () => {} } = {}) {
       let s = 0;
       if (c.whole && !c.aprox) s = a;
       else if (c.parts.some(toca)) s = Math.min(a, c.area);
-      if (s > 1) { spatialHit.add(key); hitArea.set(key, (hitArea.get(key) || 0) + s); }
+      if (s > 1) {
+        spatialHit.add(key);
+        hitArea.set(key, (hitArea.get(key) || 0) + s);
+        hitMin.set(key, (hitMin.get(key) || 0) + (c.whole ? s : Math.max(0, a + c.area - C.celdas[ci][5])));
+      }
     }
+    if (hitArea.has(key)) polis.set(key, [...(polis.get(key) || []), z]);
   });
-  const casiTodo = new Set([...hitArea].filter(([k, a]) => a / zoneArea.get(k) >= LUGAR_CASI_TODO_PCT / 100).map(([k]) => k));
+  // ¿El estudio se hizo en la zona? Sí, si al menos la mitad de su área de estudio (o de sus puntos) está dentro.
+  const partePct = new Map([...puntosDentro].map(([k, x]) => [k, x * 100]));
+  for (const [key, sup] of hitArea) {
+    const tot = zoneArea.get(key) || 0, inf = hitMin.get(key) || 0;
+    let x = sup;
+    if (inf / tot < ESTUDIO_EN_ZONA_PCT / 100 && sup / tot >= ESTUDIO_EN_ZONA_PCT / 100) {
+      let dentro = 0, area = 0;
+      for (const z of polis.get(key)) { area += safe(() => t.area(z), 0); for (const g of partialGeoms) dentro += interArea(g.parts, z, z._bbox); }
+      if (area > 0) x = Math.min(sup, Math.max(inf, (dentro / area) * tot));
+    }
+    partePct.set(key, tot > 0 ? Math.min(100, (x / tot) * 100) : 0);
+  }
+  const enZona = new Set([...partePct].filter(([, x]) => x >= ESTUDIO_EN_ZONA_PCT).map(([k]) => k));
   for (const [oid, a] of hitArea) if (zoneArea.get(oid) > 0 && a / zoneArea.get(oid) >= FULL_COVER_PCT / 100) fullCover.add(oid);
   const altitud = await altitudReal(sel.items, [demMin, demMax], cropped);
-  const works = applicableWorks({ obras, ev, withGeom, spatialHit, fullCover, casiTodo, stSet: new Set(states.map((s) => s.s)), fullSet: new Set(fullStates), demMin, demMax, altitud });
+  const works = applicableWorks({ obras, ev, withGeom, spatialHit, fullCover, enZona, partePct, stSet: new Set(states.map((s) => s.s)), fullSet: new Set(fullStates), demMin, demMax, altitud });
 
   // 6. Geometría para el mapa: territorios elegidos (y, con recorte, celdas que quedan)
   let feature = toMultiPolygon(display);
@@ -772,34 +804,29 @@ function confirmadaEnEstados(E, estados) {
   return false;
 }
 
-// Desde esta parte del lugar dentro del área no se comprueba la altitud de sus especies: el área incluye el cerro,
-// no solo su base (y el SRTM no tiene datos en algunas cimas de paredes verticales, p. ej. el Autana).
-const LUGAR_CASI_TODO_PCT = 50;
-
 /** Clave de un lugar dentro de una obra (la misma que el sello zonas_ids de celdas.json). */
 const claveLugar = (oid, lugar) => `${oid}#${lugar}`;
 
 /**
  * Obra que nombra las especies de varios lugares (obras.json → lugares). Se aplica lugar por lugar:
- *  - presencia: el área toca el polígono del lugar, o cubre por completo los estados del lugar o un estado que
- *    la obra da para la especie;
- *  - potencial: el lugar no tiene polígono (o es `extenso`, la cuenca de un río entero que el área no cubre) y el
- *    área cubre en parte su estado; o la obra da el estado de la especie sin ningún lugar en él.
- * Si el área tiene menos de la mitad del lugar y la obra no da sus cotas, y en todo potencial, la altitud de la especie debe ser
- * compatible con la del área (una planta de la cumbre de un tepuy no está en un área que solo toca su base).
+ *  - presencia: al menos la mitad del lugar (ESTUDIO_EN_ZONA_PCT) está en el área, o esta cubre por completo los
+ *    estados del lugar o un estado que la obra da para la especie;
+ *  - potencial: el lugar entra en el área solo en parte; no tiene polígono (o es `extenso`, la cuenca de un río entero
+ *    que el área no cubre) y el área cubre en parte su estado; o la obra da el estado de la especie sin ningún lugar en él.
+ * En todo potencial, la altitud de la especie debe ser compatible con la del área.
  */
-function obraConLugares(oid, meta, { ev, spatialHit, fullCover, casiTodo, stSet, fullSet, demMin, demMax }) {
-  const clase = new Map();   // lugar → "todo" (sin mirar la altitud) | "toca" | "posible"
+function obraConLugares(oid, meta, { ev, spatialHit, fullCover, enZona, stSet, fullSet, demMin, demMax }) {
+  const clase = new Map();   // lugar → "todo" (presencia) | "toca" (entra solo en parte) | "posible" (sin sitio preciso)
   for (const [k, L] of Object.entries(meta.lugares)) {
     // un lugar de otro estado cuyo polígono solo comparte el límite con el área no cuenta en ella
     if (L.estados.length && !L.estados.some((s) => stSet.has(s))) continue;
     const key = claveLugar(oid, k);
     if (L.estados.every((s) => fullSet.has(s))) clase.set(k, "todo");
-    else if (spatialHit.has(key) && (!L.extenso || fullCover.has(key))) clase.set(k, L.cotas || fullCover.has(key) || casiTodo.has(key) ? "todo" : "toca");
+    else if (spatialHit.has(key) && (!L.extenso || fullCover.has(key))) clase.set(k, enZona.has(key) ? "todo" : "toca");
     else if (L.poligono ? L.extenso && spatialHit.has(key) : L.estados.some((s) => stSet.has(s))) clase.set(k, "posible");
   }
-  const ids = [], potIds = [], usados = new Set(), posibles = new Set();
-  let fueraAlt = 0, sinLugar = 0;
+  const ids = [], potIds = [], usados = new Set(), posibles = new Set(), enParte = new Set();
+  let fueraAlt = 0, sinLugar = 0, nParte = 0;
   for (const sp of ev.byObra.get(oid) || []) {
     const E = ev.raw.species[String(sp)];
     const [, sts = [], lug = []] = E.reg.find((r) => r[0] === oid) || [];
@@ -814,8 +841,8 @@ function obraConLugares(oid, meta, { ev, spatialHit, fullCover, casiTodo, stSet,
     const alt = altitudPotencial(E);
     const altOk = alt ? alt[1] >= demMin && alt[0] <= demMax : altCompatible(DB.byId.get(sp) || {}, demMin, demMax, true);
     if (!altOk) { fueraAlt++; continue; }
-    if (toca.length) { ids.push(sp); toca.forEach((k) => usados.add(k)); continue; }
     potIds.push(sp);
+    if (toca.length) { toca.forEach((k) => enParte.add(k)); nParte++; continue; }
     if (pos.length) pos.forEach((k) => posibles.add(k)); else sinLugar++;
   }
   if (!ids.length && !potIds.length) return null;
@@ -824,30 +851,40 @@ function obraConLugares(oid, meta, { ev, spatialHit, fullCover, casiTodo, stSet,
   const reason = [
     "La obra nombra las especies de cada lugar que describe; solo se usan las de los lugares de esta área.",
     usados.size ? `Dentro del área: ${nombres(usados)}.` : "",
-    potIds.length ? `${potIds.length.toLocaleString("es-VE")} especies cuentan como potenciales${posibles.size ? `: son de lugares sin límite preciso (${nombres(posibles)})` : ""}${sinLugar ? `${posibles.size ? "; en" : ": en"} ${sinLugar.toLocaleString("es-VE")} la obra solo da el estado` : ""}.` : "",
+    potIds.length ? `${potIds.length.toLocaleString("es-VE")} especies cuentan como potenciales: ${[enParte.size ? `de lugares que entran en la zona solo en parte (${nombres(enParte)})` : "", posibles.size ? `de lugares sin límite preciso (${nombres(posibles)})` : "", sinLugar ? `${sinLugar.toLocaleString("es-VE")} de las que la obra solo da el estado` : ""].filter(Boolean).join("; ")}.` : "",
     fueraAlt ? `Se omiten ${fueraAlt.toLocaleString("es-VE")} cuya altitud no coincide con la del área.` : "",
   ].filter(Boolean).join(" ");
-  return { id: oid, meta, type: ids.length ? "rega" : "regt", reason, ids, potIds, acotada: false, descartadas: 0, fueraAlt,
+  return { id: oid, meta, type: ids.length ? "rega" : "regt", vinculo: nParte > potIds.length / 2 ? "parte" : "estado", reason, ids, potIds, acotada: false, descartadas: 0, fueraAlt,
     fullyCovered: Object.entries(meta.lugares).every(([k, L]) => clase.get(k) === "todo" && (!L.poligono || fullCover.has(claveLugar(oid, k)))) };
 }
 
-function applicableWorks({ obras, ev, withGeom, spatialHit, fullCover, casiTodo = fullCover, stSet, fullSet = new Set(), demMin, demMax, altitud }) {
+function applicableWorks({ obras, ev, withGeom, spatialHit, fullCover, enZona, partePct, stSet, fullSet = new Set(), demMin, demMax, altitud }) {
   const fmtAlt = (v) => v.toLocaleString("es-VE");
   const works = [];
   for (const [oid, meta] of obras) {
     if (meta.lugares) {
-      const w = obraConLugares(oid, meta, { ev, spatialHit, fullCover, casiTodo, stSet, fullSet, demMin, demMax });
+      const w = obraConLugares(oid, meta, { ev, spatialHit, fullCover, enZona, stSet, fullSet, demMin, demMax });
       if (w) works.push(w);
       continue;
     }
-    let type = null, reason = "";
+    let type = null, reason = "", parcial = false;
     // Un área de estudio que solo roza el límite de un estado que la obra no incluye no cuenta en él: la cuenca
     // del Caura (Bolívar) tocaba Guárico y Anzoátegui y les sumaba toda su lista (2026-12-20). Si el área
     // contiene el sitio entero (p. ej. un islote fuera de la capa de estados), sí cuenta.
     const ajena = stSet.size > 0 && (meta.estados || []).length > 0 && !meta.estados.some((s) => stSet.has(s)) && !fullCover.has(oid);
+    // Obra que estudia otra región (los páramos), pero da los estados de cada especie en todo el país
+    const ajenaPais = Boolean(meta.distribucion_pais) && !(meta.estados_estudio || []).some((s) => stSet.has(s));
     if (spatialHit.has(oid) && !ajena) {
-      type = "rega";
-      reason = "El polígono o la localidad de estudio de la obra se cruza con el área analizada.";
+      if (enZona.has(oid)) {
+        type = "rega";
+        reason = "El área o la localidad de estudio de la obra está en la zona analizada, entera o en su mayor parte.";
+      } else {
+        // Entra menos de la mitad: potencial, salvo las plantas de un estado que el área cubre por completo
+        parcial = true;
+        type = "regt";
+        const pc = partePct.get(oid);
+        reason = `Solo ${pc < 1 ? "menos del 1" : `el ${fmtAlt(Math.round(pc))}`} % del área de estudio de la obra está en la zona analizada: no se sabe cuáles de sus plantas se vieron dentro.`;
+      }
     } else if (stSet.size && (!withGeom.has(oid) || (meta.estados_sin_poligono || []).length)) {
       // Obras sin polígono, u obras cuyo polígono no cubre algunos de los estados que declaran
       // (estados_sin_poligono, calculado en el pipeline): criterio territorial en esos estados.
@@ -865,7 +902,7 @@ function applicableWorks({ obras, ev, withGeom, spatialHit, fullCover, casiTodo 
           ? `Revisión taxonómica de alcance nacional que cita especímenes en ${shared.join(", ")}.`
           : partialGeom
             ? `La obra declara ${shared.join(", ")}, pero su polígono en zonas_regionales.geojson no cubre ese estado; se aplica el criterio por estado y altitud (estado + altitud compatible, ${fmtAlt(demMin)}–${fmtAlt(demMax)} m).`
-            : meta.distribucion_pais ? `La obra da los estados de cada especie, también fuera de su área de estudio: ${shared.join(", ")}.`
+            : meta.distribucion_pais ? `La obra estudia ${ajenaPais ? "otra región" : "una región"} (${meta.area_geografica}) y da los estados de cada especie en todo el país; aquí se usan las que cita en ${shared.join(", ")}, con altitud compatible.`
             : `Obra sin polígono delimitado que cubre ${shared.join(", ")} en un rango altitudinal compatible con el área (${fmtAlt(altitud.lo)}–${fmtAlt(altitud.hi)} m).`;
         if (type === "rev" && partialGeom) reason = `Revisión taxonómica que declara ${shared.join(", ")} (no cubierto por su polígono).`;
       }
@@ -878,7 +915,7 @@ function applicableWorks({ obras, ev, withGeom, spatialHit, fullCover, casiTodo 
     // Obra sin desglose por especie (criterio territorial): solo las especies que otra fuente
     // registra en el estado del área, y con altitud compatible (Catálogo o respaldo; si no, la
     // consolidada). Decisión del autor (2026-12-02): no se lista la obra completa.
-    const acotar = type !== "rega" && sinDesglosePorEspecie(oid, meta, ev);
+    const acotar = !parcial && type !== "rega" && sinDesglosePorEspecie(oid, meta, ev);
     const estadosArea = acotar ? new Set([...(withGeom.has(oid) ? meta.estados_sin_poligono || [] : meta.estados || [])].filter((s) => stSet.has(s))) : null;
     let descartadas = 0, fueraAlt = 0;
     for (const sp of ev.byObra.get(oid) || []) {
@@ -895,9 +932,10 @@ function applicableWorks({ obras, ev, withGeom, spatialHit, fullCover, casiTodo 
       const regRec = (ev.raw.species[String(sp)]?.reg || []).find((r) => r[0] === oid);
       // Registro sin estados = la obra da el estado de cada especie y el de esta no («-» en su lista)
       const spStates = regRec ? regRec[1] : (meta.estados || []);
-      const allowedSt = withGeom.has(oid) ? new Set(meta.estados_sin_poligono || []) : null;
+      const allowedSt = withGeom.has(oid) && !parcial ? new Set(meta.estados_sin_poligono || []) : null;
       const enArea = spStates.filter((s) => stSet.has(s) && (!allowedSt || allowedSt.has(s)));
-      if (!enArea.length) continue;
+      if (parcial && completos(enArea)) { ids.push(sp); continue; }
+      if (!enArea.length && !(parcial && !spStates.length)) continue;
       if (type === "rev") {
         const s = DB.byId.get(sp);
         if (s && !altCompatible(s, demMin, demMax, true)) continue;
@@ -915,17 +953,18 @@ function applicableWorks({ obras, ev, withGeom, spatialHit, fullCover, casiTodo 
     }
     if (!ids.length && !potIds.length) continue;
     if (meta.alt_fuente === "dem_poligono" && meta.alt_min != null) reason += ` El artículo no da altitud: su rango (${fmtAlt(Number(meta.alt_min))}–${fmtAlt(Number(meta.alt_max))} m) se calculó del modelo de elevación sobre su área de estudio (data-curacion/altitud_obras.csv).`;
-    else if ((meta.alt_fuente === "articulo" || meta.alt_fuente === "bibliografia") && meta.alt_cita && meta.alt_min != null) {
+    else if (!meta.distribucion_pais && (meta.alt_fuente === "articulo" || meta.alt_fuente === "bibliografia") && meta.alt_cita && meta.alt_min != null) {
       // alt_max = null: la fuente solo da el límite inferior (sin techo; data-curacion/altitud_obras.csv)
+      // (no se dice en una obra de alcance nacional: aquí decide la altitud de cada especie, no la de su área)
       const rango = meta.alt_max == null ? `por encima de ${fmtAlt(Number(meta.alt_min))} m` : `${fmtAlt(Number(meta.alt_min))}–${fmtAlt(Number(meta.alt_max))} m`;
       reason += meta.alt_fuente === "articulo"
         ? ` Rango de altitud del área de estudio según la obra: ${rango} (${meta.alt_cita}, p. ${meta.alt_pagina}).`
         : ` La obra no da el rango de altitud de su área de estudio; se toma de la bibliografía: ${rango} (${meta.alt_cita}, p. ${meta.alt_pagina}).`;
     }
-    if (type !== "rega" && potIds.length) reason += ` ${potIds.length.toLocaleString("es-VE")} especies citadas en estados que el área cubre solo en parte cuentan como potenciales (estado + altitud, como el Catálogo), no como presencia.`;
+    if (type !== "rega" && potIds.length) reason += ` ${potIds.length.toLocaleString("es-VE")} especies ${parcial ? "" : "citadas en estados que el área cubre solo en parte "}cuentan como potenciales (estado + altitud, como el Catálogo), no como presencia.`;
     if (fueraAlt) reason += ` Se omiten ${fueraAlt.toLocaleString("es-VE")} especies de la obra cuya altitud (Catálogo o respaldo) no coincide con la del área.`;
     if (acotar) reason += ` La obra no indica en qué estado está cada especie: solo se cuentan las ${(ids.length + potIds.length).toLocaleString("es-VE")} que otra fuente (Catálogo, herbario o GPS) registra en ${[...estadosArea].join(", ")} con altitud compatible; quedan fuera ${descartadas.toLocaleString("es-VE")}.`;
-    works.push({ id: oid, meta, type, reason, ids, potIds, fullyCovered: fullCover.has(oid), acotada: acotar, descartadas, fueraAlt });
+    works.push({ id: oid, meta, type, parcial, vinculo: parcial ? "parte" : ajenaPais ? "otra" : "estado", reason, ids, potIds, fullyCovered: fullCover.has(oid), acotada: acotar, descartadas, fueraAlt });
   }
   const rank = { rega: 0, regt: 1, rev: 2 };
   works.sort((a, b) => rank[a.type] - rank[b.type] || (b.ids.length + b.potIds.length) - (a.ids.length + a.potIds.length));
