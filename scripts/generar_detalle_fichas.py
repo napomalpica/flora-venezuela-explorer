@@ -122,10 +122,10 @@ def resolve_state(val_or_props) -> str:
 
 
 def clean_up_name(raw_sub: str) -> str:
-    txt = str(raw_sub or "").strip()
+    txt = str(raw_sub or "").replace("\u00ad", "").strip()   # guiones blandos de la capa
     if not txt:
         return ""
-    cleaned = re.sub(r"^Subregi[oó]n\s+[A-Za-z0-9.]+\s*", "", txt, flags=re.IGNORECASE).strip()
+    cleaned = re.sub(r"^Subregi[oó]n\s+[A-Z](\.\d+)*\.?\s*", "", txt).strip()
     return cleaned or txt
 
 
