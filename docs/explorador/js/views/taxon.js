@@ -472,7 +472,7 @@ function descriptionBlock(sp, desc, powoUrl, gbif, obras, pdfRefs, pdfc) {
         <h3>${esc(src)}</h3>
         ${otroNombre ? `<p class="small muted">Descrita bajo el nombre ${sciName(limpio(first.asTaxon))}.</p>` : ""}
         <dl class="desc-dl">${items.map((it) => `<dt>${esc(DESC_TYPES[it.tipo] || it.tipo)}</dt><dd>${textoDesc(it)}</dd>`).join("")}</dl>
-        <p class="cite">Fuente: ${esc(src)}${first.dataset && first.dataset !== src ? ` (conjunto de datos «${esc(first.dataset)}»)` : ""}${first.license ? ` · Licencia: ${esc(first.license)}` : ""}. Obtenido de GBIF${first.datasetKey ? ` — <a href="https://www.gbif.org/dataset/${encodeURIComponent(first.datasetKey)}" target="_blank" rel="noopener">ver el conjunto de datos ↗</a>` : ""}.${idiomas.length ? ` Texto original en ${idiomas.join(" y ")}${items.some((it) => it.es) ? "; el hábitat está traducido al español para este portal, sin las altitudes" : ""}.` : ""}</p>
+        <p class="cite">Fuente: ${esc(src)}${first.dataset && first.dataset !== src ? ` (conjunto de datos «${esc(first.dataset)}»)` : ""}${first.license ? ` · Licencia: ${esc(first.license)}` : ""}. Obtenido de GBIF${first.datasetKey ? ` — <a href="https://www.gbif.org/dataset/${encodeURIComponent(first.datasetKey)}" target="_blank" rel="noopener">ver el conjunto de datos ↗</a>` : ""}.${idiomas.length ? ` Texto original en ${idiomas.join(" y ")}${items.some((it) => it.es) ? "; traducido al español para este portal" : ""}.` : ""}</p>
       </article>`);
     }
     parts.push(`<p class="small muted">Estas descripciones vienen de monografías y revisiones publicadas, a menudo hechas con plantas de otros países: el hábitat y las medidas pueden no coincidir del todo con las poblaciones venezolanas.</p>`);

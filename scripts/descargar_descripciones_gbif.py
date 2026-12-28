@@ -93,7 +93,10 @@ NOTAS = re.compile(r"\s*\bNotes\s*:.*$", re.S)
 # Altitud en los dos formatos regulares («; elevation: 0 – 600 m», «At elevations of 0 – 150 m»), siempre al
 # final una vez quitada la fenología. En prosa no se toca: cortar la frase la dejaría sin sentido.
 ALTITUD = re.compile(r"\s*(?:;?\s*elevation: |\bAt (?:an )?elevations? (?:of|below) ).*$", re.S)
-DISTRIBUCION = re.compile(r"^(?:Widely distributed|Known from|Cited from|In tropical America, this species|This species occurs from|"
+# Lista de ejemplares pegada al final de la descripción («Selected specimens: BRAZIL. Pernambuco…»).
+EJEMPLARES = re.compile(r"\s*\b(?:(?:Selected|Representative|Additional) specimens?(?: examined)?|Specimens? examined|Material examinado)\s*[.:]"
+                        r".*$", re.S)
+DISTRIBUCION = re.compile(r"^(?:Widely distributed|Occurs from|Known from|Cited from|In tropical America, this species|This species occurs from|"
                           r"Endemic to|Apresenta distribui)")
 PORTE = re.compile(r"\b(?:Trees?|Shrubs?|Treelets?)\b(?=[^.]*\d)")
 LATIN = re.compile(r"\b(?:differt|affinis|vel|foliis|folia|squamis|pinnis|laminis|ramulis|rachidibus)\b", re.I)
@@ -110,6 +113,7 @@ def limpiar(tipo: str, texto: str) -> str:
     if DISTRIBUCION.match(texto):
         m = PORTE.search(texto)
         texto = texto[m.start():] if m else ""
+    texto = EJEMPLARES.sub("", texto)
     if tipo == "habitat":
         texto = re.sub(r"^(?:Ecology\.?|Habitat(?: & Ecology)?\s*[.:-]?)\s*", "", texto)
         texto = NOTAS.sub("", FENOLOGIA.sub("", texto))
