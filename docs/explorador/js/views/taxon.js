@@ -945,21 +945,27 @@ function nombresComunesObras(vernDB, sp) {
   for (const [oid, pag, taxon, nombres, ejemplares] of filas) nombres.forEach((n, i) => {
     const k = clave(n);
     if (!k) return;
-    if (!M.has(k)) M.set(k, { grafias: new Map(), fuentes: new Map() });
+    if (!M.has(k)) M.set(k, { grafias: new Map(), fuentes: new Map(), lenguas: new Set(), sinLengua: 0 });
     const e = M.get(k), g = n.replace(/\s*\([^)]*\)/g, "").trim(), G = g.charAt(0).toUpperCase() + g.slice(1);
     e.grafias.set(G, (e.grafias.get(G) || 0) + 1);
     if (e.fuentes.has(oid)) return;
     const f = vernDB.meta.fuentes[oid] || {};
     const entre = n.match(/\(([^)]+)\)/)?.[1];   // la región o la lengua que da la obra
+    const lengua = vernDB.meta.lenguas?.[entre];
+    if (lengua) e.lenguas.add(lengua); else e.sinLengua++;
     const como = taxon !== sp.name && oid !== "etiquetas" ? `, como ${sciName(taxon)}` : "";
     e.fuentes.set(oid, oid === "etiquetas" ? `etiqueta de herbario: ${esc(ejemplares?.[i] || "")}${entre ? `, «${esc(entre)}»` : ""}`
       : `<span title="${esc(`${f.obra || ""}. ${f.alcance || ""}`)}">${esc(f.cita || oid)}, p. ${esc(pag)}${entre ? `, «${esc(entre)}»` : ""}${como}</span>`);
   });
   const conTilde = (n) => (norm(n) === n.toLowerCase() ? 0 : 1);
-  const L = [...M.values()].map((e) => ({ label: [...e.grafias].sort((a, b) => b[1] - a[1] || conTilde(b[0]) - conTilde(a[0]))[0][0], fuentes: [...e.fuentes.values()] }))
+  const L = [...M.values()].map((e) => ({ label: [...e.grafias].sort((a, b) => b[1] - a[1] || conTilde(b[0]) - conTilde(a[0]))[0][0], fuentes: [...e.fuentes.values()],
+    // Indígena si alguna fuente dice la lengua y no son más las que lo dan como nombre corriente («Manaca»)
+    lenguas: e.sinLengua > e.lenguas.size ? [] : [...e.lenguas].sort() }))
     .sort((a, b) => b.fuentes.length - a.fuentes.length || a.label.localeCompare(b.label, "es"));
-  const MAX = 12, resto = L.length - MAX;
+  const lista = (X, MAX, pinta) => `${X.slice(0, MAX).map(pinta).join(", ")}${X.length > MAX ? ` y ${X.length - MAX} más` : ""}`;
+  const comunes = L.filter((e) => !e.lenguas.length), indigenas = L.filter((e) => e.lenguas.length);
   return `<div class="vern-line vern-obras" data-obras="${esc([...new Set(filas.map((f) => f[0]))].join(" "))}">
-    <p>Nombres comunes en Venezuela: ${L.slice(0, MAX).map((e) => `<b>${esc(e.label)}</b>`).join(", ")}${resto > 0 ? ` y ${resto} más` : ""}</p>
+    ${comunes.length ? `<p>Nombres comunes en Venezuela: ${lista(comunes, 12, (e) => `<b>${esc(e.label)}</b>`)}</p>` : ""}
+    ${indigenas.length ? `<p>Nombres indígenas: ${lista(indigenas, 8, (e) => `<b>${esc(e.label)}</b> (${esc(e.lenguas.join(", "))})`)}</p>` : ""}
     <details><summary>Quién da cada nombre</summary><ul>${L.map((e) => `<li><a href="#/especies?q=${encodeURIComponent(e.label)}" title="Ver las plantas que llevan este nombre">${esc(e.label)}</a> <span>(${e.fuentes.join("; ")})</span></li>`).join("")}</ul></details></div>`;
 }

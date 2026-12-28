@@ -4,6 +4,8 @@ Tres clases de fuente, cada una en su archivo de data-curacion/ (los lee el paso
 
   nombres_comunes_obras.csv     obras regionales y revisiones con PDF local (OBRAS) y la Flora of the Venezuelan
                                 Guayana (nombres tras la raya de la cabecera: «Euterpe oleracea Mart. … –Manaca, Palmito.»)
+                                Los de la FVG y los de las obras «revisada» no los lee este script: están transcritos,
+                                vistos en su página, en nombres_comunes_revisados.csv
   nombres_comunes_etiquetas.csv nombre común escrito en la etiqueta de un ejemplar colectado en Venezuela
                                 (gbif_venezuela_completa.zip, campos vernacularName y occurrenceRemarks)
 
@@ -34,6 +36,7 @@ REG = ROOT / "data-fuentes" / "regionales"
 COMP = REG / "compilado"
 LIT = ROOT / "data-fuentes" / "biblioteca_referencia" / "literatura_cientifica_ve"
 SAL_OBRAS = CUR / "nombres_comunes_obras.csv"
+REVISADOS = CUR / "nombres_comunes_revisados.csv"
 SAL_ETQ = CUR / "nombres_comunes_etiquetas.csv"
 ZIP_GBIF = ROOT / "data-fuentes" / "gbif_venezuela_completa.zip"
 
@@ -42,6 +45,7 @@ ZIP_GBIF = ROOT / "data-fuentes" / "gbif_venezuela_completa.zip"
 #   tabla   en la celda siguiente a la del nombre científico (una línea; dos si la segunda sigue en minúscula)
 #   rotulo  tras un rótulo («Nombre común:», «Nv:», «Common Name.»)
 #   antes   en la celda anterior a la del nombre científico
+#   revisada transcrita a mano desde su tabla o su texto (nombres_comunes_revisados.csv)
 #   sangria en la columna de la derecha, separada por espacios, y en las líneas que siguen a una coma
 OBRAS = {
     "catalogo_monagas_larez_2025": "linea", "delta_monagas_larez_2011": "linea",
@@ -59,10 +63,19 @@ OBRAS = {
     "psidium_rivero_2017": "rotulo", "erythrina_avendano_2014": "rotulo", "inga_zulia_soto_2012": "rotulo",
     "passiflora_hato_pinero_delascio_2006": "rotulo", "manglares_sucre_cumana_2010": "rotulo",
     "guaramacal_monocot_dorr_2014": "rotulo", "mucubaji_vivas_2011": "rotulo",
+    "kanarakuni_delascio_2023": "revisada", "cultivos_jodi_zent_2012": "revisada", "trepadoras_joti_zent_2016": "revisada",
+    "agricultura_pume_saturno_2016": "revisada", "icacinaceae_duno_2013": "revisada", "prosopis_luz_maracaibo_vera_2022": "revisada",
+    "calabozo_arroz_vivas_2010": "revisada", "guaribe_dos_fincas_rengifo_2008": "revisada",
+    "llanos_altos_centrales_soler_2014": "revisada", "mapirito_morichal_maturin_romero_2023": "revisada",
+    "epifitas_morichal_maturin_romero_2025": "revisada",
 }
+# Obras que dan toda su columna de nombres en una lengua: los castellanos de esa columna, aparte.
+# Yudi-Erebato: «Nombre común (Yekuana)»; Kakada: nombres dados por baquianos yekuanas (p. 277)
+OBRA_LENGUA = {"yudi_erebato_diaz_perez_2022": ("Yekuana", set()),
+               "rio_kakada_caura_diaz_2012": ("Yekuana", {"Cerbatana", "Seje pequeño", "Seje", "Platanillo", "Tirita"})}
 # PDF local con otro nombre que el del catálogo de obras
 PDF_LOCAL = {"guaramacal_monocot_dorr_2014": "Dorr_2014_Flora_Guaramacal_Monocotyledons.pdf"}
-FVG_VOLS = {3: "flora_guayana_vol3_1997", 5: "flora_guayana_vol5_1999", 6: "flora_guayana_vol6_2001"}   # el vol. 7 (Orchidaceae) no da nombres comunes
+FVG_VOLS = {2: "flora_guayana_vol2_1995", 3: "flora_guayana_vol3_1997", 5: "flora_guayana_vol5_1999", 6: "flora_guayana_vol6_2001"}   # el vol. 7 (Orchidaceae) no da nombres comunes
 # Colecciones cuyo nombre común es una lista recopilada para la especie (de cualquier país), no la etiqueta del ejemplar
 ETQ_EXCLUIDAS = {"18da9e5d-8966-4893-bf70-b3911152d991",   # Herbario Nacional Colombiano (COL)
                  "589460eb-115b-4e81-b5c8-63e50cc23f2a"}   # Herbarium digital de la Faja del Orinoco (LSIGMA-USB)
@@ -398,8 +411,26 @@ def leer_rotulos(P, pag, lex, oid):
                 yield p, act, limpiar(re.sub(r"\s\([A-Z][a-záéíóú]+[^)]*\d{4}[^)]*\)", "", t), lex)
 
 
+def con_lengua(oid: str, noms: list[str]) -> list[str]:
+    """Pone entre paréntesis la lengua de los nombres cuando la obra la da para toda la lista, no en cada nombre."""
+    if oid in OBRA_LENGUA:
+        lengua, castellano = OBRA_LENGUA[oid]
+        return [n if "(" in n or n in castellano else f"{n} ({lengua})" for n in noms]
+    if oid == "coromoto_cuao_guevara_2009":    # «el nombre vulgar en castellano, y luego en lengua Piaroa» (p. 283)
+        return [n if not i or "(" in n or re.match(r"Palo (Liso|e.? ?(Mani|Tucán))$", n) else f"{n} (Piaroa)" for i, n in enumerate(noms)]
+    if oid == "delta_monagas_larez_2011":      # «entre paréntesis los de la etnia Warao»: «Moriche (Ojiru)»
+        out = []
+        for n in noms:
+            m = re.fullmatch(r"(.*?) *\(([^)]*)\)", n)
+            out += [m[1]] + [f"{x[:1].upper()}{x[1:]} (Warao)" for x in m[2].split(", ")] if m else [n]
+        return out
+    return noms
+
+
 def leer_obra(oid: str) -> list[dict]:
     lex = Lexico()
+    if OBRAS[oid] == "revisada":
+        return revisada(oid, lex)
     with open(REG / "catalogo_obras.csv", encoding="utf-8-sig") as fh:
         pdf = next(r["archivo_pdf"] for r in csv.DictReader(l for l in fh if not l.startswith("#")) if r["id_obra"] == oid)
     pdf = PDF_LOCAL.get(oid, pdf)
@@ -414,7 +445,7 @@ def leer_obra(oid: str) -> list[dict]:
     out, vistos = [], set()
     for p, b, noms in it:
         pid = lex.busca(b, oid)
-        noms = depura(noms, b, lex, oid)
+        noms = con_lengua(oid, depura(noms, b, lex, oid))
         # Un nombre fuera de la lista de la obra es una mención en el texto, no una entrada
         if not noms or not pid or plano(b) not in lex.de_obra(oid) or plano(b) in vistos:
             continue
@@ -424,10 +455,27 @@ def leer_obra(oid: str) -> list[dict]:
 
 
 # --- Flora of the Venezuelan Guayana ----------------------------------------------------------------------
+def revisada(oid: str, lex: Lexico) -> list[dict]:
+    """Nombres de una obra ya transcritos, vistos en su página (data-curacion/nombres_comunes_revisados.csv)."""
+    with open(REVISADOS, encoding="utf-8") as fh:
+        filas = [r for r in csv.DictReader(fh) if r["id_obra"] == oid]
+    out = []
+    for r in filas:
+        pid = lex.busca(" ".join(re.sub(r"[×]\s*", "", r["taxon"]).split()[:2]), oid)
+        if pid:
+            out.append({**r, "powo_id": pid})
+        else:
+            print(f"   {oid}: {r['taxon']} (p. {r['pagina']}) no está en flora.json")
+    return out
+
+
 def leer_fvg(vol: int) -> list[dict]:
-    """Nombres tras una raya en la cabecera de la especie; las demás rayas llevan sinónimos, que se descartan."""
-    import rasgos_fvg as rf
+    """Nombres de la Flora of the Venezuelan Guayana. Si el volumen está revisado, su lectura manda; si no (un volumen
+    nuevo), se toman del texto óptico: tras una raya en la cabecera de la especie (las demás rayas llevan sinónimos)."""
     lex, oid = Lexico(), FVG_VOLS[vol]
+    if filas := revisada(oid, lex):
+        return filas
+    import rasgos_fvg as rf
     _, F = rf.filas(vol)
     tax = sorted({(int(r["pagina_pdf"]), r["taxon_impreso"]) for r in F if r["pagina_pdf"].isdigit()})
     P = {k: v for k, v in rf.paginas(vol).items()}
@@ -534,11 +582,9 @@ def leer_etiquetas() -> list[dict]:
     for pid, ns in G.items():
         juntos = {}
         for n, ej in ns.items():             # erratas y textos que no son un nombre (nombres_comunes_erratas.csv)
-            n = mal.get(n, n.capitalize() if n.isupper() else n)
-            if not n:
-                continue
-            # «Merey.» y «merey» son el mismo nombre
-            juntos.setdefault(plano(n), [n, set()])[1].update(ej)
+            for x in filter(None, mal.get(n, n.capitalize() if n.isupper() else n).split("; ")):
+                # «Merey.» y «merey» son el mismo nombre
+                juntos.setdefault(plano(x), [x, set()])[1].update(ej)
         for n, ej in juntos.values():
             e = sorted(ej)
             out.append({"powo_id": pid, "especie": lex.nombre[pid], "nombre": n, "n_ejemplares": len({unico(x) for x in e}),

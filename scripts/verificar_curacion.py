@@ -712,6 +712,15 @@ def c23_nombres_comunes() -> None:
     extra = [(f[0], n) for l in J["species"].values() for f in l if f[0] in propias for n in f[3] if (f[0], n) not in csv_ok]
     sin_ref = [f[0] for l in J["species"].values() for f in l if f[0] not in J["meta"]["fuentes"] or not (f[1] or (f[0] == "etiquetas" and len(f[4]) == len(f[3])))]
     check(not extra and not sin_ref, f"{len(J['species'])} especies con nombres, todos desde su fuente" + (f"; mal: {extra[:5]} {sin_ref[:5]}" if extra or sin_ref else ""))
+    rev = {(r["id_obra"], r["taxon"], n) for r in filas("nombres_comunes_revisados.csv") for n in r["nombres"].split("; ")}
+    en_obras = {(r["id_obra"], r["taxon"], n) for r in obras for n in r["nombres"].split("; ")}
+    cambia = [x for x in en_obras if x[0] in {r[0] for r in rev} and x not in rev]
+    check(not cambia, f"{len(rev)} nombres transcritos de su página, sin cambios al publicarlos" + (f"; distintos: {cambia[:5]}" if cambia else ""))
+    lenguas = {r["lengua"] for r in filas("lenguas_indigenas.csv")}
+    ajenas = set(J["meta"]["lenguas"].values()) - lenguas
+    check(not ajenas, f"{len(set(J['meta']['lenguas'].values()))} lenguas indígenas, todas en lenguas_indigenas.csv" + (f"; sin declarar: {ajenas}" if ajenas else ""))
+    raros = [n for l in J["species"].values() for f in l for n in f[3] if n.count("(") != n.count(")") or re.search(r"[\d:=\[\]?\"]", re.sub(r"\([^)]*\)", "", n)) or not n.strip()]
+    check(not raros, "ningún nombre con cifras, dos puntos o paréntesis sueltos" + (f": {raros[:8]}" if raros else ""))
     idx = {clave_nombre(n): set(v[::2]) for n, v in B["nombres"]}
     faltan = [n for s, l in J["species"].items() for f in l for n in f[3] if len(clave_nombre(n)) > 1 and int(s) not in idx.get(clave_nombre(n), ())]
     check(not faltan, f"{len(idx)} nombres distintos en el índice del buscador" + (f"; faltan: {faltan[:5]}" if faltan else ""))

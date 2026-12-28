@@ -1333,6 +1333,9 @@ NOMBRES_COMUNES = {
 
 PITTIER_CORREGIDOS = {r["leido"].lower(): r["correcto"] for r in csv.DictReader(open(CUR / "pittier_nombres_corregidos.csv", encoding="utf-8"))}
 PITTIER_USADOS = set()
+# Comentarios entre paréntesis mal leídos (la región o la fuente que cita Pittier)
+PITTIER_OCR = (("II. & B.", "H. & B."), ("flde Alvarado", "fide Alvarado"), ("Mueuchíes", "Mucuchíes"), ("Ll. Alvarado", "L. Alvarado"),
+               (" (id)", ""), (" (id.)", ""), ("Bio Chico", "Río Chico"), ("Cuinaná", "Cumaná"), ("Garabobo", "Carabobo"), ("espnela", "espuela"))
 
 
 def _separa_pittier(t):
@@ -1341,6 +1344,8 @@ def _separa_pittier(t):
     out = []
     for x in re.split(r"[;,](?![^(]*\))|\s:\s", t):
         x = x.strip(" .,")
+        for mal, bien in PITTIER_OCR:
+            x = x.replace(mal, bien)
         base = re.sub(r"\s*\([^)]*\)?", "", x).strip()
         k = base.lower()
         if k in PITTIER_CORREGIDOS:
@@ -1358,12 +1363,13 @@ def _filas_con_powo(cfg):
             continue
         if r.get("metodo") == "grafia" and r.get("decision") != "aceptar":
             continue
-        vern, vistos = [], set()
+        vistos = {}                      # una vez cada nombre, con su región o su lengua si alguna mención la da
         for campo in ("nombre_comun", "sinonimos", "remisiones"):
             for x in _separa_pittier(r.get(campo) or ""):
-                if x.lower() not in vistos:
-                    vistos.add(x.lower())
-                    vern.append(x)
+                k = clave_nombre(x)
+                if k and (k not in vistos or "(" in x and "(" not in vistos[k]):
+                    vistos[k] = x
+        vern = list(vistos.values())
         taxon = (r.get("nombre_cruzado") or r["binomio"]).strip()
         taxon = taxon[:1].upper() + taxon[1:]
         yield int(r["pagina"]), taxon, vern, {r["powo_id"]}
@@ -1403,6 +1409,22 @@ def clave_nombre(n: str) -> str:
     """Nombre común sin tildes, guiones, apóstrofos ni paréntesis: dos grafías con la misma clave son el mismo nombre."""
     n = "".join(c for c in unicodedata.normalize("NFD", re.sub(r"\([^)]*\)", " ", n)) if not unicodedata.combining(c))
     return " ".join(re.findall(r"[^\W_]+", n.lower()))
+
+
+def lenguas_de(textos) -> dict:
+    """{texto entre paréntesis: lengua indígena} para los que nombran una (lenguas_indigenas.csv). «voz de origen caribe»
+    habla del origen de una palabra que ya es del español de Venezuela: no cuenta."""
+    grafias = sorted(((clave_nombre(g), r["lengua"]) for r in _leer_csv(CUR / "lenguas_indigenas.csv") for g in r["grafias"].split("; ")),
+                     key=lambda x: -len(x[0]))
+    out = {}
+    for t in textos:
+        k = f" {clave_nombre(t)} "
+        if not re.search(r" (origen|voz|comunmente) ", k):
+            for g, lengua in grafias:
+                if f" {g} " in k:
+                    out[t] = lengua
+                    break
+    return out
 
 
 def build_nombres_buscador(especies, flora):
@@ -1475,7 +1497,11 @@ def build_nombres_comunes(flora):
         meta[oid] = {"cita": cita, "obra": obra, "alcance": alcance}
         log(f"   {oid}: {len(filas)} taxones con nombres comunes; {n_sin} sin especie")
     build_nombres_buscador(out, flora)
-    dump_json({"meta": {"fuentes": meta, "campos": ["obra", "pagina", "taxon_impreso", "nombres", "ejemplares (solo etiquetas)"]},
+    entre = {m for filas in out.values() for f in filas for n in f[3] for m in re.findall(r"\(([^()]+)\)", n)}
+    lenguas = lenguas_de(sorted(entre))
+    con = {s for s, filas in out.items() for f in filas for n in f[3] for m in re.findall(r"\(([^()]+)\)", n) if m in lenguas}
+    log(f"   nombres en {len(set(lenguas.values()))} lenguas indígenas: {len(con):,} especies")
+    dump_json({"meta": {"fuentes": meta, "lenguas": lenguas, "campos": ["obra", "pagina", "taxon_impreso", "nombres", "ejemplares (solo etiquetas)"]},
                "species": dict(out)}, OUT / "nombres_comunes.json")
     log(f"   especies con nombres comunes: {len(out):,}")
 

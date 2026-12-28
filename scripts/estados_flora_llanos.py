@@ -162,7 +162,7 @@ def entradas():
                     solo_nombres = not re.sub(r"[\s,;.—–-]|\[Lám\.[^\]]*\]", "", no_cursiva)
                     cab = act[3]
                     if (("—" in txt and not act[2]) or re.match(r"\s*\[Lám", txt)
-                            or ("—" in cab and (cab.endswith((",", "—", "-")) or solo_nombres))
+                            or ("—" in cab and (cab.endswith((",", "—", "-")) or re.search(r"\b(de|del)$", cab) or solo_nombres))
                             or not any(abs(d - k) <= 2 for k in (0, 7, 10, 21))):
                         if re.search(r"[a-záéíóúñ]-$", cab) and re.match(r"\s*[a-záéíóúñ]", txt):
                             act[3] = cab[:-1] + txt.strip()

@@ -8,9 +8,9 @@ arboreas_maracaibo_soto_2014,Picta Hort,,"No es un nombre común: autor, descrip
 arbustivas_cuao_sipapo_avendano_2006,Guayana (Guahibo),,"No es un nombre común: autor, descripción o encabezado"
 arbustivas_cuao_sipapo_avendano_2006,Guayana (Guahibo) (AM),,"No es un nombre común: autor, descripción o encabezado"
 arbustivas_cuao_sipapo_avendano_2006,Opuestas,,"No es un nombre común: autor, descripción o encabezado"
-bloque_junin_llanos_gordon_2012,Caña agria o brava,,"No es un nombre común: autor, descripción o encabezado"
+bloque_junin_llanos_gordon_2012,Caña agria o brava,Caña agria; Caña brava,Dos nombres en uno
 bloque_junin_llanos_gordon_2012,Chlorophora tinctoria (L.) Gaud,,"No es un nombre común: autor, descripción o encabezado"
-bloque_junin_llanos_gordon_2012,Ciruelo verde o de fraile,,"No es un nombre común: autor, descripción o encabezado"
+bloque_junin_llanos_gordon_2012,Ciruelo verde o de fraile,Ciruelo verde; Ciruelo de fraile,Dos nombres en uno
 bloque_junin_llanos_gordon_2012,De cobija,,"No es un nombre común: autor, descripción o encabezado"
 bloque_junin_llanos_gordon_2012,Grew,,"No es un nombre común: autor, descripción o encabezado"
 bloque_junin_llanos_gordon_2012,Guayacán Hobo,Guayacán hobo,Texto pegado al nombre
@@ -121,351 +121,6 @@ dendrologico_cuao_sipapo_morales_2005,Riberas no inundables,,"No es un nombre co
 dendrologico_cuao_sipapo_morales_2005,Rugby,,"No es un nombre común: autor, descripción o encabezado"
 dendrologico_cuao_sipapo_morales_2005,Yadayada (Ye'kwana) Bosques bajos de montaña,Yadayada (Ye'kwana),Texto pegado al nombre
 dendrologico_cuao_sipapo_morales_2005,Zonas intervenidas,,"No es un nombre común: autor, descripción o encabezado"
-flora_guayana,'Brite,,Lectura óptica no fiable o nombre científico
-flora_guayana,'IYnQiito,,Lectura óptica no fiable o nombre científico
-flora_guayana,'Ibmiche,,Lectura óptica no fiable o nombre científico
-flora_guayana,'Ibrtolito,,Lectura óptica no fiable o nombre científico
-flora_guayana,'Iburnefortia hirsutissima f,,Lectura óptica no fiable o nombre científico
-flora_guayana,'Ihacurito,,Lectura óptica no fiable o nombre científico
-flora_guayana,'Ihrita cania grulla,,Lectura óptica no fiable o nombre científico
-flora_guayana,'NI-basabosa,,Lectura óptica no fiable o nombre científico
-flora_guayana,'fragwent by,,Lectura óptica no fiable o nombre científico
-flora_guayana,'frans,,Lectura óptica no fiable o nombre científico
-flora_guayana,'ftmadi (Yekwana),,Lectura óptica no fiable o nombre científico
-flora_guayana,'lhopterys discolor G,,Lectura óptica no fiable o nombre científico
-flora_guayana,'liliandsia simplex veil,,Lectura óptica no fiable o nombre científico
-flora_guayana,(Liebm) Ann,,Lectura óptica no fiable o nombre científico
-flora_guayana,A spruái (Baker) Kuntze,,Lectura óptica no fiable o nombre científico
-flora_guayana,Abh,,Lectura óptica no fiable o nombre científico
-flora_guayana,Acad,,Lectura óptica no fiable o nombre científico
-flora_guayana,Acanthino,,Lectura óptica no fiable o nombre científico
-flora_guayana,Actes Soc,,Lectura óptica no fiable o nombre científico
-flora_guayana,Agtroloji,,Lectura óptica no fiable o nombre científico
-flora_guayana,Aiilito,,Lectura óptica no fiable o nombre científico
-flora_guayana,Ajumma (Ye),,Lectura óptica no fiable o nombre científico
-flora_guayana,Ala,,Lectura óptica no fiable o nombre científico
-flora_guayana,Albizi,,Lectura óptica no fiable o nombre científico
-flora_guayana,Alchor,,Lectura óptica no fiable o nombre científico
-flora_guayana,Alcornoque montaiero,Alcornoque montañero,Errata de lectura óptica
-flora_guayana,Amyris enneandra m,,Lectura óptica no fiable o nombre científico
-flora_guayana,Ancha,,Lectura óptica no fiable o nombre científico
-flora_guayana,Anelasma minute,,Lectura óptica no fiable o nombre científico
-flora_guayana,Arab,,Lectura óptica no fiable o nombre científico
-flora_guayana,Arepillo hoja,,Lectura óptica no fiable o nombre científico
-flora_guayana,Arespin,,Lectura óptica no fiable o nombre científico
-flora_guayana,Aribái-panáru-kusf (Pernón),Aribái-panáru-kusí (Pemón),Errata de lectura óptica
-flora_guayana,Aribái-panáru-kusf-yek (Arekuna),Aribái-panáru-kusí-yek (Arekuna),Errata de lectura óptica
-flora_guayana,Aristfn,,Lectura óptica no fiable o nombre científico
-flora_guayana,Arq,,Lectura óptica no fiable o nombre científico
-flora_guayana,Arthro,,Lectura óptica no fiable o nombre científico
-flora_guayana,Arthrosamane,,Lectura óptica no fiable o nombre científico
-flora_guayana,Arthrostemma villosu,,Lectura óptica no fiable o nombre científico
-flora_guayana,Asapmyek,,Lectura óptica no fiable o nombre científico
-flora_guayana,"Azareyek (all Arekuna, ce,blta, Bombaxjenmanii Oliv)",,Lectura óptica no fiable o nombre científico
-flora_guayana,Azucarito caamarillo,,Lectura óptica no fiable o nombre científico
-flora_guayana,Badunuwa (Bale),,Lectura óptica no fiable o nombre científico
-flora_guayana,Bainepá,,Lectura óptica no fiable o nombre científico
-flora_guayana,Banisteria leona cave,,Lectura óptica no fiable o nombre científico
-flora_guayana,Bar basco,,Lectura óptica no fiable o nombre científico
-flora_guayana,Baraban,,Lectura óptica no fiable o nombre científico
-flora_guayana,Barbasco blanco caicareno,Barbasco blanco caicareño,Errata de lectura óptica
-flora_guayana,Barbasco lagartilla,,Lectura óptica no fiable o nombre científico
-flora_guayana,Barubarú,,Lectura óptica no fiable o nombre científico
-flora_guayana,Behebehedu (Narao),,Lectura óptica no fiable o nombre científico
-flora_guayana,BejuN de raya,,Lectura óptica no fiable o nombre científico
-flora_guayana,Bejuco Thermophila rugulosa Miers,,Lectura óptica no fiable o nombre científico
-flora_guayana,Bejuco des amni,,Lectura óptica no fiable o nombre científico
-flora_guayana,Benit,,Lectura óptica no fiable o nombre científico
-flora_guayana,Besleria sangui-Pers,,Lectura óptica no fiable o nombre científico
-flora_guayana,Bill,,Lectura óptica no fiable o nombre científico
-flora_guayana,Bisco,,Lectura óptica no fiable o nombre científico
-flora_guayana,Biscochuelo Sijanama negro,,Lectura óptica no fiable o nombre científico
-flora_guayana,Bolivia,,Lectura óptica no fiable o nombre científico
-flora_guayana,Bolívar (Río Nicratea comosa Sw),,Lectura óptica no fiable o nombre científico
-flora_guayana,Bomb,,Lectura óptica no fiable o nombre científico
-flora_guayana,Bomba,,Lectura óptica no fiable o nombre científico
-flora_guayana,Bombacopsis jenmam,,Lectura óptica no fiable o nombre científico
-flora_guayana,Bombax pen,,Lectura óptica no fiable o nombre científico
-flora_guayana,BorrRjas,,Lectura óptica no fiable o nombre científico
-flora_guayana,Borragita,,Lectura óptica no fiable o nombre científico
-flora_guayana,Bort'RiOn,,Lectura óptica no fiable o nombre científico
-flora_guayana,Boyuyo palo de Viejo,,Lectura óptica no fiable o nombre científico
-flora_guayana,Brachion brasiliensis m,,Lectura óptica no fiable o nombre científico
-flora_guayana,Brazil,,Lectura óptica no fiable o nombre científico
-flora_guayana,Brino,,Lectura óptica no fiable o nombre científico
-flora_guayana,Bschweilera charlukxu (O),,Lectura óptica no fiable o nombre científico
-flora_guayana,Bur,,Lectura óptica no fiable o nombre científico
-flora_guayana,Bursera arccou,,Lectura óptica no fiable o nombre científico
-flora_guayana,Bursera syn,,Lectura óptica no fiable o nombre científico
-flora_guayana,C (Benth.) Decne,,Lectura óptica no fiable o nombre científico
-flora_guayana,Ca-Chete de Viejo,,Lectura óptica no fiable o nombre científico
-flora_guayana,Cabarf,,Lectura óptica no fiable o nombre científico
-flora_guayana,Cabeza n,,Lectura óptica no fiable o nombre científico
-flora_guayana,Cacafto,,Lectura óptica no fiable o nombre científico
-flora_guayana,Cachicama,,Lectura óptica no fiable o nombre científico
-flora_guayana,Cachimbo Coco de mono,,Lectura óptica no fiable o nombre científico
-flora_guayana,Caicarefio,Caicareño,Errata de lectura óptica
-flora_guayana,Caicarefio montanero,Caicareño montañero,Errata de lectura óptica
-flora_guayana,Caicarefio montañero,Caicareño montañero,Errata de lectura óptica
-flora_guayana,Caji,,Lectura óptica no fiable o nombre científico
-flora_guayana,Cal,,Lectura óptica no fiable o nombre científico
-flora_guayana,Calabazfn,,Lectura óptica no fiable o nombre científico
-flora_guayana,Calda,,Lectura óptica no fiable o nombre científico
-flora_guayana,Calpidisca amethystina (Salzm),,Lectura óptica no fiable o nombre científico
-flora_guayana,Cambess,,Lectura óptica no fiable o nombre científico
-flora_guayana,Can Renegro,,Lectura óptica no fiable o nombre científico
-flora_guayana,Canafistolillo,Cañafistolillo,Errata de lectura óptica
-flora_guayana,Capit Caniba,,Lectura óptica no fiable o nombre científico
-flora_guayana,Capuyyen-cu-me-peu,Capuy-yen-cu-me-peu,Errata de lectura óptica
-flora_guayana,Cara-Ota rebalsera,,Lectura óptica no fiable o nombre científico
-flora_guayana,Carada,,Lectura óptica no fiable o nombre científico
-flora_guayana,Carafia (Baniva),Caraña (Baniva),Errata de lectura óptica
-flora_guayana,Carafio blanco,,Lectura óptica no fiable o nombre científico
-flora_guayana,Caraho blanco,Caraño blanco,Errata de lectura óptica
-flora_guayana,Caraho negro,Caraño negro,Errata de lectura óptica
-flora_guayana,Cararha,,Lectura óptica no fiable o nombre científico
-flora_guayana,Carcana-Pire,,Lectura óptica no fiable o nombre científico
-flora_guayana,CaroI,,Lectura óptica no fiable o nombre científico
-flora_guayana,Carutillo Cola de pava,,Lectura óptica no fiable o nombre científico
-flora_guayana,Cata,,Lectura óptica no fiable o nombre científico
-flora_guayana,Cata rajaca,,Lectura óptica no fiable o nombre científico
-flora_guayana,CatamaJaca pte de teta,,Lectura óptica no fiable o nombre científico
-flora_guayana,Catamajaca Catamajaca hoja fina,,Lectura óptica no fiable o nombre científico
-flora_guayana,Catamajaea,,Lectura óptica no fiable o nombre científico
-flora_guayana,Caño montafiero,Caño montañero,Errata de lectura óptica
-flora_guayana,Centrolobiu,,Lectura óptica no fiable o nombre científico
-flora_guayana,Cha,,Lectura óptica no fiable o nombre científico
-flora_guayana,Chamanare S,,Lectura óptica no fiable o nombre científico
-flora_guayana,Chaparllo,,Lectura óptica no fiable o nombre científico
-flora_guayana,Chi,,Lectura óptica no fiable o nombre científico
-flora_guayana,ChicantÉ Damenu (Yekwana),Damenu (Yekwana),Errata de lectura óptica
-flora_guayana,Chipayek Icica enneandra Aubi,,Lectura óptica no fiable o nombre científico
-flora_guayana,Cho,,Lectura óptica no fiable o nombre científico
-flora_guayana,Chondro Fig,,Lectura óptica no fiable o nombre científico
-flora_guayana,Cimbra pote,,Lectura óptica no fiable o nombre científico
-flora_guayana,Clavellin,,Lectura óptica no fiable o nombre científico
-flora_guayana,Coccu,,Lectura óptica no fiable o nombre científico
-flora_guayana,Cocotæro,,Lectura óptica no fiable o nombre científico
-flora_guayana,Cocotæro (plant),,Lectura óptica no fiable o nombre científico
-flora_guayana,Coleogtachys,,Lectura óptica no fiable o nombre científico
-flora_guayana,Colonia,,Lectura óptica no fiable o nombre científico
-flora_guayana,Congrillc blanco,,Lectura óptica no fiable o nombre científico
-flora_guayana,Congrio rebalsc,,Lectura óptica no fiable o nombre científico
-flora_guayana,Conon,,Lectura óptica no fiable o nombre científico
-flora_guayana,Conthcó,,Lectura óptica no fiable o nombre científico
-flora_guayana,Copa de tabaca,,Lectura óptica no fiable o nombre científico
-flora_guayana,Cor,,Lectura óptica no fiable o nombre científico
-flora_guayana,Cottendor,,Lectura óptica no fiable o nombre científico
-flora_guayana,Cuajo montafiero,Cuajo montañero,Errata de lectura óptica
-flora_guayana,Cujf,,Lectura óptica no fiable o nombre científico
-flora_guayana,Cumala blanca,,Lectura óptica no fiable o nombre científico
-flora_guayana,Cureo barero,Cureo banero,Errata de lectura óptica
-flora_guayana,Cururú luiro,,Lectura óptica no fiable o nombre científico
-flora_guayana,Dal,,Lectura óptica no fiable o nombre científico
-flora_guayana,Derelio,,Lectura óptica no fiable o nombre científico
-flora_guayana,Derris hedyos,,Lectura óptica no fiable o nombre científico
-flora_guayana,Doli,,Lectura óptica no fiable o nombre científico
-flora_guayana,Ducuajo Ind,,Lectura óptica no fiable o nombre científico
-flora_guayana,E,,Lectura óptica no fiable o nombre científico
-flora_guayana,EJatropha urens L,,Lectura óptica no fiable o nombre científico
-flora_guayana,Elaph,,Lectura óptica no fiable o nombre científico
-flora_guayana,Elephan- longest ones ca,,Lectura óptica no fiable o nombre científico
-flora_guayana,Entrolobium orinocense (Benth.) Pittier,,Lectura óptica no fiable o nombre científico
-flora_guayana,Eri,,Lectura óptica no fiable o nombre científico
-flora_guayana,Ero,,Lectura óptica no fiable o nombre científico
-flora_guayana,Eseobo negro,,Lectura óptica no fiable o nombre científico
-flora_guayana,Expos,,Lectura óptica no fiable o nombre científico
-flora_guayana,Falso coco d 'ent mono,,Lectura óptica no fiable o nombre científico
-flora_guayana,Ferrugineum parvi,,Lectura óptica no fiable o nombre científico
-flora_guayana,Fluon,,Lectura óptica no fiable o nombre científico
-flora_guayana,Frebol sabanero,,Lectura óptica no fiable o nombre científico
-flora_guayana,Frunccn caryophyllea DC,,Lectura óptica no fiable o nombre científico
-flora_guayana,"Fttracoryne an- ( gustifolia tmrcz., Cat)",,Lectura óptica no fiable o nombre científico
-flora_guayana,Gaspadillo marron,Gaspadillo marrón,Errata de lectura óptica
-flora_guayana,Goeppertia multi,,Lectura óptica no fiable o nombre científico
-flora_guayana,Gonoloáus viridiflorus (G),,Lectura óptica no fiable o nombre científico
-flora_guayana,Graf,,Lectura óptica no fiable o nombre científico
-flora_guayana,Gtuuvaba Pesjua,,Lectura óptica no fiable o nombre científico
-flora_guayana,Guaicaia ca,,Lectura óptica no fiable o nombre científico
-flora_guayana,Guajcaiaca,,Lectura óptica no fiable o nombre científico
-flora_guayana,"Guam( morrocoyero, Guamo rastrojero)",,Lectura óptica no fiable o nombre científico
-flora_guayana,Guamo mofitanero,,Lectura óptica no fiable o nombre científico
-flora_guayana,Guamo montafiero,Guamo montañero,Errata de lectura óptica
-flora_guayana,Guanak,,Lectura óptica no fiable o nombre científico
-flora_guayana,Guarna,,Lectura óptica no fiable o nombre científico
-flora_guayana,Guauuo,,Lectura óptica no fiable o nombre científico
-flora_guayana,Guayabo re Hicaquillo,,Lectura óptica no fiable o nombre científico
-flora_guayana,Gueguewudu (Yekwana),,Lectura óptica no fiable o nombre científico
-flora_guayana,Géol,,Lectura óptica no fiable o nombre científico
-flora_guayana,Hedysarum vaginale L,,Lectura óptica no fiable o nombre científico
-flora_guayana,Helia uligt,,Lectura óptica no fiable o nombre científico
-flora_guayana,Hippo- Río Amacuro,,Lectura óptica no fiable o nombre científico
-flora_guayana,Hoja d danta,,Lectura óptica no fiable o nombre científico
-flora_guayana,Hu (Wallace) Burret,,Lectura óptica no fiable o nombre científico
-flora_guayana,Hueso de pes,,Lectura óptica no fiable o nombre científico
-flora_guayana,Hvdr,,Lectura óptica no fiable o nombre científico
-flora_guayana,Hyperbaena cuatrecasasii Moldenke,,Lectura óptica no fiable o nombre científico
-flora_guayana,Hyptis fistulose,,Lectura óptica no fiable o nombre científico
-flora_guayana,I-Jia de gavilán,,Lectura óptica no fiable o nombre científico
-flora_guayana,I-list,,Lectura óptica no fiable o nombre científico
-flora_guayana,Iaxa (DC.) Cogn,,Lectura óptica no fiable o nombre científico
-flora_guayana,Ibpapa Mén (Panare),,Lectura óptica no fiable o nombre científico
-flora_guayana,Icacorea cookii,,Lectura óptica no fiable o nombre científico
-flora_guayana,Iki,,Lectura óptica no fiable o nombre científico
-flora_guayana,Ingapubi,,Lectura óptica no fiable o nombre científico
-flora_guayana,Jawn,,Lectura óptica no fiable o nombre científico
-flora_guayana,Jnyo,,Lectura óptica no fiable o nombre científico
-flora_guayana,Ka- (Yekwana),,Lectura óptica no fiable o nombre científico
-flora_guayana,Kanwne (Panare),,Lectura óptica no fiable o nombre científico
-flora_guayana,Kawudadek (Arekuna),,Lectura óptica no fiable o nombre científico
-flora_guayana,Kayapa,,Lectura óptica no fiable o nombre científico
-flora_guayana,Lauael paraguito,,Lectura óptica no fiable o nombre científico
-flora_guayana,Laurelilio,,Lectura óptica no fiable o nombre científico
-flora_guayana,Laurus leu,,Lectura óptica no fiable o nombre científico
-flora_guayana,Leandra Soc,,Lectura óptica no fiable o nombre científico
-flora_guayana,Leu,,Lectura óptica no fiable o nombre científico
-flora_guayana,Lhchan (Panare),,Lectura óptica no fiable o nombre científico
-flora_guayana,Lingua Cambess,,Lectura óptica no fiable o nombre científico
-flora_guayana,Lonchocarpus lela,,Lectura óptica no fiable o nombre científico
-flora_guayana,Long,,Lectura óptica no fiable o nombre científico
-flora_guayana,Lorum (Benth.) L,,Lectura óptica no fiable o nombre científico
-flora_guayana,M yris,,Lectura óptica no fiable o nombre científico
-flora_guayana,Macr carpa (Schltdl),,Lectura óptica no fiable o nombre científico
-flora_guayana,Macro-Guian,,Lectura óptica no fiable o nombre científico
-flora_guayana,Majagua Palo aro de atarraya,,Lectura óptica no fiable o nombre científico
-flora_guayana,Majorno,,Lectura óptica no fiable o nombre científico
-flora_guayana,Malva xnunsa,,Lectura óptica no fiable o nombre científico
-flora_guayana,Mamn ta arouma Aubl,,Lectura óptica no fiable o nombre científico
-flora_guayana,Man,,Lectura óptica no fiable o nombre científico
-flora_guayana,Manglo de rfo,,Lectura óptica no fiable o nombre científico
-flora_guayana,Manteco- Byrsonima propinqua Benth,,Lectura óptica no fiable o nombre científico
-flora_guayana,Marano negro,Caraño negro,Errata de lectura óptica
-flora_guayana,Maroa,,Lectura óptica no fiable o nombre científico
-flora_guayana,Mayna grandiflora,,Lectura óptica no fiable o nombre científico
-flora_guayana,Mei,,Lectura óptica no fiable o nombre científico
-flora_guayana,Mela-stoma prasina Sw,,Lectura óptica no fiable o nombre científico
-flora_guayana,Melammi podium australe Loefl,,Lectura óptica no fiable o nombre científico
-flora_guayana,Mem,,Lectura óptica no fiable o nombre científico
-flora_guayana,Microphysa rotundifolia friana,,Lectura óptica no fiable o nombre científico
-flora_guayana,Mieran,,Lectura óptica no fiable o nombre científico
-flora_guayana,Milito,,Lectura óptica no fiable o nombre científico
-flora_guayana,Mimosa spuria,,Lectura óptica no fiable o nombre científico
-flora_guayana,Mimosa umbel,,Lectura óptica no fiable o nombre científico
-flora_guayana,Mm long,,Lectura óptica no fiable o nombre científico
-flora_guayana,Moko'É (Hoff),,Lectura óptica no fiable o nombre científico
-flora_guayana,Mokornoko,,Lectura óptica no fiable o nombre científico
-flora_guayana,Mqjagua sabaneN,,Lectura óptica no fiable o nombre científico
-flora_guayana,Mucumi,,Lectura óptica no fiable o nombre científico
-flora_guayana,Muneu-yek (Arekuna),,Lectura óptica no fiable o nombre científico
-flora_guayana,Mutare-yek,,Lectura óptica no fiable o nombre científico
-flora_guayana,Myristica macro,,Lectura óptica no fiable o nombre científico
-flora_guayana,N (Aubi.) DC,,Lectura óptica no fiable o nombre científico
-flora_guayana,N Ule ex G,,Lectura óptica no fiable o nombre científico
-flora_guayana,N patinenge Pittier,,Lectura óptica no fiable o nombre científico
-flora_guayana,Natuurk,,Lectura óptica no fiable o nombre científico
-flora_guayana,Near Puerto Ayacucho,,Lectura óptica no fiable o nombre científico
-flora_guayana,Nidulariu,,Lectura óptica no fiable o nombre científico
-flora_guayana,Nifia,Niña,Errata de lectura óptica
-flora_guayana,Nilands,,Lectura óptica no fiable o nombre científico
-flora_guayana,Nssilago nutans L,,Lectura óptica no fiable o nombre científico
-flora_guayana,O' mochahcho gu Inc (Panare),,Lectura óptica no fiable o nombre científico
-flora_guayana,Oli,,Lectura óptica no fiable o nombre científico
-flora_guayana,Ombre,,Lectura óptica no fiable o nombre científico
-flora_guayana,Orthographic error,,Lectura óptica no fiable o nombre científico
-flora_guayana,Osbeckic Chaetolepis DC,,Lectura óptica no fiable o nombre científico
-flora_guayana,PNvig,,Lectura óptica no fiable o nombre científico
-flora_guayana,Pachygone gracilißora Guiana,,Lectura óptica no fiable o nombre científico
-flora_guayana,Pae,,Lectura óptica no fiable o nombre científico
-flora_guayana,Pal de brasil,,Lectura óptica no fiable o nombre científico
-flora_guayana,Palaia macro,,Lectura óptica no fiable o nombre científico
-flora_guayana,Palala mexi,,Lectura óptica no fiable o nombre científico
-flora_guayana,Palo de Brasil Potojimujii (Yanomami),,Lectura óptica no fiable o nombre científico
-flora_guayana,Palo de Ioro,,Lectura óptica no fiable o nombre científico
-flora_guayana,Palo de col mena,,Lectura óptica no fiable o nombre científico
-flora_guayana,Palo de cujf,,Lectura óptica no fiable o nombre científico
-flora_guayana,Peonfo,,Lectura óptica no fiable o nombre científico
-flora_guayana,Pflanuenr,,Lectura óptica no fiable o nombre científico
-flora_guayana,Piha montanera,,Lectura óptica no fiable o nombre científico
-flora_guayana,Piha silvestre,,Lectura óptica no fiable o nombre científico
-flora_guayana,Pionfa,,Lectura óptica no fiable o nombre científico
-flora_guayana,Pionfo,,Lectura óptica no fiable o nombre científico
-flora_guayana,Pit,,Lectura óptica no fiable o nombre científico
-flora_guayana,Pithecel,,Lectura óptica no fiable o nombre científico
-flora_guayana,Pithecellobiu'li udeno,,Lectura óptica no fiable o nombre científico
-flora_guayana,Pithed,,Lectura óptica no fiable o nombre científico
-flora_guayana,Plananillita,,Lectura óptica no fiable o nombre científico
-flora_guayana,Platysema tn,,Lectura óptica no fiable o nombre científico
-flora_guayana,Pn moh (Pnnnre),,Lectura óptica no fiable o nombre científico
-flora_guayana,Pnacrostachya DC,,Lectura óptica no fiable o nombre científico
-flora_guayana,Pocay yek (Arekuna),Pocay-yek (Arekuna),Errata de lectura óptica
-flora_guayana,Poly- bia,,Lectura óptica no fiable o nombre científico
-flora_guayana,Pomarroga,,Lectura óptica no fiable o nombre científico
-flora_guayana,Ponsigué montahero,Ponsigué montañero,Errata de lectura óptica
-flora_guayana,Poroi (Yano),,Lectura óptica no fiable o nombre científico
-flora_guayana,Querotfn,,Lectura óptica no fiable o nombre científico
-flora_guayana,R ventilla,,Lectura óptica no fiable o nombre científico
-flora_guayana,Rab rein pelado,,Lectura óptica no fiable o nombre científico
-flora_guayana,Rapanea M,,Lectura óptica no fiable o nombre científico
-flora_guayana,Rec steineria gollmeriana (Hanst.) Kunt Revis,,Lectura óptica no fiable o nombre científico
-flora_guayana,Rechsteineria (Aubl.) Leeuwenb,,Lectura óptica no fiable o nombre científico
-flora_guayana,Recueil Trav,,Lectura óptica no fiable o nombre científico
-flora_guayana,Reu,,Lectura óptica no fiable o nombre científico
-flora_guayana,Revontillo,,Lectura óptica no fiable o nombre científico
-flora_guayana,Rhodo- A,,Lectura óptica no fiable o nombre científico
-flora_guayana,Rhodognaphalopsis faro,,Lectura óptica no fiable o nombre científico
-flora_guayana,Rin Manicaria plukenetii GHgeb,,Lectura óptica no fiable o nombre científico
-flora_guayana,Rlbo'o (Yanomami),,Lectura óptica no fiable o nombre científico
-flora_guayana,Rmamo gúire (in Guárico),,Lectura óptica no fiable o nombre científico
-flora_guayana,Rmcu-ná-yek (Arekuna),,Lectura óptica no fiable o nombre científico
-flora_guayana,Rmneene (Yekwana),,Lectura óptica no fiable o nombre científico
-flora_guayana,Rosa e,,Lectura óptica no fiable o nombre científico
-flora_guayana,Rrabari,,Lectura óptica no fiable o nombre científico
-flora_guayana,Ryuku (Yekwuna),,Lectura óptica no fiable o nombre científico
-flora_guayana,S,,Lectura óptica no fiable o nombre científico
-flora_guayana,Sacau,,Lectura óptica no fiable o nombre científico
-flora_guayana,Sae rusa,,Lectura óptica no fiable o nombre científico
-flora_guayana,Sala,,Lectura óptica no fiable o nombre científico
-flora_guayana,Sangredr,,Lectura óptica no fiable o nombre científico
-flora_guayana,Sasafrás de Ioma,,Lectura óptica no fiable o nombre científico
-flora_guayana,Senecio Pseudogynoxys Greenm,,Lectura óptica no fiable o nombre científico
-flora_guayana,Seruneum Rumph ex Kuntze,,Lectura óptica no fiable o nombre científico
-flora_guayana,Sicyomorpha peru-Viana Miers,,Lectura óptica no fiable o nombre científico
-flora_guayana,Sidima (Yekwana),,Lectura óptica no fiable o nombre científico
-flora_guayana,Sparsely glandular,,Lectura óptica no fiable o nombre científico
-flora_guayana,Syngo,,Lectura óptica no fiable o nombre científico
-flora_guayana,Syngonanthus acopan,,Lectura óptica no fiable o nombre científico
-flora_guayana,Systemo,,Lectura óptica no fiable o nombre científico
-flora_guayana,Ta majaca banera,,Lectura óptica no fiable o nombre científico
-flora_guayana,Tacama-Jaca,,Lectura óptica no fiable o nombre científico
-flora_guayana,Tacamajao,,Lectura óptica no fiable o nombre científico
-flora_guayana,Tanu'ne men s (Panare),,Lectura óptica no fiable o nombre científico
-flora_guayana,Temare montafiero,Temare montañero,Errata de lectura óptica
-flora_guayana,Tenuißorus Benth,,Lectura óptica no fiable o nombre científico
-flora_guayana,Ter,,Lectura óptica no fiable o nombre científico
-flora_guayana,Thelechitonia brachy-S,,Lectura óptica no fiable o nombre científico
-flora_guayana,Tmmpillo,,Lectura óptica no fiable o nombre científico
-flora_guayana,Trang,,Lectura óptica no fiable o nombre científico
-flora_guayana,Trivalt'is (Aubl.) Cogn,,Lectura óptica no fiable o nombre científico
-flora_guayana,Trompo de lamorado,,Lectura óptica no fiable o nombre científico
-flora_guayana,Turá- yek (Arekuna),Turá-yek (Arekuna),Errata de lectura óptica
-flora_guayana,Uairatombepe,Uaira tombepe,Errata de lectura óptica
-flora_guayana,Uda de gavilán,,Lectura óptica no fiable o nombre científico
-flora_guayana,Uia de gato,,Lectura óptica no fiable o nombre científico
-flora_guayana,Ulha de murciélago,,Lectura óptica no fiable o nombre científico
-flora_guayana,Upa,,Lectura óptica no fiable o nombre científico
-flora_guayana,Vir,,Lectura óptica no fiable o nombre científico
-flora_guayana,Vohiria,,Lectura óptica no fiable o nombre científico
-flora_guayana,Voy,,Lectura óptica no fiable o nombre científico
-flora_guayana,Wdloughbya lindleya,,Lectura óptica no fiable o nombre científico
-flora_guayana,Weigeltia A,,Lectura óptica no fiable o nombre científico
-flora_guayana,Willoughbya parvi,,Lectura óptica no fiable o nombre científico
-flora_guayana,Yaraiyara,Yara yara,Errata de lectura óptica
-flora_guayana,Yawade ansajúdú (Yekwana),,Lectura óptica no fiable o nombre científico
-flora_guayana,Ygúire,,Lectura óptica no fiable o nombre científico
-flora_guayana,Zarzaparilla (Meta),,Lectura óptica no fiable o nombre científico
-flora_guayana,Æphf (Piaroa),,Lectura óptica no fiable o nombre científico
-flora_guayana,Ævis- Gen,,Lectura óptica no fiable o nombre científico
-flora_guayana,Öcon,,Lectura óptica no fiable o nombre científico
 las_delicias_bolivar_diaz_2007,Caña de la,Caña de la India,Texto pegado al nombre
 las_delicias_bolivar_diaz_2007,Cordia e Hirtella,,"No es un nombre común: autor, descripción o encabezado"
 las_delicias_bolivar_diaz_2007,Steudel,,"No es un nombre común: autor, descripción o encabezado"
@@ -557,8 +212,6 @@ yudi_erebato_diaz_perez_2022,Richard,,"No es un nombre común: autor, descripci�
 yudi_erebato_diaz_perez_2022,Schuman,,"No es un nombre común: autor, descripción o encabezado"
 mucubaji_vivas_2011,Margarita pequeña y clavelito,Margarita pequeña; Clavelito,Dos nombres unidos por «y»
 mucubaji_vivas_2011,Sanalotodo e informantes locales,Sanalotodo,Texto pegado al nombre
-flora_guayana,Encycl,,"Abreviatura de una revista, no un nombre"
-flora_guayana_vol3,Piha montañera,Piña montañera,Lectura óptica
 etiquetas,En lengua pemón (fonético)  Karaurinyek,Karaurinyek (Pemón),
 etiquetas,Instituto Forestal Latino American,,No es un nombre común
 etiquetas,Jaurosauroyek(lengua Indigena),Jaurosauroyek,
@@ -577,3 +230,109 @@ etiquetas,Kanawajedi lengua Y'ekuana,Kanawajedi,La etiqueta añade el nombre de 
 etiquetas,Uirarí(),Uirarí,Paréntesis vacío en la etiqueta
 delta_monagas_larez_2011,(MR/dc) Arepito,Arepito,«MR/dc» es una clave de la tabla
 delta_monagas_larez_2011,(MR/dc) Clavellino (Bihibihidu),Clavellino (Bihibihidu),«MR/dc» es una clave de la tabla
+arboreas_maracaibo,Las,Caobo de las Antillas,"«Caobo de / las Antillas», partido en dos celdas (p. 354)"
+ciudad_bolivar_diaz_2007,Lindley,,Autor del nombre científico
+bloque_junin,Roemer y Schultes Junco,Junco,El autor del nombre científico estaba pegado
+bloque_junin,Meyer,,Autor del nombre científico
+sipapo_camaripano_2003,Oroy-warayek (Arekuna) palo de caracol,Oroy-warayek (Arekuna); Palo de caracol,Falta la coma en la obra (p. 45 del PDF)
+sipapo_camaripano_2003,Wáashe (Curripaco) wára (Yeral),Wáashe (Curripaco); Wára (Yeral),Falta la coma en la obra (p. 47 del PDF)
+trepadoras_cuao_sipapo,Huevo de chiguire o Chipiro,Huevo de chiguire; Chipiro,Dos nombres en uno
+dendrologico_cuao_sipapo,Jigua barbasco ó verde,Jigua barbasco; Jigua verde,Dos nombres en uno
+etiquetas,Pulguillo DNA voucher,Pulguillo,"Limpieza de la etiqueta: solo el nombre y, si la da, su lengua"
+etiquetas,Oji-si jaca Terrestrial,Oji-si jaca,"Limpieza de la etiqueta: solo el nombre y, si la da, su lengua"
+etiquetas,TKUGUESHI - Makiritare,Tkugueshi (Makiritare),"Limpieza de la etiqueta: solo el nombre y, si la da, su lengua"
+etiquetas,Kudi (lengua Yekuana),Kudi (Yekuana),"Limpieza de la etiqueta: solo el nombre y, si la da, su lengua"
+etiquetas,Briyu (lengua pemon),Briyu (Pemón),"Limpieza de la etiqueta: solo el nombre y, si la da, su lengua"
+etiquetas,Palguedek lengua Pemón,Palguedek (Pemón),"Limpieza de la etiqueta: solo el nombre y, si la da, su lengua"
+etiquetas,Waraebu hii (en lengua Höti),Waraebu hii (Höti),"Limpieza de la etiqueta: solo el nombre y, si la da, su lengua"
+etiquetas,Waihka hii (en lengua Höti),Waihka hii (Höti),"Limpieza de la etiqueta: solo el nombre y, si la da, su lengua"
+etiquetas,Tawade hii (en lengua Höti),Tawade hii (Höti),"Limpieza de la etiqueta: solo el nombre y, si la da, su lengua"
+etiquetas,Uri kwe hii (en lengua Höti),Uri kwe hii (Höti),"Limpieza de la etiqueta: solo el nombre y, si la da, su lengua"
+etiquetas,Tamacuarí banero (PM),Tamacuarí bananero,"Limpieza de la etiqueta: solo el nombre y, si la da, su lengua"
+etiquetas,Cuyuví de rebalse bajo (PM),Cuyuví de rebalse bajo,"Limpieza de la etiqueta: solo el nombre y, si la da, su lengua"
+etiquetas,Barba de Rayao R,Barba de Rayao,"Limpieza de la etiqueta: solo el nombre y, si la da, su lengua"
+etiquetas,Minñatö (no para tejer),Minñatö,"Limpieza de la etiqueta: solo el nombre y, si la da, su lengua"
+etiquetas,Atu'dakani (de cudiada),Atu'dakani,"Limpieza de la etiqueta: solo el nombre y, si la da, su lengua"
+etiquetas,Kumadawa (de tierra firme),Kumadawa,"Limpieza de la etiqueta: solo el nombre y, si la da, su lengua"
+etiquetas,Kashimejudu 'bejuco' (Ye'kwana),Kashimejudu (Ye'kwana),"Limpieza de la etiqueta: solo el nombre y, si la da, su lengua"
+etiquetas,Jazmine del monte',Jazmín del monte,"Limpieza de la etiqueta: solo el nombre y, si la da, su lengua"
+etiquetas,Uramaco',Uramaco,"Limpieza de la etiqueta: solo el nombre y, si la da, su lengua"
+etiquetas,Quindú sangrón',Quindú sangrón,"Limpieza de la etiqueta: solo el nombre y, si la da, su lengua"
+etiquetas,Komashi',Komashi,"Limpieza de la etiqueta: solo el nombre y, si la da, su lengua"
+etiquetas,Rosa de montañamacho,Rosa de montaña macho,"Limpieza de la etiqueta: solo el nombre y, si la da, su lengua"
+etiquetas,Puepuyan o Totuma de mono,Puepuyan; Totuma de mono,"Limpieza de la etiqueta: solo el nombre y, si la da, su lengua"
+etiquetas,Guatoso ó Guatero,Guatoso; Guatero,"Limpieza de la etiqueta: solo el nombre y, si la da, su lengua"
+etiquetas,Pendare y Mataqui,Pendare; Mataqui,"Limpieza de la etiqueta: solo el nombre y, si la da, su lengua"
+etiquetas,Guama o Guamita,Guama; Guamita,"Limpieza de la etiqueta: solo el nombre y, si la da, su lengua"
+etiquetas,Majagua - Fruta de Burro,Majagua; Fruta de burro,"Limpieza de la etiqueta: solo el nombre y, si la da, su lengua"
+etiquetas,Mulatto - Clavellino,Mulato; Clavellino,"Limpieza de la etiqueta: solo el nombre y, si la da, su lengua"
+etiquetas,Coco de mono-Tabari,Coco de mono; Tabari,"Limpieza de la etiqueta: solo el nombre y, si la da, su lengua"
+etiquetas,Coco de mono-Hoja ancha,Coco de mono hoja ancha,"Limpieza de la etiqueta: solo el nombre y, si la da, su lengua"
+etiquetas,Yara - Yara negra,Yara yara negra,"Limpieza de la etiqueta: solo el nombre y, si la da, su lengua"
+etiquetas,Yara-yara negra,Yara yara negra,"Limpieza de la etiqueta: solo el nombre y, si la da, su lengua"
+etiquetas,Lacrecito-negro,Lacrecito negro,"Limpieza de la etiqueta: solo el nombre y, si la da, su lengua"
+etiquetas,Tabariek (Majaguillo),Tabariek; Majaguillo,"Limpieza de la etiqueta: solo el nombre y, si la da, su lengua"
+etiquetas,Tunariek (Kerosen),Tunariek; Kerosen,"Limpieza de la etiqueta: solo el nombre y, si la da, su lengua"
+etiquetas,Barba de rayao (Juridiri-tzinoma),Barba de rayao; Juridiri-tzinoma,"Limpieza de la etiqueta: solo el nombre y, si la da, su lengua"
+etiquetas,Onoto (Weshu),Onoto; Weshu,"Limpieza de la etiqueta: solo el nombre y, si la da, su lengua"
+etiquetas,Ala-waco(ha-ke-ko),Ala-waco; Ha-ke-ko,"Limpieza de la etiqueta: solo el nombre y, si la da, su lengua"
+etiquetas,We yo'(Sullight tree),We yo',"Limpieza de la etiqueta: solo el nombre y, si la da, su lengua"
+etiquetas,Ya'ra(w)orokopinyo',Ya'raworokopinyo',"Limpieza de la etiqueta: solo el nombre y, si la da, su lengua"
+etiquetas,Wididi WachadÜ ( Yekwana ),Wididi Wachadü (Yekwana),"Limpieza de la etiqueta: solo el nombre y, si la da, su lengua"
+etiquetas,Jadai (blanco),Jadai blanco,"Limpieza de la etiqueta: solo el nombre y, si la da, su lengua"
+etiquetas,Jadai (negro),Jadai negro,"Limpieza de la etiqueta: solo el nombre y, si la da, su lengua"
+etiquetas,Memiri (Grande),Memiri grande,"Limpieza de la etiqueta: solo el nombre y, si la da, su lengua"
+etiquetas,Cilantro (comestible),Cilantro,"Limpieza de la etiqueta: solo el nombre y, si la da, su lengua"
+etiquetas,Cañafislota,Cañafístola,Errata de la etiqueta; la forma correcta la dan otras fuentes de la misma especie
+etiquetas,Caballa de Negro,Cabeza de negro,Errata de la etiqueta; la forma correcta la dan otras fuentes de la misma especie
+etiquetas,Majjagua Negra,Majagua negra,Errata de la etiqueta; la forma correcta la dan otras fuentes de la misma especie
+etiquetas,Pta de Zamuro,Pata de zamuro,Errata de la etiqueta; la forma correcta la dan otras fuentes de la misma especie
+etiquetas,Cynaro,Cínaro,Errata de la etiqueta; la forma correcta la dan otras fuentes de la misma especie
+etiquetas,Coco de momo,Coco de mono,Errata de la etiqueta; la forma correcta la dan otras fuentes de la misma especie
+etiquetas,Coco un mono,Coco de mono,Errata de la etiqueta; la forma correcta la dan otras fuentes de la misma especie
+etiquetas,Coco mono,Coco de mono,Errata de la etiqueta; la forma correcta la dan otras fuentes de la misma especie
+etiquetas,Totona de mono,Totuma de mono,Errata de la etiqueta; la forma correcta la dan otras fuentes de la misma especie
+etiquetas,Griacimo cimarron,Guácimo cimarrón,Errata de la etiqueta; la forma correcta la dan otras fuentes de la misma especie
+etiquetas,Guacima cimarron,Guácimo cimarrón,Errata de la etiqueta; la forma correcta la dan otras fuentes de la misma especie
+etiquetas,Guácimo Cimarró,Guácimo cimarrón,Errata de la etiqueta; la forma correcta la dan otras fuentes de la misma especie
+etiquetas,Espamtamavita,Espanta mavita,Errata de la etiqueta; la forma correcta la dan otras fuentes de la misma especie
+etiquetas,Caramacate blenco,Caramacate blanco,Errata de la etiqueta; la forma correcta la dan otras fuentes de la misma especie
+etiquetas,Palo de camarro,Palo de camarón,Errata de la etiqueta; la forma correcta la dan otras fuentes de la misma especie
+etiquetas,Laurel trigito,Laurel tigrito,Errata de la etiqueta; la forma correcta la dan otras fuentes de la misma especie
+etiquetas,Cojon de berroco,Cojón de berraco,Errata de la etiqueta; la forma correcta la dan otras fuentes de la misma especie
+etiquetas,Bejuco cahete de vieja (PM),Bejuco cachete de vieja,Errata de la etiqueta; la forma correcta la dan otras fuentes de la misma especie
+etiquetas,Purgillo blanco,Purguillo blanco,Errata de la etiqueta; la forma correcta la dan otras fuentes de la misma especie
+etiquetas,Borrachere,Borrachero,Errata de la etiqueta; la forma correcta la dan otras fuentes de la misma especie
+etiquetas,Jabo macho,Jobo macho,Errata de la etiqueta; la forma correcta la dan otras fuentes de la misma especie
+etiquetas,Marecuro,Merecure,Errata de la etiqueta; la forma correcta la dan otras fuentes de la misma especie
+etiquetas,Jiqua,Jigua,Errata de la etiqueta; la forma correcta la dan otras fuentes de la misma especie
+etiquetas,Laurelo amarillo,Laurel amarillo,Errata de la etiqueta; la forma correcta la dan otras fuentes de la misma especie
+etiquetas,Boyuyu hormiga,Boyuyo hormiga,Errata de la etiqueta; la forma correcta la dan otras fuentes de la misma especie
+etiquetas,Algarrbo,,Nombre mal escrito en la etiqueta y sin otra fuente que confirme cuál es
+etiquetas,Frurto de Burro negro,,Nombre mal escrito en la etiqueta y sin otra fuente que confirme cuál es
+etiquetas,Apamaate montañoso,,Nombre mal escrito en la etiqueta y sin otra fuente que confirme cuál es
+etiquetas,Corallito,,Nombre mal escrito en la etiqueta y sin otra fuente que confirme cuál es
+etiquetas,Luarel peludo,,Nombre mal escrito en la etiqueta y sin otra fuente que confirme cuál es
+etiquetas,Pandare sapo,,Nombre mal escrito en la etiqueta y sin otra fuente que confirme cuál es
+etiquetas,Vejuco curare,,Nombre mal escrito en la etiqueta y sin otra fuente que confirme cuál es
+etiquetas,Purpuillo,,Nombre mal escrito en la etiqueta y sin otra fuente que confirme cuál es
+etiquetas,Purjuillo,,Nombre mal escrito en la etiqueta y sin otra fuente que confirme cuál es
+etiquetas,Yyeejedüüü,,Nombre mal escrito en la etiqueta y sin otra fuente que confirme cuál es
+etiquetas,Babusa,,Nombre mal escrito en la etiqueta y sin otra fuente que confirme cuál es
+etiquetas,Torongil,,Nombre mal escrito en la etiqueta y sin otra fuente que confirme cuál es
+etiquetas,Naranhka,,Nombre mal escrito en la etiqueta y sin otra fuente que confirme cuál es
+etiquetas,Pino laso,,Nombre mal escrito en la etiqueta y sin otra fuente que confirme cuál es
+etiquetas,Guajavita,,Nombre mal escrito en la etiqueta y sin otra fuente que confirme cuál es
+etiquetas,Oje gavilan (E),,Nombre mal escrito en la etiqueta y sin otra fuente que confirme cuál es
+etiquetas,Boyuyu,,Nombre mal escrito en la etiqueta y sin otra fuente que confirme cuál es
+etiquetas,Boyuyu de palometa,,Nombre mal escrito en la etiqueta y sin otra fuente que confirme cuál es
+etiquetas,Wood sample,,"No es un nombre común: género, familia, suelo o tipo de muestra"
+etiquetas,Lycopodium,,"No es un nombre común: género, familia, suelo o tipo de muestra"
+etiquetas,Umbelliferae,,"No es un nombre común: género, familia, suelo o tipo de muestra"
+etiquetas,Peperomia,,"No es un nombre común: género, familia, suelo o tipo de muestra"
+etiquetas,Bauhinia,,"No es un nombre común: género, familia, suelo o tipo de muestra"
+etiquetas,Heisteria,,"No es un nombre común: género, familia, suelo o tipo de muestra"
+etiquetas,Cactus,,"No es un nombre común: género, familia, suelo o tipo de muestra"
+etiquetas,Guazuma,,"No es un nombre común: género, familia, suelo o tipo de muestra"
+etiquetas,Ultisol,,"No es un nombre común: género, familia, suelo o tipo de muestra"
+etiquetas,Hello,,Cuatro etiquetas de la misma base de datos; no se reconoce como nombre de la planta y ninguna otra fuente lo da
