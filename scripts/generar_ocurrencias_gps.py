@@ -227,7 +227,7 @@ def parse_dwc_stream(text_stream, delimiter: str, src_code: str, exact_map, bino
         # cultivado, incertidumbre alta o altitud de etiqueta incompatible con el DEM -> no es punto GPS
         if calidad is not None and calidad.motivo_no_gps(row):
             # Cultivado y sin ningún otro motivo: punto «Cultivada (herbario)», en su propio archivo
-            if cultivadas is not None and calidad.motivos(row) == ["cultivado"]:
+            if cultivadas is not None and [m for m in calidad.motivos(row) if m not in calidad_gbif.MOTIVOS_SOLO_ALTITUD] == ["cultivado"]:
                 sp_c = match_species_id(row, exact_map, bino_map)
                 if sp_c is not None:
                     cultivadas[(sp_c, round(lat, 3), round(lon, 3), src_code)] += 1
@@ -320,7 +320,7 @@ def entradas_correcciones(cuenta, calidad, fuente="G"):
 
 
 def entradas_atipicas(calidad, exact_map, bino_map, fuente="G"):
-    """{id de especie: [entradas «alt_atipica»]}: altitudes de etiqueta atípicas para la especie
+    """{id de especie: [entradas «alt_atipica» y «alt_cumbre»]}: altitudes de etiqueta atípicas para la especie
     (calidad_gbif.py → atipicas), con las demás altitudes de la especie en la misma fuente."""
     out = defaultdict(list)
     for x in calidad.atipicas.values():
@@ -332,6 +332,11 @@ def entradas_atipicas(calidad, exact_map, bino_map, fuente="G"):
         if x.get("catalogo"):
             e["cat"] = x["catalogo"]
         out[sp].append(e)
+    for x in calidad.sobre_cumbre.values():   # más alta que toda cumbre del estado (altitud_sobre_cumbre)
+        sp = match_species_id({"species": x["especie"]}, exact_map, bino_map)
+        if sp is not None:
+            out[sp].append({"f": fuente, "t": "alt_cumbre", "n": x["registros"], "alt": x["altitud"],
+                            "estado": x["estado"], "max": x["cumbre"]})
     return out
 
 
@@ -353,6 +358,7 @@ def main():
     excluidas = defaultdict(int)
     excluidas_calidad = defaultdict(int)
     correcciones_spp = defaultdict(list)
+    cumbres = {}   # cumbre más alta de cada estado y su entorno (calidad_gbif.cumbres_estado)
     cultivadas = defaultdict(int)
     excluidas_calidad_p = defaultdict(int)
     excluidas_relleno_p = defaultdict(int)
@@ -368,6 +374,7 @@ def main():
                 excluidas_calidad[k] += v
             for sp_id, cuenta in correcciones.items():
                 correcciones_spp[sp_id].extend(entradas_correcciones(cuenta, calidad))
+            cumbres = calidad.cumbres
             for sp_id, lista in entradas_atipicas(calidad, exact_map, bino_map, "G").items():
                 correcciones_spp[sp_id].extend(lista)
         stats["gbif_rows"] += tot
@@ -408,14 +415,14 @@ def main():
             e["det"] = ", ".join(x for x in (r["determinador"], r["anio"]) if x)
         correcciones_spp[sp_id].append(e)
 
-    # Ejemplares de otro país que GBIF da en Venezuela: leer_gbif.py no los lee; aquí solo su nota
+    # Ejemplares de otro país que GBIF o PteridoPortal dan en Venezuela: leer_gbif.py no los lee; aquí solo su nota
     fuera_ve = defaultdict(int)
     for r in leer_gbif.fuera_de_venezuela().values():
         sp_id = match_species_id({"species": r["especie"]}, exact_map, bino_map)
         if sp_id is not None:
-            fuera_ve[(sp_id, r["institucion"], r["lugar_real"], r["pais"])] += 1
-    for (sp_id, inst, lugar, pais), n in sorted(fuera_ve.items()):
-        correcciones_spp[sp_id].append({"f": "G", "t": "otro_pais", "n": n, "inst": inst, "lugar": lugar, "pais": pais})
+            fuera_ve[(sp_id, "P" if r["gbif_id"].startswith("PP") else "G", r["institucion"], r["lugar_real"], r["pais"])] += 1
+    for (sp_id, f, inst, lugar, pais), n in sorted(fuera_ve.items()):
+        correcciones_spp[sp_id].append({"f": f, "t": "otro_pais", "n": n, "inst": inst, "lugar": lugar, "pais": pais})
 
     points = [[sp_id, lat, lon, src, cnt] for (sp_id, lat, lon, src), cnt in grid_counts.items()]
     fuera = territorio.en_esequiba((p[1], p[2]) for p in points)   # el estudio no incluye la Guayana Esequiba
@@ -458,13 +465,15 @@ def main():
                            "(scripts/calidad_gbif.py, cada fuente por separado; «f» = G o P): conflicto entre el estado "
                            "declarado y la coordenada, altitud fuera del nicho de la especie, coordenada aproximada "
                            "(la altitud de la etiqueta no cabe en su círculo de incertidumbre) y altitud de etiqueta "
-                           "atípica para la especie.",
+                           "atípica para la especie o más alta que toda cumbre del estado.",
             "especies": len(correcciones_spp),
             "por_tipo": {t: {"entradas": v[0], "registros": v[1]} for t, v in sorted(por_tipo.items())},
             "parametros": {"distancia_conflicto_km": calidad_gbif.DISTANCIA_CONFLICTO_KM,
                            "nicho_salto_m": calidad_gbif.NICHO_SALTO_M,
                            "nicho_min_puntos": calidad_gbif.NICHO_MIN_PUNTOS,
                            "nicho_margen_catalogo_m": calidad_gbif.NICHO_MARGEN_CATALOGO_M,
+                           "margen_cumbre_m": calidad_gbif.MARGEN_CUMBRE_M,
+                           "cumbres_estado_m": cumbres,
                            "max_dif_altitud_dem_m": calidad_gbif.MAX_DIF_ALTITUD_DEM_M},
         },
         "species": {str(k): v for k, v in sorted(correcciones_spp.items())},

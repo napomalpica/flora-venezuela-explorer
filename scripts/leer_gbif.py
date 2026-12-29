@@ -83,7 +83,7 @@ _fuera = None
 
 
 def fuera_de_venezuela():
-    """{gbifID: fila} de los ejemplares que GBIF da en Venezuela y cuya localidad está en otro país, leídos uno a uno
+    """{gbifID: fila} de los ejemplares que GBIF o PteridoPortal («PP» + id) dan en Venezuela y cuya localidad está en otro país, leídos uno a uno
     (`decision` = «mantener» lo anula)."""
     global _fuera
     if _fuera is None:
@@ -216,7 +216,9 @@ def filas_pteridoportal(ruta_zip, interno=None, validar=True):
             for row in csv.DictReader(io.TextIOWrapper(raw, encoding=enc, errors="replace", newline="")):
                 if validar and not es_registro_valido(row):
                     continue
-                yield normalizar_pteridoportal(row)
+                row = normalizar_pteridoportal(row)
+                if row["gbifID"] not in fuera_de_venezuela():
+                    yield row
 
 
 def filas_gbif_zip(ruta_zip, interno=None, validar=True, especie_wcvp=True):
