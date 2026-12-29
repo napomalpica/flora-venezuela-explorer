@@ -986,7 +986,8 @@ function nombreCatalogoBlock(CN, sp, W) {
   const relacion = (n) => {
     if (n === sp.name) return "con otro autor";
     const st = sp.synonyms.find((x) => x.name === n)?.status;
-    if (!st || st === "Variante ortográfica") return `${sciName(sp.name)}, escrito de otra forma`;
+    if (st === "Variante ortográfica") return `${sciName(sp.name)}, escrito de otra forma`;
+    if (!st) return `corresponde a ${sciName(sp.name)}`;
     if (st.startsWith("Sinónimo")) return `hoy se considera sinónimo de ${sciName(sp.name)}`;
     return `en la WCVP: ${esc(synStatus(st).toLowerCase())}; corresponde a ${sciName(sp.name)}`;
   };

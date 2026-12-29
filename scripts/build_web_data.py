@@ -1680,6 +1680,14 @@ def frase_concepto(filas, nativas_ven):
             "registros venezolanos de este nombre pueden corresponder a esa otra especie.")
 
 
+def leer_notas_equivalencias():
+    """{nombre aceptado: nota} de equivalencias_manuales.csv, columna `nota_ficha`: lo que la ficha explica cuando el
+    nombre de una obra lleva a otra especie por una decisión que no es una simple errata (Securidaca volubilis)."""
+    with open(ARCHIVO_OVERRIDES, encoding="utf-8-sig", newline="") as fh:
+        return {r["nombre_aceptado_powo"].strip(): r["nota_ficha"].strip() for r in csv.DictReader(fh)
+                if (r.get("nota_ficha") or "").strip()}
+
+
 def leer_especies_nuevas_bibliografia():
     """Especies que una obra regional o una revisión documenta en Venezuela y que ninguna fuente base
     trae, aprobadas por el autor (data-curacion/especies_nuevas_bibliografia.csv, decision = añadir;
@@ -2622,6 +2630,7 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
     nativa_ven = {}                  # id -> 1 nativa / 2 introducida en Venezuela (WCVP)
     concepto_nombres = leer_concepto_nombres()   # obras con un concepto más amplio que POWO (solo nota)
     concepto_usados = set()
+    notas_equiv = leer_notas_equivalencias()
     nombres_nativos_ven = {v["name"] for v in lista_validas if v.get("acc_id") in backbone.ven_native_ids}
 
     for idx_num, x in enumerate(lista_validas):
@@ -2764,6 +2773,8 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
         if x["name"] in concepto_nombres:
             notas_list.append(frase_concepto(concepto_nombres[x["name"]], nombres_nativos_ven))
             concepto_usados.add(x["name"])
+        if x["name"] in notas_equiv:
+            notas_list.append(notas_equiv[x["name"]])
         # Especies con veto: la nota la escribe scripts/notas_endemismo.py (obra, página y áreas WCVP)
         nota = " | ".join(notas_list)
         src_idxs = sorted(fuente_to_idx[f] for f in x["fuentes"] if f in fuente_to_idx)

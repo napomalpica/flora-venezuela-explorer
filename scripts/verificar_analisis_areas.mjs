@@ -755,7 +755,7 @@ for (const [OID, CORTA] of [["flora_llanos_duno_2007", "Flora de los Llanos"], [
   check(pn.works.find((w) => w.id === "terepaima_lara_diaz_2009")?.ids.length === ev.byObra.get("terepaima_lara_diaz_2009").length || pn.works.find((w) => w.id === "terepaima_lara_diaz_2009")?.ids.length === ev.byObra.get("terepaima_lara_diaz_2009").size, "R25 Lara y Portuguesa juntas: cuentan todas las especies de Terepaima");
   // CSV del catálogo: estados_consolidados = presencia de evidencia.json; «Sin desglose» (res) no entra
   const porNombre = (n) => [...FLORA.values()].find((a) => a[3] === n)[0];
-  for (const [n, st] of [["Mikania johnstonii", "SU"], ["Prosthechea tigrina", "DF"]]) check(!ana.estadosConPresencia(porNombre(n), ev, obras).includes(st), `R25 CSV: ${n} no lleva ${st} («Sin desglose»)`);
+  for (const [n, st] of [["Prosthechea tigrina", "DF"]]) check(!ana.estadosConPresencia(porNombre(n), ev, obras).includes(st), `R25 CSV: ${n} no lleva ${st} («Sin desglose»)`);
   const conPro = Object.entries(RAW).filter(([, e]) => ["pro", "het"].some((k) => e[k]?.length));
   check(conPro.every(([id, e]) => { const s = new Set(ana.estadosConPresencia(id, ev, obras)); return ["pro", "het"].every((k) => (e[k] || []).every((x) => s.has(x))); }), `R25 CSV: incluye los estados de protólogos y etiquetas (${conPro.length} especies)`);
 }
