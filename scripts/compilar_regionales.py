@@ -9,6 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_web_data as bwd
 import altitud_obras
+from autores import equivalentes_catalogo
 
 ALTITUD_CURADA = altitud_obras.cargar()   # data-curacion/altitud_obras.csv
 import auditar_obras_regionales
@@ -82,7 +83,8 @@ def cargar_autores_catalogo() -> dict:
         for r in csv.DictReader(l for l in f if not l.startswith("#")):
             if len(r["nombre"].split()) == 2 and r["autor"].strip():
                 aut.setdefault(r["nombre"].strip().lower(), set()).add(r["autor"].strip())
-    return {n: a.pop() for n, a in aut.items() if len(a) == 1}
+    equiv = equivalentes_catalogo()
+    return {n: equiv.get((n, a), a) for n, (a, *otros) in ((n, list(v)) for n, v in aut.items()) if not otros}
 
 
 def autor_impreso(raw: str, binom: str) -> str:

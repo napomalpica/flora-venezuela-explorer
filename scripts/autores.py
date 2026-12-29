@@ -16,8 +16,12 @@ COINCIDE = clases que identifican el mismo nombre publicado (las tres primeras).
 """
 from __future__ import annotations
 
+import csv
 import re
 import unicodedata
+from pathlib import Path
+
+EQUIVALENTES_CSV = Path(__file__).resolve().parents[1] / "data-curacion" / "autores_catalogo_equivalentes.csv"
 
 
 def _plano(t: str) -> str:
@@ -108,6 +112,15 @@ def comparar(a_cat: str, a_wcvp: str) -> str:
     if any(_mismo_apellido(x, y) for x in bc + pc for y in bw + pw):
         return "autor_parcial"
     return "autor_distinto"
+
+
+def equivalentes_catalogo() -> dict:
+    """{(nombre en minúsculas, autor que imprime el Nuevo Catálogo): autor de ese mismo nombre en la WCVP},
+    cuando los dos citan el mismo nombre de forma distinta y la prueba está en el CSV (regla 8, homónimos)."""
+    if not EQUIVALENTES_CSV.exists():
+        return {}
+    with open(EQUIVALENTES_CSV, encoding="utf-8-sig", newline="") as f:
+        return {(r["nombre"].strip().lower(), r["autor_impreso"].strip()): r["autor_wcvp"].strip() for r in csv.DictReader(f)}
 
 
 ORDEN = {"igual": 0, "misma_persona": 1, "difiere_basionimo": 2, "autor_parcial": 3, "autor_distinto": 4}

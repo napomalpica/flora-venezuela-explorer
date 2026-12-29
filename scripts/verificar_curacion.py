@@ -798,6 +798,32 @@ def c25_formaciones() -> None:
     check(ara == {"Bosques deciduos", "Arbustales espinosos"}, f"araguaney: {', '.join(sorted(ara))}")
 
 
+def c26_conservacion() -> None:
+    print("\n== C26 categorías de conservación en la especie correcta (scripts/infraespecificos_lista_roja.py, build_web_data.py)")
+    import lista_roja_2020 as lr
+    F = json.loads((ROOT / "docs" / "data" / "flora.json").read_text(encoding="utf-8"))
+    por_powo = {s[19]: s for s in F["species"]}
+    lista = {lr._k(r["nombre"]): r for r in lr.leer_lista()}
+    filas = lr.leer_infra()
+    mal = [k for k, r in filas.items() if k not in lista or lista[k]["categoria"] != r["categoria"]]
+    for k, r in filas.items():
+        s = por_powo.get(r["powo_id"])
+        if s and (s[3] != r["especie"] or lr.PRIORIDAD[s[7] or "NE"] > lr.PRIORIDAD[r["categoria"]]):
+            mal.append(f"{r['nombre_libro']} → {s[3]} ({s[7]})")
+    check(bool(filas) and not mal, f"{len(filas)} variedades del Libro Rojo que POWO lleva a otra especie, con su categoría en esa especie"
+                                   + (f"; fallan {mal[:5]}" if mal else ""))
+    otras = F["meta"].get("iucn_otras")
+    mal = [p for p, l in (otras or {}).items() if p not in por_powo or any(c == por_powo[p][9] for _, c, _ in l)]
+    # con evaluación propia manda la del nombre aceptado: ninguna especie publica la de un sinónimo teniéndola
+    check(otras is not None and not mal, f"{len(otras or {})} especies con otra evaluación de la UICN bajo un sinónimo, citada aparte"
+                                         + (f"; fallan {mal[:5]}" if mal else ""))
+    from autores import equivalentes_catalogo
+    with (CUR / "catalogo_2008_autores.csv").open(encoding="utf-8-sig", newline="") as f:
+        impresos = {(r["nombre"].strip().lower(), r["autor"].strip()) for r in csv.DictReader(l for l in f if not l.startswith("#"))}
+    eq = equivalentes_catalogo()
+    check(set(eq) <= impresos, f"{len(eq)} autores del Catálogo equiparados a los de la WCVP: todos impresos así en el libro")
+
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")   # la consola de Windows (cp1252) no tiene «−»
     c1_estructura()
@@ -825,6 +851,7 @@ def main() -> int:
     c23_nombres_comunes()
     c24_areas_estudio()
     c25_formaciones()
+    c26_conservacion()
     print()
     if fallos:
         print(f"{len(fallos)} comprobaciones fallidas.")

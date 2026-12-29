@@ -20,6 +20,10 @@ Reglas (cero invenciones; todo lo dudoso queda en la auditoría):
      se cruza. Por último, las equivalencias resueltas con POWO/WCVP
      (data-curacion/equivalencias_lista_roja_2020.csv, scripts/resolver_nombres_lista_roja.py):
      sinónimos de WCVP y variantes ortográficas asumidas, siempre con nota.
+     Antes que todo eso: una variedad o subespecie cuyo nombre exacto lleva la WCVP a otra
+     especie se une a esa especie, no a la de su binomio (POWO manda;
+     data-curacion/infraespecificos_lista_roja_2020.csv, scripts/infraespecificos_lista_roja.py).
+     Si esa especie no está en el catálogo, la entrada no se cruza.
   3. Si varias entradas de la lista caen en la misma especie aceptada, la categoría es
      la de mayor amenaza (PRIORIDAD) y las demás van a «lr_extra», igual que el pipeline.
      Si esas entradas tienen categorías distintas, el detalle (nombre evaluado, categoría,
@@ -61,6 +65,7 @@ BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 LISTA_CSV = os.path.join(BASE_DIR, "data-curacion", "libro_rojo_2020_lista_roja.csv")
 CAMBIOS_CSV = os.path.join(BASE_DIR, "data-curacion", "libro_rojo_2020_cambios_2003.csv")
 EQUIV_CSV = os.path.join(BASE_DIR, "data-curacion", "equivalencias_lista_roja_2020.csv")
+INFRA_CSV = os.path.join(BASE_DIR, "data-curacion", "infraespecificos_lista_roja_2020.csv")
 METODOS_EQUIV = {"wcvp_aceptado", "wcvp_sinonimo", "wcvp_sinonimo_catalogo", "variante_asumida"}
 AUDIT_CSV = os.path.join(BASE_DIR, "data-curacion", "auditoria_lista_roja_2020.csv")
 FLORA_JSON = os.path.join(BASE_DIR, "docs", "data", "flora.json")
@@ -85,6 +90,14 @@ def _k(t: str) -> str:
 def leer_lista(path: str = LISTA_CSV):
     with open(path, encoding="utf-8-sig", newline="") as f:
         return [r for r in csv.DictReader(f) if r["grupo"] in GRUPOS_VASCULARES]
+
+
+def leer_infra(path: str = INFRA_CSV) -> dict:
+    """{nombre del libro normalizado: fila} de las variedades que la WCVP lleva a otra especie."""
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        return {_k(r["nombre_libro"]): r for r in csv.DictReader(f) if r["decision"].strip().lower() != "rechazar"}
 
 
 def contradichas_por_wcvp(path: str = WCVP_JSON, flora_hash_esperado: str | None = None):
@@ -140,8 +153,17 @@ def aplicar(payload: dict, path: str = LISTA_CSV, audit_path: str = AUDIT_CSV, e
                     else:
                         stats["equivalencia_sin_especie_por_nombre"] += 1
     notas = {}
+    infra_wcvp = leer_infra()
+    por_powo = {a[I_POWO]: a[I_ID] for a in species}
 
     def buscar(nombre, _eq=True):
+        fila = infra_wcvp.get(_k(nombre))
+        if fila:
+            sp = por_powo.get(fila["powo_id"])
+            if sp is None:
+                return None, "infra_otra_especie_no_en_catalogo"
+            notas[(sp, nombre)] = fila["nota"]
+            return sp, "infra_otra_especie"
         res = _buscar(nombre)
         if res[0] is None and _eq and _k(nombre) in equiv:
             sp, via = _buscar(equiv[_k(nombre)])
@@ -245,7 +267,8 @@ def aplicar(payload: dict, path: str = LISTA_CSV, audit_path: str = AUDIT_CSV, e
         entradas = asignadas.get(a[I_ID], [])
         base = _k(a[I_NAME])
         # mismo taxón: el nombre aceptado o un sinónimo SIN rango infraespecífico
-        es_infra = lambda n: INFRA.sub("", n) != n and _k(n) != base
+        # (salvo que en POWO esa variedad sea la propia especie: infra_wcvp)
+        es_infra = lambda n: INFRA.sub("", n) != n and _k(n) != base and _k(n) not in infra_wcvp
         propias = [endemica_de[(a[I_ID], n, p)] for c, n, p, via in entradas if not es_infra(n)]
         infra = [endemica_de[(a[I_ID], n, p)] for c, n, p, via in entradas if es_infra(n)]
         libro = any(propias)

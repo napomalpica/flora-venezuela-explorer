@@ -182,6 +182,8 @@ const CURACION = {
   "infraespecificos_obras_regionales.csv": "Variedades y subespecies de las obras que la WCVP une a otra especie",
   "grafias_obras_regionales.csv": "Grafías de las obras unidas (o no) a un nombre de la WCVP",
   "autores_impresos_erratas.csv": "Autores mal impresos en una obra",
+  "autores_catalogo_equivalentes.csv": "Autores del Nuevo Catálogo escritos de otra forma en la WCVP",
+  "infraespecificos_lista_roja_2020.csv": "Variedades del Libro Rojo que la WCVP trata como otra especie",
   "concepto_nombres_obras.csv": "Obras que usan un nombre en un sentido distinto al de POWO",
   "especies_nuevas_bibliografia.csv": "Especies añadidas, o descartadas, por la bibliografía",
   "cultivadas_naturalizadas.csv": "Cultivadas del Nuevo Catálogo que se reproducen solas según otra obra",

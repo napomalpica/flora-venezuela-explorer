@@ -448,7 +448,7 @@ def construir_trazabilidad_lr(acc_name, lr_entries):
 # Territorio venezolano en las áreas TDWG de la WCVP (VEN + VNA): ver scripts/territorio.py
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from territorio import AREAS_VENEZUELA, TECHO_ALTITUD_M, ZONA_CERCANA, nombre_area  # noqa: E402
-from autores import COINCIDE, ORDEN, comparar  # noqa: E402  (regla 8: homónimos)
+from autores import COINCIDE, ORDEN, comparar, equivalentes_catalogo  # noqa: E402  (regla 8: homónimos)
 import coordenadas_relleno  # noqa: E402  (centro del país o de un estado: no es un punto GPS)
 import calidad_gbif  # noqa: E402  (regla única de calidad de GBIF: conflicto de estado, cultivo, incertidumbre, altitud)
 import grupos_plantas  # noqa: E402  (grupo de cada familia: APG IV y PPG I)
@@ -872,6 +872,23 @@ def leer_cita_iucn(eml_txt):
         "doi": doi.group(1) if doi else "",
         "cita_fuente": cita,
     }
+
+
+def elegir_evaluacion_iucn(aceptado, nombres, lookup):
+    """(evaluación que se publica, [[nombre, categoría, enlace]] de las demás con otra categoría).
+    Si la UICN evaluó la especie con su nombre aceptado, manda esa evaluación; la de un sinónimo es de un
+    concepto más estrecho y la ficha la cita aparte. Sin ella, la de mayor amenaza entre los sinónimos."""
+    evs = {}
+    for n in nombres:
+        e = lookup.get(n)
+        if e:
+            evs.setdefault(e["u"], e)
+    if not evs:
+        return None, []
+    propia = lookup.get(aceptado.lower())
+    mejor = (propia if propia and propia["t"] == "Aceptado"
+             else min(evs.values(), key=lambda e: PRIORIDAD_IUCN.get(e["c"], 99)))
+    return mejor, [[e["n"], e["c"], e["u"]] for u, e in sorted(evs.items()) if u != mejor["u"] and e["c"] != mejor["c"]]
 
 
 def cargar_lookup_iucn(ruta_zip):
@@ -1443,6 +1460,8 @@ def _cargar_autores_catalogo():
 
 
 AUTORES_CATALOGO = _cargar_autores_catalogo()
+# Autor impreso → autor de ese mismo nombre en la WCVP, cuando solo cambia la forma de citarlo (con su prueba)
+EQUIV_AUTOR = equivalentes_catalogo()
 HOMONIMOS_DESEMPATADOS = []   # filas de data-curacion/homonimos_desempatados.csv
 SIN_UBICAR = object()         # regla 8: el autor de la fuente identifica un nombre sin ubicar
 FAMILIAS_ADICIONALES_CORREGIDAS = []   # (archivo, nombre, familia de la fuente, familia del Catálogo)
@@ -2241,7 +2260,7 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
             overrides=overrides,
             allow_fuzzy=True,
             exact_names_set=nombres_excel_exactos if id(rec) in ids_excel else None,
-            autor=autor_cat,
+            autor=EQUIV_AUTOR.get((orig_name.lower(), autor_cat), autor_cat),
         )
         if res.get("desempate"):
             HOMONIMOS_DESEMPATADOS.append({
@@ -2595,6 +2614,7 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
     cultivadas_nat = leer_cultivadas_naturalizadas()   # regla 5c
     estatus_por_obra = []            # cultivadas que una obra cita reproduciéndose solas → introducida
     cultivada_catalogo = {}          # powo_id -> [frase del Catálogo, páginas]: nativa/introducida y cultivada
+    iucn_otras = {}            # powo_id -> evaluaciones de la UICN de sinónimos con otra categoría
     estatus_por_catalogo = Counter()  # sin estatus WCVP en Venezuela: estatus decidido por el Catálogo impreso
     griis_especies = {}              # powo_id -> [binomio con que la nombra GRIIS, 1 si invasora]
     nativa_ven = {}                  # id -> 1 nativa / 2 introducida en Venezuela (WCVP)
@@ -2698,12 +2718,9 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
         lr_extra = ",".join(lr_sorted[1:]) if len(lr_sorted) > 1 else ""
         lr_trace = construir_trazabilidad_lr(x["name"], x["lr_orig_entries"])
 
-        best_iucn = None
-        for nm_key in x["nombres_para_iucn"]:
-            cand_iu = lookup_iucn.get(nm_key)
-            if cand_iu:
-                if best_iucn is None or PRIORIDAD_IUCN.get(cand_iu["c"], 99) < PRIORIDAD_IUCN.get(best_iucn["c"], 99):
-                    best_iucn = cand_iu
+        best_iucn, otras_iucn = elegir_evaluacion_iucn(x["name"], x["nombres_para_iucn"], lookup_iucn)
+        if otras_iucn:
+            iucn_otras[x["powo_id"]] = otras_iucn
 
         iu_code = best_iucn["c"] if best_iucn else "NE"
         iu_acc = best_iucn["n"] if best_iucn else ""
@@ -2893,6 +2910,8 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
             "iucn_version": fecha_iucn,   # fecha de descarga (AAAA-MM-DD), no la versión
             # Versión de la Lista Roja cargada, de la cita de su eml.xml (config.js → REFS.iucn)
             "iucn_lista": cita_iucn,
+            # powo_id → [[nombre evaluado, categoría, enlace]]: la UICN evaluó además un sinónimo, con otra categoría
+            "iucn_otras": iucn_otras,
             "familias": familias_unicas,
             "habitos": habitos_unicos,
             "clados": grupos_plantas.GRUPOS,

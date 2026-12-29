@@ -227,6 +227,7 @@ export async function render(root, { args }) {
             ${CONS[sp.iu]?.noCode ? `<p class="cons-none">${esc(CONS[sp.iu].label)}</p>` : `<div class="cons-big" style="--c:${CONS[sp.iu]?.color}">${esc(sp.iu)}</div>
             <p>${esc(CONS[sp.iu]?.label || sp.iu)}</p>`}
             ${sp.iuAcc ? `<p class="muted">Evaluada como: <i>${esc(sp.iuAcc)}</i>${sp.iuTipo ? ` (${esc(sp.iuTipo.toLowerCase())} en UICN)` : ""}</p>` : ""}
+            ${otrasUicn(sp)}
             ${iucnUrl ? `<p><a href="${iucnUrl}" target="_blank" rel="noopener">Ver evaluación en iucnredlist.org ↗</a></p>` : ""}
             <p class="cite">Fuente: ${esc(refCite("iucn"))}.</p>
           </article>
@@ -424,6 +425,13 @@ function multiEval(sp) {
     <ul>${ev.map(([n, c, p, k]) => `<li>${sciName(n)}${rel(n, k)}: ${esc(catTxt(c))}, p. ${esc(p)}</li>`).join("")}</ul>
     <p>Aquí se usa la de mayor amenaza: <b>${esc(catTxt(sp.lr))}</b> (${esc(inText("libroRojo"))}).</p>
   </div>`;
+}
+
+// La UICN evaluó además, con otra categoría, un nombre que hoy es sinónimo (flora.json → meta.iucn_otras)
+function otrasUicn(sp) {
+  const otras = DB.meta.iucn_otras?.[sp.powoId];
+  if (!otras?.length) return "";
+  return `<p class="small">La UICN evaluó aparte ${lista(otras.map(([n, c, u]) => `<a href="${esc(safeUrl(`https://www.iucnredlist.org/species/${u}`))}" target="_blank" rel="noopener"><i>${esc(n)}</i></a>: <b>${esc(CONS[c]?.label || c)}</b>`))}. Para POWO ${otras.length === 1 ? "ese nombre es sinónimo" : "esos nombres son sinónimos"} de esta especie; arriba está la categoría de la especie${sp.iuTipo === "Aceptado" ? "" : " de mayor riesgo"}.</p>`;
 }
 
 function redBookHistory(sp, C) {
