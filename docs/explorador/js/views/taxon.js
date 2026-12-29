@@ -268,7 +268,7 @@ export async function render(root, { args }) {
           <span>Nº de tipos de evidencia por estado:</span>
           <div class="ramp sm">${EV_RAMP.slice(1).map((c, i) => `<span style="background:${c}" title="${i + 1}"></span>`).join("")}</div>
           <div class="ramp-l"><span>1</span><span>${EV_RAMP.length - 1}+</span></div>
-          ${evKeys.some((k) => evidenceDef(k).doubtful) ? `<span class="muted small">Contorno azul discontinuo: registro dudoso («?») del Nuevo Catálogo de la Flora Vascular de Venezuela o de un protólogo; no se cuenta como evidencia.</span>` : ""}
+          ${evKeys.some((k) => evidenceDef(k).doubtful) ? `<span class="muted small">Contorno azul discontinuo: registro dudoso («?») de Hokche et al. (2008) o de un protólogo; no se cuenta como evidencia.</span>` : ""}
           ${evKeys.some((k) => evidenceDef(k).cultivated) ? `<span class="muted small">Contorno ocre punteado: planta cultivada (ejemplar de herbario, material de una revisión o planta cultivada según una obra regional); documenta el cultivo, no la presencia silvestre.</span>` : ""}
           <span id="gps-legend" class="muted small"></span>
         </div>
@@ -932,7 +932,7 @@ function nombreCatalogoBlock(CN, sp, W) {
     if (st.startsWith("Sinónimo")) return `en la WCVP es sinónimo de ${sciName(sp.name)}`;
     return `en la WCVP: ${esc(synStatus(st).toLowerCase())}; corresponde a ${sciName(sp.name)}`;
   };
-  return `<dt>Nombre en el Nuevo Catálogo de la Flora Vascular de Venezuela</dt><dd>${filas.map(([n, a, pub, p]) => `${sciAuth(n, a)}${pub ? `, ${esc(pub)}` : ""} <span class="muted">(p. ${esc(p)}; ${relacion(n)})</span>`).join("<br>")}<br><span class="muted small">Tal como lo imprime el ${esc(refName("catalogo"))}. La autoría que se muestra arriba es la de la ${esc(refName("wcvp"))}.</span></dd>`;
+  return `<dt>Nombre en Hokche et al. (2008)</dt><dd>${filas.map(([n, a, pub, p]) => `${sciAuth(n, a)}${pub ? `, ${esc(pub)}` : ""} <span class="muted">(p. ${esc(p)}; ${relacion(n)})</span>`).join("<br>")}<br><span class="muted small">Tal como lo imprime el ${esc(refName("catalogo"))}. La autoría que se muestra arriba es la de la ${esc(refName("wcvp"))}.</span></dd>`;
 }
 
 

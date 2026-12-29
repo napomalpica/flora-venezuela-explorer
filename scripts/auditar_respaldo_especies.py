@@ -110,7 +110,7 @@ NIVELES_RESPALDO = [
         "num": 4,
         "nombre": "Cuestionada por la bibliografía",
         "descripcion": (
-            "El Nuevo Catálogo de la Flora Vascular de Venezuela excluye el nombre, o una revisión dice que está mal aplicado en Venezuela o "
+            "Hokche et al. (2008) excluyen el nombre, o una revisión dice que está mal aplicado en Venezuela o "
             "excluye la especie, y ninguna obra posterior la documenta en Venezuela."
         ),
         "regla": lambda c: c["cuestionada"],
@@ -361,7 +361,7 @@ def construir_motivo(ctx: dict, nivel_num: int, detalle_biblio: list[str]) -> st
     if ctx.get("mal_aplicado"):
         firmes = [a for a in ctx["afirmaciones"] if a["clase"] in nq.CLASES_FIRMES]
         razones.append("una obra posterior la documenta, pero la bibliografía cuestionó el nombre" if firmes
-                       else "el Nuevo Catálogo de la Flora Vascular de Venezuela da el registro de Venezuela como dudoso")
+                       else "Hokche et al. (2008) dan el registro de Venezuela como dudoso")
     if ctx["n_ejemplares_total"] < MIN_EJEMPLARES_HERBARIO:
         razones.append(f"solo {ctx['n_ejemplares_total']} ejemplar")
     if ctx["puntos_gps_validos"] < MIN_GPS_HERBARIO:

@@ -1112,7 +1112,7 @@ function summaryWidgets(sel) {
       <p class="sentence"><strong>${fmt(noLoc.length)}</strong> especies${filterSentence()} están registradas para Venezuela pero no tienen estado ni coordenadas en ninguna fuente cargada (${pct(noLoc.length, n)}). ${fmt(noLoc.filter((s) => s.bio === 0).length)} son endémicas.</p>
       <h4>Fuentes nacionales que las registran</h4>${barList(bySrc, { total: noLoc.length })}
       <p><a class="btn-ghost" href="#/especies?ubic=no">Ver el listado</a></p>` : `<p class="muted">Todas las especies del filtro tienen ubicación.</p>`,
-      { info: "No aparecen en el mapa por estado. Para las especies que no están en el Nuevo Catálogo de la Flora Vascular de Venezuela se usan GBIF (coordenadas o estado declarado) y la bibliografía regional; si ninguna aporta ubicación, la especie queda en este grupo." });
+      { info: "No aparecen en el mapa por estado. Para las especies que no están en Hokche et al. (2008) se usan GBIF (coordenadas o estado declarado) y la bibliografía regional; si ninguna aporta ubicación, la especie queda en este grupo." });
   }
   if (S.area.type === "pais" && S.chor) {
     const rows = Object.entries(S.chor.vals).sort((a, b) => b[1] - a[1]).map(([st, v]) => ({ key: st, label: STATES[st], value: v, color: colorFor(v, S.chor.br) }));

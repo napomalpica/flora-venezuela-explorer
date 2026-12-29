@@ -995,7 +995,7 @@ function applicableWorks({ obras, ev, withGeom, spatialHit, fullCover, enZona, p
         ? ` Rango de altitud del área de estudio según la obra: ${rango} (${meta.alt_cita}, p. ${meta.alt_pagina}).`
         : ` La obra no da el rango de altitud de su área de estudio; se toma de la bibliografía: ${rango} (${meta.alt_cita}, p. ${meta.alt_pagina}).`;
     }
-    if (type !== "rega" && potIds.length) reason += ` ${potIds.length.toLocaleString("es-VE")} especies ${parcial ? "" : "citadas en estados que el área cubre solo en parte "}cuentan como potenciales (estado + altitud, como el Nuevo Catálogo de la Flora Vascular de Venezuela), no como presencia.`;
+    if (type !== "rega" && potIds.length) reason += ` ${potIds.length.toLocaleString("es-VE")} especies ${parcial ? "" : "citadas en estados que el área cubre solo en parte "}cuentan como potenciales (estado + altitud, como en Hokche et al. 2008), no como presencia.`;
     if (fueraAlt) reason += ` Se omiten ${fueraAlt.toLocaleString("es-VE")} especies de la obra cuya altitud (Catálogo o respaldo) no coincide con la del área.`;
     if (acotar) reason += ` La obra no indica en qué estado está cada especie: solo se cuentan las ${(ids.length + potIds.length).toLocaleString("es-VE")} que otra fuente (Catálogo, herbario o GPS) registra en ${[...estadosArea].join(", ")} con altitud compatible; quedan fuera ${descartadas.toLocaleString("es-VE")}.`;
     works.push({ id: oid, meta, type, parcial, vinculo: parcial ? "parte" : ajenaPais ? "otra" : "estado", reason, ids, potIds, fullyCovered: fullCover.has(oid), acotada: acotar, descartadas, fueraAlt });

@@ -310,7 +310,7 @@ export function createRelief(ctx) {
     };
     const txt = (s) => { const x = altitudExtremos(altDe([s])); return `${x.lo}–${x.hi}`; };
     const alt = altDe(scope), ext = altitudExtremos(alt), cumbre = alt.cumbre;
-    const scopeName = R.sel.size === 0 ? "Venezuela (los 24 estados del Nuevo Catálogo de la Flora Vascular de Venezuela)" : R.sel.size === 1 ? STATES[scope[0]] : `${R.sel.size} estados`;
+    const scopeName = R.sel.size === 0 ? "Venezuela (los 24 estados)" : R.sel.size === 1 ? STATES[scope[0]] : `${R.sel.size} estados`;
     const allSt = Object.keys(D.estados).sort((a, b) => STATES[a].localeCompare(STATES[b], "es"));
     return `
       ${M.exacta ? "" : `<div class="rel-warn"><b>Cifras provisionales.</b> ${esc(M.lectura)}.</div>`}
