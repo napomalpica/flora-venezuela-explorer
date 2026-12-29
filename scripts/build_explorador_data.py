@@ -85,6 +85,8 @@ Salidas
    regionales_index.json con citas/URL completadas desde data-curacion/obras_complemento.csv
    y, para cada obra con polígono, `estados_sin_poligono`: estados declarados por la obra
    que su polígono no toca (el analizador aplica en ellos el criterio territorial).
+   `sin_desglose: true` = obra de varios estados que da a todas sus especies los mismos (única definición:
+   obras_sin_desglose, sobre evidencia.json); la aplica analisis.js -> obraDocumentaEstado.
 
 Uso
 ---
@@ -1264,8 +1266,25 @@ def build_obras(states_full):
         o.pop("resumen_origen", None)
         # Nombre del archivo del PDF local: solo sirve al pipeline (la web no nombra los archivos)
         o.pop("pdf_verificado", None)
+    sin_desglose = obras_sin_desglose(obras, load_json(OUT / "evidencia.json")["species"])
+    for o in obras:
+        o.pop("sin_desglose", None)
+        if o["id_obra"] in sin_desglose:
+            o["sin_desglose"] = True
+    log(f"   obras de varios estados sin desglose por especie: {len(sin_desglose)}")
     dump_json({"total_obras": len(obras), "obras": obras}, OUT / "obras.json")
     log(f"   campos completados desde obras_complemento.csv: {n}")
+
+
+def obras_sin_desglose(obras, evidencia) -> set[str]:
+    """Obras de varios estados que no dicen en cuál está cada especie: todas llevan los estados de la obra."""
+    estados = {o["id_obra"]: set(o.get("estados") or []) for o in obras}
+    out = {i for i, e in estados.items() if len(e) > 1}
+    for e in evidencia.values():
+        for oid, sts, *_ in e.get("reg") or []:
+            if sts and set(sts) != estados.get(oid):
+                out.discard(oid)
+    return out
 
 
 # ---------------------------------------------------------------------------

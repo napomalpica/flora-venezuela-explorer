@@ -800,21 +800,9 @@ export async function analyzeSelection(sel, { onProgress = () => {} } = {}) {
   return { sel, feature, bbox, perfil, areaM2, outsideM2: anyCrop ? 0 : outsideM2, perimKm, demMin, demMax, altitud, states, ups, ecos, fullStates, gps, gpsLocalities: localities, porFormacion: porFormacion ? { fuera: sinFormacionClara, contraste: C.meta.formacion_contraste, margenKm: C.meta.formacion_margen_km } : null, hitFeatures, works, crop, overlap, nCells: cells.size };
 }
 
-// Obras de varios estados que NO desglosan por especie (todas sus especies llevan los mismos
-// estados que la obra): no sabemos en cuál de esos estados está cada especie.
-const _sinDesglose = new Map();
-function sinDesglosePorEspecie(oid, meta, ev) {
-  if (_sinDesglose.has(oid)) return _sinDesglose.get(oid);
-  const est = new Set(meta.estados || []);
-  let r = est.size > 1;
-  if (r) for (const sp of ev.byObra.get(oid) || []) {
-    const rec = (ev.raw.species[String(sp)]?.reg || []).find((x) => x[0] === oid);
-    const sts = rec ? rec[1] : [];
-    if (sts.length && (sts.length !== est.size || sts.some((x) => !est.has(x)))) { r = false; break; }
-  }
-  _sinDesglose.set(oid, r);
-  return r;
-}
+// Obras de varios estados que NO desglosan por especie (todas sus especies llevan los mismos estados que la
+// obra): no sabemos en cuál está cada una. Lo calcula build_explorador_data.py → obras_sin_desglose (R25).
+const sinDesglosePorEspecie = (meta) => meta?.sin_desglose === true;
 
 /**
  * ¿La obra documenta por sí sola la especie en el estado? No, si cubre varios estados sin decir en cuál está cada
@@ -822,10 +810,11 @@ function sinDesglosePorEspecie(oid, meta, ev) {
  * Que la obra tenga área de estudio en el mapa no lo resuelve si el área pasa de un estado a otro: Meier (2004)
  * sumaba toda su lista a Distrito Capital y a Miranda, y Dorr (2014) a Portuguesa con el 5 % de su área (auditoría
  * del 2026-12-29). Sí lo resuelve si el área o el lugar donde cita la especie está en un solo estado.
- * Regla única del mapa, el panel, la ficha del estudio y el CSV (verificada con R25).
+ * Regla única del mapa, el panel, las fichas, las páginas para buscadores y el CSV (verificada con R25).
+ * `ev.raw.species` puede llevar solo la especie pedida (la ficha).
  */
 export function obraDocumentaEstado(oid, meta, ev, st, sp) {
-  if (!meta || !sinDesglosePorEspecie(oid, meta, ev)) return true;
+  if (!meta || !sinDesglosePorEspecie(meta)) return true;
   if (meta.lugares) {
     const lug = (ev.raw.species[String(sp)]?.reg || []).find((r) => r[0] === oid)?.[2] || [];
     return lug.some((k) => { const e = meta.lugares[k]?.estados || []; return e.length === 1 && e[0] === st; });
@@ -868,7 +857,7 @@ const claveLugar = (oid, lugar) => `${oid}#${lugar}`;
  * En todo potencial, la altitud de la especie debe ser compatible con la del área.
  */
 function obraConLugares(oid, meta, { ev, spatialHit, fullCover, enZona, stSet, fullSet, demMin, demMax }) {
-  const sinDesglose = sinDesglosePorEspecie(oid, meta, ev);
+  const sinDesglose = sinDesglosePorEspecie(meta);
   const clase = new Map();   // lugar → "todo" (presencia) | "toca" (entra solo en parte) | "posible" (sin sitio preciso)
   for (const [k, L] of Object.entries(meta.lugares)) {
     // un lugar de otro estado cuyo polígono solo comparte el límite con el área no cuenta en ella
@@ -975,13 +964,13 @@ function applicableWorks({ obras, ev, withGeom, spatialHit, fullCover, enZona, p
     // Obra sin desglose por especie (criterio territorial): solo las especies que otra fuente
     // registra en el estado del área, y con altitud compatible (Catálogo o respaldo; si no, la
     // consolidada). Decisión del autor (2026-12-02): no se lista la obra completa.
-    const acotar = !parcial && type !== "rega" && sinDesglosePorEspecie(oid, meta, ev);
+    const acotar = !parcial && type !== "rega" && sinDesglosePorEspecie(meta);
     const estadosArea = acotar ? new Set([...(withGeom.has(oid) ? meta.estados_sin_poligono || [] : meta.estados || [])].filter((s) => stSet.has(s))) : null;
     // Obra sin desglose cuya área de estudio está en varios estados y la zona solo cubre alguno: en él cuentan las
     // especies que otra fuente registra allí; las demás son potenciales (obraDocumentaEstado).
     const completosObra = (meta.estados || []).filter((s) => fullSet.has(s));
     const repartir = (type === "rega" || parcial) && !fullCover.has(oid) && completosObra.length > 0
-      && completosObra.length < meta.estados.length && sinDesglosePorEspecie(oid, meta, ev);
+      && completosObra.length < meta.estados.length && sinDesglosePorEspecie(meta);
     let descartadas = 0, fueraAlt = 0;
     for (const sp of ev.byObra.get(oid) || []) {
       if (repartir) {

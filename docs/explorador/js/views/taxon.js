@@ -3,7 +3,8 @@
 import { DB, loadJSON, taxonHref, speciesFromArg, getFicha, getObras, getEcoFlora, getRespaldo, getInvasoras, norm, clave } from "../store.js";
 import { dibujarEsequibo } from "../esequibo.js";
 import { evidenceDef, orderedKeys } from "../evidence.js";
-import { STATES, CONS, BASEMAPS, EVIDENCE, REFS, refFull, STATE_LIST_KEYS, COUNTED_KEYS, AUDIT_KEYS, EVIDENCE_BY_KEY, cuentaComoPresencia, refName, refIn, refCite, refParen, citaEnTexto, notaPosterior, synStatus, RESPALDO_NIVELES, NOMBRES_CUESTIONADOS, CUESTIONADA_DOCUMENTADA, ENDEMISMO_DUDA, CUESTIONADA_POWO, REGISTRO_DUDOSO, INVASORAS, gradoInvasion, citaFicha, enlacesAviso, PROYECTO, CORRECCIONES_GBIF, ESTATUS_CULTIVADA } from "../config.js";
+import { obraDocumentaEstado } from "../analisis.js";
+import { STATES, CONS, BASEMAPS, EVIDENCE, REFS, refFull, STATE_LIST_KEYS, COUNTED_KEYS, AUDIT_KEYS, EVIDENCE_BY_KEY, cuentaComoPresencia, refName, refIn, refCite, refParen, citaEnTexto, notaPosterior, synStatus, RESPALDO_NIVELES, NOMBRES_CUESTIONADOS, CUESTIONADA_DOCUMENTADA, ENDEMISMO_DUDA, CUESTIONADA_POWO, REGISTRO_DUDOSO, INVASORAS, gradoInvasion, citaFicha, enlacesAviso, PROYECTO, CORRECCIONES_GBIF, ESTATUS_CULTIVADA, COLUMNA_FICHA, RESPALDO_MOTIVOS } from "../config.js";
 import { $, $$, esc, safeUrl, fmt, nEspecies, sciName, sciAuth, consBadge, evBadge, toast, ICONS, loadVendor, mapTouchOptions, MAP_LOCALE } from "../ui.js";
 
 let miniMap = null;
@@ -66,18 +67,37 @@ export async function render(root, { args }) {
   const put = (st, k, v = true) => { if (!matrix.has(st)) matrix.set(st, {}); matrix.get(st)[k] = v; };
   for (const k of STATE_LIST_KEYS) for (const st of E[k] || []) put(st, k);
   for (const k of COUNTED_KEYS) for (const [st, n] of Object.entries(E[k] || {})) put(st, k, n);
-  for (const [obra, sts] of E.reg || []) for (const st of sts) { const cur = matrix.get(st)?.reg || []; put(st, "reg", [...cur, obra]); }
+  const porObra = (st, obra) => put(st, "reg", [...(matrix.get(st)?.reg || []), obra]);
+  // Un estudio que abarca varios estados y no dice en cuál está cada planta solo cuenta en un estado si otra
+  // fuente la registra allí (analisis.js → obraDocumentaEstado); si no, va aparte: «también podría crecer en…»
+  const posibles = new Map();
+  for (const [obra, sts] of E.reg || []) for (const st of sts) {
+    if (obraDocumentaEstado(obra, obras.get(obra), { raw: ev }, st, sp.id)) porObra(st, obra);
+    else posibles.set(st, [...(posibles.get(st) || []), obra]);
+  }
+  for (const [st, os] of [...posibles]) if (Object.keys(matrix.get(st) || {}).some(cuentaComoPresencia)) { for (const o of os) porObra(st, o); posibles.delete(st); }
   const evKeys = orderedKeys(new Set([...matrix.values()].flatMap((o) => Object.keys(o))));
   const states = [...matrix.keys()].sort((a, b) => (STATES[a] || a).localeCompare(STATES[b] || b));
   // Estados con presencia: los que tienen alguna evidencia que no sea dudosa («?»), «Sin desglose» ni de
   // planta cultivada (config.js → cuentaComoPresencia), igual que el minimapa de la ficha (auditoría H03)
   const statesPres = states.filter((st) => Object.keys(matrix.get(st)).some(cuentaComoPresencia));
   const statesCult = states.filter((st) => !statesPres.includes(st) && Object.keys(matrix.get(st)).some((k) => EVIDENCE_BY_KEY[k]?.cultivated));
-  const nSoloDud = states.length - statesPres.length - statesCult.length;
-  const txtSoloDud = [
-    nSoloDud ? `${fmt(nSoloDud)} entidad${nSoloDud === 1 ? "" : "es"} con cita dudosa o sin desglose, que no se cuenta${nSoloDud === 1 ? "" : "n"} como presencia` : "",
-    statesCult.length ? `${fmt(statesCult.length)} entidad${statesCult.length === 1 ? "" : "es"} con registros de planta cultivada (${statesCult.map((st) => esc(STATES[st] || st)).join(", ")}), que no se cuenta${statesCult.length === 1 ? "" : "n"} como presencia silvestre` : "",
-  ].filter(Boolean).join("; ");
+  const nomEstados = (L) => lista(L.map((st) => `<b>${esc(STATES[st] || st)}</b>`).sort((x, y) => x.localeCompare(y, "es")));
+  const statesDud = states.filter((st) => !statesPres.includes(st) && !statesCult.includes(st) && Object.keys(matrix.get(st)).some((k) => EVIDENCE_BY_KEY[k]?.doubtful));
+  const statesSin = states.filter((st) => !statesPres.includes(st) && !statesCult.includes(st) && !statesDud.includes(st));
+  const obrasPos = [...new Set([...posibles.values()].flat())];
+  const citanPos = `${lista(obrasPos.map((o) => esc(obraCite(obras, o))))} la cita${obrasPos.length === 1 ? "" : "n"}`;
+  // Lo que no se cuenta como presencia, en frases sueltas debajo de la cifra de estados
+  const aparte = [
+    posibles.size && (statesPres.length
+      ? `También podría crecer en ${nomEstados([...posibles.keys()])}: ${citanPos} en un área que abarca varios estados, sin decir en cuál.`
+      : `${mayus(citanPos)} en un área que abarca ${nomEstados([...posibles.keys()])}, sin decir en cuál de esos estados.`),
+    statesCult.length && `Se ha registrado cultivada en ${nomEstados(statesCult)}; no se cuenta como planta silvestre.`,
+    statesDud.length && `El registro de ${nomEstados(statesDud)} es dudoso y no se cuenta.`,
+    statesSin.length && `El dato de ${nomEstados(statesSin)} no tiene una fuente clara y no se cuenta.`,
+  ].filter(Boolean);
+  const dosColumnas = [["gg", "hg"], ["gp", "hp"]].some(([g, h]) => evKeys.includes(g) && evKeys.includes(h));
+  const colFicha = (k) => COLUMNA_FICHA[k] || evidenceDef(k).short;
 
   const endSources = [sp.endCat && refIn("catalogo"), sp.endLr && refIn("libroRojo"), sp.endPowo && refIn("wcvp")].filter(Boolean);
   // Especie publicada después de la copia de la WCVP: POWO aún no tiene su página
@@ -134,20 +154,20 @@ export async function render(root, { args }) {
     <div class="taxon-main">
       <section id="sec-general" class="t-sec">
         <h2>Información general</h2>
-        ${AV && R && R.n !== 4 ? respaldoNotice(R, AV, W) : ""}
+        ${AV && R && R.n !== 4 ? respaldoNotice(R, AV) : ""}
         ${R?.q ? cuestionadaBlock(R, RN, obras, sp, P) : ""}
         <dl class="facts">
           <dt>Estatus biogeográfico</dt><dd>${esc(bioLabel)}${CC ? `<br><span class="small">${esc(refIn("catalogo"))}${CC[1].length ? `, p. ${esc(CC[1].join(", "))}` : ""}: «${esc(CC[0])}».</span>` : ""}${endSources.length ? ` <span class="muted">(${endSources.map(esc).join("; ")})</span>` : ""}${NP ? `<br><span class="note">${esc(notaPosterior(NP, M.nombres_posteriores.wcvp_fecha))}</span>` : ""}${ED.length ? endemismoDudaBlock(ED) : notaFuera(sp, P)}${griisNota(G, sp, W)}${notaZonaCercana(sp, W, wcvp?.areas, M)}${invasoraBlock(IV, invDB, sp)}</dd>
-          ${RN ? `<dt>Respaldo de la presencia</dt><dd>${esc(RN.label)} <a class="small" href="#/especies?resp=${sp.resp}">(ver todas)</a><br><span class="small muted">${esc(RN.explicaEspecie && estatusWcvp(W) ? RN.explicaEspecie.replace("{estatus}", estatusWcvp(W)) : RN.explica)}${R?.d ? ` Documentada por: ${esc(R.d)}.` : ""}</span></dd>` : ""}
+          ${RN ? `<dt>Respaldo de la presencia</dt><dd>${esc(RN.label)} <a class="small" href="#/especies?resp=${sp.resp}">(ver todas)</a><br><span class="small muted">${esc(respaldoTexto(RN, R, W))}</span></dd>` : ""}
           <dt>Familia</dt><dd><a href="#/familia/${encodeURIComponent(sp.family)}">${esc(sp.family)}</a></dd>
           <dt>Género</dt><dd><a href="#/especies?genus=${encodeURIComponent(sp.genus)}"><i>${esc(sp.genus)}</i></a> (${nEspecies((DB.genera.get(sp.genus) || []).length)} en Venezuela${sp.cuenta ? "" : ", sin contar esta"})</dd>
           <dt>Grupo</dt><dd>${esc(sp.clade)}</dd>
           ${nombreCatalogoBlock(CN, sp, W)}
-          ${W?.hy ? `<dt>Origen híbrido</dt><dd>${esc(W.hy === "g" ? "Híbrido entre dos géneros (notogénero)" : "Híbrido entre dos especies (notoespecie)")}${W.hf || W.hfg ? `: ${formulaHibrido(W.hf || W.hfg)}` : ""} <span class="muted">(${esc(refIn("wcvp"))}${!W.hf && W.hfg ? "; fórmula del género" : ""})</span><br><span class="muted">El signo «×» del nombre lo indica.</span></dd>` : ""}
+          ${W?.hy ? `<dt>Origen híbrido</dt><dd>${esc(W.hy === "g" ? "Híbrido entre dos géneros" : "Híbrido entre dos especies")}${W.hf || W.hfg ? `: ${formulaHibrido(W.hf || W.hfg)}` : ""} <span class="muted">(${esc(refIn("wcvp"))}${!W.hf && W.hfg ? "; fórmula del género" : ""})</span><br><span class="muted">El signo «×» del nombre lo indica.</span></dd>` : ""}
           <dt>Forma de vida</dt><dd>${formaDeVida(sp, W)}</dd>
           ${W?.cl ? `<dt>Clima donde vive</dt><dd>${esc(W.cl.charAt(0).toUpperCase() + W.cl.slice(1))} <span class="muted">${esc(refParen("wcvp"))}</span></dd>` : ""}
-          <dt>Altitud</dt><dd>${altText(sp.altMin, sp.altMax)}${sp.altMin != null || sp.altMax != null ? ` <span class="muted">(todas las fuentes; ver «Altitud por fuente»)</span>` : ""}</dd>
-          ${sp.note ? `<dt>Nota de curación</dt><dd>${esc(sp.note)}</dd>` : ""}
+          <dt>Altitud</dt><dd>${altText(sp.altMin, sp.altMax)}${sp.altMin != null || sp.altMax != null ? ` <span class="muted">(reúne todas las fuentes; la de cada una, en «Altitud según cada fuente»)</span>` : ""}</dd>
+          ${sp.note ? `<dt>Aclaración</dt><dd>${esc(sp.note)}</dd>` : ""}
         </dl>
       </section>
 
@@ -164,28 +184,30 @@ export async function render(root, { args }) {
 
       <section id="sec-venezuela" class="t-sec">
         <h2>Distribución en Venezuela</h2>
-        ${!states.length ? `<div class="no-loc"><strong>Sin ubicación precisa en Venezuela.</strong> El taxón está registrado para el país en ${sp.src.map((i) => esc(M.fuentes[i])).join(", ")}, pero ninguna fuente cargada (${esc(refName("catalogo"))}, GBIF, PteridoPortal, bibliografía regional ni protólogos leídos) aporta un estado o una coordenada. <a href="#/especies?ubic=no">Ver todas las especies en esta situación</a>.</div>` : ""}
-        <p class="sentence">${states.length ? `${statesPres.length ? `Presente en <strong>${fmt(statesPres.length)}</strong> de 24 entidades federales${txtSoloDud ? ` (más ${txtSoloDud})` : ""}` : `Sin presencia confirmada en ninguna entidad federal: solo ${txtSoloDud}`}, según ${fmt(evKeys.length)} tipo${evKeys.length === 1 ? "" : "s"} de evidencia${evKeys.length === 1 ? "" : ", uno por columna. La coordenada y el estado declarado de un mismo ejemplar van en columnas distintas"}.` : "Sin evidencia por estado."}</p>
+        ${!states.length && !posibles.size ? `<div class="no-loc"><strong>No se sabe en qué parte de Venezuela crece.</strong> ${sp.src.length ? `Figura en el país según ${lista(sp.src.map((i) => esc(M.fuentes[i])))}, pero n` : "N"}inguna de las fuentes consultadas dice en qué estado. <a href="#/especies?ubic=no">Ver otras plantas en el mismo caso</a>.</div>` : ""}
+        ${statesPres.length ? `<p class="sentence">${sp.cuenta ? "Registrada" : "Con este nombre, registrada"} ${statesPres.length === 1 ? `solo en <strong>${esc(STATES[statesPres[0]] || statesPres[0])}</strong>` : `en <strong>${fmt(statesPres.length)}</strong> de las 24 entidades del país`}.</p>` : states.length || posibles.size ? `<p class="sentence">Ninguna fuente confirma en qué estado crece${statesCult.length ? " silvestre" : ""}.</p>` : ""}
+        ${aparte.map((x) => `<p class="sentence">${x}</p>`).join("")}
+        ${states.length ? `<p class="small muted">Cada columna es una fuente.${dosColumnas ? " Un mismo ejemplar puede contar en dos: en la de herbarios, por el estado donde se recolectó, y en la de coordenadas, si las tiene." : ""}</p>` : ""}
         ${states.length ? `<div class="table-wrap"><table class="ev-matrix">
-          <thead><tr><th>Estado</th>${evKeys.map((k) => { const d = evidenceDef(k); return `<th title="${esc(d.desc)}"><span class="sw" style="background:${d.color}"></span>${esc(d.short)}</th>`; }).join("")}</tr></thead>
+          <thead><tr><th>Estado</th>${evKeys.map((k) => { const d = evidenceDef(k); return `<th title="${esc(d.desc)}"><span class="sw" style="background:${d.color}"></span>${esc(colFicha(k))}</th>`; }).join("")}</tr></thead>
           <tbody>${states.map((st) => `<tr><th><a href="#/mapa?area=estado:${st}&q=${encodeURIComponent(sp.name)}${sp.cuenta ? "" : `&resp=${sp.resp}`}">${esc(STATES[st] || st)}</a></th>${evKeys.map((k) => {
             const v = matrix.get(st)[k];
             if (v == null) return "<td></td>";
-            if (k === "reg") return `<td class="yes" title="${esc(v.map((o) => obraCite(obras, o)).join("; "))}">${fmt(v.length)} obra${v.length > 1 ? "s" : ""}</td>`;
-            if (typeof v === "number") return `<td class="yes">${fmt(v)} reg.</td>`;
+            if (k === "reg") return `<td class="yes" title="${esc(v.map((o) => obraCite(obras, o)).join("; "))}">${fmt(v.length)} estudio${v.length > 1 ? "s" : ""}</td>`;
+            if (typeof v === "number") return `<td class="yes">${fmt(v)} ejemplar${v === 1 ? "" : "es"}</td>`;
             return `<td class="yes">✓</td>`;
           }).join("")}</tr>`).join("")}</tbody></table></div>` : ""}
-        ${AUDIT_KEYS.filter((k) => evKeys.includes(k)).map((k) => `<p class="note">«${esc(evidenceDef(k).short)}»: ${esc(evidenceDef(k).desc)}</p>`).join("")}
+        ${AUDIT_KEYS.filter((k) => evKeys.includes(k)).map((k) => `<p class="note">«${esc(colFicha(k))}»: ${esc(evidenceDef(k).desc)}</p>`).join("")}
         ${municipiosBlock(munDB, sp, obras, P)}
         ${correccionesBlock(corrDB?.species[String(sp.id)] || [], corrDB?.meta)}
         ${etiquetaBlock(ET, etqDB?.meta)}
-        ${protologoBlock(P)}
+        ${protologoBlock(P, !!R?.q)}
         ${altitudeBySource(F, E, obras, P, ET)}
       </section>
 
       <section id="sec-global" class="t-sec">
         <h2>Distribución global</h2>
-        ${W ? globalDist(W, wcvp.areas, sp) : NP ? `<p>${esc(notaPosterior(NP, M.nombres_posteriores.wcvp_fecha))}</p>` : `<p class="muted">Sin datos WCVP cargados.</p>`}
+        ${W ? globalDist(W, wcvp.areas, sp) : NP ? `<p>${esc(notaPosterior(NP, M.nombres_posteriores.wcvp_fecha))}</p>` : `<p class="muted">La WCVP no da la distribución de esta especie.</p>`}
       </section>
 
       <section id="sec-conservacion" class="t-sec">
@@ -218,23 +240,23 @@ export async function render(root, { args }) {
       </section>
 
       <section id="sec-sinonimos" class="t-sec">
-        <h2>Sinónimos vinculados</h2>
-        ${sp.synonyms.length ? `<p class="small muted">Autor de cada nombre según la WCVP ${esc(refParen("wcvp"))}. Sin autor: el nombre de la fuente no está tal cual en la WCVP (p. ej. una variante de grafía).</p>` : ""}
-        ${sp.synonyms.length ? `<div class="table-wrap"><table class="syn-table"><thead><tr><th>Nombre</th><th>Estatus</th><th>Familia original</th><th>Registrado en</th></tr></thead><tbody>
+        <h2>Sinónimos</h2>
+        ${sp.synonyms.length ? `<p class="small muted">Otros nombres con los que las fuentes citan esta planta, con su autor según la WCVP ${esc(refParen("wcvp"))}. Si falta el autor, la WCVP no recoge el nombre escrito así.</p>` : ""}
+        ${sp.synonyms.length ? `<div class="table-wrap"><table class="syn-table"><thead><tr><th>Nombre</th><th>Qué es</th><th>Familia en la fuente</th><th>Fuente</th></tr></thead><tbody>
           ${sp.synonyms.map((s) => `<tr><td>${sciAuth(s.name, s.author)}</td><td>${esc(synStatus(s.status))}</td><td>${esc(s.origFamily)}</td><td>${s.src.map((i) => esc(M.fuentes[i])).join(", ")}</td></tr>`).join("")}</tbody></table></div>`
-          : `<p class="muted">Sin sinónimos en las fuentes nacionales.</p>`}
+          : `<p class="muted">El portal no tiene sinónimos de esta especie.</p>`}
       </section>
 
       <section id="sec-bibliografia" class="t-sec">
         <h2>Bibliografía</h2>
-        <p>Registrada para Venezuela en: ${sp.src.map((i) => evBadge(evidenceDef(`src${i}`))).join(" ")}</p>
-        <h3>Obras regionales que citan la especie</h3>
+        <p>Fuentes generales que la registran en Venezuela: ${sp.src.map((i) => evBadge(evidenceDef(`src${i}`))).join(" ")}</p>
+        <h3>Floras y estudios que la citan</h3>
         ${(F.regionales || []).length ? `<ol class="biblio">${F.regionales.map((r) => {
           const o = obras.get(r.id);
           return `<li><p>${o ? `${esc(o.cita_completa)}${safeUrl(o.url) ? ` <a href="${esc(safeUrl(o.url))}" target="_blank" rel="noopener">Enlace ↗</a>` : ""}` : esc(r.id)}</p>
-            ${pdfRefs.has(r.id) ? `<p class="small">Localizada en ${pageRefs(pdfRefs.get(r.id), pdfc)}</p>` : ""}
-            <p class="muted">Citada como ${r.nombre_obra ? r.nombre_obra.split(/;\s*/).map((n) => sciName(n)).join("; ") : "—"}${r.states?.length ? ` · ${r.states.map((s) => esc(STATES[s] || s)).join(", ")}` : ""}${r.states_cult?.length ? ` · cultivada en ${r.states_cult.map((s) => esc(STATES[s] || s)).join(", ")} (no es presencia silvestre)` : r.cultivada ? " · cultivada según la obra (no es presencia silvestre)" : ""}${r.lugares?.length && o?.lugares ? ` · ${r.lugares.map((k) => esc(o.lugares[k]?.nombre || k)).join("; ")}` : ""}${r.alt_min != null || r.alt_max != null ? ` · ${altText(r.alt_min, r.alt_max)}` : ""}${r.notas ? ` · ${esc(r.notas)}` : ""}</p></li>`;
-        }).join("")}</ol>` : `<p class="muted">La especie no aparece en las ${fmt(obras.size)} obras regionales indexadas.</p>`}
+            ${pdfRefs.has(r.id) ? `<p class="small">Se nombra en: ${pageRefs(pdfRefs.get(r.id), pdfc)}</p>` : ""}
+            ${detalleEstudio(r, o, sp, obras, ev)}</li>`;
+        }).join("")}</ol>` : `<p class="muted">Ninguna de las ${fmt(obras.size)} floras y estudios que reúne el portal la cita.</p>`}
         <h3>Referencias citadas en esta ficha</h3>
         <ul class="biblio refs" id="refs-ficha"></ul>
         <h3>La especie en otras bases de datos</h3>
@@ -262,18 +284,19 @@ export async function render(root, { args }) {
       <div class="side-card">
         <div id="taxon-map" class="taxon-map"></div>
         <div class="map-legend-mini">
-          <span>Nº de tipos de evidencia por estado:</span>
+          <span>Cuántas fuentes la registran en cada estado:</span>
           <div class="ramp sm">${EV_RAMP.slice(1).map((c, i) => `<span style="background:${c}" title="${i + 1}"></span>`).join("")}</div>
           <div class="ramp-l"><span>1</span><span>${EV_RAMP.length - 1}+</span></div>
-          ${evKeys.some((k) => evidenceDef(k).doubtful) ? `<span class="muted small">Contorno azul discontinuo: registro dudoso («?») de Hokche et al. (2008) o de un protólogo; no se cuenta como evidencia.</span>` : ""}
-          ${evKeys.some((k) => evidenceDef(k).cultivated) ? `<span class="muted small">Contorno ocre punteado: planta cultivada (ejemplar de herbario, material de una revisión o planta cultivada según una obra regional); documenta el cultivo, no la presencia silvestre.</span>` : ""}
+          ${evKeys.some((k) => evidenceDef(k).doubtful) ? `<span class="muted small">Contorno azul discontinuo: registro dudoso, no se cuenta.</span>` : ""}
+          ${evKeys.some((k) => evidenceDef(k).cultivated) ? `<span class="muted small">Contorno ocre punteado: solo cultivada.</span>` : ""}
+          ${posibles.size ? `<span class="muted small">Contorno rojizo discontinuo: podría crecer allí, sin confirmar.</span>` : ""}
           <span id="gps-legend" class="muted small"></span>
         </div>
       </div>
       <div class="side-card facts-mini">
         <div><b>${fmt(statesPres.length)}</b><span>estados</span></div>
-        <div><b>${fmt(Object.values(E.gg || {}).reduce((a, b) => a + b, 0) + Object.values(E.gp || {}).reduce((a, b) => a + b, 0))}</b><span>registros GPS</span></div>
-        <div><b>${fmt((F.regionales || []).length)}</b><span>obras regionales</span></div>
+        <div><b>${fmt(Object.values(E.gg || {}).reduce((a, b) => a + b, 0) + Object.values(E.gp || {}).reduce((a, b) => a + b, 0))}</b><span>ejemplares con coordenadas</span></div>
+        <div><b>${fmt((F.regionales || []).length)}</b><span>floras y estudios</span></div>
         <div><b>${fmt(sp.synonyms.length)}</b><span>sinónimos</span></div>
       </div>
       <a class="btn-primary block" href="#/mapa?q=${encodeURIComponent(sp.name)}${sp.cuenta ? "" : `&resp=${sp.resp}`}&capas=estados,gps">Abrir en el mapa</a>
@@ -285,7 +308,7 @@ export async function render(root, { args }) {
     document.getElementById(`sec-${a.dataset.sec}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
   }));
   referenciasFicha(root, invDB, IV, ED, obras);
-  drawMap(ficha, matrix, sp.id);
+  drawMap(ficha, matrix, sp.id, posibles);
   loadGallery(sp);
 }
 
@@ -315,18 +338,38 @@ function formaDeVida(sp, W) {
   const wcvp = W?.lf ? `${esc(W.lf.charAt(0).toUpperCase() + W.lf.slice(1))}${cita("wcvp")}` : "";
   if (sp.habitSrc === 0) return `${esc(sp.habit)}${cita("catalogo")}${W?.lf && W.lf.toLowerCase() !== sp.habit.toLowerCase() ? `<br>${wcvp}` : ""}`;
   if (wcvp) return wcvp;
-  if (sp.habit === "No especificado") return `Sin dato en el Nuevo Catálogo de la Flora Vascular de Venezuela ${esc(refParen("catalogo"))} ni en la WCVP ${esc(refParen("wcvp"))}`;
+  if (sp.habit === "No especificado") return `No la dan ni ${esc(refCite("catalogo"))} ni la WCVP ${esc(refParen("wcvp"))}`;
   return `${esc(sp.habit)}${sp.habit === "Palma" ? ` <span class="muted">(por su familia, Arecaceae)</span>` : ""}`;
 }
 
-function respaldoNotice(R, RN, W) {
-  const fnt = [
-    R.g ? `${fmt(R.g)} registro${R.g === 1 ? "" : "s"} en GBIF` : "",
-    R.p ? `${fmt(R.p)} registro${R.p === 1 ? "" : "s"} en PteridoPortal` : "",
-  ].filter(Boolean).join(" y ");
-  const gpsTxt = R.gps ? `${fmt(R.gps)} punto${R.gps === 1 ? "" : "s"} GPS válido${R.gps === 1 ? "" : "s"}` : "sin coordenadas GPS válidas";
-  const geoTxt = W?.geo ? ` Según la WCVP, su distribución conocida es: ${esc(W.geo)}.` : "";
-  return `<div class="respaldo-box ${RN.aviso.alertCls}"><strong>${esc(RN.label)}: hay que corroborarla.</strong> POWO/WCVP no registra esta especie en Venezuela y ninguna obra venezolana de las consultadas la cita; la documentan únicamente ${fnt || "registros de herbario"} (${gpsTxt}; ${esc(R.m)}).${geoTxt} ${esc(RN.aviso.nota)}</div>`;
+// Lo que dice cada estudio de esta planta: estados, lugares, altitud y el nombre que usa, si es otro
+function detalleEstudio(r, o, sp, obras, ev) {
+  const nombres = (l) => esc(lista(l.map((s) => STATES[s] || s)));
+  const sts = r.states || [], firmes = sts.filter((st) => obraDocumentaEstado(r.id, o, { raw: ev }, st, sp.id)), vagos = sts.filter((st) => !firmes.includes(st));
+  const otros = (r.nombre_obra || "").split(/;\s*/).filter((n) => n && !(n === sp.name || n.startsWith(`${sp.name} `)));
+  const partes = [
+    otros.length && `La cita como ${lista(otros.map((n) => sciName(n)))}.`,
+    firmes.length && `<b>${nombres(firmes)}</b>.`,
+    vagos.length && `El estudio abarca ${nombres(o.estados || sts)}, sin decir en cuál de esos estados está esta planta.`,
+    r.states_cult?.length ? `Cultivada en ${nombres(r.states_cult)}.` : r.cultivada && "Solo la cita como cultivada.",
+    r.lugares?.length && o?.lugares && `Lugares: ${r.lugares.map((k) => esc(o.lugares[k]?.nombre || k)).join("; ")}.`,
+    (r.alt_min != null || r.alt_max != null) && `Altitud: ${altText(r.alt_min, r.alt_max)}.`,
+  ].filter(Boolean);
+  return `${partes.length ? `<p class="small">${partes.join(" ")}</p>` : ""}${r.notas ? `<p class="muted small">En la obra: ${esc(r.notas)}</p>` : ""}`;
+}
+
+// Por qué la especie tiene ese nivel de respaldo, en una frase (config.js → RESPALDO_NIVELES: ficha, fichaPor)
+function respaldoTexto(RN, R, W) {
+  if (RN.explicaEspecie && estatusWcvp(W)) return RN.explicaEspecie.replace("{estatus}", estatusWcvp(W));
+  return RN.fichaPor?.[R?.d] || RN.ficha || RN.explica;
+}
+
+function respaldoNotice(R, RN) {
+  const n = (R.g || 0) + (R.p || 0);
+  const fnt = n === 1 ? `en ${R.g ? "GBIF" : "PteridoPortal"}` : lista([R.g && `${fmt(R.g)} en GBIF`, R.p && `${fmt(R.p)} en PteridoPortal`].filter(Boolean));
+  // Motivos de la auditoría (respaldo.json → m) en lenguaje llano; los que ya dice la frase no se repiten
+  const motivos = String(R.m || "").split(", ").map((x) => (x in RESPALDO_MOTIVOS ? RESPALDO_MOTIVOS[x] : `${x}.`)).filter(Boolean);
+  return `<div class="respaldo-box ${RN.aviso.alertCls}"><strong>Falta confirmar que crezca en Venezuela.</strong> POWO no la registra en el país y ninguna de las obras venezolanas consultadas la da por presente: solo hay ${n === 1 ? "un ejemplar" : "ejemplares"} de herbario${fnt ? ` (${fnt})` : ""}${R.gps ? "" : ", sin coordenadas fiables"}. ${esc(motivos.join(" "))} ${esc(RN.aviso.nota)}</div>`;
 }
 
 // Nombre cuestionado por la bibliografía (respaldo.json → q, qp; config.js → NOMBRES_CUESTIONADOS): cada
@@ -535,7 +578,7 @@ function descriptionBlock(sp, desc, powoUrl, gbif, obras, pdfRefs, pdfc) {
     }
     parts.push(`<p class="small muted">Estas descripciones vienen de monografías y revisiones publicadas, a menudo hechas con plantas de otros países: el hábitat y las medidas pueden no coincidir del todo con las poblaciones venezolanas.</p>`);
   } else {
-    parts.push(`<p class="muted">GBIF no tiene una descripción con licencia abierta de esta especie.</p>`);
+    parts.push(`<p class="muted">No hay una descripción de esta especie que se pueda publicar aquí con licencia abierta.</p>`);
   }
   // Obras que tratan la especie, con la página del PDF donde aparece
   // Solo obras de tipo monografía, sinopsis, novedad taxonómica o flora: son las que suelen incluir descripciones.
@@ -543,7 +586,7 @@ function descriptionBlock(sp, desc, powoUrl, gbif, obras, pdfRefs, pdfc) {
   const treated = [...pdfRefs.entries()].map(([obra, hits]) => ({ obra, hits, meta: obras.get(obra) }))
     .filter((x) => x.meta && (DESCRIPTIVE.test(x.meta.categoria || "") || DESCRIPTIVE.test(x.meta.titulo || "")));
   if (treated.length) {
-    parts.push(`<h3>Tratamiento taxonómico en obras venezolanas</h3><p class="small muted">Monografías, sinopsis y floras integradas que tratan la especie; la descripción puede consultarse en la página indicada.</p><ul class="plain">${treated.map((x) => `<li><strong>${esc(x.meta.autores)} (${esc(x.meta.anio)}).</strong> ${esc(x.meta.titulo)} — ${pageRefs(x.hits, pdfc)}</li>`).join("")}</ul>`);
+    parts.push(`<h3>Dónde leer más sobre la especie</h3><p class="small muted">Monografías y floras venezolanas que la tratan, con la página.</p><ul class="plain">${treated.map((x) => `<li><strong>${esc(x.meta.autores)} (${esc(x.meta.anio)}).</strong> ${esc(x.meta.titulo)} — ${pageRefs(x.hits, pdfc)}</li>`).join("")}</ul>`);
   }
   return parts.join("");
 }
@@ -633,7 +676,7 @@ function notaFuera(sp, P) {
   const R = P.filter((r) => r.fuera);
   if (!R.length) return "";
   const paises = [...new Set(R.map((r) => r.fuera))].join(", ");
-  return `<br><span class="note">Según la bibliografía, también existe fuera del país (${esc(paises)}): ${R.map((r) => `${esc(citaEnTexto(r.corta))}${r.p ? `, p. ${esc(r.p)}` : ""}`).join("; ")}. Detalle en «Publicación original».</span>`;
+  return `<br><span class="note">Según otras obras, también vive fuera del país (${esc(paises)}): ${R.map((r) => `${esc(citaEnTexto(r.corta))}${r.p ? `, p. ${esc(r.p)}` : ""}`).join("; ")}. El detalle está en «Distribución en Venezuela».</span>`;
 }
 
 // Nota de las correcciones automáticas de registros de herbario de GBIF y PteridoPortal (correcciones_gbif.json;
@@ -643,40 +686,29 @@ function correccionesBlock(L, meta) {
   if (!L.length) return "";
   const T = CORRECCIONES_GBIF.tipos;
   const est = (s) => (s ? esc(STATES[s] || s) : "el mar o fuera del país");
-  const ej = (n) => `${fmt(n)} ejemplar${n === 1 ? "" : "es"}`;
-  const coord = (e) => `${e.lat.toLocaleString("es")}, ${e.lon.toLocaleString("es")}`;
-  const fte = (e) => esc(CORRECCIONES_GBIF.fuentes[e.f || "G"] || e.f);
+  const ej = (e) => `${fmt(e.n)} ejemplar${e.n === 1 ? "" : "es"}${e.inst ? ` de la colección ${esc(e.inst)}` : ""} en ${esc(CORRECCIONES_GBIF.fuentes[e.f || "G"] || e.f)}`;
+  const coord = (e) => `${e.lat.toLocaleString("es")}; ${e.lon.toLocaleString("es")}`;
+  const rango = (a, b) => `entre ${fmt(a)} y ${fmt(b)} m`;
+  const segunCat = (e) => (e.cat ? ` ${esc(refCite("catalogo"))} la dan ${rango(e.cat[0], e.cat[1])}.` : "");
+  const que = (e) => {
+    if (e.t === "coord_aprox") return `${ej(e)}: la altitud de la etiqueta difiere en más de ${fmt(meta?.parametros?.max_dif_altitud_dem_m ?? 800)} m de la del terreno alrededor de su coordenada.`;
+    if (e.t === "coord_erronea") return `${ej(e)}, con la coordenada ${coord(e)}. ${e.nota ? esc(e.nota) : `Otros ejemplares del mismo colector, día y localidad están a ${fmt(e.km)} km, en ${est(e.estado)}.`}`;
+    if (e.t === "otro_pais") return `${ej(e)}, recolectado${e.n === 1 ? "" : "s"} en ${esc(e.lugar)}, ${esc(e.pais)}.`;
+    if (e.t === "ident_dudosa") return `${ej(e)}, con la coordenada ${coord(e)}. ${esc(e.nota)}`;
+    if (e.t === "redeterminado") return `${esc(e.col)}${e.inst ? ` (${esc(e.inst)})` : ""}: ${e.dup ? `otro pliego de la misma recolección, en ${esc(e.dup)}, está identificado como ${sciName(e.como)} (${esc(e.det)})` : `GBIF ya lo identifica como ${sciName(e.como)}`}.`;
+    if (e.t === "alt_atipica") return `${ej(e)}, con ${fmt(e.alt)} m en la etiqueta. Los demás ${fmt(e.otros)} ejemplares están ${rango(e.min, e.max)}.${segunCat(e)}`;
+    if (e.t === "alt_cumbre") return `${ej(e)}, con ${fmt(e.alt)} m en la etiqueta. La cumbre más alta de ${est(e.estado)} y su entorno llega a unos ${fmt(e.max)} m.`;
+    if (e.t === "nicho") return `${ej(e)}, con la coordenada ${coord(e)}, a unos ${fmt(e.alt)} m de altitud. Los demás puntos de la especie (${fmt(e.puntos)}) están ${rango(e.min, e.max)}.${segunCat(e)}`;
+    return `${ej(e)}: la etiqueta dice ${est(e.decl)}, pero la coordenada (${coord(e)}) cae en ${est(e.coord)}${e.lugar ? `. La localidad es ${esc(e.lugar)}` : ""}${e.estado ? `, que está en ${est(e.estado)}` : ""}.`;
+  };
   const item = (e) => {
     const tipo = T[e.t] || { label: e.t, efecto: "" };
-    if (e.t === "coord_aprox") {
-      return `<li><strong>${esc(tipo.label)}.</strong> ${fte(e)}: ${ej(e.n)} con la altitud de la etiqueta a más de ${fmt(meta?.parametros?.max_dif_altitud_dem_m ?? 800)} m de todo el terreno alrededor de su coordenada. ${esc(tipo.efecto)}</li>`;
-    }
-    if (e.t === "coord_erronea") {
-      return `<li><strong>${esc(tipo.label)}.</strong> ${fte(e)}: ${ej(e.n)}${e.inst ? ` de ${esc(e.inst)}` : ""} en ${coord(e)}. ${e.nota ? esc(e.nota) : `Otros ejemplares del mismo colector, del mismo día y de la misma localidad, están a ${fmt(e.km)} km, en ${est(e.estado)}.`} ${esc(tipo.efecto)}</li>`;
-    }
-    if (e.t === "otro_pais") {
-      return `<li><strong>${esc(tipo.label)}.</strong> ${fte(e)}: ${ej(e.n)} de ${esc(e.inst)}, de ${esc(e.lugar)}, ${esc(e.pais)}. ${esc(tipo.efecto)}</li>`;
-    }
-    if (e.t === "ident_dudosa") {
-      return `<li><strong>${esc(tipo.label)}.</strong> ${fte(e)}: ${ej(e.n)}${e.inst ? ` de ${esc(e.inst)}` : ""} en ${coord(e)}. ${esc(e.nota)} ${esc(tipo.efecto)}</li>`;
-    }
-    if (e.t === "redeterminado") {
-      const donde = e.dup ? `un duplicado del mismo ejemplar en ${esc(e.dup)} está determinado como ${sciName(e.como)} (${esc(e.det)})` : `la versión actual de ese registro en GBIF lo da como ${sciName(e.como)}`;
-      return `<li><strong>${esc(tipo.label)}.</strong> ${fte(e)}: ${esc(e.col)}${e.inst ? ` (${esc(e.inst)})` : ""}; ${donde}. ${esc(tipo.efecto)}</li>`;
-    }
-    if (e.t === "alt_atipica") {
-      return `<li><strong>${esc(tipo.label)}.</strong> ${fte(e)}: ${ej(e.n)} con ${fmt(e.alt)} m en la etiqueta, a más de ${fmt(meta?.parametros?.nicho_salto_m ?? 1000)} m de las demás altitudes de la especie (${fmt(e.min)}–${fmt(e.max)} m, ${fmt(e.otros)} registros)${e.cat ? ` y fuera del rango del Nuevo Catálogo de la Flora Vascular de Venezuela ${esc(refParen("catalogo"))} (${fmt(e.cat[0])}–${fmt(e.cat[1])} m)` : ""}. ${esc(tipo.efecto)}</li>`;
-    }
-    if (e.t === "nicho") {
-      return `<li><strong>${esc(tipo.label)}.</strong> ${fte(e)}: ${ej(e.n)} en ${coord(e)}, a unos ${fmt(e.alt)} m según el modelo de elevación: más de ${fmt(meta?.parametros?.nicho_salto_m ?? 1000)} m fuera de los demás puntos de la especie (${fmt(e.min)}–${fmt(e.max)} m, ${fmt(e.puntos)} puntos)${e.cat ? ` y del rango del Nuevo Catálogo de la Flora Vascular de Venezuela ${esc(refParen("catalogo"))} (${fmt(e.cat[0])}–${fmt(e.cat[1])} m)` : ""}. ${esc(tipo.efecto)}</li>`;
-    }
     const pistas = (e.pistas || []).map((p) => CORRECCIONES_GBIF.pistas[p] || p);
-    return `<li><strong>${esc(tipo.label)}${e.origen === "autor" ? " (revisado a mano)" : ""}.</strong> ${fte(e)}: ${ej(e.n)}${e.inst ? ` de ${esc(e.inst)}` : ""}: la etiqueta dice ${est(e.decl)} y la coordenada (${coord(e)}) cae en ${est(e.coord)}${e.lugar ? `; la localidad es ${esc(e.lugar)}` : ""}${e.estado ? `, pero la localidad está en ${est(e.estado)}` : ""}. ${esc(tipo.efecto)}${pistas.length ? ` <span class="muted">Pistas: ${esc(pistas.join("; "))}.</span>` : ""}</li>`;
+    return `<li><strong>${esc(tipo.label)}${e.origen === "autor" ? " (revisado a mano)" : ""}.</strong> ${que(e)} ${esc(tipo.efecto)}${pistas.length ? ` <span class="muted">Por qué: ${esc(pistas.join("; "))}.</span>` : ""}</li>`;
   };
   const n = L.reduce((s, e) => s + e.n, 0);
-  const fts = [...new Set(L.map((e) => CORRECCIONES_GBIF.fuentes[e.f || "G"] || e.f))];
-  return `<div class="note correcciones-gbif"><p><strong>Datos de herbario corregidos.</strong> ${ej(n)} de esta especie (${esc(fts.join(" y "))}) tenían la coordenada en desacuerdo con el estado o la altitud de su etiqueta, una altitud atípica para la especie o una identificación en duda, y se corrigieron con reglas fijas o a mano (<a href="#/fuentes">Fuentes y método</a>).</p>
-    <details><summary>Ver las correcciones (${fmt(L.length)})</summary><ul class="small">${L.map(item).join("")}</ul></details></div>`;
+  return `<div class="note correcciones-gbif"><p><strong>${n === 1 ? "Un ejemplar de herbario tenía" : `${fmt(n)} ejemplares de herbario tenían`} datos que no cuadraban.</strong> Por ejemplo, una coordenada lejos del estado que dice la etiqueta o una altitud imposible. Aquí se explica qué se hizo con cada caso (<a href="#/fuentes">cómo se revisan</a>).</p>
+    <details><summary>Ver los casos (${fmt(L.length)})</summary><ul class="small">${L.map(item).join("")}</ul></details></div>`;
 }
 
 // Municipios donde está registrada la especie (municipios_especies.json): dato aparte del estado, con la vía
@@ -689,8 +721,8 @@ function municipiosBlock(D, sp, obras, P) {
   const vias = (x) => [
     x.G && `${ej(x.G)} de GBIF por su coordenada`, x.P && `${ej(x.P)} de PteridoPortal por su coordenada`,
     x.Ge && `${ej(x.Ge)} de GBIF por su etiqueta`, x.Pe && `${ej(x.Pe)} de PteridoPortal por su etiqueta`,
-    x.Gd && `${ej(x.Gd)} de GBIF por el distrito de su etiqueta, que ocupaba el mismo territorio`, x.Pd && `${ej(x.Pd)} de PteridoPortal por el distrito de su etiqueta, que ocupaba el mismo territorio`,
-    ...(x.r || []).map(cita), ...(x.z || []).map((o) => `${cita(o)} (deducido: toda el área de la obra está en el municipio)`),
+    x.Gd && `${ej(x.Gd)} de GBIF por el antiguo distrito de su etiqueta, que ocupaba el mismo territorio`, x.Pd && `${ej(x.Pd)} de PteridoPortal por el antiguo distrito de su etiqueta, que ocupaba el mismo territorio`,
+    ...(x.r || []).map(cita), ...(x.z || []).map((o) => `${cita(o)} (su área de estudio está entera en el municipio)`),
     ...(x.p || []).map((i) => esc(P.find((r) => D.citas[i].startsWith(r.cita))?.corta || D.citas[i])),
   ].filter(Boolean).join("; ");
   const porEstado = new Map();
@@ -698,11 +730,11 @@ function municipiosBlock(D, sp, obras, P) {
   const grupos = [...porEstado].sort((a, b) => (STATES[a[0]] || a[0]).localeCompare(STATES[b[0]] || b[0], "es"));
   const nombre = (m) => `<a href="#/mapa?zona=${encodeURIComponent(`municipio:${m.id}`)}">${esc(m.nom)}</a>`;
   for (const [, l] of grupos) l.sort((a, b) => a.nom.localeCompare(b.nom, "es"));
-  return `<h3>Municipios con registro</h3>
-    <p>Registrada en <strong>${fmt(L.length)}</strong> municipio${L.length === 1 ? "" : "s"}:</p>
+  return `<h3>Municipios donde se ha registrado</h3>
+    <p><strong>${fmt(L.length)}</strong> municipio${L.length === 1 ? "" : "s"}:</p>
     <ul class="mun-list">${grupos.map(([st, l]) => `<li><strong>${esc(STATES[st] || st)}:</strong> ${l.map(nombre).join(", ")}.</li>`).join("")}</ul>
     <details><summary>Ver la fuente de cada municipio</summary><ul class="small">${grupos.flatMap(([st, l]) => l.map((m) => `<li>${esc(m.nom)} (${esc(STATES[st] || st)}): ${vias(m.x)}.${m.nota ? ` <span class="muted">${esc(m.nota)}</span>` : ""}</li>`)).join("")}</ul></details>
-    <p class="muted small">Solo los ejemplares y las obras que permiten saber el municipio; la especie puede vivir también en otros. El Nuevo Catálogo de la Flora Vascular de Venezuela ${esc(refParen("catalogo"))} da el estado, no el municipio. Límites: ${esc(refIn("igvsbMunicipios"))}.</p>`;
+    <p class="muted small">Solo aparecen los municipios que se pueden saber por los ejemplares o los estudios; la planta puede crecer también en otros. Límites: ${esc(refIn("igvsbMunicipios"))}.</p>`;
 }
 
 // Ejemplares sin coordenadas (evidencia «het»): etiqueta, herbario y cómo se ha leído cada uno
@@ -711,6 +743,7 @@ function etiquetaBlock(ET, meta) {
   if (!ET.length) return "";
   const punto = ([, , m, origen]) => (origen === "etiqueta" ? "En el mapa: coordenadas impresas en la etiqueta." : `En el mapa: punto aproximado, situado por la localidad (margen de ${fmt(m / 1000)} km).`);
   return `<h3>Ejemplares de herbario sin coordenadas</h3>
+    <p class="small muted">La etiqueta dice en qué estado se recolectaron; cada una se revisó a mano.</p>
     <ol class="biblio">${ET.map((e) => `<li>
       <p><strong>${esc(STATES[e.est] || e.est)}</strong>${e.mun ? ` · municipio ${esc(e.mun)}` : ""}${e.alt ? ` · ${altText(e.alt[0], e.alt[1])}` : ""}</p>
       <p class="small">«${esc(e.etq)}»</p>
@@ -718,21 +751,34 @@ function etiquetaBlock(ET, meta) {
       ${e.pt ? `<p class="muted small">${punto(e.pt)}</p>` : ""}
       ${e.nota ? `<p class="note">${esc(e.nota)}</p>` : ""}
     </li>`).join("")}</ol>
-    <p class="muted small">${esc(evidenceDef("het").desc)} Registros de GBIF: <a href="${esc(safeUrl(meta.descarga.doi))}" target="_blank" rel="noopener">${esc(meta.descarga.doi)}</a>.</p>`;
+    <p class="muted small">Registros de GBIF: <a href="${esc(safeUrl(meta.descarga.doi))}" target="_blank" rel="noopener">${esc(meta.descarga.doi)}</a>.</p>`;
 }
 
-function protologoBlock(P) {
+function protologoBlock(P, avisada) {
   if (!P.length) return "";
-  const d = evidenceDef("pro");
-  return `<h3>${esc(d.label)}</h3>
-    <ol class="biblio">${P.map((r) => `<li>
-      <p><strong>${[...(r.est || []).map((s) => esc(STATES[s] || s) + (r.cult ? " (planta cultivada)" : "")), ...(r.estQ || []).map((s) => `${esc(STATES[s] || s)} (dudoso, «?»)`)].join(", ") || (r.fuera ? `Fuera de Venezuela: ${esc(r.fuera)}` : "Sin estado en la obra")}</strong>${r.loc ? ` · ${esc(r.loc)}` : ""}${r.alt ? ` · ${altText(r.alt[0], r.alt[1])}` : ""}</p>
-      <p class="small">${esc(r.ev || "")}${r.ej ? `: ${esc(r.ej)}` : ""}</p>
-      <p class="cite">${esc(r.cita)}${r.p ? ` Página: ${esc(r.p)}.` : ""}${safeUrl(r.url) ? ` <a href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">Enlace ↗</a>` : ""}</p>
-      ${r.leido ? `<p class="muted small">Leído en: ${esc(r.leido)}</p>` : ""}
-      ${r.nota ? `<p class="note">${esc(r.nota)}</p>` : ""}
-    </li>`).join("")}</ol>
-    <p class="muted small">${esc(d.desc)}</p>`;
+  const porObra = new Map();
+  for (const r of P) { if (!porObra.has(r.cita)) porObra.set(r.cita, []); porObra.get(r.cita).push(r); }
+  const unicos = (L, k) => [...new Set(L.map((r) => r[k]).filter(Boolean))];
+  const fila = (r) => {
+    const sts = [...(r.est || []).map((s) => esc(STATES[s] || s) + (r.cult ? " (cultivada)" : "")), ...(r.estQ || []).map((s) => `${esc(STATES[s] || s)} (dudoso)`)];
+    const titulo = sts.join(", ") || (r.fuera ? `Fuera de Venezuela: ${esc(r.fuera)}` : "La obra no dice el estado");
+    const loc = r.loc && !(r.est || []).some((s) => (STATES[s] || s) === r.loc) ? `. ${esc(r.loc)}` : "";
+    const ev = mayus((r.ev || "").replace(/^revisión: /, ""));
+    if (/^revisión: /.test(r.ev || "") && !sts.length) return `<p class="small"><strong>${esc(ev)}</strong>${r.ej ? `: ${esc(r.ej)}` : ""}</p>`;
+    return `<p class="small"><strong>${titulo}</strong>${loc}${r.alt ? ` (${altText(r.alt[0], r.alt[1])})` : ""}. ${esc(ev)}${r.ej ? `: ${esc(r.ej)}` : ""}</p>`;
+  };
+  return `<h3>Descripción original y revisiones que citan ejemplares</h3>
+    <p class="small muted">Publicaciones que describen la especie o la revisan, con el lugar de los ejemplares que citan.</p>
+    <ol class="biblio">${[...porObra].map(([cita, L]) => {
+      const url = L.map((r) => safeUrl(r.url)).find(Boolean), pags = unicos(L, "p");
+      // La nota que explica por qué se cuestiona el nombre ya está en el aviso de «Información general»
+      const notas = unicos(L.filter((r) => !(avisada && /^revisión: /.test(r.ev || ""))), "nota");
+      return `<li>
+      <p>${esc(cita)}${pags.length ? ` Página: ${esc(pags.join("; "))}.` : ""}${url ? ` <a href="${esc(url)}" target="_blank" rel="noopener">Enlace ↗</a>` : ""}</p>
+      ${L.map(fila).join("")}
+      ${notas.map((n) => `<p class="note">${esc(n)}</p>`).join("")}
+      ${unicos(L, "leido").length ? `<p class="muted small">Leído en: ${esc(unicos(L, "leido").join("; "))}</p>` : ""}
+    </li>`; }).join("")}</ol>`;
 }
 
 function altitudeBySource(F, E, obras, P = [], ET = []) {
@@ -743,22 +789,22 @@ function altitudeBySource(F, E, obras, P = [], ET = []) {
   if (E?.catAlt) rows.push([refName("catalogo"), E.catAlt[0], E.catAlt[1]]);
   else if (E?.altRef) {
     const [a0, a1, f, ids] = E.altRef;
-    const de = f === "gbif" ? "ejemplares de GBIF (al menos 2, validada con el modelo de elevación)" : `bibliografía regional (${(ids || []).map((id) => obraCite(obras, id)).join("; ")})`;
-    rows.push([`Sin altitud en ${refCite("catalogo")}: respaldo para «Potencial» tomado de ${de}`, a0, a1]);
+    const de = f === "gbif" ? "los ejemplares de GBIF (al menos 2, comprobados con la altura del terreno)" : `estos estudios: ${(ids || []).map((id) => obraCite(obras, id)).join("; ")}`;
+    rows.push([`Rango que usa el mapa para las plantas posibles, porque ${refCite("catalogo")} no dan la altitud. Sale de ${de}`, a0, a1]);
   }
-  if (fs.gbif && (fs.gbif.alt_min != null || fs.gbif.alt_max != null)) rows.push([`Ejemplares de GBIF, altitud de la etiqueta (${refIn("gbif")})`, fs.gbif.alt_min, fs.gbif.alt_max]);
+  if (fs.gbif && (fs.gbif.alt_min != null || fs.gbif.alt_max != null)) rows.push([`Ejemplares de GBIF, según su etiqueta (${refIn("gbif")})`, fs.gbif.alt_min, fs.gbif.alt_max]);
   // Ejemplares de GBIF sin altitud en la etiqueta: franja de 200 m del modelo de elevación en su coordenada
   // (procesar_gbif.py; auditoría D1, 2026-12-12)
   if (fs.gbif?.alt_dem) {
     const [a0, a1, n] = fs.gbif.alt_dem;
-    rows.push([`Ejemplares de GBIF sin altitud en la etiqueta (${fmt(n)}): franja de 200 m del modelo SRTM en su coordenada (${refIn("srtm")})`, a0, a1]);
+    rows.push([`${fmt(n)} ejemplar${n === 1 ? "" : "es"} de GBIF sin altitud en la etiqueta: altura aproximada del terreno en su coordenada (${refIn("srtm")})`, a0, a1]);
   }
-  if (fs.pterido && (fs.pterido.alt_min != null || fs.pterido.alt_max != null)) rows.push([`Ejemplares de PteridoPortal, altitud de la etiqueta (${refIn("pterido")})`, fs.pterido.alt_min, fs.pterido.alt_max]);
-  for (const r of F.regionales || []) if (r.alt_min != null || r.alt_max != null) rows.push([`Obra regional: ${obraCite(obras, r.id)}`, r.alt_min, r.alt_max]);
+  if (fs.pterido && (fs.pterido.alt_min != null || fs.pterido.alt_max != null)) rows.push([`Ejemplares de PteridoPortal, según su etiqueta (${refIn("pterido")})`, fs.pterido.alt_min, fs.pterido.alt_max]);
+  for (const r of F.regionales || []) if (r.alt_min != null || r.alt_max != null) rows.push([obraCite(obras, r.id), r.alt_min, r.alt_max]);
   for (const e of ET) if (e.alt) rows.push([`Ejemplar sin coordenadas: ${e.col} (${e.herb})`, e.alt[0], e.alt[1]]);
-  for (const r of P) if (r.alt) rows.push([`Protólogo o revisión: ${r.corta}${r.p ? `, p. ${r.p}` : ""}`, r.alt[0], r.alt[1]]);
+  for (const r of P) if (r.alt) rows.push([`${r.corta}${r.p ? `, p. ${r.p}` : ""}`, r.alt[0], r.alt[1]]);
   if (!rows.length) return "";
-  return `<h3>Altitud por fuente</h3><table class="alt-table"><tbody>${rows.map(([l, a, b]) => `<tr><th>${esc(l)}</th><td>${altText(a, b)}</td></tr>`).join("")}</tbody></table>`;
+  return `<h3>Altitud según cada fuente</h3><table class="alt-table"><tbody>${rows.map(([l, a, b]) => `<tr><th>${esc(l)}</th><td>${altText(a, b)}</td></tr>`).join("")}</tbody></table>`;
 }
 
 // Subcategoría del estatus (scripts/invasoras.py): invasora o naturalizada, con el grado de la escala y cada
@@ -770,8 +816,8 @@ function invasoraBlock(I, db, sp) {
     const o = db.meta.obras[id] || { cita: id };
     const url = safeUrl(o.url);
     const bits = [
-      g ? `La cita como invasora, ${esc(gradoInvasion(g))}` : cat === "invasora" ? "la cita como invasora" : cat === "riesgo" ? "la cita con riesgo de extenderse" : "la cita como naturalizada",
-      nota ? esc(nota) : "", frase ? `«${esc(frase)}»` : "", lugar ? `Lugar: ${esc(lugar)}${eco ? ` (${esc(eco)})` : ""}` : "",
+      g ? `la cita como invasora, ${esc(gradoInvasion(g))}` : cat === "invasora" ? "la cita como invasora" : cat === "riesgo" ? "la cita con riesgo de extenderse" : "la cita como naturalizada",
+      nota ? esc(nota) : "", frase ? `«${esc(frase.replace(/[.\s]+$/, ""))}»` : "", lugar ? `Lugar: ${esc(lugar)}${eco ? ` (${esc(eco)})` : ""}` : "",
       nombre && !nombre.startsWith(sp.name.replace(" × ", " x ")) && !nombre.startsWith(sp.name) ? `Nombre en la obra: <i>${esc(nombre)}</i>` : "",
     ].filter(Boolean).map((t) => t.replace(/[.\s]+$/, ""));
     const txt = bits.join(". ");
@@ -787,7 +833,7 @@ function griisNota(G, sp, W) {
   if (!G) return "";
   const nombre = G[0] && G[0] !== sp.name ? ` (como <i>${esc(G[0])}</i>)` : "";
   const nativaPowo = Object.values(W?.ven || {}).includes("n");
-  return `<br><span class="small">${esc(refIn("griis"))} la registra como especie exótica${G[1] ? " <b>invasora</b>" : ""} en Venezuela${nombre}.${nativaPowo ? ` Según la WCVP ${esc(refParen("wcvp"))} es nativa de Venezuela: el estatus sigue a POWO.` : ""}</span>`;
+  return `<br><span class="small">El registro mundial de especies introducidas e invasoras, GRIIS (${esc(refIn("griis"))}), la incluye entre las exóticas${G[1] ? " <b>invasoras</b>" : ""} de Venezuela${nombre}.${nativaPowo ? ` POWO, en cambio, la da como nativa del país ${esc(refParen("wcvp"))}, y es lo que sigue este portal.` : ""}</span>`;
 }
 
 // Especie «Nativa» que la WCVP no registra en Venezuela (scripts/territorio.py → ZONA_CERCANA, copiada en
@@ -799,16 +845,19 @@ function notaZonaCercana(sp, W, areas, M) {
   if (!W || !areas || !Z || sp.bio !== 1 || Object.keys(W.ven || {}).length) return "";
   const zona = new Set(Z.codigos);
   const cerca = (W.nat || []).map((it) => areas[Array.isArray(it) ? it[0] : it]).filter((a) => zona.has(a[0])).map((a) => a[1]);
-  const duda = RESPALDO_NIVELES[sp.resp]?.aviso ? " Figura como nativa por defecto; su presencia en el país está en duda (ver «Respaldo de la presencia»)." : "";
-  if (cerca.length) return `<br><span class="small">La WCVP no la registra en Venezuela; sí como nativa en ${esc(cerca.sort((a, b) => a.localeCompare(b, "es")).join(", "))}.${duda}</span>`;
-  if (!W.nat?.length) return duda ? `<br><span class="small">La WCVP no la registra en Venezuela.${duda}</span>` : "";
-  return `<br><span class="note">La WCVP no la registra en Venezuela y la da como nativa solo lejos del país (fuera de ${esc(Z.nombres.join(", "))}).${duda}</span>`;
+  const duda = RESPALDO_NIVELES[sp.resp]?.aviso ? " Aquí figura como nativa porque ninguna fuente dice que sea introducida, pero no es seguro que crezca en el país (ver «Respaldo de la presencia»)." : "";
+  if (cerca.length) return `<br><span class="small">POWO no la registra en Venezuela, pero sí como nativa en ${cerca.length === 1 ? "un territorio cercano" : "territorios cercanos"}: ${esc(cerca.sort((a, b) => a.localeCompare(b, "es")).join(", "))}.${duda}</span>`;
+  if (!W.nat?.length) return duda ? `<br><span class="small">POWO no la registra en Venezuela.${duda}</span>` : "";
+  return `<br><span class="note" title="${esc(`Territorios cercanos: ${Z.nombres.join(", ")}`)}">POWO no la registra en Venezuela y la da como nativa solo en regiones alejadas del país.${duda}</span>`;
 }
 
 // Estatus en Venezuela según la WCVP (wcvp.json → ven: {VEN|VNA: "n"|"i"}): «introducida en Venezuela»,
 // «nativa en Venezuela y en las Antillas venezolanas»… Cadena vacía si la WCVP no lista VEN ni VNA.
 function estatusWcvp(W) {
-  return Object.entries(W?.ven || {}).map(([c, s]) => `${s === "n" ? "nativa" : "introducida"} en ${c === "VEN" ? "Venezuela" : "las Antillas venezolanas"}${W.venQ?.includes(c) ? " (presencia dudosa según la WCVP)" : ""}`).join(" y ");
+  const V = ["VEN", "VNA"].filter((c) => W?.ven?.[c]);
+  const donde = (c) => `en ${c === "VEN" ? "Venezuela" : "las Antillas venezolanas"}${W.venQ?.includes(c) ? " (presencia dudosa según la WCVP)" : ""}`;
+  const es = (c) => (W.ven[c] === "n" ? "nativa" : "introducida");
+  return lista(V.map((c, i) => (i && W.ven[c] === W.ven[V[0]] ? donde(c) : `${es(c)} ${donde(c)}`)));
 }
 
 function globalDist(W, areas, sp) {
@@ -824,11 +873,11 @@ function globalDist(W, areas, sp) {
   };
   const venTxt = estatusWcvp(W);
   return `
-    ${W.geo ? `<details class="small"><summary>Resumen de la distribución en WCVP (texto original, en inglés)</summary>${esc(W.geo)}</details>` : ""}
-    ${venTxt ? `<p>Según WCVP, es ${esc(venTxt)}.</p>` : `<p class="note">La WCVP no la registra en Venezuela (VEN) ni en las Antillas venezolanas (VNA).${sp.bio === 1 ? " Está aquí por las fuentes venezolanas de la ficha; como ninguna la da introducida ni cultivada, figura como nativa por defecto." : ""}</p>`}
+    ${W.geo ? `<details class="small"><summary>Resumen de la WCVP, en inglés</summary>${esc(W.geo)}</details>` : ""}
+    ${venTxt ? `<p>Según la WCVP, es ${esc(venTxt)}.</p>` : `<p class="note">La WCVP no la registra en Venezuela.${sp.bio === 1 ? " Está aquí por las demás fuentes de esta ficha; como ninguna dice que sea introducida ni cultivada, figura como nativa." : ""}</p>`}
     ${W.nat?.length ? `<h3>Nativa en ${fmt(W.nat.length)} ${W.nat.length === 1 ? "región" : "regiones"} del mundo</h3><ul class="dist-list">${group(W.nat)}</ul>` : ""}
     ${W.int?.length ? `<h3>Introducida en ${fmt(W.int.length)} ${W.int.length === 1 ? "región" : "regiones"} del mundo</h3><ul class="dist-list intro">${group(W.int)}</ul>` : ""}
-    <p class="cite">Fuente: ${esc(refCite("wcvp"))}. Regiones del esquema geográfico TDWG, nivel 3 (${esc(refIn("tdwg"))}), con sus nombres en español.</p>`;
+    <p class="cite">Fuente: ${esc(refCite("wcvp"))}. Las regiones son las que usan los botánicos de todo el mundo (${esc(refIn("tdwg"))}); no siempre coinciden con países.</p>`;
 }
 
 // Fórmula de un híbrido de la WCVP («T. carthagenense × T. luridum»): nombres en cursiva, «×» en redonda
@@ -847,12 +896,12 @@ function ecologyBlock(sp, F, eco, obras, ambientes = "") {
     for (const [o, ids] of Object.entries(eco.inventarios?.[n] || {})) if (ids.includes(sp.id)) fuentes.push(obras?.get(o)?.cita_corta || o);
     if (fuentes.length) ecoBib.push({ n, fuentes });
   }
-  if (ecoBib.length) parts.push(`<h3>Formaciones vegetales donde la cita la bibliografía</h3><ul class="dist-list">${ecoBib.map(({ n, fuentes }) => `<li><strong>${esc(n)}:</strong> ${esc(fuentes.join("; "))}</li>`).join("")}</ul><p class="muted small">«Libro Rojo de los Ecosistemas»: la especie aparece nombrada al describir la formación (descripción general o ficha) en el ${esc(refName("libroRojoEco"))}. Las demás son inventarios regionales hechos en esa formación.</p>`);
-  if ((F.ups_gps || []).length) parts.push(`<h3>Unidades de paisaje donde hay registros con coordenadas</h3><ul class="tags">${F.ups_gps.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>`);
-  return ambientes + (parts.length ? parts.join("") + `<p class="cite">Formaciones vegetales y unidades de paisaje: ${esc(refCite("ecosistemas"))}.</p>` : ambientes ? "" : `<p class="muted">Sin asignación a formaciones vegetales ni unidades de paisaje.</p>`);
+  if (ecoBib.length) parts.push(`<h3>Tipos de vegetación donde la citan los estudios</h3><ul class="dist-list">${ecoBib.map(({ n, fuentes }) => `<li><strong>${esc(n)}:</strong> ${esc(fuentes.join("; "))}</li>`).join("")}</ul>${ecoBib.some(({ n }) => (eco.libroRojo?.[n] || []).includes(sp.id)) ? `<p class="muted small">El ${esc(refName("libroRojoEco"))} la nombra al describir ese tipo de vegetación.</p>` : ""}`);
+  if ((F.ups_gps || []).length) parts.push(`<h3>Paisajes donde se ha recolectado</h3><ul class="tags">${F.ups_gps.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>`);
+  return ambientes + (parts.length ? parts.join("") + `<p class="cite">Tipos de vegetación y paisajes según ${esc(refCite("ecosistemas"))}.</p>` : ambientes ? "" : `<p class="muted">Las fuentes no dicen en qué ambiente crece.</p>`);
 }
 
-async function drawMap(ficha, matrix, spId) {
+async function drawMap(ficha, matrix, spId, posibles) {
   const [estados] = await Promise.all([loadJSON("estados"), loadVendor("maplibre").catch(() => null)]);
   const el = document.getElementById("taxon-map");
   if (!el || !window.maplibregl || miniMap) return;
@@ -863,7 +912,7 @@ async function drawMap(ficha, matrix, spId) {
     const hasRes = ks.some((k) => EVIDENCE_BY_KEY[k]?.audit);
     const hasDud = ks.some((k) => EVIDENCE_BY_KEY[k]?.doubtful);
     const hasCul = ks.some((k) => EVIDENCE_BY_KEY[k]?.cultivated);
-    return { ...f, properties: { ...f.properties, n, res: hasRes ? 1 : 0, dud: hasDud ? 1 : 0, cul: hasCul ? 1 : 0 } };
+    return { ...f, properties: { ...f.properties, n, res: hasRes ? 1 : 0, pos: posibles.has(f.properties.id) ? 1 : 0, dud: hasDud ? 1 : 0, cul: hasCul ? 1 : 0 } };
   }) };
   const b = BASEMAPS.claro;
   miniMap = new maplibregl.Map({
@@ -882,12 +931,13 @@ async function drawMap(ficha, matrix, spId) {
     miniMap.addLayer({ id: "st-res", type: "line", source: "st", filter: ["==", ["get", "res"], 1], paint: { "line-color": "#8a8a8a", "line-width": 2, "line-dasharray": [1, 1] } });
     miniMap.addLayer({ id: "st-cul", type: "line", source: "st", filter: ["==", ["get", "cul"], 1], paint: { "line-color": EVIDENCE_BY_KEY.hgc?.color || "#b08d57", "line-width": 2, "line-dasharray": [1, 2] } });
     miniMap.addLayer({ id: "st-dud", type: "line", source: "st", filter: ["==", ["get", "dud"], 1], paint: { "line-color": EVIDENCE_BY_KEY.catQ?.color || "#9cbde3", "line-width": 2, "line-dasharray": [2, 1] } });
+    miniMap.addLayer({ id: "st-pos", type: "line", source: "st", filter: ["==", ["get", "pos"], 1], paint: { "line-color": EVIDENCE_BY_KEY.reg.color, "line-width": 2, "line-dasharray": [2, 1] } });
     miniMap.addLayer({ id: "st-line", type: "line", source: "st", paint: { "line-color": "#fff", "line-width": 0.8 } });
     const pop = new maplibregl.Popup({ closeButton: false, closeOnClick: false, className: "hover-pop" });
     miniMap.on("mousemove", "st-fill", (e) => {
       const p = e.features[0].properties;
       const ks = matrix.get(p.id) ? orderedKeys(Object.keys(matrix.get(p.id))) : [];
-      pop.setLngLat(e.lngLat).setHTML(`<strong>${esc(STATES[p.id] || p.name)}</strong><br>${ks.length ? ks.map((k) => esc(evidenceDef(k).short)).join(" · ") : "Sin evidencia"}`).addTo(miniMap);
+      pop.setLngLat(e.lngLat).setHTML(`<strong>${esc(STATES[p.id] || p.name)}</strong><br>${ks.length ? ks.map((k) => esc(COLUMNA_FICHA[k] || evidenceDef(k).short)).join(" · ") : posibles.has(p.id) ? "Podría crecer aquí, sin confirmar" : "Sin registros"}`).addTo(miniMap);
     });
     miniMap.on("mouseleave", "st-fill", () => pop.remove());
     try {
@@ -907,8 +957,8 @@ async function drawMap(ficha, matrix, spId) {
       miniMap.addLayer({ id: "pts", type: "circle", source: "pts", paint: { "circle-radius": 3.5, "circle-color": ["match", ["get", "src"], "P", "#138a72", "CG", colCult, "CP", colCultP, "E", "#fff", "#e8590c"], "circle-stroke-color": ["match", ["get", "src"], "E", colEtq, "#fff"], "circle-stroke-width": ["match", ["get", "src"], "E", 2.2, 1] } });
       const lg = document.getElementById("gps-legend");
       const nGps = feats.length - cult.length - etq.length;
-      if (lg) lg.innerHTML = (nGps ? `<span class="dot" style="background:#e8590c"></span> GBIF · <span class="dot" style="background:#138a72"></span> PteridoPortal — ${fmt(nGps)} coordenadas únicas` : "Sin coordenadas georreferenciadas.")
-        + (cult.length ? `<br><span class="dot" style="background:${colCult}"></span> ${fmt(cult.length)} coordenada${cult.length === 1 ? "" : "s"} de ejemplares cultivados (no cuentan como presencia)` : "")
+      if (lg) lg.innerHTML = (nGps ? `<span class="dot" style="background:#e8590c"></span> GBIF · <span class="dot" style="background:#138a72"></span> PteridoPortal — ${fmt(nGps)} punto${nGps === 1 ? "" : "s"} de recolección` : "Ningún ejemplar con coordenadas.")
+        + (cult.length ? `<br><span class="dot" style="background:${colCult}"></span> ${fmt(cult.length)} punto${cult.length === 1 ? "" : "s"} de plantas cultivadas (no cuentan como silvestres)` : "")
         + (etq.length ? `<br><span class="dot" style="background:#fff;border:2px solid ${colEtq}"></span> ${fmt(etq.length)} ejemplar${etq.length === 1 ? "" : "es"} sin coordenadas, situado${etq.length === 1 ? "" : "s"} por la localidad de su etiqueta (punto aproximado)` : "");
     } catch (err) { console.warn(err); }
   });
@@ -923,13 +973,13 @@ function nombreCatalogoBlock(CN, sp, W) {
   const filas = CN.filter(([n, a]) => n !== sp.name || normAutor(a) !== normAutor(autorWcvp));
   if (!filas.length) return "";
   const relacion = (n) => {
-    if (n === sp.name) return "el Catálogo imprime otro autor";
+    if (n === sp.name) return "con otro autor";
     const st = sp.synonyms.find((x) => x.name === n)?.status;
-    if (!st || st === "Variante ortográfica") return `grafía del Catálogo; se une a ${sciName(sp.name)}`;
-    if (st.startsWith("Sinónimo")) return `en la WCVP es sinónimo de ${sciName(sp.name)}`;
+    if (!st || st === "Variante ortográfica") return `${sciName(sp.name)}, escrito de otra forma`;
+    if (st.startsWith("Sinónimo")) return `hoy se considera sinónimo de ${sciName(sp.name)}`;
     return `en la WCVP: ${esc(synStatus(st).toLowerCase())}; corresponde a ${sciName(sp.name)}`;
   };
-  return `<dt>Nombre en Hokche et al. (2008)</dt><dd>${filas.map(([n, a, pub, p]) => `${sciAuth(n, a)}${pub ? `, ${esc(pub)}` : ""} <span class="muted">(p. ${esc(p)}; ${relacion(n)})</span>`).join("<br>")}<br><span class="muted small">Tal como lo imprime el ${esc(refName("catalogo"))}. La autoría que se muestra arriba es la de la ${esc(refName("wcvp"))}.</span></dd>`;
+  return `<dt>Nombre en Hokche et al. (2008)</dt><dd>${filas.map(([n, a, pub, p]) => `${sciAuth(n, a)}${pub ? `, ${esc(pub)}` : ""} <span class="muted">(p. ${esc(p)}; ${relacion(n)})</span>`).join("<br>")}<br><span class="muted small">Copiado tal como aparece en el libro. Arriba, el nombre y el autor que acepta hoy la WCVP ${esc(refParen("wcvp"))}.</span></dd>`;
 }
 
 

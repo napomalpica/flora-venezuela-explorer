@@ -612,13 +612,13 @@ export const EVIDENCE = [
   {
     marcada: true, key: "pro", short: "Protólogo", label: "Publicación original de la especie (protólogo) o literatura taxonómica",
     color: "#7a5195", method: "Localidad del ejemplar tipo y del material que cita la obra, leída en la publicación con su página",
-    desc: "El estado es el de la localidad del ejemplar tipo, o de otros ejemplares que la publicación cita (paratipos, material examinado), en la obra donde se describió la especie o en una revisión taxonómica. Cada dato se leyó en la obra (Biodiversity Heritage Library, Plazi o la revista) y se guarda con su cita y su página (data-curacion/protologos_ubicacion.csv). Empezó por las especies sin ubicación en las demás fuentes (las endémicas primero) y se amplía a las claves y revisiones que documentan la especie en otros estados (p. ej. la clave de las Orchidaceae de Sucre, Leopardi & Cumana 2009).",
+    desc: "El estado es el de la localidad del ejemplar tipo, o de otros ejemplares que la publicación cita (paratipos, material examinado), en la obra donde se describió la especie o en una revisión taxonómica. Cada dato se leyó en la obra y lleva su cita y su página.",
     scopes: ["estado", "custom"], stateList: true, presence: "area",
   },
   {
     key: "proQ", short: "Protólogo · dudoso", label: "Protólogo o literatura taxonómica · estado dudoso («?»)",
     color: "#c9b3dc", method: "Localidad de la obra que puede estar en este estado o en otro",
-    desc: "La localidad que da la publicación (por ejemplo, un río o un camino que cruza un límite) puede estar en este estado o en uno vecino; el autor del proyecto la marca con «?» (data-curacion/protologos_ubicacion.csv). NO se cuenta como presencia confirmada; se muestra para que el dato sea visible y auditable.",
+    desc: "La localidad que da la publicación (por ejemplo, un río o un camino que cruza un límite) puede estar en este estado o en uno vecino. No se cuenta como presencia confirmada.",
     scopes: ["estado", "custom"], stateList: true, doubtful: true,
   },
   // Plantas cultivadas (decisión del autor, 2026-12-08: el catálogo también interesa por sus plantas
@@ -652,7 +652,7 @@ export const EVIDENCE = [
   {
     key: "res", short: "Sin desglose", label: "Estado consolidado sin fuente desagregada",
     color: "#8a8a8a", method: "Control de auditoría",
-    desc: "El estado está en la distribución consolidada (flora.json) pero no se explica por ninguna de las fuentes anteriores en los archivos de auditoría. Se muestra para no ocultarlo; requiere revisión.",
+    desc: "El estado figura en los datos de partida del portal, pero ninguna de las fuentes lo confirma. Se muestra para no ocultarlo, y no se cuenta como presencia.",
     scopes: ["estado", "custom"], audit: true, stateList: true,
   },
   // --- Evidencias exclusivas del analizador de áreas (polígonos dibujados o subidos) ---
@@ -771,6 +771,12 @@ export const VINCULOS_OBRA = [
   ["estado", "Citan la planta en el estado, sin un sitio preciso en la zona"],
   ["otra", "Estudian otra región, pero dan los estados de cada planta en todo el país"],
 ];
+// Encabezado de cada fuente en la tabla de estados de la ficha (si falta, su `short`)
+export const COLUMNA_FICHA = {
+  gg: "Con coordenadas · GBIF", gp: "Con coordenadas · PteridoPortal", hg: "Herbarios · GBIF", hp: "Herbarios · PteridoPortal",
+  het: "Herbarios · sin coordenadas", reg: "Floras y estudios", pro: "Descripción original y revisiones", proQ: "Revisiones · dudoso",
+  hgc: "Cultivada · GBIF", hpc: "Cultivada · PteridoPortal", proC: "Cultivada · revisiones", regc: "Cultivada · estudios", res: "Sin fuente clara",
+};
 export const NOMBRE_LLANO = Object.assign({}, ...EVIDENCE_GROUPS.map((g) => g.nombres));
 // Toda fuente declarada debe estar en un grupo, y en «aparte» solo las que no cuentan como presencia
 for (const e of EVIDENCE) {
@@ -1063,16 +1069,23 @@ export const RESPALDO_NIVELES = {
     color: "#97bd3d",   // diagrama de «Fuentes y método»
     label: "Documentada en Venezuela, fuera de POWO",
     explica: "POWO no la registra en Venezuela, pero la documenta una obra venezolana (Hokche et al. 2008, obras regionales, protólogos, Libro Rojo) o el herbario: al menos 2 ejemplares, uno con coordenadas válidas, de una especie que POWO da nativa en un país vecino.",
+    // En la ficha, según quién la documenta (respaldo.json → d)
+    fichaPor: {
+      "obra": "POWO no la registra en Venezuela, pero sí la citan obras sobre la flora del país.",
+      "herbario": "POWO no la registra en Venezuela, pero hay al menos dos ejemplares recolectados en el país, y POWO la da nativa en un país vecino.",
+      "obra y herbario": "POWO no la registra en Venezuela, pero la citan obras sobre la flora del país y hay ejemplares recolectados aquí.",
+    },
   },
   3: {
     color: "#d9a21b",   // diagrama de «Fuentes y método»
     label: "Registro de herbario sin corroborar",
     explica: "Solo la documentan ejemplares de herbario (GBIF o PteridoPortal) que no alcanzan el nivel 2: un único ejemplar, sin coordenadas válidas, de una especie que POWO no da nativa en ningún país vecino o con un registro que Hokche et al. (2008) dan como dudoso.",
+    ficha: "Solo la respaldan ejemplares de herbario; lo explica el aviso de arriba.",
     aviso: {
       short: "Sin corroborar",
       cls: "pill-warn",
       alertCls: "respaldo-warn",
-      nota: "Ninguna otra fuente corrobora el ejemplar: conviene revisar su identificación antes de darla por presente.",
+      nota: "Conviene revisar la identificación antes de darla por presente.",
     },
   },
   // Decisión del autor (2026-12-12): se siguen las revisiones taxonómicas. scripts/nombres_cuestionados.py
@@ -1081,6 +1094,7 @@ export const RESPALDO_NIVELES = {
     color: "#8e3b2a",   // diagrama de «Fuentes y método»
     label: "Cuestionada por la bibliografía",
     explica: "POWO no la registra en Venezuela y Hokche et al. (2008) excluyen el nombre, o una revisión dice que está mal aplicado en el país o excluye la especie. Ninguna obra posterior la documenta en Venezuela. No cuenta en el total de especies.",
+    ficha: "POWO no la registra en Venezuela y otras obras ponen en duda el nombre; lo explica el aviso de arriba. No se cuenta en el total de especies.",
     aviso: {
       short: "Cuestionada",
       cls: "pill-doubt",
@@ -1106,6 +1120,14 @@ export const RESPALDO_NIVELES = {
 // (respaldo.json → species[id].q = [clase, obra, año, página, texto, nombre]; scripts/nombres_cuestionados.py)
 // `tipo` va en las tablas descargables; `frase` sigue a la obra en la ficha, y `otroNombre` la sustituye si la
 // obra habla de otro nombre ({n}) que POWO une a esta especie.
+// Motivos de la auditoría para el nivel 3 (respaldo.json → m), como los dice la ficha. Vacío: ya lo dice la frase.
+export const RESPALDO_MOTIVOS = {
+  "solo 1 ejemplar": "", "sin GPS válido": "",
+  "sin evidencia estatal": "No se sabe en qué estado se recolectó.",
+  "no nativa en país vecino": "POWO no la da como nativa en ningún país vecino.",
+  "cultivada solo por GBIF (sin cita en obras venezolanas)": "GBIF la da como cultivada.",
+  "Hokche et al. (2008) dan el registro de Venezuela como dudoso": "Hokche et al. (2008) consideran dudoso su registro en el país.",
+};
 export const NOMBRES_CUESTIONADOS = {
   excluida: { tipo: "excluye el nombre de la flora de Venezuela",
     frase: "no la acepta como planta de Venezuela", otroNombre: "no acepta para Venezuela el nombre {n}" },
@@ -1161,7 +1183,7 @@ export const INVASORAS = {
   },
   nativa: {
     bio: 1, label: "Nativa según POWO, exótica según otra obra", short: "Nativa; otra obra la cita como exótica o invasora", cls: "pill-warn",
-    explica: "Una obra la trata como exótica o invasora, pero POWO la da nativa de Venezuela. El estatus sigue a POWO y aquí no se considera invasora.",
+    explica: "Una obra la trata como exótica o invasora, pero POWO la da nativa de Venezuela. El portal sigue a POWO: la muestra como nativa y no la cuenta entre las invasoras.",
   },
 };
 // Escala de Cronk & Fuller (1995) tal como la usa Grande Allende (2021, p. 228)
@@ -1196,18 +1218,18 @@ export const ESTATUS_CULTIVADA = {
 export const CORRECCIONES_GBIF = {
   fuentes: { G: "GBIF", P: "PteridoPortal" },
   tipos: {
-    estado_declarado: { label: "Se cuenta en el estado de la etiqueta", efecto: "La coordenada se da por errónea: el ejemplar cuenta en el estado que declara su etiqueta, sin punto en el mapa ni altitud." },
-    coordenada: { label: "Se usa la coordenada", efecto: "El estado de la etiqueta se da por erróneo: el ejemplar cuenta en el estado de su coordenada." },
-    estado_localidad: { label: "Se cuenta en el estado de la localidad", efecto: "La localidad escrita en la etiqueta está en ese estado: ni el estado anotado ni la coordenada son correctos. El ejemplar cuenta en él, sin punto en el mapa." },
-    pendiente: { label: "Sin decidir", efecto: "No hay pistas suficientes para saber qué dato está mal: el ejemplar no cuenta en ningún estado ni como punto en el mapa; sigue contando como ejemplar de la especie en Venezuela." },
+    estado_declarado: { label: "Se siguió la etiqueta", efecto: "La coordenada parece errónea: cuenta el estado de la etiqueta, y el punto no se dibuja en el mapa." },
+    coordenada: { label: "Se siguió la coordenada", efecto: "El estado de la etiqueta parece erróneo: cuenta el de la coordenada." },
+    estado_localidad: { label: "Se siguió la localidad", efecto: "Ni el estado anotado ni la coordenada son correctos: cuenta el estado de la localidad, y el punto no se dibuja en el mapa." },
+    pendiente: { label: "Sin resolver", efecto: "No se sabe cuál de los dos datos está mal: no cuenta en ningún estado ni se dibuja en el mapa, pero sí como planta recolectada en Venezuela." },
     excluir: { label: "Fuera de Venezuela", efecto: "La localidad está fuera de Venezuela: el ejemplar no se cuenta." },
     otro_pais: { label: "Fuera de Venezuela", efecto: "GBIF lo da en Venezuela por error: el ejemplar no se cuenta." },
-    nicho: { label: "Punto fuera del rango de altitud de la especie", efecto: "El punto no se usa en el mapa; cuenta en su estado solo si la etiqueta declara ese mismo estado. La altitud de la etiqueta sí se usa." },
-    coord_aprox: { label: "Coordenada aproximada", efecto: "La altitud anotada en la etiqueta no cabe en ningún terreno alrededor de la coordenada (dentro de su margen de imprecisión): la coordenada se asignó a partir de la localidad y no marca el lugar de colecta. El punto no se usa en el mapa; el ejemplar cuenta en el estado de su etiqueta y con la altitud de la etiqueta." },
-    coord_erronea: { label: "Coordenada errónea", efecto: "El punto no se usa en el mapa; el ejemplar cuenta en el estado de la localidad que dice su etiqueta." },
-    ident_dudosa: { label: "Registro dudoso para el lugar", efecto: "La identificación o los datos del registro son dudosos: el ejemplar no cuenta en ningún estado, ni como punto en el mapa ni para la altitud, hasta que alguien lo revise en el herbario." },
-    redeterminado: { label: "Identificación en duda", efecto: "El registro conserva su nombre aquí, pero conviene revisar el ejemplar antes de citar la especie para Venezuela." },
-    alt_atipica: { label: "Altitud de etiqueta atípica", efecto: "Probable errata (por ejemplo, pies por metros): esa altitud no se usa para el rango de la especie. El ejemplar sigue contando como siempre." },
+    nicho: { label: "Punto a una altitud impropia de la especie", efecto: "El punto no se dibuja en el mapa; el ejemplar cuenta en ese estado solo si también lo dice su etiqueta." },
+    coord_aprox: { label: "Coordenada aproximada", efecto: "La coordenada no marca el sitio exacto de la recolección, así que el punto no se dibuja en el mapa. Sí cuentan el estado y la altitud de la etiqueta." },
+    coord_erronea: { label: "Coordenada errónea", efecto: "El punto no se dibuja en el mapa; cuenta el estado de la localidad que dice la etiqueta." },
+    ident_dudosa: { label: "Registro dudoso para el lugar", efecto: "No cuenta en ningún estado, ni en el mapa ni para la altitud, hasta que alguien revise el ejemplar en el herbario." },
+    redeterminado: { label: "Identificación en duda", efecto: "Aquí conserva su nombre, pero conviene revisar el ejemplar antes de citar la especie para Venezuela." },
+    alt_atipica: { label: "Altitud poco creíble", efecto: "Puede ser un error al escribirla (por ejemplo, pies por metros): esa altitud no se usa, pero el ejemplar sigue contando." },
   },
   pistas: {
     extranjero: "la localidad nombra un lugar de otro país",

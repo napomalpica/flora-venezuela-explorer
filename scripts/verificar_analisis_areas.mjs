@@ -738,6 +738,7 @@ for (const [OID, CORTA] of [["flora_llanos_duno_2007", "Flora de los Llanos"], [
     return est.size > 1 && rs.length && rs.every((r) => r[1].length === est.size && r[1].every((s) => est.has(s)));
   }).map(([o]) => o);
   check(["avila_meier_2004", "guaramacal_monocot_dorr_2014", "pn_mochima_cumana_2008", "terepaima_lara_diaz_2009"].every((o) => sinDes.includes(o)), `R25 obras de varios estados sin desglose por especie: ${sinDes.length}`);
+  check(sinDes.length === [...obras.values()].filter((m) => m.sin_desglose && Object.values(RAW).some((e) => (e.reg || []).some((r) => r[0] === m.id_obra && r[1].length))).length && sinDes.every((o) => obras.get(o).sin_desglose), "R25 obras.json marca las mismas obras con sin_desglose");
   const lugares = (id, o) => (reg(id, o)[2] || []).map((k) => obras.get(o).lugares?.[k]?.estados || []);
   const unArea = (o, st) => { const m = obras.get(o), c = m.tiene_poligono && !m.lugares ? m.estados.filter((s) => !(m.estados_sin_poligono || []).includes(s)) : []; return c.length === 1 && c[0] === st; };
   const vale = (id, o, st) => otra(id, st) || unArea(o, st) || lugares(id, o).some((e) => e.length === 1 && e[0] === st);

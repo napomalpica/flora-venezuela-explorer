@@ -38,7 +38,8 @@ globalThis.fetch = async (url) => {
 const imp = (f) => import(pathToFileURL(path.join(EXP, "js", f)).href);
 const { CONS, STATES, STATE_LIST_KEYS, COUNTED_KEYS, EVIDENCE_BY_KEY, ESTATUS_CULTIVADA, RESPALDO_NIVELES, CUESTIONADA_POWO,
   PROYECTO, pieLicencias, ESEQUIBO, cuentaComoPresencia, refCite, refIn, refName, notaPosterior } = await imp("config.js");
-const { DB, initCore, getRespaldo, taxonHref } = await imp("store.js");
+const { DB, initCore, getRespaldo, getObras, taxonHref } = await imp("store.js");
+const { obraDocumentaEstado } = await imp("analisis.js");
 await initCore();
 const RESP = (await getRespaldo()).species;
 function leerDatos(archivo) {
@@ -48,6 +49,7 @@ function leerDatos(archivo) {
   process.exit(1);
 }
 const EV = leerDatos("evidencia.json").species;
+const OBRAS = await getObras();
 const VERN = leerDatos("nombres_comunes.json");
 
 // --- Utilidades --------------------------------------------------------------
@@ -65,14 +67,14 @@ const urlGenero = (g) => `/plantas/genero/${slug(g)}`;
 const urlEspecie = (sp) => (enPropia(sp) ? `/plantas/especie/${slug(sp.name)}` : `${urlGenero(sp.genus)}#${slug(sp.name)}`);
 const urlFicha = (sp) => `/explorador/${taxonHref(sp)}`;
 
-// Estados de la ficha: presencia y, aparte, solo planta cultivada (config.js → cuentaComoPresencia)
+// Estados de la ficha (una obra que no dice en cuál de sus estados está la planta no da ninguno): presencia y, aparte, solo planta cultivada (config.js → cuentaComoPresencia)
 function estados(sp) {
   const E = EV[String(sp.id)] || {};
   const porEstado = new Map();
   const pon = (st, k) => (porEstado.get(st) || porEstado.set(st, new Set()).get(st)).add(k);
   for (const k of STATE_LIST_KEYS) for (const st of E[k] || []) pon(st, k);
   for (const k of COUNTED_KEYS) for (const st of Object.keys(E[k] || {})) pon(st, k);
-  for (const [, sts] of E.reg || []) for (const st of sts) pon(st, "reg");
+  for (const [o, sts] of E.reg || []) for (const st of sts) if (obraDocumentaEstado(o, OBRAS.get(o), { raw: { species: EV } }, st, sp.id)) pon(st, "reg");
   const pres = [], cult = [];
   for (const [st, ks] of porEstado) {
     if ([...ks].some(cuentaComoPresencia)) pres.push(st);
