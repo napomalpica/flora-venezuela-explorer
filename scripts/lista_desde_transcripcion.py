@@ -222,6 +222,125 @@ OBRAS = {
         "especies": 10, "fuente_total": "Resumen y Resultados (pp. 238 y 241): «10 especies vegetales útiles»",
         "diferencia": "10 filas en la Tabla 1; Piper sp. e Imperata sp. están determinadas solo a género y no se escriben.",
     },
+    "palmas_rio_aro_delascio_2019": {
+        "cita": "Delascio-Chitty 2019b",
+        "con_autor": True,
+        "especies": 16, "fuente_total": "Resumen (p. 31): «13 géneros y 16 especies»",
+    },
+    "huertos_piaroa_heckler_2004": {
+        "cita": "Heckler 2004",
+        "con_autor": True,
+        "especies": 66, "fuente_total": "La obra no da un total; el Apéndice 1 (pp. 229-232) tiene 66 filas con epíteto",
+        "diferencia": "65 especies en 66 filas: Capsicum annuum figura como cultivada tradicional y como silvestre. No se escriben las plantas determinadas solo a género.",
+    },
+    "rio_la_palma_berlingeri_2012": {
+        "cita": "Berlingeri et al. 2012",
+        "con_autor": True,
+        "especies": 117, "fuente_total": "Resumen (p. 219): 117 especies",
+        "diferencia": "El Anexo 1 tiene 83 taxones con epíteto; los demás están determinados solo a género y no se escriben.",
+    },
+    "mineria_bolivar_diaz_2009": {
+        "cita": "Díaz-Pérez & Elcoro 2009",
+        "con_autor": True,
+        "especies": 157, "fuente_total": "Resumen (p. 453): 157 especies",
+        "diferencia": "157 filas en la Tabla 1 = 157; las determinadas solo a género no se escriben.",
+    },
+    "cayo_borracho_barrios_2011": {
+        "cita": "Barrios & Ramírez 2011",
+        "con_autor": True,
+        "especies": 23, "fuente_total": "Tabla 1 (pp. 261-262): 23 especies",
+        "diferencia": "23 filas = 23; Chamaesyce sp. no se escribe.",
+    },
+    "rio_moron_diaz_2006": {
+        "cita": "Díaz & Ortega 2006",
+        "con_autor": True,
+        "especies": 455, "fuente_total": "La obra declara 455 especies",
+        "diferencia": "La Tabla 1 publicada tiene unas 440 filas, contadas las indeterminadas; solo se escriben las que tienen epíteto.",
+    },
+    "rio_del_medio_cardozo_2007": {
+        "cita": "Cardozo López & Conde 2007",
+        "con_autor": True,
+        "especies": 72, "fuente_total": "La obra declara 72 especies",
+        "diferencia": "55 con epíteto en el Anexo 1; las demás están determinadas solo a género o familia.",
+    },
+    "asa_karon_diaz_perez_2022": {
+        "cita": "Díaz-Pérez et al. 2022 [2023]",
+        "no_cuentan": {
+            "Emmotum fagifolium": "Duno de Stefano (2013, p. 170) lo limita a las tierras bajas de las Guayanas y Brasil; "
+                "la planta de Venezuela es E. conjunctum (también Nuevo Catálogo 2008, p. 421)",
+        },
+        "especies": 304, "fuente_total": "Texto (p. 7): 304 especies; el resumen dice 344 taxones",
+        "diferencia": "La obra remite a un Anexo 1 que el PDF publicado no trae: la lista sale de las Tablas 1-10 (310 nombres distintos con epíteto, contadas las variantes de grafía). El resumen y el texto dan totales distintos.",
+    },
+    "punta_delgada_bello_2020": {
+        "cita": "Bello Pulido et al. 2020",
+        "con_autor": True,
+        "especies": 181, "fuente_total": "La obra declara 181 especies",
+        "diferencia": "181 filas = 181; Azolla sp. no se escribe.",
+    },
+    "fosas_san_tome_gordon_2018": {
+        "cita": "Gordon-Colón et al. 2018",
+        "con_autor": True,
+        "especies": 49, "fuente_total": "Tabla 1 (pp. 12-13): 49 especies",
+        "diferencia": "49 filas = 49; Pavonia sp. no se escribe.",
+    },
+    "rio_quediches_alvarado_2010": {
+        "cita": "Alvarado Álvarez 2010",
+        "con_autor": True,
+        "especies": 24, "fuente_total": "La obra declara 24 especies",
+        "diferencia": "18 con epíteto en la Tabla II; las demás están determinadas solo a género.",
+    },
+    "cerro_la_gruta_noguera_2002": {
+        "cita": "Noguera & Ruiz Zapata 2002",
+        "especies": 188, "fuente_total": "Tablas V-IX (pp. 130-136): 188 = 77 + 36 + 31 + 36 + 8",
+        "diferencia": "175 con epíteto; las demás están determinadas solo a género o sin determinar.",
+    },
+    "pelelojo_jaramillo_2014": {
+        "cita": "Jaramillo et al. 2014",
+        "con_autor": True,
+        "especies": 82, "fuente_total": "82 especies en la Tabla II",
+        "diferencia": "82 filas = 82; no se escriben las cinco que la obra da como compradas en el mercado ni Tagetes sp.",
+    },
+    "palmas_zulia_arias_2012": {
+        "cita": "Arias & Stauffer 2012",
+        "con_autor": True,
+        "especies": 27, "fuente_total": "Tabla I (pp. 122-123): 27 taxones",
+        "diferencia": "27 filas = 27; las tres determinadas solo a género no se escriben y Euterpe precatoria figura con dos variedades.",
+    },
+    "subparamo_pittier_ortiz_2017": {
+        "cita": "Ortiz & Fernández-Badillo 2017",
+        "con_autor": True,
+        "no_cuentan": {"Lycopodium vestitum": "Meier (2004, p. 258): nombre mal aplicado en la cordillera de la Costa (El Ávila)"},
+        "especies": 97, "fuente_total": "Resumen (p. 19): 97 especies",
+        "diferencia": "La obra no publica la lista: solo se escriben las especies que nombra en el texto.",
+    },
+    "rios_paria_gordon_2003": {
+        "cita": "Gordon 2003",
+        "con_autor": True,
+        "especies": 110, "fuente_total": "La obra declara 110 especies",
+        "diferencia": "El Anexo 1 publica 80 con epíteto; los 10 helechos no se listan y las demás están determinadas solo a género.",
+    },
+    "estacion_llanos_ramirez_2003": {
+        "cita": "Ramírez 2003",
+        "especies": 220, "fuente_total": "La obra declara 220 especies",
+    },
+    "lago_guanoco_gonzalez_2004": {
+        "cita": "González & Vásquez 2004",
+        "especies": 38, "fuente_total": "La obra no da un total: especies que nombra como presentes en el lago",
+    },
+    "palmas_surumoni_stauffer_2000": {
+        "cita": "Stauffer & Listabarth 2000",
+        "especies": 20, "fuente_total": "Tabla 1 (p. 14): 20 especies",
+    },
+    "epifitas_surumoni_hernandez_2000": {
+        "cita": "Hernández-Rosas 2000",
+        "especies": 11, "fuente_total": "La obra no publica la lista completa: 11 especies nombradas en la p. 49",
+    },
+    "sabanas_venturini_gordon_2001": {
+        "cita": "Gordon et al. 2001",
+        "con_autor": True,
+        "especies": 5, "fuente_total": "Resumen y Tabla 3 (p. 46): 5 especies",
+    },
     "agricultura_pume_saturno_2016": {
         "cita": "Saturno & Zent 2016",
         "especies": 14, "fuente_total": "La obra no da un total: se toman las 14 especies con nombre científico completo "
@@ -647,7 +766,7 @@ OBRAS = {
                       "que no se escriben; la obra cuenta 195 hasta especie en p. 98).",
     },
     "adiciones_cojedes_delascio_2019": {
-        "cita": "Delascio-Chitty 2019, lista de especies (pp. 124-125)",
+        "cita": "Delascio-Chitty 2019a, lista de especies (pp. 124-125)",
         "con_autor": True,
         "especies": 20,
         "fuente_total": "Resumen (p. 123): «una lista de 20 especies»",

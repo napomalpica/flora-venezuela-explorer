@@ -184,6 +184,61 @@ export const REFS = {
     corta: "Díaz-Pérez & Rivero (2024)",
     completa: "Díaz-Pérez, W. A. & R. E. Rivero. 2024. Plantas utilizadas por la tribu Kariña en Pueblo Nuevo del Caris, estado Anzoátegui, Venezuela. Bol. Centro Invest. Biol. Univ. Zulia 58(2): 238-246. https://doi.org/10.5281/zenodo.14574743",
   },
+  etnoPalmasAro: {
+    nombre: "Palmas (Arecaceae) del Río Aro, Estado Bolívar, Venezuela",
+    corta: "Delascio-Chitty (2019b)",
+    completa: "Delascio-Chitty, F. 2019b. Palmas (Arecaceae) del Río Aro, Estado Bolívar, Venezuela. Mem. Fund. La Salle Ci. Nat. 77(185): 31-50. https://saber.ucv.ve/ojs/index.php/rev_mem/article/view/16965",
+  },
+  etnoPiaroaHuertos: {
+    nombre: "Cultivating sociality: aesthetic factors in the composition and function of Piaroa homegardens",
+    corta: "Heckler (2004)",
+    completa: "Heckler, S. L. 2004. Cultivating sociality: aesthetic factors in the composition and function of Piaroa homegardens. J. Ethnobiol. 24(2): 203-232. https://ethnobiology.org/sites/default/files/pdfs/JoE/24-2/Heckler2004.pdf",
+  },
+  etnoPanare: {
+    nombre: "Panare basketry: means of commercial exchange and artistic expression",
+    corta: "Henley & Mattéi-Muller (1978)",
+    completa: "Henley, P. & M.-C. Mattéi-Muller. 1978. Panare basketry: means of commercial exchange and artistic expression. Antropológica 49: 29-130. https://biblat.unam.mx/hevila/AntropologicaCaracas/1978/no49/2.pdf",
+  },
+  etnoParamo: {
+    nombre: "Plants and people in the Venezuelan páramo",
+    corta: "López-Zent (1993)",
+    completa: "López-Zent, E. 1993. Plants and people in the Venezuelan páramo. Antropológica 79: 17-42. https://biblat.unam.mx/hevila/AntropologicaCaracas/1993/no79/2.pdf",
+  },
+  etnoWaraoUre: {
+    nombre: "Ure (Colocasia esculenta-Araceae): An edible aroid of the Warao",
+    corta: "Gomez-Beloz & Rivero (2006)",
+    completa: "Gomez-Beloz, A. & T. Rivero. 2006. Ure (Colocasia esculenta-Araceae): An edible aroid of the Warao. Ethnobot. Res. Applic. 4: 103-111. https://ethnobotanyjournal.org/index.php/era/article/view/105",
+  },
+  etnoLaPalma: {
+    nombre: "Useful plants in the lower basin of La Palma River (Trujillo, Venezuela)",
+    corta: "Berlingeri et al. (2012)",
+    completa: "Berlingeri, C. A., C. E. Benítez & M. B. Crespo. 2012. Useful plants in the lower basin of La Palma River (Trujillo, Venezuela). Acta Bot. Venez. 35(2): 219-246. https://saber.ucv.ve/ojs/index.php/rev_abv/article/view/5833",
+  },
+  etnoMercados: {
+    nombre: "Caracterización del comercio de plantas medicinales en los mercados populares de Caracas, Venezuela",
+    corta: "Giraldo et al. (2009)",
+    completa: "Giraldo, D., E. Baquero, A. Bermúdez & M. A. Oliveira-Miranda. 2009. Caracterización del comercio de plantas medicinales en los mercados populares de Caracas, Venezuela. Acta Bot. Venez. 32(2): 267-301. https://saber.ucv.ve/ojs/index.php/rev_abv/article/view/931",
+  },
+  etnoMoron: {
+    nombre: "Inventario de recursos botánicos útiles y potenciales de la cuenca del río Morón, estado Carabobo, Venezuela",
+    corta: "Díaz & Ortega (2006)",
+    completa: "Díaz, W. & F. Ortega. 2006. Inventario de recursos botánicos útiles y potenciales de la cuenca del río Morón, estado Carabobo, Venezuela. Ernstia 16(1): 31-67. https://saber.ucv.ve/ojs/index.php/rev_erns/article/view/663",
+  },
+  etnoGuaicaipuro: {
+    nombre: "Plantas empleadas con fines terapéuticos utilizadas por cinco comunidades del municipio Guaicaipuro, estado Miranda",
+    corta: "Blones et al. (2025)",
+    completa: "Blones, J., A. Mora, I. Trujillo, S. Álvarez & Comunidades de Cocorote, Gavilán, Guareguare, Las Culebrillas y San Diego. 2025. Plantas empleadas con fines terapéuticos utilizadas por cinco comunidades del municipio Guaicaipuro, estado Miranda. Acta Biol. Venez. 45(1): 197-207. https://saber.ucv.ve/ojs/index.php/revista_abv/article/view/31819",
+  },
+  etnoPelelojo: {
+    nombre: "Estudio etnobotánico de plantas medicinales en la comunidad campesina de Pelelojo, municipio Urdaneta, estado Aragua, Venezuela",
+    corta: "Jaramillo et al. (2014)",
+    completa: "Jaramillo, M. A., M. Castro, T. Ruiz-Zapata, M. Lastres, P. Torrecilla, M. Lapp, L. Hernández-Chong & D. Muñoz. 2014. Estudio etnobotánico de plantas medicinales en la comunidad campesina de Pelelojo, municipio Urdaneta, estado Aragua, Venezuela. Ernstia 24(1): 85-110. https://saber.ucv.ve/ojs/index.php/rev_erns/article/view/7069",
+  },
+  etnoSurAragua: {
+    nombre: "Catálogo ilustrado de plantas útiles de comunidades del sur del estado Aragua",
+    corta: "Ruiz-Zapata et al. (2015)",
+    completa: "Ruiz-Zapata, T., M. Castro, M. Jaramillo, M. Lastres, P. Torrecilla, M. Lapp, L. Hernández-Chong & D. Muñoz. 2015. Catálogo ilustrado de plantas útiles de comunidades del sur del estado Aragua. Ernstia Ed. Especial 2015: 1-116. https://saber.ucv.ve/ojs/index.php/rev_erns/article/view/10989",
+  },
   etnoPiaroa: {
     nombre: "5ta Feria del Copoazú (nota de prensa)",
     corta: "INCES Amazonas (2017)",

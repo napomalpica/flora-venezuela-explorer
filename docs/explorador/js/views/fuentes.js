@@ -48,7 +48,7 @@ const detalle = (html, titulo = "Detalle técnico") => `<details class="method">
 // Referencias agrupadas por tema. Una referencia de REFS que no esté en ningún grupo va a «Otras»,
 // así la lista siempre está completa aunque se añadan fuentes nuevas.
 const GRUPOS_REF = [
-  ["Nombres de las plantas", ["wcvp", "wcvpDatos", "powo", "apg4", "apg5", "ppg1", "tdwg", "pittier1926", "pittier1939", "etnoAro", "etnoWarao", "etnoYanomami", "etnoKarina", "etnoPiaroa"]],
+  ["Nombres de las plantas", ["wcvp", "wcvpDatos", "powo", "apg4", "apg5", "ppg1", "tdwg", "pittier1926", "pittier1939", "etnoAro", "etnoWarao", "etnoYanomami", "etnoKarina", "etnoPiaroa", "etnoPalmasAro", "etnoPiaroaHuertos", "etnoPanare", "etnoParamo", "etnoWaraoUre", "etnoLaPalma", "etnoMercados", "etnoMoron", "etnoGuaicaipuro", "etnoPelelojo", "etnoSurAragua"]],
   ["Distribución en Venezuela", ["catalogo", "gbif", "pterido", "pteridoArticulo"]],
   ["Conservación", ["libroRojo", "libroRojo2003", "iucn", "arbolesEndemicos"]],
   ["Endemismo: listas nacionales de los países vecinos", ["paisCO", "paisBR"]],

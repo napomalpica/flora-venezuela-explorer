@@ -1,0 +1,435 @@
+# Díaz & Ortega 2006, Ernstia 16(1): 31-67. Tabla 1 (pp. 46-67), leída en la capa de texto.
+# La «y» entre autores de la obra se escribe «&». Nombres comunes: nombres_comunes_etnobotanica.csv.
+pagina_pdf,taxon_impreso,familia
+16,Lycopodium cernuum L.,LYCOPODIACEAE
+16,Lycopodium taxifolium Sw.,LYCOPODIACEAE
+16,Polypodium attenuatum Humb. & Bonpl.,POLYPODIACEAE
+16,Polypodium repens Aubl.,POLYPODIACEAE
+16,Polypodium soriorum Humb. & Bonpl.,POLYPODIACEAE
+16,Polypodium sp.1,POLYPODIACEAE
+16,Polypodium sp.2,POLYPODIACEAE
+16,Polypodium sp.3,POLYPODIACEAE
+16,Polypodium sp.4,POLYPODIACEAE
+16,Asplenium cristatum Lam.,ASPLENIACEAE
+16,Asplenium obtusifolium L.,ASPLENIACEAE
+16,Asplenium radicans L.,ASPLENIACEAE
+16,Asplenium serratum L.,ASPLENIACEAE
+16,Asplenium sp.,ASPLENIACEAE
+16,Blechnum sp.,BLECHNACEAE
+16,Cnemidaria sp.,CYATHEACEAE
+16,Cyathea sp.,CYATHEACEAE
+17,Ctenitis sp.1,DRYOPTERIDACEAE
+17,Ctenitis sp.2,DRYOPTERIDACEAE
+17,Ctenitis sp.3,DRYOPTERIDACEAE
+17,Diplazium caracasanum (Willd.) T. Moore,DRYOPTERIDACEAE
+17,Hemidictyum marginatum (L.) Presl.,DRYOPTERIDACEAE
+17,Lomariopsis sorbifolia (L.) Fee,DRYOPTERIDACEAE
+17,Metaxia rostrata Kunth,DRYOPTERIDACEAE
+17,Olfersia cervina L.,DRYOPTERIDACEAE
+17,Tectaria incisa Cav.,DRYOPTERIDACEAE
+17,Tectaria plantaginea (Jacq.) Maxon,DRYOPTERIDACEAE
+17,Dicranopteris pectinata (Willd.) Und.,GLEICHENIACEAE
+17,Sticherus bifidus (Spreng.) Ching,GLEICHENIACEAE
+17,Trichomanes rupestre (Raddi) Van der Bosch,HYMENOPHYLLACEAE
+17,Trichomanes cf. trollii Bergdolt,HYMENOPHYLLACEAE
+17,Trichomanes sp.,HYMENOPHYLLACEAE
+17,Adiantum pulverulentum L.,PTERIDACEAE
+17,Adiantum tetraphyllyum Humb. & Bonpl.,PTERIDACEAE
+17,Adiantum sp.,PTERIDACEAE
+17,Pteris longifolia L.,PTERIDACEAE
+17,Pteris sp.,PTERIDACEAE
+17,Cyclopeltis semicordata (Sw.) J. Sm.,THELYPTERIDACEAE
+17,Nephrolepis sp.,THELYPTERIDACEAE
+18,Thelypteris angustifolia (Willd.) Proctor,THELYPTERIDACEAE
+18,Thelypteris torresiana (Gaud) Alston,THELYPTERIDACEAE
+18,Thelypteris sp.,THELYPTERIDACEAE
+18,Zamia muricata Willd.,CYCADACEAE
+18,Aphelandra fasciculata Wassh.,ACANTHACEAE
+18,Aphelandra micans Moritz,ACANTHACEAE
+18,Justicia sp.,ACANTHACEAE
+18,Mendoncia tovarensis (Kl. & Karst. ex Nees) Leonard,ACANTHACEAE
+18,Iresine sp.,AMARANTHACEAE
+18,Anaxagorea acuminata (Dunal) A. DC.,ANNONACEAE
+18,Anaxagorea brevipes Benth.,ANNONACEAE
+18,Anaxagorea sp.,ANNONACEAE
+18,Annona sp.,ANNONACEAE
+18,Annona sp.,ANNONACEAE
+18,Cremastosperma sp.,ANNONACEAE
+18,Cremastosperma sp.2,ANNONACEAE
+18,Guatteria cf. ovalifolia R. E. Fries,ANNONACEAE
+18,Guatteria sp.,ANNONACEAE
+18,Rollinia mucosa (Jacq.) Baill.,ANNONACEAE
+18,Allamanda cathartica L.,APOCYNACEAE
+19,Fosteronia sp.,APOCYNACEAE
+19,Fosteronia sp.2,APOCYNACEAE
+19,Mandevilla subsagittata (Ruiz & Pav.) Woodson,APOCYNACEAE
+19,Mandevilla subspicata (Vahl) Markgraf,APOCYNACEAE
+19,Mandevilla sp.,APOCYNACEAE
+19,Peltastes manarae Steyerm.,APOCYNACEAE
+19,Stemmadenia grandiflora (Jacq.) Miers,APOCYNACEAE
+19,Tabernaemontana heterophylla Vahl,APOCYNACEAE
+19,Anthurium crassinervium (Jacq.) Schott,ARACEAE
+19,Anthurium humboldtianum Kunth subsp. humboldtianum,ARACEAE
+19,Anthurium lilacinum G.S. Bunting,ARACEAE
+19,Anthurium longissimum Pittier,ARACEAE
+19,Anthurium scandens (Aubl.) Engl.,ARACEAE
+19,Anthurium scandens (Aubl.) Engl. subsp. scandens,ARACEAE
+19,Anthurium sp.,ARACEAE
+19,Dieffenbachia seguine (Jacq.) Schott,ARACEAE
+19,Monstera obliqua Miq.,ARACEAE
+19,Philodendron grandiflorum (Jacq.) Schott,ARACEAE
+19,Philodendron scandens Koch & Sello,ARACEAE
+19,Spathiphyllum lanceaefolium (Jacq.) Schott.,ARACEAE
+19,Xanthosoma undipes (K. Koch) K. Koch,ARACEAE
+20,Oreopanax capitatus (Jacq.) Decne & Planch.,ARALIACEAE
+20,Schefflera karsteniana Harms.,ARALIACEAE
+20,Bactris corossilla H. Karst.,ARECACEAE
+20,Catoblastus praemorsus (Willd.) H. Wend.,ARECACEAE
+20,Desmoncus orthacanthos Mart.,ARECACEAE
+20,Euterpe karsteniana Engl.,ARECACEAE
+20,Geonoma densa Lindl.,ARECACEAE
+20,Geonoma simplicifrons Willd.,ARECACEAE
+20,Geonoma sp.,ARECACEAE
+20,Geonoma sp.2,ARECACEAE
+20,Aristolochia aff. rugosa Lam.,ARISTOLOCHIACEAE
+20,Aristolochia sp.,ARISTOLOCHIACEAE
+20,Blepharodon mucronatum (Schl.) Decne.,ASCLEPIADACEAE
+20,Sarcostemma sp.,ASCLEPIADACEAE
+20,Critoniopsis meridensis (V.M. Badillo) V.M. Badillo,ASTERACEAE
+20,Mikania hookeriana DC.,ASTERACEAE
+20,Mikania micrantha Kunth,ASTERACEAE
+20,Mikania sp.,ASTERACEAE
+21,Vernonia sp.,ASTERACEAE
+21,Wulffia baccata (L.f.) Kuntze,ASTERACEAE
+21,Begonia glabra Aubl.,BEGONIACEAE
+21,Begonia humillis Ait.,BEGONIACEAE
+21,Callichlamys latifolia (Rich.) K. Schum.,BIGNONIACEAE
+21,Memora cladotricha Sandwith,BIGNONIACEAE
+21,Phryganocidia corymbosa (Venten.) Bureau,BIGNONIACEAE
+21,Bixa urucurana Willd.,BIXACEAE
+21,Bombacopsis sp.,BOMBACACEAE
+21,Cordia bullata (L.) Roem. & Schult.,BORAGINACEAE
+21,Cordia curassavica (Jacq.) Roem. & Schult.,BORAGINACEAE
+21,Cordia sp.,BORAGINACEAE
+21,Cordia sp.2,BORAGINACEAE
+21,Tournefortia bicolor Sw.,BORAGINACEAE
+21,Aechmea sp.,BROMELIACEAE
+21,Aechmea tillandsioides (C. Mart. ex Schult. f) Baker,BROMELIACEAE
+21,Billbergia sp.,BROMELIACEAE
+21,Guzmania lingulata (L.) Mez,BROMELIACEAE
+21,Guzmania patula Mez & Wercklé,BROMELIACEAE
+21,Tillandsia myriantha Baker,BROMELIACEAE
+22,Tillandsia sp.1,BROMELIACEAE
+22,Tillandsia sp.2,BROMELIACEAE
+22,Vriesea elata (Baker) L.B. Smith.,BROMELIACEAE
+22,Protium tovarense Pittier,BURSERACEAE
+22,Pereskia aculeata Mill.,CACTACEAE
+22,Bauhinia glabra Jacq.,CAESALPINIACEAE
+22,Brownea coccinea subsp. coccinea (Jacq.) D. Velázq. & Agostini,CAESALPINIACEAE
+22,Brownea grandiceps Jacq.,CAESALPINIACEAE
+22,Copaifera officinalis L.,CAESALPINIACEAE
+22,Macrolobium floridum Kart.,CAESALPINIACEAE
+22,Senna macrophylla Kunth var. gigantifolia (Britton & Killip) H.S. Irwin & Barneby,CAESALPINIACEAE
+22,Senna sp.,CAESALPINIACEAE
+22,Isotoma longifolia (L.) Presl.,CAMPANULACEAE
+22,Vasconcellea microcarpa Jacq. subsp. microcarpa,CARICACEAE
+22,Hirtella triandra Sw. subsp. triandra,CHRYSOBALANACEAE
+22,Hirtella sp.1,CHRYSOBALANACEAE
+23,Hirtella sp.2,CHRYSOBALANACEAE
+23,Clethra lanata Mart. & Galeotti,CLETHRACEAE
+23,Chrysochlamys sp.1,CLUSIACEAE
+23,Chrysochlamys sp.2,CLUSIACEAE
+23,Chrysochlamis sp.3,CLUSIACEAE
+23,Chrysochlamys sp.4,CLUSIACEAE
+23,Clusia flavida (Benth.) Pipoly,CLUSIACEAE
+23,Clusia sp.1,CLUSIACEAE
+23,Clusia sp.2,CLUSIACEAE
+23,Clusia sp.3,CLUSIACEAE
+23,Marila sp.,CLUSIACEAE
+23,Vismia baccifera (L.) Triana & Planch. subsp. dealbata (Kunth) Ewan,CLUSIACEAE
+23,Commelina sp.,COMMELINACEAE
+23,Connarus sp.,CONNARACEAE
+23,Connarus steyermarkii Prance,CONNARACEAE
+23,Costus comosus (Jacq.) Roscoe,COSTACEAE
+23,Kalanchoe pinnata (Lam.) Pers.,CRASSULACEAE
+23,Cayaponia sp.1,CUCURBITACEAE
+23,Cayaponia sp.2,CUCURBITACEAE
+23,Gurania spinulosa (Poepp. & Endl.) Cogn.,CUCURBITACEAE
+24,Psiguria sp.1,CUCURBITACEAE
+24,Psiguria sp.2,CUCURBITACEAE
+24,Psiguria sp.3,CUCURBITACEAE
+24,Asplundia cf. vagans Harling,CYCLANTHACEAE
+24,Asplundia sp.,CYCLANTHACEAE
+24,Cyclanthus bipartitus Poit.,CYCLANTHACEAE
+24,Dicranopygium rupestre (Kl.) Harling,CYCLANTHACEAE
+24,Dicranopygium sp.,CYCLANTHACEAE
+24,Becquerelia cymosa subsp. markeliana (Nees) T. Koyama,CYPERACEAE
+24,Cyperus luzulae (L.) Retz,CYPERACEAE
+24,Eleocharis elegans (Kunth) Roem.y Schult.,CYPERACEAE
+24,Mapania pycnocephala subsp. fluviatilis (Sandwith) T. Koyama,CYPERACEAE
+24,Scleria latifolia Sw.,CYPERACEAE
+24,Davilla kunthii St.-Hil.,DILLENIACEAE
+24,Dioscorea pilosiuscula Bertero,DIOSCOREACEAE
+24,Dioscorea sp.1,DIOSCOREACEAE
+24,Dioscorea sp.2,DIOSCOREACEAE
+24,Diospyros sp.,EBENACEAE
+24,Sloanea obtusifolia (Moric.) K. Schum.,ELAEOCARPACEAE
+24,Sloanea rufa Planch. ex Benth.,ELAEOCARPACEAE
+25,Sphyrospermum cordiflorum Benth.,ERICACEAE
+25,Acalypha macrostachya Jacq.,EUPHORBIACEAE
+25,Acalypha sp.,EUPHORBIACEAE
+25,Alchornea grandiflora Muell. Arg.,EUPHORBIACEAE
+25,Bernardia sp.,EUPHORBIACEAE
+25,Croton schiedeanus Schlecht.,EUPHORBIACEAE
+25,Croton sp.1,EUPHORBIACEAE
+25,Croton sp.2,EUPHORBIACEAE
+25,Hura crepitans L.,EUPHORBIACEAE
+25,Mabea sp.,EUPHORBIACEAE
+25,Margaritaria nobilis L.f.,EUPHORBIACEAE
+25,Phyllanthus acuminatus Vahl,EUPHORBIACEAE
+25,Phyllanthus urinaria L.,EUPHORBIACEAE
+25,Sapium laurifolium (Rich.) Griseb.,EUPHORBIACEAE
+25,Tetrorchidium sp.1,EUPHORBIACEAE
+25,Tetrorchidium sp.2,EUPHORBIACEAE
+25,Dioclea sp.1,FABACEAE
+25,Dioclea sp.2,FABACEAE
+25,Lonchocarpus pentaphyllus (Poir.) DC.,FABACEAE
+25,Swartzia arborescens (Aubl.) Pittier,FABACEAE
+25,Swartzia pinnata (Vahl) Willd.,FABACEAE
+25,Swartzia sp.,FABACEAE
+25,Banara guianensis Aubl.,FLACOURTIACEAE
+25,Banara nitida Spruce,FLACOURTIACEAE
+26,Ryania angustifolia (Turcz.) Monachino,FLACOURTIACEAE
+26,Besleria labiosa Hanst.,GESNERIACEAE
+26,Besleria laxiflora Benth.,GESNERIACEAE
+26,Besleria sp.,GESNERIACEAE
+26,Codonanthe sp.,GESNERIACEAE
+26,Corytoplectus capitatus (Hook.) Wiehler,GESNERIACEAE
+26,Drymonia coccinea (Aubl.) Wiehler,GESNERIACEAE
+26,Drymonia sp.1,GESNERIACEAE
+26,Drymonia sp.2,GESNERIACEAE
+26,Koellikeria erinoides (DC.) Mansf.,GESNERIACEAE
+26,Kohleria sp.,GESNERIACEAE
+26,Paradrymonia ciliosa (Mart.) Whieler,GESNERIACEAE
+26,Xiphidium coeruleum Aubl.,HAEMODORACEAE
+26,Heliconia caribaea Lam.,HELICONIACEAE
+26,Heliconia psittacorum L. f.,HELICONIACEAE
+26,Heliconia sp.,HELICONIACEAE
+26,Cheilochinium cognatum (Miers) A.L. Smith,HIPPOCRATEACEAE
+26,Dendrobangia boliviana Rusby,ICACINACEAE
+26,Calacola sp.,ICACINACEAE
+26,Lacistema aggregatum (Berg.) Rusby,LACISTEMATACEAE
+27,Lozania multisiana Roem. & Schult.,LACISTEMATACEAE
+27,Cinnamomum triplinervis (Ruiz & Pav.) Kost.,LAURACEAE
+27,Endlicheria sericea Nees,LAURACEAE
+27,Ocotea cf. glomerata (Neez) Mes.,LAURACEAE
+27,Ocotea sp.,LAURACEAE
+27,Eschweilera macrocarpa Pittier,LECYTHIDACEAE
+27,Gustavia poeppigiana Berg.,LECYTHIDACEAE
+27,Gustavia sp.,LECYTHIDACEAE
+27,Phoradendron rigidum Urb.,LORANTHACEAE
+27,Phthirusa stelis (L.) Kuijt,LORANTHACEAE
+27,Phthirusa sp.,LORANTHACEAE
+27,Psittacanthus sp.,LORANTHACEAE
+27,Cuphea micrantha Kunth,LYTHRACEAE
+27,Cuphea sp.,LYTHRACEAE
+27,Heteropteris macrostachya A. Juss.,MALPIGHIACEAE
+27,Mezia includens (Benth.) Cuatr.,MALPIGHIACEAE
+27,Urena lobata L.,MALVACEAE
+27,Calathea casupito (Jacq.) Presl.,MARANTACEAE
+27,Calathea lutea (Aubl.) Mey.,MARANTACEAE
+28,Danea sp.,MARATTIACEAE
+28,Aciotis purpurascens (Aubl.) Triana,MELASTOMATACEAE
+28,Bellucia pentamera Naudin,MELASTOMATACEAE
+28,Blakea grisebachii Cogn.,MELASTOMATACEAE
+28,Clidemia ampla Cogn.,MELASTOMATACEAE
+28,Clidemia hirta (L.) Don. var. elegans (Aubl.) Griseb.,MELASTOMATACEAE
+28,Clidemia plumosa (Desv.) DC.,MELASTOMATACEAE
+28,Conostegia cuatrecassii Gleason,MELASTOMATACEAE
+28,Miconia argyrophylla DC.,MELASTOMATACEAE
+28,Miconia dodecandra (Desr.) Cogn.,MELASTOMATACEAE
+28,Miconia lacera (Bonpl.) Naud.,MELASTOMATACEAE
+28,Miconia cf. lonchophylla Naud.,MELASTOMATACEAE
+28,Miconia macrodon (Naud.) Wurdack,MELASTOMATACEAE
+28,Miconia sp.,MELASTOMATACEAE
+28,Ossaea micrantha (Sw.) Macf.,MELASTOMATACEAE
+28,Guarea carinata Ducke,MELIACEAE
+28,Guarea kunthiana A. Juss.,MELIACEAE
+28,Guarea sp.,MELIACEAE
+28,Trichilia pallida Sw.,MELIACEAE
+28,Hyperbaena domingensis (DC.) Benth.,MENISPERMACEAE
+28,Odontocarya cf. zuliana Barneby,MENISPERMACEAE
+28,Acacia paniculata Willd.,MIMOSACEAE
+29,Calliandra polyphylla Harms,MIMOSACEAE
+29,Calliandra tergemina Benth.,MIMOSACEAE
+29,Inga capitata Desv.,MIMOSACEAE
+29,Inga coruscans Humb. & Bonpl.,MIMOSACEAE
+29,Inga fastuosa (Jacq.) Willd.,MIMOSACEAE
+29,Inga fendleriana Benth.,MIMOSACEAE
+29,Inga rubiginosa (Rich.) DC.,MIMOSACEAE
+29,Inga sp.,MIMOSACEAE
+29,Pithecellobium jupunba (Willd.) Urban.,MIMOSACEAE
+29,Dorstenia contrajerva L.,MORACEAE
+29,Ficus brittonii Bold.,MORACEAE
+29,Ficus insipida Willd. subsp. insipida,MORACEAE
+29,Ficus malacocarpa Standl.,MORACEAE
+29,Ficus maxima P. Miller,MORACEAE
+29,Ficus pertusa L.f.,MORACEAE
+29,Ficus yoponensis Desv.,MORACEAE
+29,Maclura tinctoria (L.) Steud. subsp. tinctoria,MORACEAE
+29,Perebea xanthochyma H. Karst.,MORACEAE
+29,Trophis racemosa (L.) Urban.,MORACEAE
+29,Otoba sp.,MYRISTICACEAE
+29,Virola sebifera Aubl.,MYRISTICACEAE
+29,Ardisia venezuelana Pipoly,MYRSINACEAE
+29,Cybianthus venezuelanus Mez,MYRSINACEAE
+29,Eugenia biflora (L.) DC.,MYRTACEAE
+30,Eugenia sp.,MYRTACEAE
+30,Myrcia fallax (Rich.) DC.,MYRTACEAE
+30,Plinia sp.,MYRTACEAE
+30,Psidium sp.,MYRTACEAE
+30,Neea sp.,NYCTAGINACEAE
+30,Ouratea sp.,OCHNACEAE
+30,Ludwigia octovalis (Jacq.) Raven,ONAGRACEAE
+30,Campylocentrum micranthum (Lindl.) Rolfe,ORCHIDACEAE
+30,Comparettia falcata Poepp. & Endl.,ORCHIDACEAE
+30,Epidendrum sp.,ORCHIDACEAE
+30,Isochilus sp.,ORCHIDACEAE
+30,Kefersteinia sp.,ORCHIDACEAE
+30,Masdevallia sp.,ORCHIDACEAE
+30,Maxillaria sp.,ORCHIDACEAE
+30,Notylia sp.,ORCHIDACEAE
+30,Oeceoclades maculata (Lindl.) Lindl.,ORCHIDACEAE
+30,Oncidium boothianum Rchb. f.,ORCHIDACEAE
+30,Oncidium sp.1,ORCHIDACEAE
+30,Oncidium sp.2,ORCHIDACEAE
+30,Pleurothallis chamensis Lindl.,ORCHIDACEAE
+30,Pleurothallis sp.1,ORCHIDACEAE
+30,Pleurothallis sp.2,ORCHIDACEAE
+30,Pleurothallis sp.3,ORCHIDACEAE
+31,Pleurothallis sp.4,ORCHIDACEAE
+31,Pleurothallis sp.5,ORCHIDACEAE
+31,Pleurothallis sp. (grupo cordata),ORCHIDACEAE
+31,Psygmorchis sp.,ORCHIDACEAE
+31,Stelis sp.,ORCHIDACEAE
+31,Stelis micrantha (Sw.) Sw.,ORCHIDACEAE
+31,Warreella cf. cyanea (Lindl.) Schltr.,ORCHIDACEAE
+31,Biophytum sp.,OXALIDACEAE
+31,Passiflora cf. ambigua Hemsl.,PASSIFLORACEAE
+31,Passiflora foetida L. var. foetida,PASSIFLORACEAE
+31,Passiflora lyra Planch. & Lind.,PASSIFLORACEAE
+31,Passiflora oerstedii Mart.,PASSIFLORACEAE
+31,Passiflora picturata Ker-Gawler,PASSIFLORACEAE
+31,Passiflora sp.1,PASSIFLORACEAE
+31,Passiflora sp.2,PASSIFLORACEAE
+31,Passiflora sp.3,PASSIFLORACEAE
+31,Passiflora sp.4,PASSIFLORACEAE
+31,Phytolacca rivinoides Kunth & Bouché,PHYTOLACCACEAE
+31,Peperomia alata Ruiz & Pav.,PIPERACEAE
+31,Peperomia cf. angustata Kunth,PIPERACEAE
+31,Peperomia elongata Kunth,PIPERACEAE
+31,Peperomia lanceolato-peltata C. DC.,PIPERACEAE
+31,Peperomia cf. serpens (Sw.) Loud.,PIPERACEAE
+31,Piper cf. coruscans Kunth,PIPERACEAE
+32,Piper demeraranum (Miq.) DC.,PIPERACEAE
+32,Piper hispidum Sw. f. surinamense (Miq.) Steyerm.,PIPERACEAE
+32,Piper hispidum Sw.,PIPERACEAE
+32,Piper hostmannianum (Miq.) C. DC.,PIPERACEAE
+32,Piper longispicum C. DC.,PIPERACEAE
+32,Piper piscatorum Trel & Yuncker,PIPERACEAE
+32,Piper umbellatum L.,PIPERACEAE
+32,Piper sp.1,PIPERACEAE
+32,Piper sp.2,PIPERACEAE
+32,Andropogon bicornis L.,POACEAE
+32,Lasiacis procerrima (Hack.) O. Hitch.,POACEAE
+32,Olyra latifolia L.,POACEAE
+32,Panicum pilosum Sw.,POACEAE
+32,Pariana sp.,POACEAE
+32,Polygala paniculata L.,POLYGALACEAE
+32,Securidaca tenuifolia Chodat,POLYGALACEAE
+32,Securidaca planchoniana Killip & Dugand,POLYGALACEAE
+32,Coccoloba pittierii Kunth.,POLYGONACEAE
+32,Gowania sp.,RHAMNACEAE
+32,Zyziphus melastomoides Pittier,RHAMNACEAE
+32,Cassipourea guianensis Aubl.,RHIZOPHORACEAE
+33,Rubus floribundus Kunth,ROSACEAE
+33,Chiococca alba (L.) Hitch.,RUBIACEAE
+33,Cinchona sp.1,RUBIACEAE
+33,Cinchona sp.2,RUBIACEAE
+33,Coussarea bernardii Steyerm.,RUBIACEAE
+33,Diodia teres Walter,RUBIACEAE
+33,Elaegia karstenii Standl.,RUBIACEAE
+33,Faramea occidentalis (L.) A. Rich.,RUBIACEAE
+33,Gonzalagunia sp.,RUBIACEAE
+33,Hamelia patens Jacq.,RUBIACEAE
+33,Hippotis lasserii Steyerm.,RUBIACEAE
+33,Hoffmania larensis Steyerm.,RUBIACEAE
+33,Manettia calycosa Griseb.,RUBIACEAE
+33,Manettia sp.,RUBIACEAE
+33,Notopleura patria (Standl. & Steyerm.) C.M. Taylor,RUBIACEAE
+33,Palicourea perquadrangularis Wernh.,RUBIACEAE
+33,Palicourea sp.,RUBIACEAE
+33,Posoqueria coriacea Mart. & Gal. subsp. formosa,RUBIACEAE
+33,Psychotria apoda DC.,RUBIACEAE
+33,Psychotria costanensis Steyerm.,RUBIACEAE
+33,Psychotria poeppigiana Muell. Arg.,RUBIACEAE
+33,Psychotria venulosa Muell. Arg.,RUBIACEAE
+33,Psychotria sp.1,RUBIACEAE
+33,Psychotria sp.2,RUBIACEAE
+33,Psychotria sp.3,RUBIACEAE
+34,Randia hondensis Karst.,RUBIACEAE
+34,Rudgea karsteniana Stand.,RUBIACEAE
+34,Sabicea colombiana Wernh.,RUBIACEAE
+34,Zanthoxylum monophyllum (Lam.) R. Wilson,RUTACEAE
+34,Matayba scrobiculata (Kunth) Radlk.,SAPINDACEAE
+34,Paullinia cf. capreolata (Aubl.) Radlk,SAPINDACEAE
+34,Paullinia leiocarpa Griseb.,SAPINDACEAE
+34,Paullinia rugosa Benth.,SAPINDACEAE
+34,Paullinia sp.1,SAPINDACEAE
+34,Paullinia sp.2,SAPINDACEAE
+34,Paullinia sp.3,SAPINDACEAE
+34,Serjania atrolineata Sauv. & Wright,SAPINDACEAE
+34,Serjania paucidentata DC.,SAPINDACEAE
+34,Serjania sp.,SAPINDACEAE
+34,Talisia morilloi Steyerm.,SAPINDACEAE
+34,Talisia sp.,SAPINDACEAE
+34,Toulicia megalocarpa (Turcz) Radlk,SAPINDACEAE
+34,Chrysophyllum argenteum Jacq. subsp. auratum (Miq.) Pennington,SAPOTACEAE
+34,Pouteria multiflora DC.,SAPOTACEAE
+34,Pradosia grisebachii (Pierre) Pennington,SAPOTACEAE
+34,Castilleja arvensis Schl. & Cham.,SCROPHULARIACEAE
+35,Picramnia sp.,SIMAROUBACEAE
+35,Siparuna radiata (Poepp. & Endl.) DC.,SIPARUNACEAE
+35,Siparuna thocaphora (Poepp. & Endl.) DC.,SIPARUNACEAE
+35,Smilax sp.,SMILACACEAE
+35,Capsicum sp.,SOLANACEAE
+35,Cestrum biggibosum Pittier,SOLANACEAE
+35,Lycianthes pauciflora (Vahl) Bitt.,SOLANACEAE
+35,Schultesianthus megalandra (Dunal) Hunz.,SOLANACEAE
+35,Solanum argenteum Dunal,SOLANACEAE
+35,Solanum betaceum Cav.,SOLANACEAE
+35,Solanum bicolor Roem. & Schult.,SOLANACEAE
+35,Solanum gratum Bitter,SOLANACEAE
+35,Solanum hirtum Vahl,SOLANACEAE
+35,Solanum nudum Humb.y Bonpl.,SOLANACEAE
+35,Solanum obovalifolium Pittier ex C. Benítez de Rojas,SOLANACEAE
+35,Solanum aff. subinerme Jacq.,SOLANACEAE
+35,Solanum trizygum Bitt.,SOLANACEAE
+35,Solanum sp.1,SOLANACEAE
+35,Solanum sp.2,SOLANACEAE
+35,Solanum sp.3,SOLANACEAE
+35,Solanum sp.4,SOLANACEAE
+35,Witheringia solanacea L’Her.,SOLANACEAE
+36,Turpinia occidentalis (Sw.) G. Don.,STAPHYLEACEAE
+36,Byttneria aculeata Jacq.,STERCULIACEAE
+36,Clavija longifolia (Jacq.) Mez.,THEOPHRASTACEAE
+36,Clavija sp.,THEOPHRASTACEAE
+36,Daphnopsis sp.,THYMELAEACEAE
+36,Trema micrantha (L.) Blume,ULMACEAE
+36,Urera baccifera (L.) Gaud.,URTICACEAE
+36,Aegiphila floribunda Moritz. & Moldenke,VERBENACEAE
+36,Lantana camara L.,VERBENACEAE
+36,Vitex divaricata Sw.,VERBENACEAE
+36,Rinorea lindeniana (Tul.) Kuntze var. lindeniana,VIOLACEAE
+36,Rinorea sp.,VIOLACEAE
+36,Renealmia nicoloides Loesener,ZINGIBERACEAE

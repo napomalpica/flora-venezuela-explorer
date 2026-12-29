@@ -64,6 +64,8 @@ MAPEO_MANUAL = {
     # Delascio-Chitty & Rivas (2020) estudian «la cuenca del río Aro» (p. 39: 14.574 km², 30-500 m; municipios
     # Angostura, Heres y Sucre). La cuenca «Aro» de la capa oficial mide 16.953 km²: misma cuenca, otro trazado.
     "rio_aro_pemon_delascio_2020": ("cuenca", "Aro"),
+    # Delascio-Chitty (2019): palmas de la misma cuenca
+    "palmas_rio_aro_delascio_2019": ("cuenca", "Aro"),
     # Meier (2004) estudia el «Parque Nacional El Ávila» (pp. 5 y 27), hoy PN Waraira Repano
     # en la capa oficial (mismo parque, nombre oficial desde 2011).
     "avila_meier_2004": ("anp", "Waraira Repano"),

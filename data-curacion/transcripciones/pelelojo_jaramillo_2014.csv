@@ -1,0 +1,80 @@
+# Jaramillo et al. 2014, Ernstia 24(1): 85-110. Tabla II (pp. 93-99), leída en la capa de texto (tabla girada).
+# Procedencia impresa: CP = campo; CU = cultivada; M = mercado (las del mercado no se transcriben). Nombres comunes: nombres_comunes_etnobotanica.csv.
+pagina_pdf,taxon_impreso,familia,nota
+9,Blechum pyramidatum (Lam.) Urb.,Acanthaceae,
+9,Justicia pectoralis Jacq.,Acanthaceae,cultivada según la obra
+9,Ruellia tuberosa L.,Acanthaceae,
+9,Sambucus canadensis L.,Adoxaceae,cultivada según la obra
+9,Dysphania ambrosioides (L.) Mosyakin & Clemants,Amaranthaceae,cultivada según la obra
+9,Alternanthera canescens Kunth,Amaranthaceae,cultivada según la obra
+9,Spondias purpurea L.,Anacardiaceae,cultivada según la obra
+9,Spondias mombin L.,Anacardiaceae,
+9,Mangifera indica L.,Anacardiaceae,
+9,Annona muricata L.,Annonaceae,cultivada según la obra
+10,Eryngium foetidum L.,Apiaceae,
+10,Calotropis procera (Aiton) Dryand.,Apocynaceae,
+10,Plumeria inodora Jacq.,Apocynaceae,cultivada según la obra
+10,Aristolochia odoratissima L.,Aristolochiaceae,
+10,Agave cocui Trel.,Asparagaceae,
+10,Tagetes sp.,Asteraceae,cultivada según la obra
+10,Tithonia diversifolia (Hemsl.) Gray,Asteraceae,
+10,Tabebuia rosea (Bertol.) Bertero ex A. DC.,Bignoniaceae,
+10,Crescentia cujete L.,Bignoniaceae,cultivada según la obra
+10,Bixa orellana L.,Bixaceae,cultivada según la obra
+10,Heliotropium angiospermum Murray,Boraginaceae,
+10,Bursera tomentosa (Jacq.) Triana & Planch.,Burseraceae,
+11,Bursera simaruba (L.) Sarg.,Burseraceae,
+11,Opuntia ficus-indica (L.) Mill.,Cactaceae,cultivada según la obra
+11,Canna indica L.,Cannaceae,cultivada según la obra
+11,Quadrella odoratissima (Jacq.) Hutch.,Capparaceae,cultivada según la obra
+11,Cleome spinosa Jacq.,Cleomaceae,
+11,Commelina erecta L.,Commelinaceae,
+11,Bryophyllum pinnatum (Lam.) Oken,Crassulaceae,cultivada según la obra
+11,Cucurbita maxima Duchesne,Cucurbitaceae,cultivada según la obra
+11,Dioscorea alata L.,Dioscoreaceae,cultivada según la obra
+11,Jatropha curcas L.,Euphorbiaceae,cultivada según la obra
+11,Ricinus communis L.,Euphorbiaceae,
+11,Jatropha gossypiifolia L.,Euphorbiaceae,
+11,Bowdichia virgilioides Kunth,Fabaceae,
+11,Hymenaea courbaril L.,Fabaceae,
+12,Senna pallida (Vahl) H.S. Irwin & Barneby,Fabaceae,
+12,Cassia moschata Kunth,Fabaceae,
+12,Senna atomaria (L.) H.S. Irwin & Barneby,Fabaceae,
+12,Myrospermum frutescens Jacq.,Fabaceae,
+12,Caesalpinia coriaria (Jacq.) Willd.,Fabaceae,
+12,Mimosa pudica L.,Fabaceae,
+12,Pterocarpus acapulcensis Rose,Fabaceae,
+12,Crotalaria stipularia Desv.,Fabaceae,
+12,Gliricidia sepium (Jacq.) Walp.,Fabaceae,cultivada según la obra
+12,Cajanus cajan (L.) Millsp.,Fabaceae,cultivada según la obra
+12,Tamarindus indica L.,Fabaceae,cultivada según la obra
+12,Ocimum basilicum L.,Lamiaceae,cultivada según la obra
+13,Ocimum campechianum Mill.,Lamiaceae,
+13,Mentha spicata L.,Lamiaceae,cultivada según la obra
+13,Persea americana Mill.,Lauraceae,cultivada según la obra
+13,Gossypium hirsutum L.,Malvaceae,
+13,Urena sinuata L.,Malvaceae,
+13,Abelmoschus esculentus (L.) Moench,Malvaceae,cultivada según la obra
+13,Melochia parvifolia Kunth,Malvaceae,
+13,Guazuma ulmifolia Lam.,Malvaceae,
+13,Luehea candida (Moc. & Sessé ex DC.) Mart.,Malvaceae,
+13,Corchorus orinocensis Kunth,Malvaceae,
+13,Craniolaria annua L.,Martyniaceae,
+13,Psidium guajava L.,Myrtaceae,cultivada según la obra
+13,Trichocentrum cebolleta (Jacq.) M.W. Chase & N.H. Williams,Orchidaceae,
+13,Angelonia salicariifolia Bonpl.,Plantaginaceae,
+14,Russelia equisetiformis Schltdl. & Cham.,Plantaginaceae,cultivada según la obra
+14,Plantago major L.,Plantaginaceae,cultivada según la obra
+14,Phyllanthus amarus Schumach. & Thonn.,Phyllanthaceae,
+14,Petiveria alliacea L.,Phytolaccaceae,
+14,Cymbopogon citratus (DC.) Stapf,Poaceae,cultivada según la obra
+14,Portulaca oleracea L.,Portulacaceae,
+14,Citrus aurantiifolia (Christm.) Swingle,Rutaceae,cultivada según la obra
+14,Citrus x aurantium L.,Rutaceae,cultivada según la obra
+14,Dendrophthora aff. elliptica,Santalaceae,
+14,Capraria biflora L.,Scrophulariaceae,
+14,Lippia micromera Schauer,Verbenaceae,cultivada según la obra
+14,Plectranthus amboinicus (Lour.) Spreng.,Lamiaceae,cultivada según la obra
+14,Cecropia peltata L.,Urticaceae,
+15,Aloe vera (L.) Burm. f.,Xanthorrhoeaceae,cultivada según la obra
+15,Zingiber officinale Roscoe,Zingiberaceae,

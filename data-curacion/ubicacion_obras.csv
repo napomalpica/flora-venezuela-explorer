@@ -55,3 +55,15 @@ nicolasito_santa_rita_demartino_2002,rectangulo,8.08333 8.15; -66.45 -66.38333,8
 rio_tigre_morichal_pena_2019,puntos,8.93611 -64.2575; 8.93139 -64.23583; 8.9025 -64.15528; 8.87306 -64.11389; 8.86806 -64.02944; 8.87 -64.0125; 8.86444 -63.98306; 8.85833 -63.93083,"Tabla 1: ocho estaciones, de 8º56’10”N 64º15’27”O a 8º51’30”N 63º55’51”O",p. 147,El Anexo 1 no separa las especies por estación.
 sabanas_parupa_ramirez_2007,punto,5.71133 -61.54233,"close to 5°42.680'N; 61°32.540'W",PDF p. 2,Cinco sabanas alrededor de la Estación Científica de Parupa (Gran Sabana).
 karina_caris_diaz_2024,punto,8.5 -63.83333,«entre los 08°30'00'' N y 63°50'00'' O aproximadamente»,p. 240,"Pueblo Nuevo del Caris, cerca del río Caris, municipio Independencia; coordenada aproximada según la obra."
+rio_la_palma_berlingeri_2012,rectangulo,9.20833 9.38889; -70.81111 -70.55000,coordenadas límite impresas en el área de estudio,p. 220 (PDF p. 2),
+rio_moron_diaz_2006,rectangulo,10.28333 10.46667; -68.26667 -68.16667,«10°17' - 10°28' N» y «68°10' - 68°16' O»,p. 32 (PDF p. 2),
+rio_del_medio_cardozo_2007,punto,10.40118 -67.54310,"«10°24'4,25"" N 67°32'35,17"" O»",p. 90 (PDF p. 6),
+asa_karon_diaz_perez_2022,rectangulo,6.31667 6.41667; -63.51667 -63.31667,«6°19'-25' N y 63°19'-31' O»,p. 4,
+punta_delgada_bello_2020,rectangulo,10.45417 10.47944; -64.12333 -64.09917,"«10°28'46""N, 10°27'15""N; 64°5'57""O, 64°7'24""O»",p. 43 (PDF p. 3),
+fosas_san_tome_gordon_2018,puntos,8.93444 -63.90528; 8.91861 -63.80306,"«8°56'04""N 63°54'19""O» y «8°55'07""N 63°48'11""O»",p. 8 (PDF p. 4),
+rio_quediches_alvarado_2010,punto,9.96475 -70.43078,"«09°57'53,1"" N 70°25'50,8"" O»",p. 3,
+cerro_la_gruta_noguera_2002,punto,9.95889 -67.17556,«09° 57’ 32” Lat. Norte y 67° 10’ 32” Long. Oeste»,p. 115 (PDF p. 3),
+pelelojo_jaramillo_2014,punto,9.78639 -66.65664,"«9°47'11"" N y 66°39'23,9"" O»",p. 88 (PDF p. 4),
+subparamo_pittier_ortiz_2017,punto,10.36128 -67.61985,UTM 1.145.685 N 651.102 E (huso 19),p. 20 (PDF p. 2),Coordenada UTM impresa pasada a grados (WGS 84).
+estacion_llanos_ramirez_2003,punto,8.93333 -67.41667,«8° 56' N; 67° 25' W»,p. 49 (PDF p. 3),
+lago_guanoco_gonzalez_2004,rectangulo,10.17778 10.21556; -62.89167 -62.85000,"«10°10'40"" - 10°12'56"" N» y «62°51'00"" - 62°53'30"" O»",p. 13 (PDF p. 3),
