@@ -61,6 +61,9 @@ MAPEO_MANUAL = {
     # impresa 110). La cuenca «Caura» de la capa oficial mide 52.807 km² y llega a 65°54' O:
     # misma cuenca con otra delimitación. No el PN Caura (2017), que no es el área de la obra.
     "caura_ven_rodriguez_2008": ("cuenca", "Caura"),
+    # Delascio-Chitty & Rivas (2020) estudian «la cuenca del río Aro» (p. 39: 14.574 km², 30-500 m; municipios
+    # Angostura, Heres y Sucre). La cuenca «Aro» de la capa oficial mide 16.953 km²: misma cuenca, otro trazado.
+    "rio_aro_pemon_delascio_2020": ("cuenca", "Aro"),
     # Meier (2004) estudia el «Parque Nacional El Ávila» (pp. 5 y 27), hoy PN Waraira Repano
     # en la capa oficial (mismo parque, nombre oficial desde 2011).
     "avila_meier_2004": ("anp", "Waraira Repano"),
@@ -105,7 +108,7 @@ def build_reference_index():
             p = ft.get("properties") or {}
             nombre = str(p.get("nombre") or "").strip()
             cat = str(p.get("categoria") or p.get("acronimo") or "ANP").strip()
-            if len(norm(nombre)) >= 4:
+            if norm(nombre):
                 refs.append({
                     "tipo": "anp",
                     "nombre": nombre,
@@ -118,7 +121,7 @@ def build_reference_index():
         for ft in load_geojson(CUENCAS_GJ).get("features", []):
             p = ft.get("properties") or {}
             nombre = str(p.get("Nombre") or p.get("nombre") or "").strip()
-            if len(norm(nombre)) >= 4:
+            if norm(nombre):
                 refs.append({
                     "tipo": "cuenca",
                     "nombre": nombre,
@@ -246,11 +249,17 @@ def main():
         elif oid in MAPEO_MANUAL:
             m_tipo, m_nom = MAPEO_MANUAL[oid]
             m_norm = norm(m_nom)
-            chosen = next((r for r in refs if r["tipo"] == m_tipo and m_norm in r["norm"]), None)
+            # Nombre exacto; si no lo hay, el único que lo contenga («Aro» no es «Capanaparo»)
+            cand = [r for r in refs if r["tipo"] == m_tipo and r["norm"] == m_norm] \
+                or [r for r in refs if r["tipo"] == m_tipo and re.search(rf"\b{re.escape(m_norm)}\b", r["norm"])]
+            if len({r["label"] for r in cand}) != 1:
+                raise SystemExit(f"{oid}: «{m_nom}» de MAPEO_MANUAL lleva a {[r['label'] for r in cand]} (debe ser uno)")
+            chosen = cand[0]
         else:
             hay = norm(f"{o.get('titulo', '')} {o.get('area_geografica', '')}")
             for r in refs:
-                if re.search(rf"\b{re.escape(r['norm'])}\b", hay):
+                # un nombre de menos de 4 letras (Aro) no se propone por coincidencia: solo se asigna a mano
+                if len(r["norm"]) >= 4 and re.search(rf"\b{re.escape(r['norm'])}\b", hay):
                     # Para cuencas, exigir contexto de cuenca/río para evitar falsos positivos
                     if r["tipo"] == "cuenca" and not re.search(r"\b(cuenca|rio|cano|delta)\b", hay):
                         continue

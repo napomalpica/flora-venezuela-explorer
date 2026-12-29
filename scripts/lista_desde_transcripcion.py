@@ -209,6 +209,19 @@ OBRAS = {
                       "escriben las que tienen epíteto; las determinadas solo a género no se escriben. La obra no "
                       "explica los códigos de localidad de cada fila: se usan los estados de la obra (AM BO).",
     },
+    "rio_aro_pemon_delascio_2020": {
+        "cita": "Delascio-Chitty & Rivas 2020, Tabla 3 y texto",
+        "con_autor": True,
+        "especies": 68, "fuente_total": "Resumen y Tabla 2 (pp. 37 y 41): «68 especies con una función utilitaria»",
+        "diferencia": "Tabla 3: 68 especies = 68. Se añaden 13 maderables de la cuenca (p. 45) y 17 cultivos observados "
+                      "(pp. 45-46) que la tabla no incluye. La lista de las 563 especies colectadas no se publica.",
+    },
+    "karina_caris_diaz_2024": {
+        "cita": "Díaz-Pérez & Rivero 2024, Tabla 1",
+        "con_autor": True,
+        "especies": 10, "fuente_total": "Resumen y Resultados (pp. 238 y 241): «10 especies vegetales útiles»",
+        "diferencia": "10 filas en la Tabla 1; Piper sp. e Imperata sp. están determinadas solo a género y no se escriben.",
+    },
     "agricultura_pume_saturno_2016": {
         "cita": "Saturno & Zent 2016",
         "especies": 14, "fuente_total": "La obra no da un total: se toman las 14 especies con nombre científico completo "

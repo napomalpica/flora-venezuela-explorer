@@ -201,16 +201,21 @@ class Municipios:
         out = []
         for x in RX_MUNICIPIO.finditer(texto):
             resto = re.sub(r"\([^)]*\)", " ", texto[x.end():])
-            trozo = re.split(r"[,;:.)\[]", resto)[0]
-            for parte in (re.split(r"\s+[ye]\s+", trozo) if x[1].lower().endswith("s") else [trozo]):
-                w = clave(parte).split()
-                for n in range(min(len(w), 6), 0, -1):
-                    i = self.por_nombre(" ".join(w[:n]), estado)
-                    if i:
-                        if i not in out:
-                            out.append(i)
-                        break
+            plural = x[1].lower().endswith("s")
+            # «Municipios A, B y C»: la lista sigue tras cada coma hasta la «y»; lo que venga después es otra cosa
+            # («municipios Iribarren y Palavecino, Lara»)
+            for trozo in re.split(r"[;:.)\[]", resto)[0].split(","):
+                partes = re.split(r"\s+[ye]\s+", trozo) if plural else [trozo]
+                hallados = [i for i in map(lambda q: self._primer_nombre(q, estado), partes) if i]
+                out += [i for i in dict.fromkeys(hallados) if i not in out]
+                if not plural or not hallados or len(partes) > 1:
+                    break
         return out
+
+    def _primer_nombre(self, texto: str, estado: str):
+        """id del municipio con cuyo nombre empieza el texto (el nombre más largo posible), o None."""
+        w = clave(texto).split()
+        return next((i for n in range(min(len(w), 6), 0, -1) if (i := self.por_nombre(" ".join(w[:n]), estado))), None)
 
     def de_distrito(self, texto: str, estado: str):
         """id del municipio que hoy ocupa el mismo territorio que el distrito o departamento que nombra el texto

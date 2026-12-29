@@ -1,0 +1,104 @@
+# Delascio-Chitty & Rivas 2020, Antropológica 61(131-134): 37-58. Leída en la imagen de cada página (impresa = PDF + 36).
+# Tabla 3 (pp. 47-55): material colectado, 68 especies = 68 de la obra (Caladium bicolor y Piranhea trifoliata se imprimen dos veces),
+# con su ejemplar de Francisco Delascio. Texto: 13 maderables de la cuenca que no están en la Tabla 3 (p. 45) y 17 cultivos observados (pp. 45-46).
+# Dioscorea alata (ñame, pricha): la p. 46 da el ñame, con el mismo nombre pemón, entre los cultivos. Las 563 especies colectadas no se publican.
+# Familia de Bellucia: la obra imprime «Malvaceae» (errata por Melastomataceae). Subfamilias de leguminosas = Fabaceae.
+pagina_pdf,taxon_impreso,familia,nota
+11,Polypodium aureum L.,POLYPODIACEAE,ejemplar F. Delascio 20968 (GUYN)
+11,Polypodium polypodoides var. burchelli (Baker) Weath,POLYPODIACEAE,ejemplar F. Delascio 20907 (GUYN)
+11,Pfaffia iresinoides (Kunth) Spreng,AMARANTHACEAE,ejemplar F. Delascio 20164 (GUYN)
+11,Anacardium occidentale L.,ANACARDIACEAE,ejemplar F. Delascio 20808 (GUYN)
+11,Aristolochia ringens Vahl,ARISTOLOCHIACEAE,ejemplar F. Delascio 20903 (GUYN)
+11,Begonia guaduensis Kunth,BEGONIACEAE,ejemplar F. Delascio 18609 (GUYN)
+11,Anemopaegma karstenii Brueau & K. Schum.,BIGNONIACEAE,ejemplar F. Delascio 18584 (GUYN)
+11,Crescentia amazonica Ducke,BIGNONIACEAE,ejemplar F. Delascio 20788 (GUYN)
+12,Bixa orellana L.,BIXACEAE,ejemplar F. Delascio 20141 (GUYN)
+12,Cochlospermun orinocense (Kunth) Steud.,BIXACEAE,ejemplar F. Delascio 20850 (GUYN)
+12,Cordia sericicalix A.DC.,BORAGINACEAE,ejemplar F. Delascio 2075 (GUYN)
+12,Cordia alliodora,BORAGINACEAE,ejemplar F. Delascio 18611 (GUYN)
+12,Tournefortia candidula (Miers) I.M. Johnst.,BORAGINACEAE,ejemplar F. Delascio 18337 (GUYN)
+12,Protium heptathyllum (Aubl.) Marchand,BURSERACEAE,ejemplar F. Delascio 20935 (GUYN)
+12,Melocactus neryi K. Shum.,CACTACEAE,ejemplar F. Delascio 20960 (GUYN)
+12,Bauhinia ungulata L.,FABACEAE,ejemplar F. Delascio 20948 (GUYN)
+13,Brownea coccinea Jacq.,FABACEAE,ejemplar F. Delascio 20998 (GUYN)
+13,Campsiandra angustifolia Spruce ex Benth.,FABACEAE,ejemplar F. Delascio 20761 (GUYN)
+13,Copaifera pubiflora Benth.,FABACEAE,ejemplar F. Delascio 20169 (GUYN)
+13,Hymenaea courbaril L.,FABACEAE,ejemplar F. Delascio 20814 (GUYN)
+13,Chenopodium ambrosoides L.,CHENOPODIACEAE,ejemplar F. Delascio 18573 (GUYN)
+13,Chrysobalanus icaco L.,CHRYSOBALANACEAE,ejemplar F. Delascio 20746 (GUYN)
+13,Couepia paraensis subsp. glaucescens (Spruce ex Hook.f.) Prance,CHRYSOBALANACEAE,ejemplar F. Delascio 20121 (GUYN)
+13,Combretum frangulifolium Kunth,COMBRETACEAE,ejemplar F. Delascio 20816 (GUYN)
+14,Ipomoea batatas (L.) Lam.,CONVOLVULACEAE,ejemplar F. Delascio 21006 (GUYN)
+14,Momordica charantia L.,CUCURBITACEAE,ejemplar F. Delascio 20139 (GUYN)
+14,Cuscuta costaricensis Yunck.,CONVOLVULACEAE,ejemplar F. Delascio 20856 (GUYN)
+14,Curatella americana L.,DILLENIACEAE,ejemplar F. Delascio 20830 (GUYN)
+14,Alcornea castaneifolia (Willd) A. Juss.,EUPHORBIACEAE,ejemplar F. Delascio 20756 (GUYN)
+14,Dipteryx punctata (S. F. Blake) Amshoff,FABACEAE,ejemplar F. Delascio 20142 (GUYN)
+14,Galactia jussiaeana Kunth,FABACEAE,ejemplar F. Delascio 20771 (GUYN)
+14,Stylosanthes viscosa (L.) Sw.,FABACEAE,ejemplar F. Delascio 20822 (GUYN)
+14,Swartzia leptopetala Benth.,FABACEAE,ejemplar F. Delascio 20785 (GUYN)
+15,Nectandra pichurim (Kunth) Mez,LAURACEAE,ejemplar F. Delascio 20791 (GUYN)
+15,Bellucia grossularioides (L.) Triana,MELASTOMATACEAE,ejemplar F. Delascio 18599 (GUYN)
+15,Cissampelos glaberrima St Hill.,MENISPERMACEAE,ejemplar F. Delascio 20843 (GUYN)
+15,Cissampelos ovalifolia DC.,MENISPERMACEAE,ejemplar F. Delascio 18300 (GUYN)
+15,Luehea candida DC. Mart.,TILIACEAE,ejemplar F. Delascio 20862 (GUYN)
+15,Inga vera Willd.,FABACEAE,ejemplar F. Delascio 21063 (GUYN)
+15,Craniolaria annua L.,PEDALIACEAE,ejemplar F. Delascio 20777 (GUYN)
+16,Piranhea trifoliata Baill,PICRODENDRACEAE,ejemplar F. Delascio 20786 (GUYN)
+15,Polygala violacea Aublet,POLYGALACEAE,ejemplar F. Delascio 18360 (GUYN)
+15,Alibertia edulis (Rich.) A. Rich.,RUBIACEAE,ejemplar F. Delascio 20143 (GUYN)
+16,Pouteria caimito (Ruiz & Pavon) Radlk.,SAPOTACEAE,ejemplar F. Delascio 20809 (GUYN)
+16,Physalis pubescens L.,SOLANACEAE,ejemplar F. Delascio 18302 (GUYN)
+16,Lantana camara L.,VERBENACEAE,ejemplar F. Delascio 21831 (GUYN)
+16,Stachytarpheta jamaicensis (L.) Vahl,VERBENACEAE,ejemplar F. Delascio 20140 (GUYN)
+16,Vitex orinocencis Kunth,VERBENACEAE,ejemplar F. Delascio 20811 (GUYN)
+16,Cissus verticillata (L.) Nicolson,VITACEAE,ejemplar F. Delascio 20725 (GUYN)
+16,Vochysia tetraphylla (G. Mey) DC.,VOCHYSIACEAE,ejemplar F. Delascio 18595 (GUYN)
+17,Caladium bicolor (Ait) Vent.,ARACEAE,ejemplar F. Delascio 20997 (GUYN)
+17,Dracontium dubium Kunth,ARACEAE,ejemplar F. Delascio 20942 (GUYN)
+17,Motrichardia arborescens (L.) Schott,ARACEAE,ejemplar F. Delascio 18581 (GUYN)
+17,Philodendron pedatum (Hook.) Kunth,ARACEAE,ejemplar F. Delascio 21020 (GUYN)
+17,Attalea maripa (Aubl.) Mart.,ARECACEAE,ejemplar F. Delascio 18348 (GUYN)
+17,Bactris major Jacq.,ARECACEAE,ejemplar F. Delascio 21056 (GUYN)
+17,Euterpe oleracea Mart.,ARECACEAE,ejemplar F. Delascio 18601 (GUYN)
+17,Mauritia flexuosa L. f.,ARECACEAE,ejemplar F. Delascio 20967 (GUYN)
+18,Sabal mauritiiformis (Karsten) Griseb & Wendi.,ARECACEAE,ejemplar F. Delascio 21057 (GUYN)
+18,Dichorisandra hexandra (Aubl.) Standl.,COMMELINACEAE,ejemplar F. Delascio 21015 (GUYN)
+18,Costus scaber Ruíz & Pavon,COSTACEAE,ejemplar F. Delascio 18362 (GUYN)
+18,Dioscorea alata L.,DIOSCOREACEAE,cultivada según la obra; ejemplar F. Delascio 18626 (GUYN)
+18,Heliconia psittacorum L.f.,HELICONIACEAE,ejemplar F. Delascio 20148 (GUYN)
+18,Calathea allouia (Aubl.) Lind.,MARANTACEAE,ejemplar F. Delascio 20994 (GUYN)
+18,Calathea villosa Lindl.,MARANTACEAE,ejemplar F. Delascio 20994 (GUYN)
+18,Vanilla palmarum (Salzm. & Lindl.) Lindl.,ORCHIDACEAE,ejemplar F. Delascio 20986 (GUYN)
+19,Smilax cumanensis Humb. & Bonpl. ex. Willd.,SMILACACEAE,ejemplar F. Delascio 20867 (GUYN)
+19,Renealmia floribunda K. Schum.,ZINGIBERACEAE,ejemplar F. Delascio 20934 (GUYN)
+9,Acosmium nitens,,"maderable de la cuenca según la obra (p. 45), sin ejemplar citado"
+9,Andira surinamensis,,"maderable de la cuenca según la obra (p. 45), sin ejemplar citado"
+9,Aspidosperma vargasii,,"maderable de la cuenca según la obra (p. 45), sin ejemplar citado"
+9,Centrolobium paraense,,"maderable de la cuenca según la obra (p. 45), sin ejemplar citado"
+9,Erisma uncinatum,,"maderable de la cuenca según la obra (p. 45), sin ejemplar citado"
+9,Jacaranda obtusifolia,,"maderable de la cuenca según la obra (p. 45), sin ejemplar citado"
+9,Parkia pendula,,"maderable de la cuenca según la obra (p. 45), sin ejemplar citado"
+9,Platymiscium pinnatum,,"maderable de la cuenca según la obra (p. 45), sin ejemplar citado"
+9,Pterocarpus acapulcensis,,"maderable de la cuenca según la obra (p. 45), sin ejemplar citado"
+9,Samanea saman,,"maderable de la cuenca según la obra (p. 45), sin ejemplar citado"
+9,Schefflera morototoni,,"maderable de la cuenca según la obra (p. 45), sin ejemplar citado"
+9,Spondias mombin,,"maderable de la cuenca según la obra (p. 45), sin ejemplar citado"
+9,Vitex capitata,,"maderable de la cuenca según la obra (p. 45), sin ejemplar citado"
+9,Ananas comosus,,cultivada según la obra
+9,Annona cherimolia,,cultivada según la obra
+9,Annona muricata,,cultivada según la obra
+9,Annona reticulata,,cultivada según la obra
+9,Annona squamosa,,cultivada según la obra
+9,Cajanus cajan,,cultivada según la obra
+9,Capsicum frutescens,,cultivada según la obra
+9,Carica papaya,,cultivada según la obra
+10,Citrullus lanatus,,cultivada según la obra
+10,Cucumis melo,,cultivada según la obra
+10,Manihot esculenta,,cultivada según la obra
+10,Manilkara achras,,cultivada según la obra
+10,Musa x paradisiaca,,cultivada según la obra
+10,Psidium guajava,,cultivada según la obra
+10,Sorghum bicolor,,cultivada según la obra
+10,Spondias purpurea,,cultivada según la obra
+10,Zea mays,,cultivada según la obra

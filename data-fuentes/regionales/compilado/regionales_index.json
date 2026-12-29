@@ -1,5 +1,5 @@
 {
-  "total_obras": 158,
+  "total_obras": 160,
   "obras": [
     {
       "id_obra": "guaramacal_monocot_dorr_2014",
@@ -375,6 +375,36 @@
       "resumen_obra": "El objetivo de este trabajo fue determinar la composición florística y estructura de un ecosistema 60 años después de aplicar el método Refinamiento, dentro de un sector del Bosque San Eusebio, La Carbonera, Mérida – Venezuela. Se establecieron, dos parcelas de 0,1 ha (50x20 m), una por cada área seleccionada: a) una dentro del bosque primario (testigo) y b) una dentro del bosque intervenido (refinamiento).",
       "resumen_origen": "pdf_verificado",
       "pdf_verificado": "Rangel_2024_San_Eusebio.pdf"
+    },
+    {
+      "id_obra": "karina_caris_diaz_2024",
+      "titulo": "Plantas utilizadas por la tribu Kariña en Pueblo Nuevo del Caris, estado Anzoátegui, Venezuela",
+      "autores": "W. A. Díaz-Pérez & R. E. Rivero",
+      "anio": "2024",
+      "categoria": "Inventario regional",
+      "estados": [
+        "AN"
+      ],
+      "area_geografica": "Alrededores de Pueblo Nuevo del Caris, municipio Independencia (Anzoátegui)",
+      "alt_min": 125,
+      "alt_max": 125,
+      "alt_fuente": "articulo",
+      "alt_cita": "Díaz-Pérez & Rivero (2024)",
+      "alt_pagina": "240",
+      "especies_reportadas": 10,
+      "cita_completa": "Díaz-Pérez, W. A. & R. E. Rivero. 2024. Plantas utilizadas por la tribu Kariña en Pueblo Nuevo del Caris, estado Anzoátegui, Venezuela. Bol. Centro Invest. Biol. Univ. Zulia 58(2): 238-246. https://doi.org/10.5281/zenodo.14574743",
+      "url": "https://doi.org/10.5281/zenodo.14574743",
+      "tiene_poligono": true,
+      "n_especies_powo": 8,
+      "n_en_base": 8,
+      "n_nuevas_para_portal": 0,
+      "n_aportan_estados": 0,
+      "n_sin_match": 0,
+      "n_grafias_unidas": 0,
+      "n_filas_cultivadas": 0,
+      "resumen_obra": "Se inventariaron las plantas utilizadas por miembros de la tribu Kariña de Pueblo Nuevo del Caris, estado Anzoátegui, Venezuela. Se determinaron 10 especies vegetales útiles, la mayoría usadas en medicina tradicional, de acuerdo a la consulta a un baquiano conocedor de las plantas locales. Fabaceae fue la familia que presentó el mayor número de especies (2). Entre las dolencias más tratadas predominaron los dolores por contusiones, dentales y en las articulaciones.",
+      "resumen_origen": "pdf_verificado",
+      "pdf_verificado": "DiazPerez_Rivero_2024_Plantas_Karina_Pueblo_Nuevo_Caris.pdf"
     },
     {
       "id_obra": "kanarakuni_delascio_2023",
@@ -869,6 +899,36 @@
       "resumen_obra": "Los ecosistemas de los páramos enfrentan una creciente amenaza producto del cambio climático. La red GLORIA-Andes constituye un esfuerzo a escala continental para documentar los cambios en la vegetación en cumbres a lo largo de la Cordillera de los Andes. En Venezuela se establecieron siete cumbres de monitoreo entre los 3800 m y los 4600 m de elevación en dos sitios de la Cordillera de Mérida: “Gavidia-Sierra Nevada” y “Culata-Piedras Blancas”.",
       "resumen_origen": "pdf_verificado",
       "pdf_verificado": "Gamez_2020_Cumbres_GLORIA_Andes.pdf"
+    },
+    {
+      "id_obra": "rio_aro_pemon_delascio_2020",
+      "titulo": "Plantas útiles de los Pemón y de las comunidades mestizas en la cuenca del río Aro, estado Bolívar, Venezuela",
+      "autores": "F. Delascio-Chitty & P. Rivas",
+      "anio": "2020",
+      "categoria": "Inventario regional",
+      "estados": [
+        "BO"
+      ],
+      "area_geografica": "Cuenca del río Aro, municipios Angostura, Heres y Sucre (Bolívar)",
+      "alt_min": 30,
+      "alt_max": 500,
+      "alt_fuente": "articulo",
+      "alt_cita": "Delascio-Chitty & Rivas (2020)",
+      "alt_pagina": "39",
+      "especies_reportadas": 68,
+      "cita_completa": "Delascio-Chitty, F. & P. Rivas. 2020. Plantas útiles de los Pemón y de las comunidades mestizas en la cuenca del río Aro, estado Bolívar, Venezuela. Antropológica 61(131-134): 37-58. https://saber.ucv.ve/ojs/index.php/rev_ant/article/view/27737",
+      "url": "https://saber.ucv.ve/ojs/index.php/rev_ant/article/view/27737",
+      "tiene_poligono": true,
+      "n_especies_powo": 98,
+      "n_en_base": 98,
+      "n_nuevas_para_portal": 0,
+      "n_aportan_estados": 2,
+      "n_sin_match": 0,
+      "n_grafias_unidas": 3,
+      "n_filas_cultivadas": 18,
+      "resumen_obra": ". Se presentan los resultados preliminares de un inventario etnobotánico descriptivo efectuado entre los Pemón y pobladores campesinos criollos en la cuenca del río Aro, estado Bolívar. Se detectó un total de 68 especies con una función utilitaria para los habitantes de la zona, de las cuales las Araceae, Arecaceae y Caesalpinoidea son las de mayor uso.",
+      "resumen_origen": "pdf_verificado",
+      "pdf_verificado": "DelascioChitty_Rivas_2020_Plantas_utiles_Pemon_rio_Aro.pdf"
     },
     {
       "id_obra": "puerto_ayacucho_nozawa_2019",

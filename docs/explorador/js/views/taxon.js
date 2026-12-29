@@ -294,13 +294,13 @@ export async function render(root, { args }) {
 
 // Lista de referencias de la ficha: se busca en el propio texto cada cita corta de REFS (y de las obras de
 // invasoras), así que toda cita «(Autor año)» tiene su referencia completa y no sobra ninguna. Las obras
-// regionales y los protólogos llevan la suya en su sección.
+// regionales y los protólogos llevan la suya en su sección: si una obra es a la vez fuente de nombres comunes, no se repite.
 function referenciasFicha(root, invDB, IV, ED, obras) {
   const ul = root.querySelector("#refs-ficha");
   if (!ul) return;
   const txt = root.querySelector(".taxon-hero").textContent + root.querySelector(".taxon-body").textContent;
   const citada = (corta) => txt.includes(corta) || txt.includes(citaEnTexto(corta));
-  const refs = new Set(Object.keys(REFS).filter((k) => citada(refCite(k))).map((k) => refFull(k)));
+  const refs = new Set(Object.keys(REFS).filter((k) => citada(refCite(k))).map((k) => refFull(k)).filter((r) => !txt.includes(r)));
   for (const [id] of IV?.o || []) if (invDB.meta.obras[id]) refs.add(invDB.meta.obras[id].cita);
   for (const e of ED) if (e.r) refs.add(e.r);
   // Obras de los nombres comunes que no citan la especie por estado: su referencia no está en otra sección
