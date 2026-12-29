@@ -68,6 +68,7 @@ OBRAS = {
     "calabozo_arroz_vivas_2010": "revisada", "guaribe_dos_fincas_rengifo_2008": "revisada",
     "llanos_altos_centrales_soler_2014": "revisada", "mapirito_morichal_maturin_romero_2023": "revisada",
     "epifitas_morichal_maturin_romero_2025": "revisada",
+    "malezas_maracaibo_villarreal_2010": "revisada",   # solo los que la obra marca como nombre local (***)
 }
 # Obras que dan toda su columna de nombres en una lengua: los castellanos de esa columna, aparte.
 # Yudi-Erebato: «Nombre común (Yekuana)»; Kakada: nombres dados por baquianos yekuanas (p. 277)

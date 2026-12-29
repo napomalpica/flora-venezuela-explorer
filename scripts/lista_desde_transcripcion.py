@@ -263,6 +263,44 @@ OBRAS = {
         "especies": 72, "fuente_total": "La obra declara 72 especies",
         "diferencia": "55 con epíteto en el Anexo 1; las demás están determinadas solo a género o familia.",
     },
+    "manglar_borburata_castillo_2025": {
+        "cita": "Castillo et al. 2025, Tabla 1",
+        "con_autor": True,
+        "especies": 3, "fuente_total": "Tabla 1 (p. 97): 3 especies",
+    },
+    "cleome_aragua_ruiz_2006": {
+        "cita": "Ruiz Zapata 2006",
+        "con_autor": True,
+        "especies": 8, "fuente_total": "Resultados: ocho especies de Cleome",
+    },
+    "orquideoflorula_araya_leopardi_2009": {
+        "cita": "Leopardi et al. 2009",
+        "con_autor": True,
+        "especies": 8, "fuente_total": "Resultados (p. 162): ocho especies",
+    },
+    "halofitas_falcon_medina_2008": {
+        "cita": "Medina et al. 2008",
+        "con_autor": True,
+        "especies": 18, "fuente_total": "Resultados (p. 55): 18 especies",
+    },
+    "pteridofitas_el_guacharo_caldera_2021": {
+        "cita": "Caldera-Vera et al. 2021, Tabla 1",
+        "con_autor": True,
+        "especies": 66, "fuente_total": "Resultados (p. 51): 66 especies",
+    },
+    "mina_la_victoria_diaz_2009": {
+        "cita": "Díaz & Febres 2009, Cuadro 1",
+        "con_autor": True,
+        "especies": 61, "fuente_total": "Resultados (p. 101): 61 especies y 52 géneros",
+        "diferencia": "El Cuadro 1 tiene 67 filas con epíteto y Phoradendron sp.: la diferencia con las 61 del texto es de la propia obra.",
+    },
+    "malezas_maracaibo_villarreal_2010": {
+        "cita": "Villarreal et al. 2010, Tabla 1",
+        "abreviado": True,
+        "con_autor": True,
+        "especies": 85, "fuente_total": "Resumen y Tabla 1: 85 especies",
+        "diferencia": "83 con epíteto; Centrosema sp. y Ludwigia sp. no se escriben.",
+    },
     "asa_karon_diaz_perez_2022": {
         "cita": "Díaz-Pérez et al. 2022 [2023]",
         "no_cuentan": {

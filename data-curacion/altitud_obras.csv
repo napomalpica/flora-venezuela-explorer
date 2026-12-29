@@ -145,3 +145,10 @@ sierra_baragua_mondragon_2015,450,1400,articulo,Mondragón & Alvarado (2015),PDF
 rio_san_jose_imataca_diaz_2010,369,369,articulo,Díaz et al. (2010),PDF p. 4,,«369 m snm».
 gran_sabana_ramirez_2012,,,sin_altitud,,,,"El artículo no da altitud (Área de estudio, pp. 250-253). El 800-1.600 anterior se calculó sobre un rectángulo de 17.475 km² dibujado a mano, que se retiró el 2026-12-29: la obra estudia siete sitios concretos, situados en lugares_obras.csv."
 yudi_erebato_diaz_perez_2022,,,sin_altitud,,,,"La obra imprime «a unos 60 m», pero es la altitud del caño Kani, repetida por errata con su coordenada: el río Yudi, en el alto Caura, está a más de 250 m (SRTM). Sin altitud propia fiable."
+pteridofitas_el_guacharo_caldera_2021,1200,1650,articulo,Caldera-Vera et al. (2021),p. 49,,Área de estudio: «con altitud de 1200-1650 m snm».
+mina_la_victoria_diaz_2009,150,250,articulo,Díaz & Febres (2009),p. 101,,Área de estudio: «entre los 150-250 msnm».
+orquideoflorula_araya_leopardi_2009,0,250,articulo,Leopardi et al. (2009),p. 163,,«Las exploraciones realizadas hasta el momento no han involucrado elevaciones superiores a los 250 m snm».
+manglar_borburata_castillo_2025,,,sin_altitud,,,,La obra no da la altitud del manglar.
+halofitas_falcon_medina_2008,,,sin_altitud,,,,La obra no da altitud.
+cleome_aragua_ruiz_2006,,,sin_altitud,,,,Estudia todo el estado Aragua: la altitud es la de los ejemplares de cada especie.
+malezas_maracaibo_villarreal_2010,,,sin_altitud,,,,"La obra solo da la altitud de la estación meteorológica (55 m, Fig. 2), no la del área."
