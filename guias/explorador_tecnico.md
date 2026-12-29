@@ -34,7 +34,7 @@ Lee `docs/data/*`, `data-curacion/auditoria_taxonomia.csv` y `data-wcvp/wcvp*.zi
 | `municipios.geojson`, `municipios_especies.json` | Límites municipales (IGVSB 2016) y municipios donde está registrada cada especie, con la vía de cada uno (`scripts/municipios.py`, `scripts/municipios_especies.py`). |
 | `wcvp.json` | Autoría, publicación, forma de vida, clima y distribución TDWG del WCVP. |
 | `paisajes.geojson` | Unidades de paisaje y su región (Huber & Oliveira-Miranda 2010). |
-| `celdas.json` | Base del analizador: celdas estado × unidad de paisaje × franja de 200 m del SRTM (`scripts/franjas_srtm.py`) × formación vegetal con superficie geodésica exacta; piezas de cada área protegida, cuenca y zona de obra por celda; y celda de cada punto de `ocurrencias_gps.json` (misma posición). |
+| `celdas.json` | Base del analizador: celdas estado × unidad de paisaje × franja de 200 m del SRTM (`scripts/franjas_srtm.py`) × formación vegetal con superficie geodésica exacta; piezas de cada área protegida, cuenca y zona de obra por celda; celda de cada punto de `ocurrencias_gps.json` (misma posición) y cuántos de sus ejemplares tienen la formación clara en el mapa (`gps_formacion`, de `scripts/formaciones_gps.py`). |
 | `celdas_geo.json` | Geometría simplificada (~400 m, sin manchas menores de 0,2 km²) de las celdas. Solo se descarga al dibujar o subir un polígono, o para dibujar un recorte. |
 | `altitud_zonas.json` | Altitud mínima, mediana y máxima que se muestra de cada zona (SRTM y cumbres medidas de `data-curacion/cumbres.csv`; `scripts/altitud_zonas.py`). |
 | `relieve_estados.json` | Altitud mínima/máxima (con coordenada), media, percentiles e histograma de superficie (10 m) por estado, calculados con el DEM (`build_relieve.py`). |

@@ -1,80 +1,45 @@
 # -*- coding: utf-8 -*-
 """
-Procesa la capa de Ecosistemas Terrestres de Venezuela (Huber & Oliveira-Miranda 2010;
-Rodríguez et al. 2010) y cruza las especies vasculares válidas del portal (`flora.json`)
-usando únicamente evidencia verificable (sin asignaciones artificiales solo por altitud):
+Formaciones vegetales (Huber & Oliveira-Miranda 2010; Rodríguez et al. 2010) y las especies de `flora.json` que la
+bibliografía cita en cada una:
 
-  1. Evidencia espacial (Herbario GPS): cruce punto-en-polígono con índice R-tree (STRtree)
-     de todos los especímenes georreferenciados de GBIF (`gbif_venezuela.zip`) y
-     PteridoPortal (`SymbOutput_*.zip`) contra `Altura_ecosistemas_estados_web.geojson`.
-  2. Evidencia bibliográfica — Libro Rojo de los Ecosistemas Terrestres (2010):
-     extracción capítulo por capítulo de especies citadas en `libro_rojo_ecosistemas_terrestre.pdf`,
-     validadas contra nombres aceptados y sinónimos de `flora.json`.
-  3. Evidencia bibliográfica — Catálogos regionales especializados (`data-fuentes/regionales/compilado/*.json`):
-     inventarios cuya formación vegetal está explícitamente definida.
+  1. Libro Rojo de los Ecosistemas Terrestres (2010): especies que nombra al describir la formación, menos las que
+     nombra sin que formen parte de ella (cultivos, pastos que la sustituyen, plantas de la otra formación en una
+     ficha conjunta): `data-curacion/formaciones_citas_no_constituyentes.csv`, con página (`decision` = «mantener» lo anula).
+  2. Inventarios regionales hechos en una formación que la propia obra nombra (REGIONAL_TO_ECO).
+
+El mapa no se cruza con los ejemplares: su escala nacional no permite deducir el ambiente de una especie
+(scripts/formaciones_gps.py; aviso del autor, 2026-12-29).
 
 Genera:
   - `docs/data/ecosistemas_flora.json`
 """
 
 import csv
-import io
 import json
 import re
 import sys
-import zipfile
 from pathlib import Path
 
 import pymupdf
-from shapely.geometry import Point, shape
-from shapely.prepared import prep
-from shapely.strtree import STRtree
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from flora_hash import sellar  # noqa: E402
-import coordenadas_relleno  # noqa: E402  (centro del país o de un estado: no es un punto GPS)
 import citas  # noqa: E402  (notas tal como se publican)
-import leer_gbif  # noqa: E402  (lectura única de GBIF)
-import calidad_gbif  # noqa: E402  (regla única de calidad de GBIF: conflicto de estado, cultivo, incertidumbre, altitud)
+from formaciones_gps import FV_CANONICAL_MAP  # noqa: E402  (las 20 formaciones de la capa y sus alias)
 
 csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_FUENTES = ROOT / "data-fuentes"
 DOCS_DATA = ROOT / "docs" / "data"
-ECO_GEOJSON = DOCS_DATA / "Altura_ecosistemas_estados_web.geojson"
 FLORA_JSON = DOCS_DATA / "flora.json"
 # Listas compiladas de las obras regionales: paso intermedio del pipeline, fuera de docs/ (la web
 # no las usa y no se publican; decisión del autor, 2026-12-12).
 REGIONALES_DIR = ROOT / "data-fuentes" / "regionales" / "compilado"
 OUT_JSON = DOCS_DATA / "ecosistemas_flora.json"
 PDF_ECO = DATA_FUENTES / "libro_rojo_ecosistemas_terrestre.pdf"
-GBIF_ZIP = DATA_FUENTES / "gbif_venezuela.zip"
-
-# 20 formaciones vegetales naturales presentes en Altura_ecosistemas_estados_web.geojson
-FV_CANONICAL_MAP = {
-    "Arbustales espinosos": "Arbustales espinosos",
-    "Arbustales litorales": "Arbustales litorales",
-    "Arbustales ribereños": "Arbustales ribereños",
-    "Arbustales siempreverdes per se": "Arbustales siempreverdes per se",
-    "Arbustales tepuyanos": "Arbustales tepuyanos",
-    "Arbustales y herbazales parameros": "Arbustales y herbazales parameros",
-    "Bosques de manglares": "Bosques de manglares",
-    "Bosques de palmas": "Bosques de palmas",
-    "Bosques de pantano": "Bosques de pantano",
-    "Bosques deciduos": "Bosques deciduos",
-    "Bosques nublados": "Bosques nublados",
-    "Bosques ribereños": "Bosques ribereños",
-    "Bosques semideciduos": "Bosques semideciduos",
-    "Bosques siempreverdes per se": "Bosques siempreverdes per se",
-    "Herbazales arbustivos sobre arena": "Herbazales arbustivos sobre arena",
-    "Herbazales sobre arena blanca": "Herbazales arbustivos sobre arena",
-    "Herbazales de pantano": "Herbazales de pantano",
-    "Herbazales litorales": "Herbazales litorales",
-    "Herbazales tepuyanos": "Herbazales tepuyanos",
-    "Sabanas abiertas": "Sabanas abiertas",
-    "Sabanas arbustivas y/o arboladas": "Sabanas arbustivas y/o arboladas",
-}
+NO_CONSTITUYENTES_CSV = ROOT / "data-curacion" / "formaciones_citas_no_constituyentes.csv"
 
 # Libro Rojo de los Ecosistemas Terrestres (2010): dónde se describe cada formación.
 # El paso de página impresa a página del PDF NO es fijo (las láminas de mapas no llevan número:
@@ -152,9 +117,8 @@ REGIONAL_TO_ECO = {
     "araya_bello_2021": ["Arbustales espinosos"],
     "araya_suroccidental_jimenez_2017": ["Arbustales espinosos"],
     "chama_seco_aranguren_2015": ["Arbustales espinosos"],
-    "sierra_baragua_mondragon_2015": ["Arbustales espinosos"],
     "puerto_ayacucho_nozawa_2019": ["Sabanas arbustivas y/o arboladas"],
-    "arbustivas_cuao_sipapo_avendano_2006": ["Arbustales siempreverdes per se"],
+    "arbustivas_cuao_sipapo_avendano_2006": ["Bosques ribereños"],
     "la_trilla_pittier_leython_2006": ["Bosques semideciduos"],
     "caparo_lenosas_leon_2014": ["Bosques semideciduos"],
     "las_claritas_sifontes_diaz_2014": ["Bosques siempreverdes per se"],
@@ -212,121 +176,6 @@ def load_species_lookup(flora_json_path):
     return valid_ids, by_norm, by_powo
 
 
-def pick_occurrence_member(zf):
-    names = [n for n in zf.namelist() if not n.endswith("/") and n.lower().endswith((".csv", ".txt", ".tsv"))]
-    if not names:
-        return None
-    for n in names:
-        if "occurrence" in n.lower():
-            return n
-    return max(names, key=lambda n: zf.getinfo(n).file_size)
-
-
-def collect_occurrence_points(by_norm):
-    """Lee coordenadas únicas (lon, lat) de GBIF y PteridoPortal para especies de flora.json."""
-    occ_by_sp = {}
-    stats = {"gbif_rows": 0, "gbif_pts": 0, "pterido_rows": 0, "pterido_pts": 0}
-
-    def add_point(sci_name, lon_s, lat_s, unc_s, src_key, fila=None, relleno=None, calidad=None):
-        if not sci_name or not lon_s or not lat_s:
-            return
-        if unc_s:
-            try:
-                if float(str(unc_s).replace(",", ".")) > calidad_gbif.MAX_INCERTIDUMBRE_M:
-                    return
-            except ValueError:
-                pass
-        parts = re.sub(r"[^A-Za-z\- ]", " ", str(sci_name)).split()
-        if len(parts) < 2:
-            return
-        sp_id = by_norm.get(f"{parts[0].lower()} {parts[1].lower()}")
-        if sp_id is None:
-            return
-        try:
-            lon = float(str(lon_s).replace(",", "."))
-            lat = float(str(lat_s).replace(",", "."))
-        except ValueError:
-            return
-        # Coordenada de relleno de GBIF (centro del país o de un estado): no es un lugar de colecta
-        if relleno is not None and coordenadas_relleno.motivo(fila, lat, lon, relleno):
-            stats["gbif_relleno"] = stats.get("gbif_relleno", 0) + 1
-            return
-        # Regla única de calidad de GBIF (calidad_gbif.py): no es punto GPS
-        if calidad is not None:
-            m = calidad.motivo_no_gps(fila)
-            if m:
-                stats["gbif_calidad_" + m] = stats.get("gbif_calidad_" + m, 0) + 1
-                return
-        if -74.0 <= lon <= -59.5 and 0.4 <= lat <= 12.6:
-            pts = occ_by_sp.setdefault(sp_id, set())
-            pt_key = (round(lon, 4), round(lat, 4))
-            if pt_key not in pts:
-                pts.add(pt_key)
-                stats[src_key] += 1
-
-    # 1. GBIF (detecta automáticamente .csv o occurrence.txt y delimitador \t o ,)
-    if GBIF_ZIP.exists():
-        with zipfile.ZipFile(GBIF_ZIP, "r") as zf:
-            member = pick_occurrence_member(zf)
-            if member:
-                print(f"  Leyendo GBIF: {GBIF_ZIP.name} -> {member}")
-                relleno_gbif = coordenadas_relleno.detectar_coordenadas(GBIF_ZIP, member)
-                calidad = calidad_gbif.cargar(GBIF_ZIP, member)
-                with zf.open(member) as fh:
-                    sample = fh.read(4096).decode("utf-8", errors="replace")
-                    first_line = sample.splitlines()[0] if sample else ""
-                    delim = "\t" if first_line.count("\t") >= first_line.count(",") else ","
-                with zf.open(member) as fh:
-                    reader = leer_gbif.filas(io.TextIOWrapper(fh, encoding="utf-8", errors="replace", newline=""), delim)
-                    for row in reader:
-                        stats["gbif_rows"] += 1
-                        cc = (row.get("countryCode") or "").strip().upper()
-                        if cc and cc != "VE":
-                            continue
-                        sp_col = row.get("species") or row.get("scientificName") or ""
-                        add_point(
-                            sp_col,
-                            row.get("decimalLongitude"),
-                            row.get("decimalLatitude"),
-                            row.get("coordinateUncertaintyInMeters"),
-                            "gbif_pts",
-                            row,
-                            relleno_gbif,
-                            calidad,
-                        )
-
-    # 2. PteridoPortal
-    for pzip in sorted(DATA_FUENTES.glob("SymbOutput_*.zip")):
-        with zipfile.ZipFile(pzip, "r") as zf:
-            member = pick_occurrence_member(zf)
-            if not member:
-                continue
-            print(f"  Leyendo PteridoPortal: {pzip.name} -> {member}")
-            # Misma regla de calidad y de relleno que GBIF, con los registros de PteridoPortal (2026-12-12)
-            relleno_p = coordenadas_relleno.detectar_coordenadas(pzip, member, fuente="pterido")
-            calidad_p = calidad_gbif.cargar(pzip, member, fuente="pterido")
-            for row in leer_gbif.filas_pteridoportal(pzip, member):
-                stats["pterido_rows"] += 1
-                sp_col = row.get("scientificName") or row.get("sciname") or ""
-                add_point(
-                    sp_col,
-                    row.get("decimalLongitude"),
-                    row.get("decimalLatitude"),
-                    row.get("coordinateUncertaintyInMeters"),
-                    "pterido_pts",
-                    row,
-                    relleno_p,
-                    calidad_p,
-                )
-
-    print(
-        f"  Ocurrencias leídas -> GBIF: {stats['gbif_rows']:,} filas ({stats['gbif_pts']:,} loc. únicas) | "
-        f"PteridoPortal: {stats['pterido_rows']:,} filas ({stats['pterido_pts']:,} loc. únicas) | "
-        f"Especies con GPS: {len(occ_by_sp):,}"
-    )
-    return occ_by_sp
-
-
 def indice_paginas_impresas(doc):
     """{página impresa: índice 0-based en el PDF}, leído del número impreso en la cabecera o el pie
     de cada página. Una página sin número se asigna solo si sus vecinas numeradas tienen el mismo
@@ -345,6 +194,19 @@ def indice_paginas_impresas(doc):
     return {i + d: i for i, d in desfase.items()}
 
 
+def no_constituyentes(by_norm):
+    """{formación: ids que el Libro Rojo nombra en su texto sin que formen parte de ella}."""
+    out = {}
+    with NO_CONSTITUYENTES_CSV.open(encoding="utf-8-sig", newline="") as f:
+        for r in csv.DictReader(f):
+            sid = by_norm.get(r["nombre_impreso"].lower())
+            if sid is None or r["formacion"] not in ECO_PDF_PRINTED_PAGES:
+                raise ValueError(f"{NO_CONSTITUYENTES_CSV.name}: fila sin especie o formación: {r}")
+            if (r["decision"] or "").strip() != "mantener":
+                out.setdefault(r["formacion"], set()).add(sid)
+    return out
+
+
 def extract_species_from_redbook_pdf(by_norm):
     """Extrae especies vasculares de flora.json citadas explícitamente en cada ficha del Libro Rojo (2010)."""
     eco_sp = {}
@@ -352,6 +214,7 @@ def extract_species_from_redbook_pdf(by_norm):
         print(f"  [Aviso] No se encontró {PDF_ECO}")
         return eco_sp
 
+    quitar = no_constituyentes(by_norm)
     doc = pymupdf.open(PDF_ECO)
     indice = indice_paginas_impresas(doc)
     pedidas = {p for rs in ECO_PDF_PRINTED_PAGES.values() for a, b in rs for p in range(a, b + 1)}
@@ -381,6 +244,7 @@ def extract_species_from_redbook_pdf(by_norm):
             if i < 0 or j < 0:
                 raise ValueError(f"Libro Rojo de Ecosistemas, {eco_name}: no se encuentra «{ini if i < 0 else fin}» en pp. {p_start}–{p_end}")
             especies(t[i:j], found)
+        found -= quitar.pop(eco_name, set())
         if found:
             eco_sp[eco_name] = found
     doc.close()
@@ -423,58 +287,9 @@ def extract_species_from_regionales(valid_ids, by_norm, by_powo):
 
 
 def main():
-    if not ECO_GEOJSON.exists():
-        raise FileNotFoundError(f"No se encontró {ECO_GEOJSON}")
-
-    print("1. Cargando polígonos de ecosistemas...")
-    gj = json.loads(ECO_GEOJSON.read_text(encoding="utf-8"))
-    geoms = []
-    prep_geoms = []
-    geom_ecos = []
-
-    for feat in gj.get("features", []):
-        props = feat.get("properties") or {}
-        raw_fv = str(props.get("FV_VE") or "").strip()
-        canon_fv = FV_CANONICAL_MAP.get(raw_fv)
-        if not canon_fv:
-            continue
-        geom = feat.get("geometry")
-        if not geom:
-            continue
-        try:
-            shp = shape(geom)
-            if not shp.is_valid:
-                shp = shp.buffer(0)
-            if not shp.is_empty:
-                geoms.append(shp)
-                prep_geoms.append(prep(shp))
-                geom_ecos.append(canon_fv)
-        except Exception:
-            continue
-
-    tree = STRtree(geoms)
-    print(f"  Polígonos naturales indexados con STRtree: {len(geoms):,}")
-
-    print("2. Cargando catálogo y fuentes de evidencia...")
     valid_ids, by_norm, by_powo = load_species_lookup(FLORA_JSON)
-    occ_by_sp = collect_occurrence_points(by_norm)
     book_eco_sp = extract_species_from_redbook_pdf(by_norm)
     reg_eco_sp, reg_por_obra = extract_species_from_regionales(valid_ids, by_norm, by_powo)
-
-    print("3. Ejecutando cruce espacial punto-en-polígono (GBIF + PteridoPortal)...")
-    gps_by_sp = {}
-    for sp_id, pts in occ_by_sp.items():
-        matched = set()
-        for lon, lat in pts:
-            pt = Point(lon, lat)
-            for ci in tree.query(pt):
-                eco_name = geom_ecos[ci]
-                if eco_name in matched:
-                    continue
-                if prep_geoms[ci].covers(pt):
-                    matched.add(eco_name)
-        if matched:
-            gps_by_sp[sp_id] = matched
 
     bib_by_sp = {}
     for eco_name, sids in book_eco_sp.items():
@@ -488,29 +303,7 @@ def main():
     eco_names_sorted = sorted(formaciones.keys())
     eco_to_idx = {name: i for i, name in enumerate(eco_names_sorted)}
 
-    counts_gps = {n: 0 for n in eco_names_sorted}
-    counts_bib = {n: 0 for n in eco_names_sorted}
-    counts_tot = {n: 0 for n in eco_names_sorted}
-
-    all_sp_ids = sorted(set(gps_by_sp.keys()) | set(bib_by_sp.keys()))
-    species_eco_rows = []
-    for sp_id in all_sp_ids:
-        g_set = gps_by_sp.get(sp_id, set())
-        b_full = bib_by_sp.get(sp_id, set())
-        b_only = b_full - g_set
-        g_idxs = sorted(eco_to_idx[n] for n in g_set if n in eco_to_idx)
-        b_idxs = sorted(eco_to_idx[n] for n in b_only if n in eco_to_idx)
-        if g_idxs or b_idxs:
-            species_eco_rows.append([sp_id, g_idxs, b_idxs])
-            for n in g_set:
-                if n in counts_gps:
-                    counts_gps[n] += 1
-            for n in b_full:
-                if n in counts_bib:
-                    counts_bib[n] += 1
-            for n in (g_set | b_full):
-                if n in counts_tot:
-                    counts_tot[n] += 1
+    species_eco_rows = [[sid, sorted(eco_to_idx[n] for n in bib_by_sp[sid])] for sid in sorted(bib_by_sp)]
 
     ecosistemas_meta = []
     for name in eco_names_sorted:
@@ -523,23 +316,17 @@ def main():
             "catCita": citas.nota_publica(f["cita_categoria"]),
             "desc": f["descripcion"],
             "descPagina": f["pagina_descripcion"],
-            "speciesTotal": counts_tot[name],
-            "speciesGps": counts_gps[name],
-            "speciesBib": counts_bib[name],
         })
 
     out_payload = {
         "meta": {
             "source": "Huber & Oliveira-Miranda (2010); Rodríguez, Rojas-Suárez & Giraldo Hernández (eds., 2010)",
             "geojson": "Altura_ecosistemas_estados_web.geojson",
-            "totalGpsSpecies": len(gps_by_sp),
-            "totalBibSpecies": len(bib_by_sp),
-            "totalVerifiedSpecies": len(species_eco_rows),
             # Nombres de la capa que son la misma formación (FV_CANONICAL_MAP)
             "alias": {k: v for k, v in FV_CANONICAL_MAP.items() if k != v},
         },
         "ecosistemas": ecosistemas_meta,
-        # Fuentes bibliográficas COMPLETAS por formación, cada una por separado (sin descontar el GPS):
+        # Fuentes bibliográficas COMPLETAS por formación, cada una por separado:
         #   libroRojo: especies que el Libro Rojo de los Ecosistemas nombra al describir la formación
         #   inventarios: {obra regional hecha en esa formación (REGIONAL_TO_ECO): especies}
         "libroRojo": {n: sorted(book_eco_sp.get(n, ())) for n in eco_names_sorted if book_eco_sp.get(n)},
@@ -550,10 +337,7 @@ def main():
     sellar(out_payload)   # flora_hash del flora.json usado (scripts/flora_hash.py)
     OUT_JSON.write_text(json.dumps(out_payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"\n[OK] Generado {OUT_JSON} ({OUT_JSON.stat().st_size/1024:.1f} KB)")
-    print(f"  Especies verificadas totales: {len(species_eco_rows):,} (GPS herbario: {len(gps_by_sp):,} | Bibliografía: {len(bib_by_sp):,})")
-    print("\n--- RESUMEN POR ECOSISTEMA (Total | GPS Herbario | Libro Rojo + Regionales) ---")
-    for name in eco_names_sorted:
-        print(f"  {name:<36} : {counts_tot[name]:>5,} spp. (GPS: {counts_gps[name]:>5,} | Bib: {counts_bib[name]:>4,})")
+    print(f"  Especies citadas en alguna formación: {len(species_eco_rows):,}")
 
 
 if __name__ == "__main__":

@@ -1122,9 +1122,7 @@ function summaryWidgets(sel) {
 }
 
 function ecoNamesOf(id) {
-  const e = S.ecoFlora?._bySp.get(id);
-  if (!e) return [];
-  return [...e.g, ...e.b].map((i) => S.ecoFlora.ecosistemas[i]?.name).filter(Boolean);
+  return (S.ecoFlora?._bySp.get(id) || []).map((i) => S.ecoFlora.ecosistemas[i]?.name).filter(Boolean);
 }
 
 function speciesRows(sel) {
@@ -1140,7 +1138,7 @@ function speciesRows(sel) {
       return (hi == null || a <= hi) && (lo == null || b >= lo);
     });
   }
-  // Filtro por formación vegetal (GPS o bibliografía de ecosistemas_flora.json), selección múltiple
+  // Filtro por formación vegetal (la bibliografía de ecosistemas_flora.json, no el mapa), selección múltiple
   if (S.ecoSel.size) rows = rows.filter(({ sp }) => ecoNamesOf(sp.id).some((n) => S.ecoSel.has(n)));
   const recs = (r) => (r.n.gg || 0) + (r.n.gp || 0);
   const cmp = {
@@ -1207,7 +1205,7 @@ function listFilters() {
   return `<div class="list-filters">
     <label title="Filtra el listado por el rango de altitud de cada especie. No recorta el área: para eso, usa el paso «Afinar» (altitud) del menú «Analizar».">Altitud de la especie (m)<span class="alt-in"><input type="number" id="alt-lo" placeholder="${ph[0]}" value="${esc(S.altLo)}" step="50" min="0"/>–<input type="number" id="alt-hi" placeholder="${ph[1]}" value="${esc(S.altHi)}" step="50" min="0"/></span></label>
     <label class="chk"><input type="checkbox" id="alt-keep" ${S.altKeepNo ? "checked" : ""}/> Conservar especies sin datos de altitud</label>
-    ${names.length ? `<div class="eco-box"><label>Formación vegetal${S.ecoSel.size ? ` · ${S.ecoSel.size}` : ""}</label><div class="facet-scroll">${names.map((n) => `<label class="${S.ecoSel.has(n) ? "on" : ""}"><input type="checkbox" data-eco="${esc(n)}" ${S.ecoSel.has(n) ? "checked" : ""}/><span class="fl">${esc(n)}</span></label>`).join("")}</div></div>` : ""}
+    ${names.length ? `<div class="eco-box"><label title="Plantas que el Libro Rojo de los Ecosistemas o un inventario citan en la formación. Pocas plantas tienen este dato.">Formación vegetal según la bibliografía${S.ecoSel.size ? ` · ${S.ecoSel.size}` : ""}</label><div class="facet-scroll">${names.map((n) => `<label class="${S.ecoSel.has(n) ? "on" : ""}"><input type="checkbox" data-eco="${esc(n)}" ${S.ecoSel.has(n) ? "checked" : ""}/><span class="fl">${esc(n)}</span></label>`).join("")}</div></div>` : ""}
   </div>`;
 }
 

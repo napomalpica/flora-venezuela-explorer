@@ -48,6 +48,8 @@
 //       región (páramos) se dice como tal, y nunca es presencia en un estado cubierto en parte.
 //   R21 Mapa de calor (js/calor.js): el número de cada lugar es el de especies distintas del filtro con un
 //       punto GPS a menos del radio (recálculo directo, por distancia de círculo máximo con Turf).
+//   R24 Formación como zona: solo cuentan los ejemplares con la formación clara en el mapa (gps_formacion);
+//       ninguno se añade y los que faltan se declaran. En las demás zonas cuentan todos.
 //   R3  Fuentes separadas: cada clave bibliográfica sale solo de sus obras;
 //       los contadores de cada filtro (cualquiera / exclusivamente) coinciden
 //       con las especies que devuelve el filtro; la partición por clase de
@@ -445,6 +447,19 @@ await runCase("Nueva Esparta por polígono dibujado (≥ 98 %)", [box(-64.5, 10.
   }
   { const r = await runCase("Formación «Bosques deciduos» (perfil del informe)", [{ tipo: "formacion", id: String(C.formaciones.indexOf("Bosques deciduos")), nombre: "Bosques deciduos" }]);
     check(Math.abs(r.rep.perfil.areaM2 - r.rep.areaM2) < 1e6, `R11 el perfil de una zona analizada usa la superficie del informe tras el recorte (${(r.rep.perfil.areaM2 / 1e6).toFixed(0)} km²)`); }
+  // R24: ejemplares de una formación. El araguaney (aviso del autor, 2026-12-29) no sale en los manglares
+  { const suma = (g) => [...g.values()].reduce((x, y) => x + y.G + y.P, 0);
+    const pts = JSON.parse(fs.readFileSync(path.join(REPO, "docs", "data", "ocurrencias_gps.json"), "utf8")).points;
+    check(C.gps_formacion.length === pts.length && C.gps_formacion.every((n, i) => n >= 0 && n <= pts[i][4]), "R24 gps_formacion va en paralelo a los puntos y nunca los supera");
+    const fi = C.formaciones.indexOf("Bosques de manglares");
+    const r = await runCase("Formación «Bosques de manglares» (ejemplares con la formación clara)", [{ tipo: "formacion", id: String(fi), nombre: "Bosques de manglares" }]);
+    let claros = 0, todos = 0;
+    pts.forEach((p, i) => { const c = C.celdas[C.gps_celda[i]]; if (c?.[4] === fi && c[2] >= r.rep.demMin && c[3] <= r.rep.demMax) { claros += C.gps_formacion[i]; todos += p[4]; } });
+    check(suma(r.rep.gps) === claros && r.rep.porFormacion.fuera === todos - claros && claros < todos, `R24 manglares: ${suma(r.rep.gps)} ejemplares = recálculo (${claros} de ${todos}); ${r.rep.porFormacion.fuera} fuera, declarados`);
+    const ara = [...FLORA.values()].find((s) => s[3] === "Handroanthus chrysanthus")[0];
+    check(!r.rep.gps.has(ara), "R24 el araguaney no cuenta como registrado en los manglares");
+    const ne = await runCase("Nueva Esparta (sin filtro de formación)", [{ tipo: "estado", id: "NE" }]);
+    check(ne.rep.porFormacion === null, "R24 en un estado cuentan todos los ejemplares"); }
   // R10: Libro Rojo de los Ecosistemas («lre») por formación
   { const ECO = JSON.parse(fs.readFileSync(path.join(REPO, "docs", "data", "ecosistemas_flora.json"), "utf8"));
     for (const nombre of ["Bosques deciduos", "Arbustales y herbazales parameros"]) {

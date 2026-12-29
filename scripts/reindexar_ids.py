@@ -10,7 +10,7 @@ se informa. Después sella el archivo con el flora_hash actual.
 
 Archivos admitidos (estructura conocida):
   docs/explorador/data/pdf_citas.json     species: {id: [...]}
-  docs/data/ecosistemas_flora.json        speciesEco: [[id, gps, bib], ...]
+  docs/data/ecosistemas_flora.json        speciesEco: [[id, formaciones], ...]
 
 Uso:
   python scripts/reindexar_ids.py <archivo.json> <flora.json con el que se generó | commit:ruta>
@@ -65,9 +65,9 @@ def main():
     perdidos = 0
     if "speciesEco" in d:
         filas = []
-        for sp, g, b in d["speciesEco"]:
+        for sp, f in d["speciesEco"]:
             if sp in m:
-                filas.append([m[sp], g, b])
+                filas.append([m[sp], f])
             else:
                 perdidos += 1
         d["speciesEco"] = sorted(filas)

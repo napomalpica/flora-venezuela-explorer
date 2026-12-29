@@ -634,6 +634,11 @@ export async function analyzeSelection(sel, { onProgress = () => {} } = {}) {
   const pg = new Map(partialGeoms.map((x) => [x.idx, x.parts]));
   const gps = new Map(), hitFeatures = [], cache = new Map();
   let localities = 0;
+  // Zona definida por la formación vegetal: solo cuentan los ejemplares cuya formación está clara en el mapa
+  // (C.gps_formacion; scripts/formaciones_gps.py). Los demás se cuentan aparte para decirlo en el informe.
+  const porFormacion = Boolean(formR) || (sel.items.length > 0 && sel.items.every((it) => it.tipo === "formacion"));
+  if (porFormacion && C.gps_formacion?.length !== g.points.length) throw new Error("celdas.json no trae gps_formacion: ejecuta scripts/formaciones_gps.py y scripts/build_explorador_data.py --pasos celdas.");
+  let sinFormacionClara = 0;
   // Puntos fuera de toda celda (mar, frontera): solo cuentan si caen dentro de un
   // territorio parcial (área protegida, cuenca, polígono) y no hay recorte, como antes.
   // Lo mismo vale para un punto cuya celda solo toca el territorio en una mancha que el dibujo ligero de las
@@ -641,7 +646,8 @@ export async function analyzeSelection(sel, { onProgress = () => {} } = {}) {
   const enParcial = (lon, lat) => partialGeoms.some((x) => lon >= x.bb[0] && lon <= x.bb[2] && lat >= x.bb[1] && lat <= x.bb[3] && inside(x.parts, lon, lat));
   for (let n = 0; n < g.points.length; n++) {
     const ci = C.gps_celda[n];
-    const [sp, lat, lon, src, cnt] = g.points[n];
+    const [sp, lat, lon, src, total] = g.points[n];
+    const cnt = porFormacion ? C.gps_formacion[n] : total || 1;
     const c = (ci >= 0 && cells.get(ci)) || ((ci >= 0 ? keep(ci) : !anyCrop) && enParcial(lon, lat) ? { whole: true } : null);
     if (!c) continue;
     if (!c.whole || c.aprox) {
@@ -650,6 +656,8 @@ export async function analyzeSelection(sel, { onProgress = () => {} } = {}) {
       if (ok === undefined) { ok = c.parts.some((k) => inside(pg.get(k), lon, lat)); cache.set(key, ok); }
       if (!ok) continue;
     }
+    if (porFormacion) sinFormacionClara += (total || 1) - cnt;
+    if (!cnt) continue;
     localities++;
     const e = gps.get(sp) || { G: 0, P: 0 };
     e[src === "P" ? "P" : "G"] += cnt || 1;
@@ -789,7 +797,7 @@ export async function analyzeSelection(sel, { onProgress = () => {} } = {}) {
   }
   const bbox = t.bbox(feature);
   const perfil = { ...(await perfilDeCeldas(cells, C)), altitud, outsideM2: anyCrop ? 0 : outsideM2 };
-  return { sel, feature, bbox, perfil, areaM2, outsideM2: anyCrop ? 0 : outsideM2, perimKm, demMin, demMax, altitud, states, ups, ecos, fullStates, gps, gpsLocalities: localities, hitFeatures, works, crop, overlap, nCells: cells.size };
+  return { sel, feature, bbox, perfil, areaM2, outsideM2: anyCrop ? 0 : outsideM2, perimKm, demMin, demMax, altitud, states, ups, ecos, fullStates, gps, gpsLocalities: localities, porFormacion: porFormacion ? { fuera: sinFormacionClara, contraste: C.meta.formacion_contraste, margenKm: C.meta.formacion_margen_km } : null, hitFeatures, works, crop, overlap, nCells: cells.size };
 }
 
 // Obras de varios estados que NO desglosan por especie (todas sus especies llevan los mismos

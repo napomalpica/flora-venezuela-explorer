@@ -198,7 +198,8 @@ export async function render(root, { query = {} } = {}) {
     <section id="ecosistemas">${h2("ecosistemas")}
       ${enPocas(`el mapa de formaciones vegetales, el de unidades de paisaje y la categoría de riesgo de cada formación proceden del ${esc(refName("libroRojoEco"))}.`)}
       <p>De ese libro salen el mapa de las 20 formaciones vegetales naturales, el de unidades de paisaje y, con su página, la descripción breve de cada formación, su categoría de riesgo y su rango de altitud. Cuando el libro no da la altitud, el sitio lo dice y usa la del mapa sin sus extremos más escasos; para los arbustales tepuyanos se usa ${esc(refIn("huber1988"))}.</p>
-      ${detalle(`<p>El mapa nacional es una generalización: en sus bordes hay zonas que caen fuera del rango de altitud propio de cada formación. Al analizar una formación sin fijar la altitud, se omiten en cada extremo las franjas de 200 m que suman menos del 2 % de su superficie, y el informe dice cuánta superficie se omitió. Fijar la altitud en «Afinar» anula esa regla.</p>`)}
+      ${detalle(`<p>El mapa nacional es una generalización: en sus bordes hay zonas que caen fuera del rango de altitud propio de cada formación. Al analizar una formación sin fijar la altitud, se omiten en cada extremo las franjas de 200 m que suman menos del 2 % de su superficie, y el informe dice cuánta superficie se omitió. Fijar la altitud en «Afinar» anula esa regla.</p>
+      <p>Por esa misma escala, el mapa no sirve para saber en qué ambiente vive una planta: la ficha solo dice las formaciones donde la cita la bibliografía. Al analizar una formación, un ejemplar cuenta solo si ninguna otra queda dentro del margen de error de su coordenada, y el informe dice cuántos se dejaron fuera.</p>`)}
     </section>
 
     <section id="fichas">${h2("fichas")}

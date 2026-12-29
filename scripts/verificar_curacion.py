@@ -60,6 +60,8 @@ definición de cada regla (altitud_obras.cargar, build_explorador_data.load_prot
   C24 Áreas de estudio (scripts/asignar_poligonos_regionales.py): toda área publicada tiene su registro con
       prueba (ubicacion_obras.csv, lugares_obras.csv o MAPEO_MANUAL), uno solo, y lugares_por_especie.csv solo
       usa lugares y nombres que existen en la obra.
+  C25 Formaciones de cada especie: solo de la bibliografía, nunca del mapa; ninguna cita marcada como no
+      constituyente (formaciones_citas_no_constituyentes.csv) se publica.
   C16 Bloques de las fichas (scripts/fichas_bloques.py): copia exacta de sus archivos de origen.
 
 Uso: python scripts/verificar_curacion.py      (sale con código 1 si alguna comprobación falla)
@@ -458,16 +460,26 @@ def c10_municipios() -> None:
 def c11_publicado() -> None:
     print("\n== C11 nada publicado nombra un archivo PDF local (decisión del autor, 2026-12-12)")
     import re
-    malos = []
-    for p in sorted((ROOT / "docs").rglob("*")):
-        if p.suffix not in (".json", ".geojson", ".csv", ".js", ".html") or "vendor" in p.parts:
-            continue
-        t = re.sub(r"https?://[^\s\"'<>]+", "", p.read_text(encoding="utf-8", errors="replace"))
-        for m in re.findall(r"[\w\-.]+\.pdf\b", t, re.I):
-            malos.append(f"{p.relative_to(ROOT)}: {m}")
+    from concurrent.futures import ThreadPoolExecutor
     interno = re.compile(r"Antigravity|Claude Code|[Ee]xcel base|base del proyecto|[Dd]ecisión del autor")
-    con_interno = [f"{p.relative_to(ROOT)}: {m}" for p in sorted((ROOT / "docs").rglob("*.json"))
-                   for m in interno.findall(p.read_text(encoding="utf-8"))]
+    enlace, pdf, nombre = re.compile(r"https?://[^\s\"'<>]+"), re.compile(r"\.pdf\b", re.I), re.compile(r"[\w\-.]+$")
+
+    def revisar(p: Path) -> tuple[list[str], list[str]]:
+        """Un archivo se lee una sola vez. Se busca «.pdf» y después el nombre que lleva delante."""
+        t, rel, nombres = p.read_text(encoding="utf-8", errors="replace"), p.relative_to(ROOT), []
+        if "vendor" not in p.parts and pdf.search(t):
+            u = enlace.sub("", t)
+            for m in pdf.finditer(u):
+                antes = nombre.search(u[max(0, m.start() - 200):m.start()])
+                if antes:
+                    nombres.append(f"{rel}: {antes.group()}{m.group()}")
+        return nombres, [f"{rel}: {m}" for m in interno.findall(t)] if p.suffix == ".json" else []
+
+    archivos = sorted(p for p in (ROOT / "docs").rglob("*") if p.suffix in (".json", ".geojson", ".csv", ".js", ".html"))
+    with ThreadPoolExecutor(8) as ex:
+        filas = list(ex.map(revisar, archivos))
+    malos = [x for a, _ in filas for x in a]
+    con_interno = [x for _, b in filas for x in b]
     check(not con_interno, "docs/: ninguna nota interna del trabajo en los datos publicados (citas.nota_publica)"
                            + (f"; {len(con_interno)}: {sorted(set(con_interno))}" if con_interno else ""))
     check(not malos, "docs/: ningún nombre de archivo .pdf fuera de un enlace" + (f"; {len(malos)}: {malos[:5]}" if malos else ""))
@@ -762,6 +774,30 @@ def c24_areas_estudio() -> None:
     check(bool(pares) and not faltan, f"lugares_por_especie.csv: {len(pares)} especies de {len(comp)} obras con su lugar" + (f"; nombres que la obra no tiene: {faltan[:5]}" if faltan else ""))
 
 
+def c25_formaciones() -> None:
+    print("\n== C25 formaciones vegetales de cada especie (scripts/procesar_ecosistemas.py)")
+    D = ROOT / "docs" / "data"
+    eco = json.loads((D / "ecosistemas_flora.json").read_text(encoding="utf-8"))
+    fichas = json.loads((D / "fichas_detalle.json").read_text(encoding="utf-8"))["species"]
+    flora = json.loads((D / "flora.json").read_text(encoding="utf-8"))
+    del_mapa = [k for k, v in fichas.items() if "ecos_gps" in v or "ecos_est" in v]
+    check(not del_mapa, f"ninguna ficha deduce la formación del mapa ({len(del_mapa)})")
+    nombres = [e["name"] for e in eco["ecosistemas"]]
+    bib = {}
+    for n in nombres:
+        for sid in {*eco["libroRojo"].get(n, []), *(i for ids in eco["inventarios"].get(n, {}).values() for i in ids)}:
+            bib.setdefault(sid, set()).add(n)
+    check({s: {nombres[i] for i in f} for s, f in eco["speciesEco"]} == bib, f"speciesEco = Libro Rojo de los Ecosistemas + inventarios ({len(bib)} especies)")
+    ids = {s[3]: s[0] for s in flora["species"]} | {s[0]: s[1] for s in flora["synonyms"]}
+    with (CUR / "formaciones_citas_no_constituyentes.csv").open(encoding="utf-8-sig", newline="") as f:
+        filas = [r for r in csv.DictReader(f) if (r["decision"] or "").strip() != "mantener"]
+    malas = [r["nombre_impreso"] for r in filas if not (r["pagina"].strip() and r["motivo"].strip()) or r["nombre_impreso"] not in ids
+             or ids[r["nombre_impreso"]] in eco["libroRojo"].get(r["formacion"], [])]
+    check(bool(filas) and not malas, f"{len(filas)} citas del libro que no son plantas de la formación, con página y sin publicar" + (f"; mal: {malas}" if malas else ""))
+    ara = {nombres[i] for i in dict(map(tuple, ((s, tuple(f)) for s, f in eco["speciesEco"])))[ids["Handroanthus chrysanthus"]]}
+    check(ara == {"Bosques deciduos", "Arbustales espinosos"}, f"araguaney: {', '.join(sorted(ara))}")
+
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")   # la consola de Windows (cp1252) no tiene «−»
     c1_estructura()
@@ -788,6 +824,7 @@ def main() -> int:
     c22_rasgos_fvg()
     c23_nombres_comunes()
     c24_areas_estudio()
+    c25_formaciones()
     print()
     if fallos:
         print(f"{len(fallos)} comprobaciones fallidas.")

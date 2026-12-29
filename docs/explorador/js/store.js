@@ -411,7 +411,7 @@ export async function getAreasGps() { return loadJSON("areasGps"); }
 export async function getEcoFlora() {
   const e = await loadJSON("ecoFlora");
   if (!e._bySp) {
-    e._bySp = new Map(e.speciesEco.map(([sp, g, b]) => [sp, { g, b }]));
+    e._bySp = new Map(e.speciesEco.map(([sp, f]) => [sp, f]));
   }
   return e;
 }

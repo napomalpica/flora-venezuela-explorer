@@ -743,7 +743,7 @@ function altitudeBySource(F, E, obras, P = [], ET = []) {
   const fs = F.fuentes || {};
   // Altitud del Nuevo Catálogo (evidencia.json -> catAlt): es la que usa el analizador de áreas
   // para la distribución «Potencial (Catálogo)», por eso se muestra aparte y la primera.
-  if (E?.catAlt) rows.push([`${refCite("catalogo")}: Nuevo Catálogo (la que usa el analizador para «Potencial»)`, E.catAlt[0], E.catAlt[1]]);
+  if (E?.catAlt) rows.push([`${refCite("catalogo")}: Nuevo Catálogo`, E.catAlt[0], E.catAlt[1]]);
   else if (E?.altRef) {
     const [a0, a1, f, ids] = E.altRef;
     const de = f === "gbif" ? "ejemplares de GBIF (al menos 2, validada con el modelo de elevación)" : `bibliografía regional (${(ids || []).map((id) => obraCite(obras, id)).join("; ")})`;
@@ -841,7 +841,6 @@ function formulaHibrido(f) {
 
 function ecologyBlock(sp, F, eco, obras, ambientes = "") {
   const parts = [];
-  const ecoGps = (F.ecos_gps || []).map((e) => (typeof e === "string" ? e : e.name));
   // Bibliografía por formación, cada fuente con su nombre (ecosistemas_flora.json → libroRojo, inventarios)
   const ecoBib = [];
   const nombres = new Set([...(eco?.libroRojo ? Object.keys(eco.libroRojo) : []), ...(eco?.inventarios ? Object.keys(eco.inventarios) : [])]);
@@ -851,10 +850,9 @@ function ecologyBlock(sp, F, eco, obras, ambientes = "") {
     for (const [o, ids] of Object.entries(eco.inventarios?.[n] || {})) if (ids.includes(sp.id)) fuentes.push(obras?.get(o)?.cita_corta || o);
     if (fuentes.length) ecoBib.push({ n, fuentes });
   }
-  if (ecoGps.length) parts.push(`<h3>Formaciones vegetales donde hay registros con coordenadas</h3><ul class="tags">${ecoGps.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>`);
   if (ecoBib.length) parts.push(`<h3>Formaciones vegetales donde la cita la bibliografía</h3><ul class="dist-list">${ecoBib.map(({ n, fuentes }) => `<li><strong>${esc(n)}:</strong> ${esc(fuentes.join("; "))}</li>`).join("")}</ul><p class="muted small">«Libro Rojo de los Ecosistemas»: la especie aparece nombrada al describir la formación (descripción general o ficha) en el ${esc(refName("libroRojoEco"))}. Las demás son inventarios regionales hechos en esa formación.</p>`);
   if ((F.ups_gps || []).length) parts.push(`<h3>Unidades de paisaje donde hay registros con coordenadas</h3><ul class="tags">${F.ups_gps.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>`);
-  return ambientes + (parts.length ? parts.join("") + `<p class="cite">Mapa de formaciones vegetales y unidades de paisaje: ${esc(refCite("ecosistemas"))}.</p>` : ambientes ? "" : `<p class="muted">Sin asignación a formaciones vegetales ni unidades de paisaje.</p>`);
+  return ambientes + (parts.length ? parts.join("") + `<p class="cite">Formaciones vegetales y unidades de paisaje: ${esc(refCite("ecosistemas"))}.</p>` : ambientes ? "" : `<p class="muted">Sin asignación a formaciones vegetales ni unidades de paisaje.</p>`);
 }
 
 async function drawMap(ficha, matrix, spId) {

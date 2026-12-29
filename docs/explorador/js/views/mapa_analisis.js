@@ -505,6 +505,10 @@ export function createAnalyzer(ctx) {
       const byS = pj.states.map((st) => `${esc(STATES[st] || st)}, ${fmt([...pj.byState[st]].filter((id) => S.filteredIds.has(id)).length)}`).join("; ");
       P.push(`El Nuevo Catálogo da ${fmt(n)} plantas para ${pj.states.length > 1 ? "los estados de la zona" : "el estado"} que viven a esta altitud (${byS}). De ellas, ${fmt(pot)} quedan como posibles; las demás ya tienen aquí otra fuente.${pj.includeNoAlt ? " Se incluyen las plantas sin dato de altitud." : " No se cuentan las que no tienen dato de altitud."}`);
     }
+    if (rep.porFormacion) {
+      const { fuera, contraste: [ok, n], margenKm } = rep.porFormacion;
+      P.push(`El mapa de formaciones es de escala nacional: un ejemplar recogido aquí no prueba que la planta viva en esta formación. En las ${fmt(n)} localidades cuya etiqueta nombra el ambiente, el mapa coincide con el colector en el ${Math.round((100 * ok) / n)} %.${fuera ? ` No se cuentan ${fmt(fuera)} ejemplares con otra formación dentro del margen de error de su coordenada (como mínimo ${fmt(margenKm)} km).` : ""}`);
+    }
     P.push(...(S.area.notas || []).map(esc));
     for (const b of rep.crop?.bordes || []) P.push(esc(bordeExplica(b, rep.crop.bordes.length === 1 ? rep : null)));
     if (S.area.zona && !S.area.zona.items.some((x) => x.tipo === "poligono")) P.push("El enlace de la página guarda este análisis: cópialo para volver a él o compartirlo.");

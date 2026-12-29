@@ -4,15 +4,11 @@ Genera docs/data/fichas_detalle.json para enriquecer las fichas del Dossier Taxo
 de forma 100 % verificable (sin inventar datos) y vectorizada con Shapely 2:
   1. Cruza las ~192.000 localidades GPS reales (docs/data/ocurrencias_gps.json) con:
      - data-fuentes/gis/Altura_UP_estados.geojson -> Unidades de Paisaje y Estados confirmados por GPS.
-     - docs/data/ecosistemas_lre2010.geojson o Altura_ecosistemas_estados_web.geojson
-       -> Ecosistemas del Libro Rojo de los Ecosistemas Terrestres (Rodríguez et al. 2010)
-          confirmados por GPS (ecos_gps).
-  2. Construye un modelo de compatibilidad (estado + franja altitudinal de 200 m -> ecosistemas)
-     para estimar los ecosistemas potenciales (ecos_est) de las especies que aún no cuentan
-     con coordenadas GPS georreferenciadas sobre la capa de Rodríguez et al. (2010).
-  3. Extrae distribución y cotas altitudinales por fuente (GBIF tabulado, PteridoPortal
+     Las formaciones vegetales NO se cruzan aquí: el mapa nacional no permite deducir el ambiente de una
+     especie (scripts/formaciones_gps.py; 2026-12-29).
+  2. Extrae distribución y cotas altitudinales por fuente (GBIF tabulado, PteridoPortal
      y Nuevo Catálogo de Hokche et al. 2008).
-  4. Vincula todas las citas de los Catálogos Regionales (data-fuentes/regionales/compilado/
+  3. Vincula todas las citas de los Catálogos Regionales (data-fuentes/regionales/compilado/
      regionales_index.json y <id_obra>.json) con referencia bibliográfica completa.
 """
 
@@ -24,7 +20,7 @@ import sys
 import time
 import unicodedata
 import zipfile
-from collections import Counter, defaultdict
+from collections import defaultdict
 from pathlib import Path
 import sys
 from pathlib import Path
@@ -127,44 +123,6 @@ def clean_up_name(raw_sub: str) -> str:
         return ""
     cleaned = re.sub(r"^Subregi[oó]n\s+[A-Z](\.\d+)*\.?\s*", "", txt).strip()
     return cleaned or txt
-
-
-def extract_eco_info(props: dict):
-    name = ""
-    for k in ("FV_VE", "ecosistema", "ECOSISTEMA", "FORMACION", "Formacion", "unidad", "UNIDAD", "NOMBRE", "nombre"):
-        v = props.get(k)
-        if v and str(v).strip():
-            name = str(v).strip()
-            break
-    cat = ""
-    for k in ("CATEGORIA", "categoria", "CAT_LRE", "cat_lre", "RIESGO", "riesgo", "UICN", "CAT"):
-        v = props.get(k)
-        if v and str(v).strip():
-            cat = str(v).strip()
-            break
-    return name, cat
-
-
-def extract_feature_alt_band(props: dict):
-    """Extrae el rango altitudinal [alt_min, alt_max] de una entidad de la capa GIS."""
-    for k in ("DN", "DM", "dn", "dm", "alt_max"):
-        if k in props and props[k] is not None:
-            try:
-                dn = float(props[k])
-                if dn >= 4600:
-                    return 4600, 5000
-                if dn == 0:
-                    return 0, 200
-                a_min = max(0, int(dn) - 200)
-                a_max = max(200, int(dn))
-                return a_min, a_max
-            except (ValueError, TypeError):
-                pass
-    a_min = props.get("alt_min")
-    a_max = props.get("alt_max")
-    if a_min is not None or a_max is not None:
-        return int(a_min or 0), int(a_max or 5000)
-    return 0, 5000
 
 
 def norm_taxon(raw: str) -> str:
@@ -527,37 +485,6 @@ def extract_regional_row_fields(r, species_base, exact_map, bino_map, powo_map):
     }
 
 
-def build_state_band_eco_index(eco_gj):
-    """Construye índice (sigla, franja_200m) -> Counter((eco_name, eco_cat)) para estimar ecosistemas."""
-    state_band_ecos = defaultdict(Counter)
-    state_only_ecos = defaultdict(Counter)
-    eco_cat_lookup = {}
-
-    if not eco_gj:
-        return state_band_ecos, state_only_ecos, eco_cat_lookup
-
-    for ft in eco_gj.get("features", []):
-        props = ft.get("properties") or {}
-        ename, ecat = extract_eco_info(props)
-        if not ename:
-            continue
-        if ecat and ename not in eco_cat_lookup:
-            eco_cat_lookup[ename] = ecat
-
-        sig = resolve_state(props)
-        if not sig:
-            continue
-        a_min, a_max = extract_feature_alt_band(props)
-        b_start = 4600 if a_min >= 4600 else (a_min // 200) * 200
-        b_end = 4600 if a_max >= 4600 else (a_max // 200) * 200
-
-        state_only_ecos[sig][ename] += 1
-        for b in range(b_start, b_end + 1, 200):
-            state_band_ecos[(sig, b)][ename] += 1
-
-    return state_band_ecos, state_only_ecos, eco_cat_lookup
-
-
 def main():
     t0 = time.time()
     if not FLORA_JSON.exists():
@@ -569,17 +496,10 @@ def main():
     log(f"   Especies válidas: {len(species_base):,}")
 
     ups_by_sp = defaultdict(set)
-    ecos_by_sp = defaultdict(dict)
     gbif_meta = defaultdict(lambda: {"states": set(), "alt_min": None, "alt_max": None, "gps_count": 0})
     pter_meta = defaultdict(lambda: {"states": set(), "alt_min": None, "alt_max": None, "gps_count": 0})
 
-    eco_path, eco_gj = load_first_geojson([
-        DATA_DIR / "ecosistemas_lre2010.geojson",
-        DATA_DIR / "Altura_ecosistemas_estados_web.geojson",
-    ])
-    state_band_ecos, state_only_ecos, eco_cat_lookup = build_state_band_eco_index(eco_gj)
-
-    # 2) Cruce espacial vectorizado GPS -> Unidades de Paisaje, Estados y Ecosistemas (Rodríguez et al. 2010)
+    # 2) Cruce espacial vectorizado GPS -> Unidades de Paisaje y Estados
     if GPS_JSON.exists():
         with GPS_JSON.open("r", encoding="utf-8") as f:
             gps_payload = json.load(f)
@@ -591,7 +511,6 @@ def main():
 
         coord_to_up = defaultdict(set)
         coord_to_state = {}
-        coord_to_eco = defaultdict(dict)
 
         if HAS_SHAPELY and coords_list:
             pts_geoms = [Point(lon, lat) for lat, lon in coords_list]
@@ -617,20 +536,8 @@ def main():
                                 coord_to_state[coord] = sig
                 log(f"      -> Unidades de Paisaje listas en {time.time() - t_up:.1f}s ({len(coord_to_up):,} coord. asignadas)")
 
-            if eco_gj:
-                t_ec = time.time()
-                log(f"   Intersectando contra {eco_path.name}...")
-                tree, geoms, metas, gmap = build_strtree(eco_gj["features"])
-                if tree:
-                    for pi, gi in batch_intersect_points(tree, geoms, gmap, pts_geoms):
-                        coord = coords_list[pi]
-                        ename, ecat = extract_eco_info(metas[gi])
-                        if ename:
-                            if ename not in coord_to_eco[coord] or (ecat and not coord_to_eco[coord][ename]):
-                                coord_to_eco[coord][ename] = ecat
-                log(f"      -> Ecosistemas (Rodríguez et al. 2010) listos en {time.time() - t_ec:.1f}s ({len(coord_to_eco):,} coord. asignadas)")
         elif not HAS_SHAPELY:
-            log("   [AVISO] Instala shapely (`pip install shapely`) para cruzar GPS con Unidades de Paisaje y Ecosistemas.")
+            log("   [AVISO] Instala shapely (`pip install shapely`) para cruzar GPS con Unidades de Paisaje.")
 
         for pt in gps_points:
             sp_id, lat, lon = pt[0], pt[1], pt[2]
@@ -646,9 +553,6 @@ def main():
 
             for up_name in coord_to_up.get(coord, ()):
                 ups_by_sp[sp_id].add(up_name)
-            for ename, ecat in coord_to_eco.get(coord, {}).items():
-                if ename not in ecos_by_sp[sp_id] or (ecat and not ecos_by_sp[sp_id][ename]):
-                    ecos_by_sp[sp_id][ename] = ecat
     else:
         log("2) [AVISO] No existe docs/data/ocurrencias_gps.json.")
 
@@ -771,9 +675,8 @@ def main():
     else:
         log("4) No se encontró data-fuentes/regionales/compilado/regionales_index.json (python scripts/compilar_regionales.py).")
 
-    # 5) Ensamblar payload compacto (incluyendo estimación de ecosistemas para especies sin GPS en capa)
+    # 5) Ensamblar payload compacto
     species_out = {}
-    est_count = 0
 
     for sp_id, base in species_base.items():
         src_upper = [s.upper() for s in base["src_names"]]
@@ -829,43 +732,12 @@ def main():
             }
 
         ups_list = sorted(ups_by_sp.get(sp_id, ()))
-        ecos_list = [
-            {"name": ename, "cat": ecat} if ecat else ename
-            for ename, ecat in sorted(ecos_by_sp.get(sp_id, {}).items())
-        ]
         reg_list = regionales_by_sp.get(sp_id, [])
 
-        # Si no tiene ecosistemas confirmados por GPS, estimar por estados + altitud
-        ecos_est_list = []
-        if not ecos_list and base["states"] and state_band_ecos:
-            est_counter = Counter()
-            has_alt = base["alt_min"] is not None or base["alt_max"] is not None
-            if has_alt:
-                a_min = int(base["alt_min"] if base["alt_min"] is not None else 0)
-                a_max = int(base["alt_max"] if base["alt_max"] is not None else 5000)
-                b_start = 4600 if a_min >= 4600 else (a_min // 200) * 200
-                b_end = 4600 if a_max >= 4600 else (a_max // 200) * 200
-                for sig in base["states"]:
-                    for b in range(b_start, b_end + 1, 200):
-                        est_counter.update(state_band_ecos.get((sig, b), {}))
-            else:
-                for sig in base["states"]:
-                    est_counter.update(state_only_ecos.get(sig, {}))
-
-            if est_counter:
-                for ename, _ in est_counter.most_common(5):
-                    ecat = eco_cat_lookup.get(ename, "")
-                    ecos_est_list.append({"name": ename, "cat": ecat} if ecat else ename)
-                est_count += 1
-
-        if ups_list or ecos_list or ecos_est_list or fuentes_sp or reg_list:
+        if ups_list or fuentes_sp or reg_list:
             rec = {}
             if ups_list:
                 rec["ups_gps"] = ups_list
-            if ecos_list:
-                rec["ecos_gps"] = ecos_list
-            if ecos_est_list:
-                rec["ecos_est"] = ecos_est_list
             if fuentes_sp:
                 rec["fuentes"] = fuentes_sp
             if reg_list:
@@ -877,8 +749,6 @@ def main():
             "total_species_enriched": len(species_out),
             "total_obras_regionales": len(obras_dict),
             "with_ups_gps": sum(1 for v in species_out.values() if "ups_gps" in v),
-            "with_ecos_gps": sum(1 for v in species_out.values() if "ecos_gps" in v),
-            "with_ecos_est": est_count,
             "with_regionales": sum(1 for v in species_out.values() if "regionales" in v),
         },
         "obras": obras_dict,
@@ -894,8 +764,6 @@ def main():
     log(f"\nListo -> {OUT_JSON} ({size_mb:.2f} MB) en {time.time() - t0:.1f}s")
     log(f"   Especies enriquecidas: {payload['meta']['total_species_enriched']:,}")
     log(f"   Con Unidades de Paisaje GPS: {payload['meta']['with_ups_gps']:,}")
-    log(f"   Con Ecosistemas GPS (Rodríguez et al. 2010): {payload['meta']['with_ecos_gps']:,}")
-    log(f"   Con Ecosistemas estimados (estado/altitud): {payload['meta']['with_ecos_est']:,}")
     log(f"   Con citas en Catálogos Regionales: {payload['meta']['with_regionales']:,}")
 
 

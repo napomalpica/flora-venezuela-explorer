@@ -1059,8 +1059,11 @@ def build_celdas(points):
     La capa de formaciones tiene solapes entre polígonos: cada trozo se asigna a la
     PRIMERA formación de la capa que lo contiene (sin contar dos veces la superficie);
     los solapes se listan en data-curacion/auditoria_solapes_formaciones.csv."""
+    from concurrent.futures import ThreadPoolExecutor
     from shapely import STRtree as _Tree
     from shapely.geometry import Point as _P
+    import formaciones_gps
+    fg = formaciones_gps.cargar()   # al principio: si falta o no corresponde, se detiene sin calcular nada
     try:
         from pyproj import Geod
     except ImportError:  # pragma: no cover
@@ -1118,23 +1121,34 @@ def build_celdas(points):
         f" (sin formación asignada: {sum(c[5] for c in cells if c[4] < 0) / 1e6:,.0f} km²)")
     tree_c = _Tree(geoms)
 
-    def pieces(geom):
-        out = []
-        for i in sorted(int(x) for x in tree_c.query(geom)):
-            if geoms[i].intersects(geom):
-                a = area(geoms[i].intersection(geom))
-                if a >= 1e3:
-                    out.append([i, round(a)])
-        return out
+    def cortes(g):
+        """La geometría y sus trozos en cada celda (en hilos: shapely libera el intérprete al cortar)."""
+        geom = fix(g)
+        return geom, [(i, geoms[i].intersection(geom)) for i in sorted(int(x) for x in tree_c.query(geom, predicate="intersects"))]
+
+    def repartir(gs):
+        """[(superficie, [[celda, m²], …]), …] de cada geometría, en el mismo orden."""
+        salida = []
+        with ThreadPoolExecutor(4) as ex:
+            for geom, trozos in ex.map(cortes, gs):
+                medidos = [[i, round(a)] for i, a in ((i, area(t)) for i, t in trozos) if a >= 1e3]
+                salida.append((round(area(geom)), medidos))
+        return salida
 
     capas = {}
     for key in ("anp", "cuencas", "municipio"):
         fname, keyf = LAYERS[key]
         gj = load_json(DATA / fname)
-        capas[key] = {str(keyf(ft["properties"], i)): pieces(fix(ft["geometry"])) for i, ft in enumerate(gj["features"]) if ft.get("geometry")}
+        con = [(str(keyf(ft["properties"], i)), ft["geometry"]) for i, ft in enumerate(gj["features"]) if ft.get("geometry")]
+        capas[key] = {k: trozos for (k, _), (_, trozos) in zip(con, repartir([g for _, g in con]))}
         log(f"   {key}: {len(capas[key])} polígonos repartidos en celdas")
     zonas = {}
-    for i, ft in enumerate(load_json(DATA / "zonas_regionales.geojson")["features"]):
+    fts = load_json(DATA / "zonas_regionales.geojson")["features"]
+    # Muchas obras comparten área (un parque, un municipio): cada una se mide una sola vez
+    unicas = {json.dumps(ft["geometry"]): ft["geometry"] for ft in fts if ft.get("geometry") and "Point" not in ft["geometry"]["type"]}
+    hechas = dict(zip(unicas, repartir(unicas.values())))
+    log(f"   zonas de obras: {len(unicas)} áreas distintas repartidas en celdas")
+    for i, ft in enumerate(fts):
         g = ft.get("geometry")
         if not g:
             continue
@@ -1142,8 +1156,8 @@ def build_celdas(points):
             pts = [g["coordinates"]] if g["type"] == "Point" else g["coordinates"]
             zonas[str(i)] = {"puntos": sorted({int(c) for x, y in pts for c in tree_c.query(_P(x, y), predicate="intersects")})}
         else:
-            zg = fix(g)
-            zonas[str(i)] = {"area": round(area(zg)), "celdas": pieces(zg)}
+            m2, trozos = hechas[json.dumps(g)]
+            zonas[str(i)] = {"area": m2, "celdas": trozos}
     # Celda de cada punto GPS (misma posición que en ocurrencias_gps.json → points)
     pts = [_P(p[2], p[1]) for p in points]
     pi, ci = tree_c.query(pts, predicate="intersects")
@@ -1152,12 +1166,14 @@ def build_celdas(points):
         if pcell[a] < 0:
             pcell[a] = b
     log(f"   puntos GPS asignados a una celda: {sum(1 for c in pcell if c >= 0):,}/{len(points):,}")
+    # Ejemplares de cada punto cuya formación está clara en el mapa (para analizar una formación como zona)
     dump_json({
         "meta": {"generado": time.strftime("%Y-%m-%d %H:%M"), "n_puntos_gps": len(points),
+                 "formacion_contraste": fg["meta"]["contraste"], "formacion_margen_km": fg["meta"]["margen_mapa_km"],
                  "campos_celda": ["estado", "unidad_paisaje", "alt_min", "alt_max", "formacion (índice; -1 = sin formación)", "superficie_m2"],
                  "fuentes": "Franjas de 200 m del SRTM de 1″ (USGS 2014; scripts/franjas_srtm.py) × unidades de paisaje y formaciones vegetales (Huber & Oliveira-Miranda 2010)"},
         "formaciones": names, "celdas": cells, "anp": capas["anp"], "cuencas": capas["cuencas"], "municipio": capas["municipio"],
-        "zonas": zonas, "zonas_ids": zonas_ids(), "gps_celda": pcell,
+        "zonas": zonas, "zonas_ids": zonas_ids(), "gps_celda": pcell, "gps_formacion": fg["puntos"],
     }, OUT / "celdas.json")
     feats = [{"type": "Feature", "properties": {"c": i}, "geometry": round_coords(mapping(_geometria_ligera(g)), nd=3)}
              for i, g in enumerate(geoms)]
