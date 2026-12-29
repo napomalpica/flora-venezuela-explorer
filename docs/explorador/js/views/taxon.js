@@ -202,7 +202,7 @@ export async function render(root, { args }) {
         ${correccionesBlock(corrDB?.species[String(sp.id)] || [], corrDB?.meta)}
         ${etiquetaBlock(ET, etqDB?.meta)}
         ${protologoBlock(P, !!R?.q)}
-        ${altitudeBySource(F, E, obras, P, ET)}
+        ${altitudeBySource(F, E, obras, P, ET, CN)}
       </section>
 
       <section id="sec-global" class="t-sec">
@@ -789,12 +789,15 @@ function protologoBlock(P, avisada) {
     </li>`; }).join("")}</ol>`;
 }
 
-function altitudeBySource(F, E, obras, P = [], ET = []) {
+function altitudeBySource(F, E, obras, P = [], ET = [], CN = []) {
   const rows = [];
   const fs = F.fuentes || {};
   // Altitud del Nuevo Catálogo (evidencia.json -> catAlt): es la que usa el analizador de áreas
   // para la distribución «Potencial (Catálogo)», por eso se muestra aparte y la primera.
-  if (E?.catAlt) rows.push([refName("catalogo"), E.catAlt[0], E.catAlt[1]]);
+  // Entre paréntesis, el libro da los extremos raros: se muestran tal como los imprime
+  const impresas = (CN || []).filter((c) => c[4]);
+  const literal = impresas.length ? `En el libro: ${impresas.map((c) => `«${c[4]}» (p. ${c[3]}${(CN || []).length > 1 ? `, ${c[0]}` : ""})`).join("; ")}. Entre paréntesis, las alturas poco frecuentes.` : "";
+  if (E?.catAlt) rows.push([refName("catalogo"), E.catAlt[0], E.catAlt[1], literal]);
   else if (E?.altRef) {
     const [a0, a1, f, ids] = E.altRef;
     const de = f === "gbif" ? "los ejemplares de GBIF (al menos 2, comprobados con la altura del terreno)" : `estos estudios: ${(ids || []).map((id) => obraCite(obras, id)).join("; ")}`;
@@ -812,7 +815,7 @@ function altitudeBySource(F, E, obras, P = [], ET = []) {
   for (const e of ET) if (e.alt) rows.push([`Ejemplar sin coordenadas: ${e.col} (${e.herb})`, e.alt[0], e.alt[1]]);
   for (const r of P) if (r.alt) rows.push([`${r.corta}${r.p ? `, p. ${r.p}` : ""}`, r.alt[0], r.alt[1]]);
   if (!rows.length) return "";
-  return `<h3>Altitud según cada fuente</h3><table class="alt-table"><tbody>${rows.map(([l, a, b]) => `<tr><th>${esc(l)}</th><td>${altText(a, b)}</td></tr>`).join("")}</tbody></table>`;
+  return `<h3>Altitud según cada fuente</h3><table class="alt-table"><tbody>${rows.map(([l, a, b, lit]) => `<tr><th>${esc(l)}${lit ? `<br><span class="small muted">${esc(lit)}</span>` : ""}</th><td>${altText(a, b)}</td></tr>`).join("")}</tbody></table>`;
 }
 
 // Subcategoría del estatus (scripts/invasoras.py): invasora o naturalizada, con el grado de la escala y cada

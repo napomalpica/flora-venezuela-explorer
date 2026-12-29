@@ -1,0 +1,474 @@
+# Altitud impresa por Hokche et al. (2008) en las entradas con extremos entre paréntesis (registros raros), tal como sale en el libro. Generado por scripts/leer_catalogo_pdf.py --altitudes. pagina = página impresa.
+nombre,pagina,altitud_impresa
+Abutilon cuspidatum,458,800–1450 (-2000) m
+Acaciella villosa,492,480–550 (-1900) m
+Acianthera granitica,753,50–100 (400) m
+Adelobotrys monticola subsp. monticola,467,1100–1380 (-2100) m
+Aegopogon cenchroides,789,350–2300 (2550–3600) m
+Agrostis basalis,789,2100–2650 (-3400) m
+Agrostis perennans,789,1000–2000 (2650–3000) m
+Agrostis venezuelana,790,2000–2675 (3200–3600) m
+Annona purpurea,198,(40–400) 870–980 m
+Anthephora hermaphrodita,790,0–1300 (-2400) m
+Anthoxanthum mexicanum,790,3000–3400 (4000) m
+Anthoxanthum odoratum,790,1000–2000 (2400–3000) m
+Anthurium roraimense,678,(300-) 700–2100 m
+Aristida adscensionis,790,50–1300 (-4000) m
+Aristida moritzii,790,50–500 (-2000) m
+Aristida pittieri,790,140–1065 (1300–1500) m
+Aulonemia purpurata,791,0–2000 (-2600) m
+Axonopus centralis,791,1500–2500 (-3000) m
+Axonopus chrysoblepharis,791,50–1300 (-2000) m
+Axonopus pubivaginatus,792,350–450 (1200–2200) m
+Baccharis brachylaenoides var. ligustrina,228,(1300) 1700–2800 m
+Bacopa aquatica,614,50–150 (400) m
+Banara guianensis,400,50–600 (-1500) m
+Bellucia grossularioides,467,100–300 (-1000) m
+Biophytum lourteigiae,539,140–210 (-1000) m
+Bomarea amilcariana,675,(1600-) 1900–3000 m
+Bonnetia kathleenae,281,(400-) 1400–1500 m
+Bonnetia neblinae,282,(1100-) 1700–2300 m
+Bonyunia minor,442,(500-) 800–1400 m
+Borreria capitata var. tenella,577,50–600 (-1300) m
+Botrychium underwoodianum,153,(1600) 2200–3600 m
+Bouteloua americana,792,0–1200 (-1900) m
+Brachypodium mexicanum,792,1500–2300 (2900–3200) m
+Bromus catharticus,793,1000–2000 (2700–3500) m
+Bromus pitensis,793,1800–2300 (-4800) m
+Bulbophyllum oerstedii,755,50–500 (-1200) m
+Calamagrostis bogotensis,793,2900–3200 (-3500) m
+Calamagrostis pittieri,793,900–2760 (3200–4000) m
+Calamagrostis planifolia,793,430–3300 (-4000) m
+Campyloneurum angustifolium,155,200–1500 (-3300) m
+Campyloneurum phyllitidis,155,30–1900 (-2400) m
+Capirona decorticans,577,100–200 (1200–1300) m
+Cenchrus echinatus,793,100–400 (1300–1500) m
+Ceradenia jungermannioides,137,0–1690 (-2600) m
+Ceradenia kalbreyeri,137,700–1200 (-2900) m
+Ceradenia meridensis,138,0–2300 (-3000) m
+Chamaecrista flexuosa var. flexuosa,297,50–700 (-1200) m
+Chamaecrista orenocensis,298,100–400 (-1200) m
+Chloris barbata,793,100–330 (-1000) m
+Chloris ciliata,793,90–1000 (-1250) m
+Chloris elata,793,20–1050 (1300–1400) m
+Chloris radiata,793,50–150 (1300–2000) m
+Chloris virgata,793,240–830 (1000–1500) m
+Chusquea angustifolia,793,2900–3200 (-3800) m
+Chusquea fendleri,793,1800–2200 (-2460) m
+Chusquea spencei,793,2000–2765 (3200–3450) m
+Cinna poiformis,793,2400–2700 (-3100) m
+Cleistes parviflora,757,(1100) 1500–2600 m
+Cleistes tenuis,757,50–400 (-1200) m
+Clethra confertifolia,329,100–1500 (-2300) m
+Clethra fagifolia var. bicolor,329,(900-) 1500–2800 m
+Clethra fagifolia var. fagifolia,329,(600) 1150–2750 m
+Clethra repanda,329,1675–2800 (-3400) m
+Clidemia capitellata var. capitellata,468,100–600 (-1800) m
+Clidemia ciliata var. ciliata,468,0–1600 (-2900) m
+Clidemia octona subsp. octona,469,0–650 (-1200) m
+Clusia octandra,331,100–200 (-1400) m
+Conobea aquatica,615,50–500 (1200) m
+Cordia bifurcata,283,100–750 (-1400) m
+Cordia steyermarkii,283,50–500 (1300) m
+Cortaderia columbiana,794,2100–2900 (-3400) m
+Cortaderia hapalotricha,794,2550–3200 (-4200) m
+Cortaderia nitida,794,2200–3200 (-4000) m
+Cortaderia roraimensis,794,1500–2800 (-3400) m
+Crocodeilanthe floribunda,758,900–1400 (-1200) m
+Ctenitis ampla,124,500–1500 (-2055) m
+Ctenitis nigrovenia,124,500–750 (-1300) m
+Cybianthus iteoides,516,1900–2400 (-3000) m
+Cybianthus sulcatus,517,(1220) 2000–3000 m
+Dactyloctenium aegyptium,794,0–1000 (-1900) m
+Danaea moritziana,152,(700) 1200–2600 m
+Danaea nodosa,152,0–500 (-1600) m
+Danthonia secundiflora,794,1000–2640 (3000–3440) m
+Dichaea pendula,759,(800-) 1000–2100 m
+Dichaea robusta,760,(50-) 400–1500 m
+Dichaea trulla,760,100–800 (-1500) m
+Dichanthelium aciculare var. aciculare,794,1300–1600 (1900–2400) m
+Dichanthelium dichotomum,794,600–800 (-1200) m
+Dichanthelium pycnoclados,794,(200-) 1000–2400 m
+Dichanthelium sphaerocarpon,794,600–1600 (2550–2700) m
+Dichanthelium viscidellum,794,100–1600 (2200–2800) m
+Digitaria insularis,795,100–900 (1200–1500) m
+Dioscorea lisae,734,1790–2750 (-3100) m
+Diplazium wilsonii,125,100–2300 (-3100) m
+Dryopteris wallichiana,126,(1200-) 2100–3600 m
+Echinochloa polystachya,795,0–100 (-900) m
+Echinosepala arenicola,760,(300-) 600–1400 (-2000) m
+Elaphoglossum cuspidatum,126,(200-) 1700–3350 m
+Elaphoglossum discolor,126,100–400 (-900) m
+Elaphoglossum foldatsii,126,100–300 (-1925) m
+Elaphoglossum langsdorffii,127,(100-) 1000–2000 m
+Elaphoglossum obovatum,127,140–900 (-2800) m
+Elaphoglossum pilosius,128,(2400-) 3000–4600 m
+Eleusine indica,795,0–1900 (3000) m
+Elionurus tripsacoides,795,0–1200 (1900) m
+Elleanthus columnaris,760,(700-) 1200–2200 m
+Elleanthus confusus,760,(700-) 1400–2600 m
+Elleanthus gracilis,760,(100-) 1500–2200 m
+Elleanthus graminifolius,760,(200-) 500–1500 m
+Elleanthus norae,760,(1300-) 160–2600 m
+Emmeorrhiza umbellata subsp. septentrionalis,580,(700-) 1300–2300 m
+Enterosora parietina,138,800–1980 (-2300) m
+Epidendrum amazonicoriifolium,761,400–1700 (-2000) m
+Epidendrum chimantense,762,(400) 1500–2300 m
+Epidendrum dichaeoides,762,100–200 (-600) m
+Epidendrum flexuosum,762,0–200 (-500) m
+Epidendrum imthurnii,762,(1400) 1800–2900 m
+Epidendrum macrocarpum,762,100–700 (-1000) m
+Epidendrum pseudoramosum,763,(600-) 1000–1800 (-2500) m
+Epidendrum ramosum,763,(200) 600–1600 (-2500) m
+Epidendrum rigidum,763,50–1000 (-1500) m
+Epidendrum ulei,764,(1000-) 1500–2700 m
+Epistephium duckei,764,(400) 700–1500 m
+Epistephium ellipticum,764,100–1100 (-1700) m
+Epistephium parviflorum,764,100–800 (-1400) m
+Epistephium sclerophyllum,764,100–200 (-900) m
+Equisetum × schaffneri,136,(500-) 1800–2000 (-2650) m
+Eragrostis acutiflora,795,0–1200 (-2250) m
+Eragrostis amabilis,795,50–625 (-1000) m
+Eragrostis cilianensis,795,(100) 200–600 (-1000) m
+Eragrostis lugens,796,(550) 900–2700 m
+Eragrostis mexicana subsp. mexicana,796,1000–1600 (2500) m
+Eragrostis pastoensis,796,1000–1500 (-2980) m
+Eragrostis pectinacea var. pectinacea,796,0–1300 (1700) m
+Eragrostis pilosa,796,0–600 (1000–1700) m
+Eragrostis viscosa,796,50–700 (-1650) m
+Eriochloa distachya,796,0–1200 (-2500) m
+Eriochloa punctata,796,0–800 (1200) m
+Eriopsis sceptrum,764,100–600 (-1800) m
+Eriosema simplicifolium var. simplicifolium,386,50–400 (-1200) m
+Eugenia biflora,521,200–1000 (-1600) m
+Eugenia chrysophyllum,521,50–300 (-500) m
+Eugenia umbonata,521,100–200 (-800) m
+Freziera carinata,638,(700) 1700–2300 (-2600) m
+Gongylolepis martiana,235,100–400 (-800) m
+Gongylolepis oblanceolata,235,(400) 700–1300 m
+Graffenrieda obliqua,470,400–2000 (-2900) m
+Graffenrieda sessilifolia subsp. sessilifolia,470,300–800 (-2200) m
+Grammitis blanchetii,138,100–1000 (-1850) m
+Grammitis leptopoda,138,950–1800 (-2800) m
+Grammitis pumila,138,(1500-) 2500–3000 m
+Guadua angustifolia,797,0–100 (700–900) m
+Gustavia augusta,437,0–400 (-1000) m
+Gymnopogon spicatus,797,30–1000 (-1775) m
+Gynerium sagittatum,797,0–1000 (-1500) m
+Habenaria armata,765,(100-) 800–1700 m
+Habenaria ernstii,765,(100-) 800–2100 m
+Habenaria roraimensis,766,(800-) 1500–2800 m
+Hemidictyum marginatum,129,500–1900 (-3100) m
+Heteropogon contortus,797,100–850 (1000–1300) m
+Holcus lanatus,797,100–850 (2000–3100) m
+Houlletia odoratissima,766,(1000) 1500–2000 m
+Hydrocleys parviflora,748,0–250 (500) m
+Hylaeorchis petiolaris,766,50–800 (-1200) m
+Hylocereus lemairei,291,0–1000 (-1500) m
+Hymenophyllopsis hymenophylloides,147,(700-) 1000–2500 m
+Hymenophyllum axillare,142,(650-) 1300–2800 m
+Hymenophyllum lanatum,142,1800–2300 (-3500) m
+Hymenophyllum polyanthos,142,50–3000 (-3400) m
+Hymenophyllum sieberi,142,(1200-) 1600–3100 m
+Hyparrhenia bracteata,797,150–800 (1500–2000) m
+Hyparrhenia rufa,797,50–300 (1200–1350) m
+Ichnanthus leiocarpus,797,(100-) 900–1000 m
+Ichnanthus nemorosus,797,500–2100 (2430) m
+Ichnanthus pallens var. pallens,798,10–1300 (1400–1900) m
+Ichnanthus tenuis,798,100–1300 (1900–2350) m
+Ilex casiquiarensis,213,100–200 (-1200) m
+Ilex divaricata,213,100–600 (-1200) m
+Ilex myricoides,214,(1500-) 2300–2900 m
+Imperata contracta,798,0–1300 (1900) m
+Ionopsis utricularioides,766,100–500 (-1000) m
+Jacquiniella globosa,766,(100-) 500–1700 m
+Jarava ichu,798,1000–1900 (-3400) m
+Klaprothia fasciculata,441,400–1800 (2500) m
+Lellingeria apiculata,138,30–1100 (2000–2350) m
+Lellingeria major,138,1000–1400 (-3000) m
+Lellingeria myosuroides,138,1125–2800 (-3600) m
+Lellingeria pendulina,138,1300–2500 (2700–3000) m
+Limnocharis flava,748,0–250 (500) m
+Limnocharis laforestii,748,0–250 (500–700) m
+Lindernia diffusa,616,75–250 (940) m
+Lonchocarpus utilis,387,0–300 (-1300) m
+Loreya spruceana,472,100–120 (350–500) m
+Ludwigia affinis,536,0–400 (-800) m
+Macrolobium suaveolens var. suaveolens,301,100–200 (-800) m
+Mahurea exstipulata subsp. exstipulata,333,100–1600 (-2200) m
+Mandevilla angustata,206,(450-) 950–2000 m
+Manihot tristis subsp. tristis,371,50–300 (-800) m
+Marcgravia brownei,464,(800) 1000–2000 m
+Marlierea montana,522,(50) 500–1000 m
+Marlierea subulata,522,100 (-700) m
+Masdevallia norae,769,(100-) 300–1000 m
+Maxillaria aurea,770,(900-) 1200–2100 (-2400) m
+Maxillaria conferta,770,100–600 (-1000) m
+Maxillaria discolor,770,50–600 (-1000) m
+Maxillaria longipetiolata,771,(100-) 700–1400 m
+Maxillaria nasuta,771,(100-) 400–1200 (-1700) m
+Maxillaria porrecta,771,500–1500 (-1800) m
+Maxillaria rufescens,771,50–1300 (-2000) m
+Maxillaria splendens,771,(200-) 500–1300 m
+Maxillaria superflua,771,50–400 (-800) m
+Maxillaria uncata,772,50–600 (-1200) m
+Maxillaria villosa,772,100–600 (-700) m
+Megalastrum subincisum,129,400–2000 (-3100) m
+Megathyrsus maximus,799,250–1050 (1300–1700) m
+Melinis minutiflora,799,0–2000 (-3000) m
+Melinis repens,799,800–1300 (-2000) m
+Melpomene anfractuosa,139,1600–1700 (-2600) m
+Melpomene firma,139,1600–2600 (-4100) m
+Melpomene pilosissima,139,1300–2100 (-3800) m
+Melpomene xiphopteroides,139,750–2600 (-4200) m
+Mentzelia aspera,441,(10-) 800–1450 m
+Mentzelia fendleriana,441,450–1000 (2350–2800) m
+Mesosetum rottboellioides,799,50–500 (-1300) m
+Miconia elaeoides,474,2500–2800 (-3900) m
+Miconia mesmeana subsp. mesmeana,475,2200–2600 (-3200) m
+Miconia theaezans subsp. theaezans,477,300–2000 (-3200) m
+Microgramma baldwinii,155,0–600 (-1000) m
+Microgramma lycopodioides,155,0–800 (-1520) m
+Microgramma percussa,155,50–1300 (-3500) m
+Microgramma persicariifolia,155,0–300 (-700) m
+Microgramma reptans,155,0–1000 (-1400) m
+Microgramma vacciniifolia,155,10–1400 (-2000) m
+Micropolypodium caucanum,139,700–1560 (-2300–2800) m
+Micropolypodium nanum,139,90–1100 (-1850) m
+Micropolypodium taenifolium,139,600–2400 (-4100) m
+Mikania parviflora,239,50–300 (-1690) m
+Mikania trinitaria,239,50–1300 (-1700) m
+Mnesithea granularis,799,0–400 (800–1200) m
+Monochaetum humboldtianum var. humboldtianum,477,800–1800 (-2800) m
+Myoxanthus simplicicaulis,773,(800-) 1100–1900 m
+Myrcia albidotomentosa,522,600–1400 (-2600) m
+Myrcia bolivarensis,522,(800) 1400–2100 m
+Myrcia citrifolia,522,(600-) 1500–1850 m
+Myrcia dichasialis,522,100–200 (-900) m
+Myrcia servata,523,(100-) 500–1300 m
+Myrcianthes orthostemon,524,(500-) 1800–2300 m
+Myrcianthes prodigiosa,524,(100-) 1000–1600 m
+Myrciaria dubia,524,50–200 (-500) m
+Myriocladus grandifolius,800,(700-) 1200–2200 m
+Myriocladus longiramosus,800,(1000) 1600–2200 m
+Myriocladus paludicolus,800,1700–2200 (-2700) m
+Myriocladus virgatus,800,(700-) 1000–2000 m
+Myrsine andina,517,(400-) 1200–2500 m
+Myrsine guianensis,517,(100-) 400–1400 (-2800) m
+Myrsine nitida,517,(830-) 1800–2450 m
+Nassella mexicana,800,1500–3000 (-4000) m
+Nephrolepis biserrata,120,0–900 (-1800) m
+Nephrolepis undulata,120,(100-) 1000–2000 m
+Neurolepis glomerata,800,2000–2300 (2950) m
+Nidema ottonis,773,50–500 (-1000) m
+Niphidium crassifolium,155,100–900 (-3300) m
+Notopleura crassa,585,(400-) 1600–2600 m
+Octomeria flaviflora,773,(600-) 1200–2500 m
+Octomeria integrilabia,773,400–1400 (-1900) m
+Octomeria nana,773,(1400-) 1700–2100 m
+Octomeria parvifolia,773,(1300-) 1700–2800 m
+Octomeria rhizomatosa,773,(400-) 700–1800 m
+Octomeria scirpoidea,773,100–500 (-1100) m
+Olyra latifolia,800,50–900 (1200–1500) m
+Oncidium citrinum,774,400–700 (-1000) m
+Oncidium nigratum,774,(1300) 1600–2200 m
+Oncidium orthostates,774,50–1200 (-1600) m
+Oncidium pardalis,774,400–700 (-1000) m
+Oplismenus burmannii,800,0–100 (900–1500) m
+Oplismenus hirtellus,800,0–1000 (-2800) m
+Orthoclada laxa,800,0–500 (-1200) m
+Oyedaea scaberrima,240,(1100-) 1500–2700 m
+Pagamea anisophylla,586,100–300 (-1600) m
+Pagamea coriacea,586,50–200 (-700) m
+Palicourea corymbifera,586,50–700 (-1200) m
+Panicum andreanum,801,400–500 (1150–1400) m
+Panicum cayennense,801,50–200 (-1500) m
+Panicum cervicatum,801,0–800 (-1000) m
+Panicum dichotomiflorum,801,50–100 (600–1200) m
+Panicum haenkeanum,801,100–300 (-950) m
+Panicum hirsutum,801,0–500 (-1800) m
+Panicum hispidifolium,801,60–250 (-500) m
+Panicum orinocanum,801,55–700 (-1250) m
+Panicum pilosum,801,50–300 (850–900) m
+Panicum polygonatum,801,50–300 (-1550) m
+Panicum pulchellum,801,50–100 (1150–1500) m
+Panicum pyrularium,801,50–1000 (-1430) m
+Panicum sellowii,801,100–850 (1500–1900) m
+Pariana stenolemma,802,150–200 (-2430) m
+Parodiolyra micrantha,802,600–1000 (-1570) m
+Paspalum candidum,802,1100–2000 (-2500) m
+Paspalum carinatum,802,50–500 (1100–1400) m
+Paspalum conjugatum,802,0–1500 (-2150) m
+Paspalum convexum,802,50–300 (-1000) m
+Paspalum densum,803,40–350 (850–1000) m
+Paspalum denticulatum,803,0–1300 (1800–2150) m
+Paspalum heterotrichon,803,600–1500 (-1900) m
+Paspalum humboldtianum,803,650–1600 (-2400) m
+Paspalum intermedium,803,800 (1800–2200) m
+Paspalum notatum,803,800–830 (1300–2100) m
+Paspalum paniculatum,803,0–900 (2000–2400) m
+Paspalum pilosum,803,50–1400 (2000–2200) m
+Paspalum prostratum,803,1500–1700 (2150–2900) m
+Paspalum saccharoides,803,500–1400 (1600–2100) m
+Paspalum stellatum,804,800–1000 (-2400) m
+Paspalum trianae,804,400–1100 (-1800) m
+Paspalum virgatum,804,0–1000 (1800–2000) m
+Passiflora nitida,542,100–2350 (-1200–1300) m
+Pecluma camptophyllaria var. lachnifera,156,750–2300 (-3400) m
+Pecluma hygrometrica,156,100–200 (-1200) m
+Pecluma pectinata,156,100–600 (-3900) m
+Pecluma plumula,156,0–800 (-1650) m
+Pennisetum bambusiforme,804,900–2000 (-3200) m
+Pennisetum clandestinum,804,1150–1850 (2000–2400) m
+Pennisetum peruvianum,804,400–1350 (-2400) m
+Pentacalia ptariana,241,(800-) 1100–2400 m
+Peperomia jamesoniana,547,(100-) 1600–2600 m
+Pereilema crinitum,804,800–1600 (-1900) m
+Peyritschia deyeuxioides,804,250–1400 (-3000) m
+Pharus lappulaceus,804,200–1050 (1300–2000) m
+Philodendron dunstervilleorum,680,110–500 (-1000) m
+Philodendron fraternum,680,(60-) 600–2300 m
+Philodendron glanduliferum subsp. camiloanum,680,250–350 (-1200) m
+Philodendron gonzalezii,681,(200-) 600–1000 m
+Philodendron macroglossum,681,(100-) 900–1400 m
+Philodendron venosum,682,(200-) 900–1900 m
+Phoradendron caesalpiniae,661,(30-) 300–350 m
+Phragmipedium klotzschianum,775,(400-) 900–1400 m
+Phragmipedium lindleyanum,776,(300-) 800–2400 m
+Pilularia americana,152,(1500-) 3500–4100 m
+Piper arboreum var. hirtellum,549,100–500 (-1100) m
+Piper francovilleanum,550,100–600 (-1300) m
+Piptocarpha polycephala,242,(400-) 600–1300 m
+Piptochaetium panicoides,804,(1900-) 3000–3200 m
+Piptocoma schomburgkii,242,200–1300 (-1900) m
+Platycarpum orinocense var. orinocense,588,100–500 (-900) m
+Pleopeltis macrocarpa var. macrocarpa,156,1700–2400 (-4000) m
+Pleurothallis barbulata,776,50–800 (-1200) m
+Pleurothallis grobyi,777,100–700 (-1000) m
+Pleurothallis humilis,777,(100-) 600–1600 m
+Pleurothallis imraei,777,700–1600 (-2300) m
+Poa annua,804,1500–1600 (-4000) m
+Podocarpus tepuiensis,181,(100-) 700–2000 m
+Polypodium adnatum,156,100–900 (-2325) m
+Polypodium attenuatum,156,0–600 (-1500) m
+Polypodium aureum,156,0–600 (-2500) m
+Polypodium caceresii,156,100–200 (-1200) m
+Polypodium decumanum,156,0–500 (-2000) m
+Polypodium dissimile,156,275–500 (-1500) m
+Polypodium fraxinifolium,156,0–2800 (-3800) m
+Polypodium funckii,156,1600–2700 (-3500) m
+Polypodium lasiopus,157,900–2400 (-3600) m
+Polypodium levigatum,157,0–1400 (-2500) m
+Polypodium loriceum,157,20–1100 (-2450) m
+Polypodium polypodioides var. burchellii,157,0–600 (-1300) m
+Polypodium polypodioides var. polypodioides,157,0–500 (-1560) m
+Polypodium thyssanolepis var. thyssanolepis,157,100–1000 (-2800) m
+Polypogon elongatus,805,1800–2000 (-3200) m
+Polypogon interruptus,805,1000–1900 (-3240) m
+Polystachya foliosa,778,10–700 (-1000) m
+Praxelis asperulacea,242,100–1100 (-2400) m
+Prescottia carnosa,779,(1400-) 2200–2800 m
+Prosthechea aemula,779,0–300 (-600) m
+Prosthechea vespa,779,0–1000 (-1200) m
+Pseudechinolaena polystachya,805,900–1500 (1850–2000) m
+Pterocarpus officinalis,390,0–300 (-600) m
+Quiina longifolia,568,50–200 (-300) m
+Raddia guianensis,805,0–30 (-550) m
+Rapatea paludosa var. paludosa,820,50–500 (-1500) m
+Rapatea steyermarkii,820,100–1000 (-1700) m
+Retiniphyllum chloranthum,592,100–1100 (-2000) m
+Rhipidocladum geminatum,805,2475–2550 (-3000) m
+Rhipidocladum racemiflorum,805,100–400 (-2000) m
+Rhodospatha latifolia,682,(100-) 1200–1300 m
+Rottboellia cochinchinensis,805,0–300 (600–1300) m
+Rudolfiella aurantiaca,780,50–800 (-1200) m
+Saccoloma inaequale,123,100–1100 (-1800) m
+Salvinia auriculata,165,0–300 (-1100) m
+Sambucus canadensis var. laciniata,315,0–1350 (2800–3400) m
+Saxofridericia compressa,820,(500) 1500–2300 m
+Scaphyglottis graminifolia,781,50–1200 (-2000) m
+Scaphyglottis grandiflora,781,(700-) 1400–2000 m
+Scaphyglottis reflexa,781,(50-) 400–1500 m
+Scaphyglottis sickii,781,50–500 (-800) m
+Scaphyglottis stellata,781,50–400 (-1200) m
+Schizachyrium brevifolium,805,100–300 (1100–1900) m
+Schizachyrium condensatum,806,100–1200 (-1900) m
+Schizachyrium tenerum,806,100–1400 (1900–2000) m
+Schoenocephalium teretifolium,820,50–200 (-800) m
+Schomburgkia marginata,781,500–600 (-800) m
+Scoparia dulcis,616,50–150 (1250) m
+Scuticaria steelii,781,100–900 (-1200) m
+Selaginella brevifolia,167,50–700 (-1000) m
+Selaginella flagellata,167,50–1500 (-2050) m
+Selaginella tuberculata,169,300–1000 (-1700) m
+Senna oxyphylla var. oxyphylla,302,100–1600 (-2300) m
+Senna saeri,303,(0) 500–1450 m
+Setaria palmifolia,806,200–900 (1100–1300) m
+Setaria parviflora,806,100–900 (-2700) m
+Setaria vulpiseta var. vulpiseta,806,30–500 (-1500) m
+Sloanea eichleri,357,50–200 (-600) m
+Sobralia granitica,782,50–200 (-700) m
+Sobralia infundibuligera,782,(700-) 1200–1900 m
+Sobralia macrophylla,782,50–500 (-1400) m
+Sobralia speciosa,782,(500) 1500–1800 m
+Sobralia stenophylla,782,(400-) 700–1700 m
+Sobralia valida,782,(400-) 700–1500 m
+Sorghum arundinaceum,806,5–1000 (-1300) m
+Sorghum bicolor,806,50–100 (-1300) m
+Sorghum halepense,806,0–800 (-1500) m
+Sporobolus indicus,806,(560-) 800–3000 m
+Sporobolus jacquemontii,806,10–800 (-1800) m
+Stegolepis angustata,820,800–1500 (-1800) m
+Stegolepis guianensis,820,(1800-) 2000–2810 m
+Stegolepis ptaritepuiensis,821,900–1400 (-2400) m
+Stelis alata,782,(700-) 1300–2400 m
+Stelis argentata,782,100–800 (-1300) m
+Stelis aviceps,782,(600-) 1000–1800 m
+Stelis bangii,782,800–1600 (-1900) m
+Stelis cucullata,782,100–1500 (-2000) m
+Stelis obovata,783,(1400) 1700–2000 m
+Stelis santiagoensis,783,200–800 (-1200) m
+Stenospermation multiovulatum,683,0–600 (-2100) m
+Sticherus nudus,136,(600-) 1300–2300 m
+Sticherus rubiginosus,136,800–1000 (-1700–3100) m
+Streptochaeta spicata,807,200–300 (800–1100) m
+Tachigali guianensis,304,50–500 (-1200) m
+Talisia macrophylla,605,100–200 (-500) m
+Tepuianthus sarisariñamensis subsp. duidensis,638,(700-) 1100–1500 m
+Terpsichore asplenifolia,139,1200–2040 (-3150) m
+Terpsichore cultrata,139,600–2800 (-3250) m
+Terpsichore taxifolia,140,100–600 (-2300) m
+Thelypteris nephrodioides,171,300–1650 (-2100) m
+Thelypteris pennata,172,0–700 (-1500) m
+Thrasya petrosa,807,100–1100 (-1900) m
+Tournefortia cuspidata,284,50–400 (1200) m
+Tragus berteronianus,807,0–1200 (-3000) m
+Trema integerrima,648,0–600 (-1100) m
+Trichomanes accedens,143,50–900 (-1700) m
+Trichomanes ankersii,143,50–1100 (-1800) m
+Trichomanes collariatum,143,400–1200 (-2000) m
+Trichomanes dactylites,143,(900-) 1200–3100 m
+Trichomanes egleri,143,500–1700 (-2560) m
+Trichomanes martiusii,143,50–750 (-1800) m
+Trichomanes radicans,144,100–2500 (-3100) m
+Trichomanes reptans,144,500–2700 (-3100) m
+Trichomanes roraimense,144,(750-) 1200–2800 m
+Trichosalpinx cedralensis,784,(500-) 1000–1500 (-1800) m
+Trichosalpinx memor,784,(200-) 700–1400 (-2000) m
+Trichosalpinx orbicularis,784,100–700 (-1800) m
+Trichosalpinx roraimensis,784,(1200-) 1600–2800 m
+Trigonidium acuminatum,784,50–800 (-1200) m
+Trigonidium obtusum,784,100–800 (-1200) m
+Triniochloa stipoides,807,1600–2000 (2700–3000) m
+Tripsacum dactyloides,807,800–880 (1200–1300) m
+Trisetum irazuense,808,1500–2800 (-3200) m
+Typha domingensis,824,0–100 (-2250) m
+Unxia suffruticosa,246,100–700 (-1000) m
+Urochloa mollis,808,100–200 (800–1000) m
+Urochloa mutica,808,100–200 (-1500) m
+Urochloa plantaginea,808,100–900 (-1500) m
+Verbesina ligulata,246,(800) 1200–2200 m
+Vriesea sulcata,705,1300–1500 (-1800) m
+Waltheria albicans,635,(35)100–600 m
+Wullschlaegelia calcarata,785,50–500 (-1000) m
+Xanthosoma peltatum,683,(200-) 600–2000 m

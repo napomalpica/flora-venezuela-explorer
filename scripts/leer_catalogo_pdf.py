@@ -22,14 +22,16 @@ con su texto literal (p. ej. «= Aloe vera», «cultivada», «registro dudoso (
 No interpreta nada más: si el Catálogo no imprime estados o altitud, quedan vacíos.
 
 Uso:
-  python scripts/leer_catalogo_pdf.py <catalogo.pdf> <salida.json> [--endemicas data-curacion/catalogo_2008_endemicas.csv] [--generos data-curacion/catalogo_2008_generos.csv] [--autores data-curacion/catalogo_2008_autores.csv] [--estatus data-curacion/catalogo_2008_estatus.csv] [--excluidos data-curacion/catalogo_2008_pdf_excluidos.csv]
+  python scripts/leer_catalogo_pdf.py <catalogo.pdf> <salida.json> [--endemicas data-curacion/catalogo_2008_endemicas.csv] [--generos data-curacion/catalogo_2008_generos.csv] [--autores data-curacion/catalogo_2008_autores.csv] [--altitudes data-curacion/catalogo_2008_altitudes.csv] [--estatus data-curacion/catalogo_2008_estatus.csv] [--excluidos data-curacion/catalogo_2008_pdf_excluidos.csv]
 Requiere pymupdf (pip install pymupdf).
 """
 from __future__ import annotations
 
+import csv
 import json
 import re
 import sys
+from pathlib import Path
 
 CODES = set("AM AN AP AR BA BO CA CO DA DE DF FA GU LA ME MI MO NE PO SU TA TR YA ZU DC".split())
 # binomio; admite híbrido («Catasetum x tapiriceps», «× »), «aff.»/«cf.» y la grafía alternativa
@@ -480,6 +482,24 @@ def _lev(a, b):
     return prev[-1]
 
 
+def escribir_altitudes(E, path):
+    """Altitud tal como la imprime el libro, solo de las entradas con extremos entre paréntesis («870–980 (1400) m»):
+    la ficha la muestra literal. Une las del escaneo (pteridófitos y gimnospermas)."""
+    escaneo = Path(__file__).resolve().parents[1] / "data-curacion" / "catalogo_2008_escaneo.csv"
+    filas = {(e["nombre"], e["pagina"], e["alt_texto"]) for e in E}
+    with open(escaneo, encoding="utf-8-sig", newline="") as f:
+        filas |= {(r["nombre"], int(r["pagina"]), r["alt_texto"]) for r in csv.DictReader(x for x in f if not x.startswith("#"))}
+    limpio = lambda t: re.sub(r"\s*([–-])\s*", r"\1", " ".join(t.split()))
+    filas = sorted({(n, p, limpio(t)) for n, p, t in filas if "(" in t})
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        f.write("# Altitud impresa por Hokche et al. (2008) en las entradas con extremos entre paréntesis (registros raros), "
+                "tal como sale en el libro. Generado por scripts/leer_catalogo_pdf.py --altitudes. pagina = página impresa.\n")
+        w = csv.writer(f)
+        w.writerow(["nombre", "pagina", "altitud_impresa"])
+        w.writerows(filas)
+    return len(filas)
+
+
 def escribir_generos(E, X, path, cuota=0.8, familias_reales=None):
     """Familia de cada género según el Catálogo, para corregir familias mal transcritas en
     fuentes derivadas del Catálogo (p. ej. la lista de cultivadas). Se normalizan las erratas
@@ -551,6 +571,8 @@ if __name__ == "__main__":
     if "--autores" in sys.argv:
         n, con = escribir_autores(E, sys.argv[sys.argv.index("--autores") + 1])
         print(f"nombres con autor según el Catálogo: {con} de {n}")
+    if "--altitudes" in sys.argv:
+        print(f"altitudes con extremos entre paréntesis: {escribir_altitudes(E, sys.argv[sys.argv.index('--altitudes') + 1])}")
     if "--excluidos" in sys.argv:
         n = escribir_excluidos(X, sys.argv[sys.argv.index("--excluidos") + 1])
         print(f"nombres excluidos que no son simples sinónimos: {n}")

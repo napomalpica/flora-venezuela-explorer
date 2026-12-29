@@ -1302,6 +1302,8 @@ def build_catalogo_nombres(flora):
     for row in _leer_csv(CUR / "auditoria_taxonomia.csv"):
         if "Cat" in (row.get("fuentes") or "") and row.get("powo_id") in pid_to_id:
             asignada.setdefault(row["binomio_limpio"].strip().lower(), set()).add(pid_to_id[row["powo_id"]])
+    # Altitud impresa con extremos entre paréntesis («870–980 (1400) m»), para mostrarla tal cual
+    impresa = {(r["nombre"], r["pagina"]): r["altitud_impresa"] for r in _leer_csv(CUR / "catalogo_2008_altitudes.csv")}
     out = defaultdict(list)
     res = Counter()
     for r in _leer_csv(src):
@@ -1313,7 +1315,10 @@ def build_catalogo_nombres(flora):
         res[como] += 1
         if sid is None:
             continue
-        out[str(sid)].append([r["nombre"], r["autor"], r["publicacion"], int(r["pagina"])])
+        fila = [r["nombre"], r["autor"], r["publicacion"], int(r["pagina"])]
+        if (r["nombre"], r["pagina"]) in impresa:
+            fila.append(impresa[r["nombre"], r["pagina"]])
+        out[str(sid)].append(fila)
     for sid, v in out.items():   # primero la entrada con el nombre aceptado, luego por página
         v.sort(key=lambda x, n=idx.name[int(sid)]: (x[0] != n, x[3], x[0]))
     log(f"   entradas: {sum(res.values()):,} | especie asignada por el pipeline: {res['pipeline']:,} | "
@@ -1324,7 +1329,7 @@ def build_catalogo_nombres(flora):
             "fuente": "Hokche, O., P. E. Berry & O. Huber (eds.). 2008. Nuevo Catálogo de la Flora Vascular de Venezuela.",
             "archivo": "data-curacion/catalogo_2008_autores.csv",
             "cobertura": "Pteridófitos y licófitos (pp. 113–176) y gimnospermas (pp. 179–182), transcritos del escaneo del libro impreso, y dicotiledóneas y monocotiledóneas (pp. 185–830)",
-            "campos": ["nombre", "autor", "publicacion", "pagina"],
+            "campos": ["nombre", "autor", "publicacion", "pagina", "altitud impresa (solo si lleva extremos entre paréntesis)"],
             "cruce": dict(res),
         },
         "species": dict(out),

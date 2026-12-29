@@ -162,6 +162,9 @@ def main() -> None:
                       "familia_wcvp": fam, "ejemplares": n, "motivo": motivo,
                       "estado": "aplicada" if fam == fam_g else "familia_distinta",
                       "decision": ant.get("decision", ""), "nota_revision": ant.get("nota_revision", "")})
+    # Uniones a mano: un homónimo con el mismo autor en la WCVP, que ni el nombre ni el autor distinguen
+    # (Securidaca volubilis L. 1753, Fabaceae, y L. 1759, Polygalaceae). Se conservan tal como están.
+    filas += [r for r in previas.values() if r["motivo"] == "homonimo_mismo_autor"]
     with open(SALIDA, "w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, CAMPOS)
         w.writeheader()

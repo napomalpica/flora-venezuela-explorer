@@ -595,7 +595,7 @@ def c15_especies_gbif() -> None:
     nombres = {s[3] for s in json.loads((ROOT / "docs" / "data" / "flora.json").read_text(encoding="utf-8"))["species"]}
     ausentes = [r for r in filas if r["motivo"] in ("especie_no_wcvp", "grafia")]
     mal = [r["especie_gbif"] for r in ausentes if r["especie_gbif"] in nombres]
-    check(bool(ausentes) and not mal and {r["motivo"] for r in filas} <= {"nombre_del_ejemplar", "especie_no_wcvp", "grafia"},
+    check(bool(ausentes) and not mal and {r["motivo"] for r in filas} <= {"nombre_del_ejemplar", "especie_no_wcvp", "grafia", "homonimo_mismo_autor"},
           f"{len({r['especie_gbif'] for r in ausentes})} especies de GBIF que no están en la WCVP, unidas a la suya"
           + (f"; estas sí son nombres aceptados: {mal[:5]}" if mal else ""))
     claves = {(r["nombre_ejemplar"], r["especie_gbif"]) for r in filas}
@@ -883,6 +883,12 @@ def c27_catalogo_impreso() -> None:
                                + (f"; sin estados {mal[:5]}; sin especie {sin[:5]}" if mal or sin else ""))
     with (CUR / "correcciones_catalogo.csv").open(encoding="utf-8-sig", newline="") as fh:
         corr = [r for r in csv.DictReader(fh) if r["aplicar"] == "si"]
+    # Extremos entre paréntesis («870–980 (1400) m»): dentro del rango publicado y con el texto del libro en la ficha
+    con = [(i, e) for i, l in nom.items() for e in l if len(e) > 4]
+    fuera = [e[0] for i, e in con if (r := (ev.get(i) or {}).get("catAlt")) is None
+             or any(not r[0] <= int(n) <= r[1] for n in re.findall(r"\d+", e[4]))]
+    check(len(con) > 400 and not fuera, f"{len(con)} altitudes del Catálogo con extremos entre paréntesis, completas en la web"
+                                        + (f"; fuera de rango {fuera[:8]}" if fuera else ""))
     dobles = [f for f in {r["fila_excel"] for r in corr} if f and sum(r["fila_excel"] == f for r in corr) > 1]
     check(not dobles, "una sola corrección aplicada por fila del Excel" + (f"; repetidas {dobles[:5]}" if dobles else ""))
 

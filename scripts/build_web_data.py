@@ -1017,7 +1017,7 @@ def cargar_overrides_manuales():
 # ==========================================================================
 # Informe de la última lectura del Excel: una fila por corrección, con su resultado.
 INFORME_CORRECCIONES_CATALOGO = []
-ACCIONES_CORRECCION = ("corregir", "renombrar", "excluir", "familia")   # «familia»: solo familia_corregida
+ACCIONES_CORRECCION = ("corregir", "renombrar", "excluir", "familia", "altitud")   # «familia»: solo familia_corregida; «altitud»: solo la altitud, sin tocar los estados
 
 
 def _celda_texto(v):
@@ -1027,7 +1027,7 @@ def _celda_texto(v):
 def cargar_correcciones_catalogo():
     """Lee data-curacion/correcciones_catalogo.csv (si existe) y valida su contenido.
 
-    Columnas usadas: id, accion (corregir|renombrar|excluir), aplicar (si|no), fila_excel,
+    Columnas usadas: id, accion (corregir|renombrar|excluir|familia|altitud), aplicar (si|no), fila_excel,
     especie_excel, estados_excel_actual, estados_corregidos, estados_dudosos,
     alt_min_corregida, alt_max_corregida ("vacio" = el Catálogo no da altitud),
     endemica_corregida (0 | 1 | vacío = sin cambio; «Endémica» según el Catálogo),
@@ -1056,6 +1056,8 @@ def cargar_correcciones_catalogo():
             raise ValueError(f"[Correcciones] {cid}: endemica_corregida debe ser 0, 1 o vacío")
         if accion == "familia" and not (c.get("familia_corregida") or "").strip():
             raise ValueError(f"[Correcciones] {cid}: «familia» exige familia_corregida")
+        if accion == "altitud" and not ((c.get("alt_min_corregida") or "").strip() and (c.get("alt_max_corregida") or "").strip()):
+            raise ValueError(f"[Correcciones] {cid}: «altitud» exige alt_min_corregida y alt_max_corregida")
         if accion == "renombrar" and not (c.get("nombre_corregido") or "").strip():
             raise ValueError(f"[Correcciones] {cid}: «renombrar» exige nombre_corregido")
     return filas
