@@ -318,7 +318,7 @@ function formaDeVida(sp, W) {
   const wcvp = W?.lf ? `${esc(W.lf.charAt(0).toUpperCase() + W.lf.slice(1))}${cita("wcvp")}` : "";
   if (sp.habitSrc === 0) return `${esc(sp.habit)}${cita("catalogo")}${W?.lf && W.lf.toLowerCase() !== sp.habit.toLowerCase() ? `<br>${wcvp}` : ""}`;
   if (wcvp) return wcvp;
-  if (sp.habit === "No especificado") return `Sin dato en el Nuevo Catálogo ${esc(refParen("catalogo"))} ni en la WCVP ${esc(refParen("wcvp"))}`;
+  if (sp.habit === "No especificado") return `Sin dato en el Nuevo Catálogo de la Flora Vascular de Venezuela ${esc(refParen("catalogo"))} ni en la WCVP ${esc(refParen("wcvp"))}`;
   return `${esc(sp.habit)}${sp.habit === "Palma" ? ` <span class="muted">(por su familia, Arecaceae)</span>` : ""}`;
 }
 
@@ -668,10 +668,10 @@ function correccionesBlock(L, meta) {
       return `<li><strong>${esc(tipo.label)}.</strong> ${fte(e)}: ${esc(e.col)}${e.inst ? ` (${esc(e.inst)})` : ""}; ${donde}. ${esc(tipo.efecto)}</li>`;
     }
     if (e.t === "alt_atipica") {
-      return `<li><strong>${esc(tipo.label)}.</strong> ${fte(e)}: ${ej(e.n)} con ${fmt(e.alt)} m en la etiqueta, a más de ${fmt(meta?.parametros?.nicho_salto_m ?? 1000)} m de las demás altitudes de la especie (${fmt(e.min)}–${fmt(e.max)} m, ${fmt(e.otros)} registros)${e.cat ? ` y fuera del rango del Nuevo Catálogo ${esc(refParen("catalogo"))} (${fmt(e.cat[0])}–${fmt(e.cat[1])} m)` : ""}. ${esc(tipo.efecto)}</li>`;
+      return `<li><strong>${esc(tipo.label)}.</strong> ${fte(e)}: ${ej(e.n)} con ${fmt(e.alt)} m en la etiqueta, a más de ${fmt(meta?.parametros?.nicho_salto_m ?? 1000)} m de las demás altitudes de la especie (${fmt(e.min)}–${fmt(e.max)} m, ${fmt(e.otros)} registros)${e.cat ? ` y fuera del rango del Nuevo Catálogo de la Flora Vascular de Venezuela ${esc(refParen("catalogo"))} (${fmt(e.cat[0])}–${fmt(e.cat[1])} m)` : ""}. ${esc(tipo.efecto)}</li>`;
     }
     if (e.t === "nicho") {
-      return `<li><strong>${esc(tipo.label)}.</strong> ${fte(e)}: ${ej(e.n)} en ${coord(e)}, a unos ${fmt(e.alt)} m según el modelo de elevación: más de ${fmt(meta?.parametros?.nicho_salto_m ?? 1000)} m fuera de los demás puntos de la especie (${fmt(e.min)}–${fmt(e.max)} m, ${fmt(e.puntos)} puntos)${e.cat ? ` y del rango del Nuevo Catálogo ${esc(refParen("catalogo"))} (${fmt(e.cat[0])}–${fmt(e.cat[1])} m)` : ""}. ${esc(tipo.efecto)}</li>`;
+      return `<li><strong>${esc(tipo.label)}.</strong> ${fte(e)}: ${ej(e.n)} en ${coord(e)}, a unos ${fmt(e.alt)} m según el modelo de elevación: más de ${fmt(meta?.parametros?.nicho_salto_m ?? 1000)} m fuera de los demás puntos de la especie (${fmt(e.min)}–${fmt(e.max)} m, ${fmt(e.puntos)} puntos)${e.cat ? ` y del rango del Nuevo Catálogo de la Flora Vascular de Venezuela ${esc(refParen("catalogo"))} (${fmt(e.cat[0])}–${fmt(e.cat[1])} m)` : ""}. ${esc(tipo.efecto)}</li>`;
     }
     const pistas = (e.pistas || []).map((p) => CORRECCIONES_GBIF.pistas[p] || p);
     return `<li><strong>${esc(tipo.label)}${e.origen === "autor" ? " (revisado a mano)" : ""}.</strong> ${fte(e)}: ${ej(e.n)}${e.inst ? ` de ${esc(e.inst)}` : ""}: la etiqueta dice ${est(e.decl)} y la coordenada (${coord(e)}) cae en ${est(e.coord)}${e.lugar ? `; la localidad es ${esc(e.lugar)}` : ""}${e.estado ? `, pero la localidad está en ${est(e.estado)}` : ""}. ${esc(tipo.efecto)}${pistas.length ? ` <span class="muted">Pistas: ${esc(pistas.join("; "))}.</span>` : ""}</li>`;
@@ -705,7 +705,7 @@ function municipiosBlock(D, sp, obras, P) {
     <p>Registrada en <strong>${fmt(L.length)}</strong> municipio${L.length === 1 ? "" : "s"}:</p>
     <ul class="mun-list">${grupos.map(([st, l]) => `<li><strong>${esc(STATES[st] || st)}:</strong> ${l.map(nombre).join(", ")}.</li>`).join("")}</ul>
     <details><summary>Ver la fuente de cada municipio</summary><ul class="small">${grupos.flatMap(([st, l]) => l.map((m) => `<li>${esc(m.nom)} (${esc(STATES[st] || st)}): ${vias(m.x)}.${m.nota ? ` <span class="muted">${esc(m.nota)}</span>` : ""}</li>`)).join("")}</ul></details>
-    <p class="muted small">Solo los ejemplares y las obras que permiten saber el municipio; la especie puede vivir también en otros. El Nuevo Catálogo ${esc(refParen("catalogo"))} da el estado, no el municipio. Límites: ${esc(refIn("igvsbMunicipios"))}.</p>`;
+    <p class="muted small">Solo los ejemplares y las obras que permiten saber el municipio; la especie puede vivir también en otros. El Nuevo Catálogo de la Flora Vascular de Venezuela ${esc(refParen("catalogo"))} da el estado, no el municipio. Límites: ${esc(refIn("igvsbMunicipios"))}.</p>`;
 }
 
 // Ejemplares sin coordenadas (evidencia «het»): etiqueta, herbario y cómo se ha leído cada uno
@@ -743,7 +743,7 @@ function altitudeBySource(F, E, obras, P = [], ET = []) {
   const fs = F.fuentes || {};
   // Altitud del Nuevo Catálogo (evidencia.json -> catAlt): es la que usa el analizador de áreas
   // para la distribución «Potencial (Catálogo)», por eso se muestra aparte y la primera.
-  if (E?.catAlt) rows.push([`${refCite("catalogo")}: Nuevo Catálogo`, E.catAlt[0], E.catAlt[1]]);
+  if (E?.catAlt) rows.push([refName("catalogo"), E.catAlt[0], E.catAlt[1]]);
   else if (E?.altRef) {
     const [a0, a1, f, ids] = E.altRef;
     const de = f === "gbif" ? "ejemplares de GBIF (al menos 2, validada con el modelo de elevación)" : `bibliografía regional (${(ids || []).map((id) => obraCite(obras, id)).join("; ")})`;
@@ -932,7 +932,7 @@ function nombreCatalogoBlock(CN, sp, W) {
     if (st.startsWith("Sinónimo")) return `en la WCVP es sinónimo de ${sciName(sp.name)}`;
     return `en la WCVP: ${esc(synStatus(st).toLowerCase())}; corresponde a ${sciName(sp.name)}`;
   };
-  return `<dt>Nombre en el Nuevo Catálogo</dt><dd>${filas.map(([n, a, pub, p]) => `${sciAuth(n, a)}${pub ? `, ${esc(pub)}` : ""} <span class="muted">(p. ${esc(p)}; ${relacion(n)})</span>`).join("<br>")}<br><span class="muted small">Tal como lo imprime el ${esc(refName("catalogo"))}. La autoría que se muestra arriba es la de la ${esc(refName("wcvp"))}.</span></dd>`;
+  return `<dt>Nombre en el Nuevo Catálogo de la Flora Vascular de Venezuela</dt><dd>${filas.map(([n, a, pub, p]) => `${sciAuth(n, a)}${pub ? `, ${esc(pub)}` : ""} <span class="muted">(p. ${esc(p)}; ${relacion(n)})</span>`).join("<br>")}<br><span class="muted small">Tal como lo imprime el ${esc(refName("catalogo"))}. La autoría que se muestra arriba es la de la ${esc(refName("wcvp"))}.</span></dd>`;
 }
 
 

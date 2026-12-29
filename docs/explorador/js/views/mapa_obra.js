@@ -49,7 +49,7 @@ export function obraHeader(area, o) {
     <div class="sub">${esc(citaEnTexto(o.cita_corta))}${lugar ? ` · Lugar elegido: <b>${esc(lugar)}</b>` : ""}</div>
     <div class="head-actions">
       ${url ? `<a class="btn-ghost" href="${esc(url)}" target="_blank" rel="noopener">Abrir la publicación ↗</a>` : ""}
-      <button type="button" class="btn-ghost" id="ana-detail" title="Informe del área con todas las fuentes: herbarios, Nuevo Catálogo y los demás estudios">${ICONS.polygon} Ver todas las plantas de esta área</button>
+      <button type="button" class="btn-ghost" id="ana-detail" title="Informe del área con todas las fuentes: herbarios, Nuevo Catálogo de la Flora Vascular de Venezuela y los demás estudios">${ICONS.polygon} Ver todas las plantas de esta área</button>
     </div>
   </div>`;
 }

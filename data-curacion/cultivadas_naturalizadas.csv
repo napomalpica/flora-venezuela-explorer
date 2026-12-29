@@ -1,4 +1,4 @@
-# Especies que las fuentes del catálogo daban solo como cultivadas, que POWO/WCVP no registra en Venezuela y que una obra leída (invasoras_venezuela.csv) cita reproduciéndose solas: figuran como «Introducida / Naturalizada» (decisión del autor, 2026-12-20). frase_catalogo = texto literal del Nuevo Catálogo (Hokche et al. 2008), con su página impresa; vacía = el Catálogo no cita la especie. Lo lee scripts/build_web_data.py (regla 5c).
+# Especies que las fuentes del catálogo daban solo como cultivadas, que POWO/WCVP no registra en Venezuela y que una obra leída (invasoras_venezuela.csv) cita reproduciéndose solas: figuran como «Introducida / Naturalizada» (decisión del autor, 2026-12-20). frase_catalogo = texto literal del Nuevo Catálogo de la Flora Vascular de Venezuela (Hokche et al. 2008), con su página impresa; vacía = el Catálogo no cita la especie. Lo lee scripts/build_web_data.py (regla 5c).
 powo_id,especie,nombre_catalogo,pagina_catalogo,frase_catalogo,nota_revision
 387915-1,Andropogon gayanus,Andropogon gayanus,808,introducida y cultivada,
 1213180-2,Azadirachta indica,Azadirachta indica,485,Cultivada,

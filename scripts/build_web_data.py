@@ -47,7 +47,7 @@ Reglas científicas y de curación:
      registros reales (incluyendo cruce espacial punto-en-polígono confirmado por GPS);
      si faltan, quedan vacíos (`[]` / `null`). Se excluyen sp., cf. y aff.
   8. Homónimos de la WCVP: el cruce es por nombre sin autor. Si la WCVP tiene ese nombre
-     para VARIAS especies aceptadas y la fuente trae el autor (hoy, el Nuevo Catálogo:
+     para VARIAS especies aceptadas y la fuente trae el autor (hoy, el Nuevo Catálogo de la Flora Vascular de Venezuela:
      data-curacion/catalogo_2008_autores.csv, leído del PDF), se usa el registro cuyo autor
      coincide (igual, misma persona o mismo autor principal; scripts/autores.py), solo si
      lleva a una única especie; si ese registro no lleva a ninguna especie aceptada (nombre
@@ -377,7 +377,7 @@ def clean_states_list(val):
 def separar_estados_dudosos(val):
     """Devuelve (firmes, dudosos) de una celda de estados del Catálogo.
 
-    El Nuevo Catálogo marca con «?» los registros estatales dudosos (p. ej. «DA?»).
+    El Nuevo Catálogo de la Flora Vascular de Venezuela marca con «?» los registros estatales dudosos (p. ej. «DA?»).
     clean_states_list() descarta ese signo, así que aquí se separan ANTES de limpiar:
     una sigla con «?» nunca se convierte en presencia firme. Si la misma sigla aparece
     también sin «?», prevalece la firme."""
@@ -1377,7 +1377,7 @@ def leer_catalogo_escaneo(reubicados=None):
         nota = ""
         if clave in reubicados:
             destino, pag = reubicados[clave]
-            nota = (f"Nuevo Catálogo (Hokche et al. 2008), p. {pag}: «{clave}», que la WCVP une a {destino}; "
+            nota = (f"Nuevo Catálogo de la Flora Vascular de Venezuela (Hokche et al. 2008), p. {pag}: «{clave}», que la WCVP une a {destino}; "
                     f"sus estados y su altitud se asignan a esa especie, no a {extraer_binomio_limpio(clave)}")
         recs.append({
             "fuentes": [FUENTE_CATALOGO],
@@ -1616,8 +1616,8 @@ def leer_cultivadas_naturalizadas():
 def frase_cultivada_naturalizada(r):
     """Nota de la ficha: qué imprime el Catálogo y qué obra la cita fuera de cultivo."""
     como = f", como {r['nombre_catalogo']}" if r["nombre_catalogo"] != r["especie"].replace(" × ", " x ") else ""
-    cat = (f"el Nuevo Catálogo (Hokche et al. 2008, p. {r['pagina_catalogo']}{como}) dice «{r['frase_catalogo']}»"
-           if r["frase_catalogo"] else "el Nuevo Catálogo (Hokche et al. 2008) no la cita")
+    cat = (f"el Nuevo Catálogo de la Flora Vascular de Venezuela (Hokche et al. 2008, p. {r['pagina_catalogo']}{como}) dice «{r['frase_catalogo']}»"
+           if r["frase_catalogo"] else "el Nuevo Catálogo de la Flora Vascular de Venezuela (Hokche et al. 2008) no la cita")
     extra = f" {r['nota_revision']}" if r["nota_revision"] else ""
     ga = next((i for i in r["obras"] if i["obra_id"] == "grande_allende_2021"), None)
     if not ga:
@@ -2299,7 +2299,7 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
         _aplicar_registro(rec, res, res["acc_id"], res["acc"], crear_si_falta=True)
         if res.get("desempate") and res["acc_id"] in validas_por_acc_id:
             d = res["desempate"]
-            nota = (f"Homónimo resuelto por el autor: el Nuevo Catálogo (Hokche et al. 2008, p. {pag_cat}) cita "
+            nota = (f"Homónimo resuelto por el autor: el Nuevo Catálogo de la Flora Vascular de Venezuela (Hokche et al. 2008, p. {pag_cat}) cita "
                     f"«{orig_name} {d['autor_fuente']}», que en la WCVP es {'el nombre aceptado' if d['estatus_wcvp_elegido'] == 'Accepted' else 'sinónimo'} "
                     f"de esta especie. La WCVP usa el mismo nombre, con otro autor ({d['autor_wcvp_sin_desempate'] or 'sin autor'}), "
                     f"para {d['especie_sin_desempate'] or 'otro taxón'}; sin el autor, la entrada del Catálogo se habría unido a esa especie.")
@@ -2721,12 +2721,12 @@ def construir_json_web(incluir_wcvp_ven_adicionales=True):
                          else x["marcado_cultivada"] and not x["marcado_introducida"])
         if (bio_status == 2 and cultivada_cat and acc_id in backbone.ven_introduced_ids
                 and backbone.introducida_en.get(acc_id) == {"VNA"}):
-            notas_list.append("Estatus: el Nuevo Catálogo (Hokche et al. 2008) la da como cultivada; POWO/WCVP la "
+            notas_list.append("Estatus: el Nuevo Catálogo de la Flora Vascular de Venezuela (Hokche et al. 2008) la da como cultivada; POWO/WCVP la "
                               "registra como introducida (naturalizada) en las Antillas Venezolanas. Siguiendo a POWO, "
                               "figura como Introducida / Naturalizada.")
             notas_cultivada_vna += 1
         if motivo_estatus:
-            fuente_txt = "el Nuevo Catálogo (Hokche et al. 2008)" if "Nuevo Catálogo (2008)" in x["fuentes"] else "sus fuentes"
+            fuente_txt = "el Nuevo Catálogo de la Flora Vascular de Venezuela (Hokche et al. 2008)" if "Nuevo Catálogo (2008)" in x["fuentes"] else "sus fuentes"
             gs = griis_por_acc.get(acc_id, [])
             griis_txt = (f" GRIIS Venezuela (Pagad {griis_cita['anio']}) la registra como especie exótica"
                          f"{' e invasora' if any(g['invasora'] for g in gs) else ''}." if gs else "")

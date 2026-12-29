@@ -394,7 +394,7 @@ export const LICENCIAS = [
     { que: "Flora e Funga do Brasil", ref: "paisBR", lic: CC.by4, uso: "Uso libre, citando la fuente.", visto: "eml.xml de la descarga" },
   ] },
   { grupo: "Libros y artículos", filas: [
-    { que: "Nuevo Catálogo, Libro Rojo, floras, inventarios y revisiones", lic: null, uso: "Los derechos son de sus autores y editores. Se toman datos (nombre, estado, altitud, categoría) y frases breves, con su cita y su página. Esta web no distribuye las obras.", visto: "sin licencia única" },
+    { que: "Nuevo Catálogo de la Flora Vascular de Venezuela, Libro Rojo, floras, inventarios y revisiones", lic: null, uso: "Los derechos son de sus autores y editores. Se toman datos (nombre, estado, altitud, categoría) y frases breves, con su cita y su página. Esta web no distribuye las obras.", visto: "sin licencia única" },
     { que: "Descripciones de especies", lic: null, etiqueta: "La de cada texto", uso: "Solo textos con licencia CC0 o CC BY. La ficha indica la obra y su licencia.", visto: "API de GBIF, por texto" },
     { que: "Fotografías de las fichas", lic: null, etiqueta: "La de cada foto", uso: "Se cargan de GBIF sin guardar copia. Cada foto lleva su autor y su licencia; algunas prohíben el uso comercial o las obras derivadas.", visto: "API de GBIF, por imagen" },
   ] },
@@ -549,7 +549,7 @@ export const EVIDENCE = [
   {
     base: true, key: "hg", short: "Herbario · GBIF", label: `Espécimen de herbario · GBIF ${refParen("gbif")} · estado por coordenada filtrada`,
     color: "#d9a21b", method: "Coordenada del espécimen cruzada con los límites estatales, tras control de calidad",
-    desc: "Registro de GBIF no clasificado como observación (espécimen preservado, vivo, muestra o sin tipo declarado) cuya coordenada cae dentro del estado según la capa de límites estatales del proyecto. Regla de calidad común a todos los usos de GBIF (calidad_gbif.py): solo cuentan para el estado las coordenadas con incertidumbre ≤ 20 km o sin incertidumbre declarada; se descartan los registros cuya altitud de etiqueta difiere más de 800 m del relieve; los cultivados (jardín, vivero, ejemplar vivo) nunca cuentan aquí: van a la evidencia aparte «Cultivada · herbario GBIF» (y marcan como cultivada una especie que no tiene otros registros), y si la coordenada cae a 10 km o más del estado que declara la etiqueta, se decide de forma automática con pistas independientes (el Nuevo Catálogo, los demás ejemplares de la especie, la altitud de la etiqueta, otros ejemplares de la misma localidad, errores típicos de tecleo, coordenadas por defecto de una institución; data-curacion/conflictos_estado_gbif.csv): si la coordenada es buena cuenta con normalidad; si es errónea, cuenta solo para el estado declarado; si las pistas no bastan, no cuenta en ningún estado; si la localidad está en otro país, no cuenta. Un punto con la altitud muy fuera del rango del resto de la especie solo cuenta para su estado si la etiqueta lo declara. Cada corrección se explica en la ficha de la especie. Fuera de esos casos no se usa el estado escrito en la etiqueta (stateProvince), salvo en las coordenadas de relleno (centro del país o de un estado): esas solo cuentan para el estado si el propio registro lo nombra y la coordenada cae dentro de él. «GPS · GBIF» incluye además las observaciones; por eso ambas evidencias se muestran por separado.",
+    desc: "Registro de GBIF no clasificado como observación (espécimen preservado, vivo, muestra o sin tipo declarado) cuya coordenada cae dentro del estado según la capa de límites estatales del proyecto. Regla de calidad común a todos los usos de GBIF (calidad_gbif.py): solo cuentan para el estado las coordenadas con incertidumbre ≤ 20 km o sin incertidumbre declarada; se descartan los registros cuya altitud de etiqueta difiere más de 800 m del relieve; los cultivados (jardín, vivero, ejemplar vivo) nunca cuentan aquí: van a la evidencia aparte «Cultivada · herbario GBIF» (y marcan como cultivada una especie que no tiene otros registros), y si la coordenada cae a 10 km o más del estado que declara la etiqueta, se decide de forma automática con pistas independientes (el Nuevo Catálogo de la Flora Vascular de Venezuela, los demás ejemplares de la especie, la altitud de la etiqueta, otros ejemplares de la misma localidad, errores típicos de tecleo, coordenadas por defecto de una institución; data-curacion/conflictos_estado_gbif.csv): si la coordenada es buena cuenta con normalidad; si es errónea, cuenta solo para el estado declarado; si las pistas no bastan, no cuenta en ningún estado; si la localidad está en otro país, no cuenta. Un punto con la altitud muy fuera del rango del resto de la especie solo cuenta para su estado si la etiqueta lo declara. Cada corrección se explica en la ficha de la especie. Fuera de esos casos no se usa el estado escrito en la etiqueta (stateProvince), salvo en las coordenadas de relleno (centro del país o de un estado): esas solo cuentan para el estado si el propio registro lo nombra y la coordenada cae dentro de él. «GPS · GBIF» incluye además las observaciones; por eso ambas evidencias se muestran por separado.",
     scopes: ["estado", "custom"], stateList: true, presence: "area",
   },
   {
@@ -665,13 +665,13 @@ export const EVIDENCE = [
   {
     marcada: true, key: "regt", short: "Biblio. regional · estado completo", label: "Bibliografía regional: obra sin localidad que cita la especie en un estado que el área cubre por completo",
     color: "#e07b5f", method: "Estado de la cita, cubierto ≥ 98 % por el área",
-    desc: "La especie está citada en una obra florística regional sin área de estudio delimitada en nuestros datos, para un estado que el área cubre por completo (≥ 98 %, sin recorte). Igual que el Catálogo en un estado completo, documenta la presencia en el área.",
+    desc: "La especie está citada en una obra florística regional sin área de estudio delimitada en nuestros datos, para un estado que el área cubre por completo (≥ 98 %, sin recorte). Igual que el Nuevo Catálogo de la Flora Vascular de Venezuela en un estado completo, documenta la presencia en el área.",
     scopes: ["custom"], presence: "area", works: true,
   },
   {
     marcada: true, key: "regp", short: "Potencial (bibliografía regional)", label: "Potencial según bibliografía regional sin localidad (estado + altitud)",
     color: "#d9b8a8", method: "Proyección: estado de la cita + altitud de la especie frente a la del área",
-    desc: "Presencia no confirmada: la especie puede estar en el área o no. Una obra florística regional cita la especie en un estado que el área cubre solo en parte, o su área de estudio entra en la zona en menos de la mitad, y la altitud de la especie (Catálogo o respaldo) es compatible con la del área. Es el mismo tipo de dato que «Potencial (Catálogo)» y se muestra por separado. Solo se asigna si la especie no tiene ninguna evidencia de presencia en el área.",
+    desc: "Presencia no confirmada: la especie puede estar en el área o no. Una obra florística regional cita la especie en un estado que el área cubre solo en parte, o su área de estudio entra en la zona en menos de la mitad, y la altitud de la especie (Nuevo Catálogo de la Flora Vascular de Venezuela o respaldo) es compatible con la del área. Es el mismo tipo de dato que «Potencial (Catálogo)» y se muestra por separado. Solo se asigna si la especie no tiene ninguna evidencia de presencia en el área.",
     scopes: ["custom"], inferred: true, works: true,
   },
   {
@@ -1062,12 +1062,12 @@ export const RESPALDO_NIVELES = {
   2: {
     color: "#97bd3d",   // diagrama de «Fuentes y método»
     label: "Documentada en Venezuela, fuera de POWO",
-    explica: "POWO no la registra en Venezuela, pero la documenta una obra venezolana (Nuevo Catálogo, obras regionales, protólogos, Libro Rojo) o el herbario: al menos 2 ejemplares, uno con coordenadas válidas, de una especie que POWO da nativa en un país vecino.",
+    explica: "POWO no la registra en Venezuela, pero la documenta una obra venezolana (Nuevo Catálogo de la Flora Vascular de Venezuela, obras regionales, protólogos, Libro Rojo) o el herbario: al menos 2 ejemplares, uno con coordenadas válidas, de una especie que POWO da nativa en un país vecino.",
   },
   3: {
     color: "#d9a21b",   // diagrama de «Fuentes y método»
     label: "Registro de herbario sin corroborar",
-    explica: "Solo la documentan ejemplares de herbario (GBIF o PteridoPortal) que no alcanzan el nivel 2: un único ejemplar, sin coordenadas válidas, de una especie que POWO no da nativa en ningún país vecino o con un registro que el Nuevo Catálogo da como dudoso.",
+    explica: "Solo la documentan ejemplares de herbario (GBIF o PteridoPortal) que no alcanzan el nivel 2: un único ejemplar, sin coordenadas válidas, de una especie que POWO no da nativa en ningún país vecino o con un registro que el Nuevo Catálogo de la Flora Vascular de Venezuela da como dudoso.",
     aviso: {
       short: "Sin corroborar",
       cls: "pill-warn",
@@ -1080,7 +1080,7 @@ export const RESPALDO_NIVELES = {
   4: {
     color: "#8e3b2a",   // diagrama de «Fuentes y método»
     label: "Cuestionada por la bibliografía",
-    explica: "POWO no la registra en Venezuela y el Nuevo Catálogo excluye el nombre, o una revisión dice que está mal aplicado en el país o excluye la especie. Ninguna obra posterior la documenta en Venezuela. No cuenta en el total de especies.",
+    explica: "POWO no la registra en Venezuela y el Nuevo Catálogo de la Flora Vascular de Venezuela excluye el nombre, o una revisión dice que está mal aplicado en el país o excluye la especie. Ninguna obra posterior la documenta en Venezuela. No cuenta en el total de especies.",
     aviso: {
       short: "Cuestionada",
       cls: "pill-doubt",
@@ -1222,8 +1222,8 @@ export const CORRECCIONES_GBIF = {
     altitud_apoya_coordenada: "la altitud de la etiqueta encaja con la coordenada",
     gemela_en_declarado: "otros ejemplares de la misma localidad están en el estado de la etiqueta",
     gemela_en_coordenada: "otros ejemplares de la misma localidad están en el estado de la coordenada",
-    catalogo_apoya_declarado: "el Nuevo Catálogo registra la especie en el estado de la etiqueta, no en el de la coordenada",
-    catalogo_apoya_coordenada: "el Nuevo Catálogo registra la especie en el estado de la coordenada, no en el de la etiqueta",
+    catalogo_apoya_declarado: "el Nuevo Catálogo de la Flora Vascular de Venezuela registra la especie en el estado de la etiqueta, no en el de la coordenada",
+    catalogo_apoya_coordenada: "el Nuevo Catálogo de la Flora Vascular de Venezuela registra la especie en el estado de la coordenada, no en el de la etiqueta",
     ejemplares_apoyan_declarado: "los demás ejemplares de la especie en la misma fuente están en el estado de la etiqueta y ninguno en el de la coordenada",
     ejemplares_apoyan_coordenada: "los demás ejemplares de la especie en la misma fuente están en el estado de la coordenada y ninguno en el de la etiqueta",
     duplicado_decidido: "duplicados de la misma colecta en otros herbarios, con la misma coordenada y el mismo estado, se decidieron así",

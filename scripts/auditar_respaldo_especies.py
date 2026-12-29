@@ -19,7 +19,7 @@ parámetros del pipeline:
      u obra y herbario). Un ejemplar es evidencia primaria y las obras se basan
      en ejemplares: por eso van en el mismo nivel.
   3. Registro de herbario sin corroborar.
-  4. Cuestionada por la bibliografía (decisión del autor, 2026-12-12): el Nuevo Catálogo excluye el
+  4. Cuestionada por la bibliografía (decisión del autor, 2026-12-12): el Nuevo Catálogo de la Flora Vascular de Venezuela excluye el
      nombre, o una revisión dice que está mal aplicado en Venezuela o excluye la especie (`scripts/nombres_cuestionados.py`), y ninguna obra POSTERIOR a esa afirmación
      documenta la especie en Venezuela. La afirmación anula como respaldo al herbario y a las obras
      anteriores o del mismo año; se evalúa justo después del nivel 1 (POWO manda). Un «registro
@@ -110,7 +110,7 @@ NIVELES_RESPALDO = [
         "num": 4,
         "nombre": "Cuestionada por la bibliografía",
         "descripcion": (
-            "El Nuevo Catálogo excluye el nombre, o una revisión dice que está mal aplicado en Venezuela o "
+            "El Nuevo Catálogo de la Flora Vascular de Venezuela excluye el nombre, o una revisión dice que está mal aplicado en Venezuela o "
             "excluye la especie, y ninguna obra posterior la documenta en Venezuela."
         ),
         "regla": lambda c: c["cuestionada"],
@@ -343,7 +343,7 @@ def respaldos_fechados(srcs, e, lr_code, en_lre, pro_por_pid, pid, anio_obra) ->
 def construir_motivo(ctx: dict, nivel_num: int, detalle_biblio: list[str]) -> str:
     """Genera una explicación corta y legible del respaldo de la especie."""
     if nivel_num == 4:
-        return "; ".join(f"{'Nuevo Catálogo (Hokche et al. 2008)' if a['obra'] == 'catalogo' else a['obra']}"
+        return "; ".join(f"{'Nuevo Catálogo de la Flora Vascular de Venezuela (Hokche et al. 2008)' if a['obra'] == 'catalogo' else a['obra']}"
                          f"{', p. ' + str(a['pagina']) if a['pagina'] else ''}: {a['clase'].replace('_', ' ')}"
                          for a in ctx["afirmaciones"])
     if nivel_num == 1:
@@ -361,7 +361,7 @@ def construir_motivo(ctx: dict, nivel_num: int, detalle_biblio: list[str]) -> st
     if ctx.get("mal_aplicado"):
         firmes = [a for a in ctx["afirmaciones"] if a["clase"] in nq.CLASES_FIRMES]
         razones.append("una obra posterior la documenta, pero la bibliografía cuestionó el nombre" if firmes
-                       else "el Nuevo Catálogo da el registro de Venezuela como dudoso")
+                       else "el Nuevo Catálogo de la Flora Vascular de Venezuela da el registro de Venezuela como dudoso")
     if ctx["n_ejemplares_total"] < MIN_EJEMPLARES_HERBARIO:
         razones.append(f"solo {ctx['n_ejemplares_total']} ejemplar")
     if ctx["puntos_gps_validos"] < MIN_GPS_HERBARIO:

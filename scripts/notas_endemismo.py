@@ -10,7 +10,7 @@ Venezuela, NO se cuenta como endémica (veto de build_web_data.py). La ficha lo 
 una nota que dice qué obra la cita como endémica, en qué página, y en qué áreas la registra
 WCVP. Todo sale de las fuentes principales:
 
-  - Nuevo Catálogo (Hokche et al. 2008): data-curacion/catalogo_2008_endemicas.csv,
+  - Nuevo Catálogo de la Flora Vascular de Venezuela (Hokche et al. 2008): data-curacion/catalogo_2008_endemicas.csv,
     entradas que el PDF del Catálogo da como «Endémica» (scripts/leer_catalogo_pdf.py).
   - Libro Rojo (Huérfano et al. 2020): asterisco de la lista publicada; lo calcula
     scripts/lista_roja_2020.py con su cruce de nombres y lo deja en payload["_endemica_libro"].
@@ -167,9 +167,9 @@ def aplicar(payload, contradice_endemismo, path_cat=CAT_CSV):
             continue
         refs, refs_infra = [], []          # la especie / solo variedades o subespecies
         if sid in cat:
-            refs.append(f"el Nuevo Catálogo ({REF_CAT}, p. {', '.join(sorted(cat[sid], key=int))})")
+            refs.append(f"el Nuevo Catálogo de la Flora Vascular de Venezuela ({REF_CAT}, p. {', '.join(sorted(cat[sid], key=int))})")
         elif sid in cat_infra:
-            refs_infra.append(("el Nuevo Catálogo", REF_CAT, cat_infra[sid]))
+            refs_infra.append(("el Nuevo Catálogo de la Flora Vascular de Venezuela", REF_CAT, cat_infra[sid]))
         if sid in lr:
             refs.append(f"el Libro Rojo ({REF_LR}, p. {', '.join(sorted(lr[sid], key=int))})")
         elif sid in lr_infra:

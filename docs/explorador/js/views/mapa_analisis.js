@@ -275,7 +275,7 @@ export function createAnalyzer(ctx) {
           <button type="button" class="btn-primary block" id="ana-go" ${z.items.length ? "" : "disabled"}>Analizar esta zona</button>
         </div>
         <details class="method"><summary>Opciones avanzadas y método</summary>
-          <label class="chk"><input type="checkbox" id="ana-noalt" ${S.includeNoAlt ? "checked" : ""}/> Incluir en «potencial» las especies sin altitud (ni del Catálogo ni de respaldo)</label>
+          <label class="chk"><input type="checkbox" id="ana-noalt" ${S.includeNoAlt ? "checked" : ""}/> Incluir en «potencial» las especies sin altitud (ni del Nuevo Catálogo de la Flora Vascular de Venezuela ni de respaldo)</label>
           ${methodHTML()}</details>
       </div>`;
   }
@@ -414,7 +414,7 @@ export function createAnalyzer(ctx) {
     const solo = rep.soloBiblio, propias = solo ? [...new Set([...solo.area, ...solo.pot])].filter((id) => S.filteredIds.has(id)).length : 0;
     const activas = works.filter((w) => !dis.has(w.id)).length;
     html += fold("obras", "Estudios usados", works.length ? `
-      <p class="small">Desmarca un estudio para quitarlo de las cuentas.${propias ? ` ${plantas(propias)} de estos estudios no ${propias === 1 ? "figura" : "figuran"} en el Nuevo Catálogo para ${rep.states.length > 1 ? "estos estados" : "este estado"}.` : ""}</p>
+      <p class="small">Desmarca un estudio para quitarlo de las cuentas.${propias ? ` ${plantas(propias)} de estos estudios no ${propias === 1 ? "figura" : "figuran"} en el Nuevo Catálogo de la Flora Vascular de Venezuela para ${rep.states.length > 1 ? "estos estados" : "este estado"}.` : ""}</p>
       <div class="ana-bib-tools"><button type="button" class="link" data-bib="all">Marcar todos</button> · <button type="button" class="link" data-bib="none">Desmarcar todos</button></div>
       <ul class="ana-bib">${works.map((w) => `<li class="${dis.has(w.id) ? "off" : ""}"><label>
         <input type="checkbox" data-work="${esc(w.id)}" ${dis.has(w.id) ? "" : "checked"}/>
@@ -503,7 +503,7 @@ export function createAnalyzer(ctx) {
       const n = [...pj.ids].filter((id) => S.filteredIds.has(id)).length;
       const pot = [...S.evMap].filter(([id, r]) => r.keys.has("pot") && S.filteredIds.has(id)).length;
       const byS = pj.states.map((st) => `${esc(STATES[st] || st)}, ${fmt([...pj.byState[st]].filter((id) => S.filteredIds.has(id)).length)}`).join("; ");
-      P.push(`El Nuevo Catálogo da ${fmt(n)} plantas para ${pj.states.length > 1 ? "los estados de la zona" : "el estado"} que viven a esta altitud (${byS}). De ellas, ${fmt(pot)} quedan como posibles; las demás ya tienen aquí otra fuente.${pj.includeNoAlt ? " Se incluyen las plantas sin dato de altitud." : " No se cuentan las que no tienen dato de altitud."}`);
+      P.push(`El Nuevo Catálogo de la Flora Vascular de Venezuela da ${fmt(n)} plantas para ${pj.states.length > 1 ? "los estados de la zona" : "el estado"} que viven a esta altitud (${byS}). De ellas, ${fmt(pot)} quedan como posibles; las demás ya tienen aquí otra fuente.${pj.includeNoAlt ? " Se incluyen las plantas sin dato de altitud." : " No se cuentan las que no tienen dato de altitud."}`);
     }
     if (rep.porFormacion) {
       const { fuera, contraste: [ok, n], margenKm } = rep.porFormacion;

@@ -297,7 +297,7 @@ def main():
                 res = backbone.resolver(binom, "", overrides=overrides, allow_fuzzy=True, autor=autor)
                 d = res.get("desempate")
                 if res["matched"] and d:
-                    impreso = (f"la obra imprime «{binom}» sin autor; se usa el del Nuevo Catálogo (Hokche et al. 2008), "
+                    impreso = (f"la obra imprime «{binom}» sin autor; se usa el del Nuevo Catálogo de la Flora Vascular de Venezuela (Hokche et al. 2008), "
                                f"«{autor}»" if del_catalogo else f"la obra imprime «{binom} {autor}»")
                     nota_hom = (f"Homónimo: {impreso}, que en la WCVP es "
                                 f"{'el nombre aceptado' if d['estatus_wcvp_elegido'] == 'Accepted' else 'un nombre'} "
