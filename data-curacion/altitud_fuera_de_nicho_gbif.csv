@@ -1,5 +1,5 @@
 # Puntos de GBIF con una altitud incoherente con el resto de la especie (scripts/calidad_gbif.py, motivo altitud_fuera_de_nicho). Generado: solo se editan «decision» (mantener = el punto cuenta con normalidad) y «nota_revision».
-# Regla: especie con >= 6 puntos distintos; la franja DEM del punto queda a más de 1000 m de todos los demás y fuera del rango del Nuevo Catálogo ± 500 m. Puntos: 177.
+# Regla: especie con >= 6 puntos distintos; la franja DEM del punto queda a más de 1000 m de todos los demás y fuera del rango del Nuevo Catálogo ± 500 m. Puntos: 176.
 especie,lat,lon,altitud_franja,otros_min,otros_max,puntos_especie,catalogo_alt,registros,gbif_ids,decision,nota_revision
 Abrus precatorius,10.542,-66.88,2100,100,100,8,0-500,1,2268817702,,
 Abuta steyermarkii,0.817,-66.0,2300,100,1100,9,,1,1261469538,,
@@ -50,7 +50,6 @@ Elaphoglossum inaequalifolium,8.779,-71.051,3500,100,2300,11,1000-2600,1,1320076
 Elaphoglossum lindenii,8.528,-71.25,900,2700,3500,10,2400-4600,1,1828860511,,
 Eleocharis mutata,9.306,-70.175,1900,100,700,14,0-1100,1,2426833383,mantener,"Auditoría de etiquetas, 2026-12-19: la etiqueta (1856 m) coincide con el relieve y queda a 756 m del rango conocido."
 Eleocharis sellowiana,9.217,-70.2,2900,100,1500,7,200-1100,1,1321418418,,
-Eragrostis viscosa,10.359,-67.59,1700,100,500,8,50-700,1,1259720411,mantener,"Auditoría de etiquetas, 2026-12-19: la etiqueta (1500 m) coincide con el relieve y queda a 800 m del rango conocido."
 Erigeron bonariensis,8.847,-70.841,3900,100,2300,24,100-2600,1,5103527585,,
 Espeletia atropurpurea,8.5,-71.333,900,2100,4100,47,2000-3400,1,4905665233,,
 Espeletia schultzii,10.683,-71.69,100,2300,4300,152,2300-4300,1,1322266794,,
@@ -100,9 +99,9 @@ Miconia latifolia,5.45,-67.55,100,1500,3900,10,2600-3500,1,1426394255,,
 Miconia tococoidea,3.346,-65.603,1700,100,500,19,100-400,1,1144632627,,
 Miconia ulmarioides,8.5,-71.1,4100,900,2900,37,100-3000,1,1320040301,,
 Mikania congesta,8.717,-71.083,2500,100,500,24,0-1000,1,4905619695,,
-Mikania trinitaria,9.55,-70.133,2700,100,900,19,50-1300,1,4603430759,,
+Mikania trinitaria,9.55,-70.133,2700,100,900,19,50-1700,1,4603430759,,
 Monteverdia myrsinoides,4.81,-64.56,1900,100,500,8,100-700,1,1456080426,,
-Moronobea riparia,3.346,-65.603,1700,100,100,14,,1,1144630985,,
+Moronobea riparia,3.346,-65.603,1700,100,100,14,100-200,1,1144630985,,
 Mouriri grandiflora,3.346,-65.603,1700,100,300,20,0-400,1,1144634604,,
 Mucuna pruriens,8.75,-70.667,2500,100,300,9,50-200,3,2515800961 2515307091 2517638423,,
 Mucura globulifera,10.25,-66.417,100,1300,2700,6,1000-1950,2,1500159660 1500136288,,

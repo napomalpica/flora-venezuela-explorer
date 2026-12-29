@@ -1710,8 +1710,9 @@ def leer_especies_nuevas_bibliografia():
                 f"«{r['nombre_en_obra'].strip()}»")
         if (r.get("nota") or "").strip():
             nota += f" ({nota_publica(r['nota'])})"
-        nota += f". Estatus según la obra: {estatus}"
-        if estatus != "Nativa" and (r.get("nota_revision") or "").strip():
+        if estatus:   # vacío: la obra no dice el estatus
+            nota += f". Estatus según la obra: {estatus}"
+        if estatus and estatus != "Nativa" and (r.get("nota_revision") or "").strip():
             nota += f" ({r['obra']}, {nota_publica(r['nota_revision']).rstrip('.')})"
         recs.append({
             "fuentes": [FUENTE_BIBLIOGRAFIA], "tiene_lr": False, "solo_lr": False, "es_gbif": False,

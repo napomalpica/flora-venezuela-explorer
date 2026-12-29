@@ -1093,8 +1093,8 @@ export const RESPALDO_NIVELES = {
   4: {
     color: "#8e3b2a",   // diagrama de «Fuentes y método»
     label: "Cuestionada por la bibliografía",
-    explica: "POWO no la registra en Venezuela y Hokche et al. (2008) excluyen el nombre, o una revisión dice que está mal aplicado en el país o excluye la especie. Ninguna obra posterior la documenta en Venezuela. No cuenta en el total de especies.",
-    ficha: "POWO no la registra en Venezuela y otras obras ponen en duda el nombre; lo explica el aviso de arriba. No se cuenta en el total de especies.",
+    explica: "POWO no la registra en Venezuela y Hokche et al. (2008) excluyen el nombre, o una revisión dice que está mal aplicado en el país o excluye la especie, o Kew solo la da en otra región del mundo y nada confirma la cita. Ninguna obra posterior la documenta en Venezuela. No cuenta en el total de especies.",
+    ficha: "POWO no la registra en Venezuela y su presencia está en duda; lo explica el aviso de arriba. No se cuenta en el total de especies.",
     aviso: {
       short: "Cuestionada",
       cls: "pill-doubt",
@@ -1136,6 +1136,9 @@ export const NOMBRES_CUESTIONADOS = {
     otroNombre: "dice que en Venezuela se ha usado el nombre {n}, por error, para otra planta" },
   dudosa: { tipo: "da el registro de Venezuela como dudoso",
     frase: "considera dudoso que crezca en Venezuela", otroNombre: "considera dudoso el registro en Venezuela de {n}" },
+  // data-curacion/nombres_fuera_de_area.csv (decisión del autor, 2026-12-29)
+  fuera_de_area: { tipo: "solo da la especie en otra región del mundo",
+    frase: "solo la registra en otra región del mundo", otroNombre: "solo registra {n} en otra región del mundo" },
 };
 // Endémica según POWO/WCVP que otras obras citan también fuera del país (scripts/endemismo_en_duda.py): sigue
 // contando como endémica (decisión del autor, 2026-12-28). Etiqueta de la cabecera y nota de la ficha.

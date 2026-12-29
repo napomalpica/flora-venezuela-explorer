@@ -18,6 +18,9 @@ Dos fuentes de afirmaciones, cada una con su obra, página y año:
      cuestionan la presencia de la especie y no se usan.
   2. Revisiones taxonómicas: filas de data-curacion/protologos_ubicacion.csv con evidencia
      «revisión: nombre mal aplicado en Venezuela» o «revisión: excluida de la flora de Venezuela».
+  3. WCVP/POWO, solo los nombres que decide el autor (2026-12-29): una obra los cita en Venezuela y Kew
+     los da únicamente en otra región del mundo (data-curacion/nombres_fuera_de_area.csv; clase
+     «fuera_de_area»).
 
 El cruce de los nombres del Catálogo con la WCVP lo hace build_web_data.py (calcular, con el
 resolutor ya cargado: nombre exacto, sin parecidos; el autor impreso decide los homónimos; una grafía
@@ -45,6 +48,7 @@ SALIDA_CSV = CUR / "catalogo_2008_nombres_cuestionados.csv"
 GRAFIAS_CSV = CUR / "catalogo_2008_grafias_cuestionados.csv"
 MOTIVO_GRAFIA = "grafía del Catálogo"
 PROTOLOGOS_CSV = CUR / "protologos_ubicacion.csv"
+FUERA_DE_AREA_CSV = CUR / "nombres_fuera_de_area.csv"
 
 ANIO_CATALOGO = 2008
 EVIDENCIA_REVISION = {
@@ -53,11 +57,11 @@ EVIDENCIA_REVISION = {
 }
 # Clases de afirmación (las mismas en el Catálogo y en las revisiones); texto llano para la web en
 # config.js → NOMBRES_CUESTIONADOS
-CLASES = ("excluida", "mal_aplicado", "dudosa")
+CLASES = ("excluida", "mal_aplicado", "dudosa", "fuera_de_area")
 # Firmes: niegan la presencia y llevan al nivel 4 de respaldo, con la regla cronológica. «dudosa» (el
 # Catálogo no pudo confirmar el registro) solo impide que el herbario baste para el nivel 2: la especie
 # queda en el nivel 3 si nada más la documenta (decisión del autor, 2026-12-12).
-CLASES_FIRMES = ("excluida", "mal_aplicado")
+CLASES_FIRMES = ("excluida", "mal_aplicado", "fuera_de_area")
 
 # Frases del Catálogo. «excluida» se evalúa antes que «dudosa» («registro dudoso (VEN), no presente en
 # Venezuela» niega la presencia); «posible/probablemente error de identificación» es duda, no exclusión.
@@ -219,4 +223,11 @@ def afirmaciones() -> dict[str, list[dict]]:
                 out.setdefault(r["powo_id"], []).append({
                     "clase": c, "obra": r["cita"], "anio": anio, "pagina": r["pagina"],
                     "texto": citas.nota_publica(r["nota"]), "nombre": r["nombre_aceptado"]})
+    with FUERA_DE_AREA_CSV.open(encoding="utf-8-sig", newline="") as fh:
+        for r in csv.DictReader(line for line in fh if not line.startswith("#")):
+            if not (r["powo_id"] and r["anio"].isdigit() and r["texto"].strip() and r["decision"].strip()):
+                raise SystemExit(f"[ERROR] {FUERA_DE_AREA_CSV.name}: fila incompleta: {r['nombre_wcvp']}")
+            out.setdefault(r["powo_id"], []).append({
+                "clase": "fuera_de_area", "obra": "wcvp", "anio": int(r["anio"]), "pagina": "",
+                "texto": r["texto"], "nombre": r["nombre_wcvp"]})
     return out

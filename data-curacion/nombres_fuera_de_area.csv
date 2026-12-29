@@ -1,0 +1,3 @@
+# Nombres que una obra cita en Venezuela y que la WCVP/POWO solo da en otra región del mundo, sin nada más que los confirme aquí. Decisión del autor, una a una: entran en el catálogo como cuestionados (nivel 4 de respaldo), con esta nota, y no cuentan en los totales. anio = año de la copia de la WCVP: una obra posterior que los documente vuelve a contar. Lo lee scripts/nombres_cuestionados.py.
+nombre_wcvp,powo_id,anio,texto,decision
+Asplenium × sulcatum,17052360-1,2026,"Kew solo lo da en la isla de Reunión, en el océano Índico. En Venezuela lo citan Caldera-Vera et al. (2021, p. 53) y Lárez Rivas et al. (2025, p. MS2), en Monagas; sus ejemplares pueden ser de otro helecho.",cuestionada (decisión del autor 2026-12-29)

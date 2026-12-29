@@ -343,7 +343,7 @@ def respaldos_fechados(srcs, e, lr_code, en_lre, pro_por_pid, pid, anio_obra) ->
 def construir_motivo(ctx: dict, nivel_num: int, detalle_biblio: list[str]) -> str:
     """Genera una explicación corta y legible del respaldo de la especie."""
     if nivel_num == 4:
-        return "; ".join(f"{'Nuevo Catálogo de la Flora Vascular de Venezuela (Hokche et al. 2008)' if a['obra'] == 'catalogo' else a['obra']}"
+        return "; ".join(f"{'Nuevo Catálogo de la Flora Vascular de Venezuela (Hokche et al. 2008)' if a['obra'] == 'catalogo' else 'WCVP/POWO' if a['obra'] == 'wcvp' else a['obra']}"
                          f"{', p. ' + str(a['pagina']) if a['pagina'] else ''}: {a['clase'].replace('_', ' ')}"
                          for a in ctx["afirmaciones"])
     if nivel_num == 1:

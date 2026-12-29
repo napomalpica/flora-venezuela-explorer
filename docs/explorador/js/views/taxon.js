@@ -384,6 +384,7 @@ function cuestionadaBlock(R, RN, obras, sp, P) {
     const pg = pag ? `, p. ${pag}` : "";
     return obra === "catalogo"
       ? `El ${refName("catalogo").replace(/\)$/, `${pg})`)}`
+      : obra === "wcvp" ? "La base de datos de plantas de Kew (POWO/WCVP)"
       : (corta.get(obra) || obra).replace(/ (\d{4}[a-z]?)$/, ` ($1${pg})`);
   };
   const soloDuda = R.q.every(([clase]) => clase === "dudosa");
@@ -395,7 +396,7 @@ function cuestionadaBlock(R, RN, obras, sp, P) {
     // La frase del Catálogo es literal; la de una revisión es la nota de protologos_ubicacion.csv
     const cita = !texto ? "" : ` <span class="small muted">${obra === "catalogo" ? `Texto del libro: «${esc(texto)}».` : esc(texto)}</span>`;
     const autores = quien(obra, pag);   // «Funk et al. (2007) dicen»; «El Nuevo Catálogo…» y «Dorr (2014)», en singular
-    const plural = obra !== "catalogo" && / et al\b| & /.test(autores);
+    const plural = obra !== "catalogo" && obra !== "wcvp" && / et al\b| & /.test(autores);
     return `${esc(autores)} ${plural ? dice.replace(/^dice /, "dicen ").replace(/^no la acepta /, "no la aceptan ").replace(/^no acepta /, "no aceptan ") : dice}.${cita}`;
   });
   const T = R.n === 4 ? RN.aviso : R.n === 1 ? CUESTIONADA_POWO : R.n === 3 && soloDuda ? REGISTRO_DUDOSO : CUESTIONADA_DOCUMENTADA;
