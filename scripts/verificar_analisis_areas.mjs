@@ -50,6 +50,9 @@
 //       punto GPS a menos del radio (recálculo directo, por distancia de círculo máximo con Turf).
 //   R24 Formación como zona: solo cuentan los ejemplares con la formación clara en el mapa (gps_formacion);
 //       ninguno se añade y los que faltan se declaran. En las demás zonas cuentan todos.
+//   R25 Obras de varios estados sin desglose por especie, también las que tienen área de estudio: en un estado
+//       completo solo son presencia las especies que otra fuente da allí (o de un lugar de ese único estado);
+//       las demás, potenciales. El mapa de riqueza, el panel y el CSV del catálogo aplican la misma regla.
 //   R3  Fuentes separadas: cada clave bibliográfica sale solo de sus obras;
 //       los contadores de cada filtro (cualquiera / exclusivamente) coinciden
 //       con las especies que devuelve el filtro; la partición por clase de
@@ -153,8 +156,8 @@ async function runCase(name, items, recorte = {}, { enableRev = false } = {}) {
   // R3: potenciales de la bibliografía sin localidad (regp ← regt, revp ← rev): potIds de sus
   // obras activas sin ninguna evidencia de presencia; nunca junto a una presencia.
   for (const [k, t] of [["regp", "regt"], ["revp", "rev"]]) {
-    // una obra con lugares puede ser a la vez presencia (rega) y potencial (regp)
-    const exp = new Set(rep.works.filter((w) => (w.type === t || (t === "regt" && w.meta.lugares)) && !disabled.has(w.id)).flatMap((w) => w.potIds)
+    // una obra con lugares, o repartida entre estados (R25), puede ser a la vez presencia (rega) y potencial (regp)
+    const exp = new Set(rep.works.filter((w) => (w.type === t || (t === "regt" && (w.meta.lugares || w.repartida))) && !disabled.has(w.id)).flatMap((w) => w.potIds)
       .filter((id) => !(m.get(id) && [...m.get(id).keys].some((x) => presence.has(x)))));
     const got = new Set(ids.filter((id) => m.get(id).keys.has(k)));
     if (exp.size || got.size) check(eqSet(exp, got), `R3 ${k}: ${got.size} = potenciales de sus obras sin otra presencia (${exp.size})`);
@@ -723,6 +726,37 @@ for (const [OID, CORTA] of [["flora_llanos_duno_2007", "Flora de los Llanos"], [
   check(bo.works.find((w) => w.id === "caura_ven_rodriguez_2008")?.type === "rega", "R22 en Bolívar entero, el estudio del Caura está en la zona");
   const vinc = new Set(cfg.VINCULOS_OBRA.map(([v]) => v));
   check([r.rep, andes, bo].every((x) => x.works.every((w) => !w.potIds.length || vinc.has(w.vinculo))), "R22 toda obra con potenciales tiene su motivo en config.VINCULOS_OBRA");
+}
+
+// --- R25: obras de varios estados sin desglose por especie (auditoría 2026-12-29)
+{
+  const obras = await store.getObras(), ev = await store.getEvidence();
+  const reg = (id, o) => (RAW[String(id)]?.reg || []).find((r) => r[0] === o);
+  const otra = (id, st) => ["cat", "hg", "hp", "het", "pro", "lrf", "arb"].some((k) => (RAW[String(id)][k] || []).includes(st)) || ["gg", "gp"].some((k) => RAW[String(id)][k]?.[st]);
+  const sinDes = [...obras].filter(([o, m]) => {
+    const est = new Set(m.estados || []), rs = Object.values(RAW).flatMap((e) => (e.reg || []).filter((r) => r[0] === o && r[1].length));
+    return est.size > 1 && rs.length && rs.every((r) => r[1].length === est.size && r[1].every((s) => est.has(s)));
+  }).map(([o]) => o);
+  check(["avila_meier_2004", "guaramacal_monocot_dorr_2014", "pn_mochima_cumana_2008", "terepaima_lara_diaz_2009"].every((o) => sinDes.includes(o)), `R25 obras de varios estados sin desglose por especie: ${sinDes.length}`);
+  const lugares = (id, o) => (reg(id, o)[2] || []).map((k) => obras.get(o).lugares?.[k]?.estados || []);
+  const unArea = (o, st) => { const m = obras.get(o), c = m.tiene_poligono && !m.lugares ? m.estados.filter((s) => !(m.estados_sin_poligono || []).includes(s)) : []; return c.length === 1 && c[0] === st; };
+  const vale = (id, o, st) => otra(id, st) || unArea(o, st) || lugares(id, o).some((e) => e.length === 1 && e[0] === st);
+  for (const st of [...new Set(sinDes.flatMap((o) => obras.get(o).estados))].sort()) {
+    const rep = await ana.analyzeSelection({ items: [{ tipo: "estado", id: st }], recorte: {} });
+    const ws = rep.works.filter((w) => sinDes.includes(w.id));
+    const mal = ws.flatMap((w) => w.ids.filter((id) => !vale(id, w.id, st)).map((id) => `${w.id} ${FLORA.get(id)?.[3]}`));
+    check(!mal.length, `R25 ${st}: ninguna especie registrada solo por una obra sin desglose (${ws.length} obras; ${mal.length}${mal.length ? `, p. ej. ${mal[0]}` : ""})`);
+    const mapa = Object.keys(RAW).map(Number).filter((id) => sinDes.some((o) => reg(id, o)?.[1].includes(st) && ana.obraDocumentaEstado(o, obras.get(o), ev, st, id) && !vale(id, o, st)));
+    check(!mapa.length, `R25 ${st}: el mapa de riqueza sigue la misma regla (${mapa.length})`);
+  }
+  // Las especies no se pierden: la zona del propio estudio las sigue dando todas
+  const pn = await ana.analyzeSelection({ items: [{ tipo: "estado", id: "LA" }, { tipo: "estado", id: "PO" }], recorte: {} });
+  check(pn.works.find((w) => w.id === "terepaima_lara_diaz_2009")?.ids.length === ev.byObra.get("terepaima_lara_diaz_2009").length || pn.works.find((w) => w.id === "terepaima_lara_diaz_2009")?.ids.length === ev.byObra.get("terepaima_lara_diaz_2009").size, "R25 Lara y Portuguesa juntas: cuentan todas las especies de Terepaima");
+  // CSV del catálogo: estados_consolidados = presencia de evidencia.json; «Sin desglose» (res) no entra
+  const porNombre = (n) => [...FLORA.values()].find((a) => a[3] === n)[0];
+  for (const [n, st] of [["Mikania johnstonii", "SU"], ["Prosthechea tigrina", "DF"]]) check(!ana.estadosConPresencia(porNombre(n), ev, obras).includes(st), `R25 CSV: ${n} no lleva ${st} («Sin desglose»)`);
+  const conPro = Object.entries(RAW).filter(([, e]) => ["pro", "het"].some((k) => e[k]?.length));
+  check(conPro.every(([id, e]) => { const s = new Set(ana.estadosConPresencia(id, ev, obras)); return ["pro", "het"].every((k) => (e[k] || []).every((x) => s.has(x))); }), `R25 CSV: incluye los estados de protólogos y etiquetas (${conPro.length} especies)`);
 }
 
 // --- R21: mapa de calor, recálculo directo en lugares repartidos por la rejilla

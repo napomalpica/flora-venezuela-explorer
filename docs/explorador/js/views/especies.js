@@ -1,7 +1,8 @@
 // Catálogo de especies con facetas (conteos exactos, excluyendo la propia faceta).
-import { DB, facetPools, FILTER_DEFAULTS, getEvidence, getConservacion, getRespaldo, getInvasoras, nivelesRespaldo, nivelLabel, respSinContar, estatusOpciones, estatusLabel, leerFiltros, matchOne, multi, toggleValue, norm, taxonHref, coincidencia, vernCoincide, vernPrincipal } from "../store.js";
+import { DB, facetPools, FILTER_DEFAULTS, getEvidence, getConservacion, getObras, getRespaldo, getInvasoras, nivelesRespaldo, nivelLabel, respSinContar, estatusOpciones, estatusLabel, leerFiltros, matchOne, multi, toggleValue, norm, taxonHref, coincidencia, vernCoincide, vernPrincipal } from "../store.js";
 import { setQuery } from "../nav.js";
 import { evidenceDef } from "../evidence.js";
+import { estadosConPresencia } from "../analisis.js";
 import { CONS, CONS_ORDER, PAGE_SIZE, BIO_COLORS, STATE_LIST_KEYS, consLabel, csvCons, refName, RESPALDO_NIVELES, INVASORAS } from "../config.js";
 import { $, $$, esc, fmt, nEspecies, sciName, sciAuth, consBadge, evBadge, pager, downloadCSV, ICONS, debounce, mqCompact, respaldoAyuda, respaldoPill, notaSinContar, estatusAyuda } from "../ui.js";
 
@@ -270,7 +271,7 @@ async function exportCSV() {
   // de las evidencias de lista estatal declaradas en config.js.
   {
     const M = DB.meta;
-    const [ev, cons] = await Promise.all([getEvidence(), getConservacion()]);
+    const [ev, cons, obras] = await Promise.all([getEvidence(), getConservacion(), getObras()]);
     const E = (s) => ev.raw.species[String(s.id)] || {};
     const C = (s) => cons?.species[String(s.id)] || {};
     const gpsSt = (o) => Object.keys(o || {}).sort().join(" ");
@@ -282,7 +283,7 @@ async function exportCSV() {
         "arboles_endemicos_2022_categoria", "arboles_endemicos_2022_gbif_key"],
       res.map((s) => {
         const e = E(s), c = C(s), f = c.lrf || {}, h = c.lr03 || {}, a = c.arb || {};
-        return [s.id, s.name, s.author, s.family, s.genus, s.clade, s.habit, M.bio_statuses[s.bio], csvCons(s.lr), csvCons(s.iu), s.altMin ?? "", s.altMax ?? "", s.states.join(" "), s.src.map((i) => M.fuentes[i]).join(" | "), s.powoId, s.synCount, RESPALDO_NIVELES[s.resp]?.label || "", griisCsv(M, s), ...invasoraCsv(s),
+        return [s.id, s.name, s.author, s.family, s.genus, s.clade, s.habit, M.bio_statuses[s.bio], csvCons(s.lr), csvCons(s.iu), s.altMin ?? "", s.altMax ?? "", estadosConPresencia(s.id, ev, obras).join(" "), s.src.map((i) => M.fuentes[i]).join(" | "), s.powoId, s.synCount, RESPALDO_NIVELES[s.resp]?.label || "", griisCsv(M, s), ...invasoraCsv(s),
           ...STATE_LIST_KEYS.map((k) => (e[k] || []).join(" ")), gpsSt(e.gg), gpsSt(e.gp),
           f.c || "", f.cr || "", f.p || "",
           h.t || "", h.c03 || "", h.c20 || "", h.n03 || "", h.arg || "", h.p || "",

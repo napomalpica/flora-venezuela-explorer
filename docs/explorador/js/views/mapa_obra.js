@@ -31,11 +31,11 @@ function conteoLugares(oid, ev, cuenta) {
 
 /** Especies para las que esta obra es la única fuente del explorador que las sitúa en alguno de sus estados. */
 function soloEstaObra(oid, ids, ev, obras) {
-  const documenta = (o, st) => obraDocumentaEstado(o, obras.get(o), ev, st);
+  const documenta = (o, st, sp) => obraDocumentaEstado(o, obras.get(o), ev, st, sp);
   return ids.filter((sp) => (ev.raw.species[String(sp)].reg?.find((r) => r[0] === oid)?.[1] || []).some((st) => {
-    if (!documenta(oid, st)) return false;
+    if (!documenta(oid, st, sp)) return false;
     const r = ev.byState.get(st).get(sp);
-    return ![...r.keys].some((k) => (k === "reg" ? r.obrasBy.reg.some((o) => o !== oid && documenta(o, st)) : cuentaComoPresencia(k)));
+    return ![...r.keys].some((k) => (k === "reg" ? r.obrasBy.reg.some((o) => o !== oid && documenta(o, st, sp)) : cuentaComoPresencia(k)));
   }));
 }
 

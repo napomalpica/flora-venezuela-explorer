@@ -520,7 +520,7 @@ function stateValues() {
       for (const k of r.keys) {
         if (!keys.has(k)) continue;
         // Una obra que cubre varios estados sin decir en cuál está cada especie no basta por sí sola (misma regla que el panel)
-        if (k === "reg" && !r.obrasBy.reg.some((o) => obraDocumentaEstado(o, S.obras.get(o), S.evidence, st))) continue;
+        if (k === "reg" && !r.obrasBy.reg.some((o) => obraDocumentaEstado(o, S.obras.get(o), S.evidence, st, sp))) continue;
         ok = true; break;
       }
       if (!ok) continue;

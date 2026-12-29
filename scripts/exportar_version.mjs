@@ -85,7 +85,7 @@ for (const sp of especies) {
     for (const st of E[k] || []) pon(st, k);
   }
   for (const k of C.COUNTED_KEYS) for (const [st, n] of Object.entries(E[k] || {})) pon(st, k, "", "", n);
-  for (const [o, sts] of E.reg || []) for (const st of sts) pon(st, "reg", o, siNo(obraDocumentaEstado(o, OBRAS.get(o), EV, st)));
+  for (const [o, sts] of E.reg || []) for (const st of sts) pon(st, "reg", o, siNo(obraDocumentaEstado(o, OBRAS.get(o), EV, st, sp.id)));
   for (const [o, sts] of E.regcO || []) for (const st of sts) pon(st, "regc", o);
   const vistos = new Set();
   for (const r of PRO.species[String(sp.id)] || []) {

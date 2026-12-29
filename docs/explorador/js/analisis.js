@@ -22,7 +22,7 @@
 // Requiere turf (vendor/turf.min.js, cargado bajo demanda: ui.js → loadVendor).
 // =============================================================================
 import { DB, loadJSON, getEvidence, getGpsPoints, getObras, getEcoFlora, getMunicipios, newRecord, addWork } from "./store.js";
-import { PORTAL, STATE_LIST_KEYS, PRESENCE_KEYS, STATE_CONFIRM_KEYS } from "./config.js";
+import { PORTAL, STATE_LIST_KEYS, PRESENCE_KEYS, STATE_CONFIRM_KEYS, CHOR_DEFAULT_KEYS } from "./config.js";
 import { loadVendor } from "./ui.js";
 
 export const FULL_COVER_PCT = 98;
@@ -817,13 +817,31 @@ function sinDesglosePorEspecie(oid, meta, ev) {
 }
 
 /**
- * ¿La obra documenta por sí sola sus especies en el estado? No, si cubre varios estados sin decir en cuál está
- * cada especie y ningún área de estudio la sitúa en él: en ese caso la especie solo cuenta si otra fuente la da
- * en el estado. Es la regla de applicableWorks; la usa también la riqueza por estado del mapa.
+ * ¿La obra documenta por sí sola la especie en el estado? No, si cubre varios estados sin decir en cuál está cada
+ * especie: entonces la especie solo cuenta en el estado si otra fuente la da allí (decisión del autor, 2026-12-02).
+ * Que la obra tenga área de estudio en el mapa no lo resuelve si el área pasa de un estado a otro: Meier (2004)
+ * sumaba toda su lista a Distrito Capital y a Miranda, y Dorr (2014) a Portuguesa con el 5 % de su área (auditoría
+ * del 2026-12-29). Sí lo resuelve si el área o el lugar donde cita la especie está en un solo estado.
+ * Regla única del mapa, el panel, la ficha del estudio y el CSV (verificada con R25).
  */
-export function obraDocumentaEstado(oid, meta, ev, st) {
-  if (!meta || meta.lugares || !sinDesglosePorEspecie(oid, meta, ev)) return true;
-  return Boolean(meta.tiene_poligono) && !(meta.estados_sin_poligono || []).includes(st);
+export function obraDocumentaEstado(oid, meta, ev, st, sp) {
+  if (!meta || !sinDesglosePorEspecie(oid, meta, ev)) return true;
+  if (meta.lugares) {
+    const lug = (ev.raw.species[String(sp)]?.reg || []).find((r) => r[0] === oid)?.[2] || [];
+    return lug.some((k) => { const e = meta.lugares[k]?.estados || []; return e.length === 1 && e[0] === st; });
+  }
+  const conArea = meta.tiene_poligono ? (meta.estados || []).filter((s) => !(meta.estados_sin_poligono || []).includes(s)) : [];
+  return conArea.length === 1 && conArea[0] === st;
+}
+
+/** Estados donde alguna fuente documenta la especie (config.cuentaComoPresencia), con la regla anterior para las obras. */
+export function estadosConPresencia(sp, ev, obras) {
+  const E = ev.raw.species[String(sp)] || {}, out = new Set();
+  for (const k of CHOR_DEFAULT_KEYS) {
+    if (k === "reg") for (const [o, sts] of E.reg || []) { for (const st of sts) if (obraDocumentaEstado(o, obras.get(o), ev, st, sp)) out.add(st); }
+    else for (const st of Array.isArray(E[k]) ? E[k] : Object.keys(E[k] || {})) out.add(st);
+  }
+  return [...out].sort();
 }
 
 // ¿Otra fuente sitúa la especie en alguno de esos estados? (config.STATE_CONFIRM_KEYS)
@@ -850,24 +868,32 @@ const claveLugar = (oid, lugar) => `${oid}#${lugar}`;
  * En todo potencial, la altitud de la especie debe ser compatible con la del área.
  */
 function obraConLugares(oid, meta, { ev, spatialHit, fullCover, enZona, stSet, fullSet, demMin, demMax }) {
+  const sinDesglose = sinDesglosePorEspecie(oid, meta, ev);
   const clase = new Map();   // lugar → "todo" (presencia) | "toca" (entra solo en parte) | "posible" (sin sitio preciso)
   for (const [k, L] of Object.entries(meta.lugares)) {
     // un lugar de otro estado cuyo polígono solo comparte el límite con el área no cuenta en ella
     if (L.estados.length && !L.estados.some((s) => stSet.has(s))) continue;
     const key = claveLugar(oid, k);
     if (L.estados.every((s) => fullSet.has(s))) clase.set(k, "todo");
-    else if (spatialHit.has(key) && (!L.extenso || fullCover.has(key))) clase.set(k, enZona.has(key) ? "todo" : "toca");
+    else if (spatialHit.has(key) && (!L.extenso || fullCover.has(key))) {
+      // Un lugar que pasa de un estado a otro no sitúa sus especies en uno de ellos, aunque la mayor parte caiga en él
+      const partido = L.estados.length > 1 && L.estados.some((s) => fullSet.has(s)) && !fullCover.has(key);
+      clase.set(k, enZona.has(key) && !partido ? "todo" : "toca");
+    }
     else if (L.poligono ? L.extenso && spatialHit.has(key) : L.estados.some((s) => stSet.has(s))) clase.set(k, "posible");
   }
   const ids = [], potIds = [], usados = new Set(), posibles = new Set(), enParte = new Set();
   let fueraAlt = 0, sinLugar = 0, nParte = 0;
   for (const sp of ev.byObra.get(oid) || []) {
     const E = ev.raw.species[String(sp)];
-    const [, sts = [], lug = []] = E.reg.find((r) => r[0] === oid) || [];
+    const [, stsObra = [], lug = []] = E.reg.find((r) => r[0] === oid) || [];
+    // Obra sin desglose: sus estados son los de toda la obra; valen los de los lugares donde cita la especie
+    const sts = sinDesglose && lug.length ? stsObra.filter((s) => lug.some((k) => meta.lugares[k]?.estados.includes(s))) : stsObra;
+    const documentada = (s) => !sinDesglose || obraDocumentaEstado(oid, meta, ev, s, sp) || confirmadaEnEstados(E, new Set([s]));
     // estados del lugar que la obra da para esta especie (sin estados propios, los del lugar)
     const suyos = (k) => meta.lugares[k] ? (sts.length ? meta.lugares[k].estados.filter((s) => sts.includes(s)) : meta.lugares[k].estados) : [];
     const todo = lug.filter((k) => clase.get(k) === "todo");
-    if (todo.length || sts.some((s) => fullSet.has(s))) { ids.push(sp); todo.forEach((k) => usados.add(k)); continue; }
+    if (todo.length || sts.some((s) => fullSet.has(s) && documentada(s))) { ids.push(sp); todo.forEach((k) => usados.add(k)); continue; }
     const toca = lug.filter((k) => clase.get(k) === "toca");
     const pos = lug.filter((k) => clase.get(k) === "posible" && suyos(k).some((s) => stSet.has(s)));
     const soloEstado = sts.some((s) => stSet.has(s) && !lug.some((k) => suyos(k).includes(s)));
@@ -951,8 +977,20 @@ function applicableWorks({ obras, ev, withGeom, spatialHit, fullCover, enZona, p
     // consolidada). Decisión del autor (2026-12-02): no se lista la obra completa.
     const acotar = !parcial && type !== "rega" && sinDesglosePorEspecie(oid, meta, ev);
     const estadosArea = acotar ? new Set([...(withGeom.has(oid) ? meta.estados_sin_poligono || [] : meta.estados || [])].filter((s) => stSet.has(s))) : null;
+    // Obra sin desglose cuya área de estudio está en varios estados y la zona solo cubre alguno: en él cuentan las
+    // especies que otra fuente registra allí; las demás son potenciales (obraDocumentaEstado).
+    const completosObra = (meta.estados || []).filter((s) => fullSet.has(s));
+    const repartir = (type === "rega" || parcial) && !fullCover.has(oid) && completosObra.length > 0
+      && completosObra.length < meta.estados.length && sinDesglosePorEspecie(oid, meta, ev);
     let descartadas = 0, fueraAlt = 0;
     for (const sp of ev.byObra.get(oid) || []) {
+      if (repartir) {
+        const E = ev.raw.species[String(sp)], alt = altitudPotencial(E);
+        if (confirmadaEnEstados(E, new Set(completosObra)) || completosObra.some((s) => obraDocumentaEstado(oid, meta, ev, s, sp))) ids.push(sp);
+        else if (alt ? alt[1] >= demMin && alt[0] <= demMax : altCompatible(DB.byId.get(sp) || {}, demMin, demMax, true)) potIds.push(sp);
+        else fueraAlt++;
+        continue;
+      }
       if (type === "rega") { ids.push(sp); continue; }
       if (acotar) {
         const E = ev.raw.species[String(sp)];
@@ -995,10 +1033,11 @@ function applicableWorks({ obras, ev, withGeom, spatialHit, fullCover, enZona, p
         ? ` Rango de altitud del área de estudio según la obra: ${rango} (${meta.alt_cita}, p. ${meta.alt_pagina}).`
         : ` La obra no da el rango de altitud de su área de estudio; se toma de la bibliografía: ${rango} (${meta.alt_cita}, p. ${meta.alt_pagina}).`;
     }
-    if (type !== "rega" && potIds.length) reason += ` ${potIds.length.toLocaleString("es-VE")} especies ${parcial ? "" : "citadas en estados que el área cubre solo en parte "}cuentan como potenciales (estado + altitud, como en Hokche et al. 2008), no como presencia.`;
+    if (type !== "rega" && potIds.length && !repartir) reason += ` ${potIds.length.toLocaleString("es-VE")} especies ${parcial ? "" : "citadas en estados que el área cubre solo en parte "}cuentan como potenciales (estado + altitud, como en Hokche et al. 2008), no como presencia.`;
     if (fueraAlt) reason += ` Se omiten ${fueraAlt.toLocaleString("es-VE")} especies de la obra cuya altitud (Catálogo o respaldo) no coincide con la del área.`;
+    if (repartir) reason += ` La obra estudia ${meta.estados.join(", ")} y no indica en qué estado está cada especie: ${ids.length.toLocaleString("es-VE")} cuentan como registradas porque otra fuente las sitúa en ${completosObra.join(", ")}, y ${potIds.length.toLocaleString("es-VE")} quedan como potenciales.`;
     if (acotar) reason += ` La obra no indica en qué estado está cada especie: solo se cuentan las ${(ids.length + potIds.length).toLocaleString("es-VE")} que otra fuente (Catálogo, herbario o GPS) registra en ${[...estadosArea].join(", ")} con altitud compatible; quedan fuera ${descartadas.toLocaleString("es-VE")}.`;
-    works.push({ id: oid, meta, type, parcial, vinculo: parcial ? "parte" : ajenaPais ? "otra" : "estado", reason, ids, potIds, fullyCovered: fullCover.has(oid), acotada: acotar, descartadas, fueraAlt });
+    works.push({ id: oid, meta, type, parcial, vinculo: parcial || repartir ? "parte" : ajenaPais ? "otra" : "estado", reason, ids, potIds, fullyCovered: fullCover.has(oid), acotada: acotar, repartida: repartir, descartadas, fueraAlt });
   }
   const rank = { rega: 0, regt: 1, rev: 2 };
   works.sort((a, b) => rank[a.type] - rank[b.type] || (b.ids.length + b.potIds.length) - (a.ids.length + a.potIds.length));
