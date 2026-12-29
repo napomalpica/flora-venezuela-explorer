@@ -63,6 +63,13 @@ Motivos (un registro puede tener varios):
                        (al menos NICHO_MIN_PUNTOS registros con otra altitud) y fuera del Nuevo Catálogo ±
                        NICHO_MARGEN_CATALOGO_M: probable errata (p. ej. pies por metros). Solo quita la
                        altitud; el punto y el estado siguen sus propias reglas.
+  altitud_sobre_cumbre  la altitud de la etiqueta supera en más de MARGEN_CUMBRE_M la cumbre más alta (SRTM) del
+                       estado que declara el registro, del de su coordenada y de los que nombra su localidad,
+                       contando las cumbres a ≤ MARGEN_CUMBRE_KM de su límite (2026-12-29): esa altura no existe
+                       allí. Casi siempre son pies por metros («Cerro Cuao, 4.580 m») o un cero de más. No
+                       depende de cuántos ejemplares tenga la especie (la atípica exige NICHO_MIN_PUNTOS).
+                       Solo quita la altitud, que tampoco sirve para dar por mala la coordenada
+                       (altitud_discordante) ni como pista de un conflicto.
   altitud_fuera_de_nicho  coherencia ecológica de la especie: la franja DEM del punto queda a más de
                        NICHO_SALTO_M por encima o por debajo de TODOS los demás puntos de la especie
                        (con al menos NICHO_MIN_PUNTOS puntos distintos) y fuera del rango del Nuevo
@@ -161,11 +168,14 @@ EJEMPLARES_MIN = 3
 NICHO_SALTO_M = 1000.0
 NICHO_MIN_PUNTOS = 6
 NICHO_MARGEN_CATALOGO_M = 500.0
+# Altitud de etiqueta por encima de toda cumbre del estado
+MARGEN_CUMBRE_M = 200.0        # cubre la diferencia entre la cota publicada y el SRTM (Roraima: 2.810 en etiquetas, 2.673)
+MARGEN_CUMBRE_KM = 10.0        # cerros en el límite: Guaramacal (TR) para PO, Cerro Cerrón (LA) para FA
 NICHO_DECIMALES = 3            # punto distinto = coordenada a 3 decimales (~110 m), como ocurrencias_gps.json
 
 MOTIVOS = ("conflicto_estado", "cultivado", "incertidumbre", "altitud_discordante", "altitud_fuera_de_nicho",
-           "coordenada_erronea", "identificacion_dudosa", "altitud_etiqueta_atipica")
-MOTIVOS_SOLO_ALTITUD = ("altitud_etiqueta_atipica",)   # no impiden que el punto sea GPS
+           "coordenada_erronea", "identificacion_dudosa", "altitud_etiqueta_atipica", "altitud_sobre_cumbre")
+MOTIVOS_SOLO_ALTITUD = ("altitud_etiqueta_atipica", "altitud_sobre_cumbre")   # no impiden que el punto sea GPS
 DECISIONES = ("coordenada", "estado_declarado", "excluir")
 # Además, «estado:XX»: la localidad de la etiqueta está en otro estado venezolano (sigla XX), distinto del
 # declarado y del de la coordenada: el ejemplar cuenta en él, sin punto GPS (2026-12-19).
@@ -226,7 +236,7 @@ RUTA_REDETERMINACIONES = os.path.join(BASE_DIR, "data-curacion", "redeterminacio
 # ejemplar, como un conflicto pendiente. `decision` = «mantener» lo anula.
 RUTA_DUDOSAS = os.path.join(BASE_DIR, "data-curacion", "identificaciones_dudosas_gbif.csv")
 RUTA_EXTRANJERAS = os.path.join(BASE_DIR, "data-curacion", "localidades_fuera_de_venezuela.csv")
-VERSION_REGLA = 7   # 7: centro del país con otros decimales (coordenadas_relleno, regla 4, 2026-12-24); 6: especie de la WCVP si GBIF une el nombre a otra (especies_gbif_wcvp.py, 2026-12-24); 5: tolerancia de 0,5 km en la costa y la frontera (2026-12-19); 4: franja del punto leída del SRTM (franjas_srtm.py, 2026-12-16); 3: coordenada aproximada y altitud de etiqueta atípica (B+D, 2026-12-12)
+VERSION_REGLA = 10   # 10: altitud sobre la cumbre del estado y centro del país en grados enteros (2026-12-29); 7: centro del país con otros decimales (coordenadas_relleno, regla 4, 2026-12-24); 6: especie de la WCVP si GBIF une el nombre a otra (especies_gbif_wcvp.py, 2026-12-24); 5: tolerancia de 0,5 km en la costa y la frontera (2026-12-19); 4: franja del punto leída del SRTM (franjas_srtm.py, 2026-12-16); 3: coordenada aproximada y altitud de etiqueta atípica (B+D, 2026-12-12)
 
 
 def _norm(texto):
@@ -425,10 +435,11 @@ def _firma(ruta_zip, interno, ref, decisiones, decisiones_nicho, fuente="gbif"):
             DISTANCIA_MIN_TIPOGRAFIA_GM_KM, ALTITUD_LEJOS_M, ALTITUD_CERCA_M, MARGEN_ESTADO_M, GEMELA_MIN_LETRAS,
             GEMELA_MIN_REGISTROS, GEMELA_FRACCION, FRACCION_ESPECIES, EJEMPLARES_MIN,
             NICHO_SALTO_M, NICHO_MIN_PUNTOS, NICHO_MARGEN_CATALOGO_M, NICHO_DECIMALES,
+            MARGEN_CUMBRE_M, MARGEN_CUMBRE_KM, coordenadas_relleno.CENTROS_PAIS, coordenadas_relleno.RADIO_CENTRO_KM,
             coordenadas_relleno.MIN_REGISTROS, coordenadas_relleno.MIN_FRACCION,
             _hash(ref), _hash(extranjeras),
             _hash(sorted(leer_erroneas(fuente))), _hash(sorted(leer_dudosas(fuente))),
-            _hash(sorted(leer_gbif.fuera_de_venezuela())) if fuente == "gbif" else "",
+            _hash(sorted(leer_gbif.fuera_de_venezuela())),
             _hash(sorted([*k, v] for k, v in leer_gbif.especies_wcvp().items())) if fuente == "gbif" else "",
             _hash({k: v["decision"] for k, v in decisiones.items() if v["decision"]}),
             _hash({k: v["decision"] for k, v in decisiones_nicho.items() if v["decision"]})]
@@ -441,6 +452,31 @@ def _grados_minutos(x):
     g = int(a)
     m = round((a - g) * 100, 6)
     return s * (g + m / 60.0) if m < 60 else None
+
+
+def cumbres_estado(raster, geoms, rango_estado):
+    """{sigla: cumbre más alta del estado y de MARGEN_CUMBRE_KM a su alrededor}, en m, según el SRTM.
+
+    El borde se lee a 120 m por celda (basta: MARGEN_CUMBRE_M es mucho mayor que el error); dentro del
+    estado vale el máximo a resolución completa de relieve_estados.json, si es mayor."""
+    import numpy as np
+    from rasterio.features import geometry_mask
+    from rasterio.windows import Window, from_bounds, transform as transf_ventana
+    alto, ancho = raster.height // 4, raster.width // 4
+    dem = raster.read(1, out_shape=(alto, ancho))
+    tr = raster.transform * raster.transform.scale(raster.width / ancho, raster.height / alto)
+    lienzo = Window(0, 0, ancho, alto)
+    out = {}
+    for sigla, g in geoms.items():
+        zona = g.buffer(MARGEN_CUMBRE_KM / KM_POR_GRADO)
+        w = from_bounds(*zona.bounds, tr).round_offsets().round_lengths().intersection(lienzo)
+        a = dem[w.toslices()]
+        dentro = geometry_mask([zona.__geo_interface__], a.shape, transf_ventana(w, tr), invert=True)
+        if raster.nodata is not None:
+            dentro &= a != raster.nodata
+        vals = a[dentro & np.isfinite(a)]
+        out[sigla] = round(max(float(vals.max()) if vals.size else 0.0, rango_estado[sigla][1]))
+    return out
 
 
 def _evaluar(ruta_zip, interno, ref, decisiones, decisiones_nicho, fuente="gbif"):
@@ -467,22 +503,49 @@ def _evaluar(ruta_zip, interno, ref, decisiones, decisiones_nicho, fuente="gbif"
         raise FileNotFoundError(f"[calidad_gbif] falta el modelo de elevación: {RUTA_DEM_RASTER}")
     raster = rasterio.open(RUTA_DEM_RASTER)
     lienzo = Window(0, 0, raster.width, raster.height)
+    cumbres = cumbres_estado(raster, geoms, rango_estado)
+    sobre = {}   # «especie|altitud|estado» -> altitud de etiqueta por encima de toda cumbre
     cache_rango = {}
 
     def rango_dem(lat, lon, r):
         """(mín, máx) del SRTM dentro del cuadrado de lado 2r centrado en la coordenada, o None."""
         k = (round(lat, 5), round(lon, 5), round(r, 5))
         if k not in cache_rango:
-            try:
-                w = from_bounds(lon - r, lat - r, lon + r, lat + r, raster.transform).intersection(lienzo)
-                w = Window(int(w.col_off), int(w.row_off), max(1, int(round(w.width))), max(1, int(round(w.height))))
-                a = raster.read(1, window=w).astype(float)
-                if raster.nodata is not None:
-                    a[a == raster.nodata] = np.nan
-                cache_rango[k] = (float(np.nanmin(a)), float(np.nanmax(a))) if np.isfinite(a).any() else None
-            except Exception:
-                cache_rango[k] = None
+            cache_rango[k] = leer_rango(raster, lat, lon, r)
         return cache_rango[k]
+
+    def leer_rango(fuente_dem, lat, lon, r):
+        try:
+            w = from_bounds(lon - r, lat - r, lon + r, lat + r, fuente_dem.transform).intersection(lienzo)
+            w = Window(int(w.col_off), int(w.row_off), max(1, int(round(w.width))), max(1, int(round(w.height))))
+            a = fuente_dem.read(1, window=w)
+            a = a[np.isfinite(a) if fuente_dem.nodata is None else (np.isfinite(a) & (a != fuente_dem.nodata))]
+            return (float(a.min()), float(a.max())) if a.size else None
+        except Exception:
+            return None
+
+    def adelantar_rangos():
+        """Lee de una vez el terreno de todas las coordenadas con altitud de etiqueta: por zonas y en 4 hilos,
+        cada uno con su propio lector del SRTM. El resultado es el mismo que al leerlas una a una."""
+        from concurrent.futures import ThreadPoolExecutor
+        faltan = {}
+        for row in leer_gbif.filas_zip(ruta_zip, interno, fuente, validar=False):
+            lat, lon, elev = (_float(row.get(c)) for c in ("decimalLatitude", "decimalLongitude", "elevation"))
+            if lat is None or lon is None or elev is None or not 0.0 <= elev <= TECHO_ALTITUD_M:
+                continue
+            r = radio_coordenada_grados(row)
+            faltan.setdefault((round(lat, 5), round(lon, 5), round(r, 5)), (lat, lon, r))
+        orden = sorted(faltan.items(), key=lambda x: (round(x[1][0], 1), x[1][1]))
+        trozos = [orden[i:i + 500] for i in range(0, len(orden), 500)]
+
+        def leer(trozo):
+            with rasterio.open(RUTA_DEM_RASTER) as d:
+                return [(k, leer_rango(d, *v)) for k, v in trozo]
+        with ThreadPoolExecutor(4) as ex:
+            for res in ex.map(leer, trozos):
+                cache_rango.update(res)
+
+    adelantar_rangos()
 
     alts_etiqueta = collections.defaultdict(list)   # especie -> [(altitud, gbifID)] para la altitud atípica
 
@@ -524,6 +587,24 @@ def _evaluar(ruta_zip, interno, ref, decisiones, decisiones_nicho, fuente="gbif"
         lat, lon = _float(row.get("decimalLatitude")), _float(row.get("decimalLongitude"))
         # Altitudes de etiqueta de la especie (con o sin coordenada) para la altitud atípica
         elev = _float(row.get("elevation"))
+        imposible = False
+        if gid and elev is not None and 0.0 <= elev <= TECHO_ALTITUD_M:
+            sitios = {estado_declarado(row)}
+            if lat is not None and lon is not None and (lat or lon):
+                sitios.add(estado_coord(lat, lon))
+            if elev > max((cumbres[s] for s in sitios if s in cumbres), default=0) + MARGEN_CUMBRE_M:
+                loc = _norm(row.get("locality"))   # «Trujillo; Páramo de Guaramacal» con el estado mal anotado
+                sitios |= {s for n, s in coordenadas_relleno.ESTADOS.items() if re.search(rf"\b{n}\b", loc)}
+            sitios = sorted((s for s in sitios if s in cumbres), key=lambda s: (-cumbres[s], s))
+            if sitios and elev > cumbres[sitios[0]] + MARGEN_CUMBRE_M:
+                imposible = True
+                registros[gid] = [["altitud_sobre_cumbre"], ""]
+                if _nombre_especie(row) and not es_cultivado(row):
+                    ks = f"{_nombre_especie(row)}|{round(elev)}|{sitios[0]}"
+                    s = sobre.setdefault(ks, {"especie": _nombre_especie(row), "altitud": round(elev), "estado": sitios[0],
+                                              "cumbre": cumbres[sitios[0]], "registros": 0})
+                    s["registros"] += 1
+                elev = None   # no cuenta como altitud en ninguna otra comprobación
         if gid and elev is not None and 0.0 <= elev <= TECHO_ALTITUD_M and _nombre_especie(row) \
                 and not es_cultivado(row):
             alts_etiqueta[_nombre_especie(row)].append((round(elev), gid))
@@ -557,7 +638,7 @@ def _evaluar(ruta_zip, interno, ref, decisiones, decisiones_nicho, fuente="gbif"
                 g["especies"][especie or (row.get("scientificName") or "").strip()] += 1
                 g["localidades"][(row.get("locality") or "(vacía)").strip()[:120]] += 1
                 g["loc_norm"][loc_n] += 1
-                e = _float(row.get("elevation"))
+                e = None if imposible else _float(row.get("elevation"))
                 if e is not None and 0.0 <= e <= TECHO_ALTITUD_M:
                     g["elevs"].append(e)
                 if len(g["gbif"]) < 5:
@@ -569,7 +650,6 @@ def _evaluar(ruta_zip, interno, ref, decisiones, decisiones_nicho, fuente="gbif"
         if unc is not None and unc > MAX_INCERTIDUMBRE_M:
             motivos.append("incertidumbre")
         u = franja(lat, lon)
-        elev = _float(row.get("elevation"))
         if elev is not None and 0.0 <= elev <= TECHO_ALTITUD_M:
             # Coordenada aproximada (B+D): la altitud de la etiqueta no cabe en ningún terreno del círculo
             # de incertidumbre de la coordenada (sin SRTM en el punto, la franja de altura_estados.geojson)
@@ -579,7 +659,7 @@ def _evaluar(ruta_zip, interno, ref, decisiones, decisiones_nicho, fuente="gbif"
             if rg is not None and (elev < rg[0] - MAX_DIF_ALTITUD_DEM_M or elev > rg[1] + MAX_DIF_ALTITUD_DEM_M):
                 motivos.append("altitud_discordante")
         if motivos:
-            registros[gid] = [motivos, grupo or ""]
+            registros[gid] = [motivos + (["altitud_sobre_cumbre"] if imposible else []), grupo or ""]
 
         limpio = not es_relleno and gid not in erroneas and not ({"cultivado", "incertidumbre", "altitud_discordante"} & set(motivos))
         if limpio and not grupo and ec:
@@ -771,7 +851,7 @@ def _evaluar(ruta_zip, interno, ref, decisiones, decisiones_nicho, fuente="gbif"
             for gid in gids:
                 registros.setdefault(gid, [[], ""])[0].append("altitud_etiqueta_atipica")
     raster.close()
-    return {"registros": registros, "grupos": grupos_out, "nicho": nicho, "atipicas": atipicas}
+    return {"registros": registros, "grupos": grupos_out, "nicho": nicho, "atipicas": atipicas, "sobre_cumbre": sobre, "cumbres": cumbres}
 
 
 def _leer_decisiones(ruta=RUTA_AUDITORIA):
@@ -809,6 +889,8 @@ class Calidad:
         self.grupos = datos["grupos"]
         self.nicho = datos["nicho"]
         self.atipicas = datos.get("atipicas", {})
+        self.sobre_cumbre = datos.get("sobre_cumbre", {})
+        self.cumbres = datos.get("cumbres", {})
         self.decisiones = decisiones
         self.decisiones_nicho = decisiones_nicho
         self.erroneas = leer_erroneas(fuente)
@@ -855,7 +937,7 @@ class Calidad:
         if self.dudosa(row):
             return ["identificacion_dudosa"] + (["cultivado"] if info and "cultivado" in info[0] else [])
         if self.erronea(row):
-            return ["coordenada_erronea"] + [x for x in (info[0] if info else []) if x in ("cultivado", "altitud_etiqueta_atipica")]
+            return ["coordenada_erronea"] + [x for x in (info[0] if info else []) if x in ("cultivado", *MOTIVOS_SOLO_ALTITUD)]
         if not info:
             return []
         m = list(info[0])
@@ -913,10 +995,10 @@ class Calidad:
     def altitud_etiqueta_valida(self, row):
         """La altitud de la etiqueta vale para el rango de la especie silvestre (B, 2026-12-12): es el dato
         del colector, aunque la coordenada sea aproximada o quede fuera del nicho. No vale si el ejemplar
-        es cultivado, si la altitud es atípica para la especie o si hay un conflicto de estado pendiente o
+        es cultivado, si la altitud es atípica para la especie o supera toda cumbre del estado, o si hay un conflicto de estado pendiente o
         resuelto como «excluir»."""
         m = self.motivos(row)
-        if {"cultivado", "altitud_etiqueta_atipica", "identificacion_dudosa"} & set(m):
+        if {"cultivado", "identificacion_dudosa", *MOTIVOS_SOLO_ALTITUD} & set(m):
             return False
         if "conflicto_estado" in m and not self.cuenta_por_etiqueta(row):
             return False
@@ -924,7 +1006,8 @@ class Calidad:
 
     def correcciones(self, row):
         """Correcciones que se muestran en la ficha: [("conflicto", clave_grupo)], [("nicho", clave)] y/o
-        [("coord_aprox", "")] (coordenada aproximada). Las altitudes atípicas van aparte (self.atipicas)."""
+        [("coord_aprox", "")] (coordenada aproximada). Las altitudes atípicas y las que superan toda cumbre
+        van aparte (self.atipicas, self.sobre_cumbre)."""
         if self.dudosa(row):
             return [("dudosa", (row.get("gbifID") or "").strip())]
         if self.erronea(row):

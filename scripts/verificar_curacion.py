@@ -314,6 +314,33 @@ def c5_conflictos_gbif() -> None:
                                      + (f"; {malas}" if malas else ""))
 
 
+def c5_relleno_y_cumbres() -> None:
+    """Lo publicado: ningún punto en un centro del país y ninguna altitud de herbario por encima de toda cumbre."""
+    import calidad_gbif
+    import coordenadas_relleno as cr
+    pts = json.loads((ROOT / "docs" / "data" / "ocurrencias_gps.json").read_text(encoding="utf-8"))["points"]
+    malos = [p[:3] for p in pts if cr.centro_del_pais(p[1], p[2])]
+    check(not malos, f"{len(pts)} puntos: ninguno a menos de {cr.RADIO_CENTRO_KM} km de los {len(cr.CENTROS_PAIS)} centros del país"
+                     + (f"; {len(malos)}: {malos[:3]}" if malos else ""))
+    corr = json.loads((EXP / "correcciones_gbif.json").read_text(encoding="utf-8"))
+    entradas = [e for l in corr["species"].values() for e in l if e["t"] == "alt_cumbre"]
+    mal = [e for e in entradas if e["alt"] <= e["max"] + calidad_gbif.MARGEN_CUMBRE_M]
+    cumbres = corr["meta"]["parametros"]["cumbres_estado_m"]
+    techo = max(cumbres.values()) + calidad_gbif.MARGEN_CUMBRE_M
+    ev = json.loads((EXP / "evidencia.json").read_text(encoding="utf-8"))["species"]
+    fichas = json.loads((ROOT / "docs" / "data" / "fichas_detalle.json").read_text(encoding="utf-8"))["species"]
+    altas = []
+    for k, v in fichas.items():
+        # Solo GBIF: muchas etiquetas de PteridoPortal no dan el estado, y su altitud no se puede contrastar
+        f = (v.get("fuentes") or {}).get("gbif") or {}
+        est = {s for s in [*(f.get("states") or []), *(s for c in ("hg", "gg") for s in (ev.get(k) or {}).get(c, []))] if s in cumbres}
+        if f.get("alt_max") and est and f["alt_max"] > max(cumbres[s] for s in est) + calidad_gbif.MARGEN_CUMBRE_M:
+            altas.append((k, f["alt_max"], sorted(est)))
+    check(bool(entradas) and not mal and not altas,
+          f"{len(entradas)} altitudes de etiqueta por encima de toda cumbre de su estado, retiradas; ninguna publicada (techo {techo:.0f} m)"
+          + (f"; quedan {len(altas)}: {altas[:8]}" if altas else ""))
+
+
 def c6_nombres_cuestionados() -> None:
     print("\n== C6 nombres cuestionados por la bibliografía (scripts/nombres_cuestionados.py)")
     import nombres_cuestionados as nq
@@ -565,6 +592,12 @@ def c15_especies_gbif() -> None:
     malas = [r["nombre_ejemplar"] for r in filas
              if r["estado"] != ("aplicada" if r["familia_gbif"] == r["familia_wcvp"] else "familia_distinta")
              or r["decision"] not in ("", "aceptar", "rechazar") or r["especie_gbif"] == r["especie_wcvp"]]
+    nombres = {s[3] for s in json.loads((ROOT / "docs" / "data" / "flora.json").read_text(encoding="utf-8"))["species"]}
+    ausentes = [r for r in filas if r["motivo"] in ("especie_no_wcvp", "grafia")]
+    mal = [r["especie_gbif"] for r in ausentes if r["especie_gbif"] in nombres]
+    check(bool(ausentes) and not mal and {r["motivo"] for r in filas} <= {"nombre_del_ejemplar", "especie_no_wcvp", "grafia"},
+          f"{len({r['especie_gbif'] for r in ausentes})} especies de GBIF que no están en la WCVP, unidas a la suya"
+          + (f"; estas sí son nombres aceptados: {mal[:5]}" if mal else ""))
     claves = {(r["nombre_ejemplar"], r["especie_gbif"]) for r in filas}
     check(not malas and len(claves) == len(filas), f"{len(filas)} nombres, {len(leer_gbif.especies_wcvp())} aplicados, "
           "sin cambios de familia ni nombres repetidos" + (f"; mal: {malas[:5]}" if malas else ""))
@@ -805,6 +838,7 @@ def main() -> int:
     c3_protologos()
     c4_citas()
     c5_conflictos_gbif()
+    c5_relleno_y_cumbres()
     c6_nombres_cuestionados()
     c7_altitudes()
     c8_lectura_gbif()

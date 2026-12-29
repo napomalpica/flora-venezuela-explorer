@@ -12,6 +12,10 @@ Origen del problema (descarga GBIF.org, 22 nov. 2026, DOI 10.15468/dl.ap459n):
   - 6,3333 / −63,5 (Bolívar), 3,5 / −66,0 (Amazonas) y los centros de otros 14 estados: ejemplares
     del Field Museum con localidad «Bolívar», «Amazonas», «Mérida»…
 
+  - 8,0 / −66,0 y 8,001871 / −66,110932 (2026-12-29): grados enteros del país, que caen en Guárico, con
+    ejemplares sin localidad (HIFP, AK, TRIN, VT) o de Mérida, Capacho, Caracas y Puerto Cabello (GOET).
+    Leídas todas sus etiquetas, ninguna es de Guárico; Espino (7,983 / −66,033) queda fuera del radio.
+
 Regla (la aplican procesar_gbif.py, generar_ocurrencias_gps.py, build_web_data.py y
 procesar_ecosistemas.py, siempre con este módulo):
   1. Localidad que solo nombra el país («Venezuela»)            -> coordenada de relleno.
@@ -21,6 +25,7 @@ procesar_ecosistemas.py, siempre con este módulo):
   4. Coordenada a ≤ RADIO_CENTRO_KM de uno de los CENTROS_PAIS (el mismo centro con otros decimales:
      CJBG, 7,1225 / −66,16944, 127 ejemplares; FSU, 20; 2026-12-24) -> coordenada de relleno. El estado
      del registro («Bolivar State» en CJBG) sale de esa coordenada: solo vale el que nombre la localidad.
+     Un estado distinto del que contiene el centro (Táchira, Aragua en 8,0 / −66,0) sí es de la etiqueta.
 Un registro de relleno:
   - no cuenta como punto GPS («GPS · GBIF») ni da altitud (el DEM de un centroide no dice nada);
   - cuenta para un estado («Herbario · GBIF») solo si el propio registro nombra ese estado
@@ -44,7 +49,9 @@ import leer_gbif  # lectura única de GBIF (TSV sin comillas)
 
 MIN_REGISTROS = 100     # decisión del autor (2026-12-03)
 MIN_FRACCION = 0.80     # decisión del autor (2026-12-03)
-CENTROS_PAIS = ((7.0758, -65.9119), (7.122449, -66.169564))   # centros de Venezuela que usan F y NHMUK
+# (latitud, longitud, estado en el que cae)
+CENTROS_PAIS = ((7.0758, -65.9119, "BO"), (7.122449, -66.169564, "BO"),   # centros de Venezuela que usan F y NHMUK
+                (8.0, -66.0, "GU"), (8.001871, -66.110932, "GU"))         # en grados enteros: GOET, AK, HIFP, TRIN…
 RADIO_CENTRO_KM = 2.5
 DECIMALES_CLAVE = 4     # misma coordenada = iguales a 4 decimales (~11 m)
 
@@ -91,22 +98,23 @@ def localidad_administrativa(localidad):
 
 
 def centro_del_pais(lat, lon):
-    """¿Está la coordenada a ≤ RADIO_CENTRO_KM del centro del país? (regla 4)"""
+    """Sigla del estado en el que cae el centro del país si la coordenada está a ≤ RADIO_CENTRO_KM de él
+    (regla 4); None si no lo está."""
     try:
         lat, lon = float(lat), float(lon)
     except (TypeError, ValueError):
-        return False
-    return any(math.hypot((lat - a) * 110.6, (lon - o) * 111.3 * math.cos(math.radians(a))) <= RADIO_CENTRO_KM
-               for a, o in CENTROS_PAIS)
+        return None
+    return next((sigla for a, o, sigla in CENTROS_PAIS
+                 if math.hypot((lat - a) * 110.6, (lon - o) * 111.3 * math.cos(math.radians(a))) <= RADIO_CENTRO_KM), None)
 
 
 def estado_declarado(row):
     """Sigla del estado que nombra el propio registro (stateProvince o localidad), o None."""
-    textos = [row.get("stateProvince"), row.get("locality")]
-    if centro_del_pais(row.get("decimalLatitude"), row.get("decimalLongitude")):
-        textos = textos[1:]   # el estado del registro se dedujo del centroide
-    for texto in textos:
-        a = localidad_administrativa(texto)
+    del_centro = centro_del_pais(row.get("decimalLatitude"), row.get("decimalLongitude"))
+    for campo in ("stateProvince", "locality"):
+        a = localidad_administrativa(row.get(campo))
+        if campo == "stateProvince" and del_centro and a == del_centro:
+            continue   # el estado del registro se dedujo del centroide
         if a not in (None, "vacia", "pais"):
             return a
     return None
@@ -123,7 +131,7 @@ def detectar_coordenadas(ruta_zip, interno=None, fuente="gbif"):
     y se reutiliza mientras la descarga y los umbrales sean los mismos."""
     st = os.stat(ruta_zip)
     firma = [fuente, os.path.basename(str(ruta_zip)), st.st_size, int(st.st_mtime), interno, MIN_REGISTROS, MIN_FRACCION,
-             DECIMALES_CLAVE, sorted(PALABRAS_ADMIN), sorted(leer_gbif.fuera_de_venezuela()) if fuente == "gbif" else []]
+             DECIMALES_CLAVE, sorted(PALABRAS_ADMIN), sorted(leer_gbif.fuera_de_venezuela())]
     # Caché por fuente: GBIF y PteridoPortal (desde el 2026-12-12) se evalúan por separado
     cache = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data-fuentes", "adicionales",
                          "coordenadas_relleno.json" if fuente == "gbif" else f"coordenadas_relleno_{fuente}.json")

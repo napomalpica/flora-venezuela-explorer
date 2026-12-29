@@ -432,7 +432,10 @@ def procesar_gbif():
 
                 # Sin estado ni altitud: un conflicto de estado sigue contando como ejemplar en Venezuela
                 # (calidad_gbif.py), como el relleno; la incertidumbre alta sin altitud no cuenta.
-                if not estado_ok and alt_min_usar is None and not motivo_relleno and not sin_coordenada:
+                # Un centro del país con cientos de km de incertidumbre y sin ningún lugar escrito tampoco prueba nada.
+                sin_lugar = (motivo_relleno == "centro_del_pais" and unc is not None and unc > calidad_gbif.MAX_INCERTIDUMBRE_M
+                             and not (row.get("locality") or "").strip())
+                if not estado_ok and alt_min_usar is None and (not motivo_relleno or sin_lugar) and not sin_coordenada:
                     stats["descartadas_alta_incertidumbre"] += 1
                     continue
                 if not estado_ok and sin_coordenada:

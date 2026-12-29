@@ -1,5 +1,5 @@
 # Puntos de GBIF con una altitud incoherente con el resto de la especie (scripts/calidad_gbif.py, motivo altitud_fuera_de_nicho). Generado: solo se editan «decision» (mantener = el punto cuenta con normalidad) y «nota_revision».
-# Regla: especie con >= 6 puntos distintos; la franja DEM del punto queda a más de 1000 m de todos los demás y fuera del rango del Nuevo Catálogo ± 500 m. Puntos: 179.
+# Regla: especie con >= 6 puntos distintos; la franja DEM del punto queda a más de 1000 m de todos los demás y fuera del rango del Nuevo Catálogo ± 500 m. Puntos: 177.
 especie,lat,lon,altitud_franja,otros_min,otros_max,puntos_especie,catalogo_alt,registros,gbif_ids,decision,nota_revision
 Abrus precatorius,10.542,-66.88,2100,100,100,8,0-500,1,2268817702,,
 Abuta steyermarkii,0.817,-66.0,2300,100,1100,9,,1,1261469538,,
@@ -57,7 +57,7 @@ Espeletia schultzii,10.683,-71.69,100,2300,4300,152,2300-4300,1,1322266794,,
 Eugenia egensis,8.663,-71.13,2300,100,500,42,100-800,2,4905639539 4905639552,,
 Eugenia florida,7.517,-72.4,2700,100,1100,49,50-1000,1,1260589275,,
 Evolvulus cardiophyllus,7.9,-72.3,1700,100,300,7,50-400,1,1258518174,,
-Ferdinandusa uapuensis,0.83,-66.03,1500,100,300,12,,1,1456242280,,
+Ferdinandusa uaupensis,0.83,-66.03,1500,100,300,12,100-300,1,1456242280,,
 Fimbristylis spadicea,11.192,-69.683,1500,100,300,9,0-50,1,1930259420,mantener,"Auditoría de etiquetas, 2026-12-19: la etiqueta (1300 m) coincide con el relieve y queda a 1000 m del rango conocido."
 Fuchsia membranacea,10.5,-66.917,900,2100,3700,12,1800-3500,1,1701520536,,
 Geonoma deversa,0.817,-66.0,2300,100,900,72,50-1200,1,5276398746,,
@@ -79,7 +79,6 @@ Ipomoea nil,8.135,-71.945,2100,100,900,17,50-1400,1,4905629004,mantener,"Auditor
 Ischnosiphon cannoideus,3.417,-65.667,1700,100,100,15,50-800,1,1260448950,,
 Isertia rosea,3.45,-65.733,1300,100,100,26,50-300,2,4905609179 1260532990,,
 Isoetes karstenii,9.23,-70.261,1300,2700,4100,8,3400-4000,1,4850280807,,
-Koanophyllon celtidifolia,9.217,-70.167,2300,100,1100,6,,1,4603424887,,
 Kohleria hirsuta,8.85,-70.82,4100,100,2900,64,10-2380,1,1319342375,,
 Lachemilla verticillata,10.491,-66.902,900,2700,3900,10,2200-4300,2,1056268638 1055380700,,
 Lasiacis ruscifolia,8.75,-70.667,2500,100,500,6,0-1500,3,2517801178 2517787200 2515465689,,
@@ -113,7 +112,7 @@ Myrcianthes myrsinoides,7.0,-67.167,100,1900,4500,8,2300-3600,1,1260580573,,
 Nautilocalyx pemphidius,0.82,-66.0,2300,100,500,15,130-1250,1,1321046815,,
 Navia reflexa,0.839,-65.975,1900,100,100,12,100-200,1,1261320291,,
 Nephradenia pendula,5.767,-61.811,2300,100,1100,12,50-1600,1,1929624670,,
-Niphogeton dissecta,10.491,-66.902,900,3100,3900,8,2200-4800,2,1055722043 1057349586,,
+Niphogeton dissectus,10.491,-66.902,900,3100,3900,8,2200-4800,2,1055722043 1057349586,,
 Nymphoides indica,9.306,-70.175,1900,100,100,11,50-300,1,1702828394,,
 Octomeria longifolia,3.675,-65.439,2500,100,1300,18,,1,1260189269,,
 Oryctanthus florulentus,7.517,-72.4,2700,100,500,41,0-1000,1,1260423269,,
@@ -154,7 +153,6 @@ Scleria gaertneri,8.35,-71.233,3100,100,1500,95,20-1300,1,1936319802,,
 Selaginella conduplicata,0.875,-66.083,1700,100,100,10,50-200,1,1949865718,,
 Senega gracilis,8.767,-70.8,4100,100,300,8,100-300,1,1319993752,,
 Senna bacillaris,8.75,-70.75,3700,100,1300,56,50-1800,5,2517636395 2516125073 2516117346 2517146214 2517608393,,
-Sida abutilifolia,8.42,-71.33,2300,100,900,9,0-1400,2,1321523472 1317527885,,
 Sida setosa,8.483,-71.183,2700,100,1500,14,100-1500,1,4603434164,,
 Simaba orinocensis,10.37,-67.63,1900,100,300,14,50-300,1,1930512558,,
 Sloanea rufa,9.246,-70.209,2300,100,1100,12,100-1000,1,4603434354,mantener,"Auditoría de etiquetas, 2026-12-19: la etiqueta (1950 m) coincide con el relieve y queda a 850 m del rango conocido."
