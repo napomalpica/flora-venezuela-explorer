@@ -97,9 +97,8 @@ export async function render(root, { args }) {
     ["global", "Distribución global"],
     ["conservacion", "Conservación"],
     ["ecologia", "Ecología"],
-    ["bibliografia", "Bibliografía regional"],
     ["sinonimos", `Sinónimos (${sp.synonyms.length})`],
-    ["fuentes", "Fuentes"],
+    ["bibliografia", "Bibliografía"],
     ["aviso", "Avisar de un error"],
   ];
 
@@ -218,16 +217,6 @@ export async function render(root, { args }) {
         ${ecologyBlock(sp, F, eco, obras, guayana.donde)}
       </section>
 
-      <section id="sec-bibliografia" class="t-sec">
-        <h2>Bibliografía regional</h2>
-        ${(F.regionales || []).length ? `<ol class="biblio">${F.regionales.map((r) => {
-          const o = obras.get(r.id);
-          return `<li><p>${o ? `${esc(o.cita_completa)}${safeUrl(o.url) ? ` <a href="${esc(safeUrl(o.url))}" target="_blank" rel="noopener">Enlace ↗</a>` : ""}` : esc(r.id)}</p>
-            ${pdfRefs.has(r.id) ? `<p class="small">Localizada en ${pageRefs(pdfRefs.get(r.id), pdfc)}</p>` : ""}
-            <p class="muted">Citada como ${r.nombre_obra ? r.nombre_obra.split(/;\s*/).map((n) => sciName(n)).join("; ") : "—"}${r.states?.length ? ` · ${r.states.map((s) => esc(STATES[s] || s)).join(", ")}` : ""}${r.states_cult?.length ? ` · cultivada en ${r.states_cult.map((s) => esc(STATES[s] || s)).join(", ")} (no es presencia silvestre)` : r.cultivada ? " · cultivada según la obra (no es presencia silvestre)" : ""}${r.lugares?.length && o?.lugares ? ` · ${r.lugares.map((k) => esc(o.lugares[k]?.nombre || k)).join("; ")}` : ""}${r.alt_min != null || r.alt_max != null ? ` · ${altText(r.alt_min, r.alt_max)}` : ""}${r.notas ? ` · ${esc(r.notas)}` : ""}</p></li>`;
-        }).join("")}</ol>` : `<p class="muted">La especie no aparece en las ${fmt(obras.size)} obras regionales indexadas.</p>`}
-      </section>
-
       <section id="sec-sinonimos" class="t-sec">
         <h2>Sinónimos vinculados</h2>
         ${sp.synonyms.length ? `<p class="small muted">Autor de cada nombre según la WCVP ${esc(refParen("wcvp"))}. Sin autor: el nombre de la fuente no está tal cual en la WCVP (p. ej. una variante de grafía).</p>` : ""}
@@ -236,9 +225,19 @@ export async function render(root, { args }) {
           : `<p class="muted">Sin sinónimos en las fuentes nacionales.</p>`}
       </section>
 
-      <section id="sec-fuentes" class="t-sec">
-        <h2>Fuentes</h2>
+      <section id="sec-bibliografia" class="t-sec">
+        <h2>Bibliografía</h2>
         <p>Registrada para Venezuela en: ${sp.src.map((i) => evBadge(evidenceDef(`src${i}`))).join(" ")}</p>
+        <h3>Obras regionales que citan la especie</h3>
+        ${(F.regionales || []).length ? `<ol class="biblio">${F.regionales.map((r) => {
+          const o = obras.get(r.id);
+          return `<li><p>${o ? `${esc(o.cita_completa)}${safeUrl(o.url) ? ` <a href="${esc(safeUrl(o.url))}" target="_blank" rel="noopener">Enlace ↗</a>` : ""}` : esc(r.id)}</p>
+            ${pdfRefs.has(r.id) ? `<p class="small">Localizada en ${pageRefs(pdfRefs.get(r.id), pdfc)}</p>` : ""}
+            <p class="muted">Citada como ${r.nombre_obra ? r.nombre_obra.split(/;\s*/).map((n) => sciName(n)).join("; ") : "—"}${r.states?.length ? ` · ${r.states.map((s) => esc(STATES[s] || s)).join(", ")}` : ""}${r.states_cult?.length ? ` · cultivada en ${r.states_cult.map((s) => esc(STATES[s] || s)).join(", ")} (no es presencia silvestre)` : r.cultivada ? " · cultivada según la obra (no es presencia silvestre)" : ""}${r.lugares?.length && o?.lugares ? ` · ${r.lugares.map((k) => esc(o.lugares[k]?.nombre || k)).join("; ")}` : ""}${r.alt_min != null || r.alt_max != null ? ` · ${altText(r.alt_min, r.alt_max)}` : ""}${r.notas ? ` · ${esc(r.notas)}` : ""}</p></li>`;
+        }).join("")}</ol>` : `<p class="muted">La especie no aparece en las ${fmt(obras.size)} obras regionales indexadas.</p>`}
+        <h3>Referencias citadas en esta ficha</h3>
+        <ul class="biblio refs" id="refs-ficha"></ul>
+        <h3>La especie en otras bases de datos</h3>
         <ul class="links">
           ${powoUrl ? `<li><a href="${powoUrl}" target="_blank" rel="noopener">Plants of the World Online (POWO) ↗</a> <span class="muted">ID ${esc(sp.powoId)}</span></li>` : ""}
           ${ipniUrl ? `<li><a href="${ipniUrl}" target="_blank" rel="noopener">IPNI ↗</a></li>` : ""}
@@ -246,8 +245,6 @@ export async function render(root, { args }) {
           <li><a href="${tropicosUrl}" target="_blank" rel="noopener">Tropicos ↗</a></li>
           ${iucnUrl ? `<li><a href="${iucnUrl}" target="_blank" rel="noopener">UICN ↗</a></li>` : ""}
         </ul>
-        <h3>Referencias citadas en esta ficha</h3>
-        <ul class="biblio refs" id="refs-ficha"></ul>
         <p class="cite">Cita sugerida de esta ficha: ${esc(citaFicha(`${sp.name}${sp.author ? ` ${sp.author}` : ""}`, location.href.split("#")[0] + taxonHref(sp)))} Si usas un dato concreto, cita también su fuente.</p>
       </section>
 
@@ -464,7 +461,7 @@ function textoDesc(it) {
 }
 // Resumen en lenguaje llano según la Flora of the Venezuelan Guayana: cómo es y dónde crece.
 // Rasgos: rasgos_fvg.json (scripts/rasgos_fvg.py; datos sueltos, nunca frases de la obra). Estados, altitud y
-// lista de lugares no se repiten aquí: están en «Distribución» y «Bibliografía regional». Lo que la obra no dice no se escribe.
+// lista de lugares no se repiten aquí: están en «Distribución» y «Bibliografía». Lo que la obra no dice no se escribe.
 const lista = (xs, nexo = "y") => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} ${nexo === "y" && /^h?i(?!e)/i.test(xs.at(-1)) ? "e" : nexo === "o" && /^h?o/i.test(xs.at(-1)) ? "u" : nexo} ${xs.at(-1)}`);
 const mayus = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 const MODO_LUGAR = { "epífita": "sobre otras plantas", "sobre rocas": "sobre rocas", terrestre: "en el suelo" };
