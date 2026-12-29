@@ -2,7 +2,6 @@
 # Solo coordenadas publicadas, con su página: las que imprime la propia obra o, si no las da, las de otra obra del mismo autor sobre la misma área (anotado en nota). geometria: punto | puntos | rectangulo (lat_min lat_max ; lon_min lon_max); un rectángulo se recorta a los estados de la obra.
 # coordenadas: grados decimales calculados del texto impreso (columna texto_impreso). Lo lee scripts/asignar_poligonos_regionales.py.
 id_obra,geometria,coordenadas,texto_impreso,pagina,nota
-polylepis_merida_delgado_2025,puntos,8.53333 -71.06667; 8.73333 -71.03333,"Tabla 1: bosques 1-3, 8°32' N 71°04' O; bosque 4 (Páramo El Escorial), 8°44' N 71°02' O","Tabla 1, PDF p. 4",Cuatro fragmentos; los tres de la Sierra Nevada comparten coordenada en la tabla.
 villa_universitaria_trujillo_angel_2018,punto,9.42778 -70.45694,9°25'40'' N y 70°27'25'' O,PDF p. 6,"Villa Universitaria del NURR-ULA, entre los municipios Pampanito y Pampán (Trujillo)."
 la_increible_el_callao_diaz_2017,rectangulo,7.38278 7.40722; -61.90194 -61.88556,"7º22'58""-24'26"" N y 61º53'08""-54'07"" O",PDF p. 5,"Concesión «Increíble 6», alrededores de El Callao, municipio Roscio (Bolívar)."
 turbera_sphagnum_merida_acero_2016,punto,8.57747 -71.27528,"08°34'38,9'' N, 071°16'31'' O, a 2090 m snm",PDF p. 3,Municipio Campo Elías (Mérida).
@@ -12,13 +11,10 @@ ruderales_san_antonio_tachira_nozawa_2008,punto,7.81556 -72.44056,"7°48'56"" La
 ciudad_bolivar_diaz_2007,rectangulo,7.99083 8.17111; -63.69278 -63.37944,"7°59'27""-8°10'16"" Lat. N y 63°22'46""-63°41'34"" Long. O (unas 70 000 ha)",PDF p. 3,"Ciudad Bolívar y sus adyacencias, municipio Heres (Bolívar)."
 trepadoras_cuao_sipapo_fedon_2005,rectangulo,4.9 5.05; -67.76667 -67.56667,"4°54' y 5°3' Lat. N, 67°34' y 67°46' Long. O, aprox. 100-250 m snm",PDF p. 1,"Confluencia de los ríos Cuao y Sipapo con el Orinoco, municipio Autana (Amazonas)."
 cerro_la_gruta_noguera_2004,punto,9.95889 -67.17556,"09° 57 ""32"" N and 67° 10 ""32"" W, 380-500 m asl",p. 84 (escaneo leído en la imagen),"Cerro «La Gruta», municipio San Sebastián (Aragua). La obra imprime los segundos entre comillas sin el signo de minutos: 9°57'32"" N, 67°10'32"" O."
-maigualida_zent_2004,puntos,5.46950 -65.49783; 6.32767 -65.37817; 5.35000 -65.76233; 5.69350 -65.63733,"IG 5°28.17' N, 65°29.87' W; KA 6°19.66' N, 65°22.69' W; MA 5°21.00' N, 65°45.74' W; MO 5°41.61' N, 65°38.24' W",pp. 2456-2458,"Coordenadas del asentamiento hotï junto a cada parcela (la parcela está a 250 m - 2,8 km de él, según el texto). En la capa de texto del PDF el signo de grado sale como «8» (5828.17 N = 5°28.17' N)."
 unellez_guanare_aponte_2017,punto,9.06500 -69.80639,"estación meteorológica del MPPPA, en el campus de la universidad, a 263 msnm, «N 09º 03’ 54’’ y O 69º 48’23”»",PDF p. 5 (impresa 452),Coordenada de la estación del campus; las parcelas están junto a ella (Figura 2 y coordenadas UTM sin huso de las Figuras 6-8).
 paramo_guaramacal_cuello_2010,puntos,9.23362 -70.18513; 9.21267 -70.20154,«‘Las Antenas’ area (9º14’1.02” N; 70º11’6.47” W) and Páramo El Pumar (9º12’45.6” N; 70º12’5.55” W)»,p. 179 (PDF p. 3),Los páramos de la cumbre están «in the surroundings and between» estos dos lugares (p. 179).
 tercer_puente_orinoco_diaz_2009,puntos,7.66500 -66.14583; 7.68833 -66.15472,"«Caicara, estado Bolívar (7°39′54″ Lat. N, 66°08′45″ Long. O) y Cabruta, en el estado Guárico (7°41′18″ Lat. N, 66°09′17″ Long. O)»",p. 339 (PDF p. 3),"El muestreo se hizo entre ambas poblaciones, a los dos lados del puente."
-laguna_ojo_agua_diaz_perez_2021,punto,6.57167 -64.40806,"«6º34´18” Lat. N y 64º24´29” Long. O, entre 80 y 120 msnm»",p. 189 (PDF p. 6),"Laguna Ojo de Agua, al SE de La Urbana."
 bochinche_corregente_diaz_perez_2022,rectangulo,7.70000 7.78333; -61.13333 -61.01667,"«7°42-47‟ N y 61°01‟-08‟ O, a 150-250 m snm»",p. 106 (PDF p. 7),"Comunidad minera Corregente, Bochinche."
-yudi_erebato_diaz_perez_2022,punto,6.76667 -64.73139,"«6º46’00” Lat. N y 64º43’53” Long. O, aproximadamente, a unos 60 m»",p. 228 (PDF p. 5),Comunidades Yudiña (río Yudi) y Ayawaña (río Erebato).
 supamo_parapapoy_diaz_perez_2026,punto,6.56000 -62.62861,"«coordenadas UTM Zona 20 541.057,79 E y 725.124,04 N, entre 350- 450 m snm aproximadamente»",p. 4 (PDF p. 5),"Coordenada UTM impresa (huso 20 N, WGS 84) pasada a grados con pyproj (EPSG:32620 → 4326)."
 dendrologico_cuao_sipapo_morales_2005,rectangulo,4.90000 5.05000; -67.76667 -67.61667,"«entre los 4° 54’–5° 3’ Lat. N, 67° 37’–67° 46’ Long. O»",PDF p. 3,"Confluencia de los ríos Cuao y Sipapo, municipio Autana."
 desembocadura_rio_yaracuy_2025,punto,10.58381 -68.24103,"«Boca del Río Yaracuy, municipio Juan José Mora, estado Carabobo, aproximadamente en las coordenadas 10º35'01.7"" N y 68º14'27.7“O»",PDF p. 2,"La desembocadura es el límite entre Carabobo y Falcón; la coordenada «aproximada» cae a 0,14 km del lado de Falcón en la capa de estados (tolerancia de frontera de asignar_poligonos_regionales.py). Verificado con el autor, 2026-12-06."
@@ -57,7 +53,7 @@ sabanas_parupa_ramirez_2007,punto,5.71133 -61.54233,"close to 5°42.680'N; 61°3
 karina_caris_diaz_2024,punto,8.5 -63.83333,«entre los 08°30'00'' N y 63°50'00'' O aproximadamente»,p. 240,"Pueblo Nuevo del Caris, cerca del río Caris, municipio Independencia; coordenada aproximada según la obra."
 rio_la_palma_berlingeri_2012,rectangulo,9.20833 9.38889; -70.81111 -70.55000,coordenadas límite impresas en el área de estudio,p. 220 (PDF p. 2),
 rio_moron_diaz_2006,rectangulo,10.28333 10.46667; -68.26667 -68.16667,«10°17' - 10°28' N» y «68°10' - 68°16' O»,p. 32 (PDF p. 2),
-rio_del_medio_cardozo_2007,punto,10.40118 -67.54310,"«10°24'4,25"" N 67°32'35,17"" O»",p. 90 (PDF p. 6),
+rio_del_medio_cardozo_2007,punto,10.40118 -67.54310,"«10°24'4,25"" N 67°32'35,17"" O»",p. 90 (PDF p. 6),El terreno en torno al punto está a 1.142 m o más (SRTM); la obra da 1.032 m: coordenada aproximada.
 asa_karon_diaz_perez_2022,rectangulo,6.31667 6.41667; -63.51667 -63.31667,«6°19'-25' N y 63°19'-31' O»,p. 4,
 punta_delgada_bello_2020,rectangulo,10.45417 10.47944; -64.12333 -64.09917,"«10°28'46""N, 10°27'15""N; 64°5'57""O, 64°7'24""O»",p. 43 (PDF p. 3),
 fosas_san_tome_gordon_2018,puntos,8.93444 -63.90528; 8.91861 -63.80306,"«8°56'04""N 63°54'19""O» y «8°55'07""N 63°48'11""O»",p. 8 (PDF p. 4),
@@ -67,3 +63,24 @@ pelelojo_jaramillo_2014,punto,9.78639 -66.65664,"«9°47'11"" N y 66°39'23,9"" 
 subparamo_pittier_ortiz_2017,punto,10.36128 -67.61985,UTM 1.145.685 N 651.102 E (huso 19),p. 20 (PDF p. 2),Coordenada UTM impresa pasada a grados (WGS 84).
 estacion_llanos_ramirez_2003,punto,8.93333 -67.41667,«8° 56' N; 67° 25' W»,p. 49 (PDF p. 3),
 lago_guanoco_gonzalez_2004,rectangulo,10.17778 10.21556; -62.89167 -62.85000,"«10°10'40"" - 10°12'56"" N» y «62°51'00"" - 62°53'30"" O»",p. 13 (PDF p. 3),
+rio_kakada_caura_diaz_2012,punto,5.52417 -64.60583,"«5º31’27” N y 64º36’21” O, aproximadamente, a unos 280 m.snm»",PDF p. 2,
+cano_kani_caura_diaz_2012,punto,6.76667 -64.73139,«6º46’00” Lat. N y 64º43’53” Long. O»,PDF p. 4,"Caño Kani, bajo Caura; las etiquetas de GBIF dan la misma coordenada."
+las_delicias_bolivar_diaz_2007,puntos,8.34000 -62.43556; 8.11667 -62.71667,«8°20’24” N y 62°26’08” O» (Las Delicias y El Guamo); «8°07’ N y 62°43’ O» (Lechozal),PDF p. 4,
+planicie_deltaica_gonzalez_2023,rectangulo,8.25000 8.58333; -61.25000 -60.33333,"8°15’-8°35’ N, 60°20’-61°15’ O",PDF p. 4,
+rio_el_tacal_sucre_bello_2021,puntos,10.33194 -64.31472; 10.33667 -64.29000,"El Merey, 10°19’55” N 64°18’53” O; Barbacoas, 10°20’12” N 64°17’24” O",PDF p. 4,Las demás coordenadas de la lista están repetidas o mal impresas y no se usan.
+cerro_quemado_puerto_ordaz_2023,punto,8.24889 -62.79528,"«8°14’56” Lat. N y 62°47’43” Long. O, entre los 170-180 msnm»",PDF p. 6,
+cienaga_la_palmita_vera_2010,rectangulo,10.58667 10.63972; -71.52083 -71.44472,"10°35’12”-10°38’23” N, 71°26’41”-71°31’15” O",PDF p. 4,
+las_claritas_sifontes_diaz_2014,rectangulo,6.17417 6.24361; -61.45194 -61.37472,«6°10’27”-14´37” N y 61°22´29”-27´07” O»,PDF p. 3,
+puya_guaramacalana_stergios_2015,punto,9.24028 -70.23248,"UTM 19, 364614 E, 1021651 N, 2600 m",p. 161,"Páramo El Pumar. El terreno en torno a esa coordenada no pasa de 2.250 m (SRTM), por debajo de los 2.600 m de la obra: el páramo queda algo más arriba, a pocos kilómetros."
+delta_monagas_larez_2011,rectangulo,9.15000 9.58333; -62.78333 -62.45000,"«09°09’-09°35’ N, 62°27’-62°47’ O»",PDF p. 4,
+sipapo_camaripano_2003,rectangulo,4.75000 5.03333; -67.80000 -67.71667,«04º 45' - 05º 02' Lat. N y 67º 43' - 67º 48' Long. O»,PDF p. 4,
+arbustivas_cuao_sipapo_avendano_2006,rectangulo,4.90000 5.05000; -67.76667 -67.56667,«04°54’-05°03’ Lat. N y 67°34’-67°46’ Long. O»,PDF p. 4,
+coromoto_cuao_guevara_2009,rectangulo,5.00000 5.08333; -67.58333 -67.50000,«05º 00' – 05º 05' N; 67º 30' – 67º 35' O»,PDF p. 4,
+araya_suroccidental_jimenez_2017,rectangulo,10.54262 10.55495; -64.23899 -64.22696,"«10°32’33,44” y 10°33’17,83” N, 64°14’20,36” y 64°13’37,05” O»",PDF p. 5,Tras La Vela.
+laguna_el_morro_valerio_2013,punto,10.95709 -63.82384,"«10º57’25,52’’ N y 63º49’’25,82”O»",PDF p. 2,
+cerro_el_cafe_hernandez_2017,punto,10.26944 -68.07389,«10°16´10´´ Lat. N; 68°4´26´´ Long. O»,PDF p. 4,
+arboreas_maracaibo_soto_2014,punto,10.63222 -71.69556,"«10°37’56"" N y 71°41’44"" O»",PDF p. 5,"Parroquia Francisco Eugenio Bustamante, 27 km²."
+caparo_lenosas_leon_2014,rectangulo,7.41194 7.45389; -70.95028 -70.94444,"«7°24’43” y 7°27’14” N, 70°56’40” y 70°57’01” O»",PDF p. 4,
+chaguaramal_paria_colonnello_2012,punto,10.57056 -63.05306,"10°34’14” N, 63°03’11” O",PDF p. 4,
+rio_san_jose_imataca_diaz_2010,puntos,8.23200 -62.16725; 8.26336 -62.18089; 8.23833 -62.17917,"8°13’55,2” N 62°10’02,1” O; 8°15’48,1” N 62°10’51,2” O; «8°14’18” N, 62°10’45” O, 369 m snm»",PDF p. 4,Tres transectos.
+chama_seco_aranguren_2015,puntos,8.46965 -71.55545; 8.45078 -71.54089,"«El Verdal (08°28’10.74” N, 71°33’19.62” W at 645 m asl) and El Corozo (08°27’2.8” N, 71°32’27.2” W at 600 m asl)»",PDF p. 7,"Las dos parcelas. El inventario se completó en el resto del bolsón seco del Chama medio (440-1.200 m), que la obra no delimita con coordenadas."

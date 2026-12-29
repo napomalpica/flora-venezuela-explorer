@@ -253,6 +253,8 @@ const OBRAS_CON_LUGARES = [
   ["vegetacion_herbacea_guayana_huber_2006", "Huber (2006)", ["chimanta", "duida", "yavi", "guaiquinima", "autana"]],
   ["flora_llanos_duno_2007", "Duno de Stefano et al. (2007)", ["caparo", "ticoporo", "cinaruco_capanaparo", "aguaro_guariquito", "guarapiche"]],
   ["adiciones_llanos_aymard_2017", "Aymard (2017)", ["caparo", "ticoporo", "cinaruco_capanaparo", "aguaro_guariquito", "guarapiche"]],
+  ["caura_ven_rodriguez_2008", "Rodríguez et al. (2008)", ["cerro_jaua", "cerro_sarisarinama", "sierra_maigualida", "rio_cusimi"]],
+  ["manglares_sucre_cumana_2010", "Cumana et al. (2010)", ["pn_mochima"]],
 ];
 const especiesDeLugar = (OID, ks) => new Set(Object.entries(RAW).filter(([, e]) => ((e.reg || []).find((r) => r[0] === OID)?.[2] || []).some((k) => ks.includes(k))).map(([s]) => Number(s)));
 
@@ -470,7 +472,7 @@ await runCase("Polígono parcial en Mérida", [box(-71.3, 8.5, -71.0, 8.7)]);
   check(r.rep.states.every((s) => proj.has(s.s)), "el «Potencial» se proyecta desde TODOS los estados que cruza el polígono, no desde uno"); }
 await runCase("Polígono parcial en Mérida con revisiones taxonómicas activadas", [box(-71.3, 8.5, -71.0, 8.7)], {}, { enableRev: true });
 await runCase("Polígono parcial en Mérida con recorte 2.400–3.400 m", [box(-71.3, 8.5, -71.0, 8.7)], { alt: [2400, 3400] });
-await runCase("Zona de estudio de Aranguren (2015), chama_seco_aranguren_2015", [zona("chama_seco_aranguren_2015")]);
+await runCase("Zona de estudio de Vera (2010), cienaga_la_palmita_vera_2010", [zona("cienaga_la_palmita_vera_2010")]);
 { const r = await runCase("Parque Nacional Guaramacal (área protegida)", [{ tipo: "anp", id: "62" }]);
   const w = r.rep.works.find((x) => x.id === "guaramacal_monocot_dorr_2014");
   check(w?.type === "rega", `Dorr (2014) se aplica como bibliografía local (rega) en su parque: ${w?.type || "no aplicada"}, ${w?.ids.length ?? 0} especies`); }
@@ -693,7 +695,8 @@ for (const [OID, CORTA] of [["flora_llanos_duno_2007", "Flora de los Llanos"], [
   const v2 = r.rep.works.find((w) => w.id === "flora_guayana_vol2_1995");
   const soloCaura = [...especiesDeLugar(v2.id, ["rio_caura"])].filter((id) => { const x = RAW[String(id)].reg.find((y) => y[0] === v2.id); return x[2].length === 1; });
   check(soloCaura.length > 0 && soloCaura.every((id) => !v2.ids.includes(id) && !v2.potIds.includes(id)), `R22 las ${soloCaura.length} especies que el vol. 2 solo cita en el río Caura no cuentan en el Caroní`);
-  check(r.rep.works.find((w) => w.id === "varzeas_bajo_orinoco_diaz_2006")?.parcial, "R22 un estudio que entra en parte (várzeas, 16 %) sigue como potencial");
+  const varz = r.rep.works.find((w) => w.id === "varzeas_bajo_orinoco_diaz_2006");
+  check(varz?.vinculo === "parte" && !varz.ids.length && varz.potIds.length > 0, `R22 un estudio que entra en parte (várzeas del bajo Orinoco, 11 %) sigue como potencial (${varz?.potIds.length})`);
   // Una zona pequeña dentro de un estudio mucho mayor no es un roce
   const peq = await ana.analyzeSelection({ items: [box(-64.9, 6.9, -64.6, 7.2)], recorte: {} });
   check(peq.works.find((w) => w.id === "caura_ven_rodriguez_2008")?.potIds.length > 0, "R22 en un recuadro dentro de la cuenca del Caura, su estudio da potenciales");

@@ -1,5 +1,4 @@
 id_obra,alt_min,alt_max,fuente,cita,pagina,filas_con_rango,nota
-gran_sabana_ramirez_2012,800,1600,dem_poligono,,,,"El artículo (Ramírez et al. 2012, Área de estudio, pp. 250-253) no da altitud; el valor anterior de catalogo_obras.csv (800-1450) lo escribió scripts/_archivo/ampliar_regionales.py sin fuente. Calculado con scripts/altitud_obras.py --calcular: polígono de 14.958 km², sin bordes < 2 % (241 km², 1,6 %, incluidas cumbres de tepuy de 2.200-2.600 m). Decisión del autor, 2026-12-02."
 guiana_shield_venezuela_funk_2007,,,sin_altitud,,,,"Funk et al. (2007) es un checklist sin altitudes (ni por especie ni para la obra); el 0-2994 de catalogo_obras.csv no tiene fuente (primer commit, b2dfc63). Decisión del autor, 2026-12-03."
 flora_llanos_duno_2007,5,300,articulo,"Schargel, en Duno de Stefano et al. (2007)",21,,"Schargel, «Geomorfología y suelos», en Duno de Stefano et al. (2007), p. 21: la planicie de los Llanos tiene elevaciones que «oscilan entre apenas 5 msnm, en Barrancas del Orinoco hasta unos 300 msnm en el piedemonte andino» (cita a Pdvsa 1992); misma página: «pocas elevaciones que superan los 300 m snm». Riina et al. (p. 109): intervalo altitudinal que «apenas supera los 250 m». Rango del área de estudio, no de cada especie (el libro no da altitud por especie). El 0-500 de catalogo_obras.csv no tenía fuente. Decisión del autor, 2026-12-03."
 cuenca_alta_rio_aragua_calzadilla_2008,320,580,articulo,Calzadilla & Lárez (2008),252,,"Materiales y métodos, p. 252: «El relieve varía desde plano hasta escarpado, con altitudes de 320 a 580 m snm»; el resumen (p. 251) da el mismo intervalo (piedemonte de la cordillera de la Costa Oriental). El artículo no da altitud por especie. El 400-1400 de catalogo_obras.csv no tenía fuente. Decisión del autor, 2026-12-03."
@@ -27,7 +26,6 @@ paramo_guaramacal_cuello_2010,2800,3130,articulo,Cuello et al. (2010),179,,Study
 tercer_puente_orinoco_diaz_2009,40,60,articulo,Díaz-Pérez (2009),339,,"Área de estudio (p. 339): entre Caicara del Orinoco y Cabruta, «entre los 40–60 msnm». El Anexo 1 no da altitud por especie."
 laguna_ojo_agua_diaz_perez_2021,80,120,articulo,Díaz-Pérez et al. (2021),189,,Área de estudio (p. 189): «entre 80 y 120 msnm». La Tabla 2 no da altitud por especie.
 bochinche_corregente_diaz_perez_2022,150,250,articulo,Díaz-Pérez & Rivero (2022),106,,Área de estudio (p. 106): «a 150-250 m snm aproximadamente». Las Tablas 1 y 2 no dan altitud por especie.
-yudi_erebato_diaz_perez_2022,60,60,articulo,Díaz-Pérez et al. (2022),228,,"Materiales y métodos (p. 228): «aproximadamente, a unos 60 m de altura sobre el nivel del mar». El modelo de elevación da 55 m en la coordenada impresa. La Tabla 2 no da altitud por especie."
 supamo_parapapoy_diaz_perez_2026,350,450,articulo,Díaz-Pérez et al. (2026),4,,Área de estudio (p. 4): «entre 350- 450 m snm aproximadamente». Las Tablas 1-5 no dan altitud por especie.
 dendrologico_cuao_sipapo_morales_2005,225,225,articulo,Morales Rojas & Castillo Suárez (2005),del PDF p. 3,,"Área de estudio (PDF p. 3, versión HTML sin paginación): «12 km de longitud del cauce principal de los ríos a 225 m snm». El rango de altitud de cada entrada es el de la especie en general (como en las obras hermanas de Cuao-Sipapo), no el del área: no se usa."
 isla_zapara_villarreal_2014,,,sin_altitud,,,,La obra no da altitud (isla costera de la boca del lago de Maracaibo).
@@ -133,3 +131,17 @@ lago_guanoco_gonzalez_2004,,,sin_altitud,,,,La obra no da la altitud de su área
 palmas_surumoni_stauffer_2000,,,sin_altitud,,,,La obra no da la altitud de su área de estudio (2026-12-29).
 epifitas_surumoni_hernandez_2000,,,sin_altitud,,,,La obra no da la altitud de su área de estudio (2026-12-29).
 sabanas_venturini_gordon_2001,,,sin_altitud,,,,La obra no da la altitud de su área de estudio (2026-12-29).
+rio_kakada_caura_diaz_2012,280,280,articulo,Díaz Pérez et al. (2012),PDF p. 2,,Área de estudio: unos 280 m. El 100-300 del catálogo no tenía fuente.
+cano_kani_caura_diaz_2012,60,60,articulo,Díaz & Daza (2011),PDF p. 4,,Área de estudio: unos 60 m (55 m en el SRTM). El 100-300 del catálogo no tenía fuente.
+cerro_quemado_puerto_ordaz_2023,170,180,articulo,Díaz-Pérez & Febres (2023),PDF p. 6,,«entre los 170-180 msnm». El 40-200 del catálogo no tenía fuente.
+las_claritas_sifontes_diaz_2014,150,200,articulo,Díaz (2014),PDF p. 3,,«entre 150-200 msnm». El 150-350 del catálogo no tenía fuente.
+la_trilla_pittier_leython_2006,200,400,articulo,Leython & Ruiz Zapata (2006),PDF p. 2,,"«tres parcelas de 0,1 ha cada una, entre 200 y 400 m snm»."
+sipapo_camaripano_2003,80,250,articulo,Camaripano-Venero & Castillo (2003),PDF p. 4,,«la altitud entre 80 y 250 m snm».
+arbustivas_cuao_sipapo_avendano_2006,80,250,articulo,Avendaño & Castillo (2006),PDF p. 4,,«entre 80-250 m snm».
+paraguana_costera_varela_2015,0,10,articulo,Varela (2015),PDF p. 3,,«entre los 0-10 msnm».
+arboreas_maracaibo_soto_2014,20,20,articulo,Soto et al. (2014),PDF p. 5,,«en un rango altitudinal de 20 msnm».
+araya_suroccidental_jimenez_2017,20,60,articulo,Jiménez et al. (2017),PDF p. 5,,Transecto de 2 km «cuya elevación topográfica varió entre 20 y 60 m snm».
+sierra_baragua_mondragon_2015,450,1400,articulo,Mondragón & Alvarado (2015),PDF p. 4,,«con alturas entre 450-1.400 msnm».
+rio_san_jose_imataca_diaz_2010,369,369,articulo,Díaz et al. (2010),PDF p. 4,,«369 m snm».
+gran_sabana_ramirez_2012,,,sin_altitud,,,,"El artículo no da altitud (Área de estudio, pp. 250-253). El 800-1.600 anterior se calculó sobre un rectángulo de 17.475 km² dibujado a mano, que se retiró el 2026-12-29: la obra estudia siete sitios concretos, situados en lugares_obras.csv."
+yudi_erebato_diaz_perez_2022,,,sin_altitud,,,,"La obra imprime «a unos 60 m», pero es la altitud del caño Kani, repetida por errata con su coordenada: el río Yudi, en el alto Caura, está a más de 250 m (SRTM). Sin altitud propia fiable."

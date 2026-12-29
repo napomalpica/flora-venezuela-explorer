@@ -56,11 +56,10 @@ MAPEO_MANUAL = {
     # Dorr (2014) estudia el PN «General Cruz Carrillo en Guaramacal» (215 km², pág. iii del
     # libro); el título de la obra no repite el nombre oficial de la capa ANP.
     "guaramacal_monocot_dorr_2014": ("anp", "General Cruz Carrillo en Guaramacal"),
-    # Rodríguez et al. (2008) reúnen los ejemplares de VEN de «la cuenca del río Caura»
-    # (3°37'-7°47' N, 63°23'-65°35' O, unas 4.533.600 ha; Materiales y métodos, PDF p. 4,
-    # impresa 110). La cuenca «Caura» de la capa oficial mide 52.807 km² y llega a 65°54' O:
-    # misma cuenca con otra delimitación. No el PN Caura (2017), que no es el área de la obra.
-    "caura_ven_rodriguez_2008": ("cuenca", "Caura"),
+    # Meier (2005): el área de estudio es el Monumento Natural Cerro Platillón (9°50'-9°56' N, 67°27'-67°36' O; PDF p. 4)
+    "cerro_platillon_meier_2005": ("anp", "Juan Germán Roscio"),
+    # Varela et al. (2015): «toda la franja marino-costera de la Península de Paraguaná», 0-10 m (PDF p. 3)
+    "paraguana_costera_varela_2015": ("cuenca", "Península de Paraguaná"),
     # Delascio-Chitty & Rivas (2020) estudian «la cuenca del río Aro» (p. 39: 14.574 km², 30-500 m; municipios
     # Angostura, Heres y Sucre). La cuenca «Aro» de la capa oficial mide 16.953 km²: misma cuenca, otro trazado.
     "rio_aro_pemon_delascio_2020": ("cuenca", "Aro"),
@@ -69,9 +68,6 @@ MAPEO_MANUAL = {
     # Meier (2004) estudia el «Parque Nacional El Ávila» (pp. 5 y 27), hoy PN Waraira Repano
     # en la capa oficial (mismo parque, nombre oficial desde 2011).
     "avila_meier_2004": ("anp", "Waraira Repano"),
-    # Montes et al. 2013: dos toposecuencias dentro del PN Aguaro-Guariquito; la obra no imprime coordenadas
-    # y su título es el parque: área = parque dentro del rango de altitud de la obra (50-300 m, p. 221)
-    "aguaro_guariquito_montes_2013": ("anp", "Aguaro-Guariquito"),
     # Cumana Campos 2008: colecciones de «diferentes áreas que actualmente forman parte del Parque Nacional Mochima»
     "pn_mochima_cumana_2008": ("anp", "Mochima"),
     # Lote 27 (2026-12-17): inventarios completos de parques nacionales con polígono oficial en ANP_GJ
@@ -199,13 +195,19 @@ def main():
 
     refs = build_reference_index()
     zonas = load_geojson(ZONAS_GJ)
-    # Las ubicaciones impresas (ubicacion_obras.csv) se rehacen en cada ejecución: así un cambio en el CSV
-    # se aplica y una ejecución repetida no las duplica
-    features = [ft for ft in zonas.get("features", [])
-                if not str((ft.get("properties") or {}).get("precision", "")).startswith(("coordenadas_impresas_", lugares_obras.PRECISION))]
-    # Una obra con lugares no conserva un polígono general anterior: el suyo, si lo tiene, es un lugar más
+    # Toda área se rehace en cada ejecución desde su registro (ubicacion_obras.csv, lugares_obras.csv o MAPEO_MANUAL).
+    # No se conserva ningún polígono anterior sin registro: los dibujados a mano, sin prueba, se retiraron el 2026-12-29
+    # (algunos estaban a más de 100 km del sitio que imprime la obra).
     con_lugares = set(lugares_obras.cargar())
-    features = [ft for ft in features if (ft.get("properties") or {}).get("id_obra") not in con_lugares]
+    ubicadas = ubicaciones_impresas()
+    dobles = (con_lugares & set(ubicadas)) | (con_lugares & set(MAPEO_MANUAL)) | (set(ubicadas) & set(MAPEO_MANUAL))
+    if dobles:
+        raise SystemExit(f"Obras con el área registrada en dos sitios: {sorted(dobles)}")
+    registradas = con_lugares | set(ubicadas) | set(MAPEO_MANUAL)
+    huerfanas = sorted({ft["properties"].get("id_obra") for ft in zonas.get("features", [])} - registradas)
+    if huerfanas:
+        print(f"  [RETIRADAS] áreas sin registro: {huerfanas}")
+    features = []
 
     # Detectar qué obras ya tienen polígono real (no solo Point)
     has_polygon = set()
@@ -298,7 +300,7 @@ def main():
     from shapely.ops import unary_union
     estados_geo = {f["properties"]["id"]: shape(f["geometry"]).buffer(0) for f in load_geojson(ESTADOS_GJ)["features"]}
     por_id = {(o.get("id_obra") or "").strip(): o for o in obras}
-    for oid, u in ubicaciones_impresas().items():
+    for oid, u in ubicadas.items():
         o = por_id.get(oid)
         if not o:
             raise SystemExit(f"ubicacion_obras.csv: «{oid}» no está en catalogo_obras.csv")

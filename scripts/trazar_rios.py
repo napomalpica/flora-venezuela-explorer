@@ -28,7 +28,7 @@ import numpy as np
 import rasterio
 from rasterio.features import shapes
 from rasterio.windows import from_bounds
-from shapely.geometry import LineString, Point, mapping, shape
+from shapely.geometry import LineString, Point, box, mapping, shape
 from shapely.ops import substring, unary_union
 
 from asignar_poligonos_regionales import ESTADOS_GJ
@@ -197,6 +197,11 @@ def main():
     for s in ("AM", "BO", "DA"):
         add(f"Río Orinoco ({s})", rio.buffer(ANCHO_KM * KM).intersection(est[s]).simplify(0.003).buffer(0),
             f"cauce sobre SRTM, franja de {ANCHO_KM} km", "Río Orinoco")
+    # Corredor ribereño del bajo Orinoco, con sus dos orillas: recuadro que imprimen Díaz & Rosales (2006, PDF p. 3)
+    add("Bajo Orinoco (El Almacén - Punta Cabriales)",
+        rio.buffer(ANCHO_KM * KM).intersection(unary_union([est[s] for s in ("AN", "BO", "DA", "MO")]))
+        .intersection(box(-64.0, 7.83333, -62.33333, 8.6)).simplify(0.003).buffer(0),
+        f"cauce sobre SRTM, franja de {ANCHO_KM} km, entre 7°50'-8°36' N y 62°20'-64°00' O", "Río Orinoco")
     am = max(getattr(est["AM"], "geoms", [est["AM"]]), key=lambda x: x.area)
     borde = LineString(am.exterior.coords)
     d0, d1 = sorted(borde.project(Point(lo, la)) for la, lo in GUAINIA)

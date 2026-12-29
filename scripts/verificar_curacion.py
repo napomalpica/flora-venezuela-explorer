@@ -57,6 +57,9 @@ definición de cada regla (altitud_obras.cargar, build_explorador_data.load_prot
       ejemplar de su etiqueta, y sale de su CSV; el índice del buscador los contiene todos.
   C20 endemicas_en_duda.csv (scripts/endemismo_en_duda.py): filas válidas y publicadas, solo en especies que
       siguen siendo endémicas en flora.json (la nota no cambia el estatus).
+  C24 Áreas de estudio (scripts/asignar_poligonos_regionales.py): toda área publicada tiene su registro con
+      prueba (ubicacion_obras.csv, lugares_obras.csv o MAPEO_MANUAL), uno solo, y lugares_por_especie.csv solo
+      usa lugares y nombres que existen en la obra.
   C16 Bloques de las fichas (scripts/fichas_bloques.py): copia exacta de sus archivos de origen.
 
 Uso: python scripts/verificar_curacion.py      (sale con código 1 si alguna comprobación falla)
@@ -736,6 +739,29 @@ def c23_nombres_comunes() -> None:
     check(not faltan, f"{len(idx)} nombres distintos en el índice del buscador" + (f"; faltan: {faltan[:5]}" if faltan else ""))
 
 
+def c24_areas_estudio() -> None:
+    print("\n== C24 áreas de estudio (scripts/asignar_poligonos_regionales.py, scripts/lugares_obras.py)")
+    import lugares_obras
+    from asignar_poligonos_regionales import MAPEO_MANUAL
+    with (CUR / "ubicacion_obras.csv").open(encoding="utf-8-sig", newline="") as f:
+        ubic = [r for r in csv.DictReader(x for x in f if not x.startswith("#"))]
+    sin_prueba = [r["id_obra"] for r in ubic if not (r["texto_impreso"].strip() and r["pagina"].strip())]
+    check(bool(ubic) and not sin_prueba, f"ubicacion_obras.csv: {len(ubic)} obras con el texto impreso y su página" + (f"; sin prueba: {sin_prueba}" if sin_prueba else ""))
+    grupos = [{r["id_obra"] for r in ubic}, set(lugares_obras.cargar()), set(MAPEO_MANUAL)]
+    dobles = (grupos[0] & grupos[1]) | (grupos[0] & grupos[2]) | (grupos[1] & grupos[2])
+    zonas = json.loads((ROOT / "docs" / "data" / "zonas_regionales.geojson").read_text(encoding="utf-8"))["features"]
+    en_mapa = {f["properties"]["id_obra"] for f in zonas}
+    huerfanas = en_mapa - set.union(*grupos)
+    check(bool(zonas) and not huerfanas and not dobles,
+          f"zonas_regionales.geojson: {len(zonas)} áreas de {len(en_mapa)} obras, cada obra con un único registro"
+          + (f"; sin registro: {sorted(huerfanas)}; en dos sitios: {sorted(dobles)}" if huerfanas or dobles else ""))
+    pares = lugares_obras.por_especie()   # se detiene si un lugar no existe o una fila se repite
+    comp = {o: json.loads((ROOT / "data-fuentes" / "regionales" / "compilado" / f"{o}.json").read_text(encoding="utf-8")) for o in {k[0] for k in pares}}
+    texto = {o: json.dumps(d, ensure_ascii=False) for o, d in comp.items()}
+    faltan = [k for k in pares if json.dumps(k[1], ensure_ascii=False)[1:-1] not in texto[k[0]]]
+    check(bool(pares) and not faltan, f"lugares_por_especie.csv: {len(pares)} especies de {len(comp)} obras con su lugar" + (f"; nombres que la obra no tiene: {faltan[:5]}" if faltan else ""))
+
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")   # la consola de Windows (cp1252) no tiene «−»
     c1_estructura()
@@ -761,6 +787,7 @@ def main() -> int:
     c21_descripciones()
     c22_rasgos_fvg()
     c23_nombres_comunes()
+    c24_areas_estudio()
     print()
     if fallos:
         print(f"{len(fallos)} comprobaciones fallidas.")

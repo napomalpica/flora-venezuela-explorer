@@ -191,9 +191,11 @@ def main():
 
     GRAFIAS = grafias_obras_regionales.cargar_usables()
     ERRATAS_AUTOR = cargar_erratas_autor()
+    LUGARES_ESPECIE = lugares_obras.por_especie()   # data-curacion/lugares_por_especie.csv
     LUGARES = lugares_obras.cargar()   # obras que nombran las especies de varios lugares
     AUTORES_CATALOGO = cargar_autores_catalogo()
     erratas_usadas = set()
+    lugares_usados = set()
     nombres_obj.update(g["nombre_powo"].lower() for g in GRAFIAS.values())
     generos_obj.update(g["nombre_powo"].split()[0].lower() for g in GRAFIAS.values())
     backbone = bwd.WCVPBackbone(ruta_wcvp)
@@ -241,6 +243,12 @@ def main():
                 ests = []
             else:
                 ests = norm_states(r.get("estados", "")) or default_states
+            # Lugares de la especie leídos aparte (data-curacion/lugares_por_especie.csv): el estado es el de esos
+            # lugares, no todos los de la obra
+            de_especie = LUGARES_ESPECIE.get((id_obra, raw_name), [])
+            if de_especie and ests:
+                lugares_usados.add((id_obra, raw_name))
+                ests = sorted({x for lu in de_especie for x in LUGARES[id_obra][lu]["estados"]})
             # Altitud por especie: solo la que trae la fila de la obra. El rango de la obra
             # (área de estudio) NO se copia a sus especies (decisión del autor, 2026-12-03):
             # un checklist sin altitudes (p. ej. Funk et al. 2007) no da altitud a ninguna especie.
@@ -356,12 +364,12 @@ def main():
                 e["states"].update(ests)
                 if amin is not None or amax is not None:
                     e["alts"].append((amin, amax))
-            lugar = (r.get("lugares") or "").strip()   # obra con lugares (scripts/lugares_obras.py)
+            lugares_fila = [x for x in [(r.get("lugares") or "").strip()] if x] or de_especie
             # Una obra con un único lugar en lugares_obras.csv: ese lugar es toda su área y vale para cada fila
             # (p. ej. el municipio de un estudio que no imprime coordenadas; decisión del autor, 2026-12-20)
-            if not lugar and len(LUGARES.get(id_obra, {})) == 1:
-                lugar = next(iter(LUGARES[id_obra]))
-            if lugar:
+            if not lugares_fila and len(LUGARES.get(id_obra, {})) == 1:
+                lugares_fila = [next(iter(LUGARES[id_obra]))]
+            for lugar in lugares_fila:   # obra con lugares (scripts/lugares_obras.py)
                 if lugar not in LUGARES.get(id_obra, {}):
                     raise SystemExit(f"{id_obra}: el lugar «{lugar}» no está en lugares_obras.csv")
                 if lugar not in e["lugares"]:
@@ -473,6 +481,9 @@ def main():
             ensure_ascii=False,
             indent=2,
         )
+    sin_lugar = {k for k in LUGARES_ESPECIE if k[0] in {o["id_obra"] for o, _ in activas}} - lugares_usados
+    if sin_lugar:
+        raise SystemExit(f"lugares_por_especie.csv: filas que no corresponden a ningún nombre de la obra: {sorted(sin_lugar)[:10]}")
     sin_usar = set(ERRATAS_AUTOR) - erratas_usadas
     if sin_usar:
         raise SystemExit(f"autores_impresos_erratas.csv: filas que no corresponden a ningún nombre de las obras: {sorted(sin_usar)}")

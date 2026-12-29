@@ -21,6 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RUTA = ROOT / "data-curacion" / "lugares_obras.csv"
+RUTA_ESPECIES = ROOT / "data-curacion" / "lugares_por_especie.csv"   # extraer_lugares_por_especie.py
 CAPAS = {"anp": ("parques_nacionales.geojson", "nombre"), "cuenca": ("cuencas_hidrograficas.geojson", "Nombre"),
          "municipio": ("../explorador/data/municipios.geojson", "id"),         # por código: hay nombres repetidos
          "trazado": ("../../data-curacion/lugares_trazados.geojson", "nombre")}   # ríos y cuencas: trazar_rios.py
@@ -47,6 +48,19 @@ def cargar() -> dict[str, dict[str, dict]]:
             if r.get("extenso") not in (None, "", "si"):
                 raise SystemExit(f"lugares_obras.csv: {r['lugar']}: extenso debe ser «si» o vacío")
             obra[r["lugar"]] = r
+    return out
+
+
+def por_especie() -> dict[tuple[str, str], list[str]]:
+    """{(id_obra, nombre_original): [lugares]} de las obras cuya lista no trae la columna `lugares`."""
+    out, obras = {}, cargar()
+    with RUTA_ESPECIES.open(encoding="utf-8-sig", newline="") as fh:
+        for r in csv.DictReader(fh):
+            ls = [x for x in r["lugares"].split(";") if x]
+            malos = [x for x in ls if x not in obras.get(r["id_obra"], {})]
+            if malos or not ls or (r["id_obra"], r["nombre_original"]) in out:
+                raise SystemExit(f"lugares_por_especie.csv: {r['id_obra']} / {r['nombre_original']}: lugar desconocido o fila repetida {malos}")
+            out[(r["id_obra"], r["nombre_original"])] = ls
     return out
 
 
