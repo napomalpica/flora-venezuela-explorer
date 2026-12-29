@@ -64,12 +64,21 @@ ESTADOS = {
     "Portuguesa": "PO", "Sucre": "SU", "Táchira": "TA", "Trujillo": "TR", "Yaracuy": "YA",
     "Zulia": "ZU",
     # grafías sin tilde que imprime la obra
+    "Cojdes": "CO",   # errata de la obra (p. 176)
     "Anzoategui": "AN", "Bolivar": "BO", "Guarico": "GU", "Merida": "ME", "Tachira": "TA", "Falcon": "FA",
 }
 _EST = "|".join(sorted(map(re.escape, ESTADOS), key=len, reverse=True))
 TRAMO = re.compile(r"(?:" + _EST + r")(?:\s*-\s*(?:" + _EST + r"))?")
 INICIO = re.compile(r"(?<![\w-])" + TRAMO.pattern + r"(?![\w-])")
-SEP = re.compile(r"\s*(?:,|;|\by\b|\be\b)\s*")
+# Separador entre dos estados. «, VEN y»: errata por «, VEN) y» (p. 174). Tras él, la obra puede escribir
+# «límites de Barinas-Táchira» (tramo) o «noroeste de Amazonas» (porción llanera, p. 6).
+SEP = re.compile(r"\s*(?:,\s*VEN\s+y\b|[,;]\s*y\b|,|;|\by\b|\be\b)\s*"
+                 r"(?:(?:los\s+)?l[íi]mites\s+de\s+(?=(?:" + _EST + r")\s*-)|noroeste\s+de\s+(?=Amazonas))?")
+# El libro omite a veces la coma («…, VEN) Barinas, Cojedes y…»): sin ella solo sigue un estado de la
+# lista llanera; otro (Aragua, Sucre, Distrito Capital…) puede ser ya el párrafo del resto del país.
+SIN_COMA = re.compile(r"\s+(?=(?:Anzo[áa]tegui|Apure|Barinas|Cojedes|Gu[áa]rico|Monagas|Portuguesa|T[áa]chira)(?![\w-]))")
+LIMITES = re.compile(r"[Ll][íi]mites\s+(?:de|entre)\s+$")
+PAREJA = re.compile(r"\s+y\s+(" + _EST + r")(?=\s*\()")
 EJEMPLAR = re.compile(r"\d|s\.?\s?n\b|s/\s?n")
 CABECERA = re.compile(r"^([A-Z][a-z]+)\s+(×\s?)?([a-z][a-z\-]+)((?:\s+(?:var|subsp|f)\.\s+[a-z\-]+)?)")
 NUEVO_VE = re.compile(r"N[uv]e[vu]o registro para la flora de Venezuela", re.I)
@@ -124,7 +133,10 @@ def entradas(pdf: Path):
 def unir(lin):
     t = ""
     for _, s in lin:
-        t = (t[:-1] if t.endswith("-") and not t.endswith(" -") else t + " ") + s
+        if t.endswith("-") and s[:1].isupper():        # «Apure-» / «Táchira»: tramo entre dos estados, no palabra cortada
+            t += s
+        else:
+            t = (t[:-1] if t.endswith("-") and not t.endswith(" -") else t + " ") + s
     return t.strip()
 
 
@@ -136,11 +148,17 @@ def secuencia_llanera(texto: str):
             mm = TRAMO.match(texto, j)
             if not mm:
                 break
-            tramos.append(mm.group(0))
-            j = mm.end()
+            tramo, j = mm.group(0), mm.end()
+            par = LIMITES.search(texto[:m.start()]) and PAREJA.match(texto, j) if not tramos else None
+            if par:                                    # «Límites de Barinas y Mérida (…)»: un tramo, no dos estados
+                tramo, j = f"{tramo}-{par.group(1)}", par.end()
+            tramos.append(tramo)
             k = j
             while k < len(texto) and texto[k] in " :":
                 k += 1
+            errata = re.compile(r"\s*(?:,|y)\s*(?=\()").match(texto, j)   # «Anzoátegui, (A. Fernández…)», «Barinas y (L. Ruiz-Terán…)»
+            if errata:
+                k = errata.end()
             if k < len(texto) and texto[k] == "(":
                 prof, q = 0, k
                 while q < len(texto):
@@ -150,7 +168,7 @@ def secuencia_llanera(texto: str):
                         break
                 con_ejemplar |= bool(EJEMPLAR.search(texto[k:q]))
                 j = q
-            ms = SEP.match(texto, j)
+            ms = SEP.match(texto, j) or SIN_COMA.match(texto, j)
             if not ms or not TRAMO.match(texto, ms.end()):
                 break
             j = ms.end()

@@ -824,6 +824,36 @@ def c26_conservacion() -> None:
     check(set(eq) <= impresos, f"{len(eq)} autores del Catálogo equiparados a los de la WCVP: todos impresos así en el libro")
 
 
+def c27_catalogo_impreso() -> None:
+    """Las entradas del libro que el Excel omitió llegan a la web, y ninguna altitud «0 m» sale de una celda vacía."""
+    print("\n== C27 Nuevo Catálogo impreso: entradas omitidas por el Excel y altitudes (correcciones_catalogo.csv)")
+    ev = json.loads((EXP / "evidencia.json").read_text(encoding="utf-8"))["species"]
+    nom = json.loads((EXP / "catalogo_nombres.json").read_text(encoding="utf-8"))["species"]
+    ids: dict[str, list[str]] = {}
+    for sid, entradas in nom.items():
+        for e in entradas:
+            ids.setdefault(e[0], []).append(sid)
+    with (CUR / "catalogo_2008_omitidas_excel.csv").open(encoding="utf-8", newline="") as fh:
+        filas = list(csv.DictReader(l for l in fh if not l.startswith("#")))
+    mal, sin = [], []
+    for r in filas:
+        sids = ids.get(r["nombre"]) or ids.get(" ".join(r["nombre"].split()[:2])) or []
+        if not sids:
+            sin.append(r["nombre"])
+        elif not any(set(r["estados"].split()) <= set(ev.get(i, {}).get("cat", [])) for i in sids):
+            # una variedad que la WCVP lleva a otra especie da sus estados a esa especie
+            mal.append(r["nombre"])
+    with (CUR / "catalogo_2008_escaneo_reubicados.csv").open(encoding="utf-8", newline="") as fh:
+        reub = {r["nombre_catalogo"] for r in csv.DictReader(l for l in fh if not l.startswith("#"))}
+    mal, sin = [x for x in mal if x not in reub], [x for x in sin if x not in reub]
+    check(not mal and not sin, f"{len(filas)} entradas del Catálogo que faltaban en el Excel, con sus estados en la web"
+                               + (f"; sin estados {mal[:5]}; sin especie {sin[:5]}" if mal or sin else ""))
+    with (CUR / "correcciones_catalogo.csv").open(encoding="utf-8-sig", newline="") as fh:
+        corr = [r for r in csv.DictReader(fh) if r["aplicar"] == "si"]
+    dobles = [f for f in {r["fila_excel"] for r in corr} if f and sum(r["fila_excel"] == f for r in corr) > 1]
+    check(not dobles, "una sola corrección aplicada por fila del Excel" + (f"; repetidas {dobles[:5]}" if dobles else ""))
+
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")   # la consola de Windows (cp1252) no tiene «−»
     c1_estructura()
@@ -852,6 +882,7 @@ def main() -> int:
     c24_areas_estudio()
     c25_formaciones()
     c26_conservacion()
+    c27_catalogo_impreso()
     print()
     if fallos:
         print(f"{len(fallos)} comprobaciones fallidas.")

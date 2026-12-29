@@ -115,7 +115,7 @@ Meniscium arborescens Humb. & Bonpl.,AP GU PO,,,"Aymard 2017, p. 35",san_camilo
 Meniscium longifolium Desv.,AP PO,,,"Aymard 2017, p. 35",llanos
 Cycas rumphii Miq.,PO,,,"Aymard 2017, p. 37",llanos
 Cycas revoluta Thumb.,PO,,,"Aymard 2017, p. 37",llanos
-Zamia leicontei Ducke,AM,,,"Aymard 2017, p. 37",
+Zamia leicontei Ducke,AM AP,,,"Aymard 2017, p. 37",llanos
 Cabomba aquatica Aubl.,AN MO PO,,,"Aymard 2017, p. 37",llanos
 Cabomba furcata Schult. & Schult. f.,AN AP BA CO GU MO,,,"Aymard 2017, p. 37",llanos
 Cabomba haynesii Wiersema,CO GU PO,,,"Aymard 2017, p. 38",llanos
@@ -133,9 +133,9 @@ Annona jahnii Saff.,AN AP BA CO GU PO,,,"Aymard 2017, p. 39",llanos
 Annona jahnii Saff.,AN AP BA CO GU PO,,,"Aymard 2017, p. 39",cinaruco_capanaparo
 Annona jahnii Saff.,AN AP BA CO GU PO,,,"Aymard 2017, p. 39",caparo
 Annona jahnii Saff.,AN AP BA CO GU PO,,,"Aymard 2017, p. 39",aguaro_guariquito
-Annona montana Macfad.,AP BA CO GU MO,,,"Aymard 2017, p. 39",llanos
-Annona montana Macfad.,AP BA CO GU MO,,,"Aymard 2017, p. 39",caparo
-Annona montana Macfad.,AP BA CO GU MO,,,"Aymard 2017, p. 39",aguaro_guariquito
+Annona montana Macfad.,AP BA CO GU MO PO TA,,,"Aymard 2017, p. 39",llanos
+Annona montana Macfad.,AP BA CO GU MO PO TA,,,"Aymard 2017, p. 39",caparo
+Annona montana Macfad.,AP BA CO GU MO PO TA,,,"Aymard 2017, p. 39",aguaro_guariquito
 Annona mucosa Jacq.,BA CO PO,,,"Aymard 2017, p. 39",llanos
 Annona muricata L.,BA CO PO,,,"Aymard 2017, p. 39",llanos
 Annona neovelutina H. Rainer,AP BA TA,,,"Aymard 2017, p. 40",llanos
@@ -226,6 +226,7 @@ Ocotea cymbarum Kunth,AN AP,,,"Aymard 2017, p. 45",cinaruco_capanaparo
 Ocotea cymbarum Kunth,AN AP,,,"Aymard 2017, p. 45",san_camilo
 Ocotea glomerata (Nees) Mez,BA CO GU PO,,,"Aymard 2017, p. 46",llanos
 Ocotea glomerata (Nees) Mez,BA CO GU PO,,,"Aymard 2017, p. 46",caparo
+Ocotea javitensis (Kunth) Pittier,AP,,,"Aymard 2017, p. 46 · la obra la cita también de «Barinas-Mérida» (tramo entre dos estados; no se asigna)",llanos
 Ocotea olivacea A. C. Sm.,AP,,,"Aymard 2017, p. 46 · nuevo registro para la flora de Venezuela según la obra",llanos
 Ocotea olivacea A. C. Sm.,AP,,,"Aymard 2017, p. 46 · nuevo registro para la flora de Venezuela según la obra",san_camilo
 Ocotea rubrinervis Mez,BA PO,,,"Aymard 2017, p. 46",llanos
@@ -243,9 +244,9 @@ Virola surinamensis (Rottb.) Warb.,AN AP BA MO,,,"Aymard 2017, p. 47",llanos
 Virola surinamensis (Rottb.) Warb.,AN AP BA MO,,,"Aymard 2017, p. 47",cinaruco_capanaparo
 Peperomia alata Ruiz & Pavón,AP,,,"Aymard 2017, p. 47",llanos
 Peperomia alata Ruiz & Pavón,AP,,,"Aymard 2017, p. 47",san_camilo
-Peperomia angustata Kunth,AN AP BA CO,,,"Aymard 2017, p. 47",llanos
-Peperomia angustata Kunth,AN AP BA CO,,,"Aymard 2017, p. 47",cinaruco_capanaparo
-Peperomia angustata Kunth,AN AP BA CO,,,"Aymard 2017, p. 47",caparo
+Peperomia angustata Kunth,AN AP BA CO GU PO,,,"Aymard 2017, p. 47",llanos
+Peperomia angustata Kunth,AN AP BA CO GU PO,,,"Aymard 2017, p. 47",cinaruco_capanaparo
+Peperomia angustata Kunth,AN AP BA CO GU PO,,,"Aymard 2017, p. 47",caparo
 Peperomia circinnata var. parvifolia C. DC.,AP BA,,,"Aymard 2017, p. 48",llanos
 Peperomia circinnata var. parvifolia C. DC.,AP BA,,,"Aymard 2017, p. 48",san_camilo
 Peperomia elongata Kunth,AN BA CO GU MO PO,,,"Aymard 2017, p. 48",llanos
@@ -396,8 +397,8 @@ Burmannia capitata (Walter ex J. F. Gmel.),AP GU MO,,,"Aymard 2017, p. 60",cinar
 Canna indica L.,CO MO PO,,,"Aymard 2017, p. 60",llanos
 Commelina benghalensis L.,BA GU PO,,,"Aymard 2017, p. 60 · nuevo registro para la flora de Venezuela según la obra",llanos
 Commelina schomburgkiana Klotzsch,GU,,,"Aymard 2017, p. 60 · nuevo registro para la flora de Venezuela según la obra",llanos
-Dichorisandra hexandra (Aubl.) C. B.,AP BA,,,"Aymard 2017, p. 60",llanos
-Dichorisandra hexandra (Aubl.) C. B.,AP BA,,,"Aymard 2017, p. 60",ticoporo
+Dichorisandra hexandra (Aubl.) C. B.,AP BA CO GU PO,,,"Aymard 2017, p. 60",llanos
+Dichorisandra hexandra (Aubl.) C. B.,AP BA CO GU PO,,,"Aymard 2017, p. 60",ticoporo
 Dichorisandra villosula Schult. f.,BA PO,,,"Aymard 2017, p. 61",llanos
 Murdannia burchellii (C. B. Clarke) M. Pell.,AP CO GU PO,,,"Aymard 2017, p. 61 · nuevo registro para la flora de Venezuela según la obra",llanos
 Murdannia gardneri (Seub.) G. Brückn.,AP,,,"Aymard 2017, p. 61 · nuevo registro para la flora de Venezuela según la obra",llanos
@@ -476,8 +477,8 @@ Cyperus iria L.,AP CO GU MO PO,,,"Aymard 2017, p. 67",llanos
 Cyperus ischnos Schltdl.,GU,,,"Aymard 2017, p. 67",llanos
 Cyperus kappleri Hochst ex Steud.,PO,,,"Aymard 2017, p. 68",llanos
 Cyperus lacustris Schrad. ex Nees,AP,,,"Aymard 2017, p. 68 · nuevo registro para la flora de Venezuela según la obra",llanos
-Cyperus laxus Lam.,AN AP BA,,,"Aymard 2017, p. 68",llanos
-Cyperus laxus Lam.,AN AP BA,,,"Aymard 2017, p. 68",cinaruco_capanaparo
+Cyperus laxus Lam.,AN AP BA CO GU MO PO,,,"Aymard 2017, p. 68",llanos
+Cyperus laxus Lam.,AN AP BA CO GU MO PO,,,"Aymard 2017, p. 68",cinaruco_capanaparo
 Cyperus ligularis L.,AN AP GU MO PO,,,"Aymard 2017, p. 68",llanos
 Cyperus ligularis L.,AN AP GU MO PO,,,"Aymard 2017, p. 68",cinaruco_capanaparo
 Cyperus lipomexicanus Goetgh.,AP CO GU MO PO,,,"Aymard 2017, p. 68",llanos
@@ -514,8 +515,9 @@ Cyperus stergiosii G. C. Tucker,PO,,,"Aymard 2017, p. 71 · nuevo registro para 
 Cyperus strigosus L.,AP CO GU,,,"Aymard 2017, p. 71",llanos
 Cyperus subsquarrosus (Muhl.) Bauters,AP CO MO PO,,,"Aymard 2017, p. 71",llanos
 Cyperus subsquarrosus (Muhl.) Bauters,AP CO MO PO,,,"Aymard 2017, p. 71",cinaruco_capanaparo
-Cyperus surinamensis Rottb.,AN AP BA,,,"Aymard 2017, p. 71",llanos
-Cyperus surinamensis Rottb.,AN AP BA,,,"Aymard 2017, p. 71",caparo
+Cyperus surinamensis Rottb.,AN AP BA CO GU MO PO,,,"Aymard 2017, p. 71",llanos
+Cyperus surinamensis Rottb.,AN AP BA CO GU MO PO,,,"Aymard 2017, p. 71",caparo
+Cyperus surinamensis Rottb.,AN AP BA CO GU MO PO,,,"Aymard 2017, p. 71",aguaro_guariquito
 Cyperus tenuis Sw.,AN AP BA CO GU,,,"Aymard 2017, p. 71",llanos
 Cyperus tenuispica Steud.,GU,,,"Aymard 2017, p. 71",llanos
 Cyperus trailii C. B. Clarke,AP CO,,,"Aymard 2017, p. 71",llanos
@@ -891,8 +893,8 @@ Guadua refracta Munro,AP MO,,,"Aymard 2017, p. 104 · nuevo registro para la flo
 Guadua venezuelae Munro,AN BA CO MO PO,,,"Aymard 2017, p. 104",llanos
 Hemarthria altissima (Poir.) Stapf & C. E.,AP CO,,,"Aymard 2017, p. 104",llanos
 Heteropogon contortus (L.) P. Beauv. ex,CO,,,"Aymard 2017, p. 104",llanos
-Hildaea pallens (Sw.) C. Silva & R. P.,AN AP,,,"Aymard 2017, p. 104",llanos
-Hildaea pallens (Sw.) C. Silva & R. P.,AN AP,,,"Aymard 2017, p. 104",san_camilo
+Hildaea pallens (Sw.) C. Silva & R. P.,AN AP BA CO MO PO,,,"Aymard 2017, p. 104",llanos
+Hildaea pallens (Sw.) C. Silva & R. P.,AN AP BA CO MO PO,,,"Aymard 2017, p. 104",san_camilo
 Hildaea tenuis (J. Presl & C. Presl) C. Silva,CO PO,,,"Aymard 2017, p. 104",llanos
 Ichnanthus calvescens var. calvescens,AP PO,,,"Aymard 2017, p. 105",llanos
 Ischaemum guianense Kunth ex Hack.,AN GU,,,"Aymard 2017, p. 105",llanos
@@ -912,7 +914,6 @@ Mnesithea aurita (Steud.) de Koning &,AN AP BA GU,,,"Aymard 2017, p. 106",aguaro
 Mnesithea granularis (L.) de Koning &,AN BA CO GU MO PO,,,"Aymard 2017, p. 106",llanos
 Mnesithea subgibbosa (C. Winkl. ex Hack.),GU,,,"Aymard 2017, p. 107 · nuevo registro para la flora de Venezuela según la obra",llanos
 Mnesithea subgibbosa (C. Winkl. ex Hack.),GU,,,"Aymard 2017, p. 107 · nuevo registro para la flora de Venezuela según la obra",aguaro_guariquito
-Ocellochloa andreana (Mez) Zuloaga &,BA ME,,,"Aymard 2017, p. 107",llanos
 Ocellochloa pulchella (Raddi) Zuloaga &,AN AP BA CO GU MO PO,,,"Aymard 2017, p. 107",llanos
 Ocellochloa stolonifera (Poir.) Zuloaga &,BA MO PO,,,"Aymard 2017, p. 107",llanos
 Ocellochloa stolonifera (Poir.) Zuloaga &,BA MO PO,,,"Aymard 2017, p. 107",ticoporo
@@ -983,7 +984,8 @@ Streptostachys asperifolia Desv.,MO,,,"Aymard 2017, p. 113",llanos
 Stephostachys mertensii (Roth) Zuloaga &,AP BA CO MO PO,,,"Aymard 2017, p. 113",llanos
 Streptochaeta spicata Schrad. ex Nees,AP,,,"Aymard 2017, p. 113",llanos
 Streptochaeta spicata Schrad. ex Nees,AP,,,"Aymard 2017, p. 113",san_camilo
-Trichanthecium cyanescens (Nees ex Trin.),AN,,,"Aymard 2017, p. 113",llanos
+Trichanthecium cyanescens (Nees ex Trin.),AN AP GU,,,"Aymard 2017, p. 113",llanos
+Trichanthecium cyanescens (Nees ex Trin.),AN AP GU,,,"Aymard 2017, p. 113",aguaro_guariquito
 Trichanthecium granuliferum (Kunth),AP,,,"Aymard 2017, p. 113",llanos
 Trichanthecium micranthum (Kunth),AN AP GU MO,,,"Aymard 2017, p. 113",llanos
 Trichanthecium orinocanum (Luces),AP,,,"Aymard 2017, p. 114",llanos
@@ -1009,8 +1011,8 @@ Zingiber officinale Roscoe,PO,,,"Aymard 2017, p. 117",llanos
 Aphelandra macrophylla Leonard,AP,,,"Aymard 2017, p. 118",llanos
 Aphelandra macrophylla Leonard,AP,,,"Aymard 2017, p. 118",san_camilo
 Hygrophila costata Nees,AN BA CO MO PO TA,,,"Aymard 2017, p. 118",llanos
-Justicia aristeguietae Leonard,AP,,,"Aymard 2017, p. 118",llanos
-Justicia aristeguietae Leonard,AP,,,"Aymard 2017, p. 118",san_camilo
+Justicia aristeguietae Leonard,AP,,,"Aymard 2017, p. 118 · la obra la cita también de «Apure-Táchira» (tramo entre dos estados; no se asigna)",llanos
+Justicia aristeguietae Leonard,AP,,,"Aymard 2017, p. 118 · la obra la cita también de «Apure-Táchira» (tramo entre dos estados; no se asigna)",san_camilo
 Justicia leucerythra Leonard,PO,,,"Aymard 2017, p. 118",llanos
 Pseuderanthemum carruthersii (Seem.),PO,,,"Aymard 2017, p. 118",llanos
 Pseuderanthemum cuspidatum (Nees) V.,PO,,,"Aymard 2017, p. 118",llanos
@@ -1165,7 +1167,7 @@ Heliopsis buphthalmoides (Jacq.) Dunal,GU PO,,,"Aymard 2017, p. 132",llanos
 Isocarpha atriplicifolia var. atriplicifolia,AN GU,,,"Aymard 2017, p. 132",llanos
 Lepidaploa remotiflora (L. C. Rich.) H.,CO GU PO,,,"Aymard 2017, p. 132",llanos
 Lepidaploa trinitatis (Ekman) H. Rob.,AN,,,"Aymard 2017, p. 133",llanos
-Mikania banisteriae DC.,AN AP,,,"Aymard 2017, p. 133",llanos
+Mikania banisteriae DC.,AN PO,,,"Aymard 2017, p. 133 · la obra la cita también de «Apure-Táchira» (tramo entre dos estados; no se asigna)",llanos
 Oyedaea verbesinoides DC.,BA PO,,,"Aymard 2017, p. 133",llanos
 Pectis bonplandiana Kunth,AN CO GU MO PO,,,"Aymard 2017, p. 133",llanos
 Piptocoma barinensis (Aristeg.) Pruski,BA,,,"Aymard 2017, p. 133",llanos
@@ -1309,10 +1311,10 @@ Varronia steyermarkii (Gaviria) J. S. Mill.,AN MO,,,"Aymard 2017, p. 145",llanos
 Commiphora leptophloeos (Mart.) J. B.,AP,,,"Aymard 2017, p. 146",llanos
 Protium aracouchini (Aubl.) Marchand,AP BA,,,"Aymard 2017, p. 146",llanos
 Protium guianense (Aubl.) Marchand,AN,,,"Aymard 2017, p. 146",llanos
-Protium heptaphyllum (Aubl.) Marchand,AN AP BA CO GU MO,,,"Aymard 2017, p. 146",llanos
-Protium heptaphyllum (Aubl.) Marchand,AN AP BA CO GU MO,,,"Aymard 2017, p. 146",san_camilo
-Protium heptaphyllum (Aubl.) Marchand,AN AP BA CO GU MO,,,"Aymard 2017, p. 146",cinaruco_capanaparo
-Protium heptaphyllum (Aubl.) Marchand,AN AP BA CO GU MO,,,"Aymard 2017, p. 146",aguaro_guariquito
+Protium heptaphyllum (Aubl.) Marchand,AN AP BA CO GU MO PO TA,,,"Aymard 2017, p. 146",llanos
+Protium heptaphyllum (Aubl.) Marchand,AN AP BA CO GU MO PO TA,,,"Aymard 2017, p. 146",san_camilo
+Protium heptaphyllum (Aubl.) Marchand,AN AP BA CO GU MO PO TA,,,"Aymard 2017, p. 146",cinaruco_capanaparo
+Protium heptaphyllum (Aubl.) Marchand,AN AP BA CO GU MO PO TA,,,"Aymard 2017, p. 146",aguaro_guariquito
 Protium robustum (Sw.) D. M. Porter,AP,,,"Aymard 2017, p. 146",llanos
 Protium robustum (Sw.) D. M. Porter,AP,,,"Aymard 2017, p. 146",san_camilo
 Epiphyllum hookeri Haw.,AN CO MO,,,"Aymard 2017, p. 146",llanos
@@ -1361,8 +1363,8 @@ Carica papaya L.,AN AP BA CO GU MO PO TA,,,"Aymard 2017, p. 151",llanos
 Vasconcellea cauliflora (Jacq.) A. DC.,BA PO,,,"Aymard 2017, p. 151",llanos
 Vasconcellea microcarpa (Jacq.) A. DC.,AP,,,"Aymard 2017, p. 151",llanos
 Vasconcellea microcarpa (Jacq.) A. DC.,AP,,,"Aymard 2017, p. 151",san_camilo
-Polycarpon apurense Kunth,AP,,,"Aymard 2017, p. 151",llanos
-Polycarpon apurense Kunth,AP,,,"Aymard 2017, p. 151",cinaruco_capanaparo
+Polycarpon apurense Kunth,AP BA GU,,,"Aymard 2017, p. 151",llanos
+Polycarpon apurense Kunth,AP BA GU,,,"Aymard 2017, p. 151",cinaruco_capanaparo
 Anthodon decussatum Ruiz & Pav.,BA,,,"Aymard 2017, p. 152",llanos
 Anthodon decussatum Ruiz & Pav.,BA,,,"Aymard 2017, p. 152",caparo
 Cheiloclinium belizense (Standl.) A. C. Sm.,AP,,,"Aymard 2017, p. 152",llanos
@@ -1632,19 +1634,19 @@ Vitex orinocensis var. multiflora (Miq.),AP BA CA CO GU MO PO TA,,,"Aymard 2017,
 Vitex orinocensis var. multiflora (Miq.),AP BA CA CO GU MO PO TA,,,"Aymard 2017, p. 174",caparo
 Vitex orinocensis var. multiflora (Miq.),AP BA CA CO GU MO PO TA,,,"Aymard 2017, p. 174",ticoporo
 Vitex orinocensis var. orinocensis,CO GU,,,"Aymard 2017, p. 174",llanos
-Vitex schomburgkiana Schauer,AP,,,"Aymard 2017, p. 174",llanos
+Vitex schomburgkiana Schauer,AP GU,,,"Aymard 2017, p. 174",llanos
 Vitex sprucei Briq.,BA,,,"Aymard 2017, p. 174",llanos
 Vitex stahelii Moldenke in Pulle,AP GU,,,"Aymard 2017, p. 175",llanos
 Eschweilera subglandulosa (O. Berg) Miers,AN MO,,,"Aymard 2017, p. 175",llanos
-Gustavia hexapetala (Aubl.) Sm. in Rees,AP,,,"Aymard 2017, p. 175",llanos
-Gustavia hexapetala (Aubl.) Sm. in Rees,AP,,,"Aymard 2017, p. 175",san_camilo
+Gustavia hexapetala (Aubl.) Sm. in Rees,AP,,,"Aymard 2017, p. 175 · la obra la cita también de «Barinas-Táchira» (tramo entre dos estados; no se asigna)",llanos
+Gustavia hexapetala (Aubl.) Sm. in Rees,AP,,,"Aymard 2017, p. 175 · la obra la cita también de «Barinas-Táchira» (tramo entre dos estados; no se asigna)",san_camilo
 Abarema jupunba (Willd.) Britton & Killip,BA,,,"Aymard 2017, p. 175",llanos
 Abarema laeta (Benth.) Barneby & J.W.,AP,,,"Aymard 2017, p. 175",llanos
 Abarema laeta (Benth.) Barneby & J.W.,AP,,,"Aymard 2017, p. 175",san_camilo
 Acacia tamarindifolia (L.) Willd.,AN MO,,,"Aymard 2017, p. 175",llanos
 Adenanthera pavonina L.,PO,,,"Aymard 2017, p. 176",llanos
 Albizia barinensis L. Cárdenas & H.,AN BA PO,,,"Aymard 2017, p. 176",llanos
-Albizia lebbeck (L.) Benth.,GU MO PO,,,"Aymard 2017, p. 176",llanos
+Albizia lebbeck (L.) Benth.,AN BA CO GU MO PO,,,"Aymard 2017, p. 176",llanos
 Albizia niopoides var. niopoides,AP BA CO GU MO PO,,,"Aymard 2017, p. 176",llanos
 Albizia niopoides var. niopoides,AP BA CO GU MO PO,,,"Aymard 2017, p. 176",caparo
 Albizia pistaciifolia (Willd.) Barneby & J.W.,AP BA CO GU PO,,,"Aymard 2017, p. 176",llanos
@@ -1653,8 +1655,8 @@ Albizia subdimidiata var. subdimidiata,AP BA,,,"Aymard 2017, p. 176",llanos
 Albizia subdimidiata var. subdimidiata,AP BA,,,"Aymard 2017, p. 176",cinaruco_capanaparo
 Albizia subdimidiata var. subdimidiata,AP BA,,,"Aymard 2017, p. 176",caparo
 Anadenanthera colubrina (Vell.) Brenan,AN,,,"Aymard 2017, p. 176",llanos
-Anadenathera peregrina var. peregrina,AN AP,,,"Aymard 2017, p. 176",llanos
-Anadenathera peregrina var. peregrina,AN AP,,,"Aymard 2017, p. 176",cinaruco_capanaparo
+Anadenathera peregrina var. peregrina,AN AP BA CO GU MO PO,,,"Aymard 2017, p. 176",llanos
+Anadenathera peregrina var. peregrina,AN AP BA CO GU MO PO,,,"Aymard 2017, p. 176",cinaruco_capanaparo
 Caesalpinia pulcherrima (L.) Sw.,PO,,,"Aymard 2017, p. 177",llanos
 Calliandra cruegeri Griseb.,AP GU MO,,,"Aymard 2017, p. 177",llanos
 Calliandra glomerulata var. glomerulata,AN BA MO,,,"Aymard 2017, p. 177",llanos
@@ -1682,7 +1684,7 @@ Cassia moschata Kunth,AN AP BA CO GU MO PO,,,"Aymard 2017, p. 178",aguaro_guariq
 Chamaecrista absus var. absus,AN CO GU PO,,,"Aymard 2017, p. 178",llanos
 Chamaecrista calycioides var. calycioides,AN AP BA CO GU MO PO,,,"Aymard 2017, p. 178",llanos
 Chamaecrista cordistipula (Mart. ex,GU PO,,,"Aymard 2017, p. 178",llanos
-Chamaecrista desvauxii var. brevipes,MO,,,"Aymard 2017, p. 178",llanos
+Chamaecrista desvauxii var. brevipes,AN AP MO,,,"Aymard 2017, p. 178",llanos
 Chamaecrista desvauxii var. mollisima,GU,,,"Aymard 2017, p. 179",llanos
 Chamaecrista diphylla (L.) Greene,AN AP CO GU MO PO,,,"Aymard 2017, p. 179",llanos
 Chamaecrista diphylla (L.) Greene,AN AP CO GU MO PO,,,"Aymard 2017, p. 179",cinaruco_capanaparo
@@ -2017,7 +2019,7 @@ Crotalaria purdiana Senn,AN,,,"Aymard 2017, p. 206",llanos
 Crotalaria retusa L.,AN AP BA CO GU MO PO,,,"Aymard 2017, p. 206",llanos
 Crotalaria sagittalis L.,AP BA,,,"Aymard 2017, p. 206",llanos
 Crotalaria sagittalis L.,AP BA,,,"Aymard 2017, p. 206",cinaruco_capanaparo
-Crotalaria spectabilis Roth,BA GU,,,"Aymard 2017, p. 206",llanos
+Crotalaria spectabilis Roth,BA GU MO PO,,,"Aymard 2017, p. 206",llanos
 Crotalaria stipularia Desv.,AN BA CO GU MO PO,,,"Aymard 2017, p. 206",llanos
 Crotalaria velutina Benth.,AP CO GU MO,,,"Aymard 2017, p. 207",llanos
 Crotalaria velutina Benth.,AP CO GU MO,,,"Aymard 2017, p. 207",cinaruco_capanaparo
@@ -2092,8 +2094,8 @@ Galactia glaucescens var. glaucescens,BA MO PO,,,"Aymard 2017, p. 212",llanos
 Galactia jussiaeana Kunth,AN AP CO GU MO,,,"Aymard 2017, p. 212",llanos
 Galactia jussiaeana Kunth,AN AP CO GU MO,,,"Aymard 2017, p. 212",cinaruco_capanaparo
 Galactia jussiaeana Kunth,AN AP CO GU MO,,,"Aymard 2017, p. 212",aguaro_guariquito
-Galactia striata (Jacq.) Urb.,AP BA GU MO PO,,,"Aymard 2017, p. 212",llanos
-Galactia striata (Jacq.) Urb.,AP BA GU MO PO,,,"Aymard 2017, p. 212",cinaruco_capanaparo
+Galactia striata (Jacq.) Urb.,AN AP BA GU MO PO,,,"Aymard 2017, p. 212",llanos
+Galactia striata (Jacq.) Urb.,AN AP BA GU MO PO,,,"Aymard 2017, p. 212",cinaruco_capanaparo
 Geoffroea spinosa Jacq.,AP CO GU,,,"Aymard 2017, p. 212",llanos
 Gliricidia sepium (Jacq.) Walp.,CO GU PO,,,"Aymard 2017, p. 212",llanos
 Helicotropis linearis (Kunth) A. Delgado,AP BA CO GU MO PO TA,,,"Aymard 2017, p. 212",llanos
@@ -2191,8 +2193,10 @@ Platymiscium diadelphum S. F. Blake,AN CO GU MO PO TA,,,"Aymard 2017, p. 220",ll
 Platymiscium pinnatum (Jacq.) Dugand,AN AP BA CO GU PO,,,"Aymard 2017, p. 220",llanos
 Platymiscium trinitatis Benth.,AN AP BA GU,,,"Aymard 2017, p. 220",llanos
 Platypodium elegans subsp. maxonianum,BA PO,,,"Aymard 2017, p. 220",llanos
-Pterocarpus acapulcensis Rose,AN AP,,,"Aymard 2017, p. 220",llanos
-Pterocarpus acapulcensis Rose,AN AP,,,"Aymard 2017, p. 220",cinaruco_capanaparo
+Pterocarpus acapulcensis Rose,AN AP BA CO GU PO TA,,,"Aymard 2017, p. 220",llanos
+Pterocarpus acapulcensis Rose,AN AP BA CO GU PO TA,,,"Aymard 2017, p. 220",cinaruco_capanaparo
+Pterocarpus acapulcensis Rose,AN AP BA CO GU PO TA,,,"Aymard 2017, p. 220",caparo
+Pterocarpus acapulcensis Rose,AN AP BA CO GU PO TA,,,"Aymard 2017, p. 220",ticoporo
 Pterocarpus amazonum (Benth.) Amshoff,AP,,,"Aymard 2017, p. 220",llanos
 Pterocarpus amazonum (Benth.) Amshoff,AP,,,"Aymard 2017, p. 220",cinaruco_capanaparo
 Pterocarpus officinalis Jacq.,AN GU MO,,,"Aymard 2017, p. 221",llanos
@@ -2414,9 +2418,9 @@ Melochia tomentosa L.,AN GU MO PO,,,"Aymard 2017, p. 239",llanos
 Ochroma pyramidale (Cav. ex Lam.) Urb.,AN AP BA CO PO,,,"Aymard 2017, p. 239",llanos
 Ochroma pyramidale (Cav. ex Lam.) Urb.,AN AP BA CO PO,,,"Aymard 2017, p. 239",caparo
 Pachira aquatica Aubl.,AP MO,,,"Aymard 2017, p. 239",llanos
-Pachira insignis (Sw.) Savigny,AN AP CO GU MO,,,"Aymard 2017, p. 239",llanos
-Pachira insignis (Sw.) Savigny,AN AP CO GU MO,,,"Aymard 2017, p. 239",san_camilo
-Pachira insignis (Sw.) Savigny,AN AP CO GU MO,,,"Aymard 2017, p. 239",guarapiche
+Pachira insignis (Sw.) Savigny,AN AP CO GU MO TA,,,"Aymard 2017, p. 239",llanos
+Pachira insignis (Sw.) Savigny,AN AP CO GU MO TA,,,"Aymard 2017, p. 239",san_camilo
+Pachira insignis (Sw.) Savigny,AN AP CO GU MO TA,,,"Aymard 2017, p. 239",guarapiche
 Pochota fendleri (Seem.) W. S. Alverson &,AN BA CO GU PO TA,,,"Aymard 2017, p. 240",llanos
 Pochota fendleri (Seem.) W. S. Alverson &,AN BA CO GU PO TA,,,"Aymard 2017, p. 240",caparo
 Pachira trinitensis Urb.,AN BA PO,,,"Aymard 2017, p. 240",llanos
@@ -2465,7 +2469,8 @@ Thespesia populnea (L.) Sol. ex Corrêa,AP GU,,,"Aymard 2017, p. 243",llanos
 Triumfetta bogotensis DC.,GU MO PO,,,"Aymard 2017, p. 243",llanos
 Triumfetta lappula L.,BA CO GU MO PO,,,"Aymard 2017, p. 244",llanos
 Triumfetta rhomboidea Jacq.,BA,,,"Aymard 2017, p. 244",llanos
-Triumfetta semitriloba Jacq.,AN AP,,,"Aymard 2017, p. 244",llanos
+Triumfetta semitriloba Jacq.,AN AP CO GU MO PO,,,"Aymard 2017, p. 244",llanos
+Triumfetta semitriloba Jacq.,AN AP CO GU MO PO,,,"Aymard 2017, p. 244",aguaro_guariquito
 Urena lobata var. sinuata (L.) Miq,AN AP BA CO GU MO PO,,,"Aymard 2017, p. 244",llanos
 Urena lobata var. sinuata (L.) Miq,AN AP BA CO GU MO PO,,,"Aymard 2017, p. 244",ticoporo
 Waltheria indica L.,AN AP CO GU MO,,,"Aymard 2017, p. 244",llanos
@@ -2503,7 +2508,7 @@ Miconia trinervia (Sw.) D. Don ex Loudon,AP BA PO,,,"Aymard 2017, p. 247",llanos
 Miconia trinervia (Sw.) D. Don ex Loudon,AP BA PO,,,"Aymard 2017, p. 247",san_camilo
 Miconia trinervia (Sw.) D. Don ex Loudon,AP BA PO,,,"Aymard 2017, p. 247",cinaruco_capanaparo
 Mouriri myrtilloides subsp. parvifolia,BA,,,"Aymard 2017, p. 247",llanos
-Rhynchanthera apurensis Wurdack,AP,,,"Aymard 2017, p. 247",llanos
+Rhynchanthera apurensis Wurdack,AP BA PO,,,"Aymard 2017, p. 247",llanos
 Tibouchina aspera Aubl. var. aspera,AP BA MO,,,"Aymard 2017, p. 248",llanos
 Azadirachta indica A. Juss.,AP BA CO MO PO,,,"Aymard 2017, p. 248",llanos
 Guarea pubescens subsp. pubiflora (A.,AP,,,"Aymard 2017, p. 248",llanos
@@ -2527,8 +2532,8 @@ Mollugo verticillata L.,AN AP BA,,,"Aymard 2017, p. 250",caparo
 Brosimum guianense (Aubl.) Huber,AN BA,,,"Aymard 2017, p. 250",llanos
 Ficus americana Aubl. nom cons.,AP GU,,,"Aymard 2017, p. 250",llanos
 Ficus americana Aubl. nom cons.,AP GU,,,"Aymard 2017, p. 250",cinaruco_capanaparo
-Ficus citrifolia Mill.,AP,,,"Aymard 2017, p. 250",llanos
-Ficus citrifolia Mill.,AP,,,"Aymard 2017, p. 250",san_camilo
+Ficus citrifolia Mill.,AP BA CO PO,,,"Aymard 2017, p. 250",llanos
+Ficus citrifolia Mill.,AP BA CO PO,,,"Aymard 2017, p. 250",san_camilo
 Ficus gomelleira Kunth & C. D.Bouché,AP,,,"Aymard 2017, p. 251",llanos
 Ficus gomelleira Kunth & C. D.Bouché,AP,,,"Aymard 2017, p. 251",cinaruco_capanaparo
 Ficus trigona L.,GU,,,"Aymard 2017, p. 251",llanos
@@ -2588,7 +2593,7 @@ Buchnera rosea Kunth,AN AP BA CO GU MO PO TA,,,"Aymard 2017, p. 255",aguaro_guar
 Buchnera weberbaueri Diels,AP,,,"Aymard 2017, p. 255",llanos
 Escobedia grandiflora (L.f.) Kuntze,PO,,,"Aymard 2017, p. 255",llanos
 Mecardonia procumbens (Mill.) Small,BA PO,,,"Aymard 2017, p. 255",llanos
-Averrhoa carambola L.,PO,,,"Aymard 2017, p. 256",llanos
+Averrhoa carambola L.,BA PO,,,"Aymard 2017, p. 256",llanos
 Oxalis cytisoides C. Mart. & Zucc.,GU,,,"Aymard 2017, p. 256 · nuevo registro para la flora de Venezuela según la obra",llanos
 Passiflora bicornis Mill.,AP BA CO GU PO,,,"Aymard 2017, p. 256",llanos
 Passiflora bicornis Mill.,AP BA CO GU PO,,,"Aymard 2017, p. 256",san_camilo
@@ -2675,7 +2680,7 @@ Bacopa axillaris (Benth.) Standl.,GU PO,,,"Aymard 2017, p. 262",llanos
 Bacopa bacopoides (Benth.) Pulle,GU PO,,,"Aymard 2017, p. 262",llanos
 Bacopa callitrichoides (Kunth) Pennell,AP BA GU PO,,,"Aymard 2017, p. 262",llanos
 Bacopa gratioloides (Cham.) Chodat &,GU PO,,,"Aymard 2017, p. 262",llanos
-Bacopa laxiflora (Benth.) Wettst. ex Edwall,GU PO,,,"Aymard 2017, p. 262",llanos
+Bacopa laxiflora (Benth.) Wettst. ex Edwall,AP GU PO,,,"Aymard 2017, p. 262",llanos
 Bacopa monnieri (L.) L. Wettst.,PO,,,"Aymard 2017, p. 263",llanos
 Bacopa monnierioides (Cham.) B. L. Rob.,AP CO GU PO,,,"Aymard 2017, p. 263",llanos
 Bacopa monnierioides (Cham.) B. L. Rob.,AP CO GU PO,,,"Aymard 2017, p. 263",aguaro_guariquito
@@ -2754,7 +2759,8 @@ Drypetes variabilis Uittien,AP,,,"Aymard 2017, p. 270",llanos
 Drypetes variabilis Uittien,AP,,,"Aymard 2017, p. 270",cinaruco_capanaparo
 Gouania velutina Reissek,CO GU PO,,,"Aymard 2017, p. 270 · nuevo registro para la flora de Venezuela según la obra",llanos
 Sageretia elegans (Kunth) Brongn.,BA PO,,,"Aymard 2017, p. 270",llanos
-Zizyphus saeri Pittier,AN,,,"Aymard 2017, p. 270",llanos
+Zizyphus saeri Pittier,AN AP BA CO GU PO,,,"Aymard 2017, p. 270",llanos
+Zizyphus saeri Pittier,AN AP BA CO GU PO,,,"Aymard 2017, p. 270",caparo
 Cassipourea guianensis Aubl.,MO,,,"Aymard 2017, p. 271",llanos
 Cassipourea guianensis Aubl.,MO,,,"Aymard 2017, p. 271",guarapiche
 Alibertia edulis var. edulis,AN GU MO,,,"Aymard 2017, p. 271",llanos
@@ -2994,7 +3000,7 @@ Pouteria procera (Mart.) K. Hammer,AP BA TA,,,"Aymard 2017, p. 289",san_camilo
 Pouteria procera (Mart.) K. Hammer,AP BA TA,,,"Aymard 2017, p. 289",caparo
 Pouteria sclerocarpa (Pittier) Cronquist,BA,,,"Aymard 2017, p. 289",llanos
 Bontia daphnoides L.,AP BA MO PO,,,"Aymard 2017, p. 289",llanos
-Capsicum annuum L.,AN AP BA CO GU,,,"Aymard 2017, p. 289",llanos
+Capsicum annuum L.,AN AP BA CO GU MO PO,,,"Aymard 2017, p. 289",llanos
 Cestrum acuminatissimum Dunal in A.,AP,,,"Aymard 2017, p. 289",llanos
 Cestrum acuminatissimum Dunal in A.,AP,,,"Aymard 2017, p. 289",san_camilo
 Cestrum acuminatissimum Dunal in A.,AP,,,"Aymard 2017, p. 289",cinaruco_capanaparo

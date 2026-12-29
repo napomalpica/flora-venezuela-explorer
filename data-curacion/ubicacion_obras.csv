@@ -5,7 +5,7 @@ id_obra,geometria,coordenadas,texto_impreso,pagina,nota
 villa_universitaria_trujillo_angel_2018,punto,9.42778 -70.45694,9°25'40'' N y 70°27'25'' O,PDF p. 6,"Villa Universitaria del NURR-ULA, entre los municipios Pampanito y Pampán (Trujillo)."
 la_increible_el_callao_diaz_2017,rectangulo,7.38278 7.40722; -61.90194 -61.88556,"7º22'58""-24'26"" N y 61º53'08""-54'07"" O",PDF p. 5,"Concesión «Increíble 6», alrededores de El Callao, municipio Roscio (Bolívar)."
 turbera_sphagnum_merida_acero_2016,punto,8.57747 -71.27528,"08°34'38,9'' N, 071°16'31'' O, a 2090 m snm",PDF p. 3,Municipio Campo Elías (Mérida).
-mucubaji_vivas_2011,punto,8.78333 -70.8,"8°47' N y 70°48' O, a una altura de 3500 msnm",PDF p. 4,"Valle morrénico de Mucubají, vertiente SE de la Sierra de Santo Domingo (Mérida). La obra no publica el polígono de las morrenas que limitan el área."
+mucubaji_vivas_2011,punto,8.78333 -70.8,"8°47' N y 70°48' O, a una altura de 3500 msnm",PDF p. 4,"Valle morrénico de Mucubají, vertiente SE de la Sierra de Santo Domingo (Mérida). La obra no publica el polígono de las morrenas que limitan el área. La coordenada está dada al minuto: el punto cae a unos 3.820 m (SRTM) y los 3.500 m de la obra están a menos de 1 km: coordenada aproximada."
 cuenca_alta_rio_aragua_calzadilla_2008,rectangulo,10.01639 10.05694; -63.58583 -63.54417,"10°00'59''-10°03'25'' Lat. N, 63°32'39''-63°35'9'' Long. O (unas 1100 ha)",PDF p. 2,"Sector La Batea de Aparicio - Cambural, municipio Piar (Monagas)."
 ruderales_san_antonio_tachira_nozawa_2008,punto,7.81556 -72.44056,"7°48'56"" Lat. N y 72°26'26"" Long. O, altitud promedio de 431 m snm",PDF p. 2 (impresa 308),"San Antonio del Táchira, municipio Bolívar (Táchira); la obra da una sola coordenada para 149 km²."
 ciudad_bolivar_diaz_2007,rectangulo,7.99083 8.17111; -63.69278 -63.37944,"7°59'27""-8°10'16"" Lat. N y 63°22'46""-63°41'34"" Long. O (unas 70 000 ha)",PDF p. 3,"Ciudad Bolívar y sus adyacencias, municipio Heres (Bolívar)."
@@ -60,7 +60,7 @@ fosas_san_tome_gordon_2018,puntos,8.93444 -63.90528; 8.91861 -63.80306,"«8°56'
 rio_quediches_alvarado_2010,punto,9.96475 -70.43078,"«09°57'53,1"" N 70°25'50,8"" O»",p. 3,
 cerro_la_gruta_noguera_2002,punto,9.95889 -67.17556,«09° 57’ 32” Lat. Norte y 67° 10’ 32” Long. Oeste»,p. 115 (PDF p. 3),
 pelelojo_jaramillo_2014,punto,9.78639 -66.65664,"«9°47'11"" N y 66°39'23,9"" O»",p. 88 (PDF p. 4),
-subparamo_pittier_ortiz_2017,punto,10.36128 -67.61985,UTM 1.145.685 N 651.102 E (huso 19),p. 20 (PDF p. 2),Coordenada UTM impresa pasada a grados (WGS 84).
+subparamo_pittier_ortiz_2017,punto,10.36128 -67.61985,UTM 1.145.685 N 651.102 E (huso 19),p. 20 (PDF p. 2),"Coordenada UTM impresa pasada a grados (WGS 84; la obra no dice el datum). El punto cae a unos 1.860 m (SRTM); el terreno supera los 2.300 m a menos de 2 km: coordenada aproximada."
 estacion_llanos_ramirez_2003,punto,8.93333 -67.41667,«8° 56' N; 67° 25' W»,p. 49 (PDF p. 3),
 lago_guanoco_gonzalez_2004,rectangulo,10.17778 10.21556; -62.89167 -62.85000,"«10°10'40"" - 10°12'56"" N» y «62°51'00"" - 62°53'30"" O»",p. 13 (PDF p. 3),
 rio_kakada_caura_diaz_2012,punto,5.52417 -64.60583,"«5º31’27” N y 64º36’21” O, aproximadamente, a unos 280 m.snm»",PDF p. 2,
