@@ -92,7 +92,7 @@ caura_ven_rodriguez_2008,Hymenophyllum lehmannii,cano_pablo;raudal_ceiato,Caño 
 caura_ven_rodriguez_2008,Hymenophyllum polyanthos,cerro_sarisarinama;rio_canaracuni,Cerro Sarisariñama (sector NO); río Canaracuni,124
 caura_ven_rodriguez_2008,Trichomanes hostmannianum,rio_erebato,Río Erebato (confluencia con el río Cácaro),125
 caura_ven_rodriguez_2008,Trichomanes hymenophylloides,cerro_jaua,Cumbre del cerro Jaua (sector centro-occidental),125
-caura_ven_rodriguez_2008,Trichomanes martiusii,rio_marajano,Cerro Marajano,125
+caura_ven_rodriguez_2008,Trichomanes martiusii,cerro_marajano,Cerro Marajano,125
 caura_ven_rodriguez_2008,Trichomanes pinnatum,raudal_ceiato;boca_nichare;salto_para;cano_pablo;rio_erebato,Río Caura (raudal Ceiato; boca del río Nichare; salto Pará); caño Pablo; río Erebato,125
 caura_ven_rodriguez_2008,Trichomanes punctatum,cano_pablo;salto_para,Caño Pablo; río Caura (salto Pará),125
 caura_ven_rodriguez_2008,Trichomanes radicans,salto_para,Río Caura (salto Pará),125
@@ -258,7 +258,7 @@ caura_ven_rodriguez_2008,Ilex venezuelensis,cerro_jaua,Cumbre del cerro Jaua,135
 caura_ven_rodriguez_2008,Anthurium bonplandii,cerro_sarisarinama,Cumbre del cerro Sarisariñama (interior de la sima mayor),135
 caura_ven_rodriguez_2008,Anthurium clavigerum,rio_canaracuni;salto_para;rio_tabaro,Caño Fatúu; río Canaracuni; río Caura (salto Pará); río Tabaro,136
 caura_ven_rodriguez_2008,Anthurium gracile,cano_pablo;la_prision;salto_para,Caño Pablo; La Prisión; río Bonita; río Caura (alrededores de salto Pará),136
-caura_ven_rodriguez_2008,Anthurium guayanum,rio_marajano,Cerro Marajano,136
+caura_ven_rodriguez_2008,Anthurium guayanum,cerro_marajano,Cerro Marajano,136
 caura_ven_rodriguez_2008,Anthurium ptarianum,cerro_jaua;cerro_sarisarinama,Cumbre del cerro Jaua; cumbre del cerro Sarisariñama,136
 caura_ven_rodriguez_2008,Anthurium roraimense,cerro_sarisarinama,Cumbre del cerro Sarisariñama (interior de la sima mayor),136
 caura_ven_rodriguez_2008,Anthurium trinerve,rio_caura,Río Caura (2-8 km salto Pará); caño Fatúu (Alto Caura),136
@@ -341,7 +341,7 @@ caura_ven_rodriguez_2008,Cyanthillium cinereum,maripa;rio_canaracuni,Río Caura 
 caura_ven_rodriguez_2008,Egletes florida,guayapo,Guayapo; Temblador,141
 caura_ven_rodriguez_2008,Emilia sonchifolia,maripa,Río Caura (2 km al norte de Maripa),141
 caura_ven_rodriguez_2008,Erechtites hieracifolius,santa_maria_erebato,Santa María de Erebato,141
-caura_ven_rodriguez_2008,Gongylolepis benthamiana,cerro_guanacoco;rio_marajano;cerro_sarisarinama,Cerro Guanacoco; cerro Marajano; cerro Sarisariñama (interior de la sima mayor),141
+caura_ven_rodriguez_2008,Gongylolepis benthamiana,cerro_guanacoco;cerro_marajano;cerro_sarisarinama,Cerro Guanacoco; cerro Marajano; cerro Sarisariñama (interior de la sima mayor),141
 caura_ven_rodriguez_2008,Gongylolepis bracteata,rio_chajura,Sierra de Maigualida (cabeceras del río Chajura),141
 caura_ven_rodriguez_2008,Gongylolepis jauaensis,cerro_jaua;rio_chajura,Cumbre del cerro Jaua (sector centro-occidental); sierra Maigualida (cabeceras del río Chajura),141
 caura_ven_rodriguez_2008,Gongylolepis pedunculata,cerro_jaua,Cerro Jaua,141
@@ -886,7 +886,7 @@ caura_ven_rodriguez_2008,Casearia pitumba,raudales_cinco_mil,Río Caura (raudale
 caura_ven_rodriguez_2008,Casearia spinescens,guayapo,Guayapo,177
 caura_ven_rodriguez_2008,Casearia sylvestris,cano_canis;laguna_naparaico,"Temblador; río Caura (tramo Ceiato-Paují entre el salto Pará y El Playón, altura de caño Maskani; laguna Naparaico)",177
 caura_ven_rodriguez_2008,Casearia ulmifolia,raudales_cinco_mil;cano_pablo,Río Caura (raudales Cinco Mil); caño Pablo,178
-caura_ven_rodriguez_2008,Euceraea nitida,rio_marajano,Cerro Marajano,178
+caura_ven_rodriguez_2008,Euceraea nitida,cerro_marajano,Cerro Marajano,178
 caura_ven_rodriguez_2008,Euceraea sleumeriana,cerro_jaua,Cumbre del cerro Jaua (sector centro-occidental),178
 caura_ven_rodriguez_2008,Hecatostemon completus,rio_caura,Río Caura (2 km aguas arriba de la desembocadura),178
 caura_ven_rodriguez_2008,Homalium guianense,cano_pablo;rio_tabaro,Caño Pablo; río Cácaro; río Caura (aguas abajo de la boca del río Nichare; entre boca de Nichare y Cerro Cangrejo; arriba del salto Pará; entre Guanagujaña y el río Sabaro); río Tabaro,178
@@ -897,7 +897,7 @@ caura_ven_rodriguez_2008,Ryania speciosa,sierra_maigualida,Sierra de Maigualida,
 caura_ven_rodriguez_2008,Chelonanthus angustifolius,rio_canaracuni,Río Canaracuni,178
 caura_ven_rodriguez_2008,Chorisepalum ovatum,cerro_sarisarinama,Cerro Sarisariñama (sector NE),178
 caura_ven_rodriguez_2008,Coutoubea ramosa,rio_mato;la_union;rio_tabaro,El Mato; río Takoto; La Unión; río Nichare (debajo de la boca del río Tabaro),178
-caura_ven_rodriguez_2008,Irlbachia cardonae,rio_marajano;cerro_pauo;cerro_jaua,Cerro Marajano; cerro Pauo; cumbre del cerro Jaua (sector centro-occidental),178
+caura_ven_rodriguez_2008,Irlbachia cardonae,cerro_marajano;cerro_pauo;cerro_jaua,Cerro Marajano; cerro Pauo; cumbre del cerro Jaua (sector centro-occidental),178
 caura_ven_rodriguez_2008,Irlbachia tatei,cerro_jaua;cerro_sarisarinama,"Cumbre del cerro Jaua (sector centro-oriental); cumbre del cerro Sarisariñama (sector NE; sector meridional, sector SO)",179
 caura_ven_rodriguez_2008,Schultesia brachyptera,rio_caura,Maripa-Aripao,179
 caura_ven_rodriguez_2008,Symbolanthus sessilis,cerro_jaua,Cerro Jaua,179
@@ -1492,7 +1492,7 @@ caura_ven_rodriguez_2008,Zygosepalum labiosum,cano_pablo;salto_para,Caño Pablo;
 caura_ven_rodriguez_2008,Zygosepalum tatei,cerro_jaua,Cumbre del cerro Jaua (sección centro-oriental),219
 caura_ven_rodriguez_2008,Biophytum calophyllum,salto_para;rio_erebato,Río Caura (salto Pará); río Erebato,219
 caura_ven_rodriguez_2008,Dilkea acuminata,salto_para,Río Caura (salto Pará),219
-caura_ven_rodriguez_2008,Passiflora auriculata,rio_marajano,Base del cerro Marajano,219
+caura_ven_rodriguez_2008,Passiflora auriculata,cerro_marajano,Base del cerro Marajano,219
 caura_ven_rodriguez_2008,Passiflora capparidifolia,rio_caura,Río Caura (5-20 km S del salto Pará),219
 caura_ven_rodriguez_2008,Passiflora costata,salto_para;raudal_ceiato,Río Caura (salto Pará; raudal Ceiato),219
 caura_ven_rodriguez_2008,Passiflora laurifolia,rio_caura,Bajo Caura,219

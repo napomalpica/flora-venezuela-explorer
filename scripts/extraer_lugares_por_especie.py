@@ -330,7 +330,7 @@ def cucurital():
 # Localidades del Caura. Primero el sitio concreto; si solo se nombra el río, el río (lugar general).
 CAURA_SITIOS = [
     (r"cerro Jaua|meseta de Jaua", "cerro_jaua"), (r"Sarisari[ñn]ama", "cerro_sarisarinama"), (r"cerro Guanacoco", "cerro_guanacoco"),
-    (r"cerro Marajano", "rio_marajano"), (r"r[ií]o Ma(?:raja|jara)no", "rio_marajano"), (r"cerro Pauo|r[ií]o Pauo", "cerro_pauo"),
+    (r"cerro Marajano", "cerro_marajano"), (r"r[ií]o Ma(?:raja|jara)no", "rio_marajano"), (r"cerro Pauo|r[ií]o Pauo", "cerro_pauo"),
     (r"cerro Cangrejo", "cerro_cangrejo"),
     (r"r[ií]o Zariapo", "rio_zariapo"), (r"r[ií]o Chajura", "rio_chajura"), (r"[Ss]ierra (?:de )?Maigualida", "sierra_maigualida"),
     (r"ca[ñn]o Wodidi", "erebato_raudal_perro"), (r"raudal El Perro", "erebato_raudal_perro"),
@@ -392,7 +392,7 @@ def lugares_caura(loc: str) -> tuple[list[str], list[str]]:
         if not (CAURA_RIO.search(fuera) or CAURA_SOLO.match(fuera)) or re.search(r"\d{4,}|\bet al\b|&", fuera):
             continue
         dentro = [y for p in re.findall(r"\(([^)]*)\)?", item) for y in re.split(r"[;,]", p)]
-        s = [z for y in dentro if (z := sitio_caura(y)) and z not in ("rio_chajura", "rio_marajano", "rio_canaracuni")
+        s = [z for y in dentro if (z := sitio_caura(y)) and z not in ("rio_chajura", "rio_marajano", "cerro_marajano", "rio_canaracuni")
              or (z := sitio_caura(y)) and re.search("Maigualida|Caura", fuera)]
         prin = [z for y in fuera.split(",") if (z := sitio_caura(y))]
         # un cerro o un caño con nombre propio manda sobre lo que lleve entre paréntesis
