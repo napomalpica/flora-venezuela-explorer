@@ -50,7 +50,7 @@ Sources are never merged: a catalogue citing a plant for a state is not the same
 
 ## How to cite
 
-> Malpica, N. H. 2026. Flora vascular de Venezuela: explorador botánico y geoespacial. Versión 1.0. Software y base de datos. https://flora-venezuela-explorer.pages.dev
+> Malpica, N. 2026. Flora vascular de Venezuela: explorador botánico y geoespacial. Versión 1.0. Software y base de datos. https://flora-venezuela-explorer.pages.dev
 
 Each species page has its own citation. If you use a specific fact, please also cite the work it comes from.
 
@@ -72,4 +72,4 @@ Report it from the species page, [on GitHub](https://github.com/napomalpica/flor
 
 ---
 
-**Napoleón H. Malpica** · [napomalpica@gmail.com](mailto:napomalpica@gmail.com)
+**Napoleon Malpica** · [ORCID 0009-0003-0355-5570](https://orcid.org/0009-0003-0355-5570) · [napomalpica@gmail.com](mailto:napomalpica@gmail.com)

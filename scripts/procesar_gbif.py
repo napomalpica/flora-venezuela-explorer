@@ -15,7 +15,7 @@ Salidas:
 Cita oficial de la descarga GBIF:
   GBIF.org (22 November 2026) GBIF Occurrence Download https://doi.org/10.15468/dl.ap459n
 
-Desarrollado por Napoleón H. Malpica
+Desarrollado por Napoleon Malpica
 """
 
 import os

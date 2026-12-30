@@ -972,11 +972,11 @@ def c30_version() -> None:
     js = (ROOT / "docs" / "explorador" / "js" / "config.js").read_text(encoding="utf-8")
     js = js[js.index("export const PROYECTO"):]
     js = js[:js.index("};")]
-    p = dict(re.findall(r'^  (autores|anio|version|doi|titulo|sitio): "([^"]*)"', js, re.M))
+    p = dict(re.findall(r'^  (autores|nombre|orcid|anio|version|doi|titulo|sitio): "([^"]*)"', js, re.M))
     cita = f"{p['autores']} {p['anio']}. {p['titulo']}. Versión {p['version']}. Software y base de datos. " + (f"https://doi.org/{p['doi']}" if p["doi"] else p["sitio"])
     cff = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
-    faltan = [f for f in ("README.md", "README.en.md") if cita not in (ROOT / f).read_text(encoding="utf-8")]
-    faltan += [f"CITATION.cff: {t}" for t in (f'version: "{p["version"]}"', f'title: "{p["titulo"]}"', f'url: "{p["sitio"]}"') + ((f'doi: {p["doi"]}',) if p["doi"] else ()) if t not in cff]
+    faltan = [f for f in ("README.md", "README.en.md") if any(t not in (ROOT / f).read_text(encoding="utf-8") for t in (cita, f"**{p['nombre']}**", p["orcid"]))]
+    faltan += [f"CITATION.cff: {t}" for t in (f'version: "{p["version"]}"', f'title: "{p["titulo"]}"', f'url: "{p["sitio"]}"', f'orcid: "https://orcid.org/{p["orcid"]}"') + ((f'doi: {p["doi"]}',) if p["doi"] else ()) if t not in cff]
     check(not faltan, f"versión {p['version']}, igual en la web, CITATION.cff y los README" + (f"; no coincide: {faltan}" if faltan else ""))
 
 

@@ -8,8 +8,9 @@ title: "Flora vascular de Venezuela: explorador botánico y geoespacial"
 type: software
 version: "1.0"
 authors:
-  - given-names: Napoleón Hely
+  - given-names: Napoleon
     family-names: Malpica
+    orcid: "https://orcid.org/0009-0003-0355-5570"
 repository-code: "https://github.com/napomalpica/flora-venezuela-explorer"
 url: "https://flora-venezuela-explorer.pages.dev"
 date-released: 2026-12-30

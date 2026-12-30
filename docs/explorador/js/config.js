@@ -417,7 +417,9 @@ export const licenciaHTML = (f) => (f.lic ? enlaceLic(f.lic) : f.etiqueta || "No
 export const pieLicencias = (base = "") => `<p><b>Licencias.</b> Código: ${enlaceLic(CC.mit)}. Tablas de curación y textos del autor: ${enlaceLic(CC.by4)}. Los datos de terceros pertenecen a sus autores y conservan su licencia: ejemplares de GBIF, ${enlaceLic(CC.bync4)}; PteridoPortal, ${enlaceLic(CC.cc0)}; WCVP, ${enlaceLic(CC.by3)}; Lista Roja de la UICN (copia en GBIF), árboles endémicos y GRIIS, ${enlaceLic(CC.by4)}. Las obras citadas y las capas de mapas sin licencia declarada siguen siendo de sus titulares. <b>Los datos que incluyen coordenadas de GBIF no pueden usarse con fines comerciales.</b> Ni las instituciones ni los autores citados avalan este sitio. <a href="${base}#/fuentes?sec=licencias">Todas las licencias y condiciones</a>.</p>`;
 
 export const PROYECTO = {
-  autores: "Malpica, N. H.",
+  autores: "Malpica, N.",
+  nombre: "Napoleon Malpica",   // igual que en su ORCID
+  orcid: "0009-0003-0355-5570",
   anio: "2026",
   version: "1.0",   // la misma que CITATION.cff y los README (control C30)
   doi: "",          // DOI de la versión en Zenodo, cuando exista (solo el identificador: 10.5281/zenodo.…)
@@ -436,11 +438,11 @@ export function enlacesAviso(nombre, url) {
   };
 }
 export const fechaConsulta = (d = new Date()) => d.toLocaleDateString("es-VE", { day: "numeric", month: "long", year: "numeric" });
-// «Malpica, N. H. 2026. Flora vascular de Venezuela: … Versión 1.0. Software y base de datos. https://…» (el DOI, si lo hay)
+// «Malpica, N. 2026. Flora vascular de Venezuela: … Versión 1.0. Software y base de datos. https://…» (el DOI, si lo hay)
 export const citaVersion = () =>
   `${PROYECTO.autores} ${PROYECTO.anio}. ${PROYECTO.titulo}. Versión ${PROYECTO.version}. Software y base de datos. ${PROYECTO.doi ? `https://doi.org/${PROYECTO.doi}` : PROYECTO.sitio}`;
 export const citaProyecto = (fecha = fechaConsulta()) => `${citaVersion()} (consultado: ${fecha}).`;
-// Ficha de una especie: «Malpica, N. H. 2026. Ficha de Aechmea fendleri Baker. En: Flora vascular … https://…/#/taxon/powo:… (consultado: …).»
+// Ficha de una especie: «Malpica, N. 2026. Ficha de Aechmea fendleri Baker. En: Flora vascular … https://…/#/taxon/powo:… (consultado: …).»
 export const citaFicha = (nombre, url, fecha = fechaConsulta()) =>
   `${PROYECTO.autores} ${PROYECTO.anio}. Ficha de ${nombre.replace(/\.$/, "")}. En: ${PROYECTO.titulo}. ${url} (consultado: ${fecha}).`;
 

@@ -56,7 +56,7 @@ Reglas científicas y de curación:
      data-curacion/homonimos_desempatados.csv y en una nota de la ficha (decisión del
      autor, 2026-12-03). GBIF no lo necesita: agrupa por la especie que GBIF ya asignó.
 
-Desarrollado por Napoleón H. Malpica
+Desarrollado por Napoleon Malpica
 """
 
 import os

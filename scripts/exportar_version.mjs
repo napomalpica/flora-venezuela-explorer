@@ -205,7 +205,7 @@ tabla("00_diccionario.csv", "Explicación de cada columna.", [["archivo", "Tabla
   [...TABLAS].flatMap(([a, , cs]) => cs.map(([c, e]) => [a, c, e])));
 const IU = DB.meta.iucn_lista;
 escribir("LICENCIA.txt", `Flora vascular de Venezuela, versión ${VERSION} de los datos
-Copyright (c) ${C.PROYECTO.anio} Napoleón H. Malpica
+Copyright (c) ${C.PROYECTO.anio} ${C.PROYECTO.nombre}
 
 La compilación, la curación y las tablas se publican con la licencia Creative Commons
 Atribución 4.0 Internacional (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/deed.es
