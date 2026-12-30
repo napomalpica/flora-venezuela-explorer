@@ -619,6 +619,8 @@ for (const [OID, CORTA] of [["flora_llanos_duno_2007", "Flora de los Llanos"], [
   const enFam = [...DB.families.values()].flat(), enGen = [...DB.genera.values()].flat();
   check(enFam.length === DB.species.length && enGen.length === DB.species.length && limpia(enFam) && limpia(enGen), "R19 familias y géneros suman el total, sin cuestionadas");
   check(limpia(applyFilters(F({}))) && limpia(applyFilters(F({ bio: "1" }))) && eqSet(ids(applyFilters(F({ resp: "4" }))), q), "R19 sin marcar el nivel 4 no aparece ninguna; al marcarlo, todas");
+  check(DB.cuestionadas.every((s) => store.estatusDe(s) === cfg.ESTATUS_SIN_CONFIRMAR.label) && DB.species.every((s) => store.estatusDe(s) === DB.meta.bio_statuses[s.bio])
+    && ["0", "1", "2", "3"].every((b) => !applyFilters(F({ resp: "4", bio: b })).length), "R19 las cuestionadas figuran con «Estatus sin confirmar» y ningún estatus las trae; las demás, con el suyo");
   const claves = ["family", "bio", "resp", "clade", "src"];
   const P = facetPools(F({}), claves), P4 = facetPools(F({ resp: "4", bio: "1" }), claves);
   check(limpia(P.res) && limpia(P.pool("bio")) && P.pool("resp").length === FLORA.size && P4.res.length === applyFilters(F({ resp: "4", bio: "1" })).length, "R19 conteos de los filtros coherentes con la lista");

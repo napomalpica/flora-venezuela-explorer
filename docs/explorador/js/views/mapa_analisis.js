@@ -48,7 +48,7 @@ export function createAnalyzer(ctx) {
   function showSelection(area) {
     if (!ensureLayers()) { S.mapReady?.then(() => showSelection(S.area)); return; }
     const isCustom = area && area.type === "custom";
-    S.map.getSource("ana-sel").setData({ type: "FeatureCollection", features: isCustom ? [area.geom] : [] });
+    S.map.getSource("ana-sel").setData({ type: "FeatureCollection", features: isCustom ? [area.geom] : area?.sinArea || [] });
     S.map.getSource("ana-hits").setData({ type: "FeatureCollection", features: isCustom ? area.report.hitFeatures : [] });
     raise();
   }
@@ -492,7 +492,7 @@ export function createAnalyzer(ctx) {
       const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${slug(S.area.name)}.geojson`; a.click();
     });
     $("#ana-print", panel)?.addEventListener("click", () => window.print());
-    $("#ana-detail", panel)?.addEventListener("click", () => runFromLayerArea(S.area));
+    $("#ana-detail", panel)?.addEventListener("click", () => (S.area.sinArea ? runZona({ items: S.area.sinArea.map((f) => ({ tipo: "estado", id: f.properties.id })) }) : runFromLayerArea(S.area)));
   }
 
   /** Detalle propio de esta zona: de dónde salen las plantas posibles y qué partes del mapa se dejaron fuera. */

@@ -4,7 +4,7 @@
 // scripts/build_web_data.py (species_payload) y se decodifica aquí en un único
 // lugar para mantener la coherencia Python ↔ JS.
 // =============================================================================
-import { PATHS, THREAT_LR, THREAT_IUCN, STATES, NATIONAL_SOURCES, STATE_LIST_KEYS, COUNTED_KEYS, EVIDENCE, cuentaComoPresencia, usarMetaEnCitas, RESPALDO_NIVELES, INVASORAS } from "./config.js";
+import { PATHS, THREAT_LR, THREAT_IUCN, STATES, NATIONAL_SOURCES, STATE_LIST_KEYS, COUNTED_KEYS, EVIDENCE, cuentaComoPresencia, usarMetaEnCitas, RESPALDO_NIVELES, INVASORAS, ESTATUS_SIN_CONFIRMAR } from "./config.js";
 
 const cache = new Map();
 
@@ -519,6 +519,8 @@ export const estatusOpciones = () => DB.meta.bio_statuses.flatMap((l, i) => [
   [String(i), l, false],
   ...(DB.invLoaded ? Object.entries(INVASORAS).filter(([, d]) => d.bio === i).map(([k, d]) => [`${i}.${k}`, d.label, true]) : []),
 ]);
+/** Estatus que se muestra de una especie; las que no se cuentan no lo tienen confirmado. */
+export const estatusDe = (sp) => (sp.cuenta ? DB.meta.bio_statuses[sp.bio] : ESTATUS_SIN_CONFIRMAR.label);
 export const estatusLabel = (v) => {
   const [b, c] = String(v).split(".");
   return INVASORAS[c]?.label || DB.meta.bio_statuses[b] || v;
@@ -542,7 +544,7 @@ export function matchOne(key, v, sp) {
     case "genus": return sp.genus === v;
     case "clade": return String(sp.cladeIdx) === v;
     case "habit": return String(sp.habitIdx) === v;
-    case "bio": { const [b, c] = v.split("."); return String(sp.bio) === b && (c == null || sp.inv === c); }
+    case "bio": { const [b, c] = v.split("."); return sp.cuenta && String(sp.bio) === b && (c == null || sp.inv === c); }
     case "lr": return sp.lr === v;
     case "iu": return sp.iu === v;
     case "src": return sp.src.includes(Number(v));
