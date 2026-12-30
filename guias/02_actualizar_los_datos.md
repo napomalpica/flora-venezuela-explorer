@@ -38,7 +38,7 @@ Cada caso ejecuta solo lo necesario. Si dudas, ejecuta `base`: rehace casi todo 
 | La capa de formaciones vegetales (shapefile) o `formaciones_libro_rojo.csv` | `python actualizar_portal.py gis` |
 | Una obra regional nueva, su lista de especies (`data-fuentes/regionales/csv/`), su ficha en `catalogo_obras.csv` o su polígono | `python actualizar_portal.py regionales` |
 | Solo citas de obras, `altitud_formaciones.csv` o `obras_complemento.csv` | `python scripts/build_explorador_data.py --pasos obras` |
-| Solo los polígonos de `docs/data/zonas_regionales.geojson` | `python scripts/build_explorador_data.py --pasos areas,celdas` |
+| Solo los polígonos de `docs/data/zonas_regionales.geojson` | `python scripts/build_explorador_data.py --pasos areas,celdas` (rehace también `zonas_web.json`, la copia que descarga la web) |
 | La capa de municipios o `municipios_nombres.csv` | `python scripts/municipios.py`, `python scripts/municipios_especies.py` y `python scripts/build_explorador_data.py --pasos areas,celdas` |
 | Solo los nombres en español de WCVP (`tdwg_es.csv`) | `python scripts/build_explorador_data.py --pasos wcvp` |
 | El modelo de elevación (relieve del mapa) | `python scripts/build_relieve.py` |

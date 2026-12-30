@@ -5,7 +5,7 @@ import { dibujarEsequibo } from "../esequibo.js";
 import { evidenceDef, orderedKeys } from "../evidence.js";
 import { obraDocumentaEstado } from "../analisis.js";
 import { STATES, CONS, consInk, BASEMAPS, EVIDENCE, REFS, refFull, STATE_LIST_KEYS, COUNTED_KEYS, AUDIT_KEYS, EVIDENCE_BY_KEY, cuentaComoPresencia, refName, refIn, refCite, refParen, citaEnTexto, notaPosterior, synStatus, RESPALDO_NIVELES, NOMBRES_CUESTIONADOS, CUESTIONADA_DOCUMENTADA, ENDEMISMO_DUDA, CUESTIONADA_POWO, REGISTRO_DUDOSO, INVASORAS, gradoInvasion, citaFicha, enlacesAviso, PROYECTO, CORRECCIONES_GBIF, ESTATUS_CULTIVADA, COLUMNA_FICHA, RESPALDO_MOTIVOS } from "../config.js";
-import { $, $$, esc, safeUrl, fmt, nEspecies, sciName, sciAuth, consBadge, evBadge, toast, ICONS, loadVendor, mapTouchOptions, MAP_LOCALE } from "../ui.js";
+import { $, $$, esc, safeUrl, fmt, nEspecies, sciName, sciAuth, consPills, evBadge, toast, ICONS, loadVendor, mapTouchOptions, MAP_LOCALE } from "../ui.js";
 
 let miniMap = null;
 let renderTok = 0;   // una ficha que termina de cargar después de abrir otra no se pinta
@@ -41,6 +41,7 @@ export async function render(root, { args }) {
   const C = consDB?.species[String(sp.id)] || {};
   // Protólogo o literatura taxonómica: una entrada por lectura de la obra (protologos.json)
   const P = protoDB?.species[String(sp.id)] || [];
+  const nRevs = new Set(P.map((r) => r.cita)).size;   // publicaciones distintas: fuente aparte de las floras y estudios
   // Endémica según POWO que otras obras citan también fuera del país (endemismo_en_duda.json)
   const ED = dudaDB?.species[String(sp.id)] || [];
   // Ejemplares sin coordenadas, con el estado de su etiqueta (ejemplares_etiqueta.json)
@@ -142,8 +143,7 @@ export async function render(root, { args }) {
         ${G ? `<span class="pill ${G[1] ? "pill-doubt" : "pill-warn"}" title="${esc(`Según ${refIn("griis")}`)}">${G[1] ? "Exótica invasora" : "Exótica"} · GRIIS</span>` : ""}
         ${AV ? `<span class="pill ${AV.aviso.cls}" title="${esc(AV.explica)}">${esc(AV.label)}</span>` : ""}
         ${R?.q && R.n === 1 ? `<a class="pill ${CUESTIONADA_POWO.cls}" href="#sec-general" title="${esc(CUESTIONADA_POWO.titulo)}">${esc(CUESTIONADA_POWO.short)}</a>` : ""}
-        ${sp.lr !== "NE" ? `<span class="pill-c">Libro Rojo ${consBadge(sp.lr, `${refName("libroRojo")}`)}</span>` : ""}
-        ${sp.iu !== "NE" ? `<span class="pill-c">UICN ${consBadge(sp.iu, "UICN")}</span>` : ""}
+        ${consPills(sp)}
       </div>
       ${nombresComunesObras(vernDB, sp)}
       ${sp.vern ? `<p class="vern-line">Nombres comunes que registra la UICN, también de otros países: ${esc(sp.vern)}</p>` : ""}
@@ -258,7 +258,7 @@ export async function render(root, { args }) {
           return `<li><p>${o ? `${esc(o.cita_completa)}${safeUrl(o.url) ? ` <a href="${esc(safeUrl(o.url))}" target="_blank" rel="noopener">Enlace ↗</a>` : ""}` : esc(r.id)}</p>
             ${pdfRefs.has(r.id) ? `<p class="small">Se nombra en: ${pageRefs(pdfRefs.get(r.id), pdfc)}</p>` : ""}
             ${detalleEstudio(r, o, sp, obras, ev)}</li>`;
-        }).join("")}</ol>` : `<p class="muted">Ninguna de las ${fmt(obras.size)} floras y estudios que reúne el portal la cita.</p>`}
+        }).join("")}</ol>` : `<p class="muted">Ninguna de las ${fmt(obras.size)} floras y estudios que reúne el portal la cita.${nRevs ? ` Sí la ${nRevs === 1 ? "cita una publicación" : `citan ${fmt(nRevs)} publicaciones`} de «Descripción original y revisiones», en «Distribución en Venezuela».` : ""}</p>`}
         <h3>Referencias citadas en esta ficha</h3>
         <ul class="biblio refs" id="refs-ficha"></ul>
         <h3>La especie en otras bases de datos</h3>
@@ -297,7 +297,8 @@ export async function render(root, { args }) {
       </div>
       <div class="side-card facts-mini">
         ${[[statesPres.length, "estado", "estados"], [[E.gg, E.gp].flatMap((x) => Object.values(x || {})).reduce((a, b) => a + b, 0), "ejemplar con coordenadas", "ejemplares con coordenadas"],
-          [(F.regionales || []).length, "flora o estudio", "floras y estudios"], [sp.synonyms.length, "sinónimo", "sinónimos"]].map(([n, uno, varios]) => `<div><b>${fmt(n)}</b><span>${n === 1 ? uno : varios}</span></div>`).join("")}
+          [(F.regionales || []).length, "flora o estudio", "floras y estudios"],
+          ...(nRevs ? [[nRevs, "descripción o revisión", "descripciones y revisiones"]] : []), [sp.synonyms.length, "sinónimo", "sinónimos"]].map(([n, uno, varios]) => `<div><b>${fmt(n)}</b><span>${n === 1 ? uno : varios}</span></div>`).join("")}
       </div>
       <a class="btn-primary block" href="#/mapa?q=${encodeURIComponent(sp.name)}${sp.cuenta ? "" : `&resp=${sp.resp}`}&capas=estados,gps">Abrir en el mapa</a>
     </aside>

@@ -485,6 +485,7 @@ export const PATHS = {
   // Datos de cada ficha, repartidos en bloques por especie: tablas comunes; los bloques, en store.js → getFicha
   fichaComun: "data/ficha/comun.json",
   areasGps: "data/areas_gps.json",
+  zonas: "data/zonas_web.json",   // áreas de estudio, cada polígono una sola vez (scripts/zonas_web.py): store.js → getZonas
   obras: "data/obras.json",
   pdfCitas: "data/pdf_citas.json",
   conservacion: "data/conservacion.json",
@@ -962,7 +963,7 @@ export const LAYERS = [
   {
     id: "zonas", group: "literatura", areaType: "zonas", selectable: true, defaultOn: false,
     label: "Áreas de estudio de obras regionales",
-    path: PORTAL + "zonas_regionales.geojson", nameProp: "nombre", idProp: "id_obra",
+    path: PATHS.zonas, nameProp: "nombre", idProp: "id_obra",
     citation: "El sitio de cada estudio sale de las coordenadas, el mapa o la localidad que da la propia publicación.",
     info: "Dónde se hizo cada estudio de plantas. Pulsa un área o un punto para ver la publicación y las plantas que cita.",
   },

@@ -263,23 +263,58 @@ export function search(q, limit = 12) {
   return out;
 }
 
-// ¿Se distinguen en una sola letra (cambiada, de más, de menos o dos vecinas invertidas)?
-function unaLetra(a, b) {
-  if (Math.abs(a.length - b.length) > 1 || a === b) return false;
-  let i = 0;
-  while (i < a.length && a[i] === b[i]) i++;
-  const x = a.slice(i), y = b.slice(i);
-  return x.slice(1) === y.slice(1) || x.slice(1) === y || x === y.slice(1) || (x[0] === y[1] && x[1] === y[0] && x.slice(2) === y.slice(2));
+// «¿Quisiste decir…?»: nombres parecidos a un texto que no da ningún resultado (handroantus → Handroanthus).
+// Solo se proponen; nunca se busca otro nombre sin que el lector lo elija. Una palabra se compara con géneros,
+// familias, epítetos y nombres comunes; varias, con nombres completos. Hasta 1 letra de diferencia en textos
+// de 4 a 6 letras y hasta 2 en los más largos (cambiar dos letras vecinas de orden cuenta como una).
+// Devuelve entradas como las de search (una especie lleva a su ficha) o {t: "dym", label}: una palabra que buscar.
+function distancia(a, b, max) {
+  if (Math.abs(a.length - b.length) > max) return NO;
+  let p2 = [], p = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const c = [i];
+    let min = i;
+    for (let j = 1; j <= b.length; j++) {
+      c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) c[j] = Math.min(c[j], p2[j - 2] + 1);
+      if (c[j] < min) min = c[j];
+    }
+    if (min > max) return NO;
+    p2 = p; p = c;
+  }
+  return p[b.length] <= max ? p[b.length] : NO;
 }
-/** Cuando una búsqueda no da nada: nombres que se distinguen de lo escrito en una sola letra. */
-export function parecidos(q, limit = 5) {
-  const nq = norm(q).trim(), kq = clave(q);
-  if (nq.length < 5) return [];
-  const out = [], vistos = new Set();
-  const pon = (e) => { const id = e.sp ? e.sp.id : e.label; if (!vistos.has(id)) { vistos.add(id); out.push(e); } };
-  for (const e of DB.searchIndex) if (unaLetra(e.k, nq)) pon(e);
-  for (const e of DB.vernIndex) if (unaLetra(e.k, kq)) pon({ t: "vern", k: e.k, label: e.label, ...plantas(e) });
-  return out.sort((a, b) => (b.sp?.cuenta ?? 1) - (a.sp?.cuenta ?? 1)).slice(0, limit);
+let palabras = null;   // palabra suelta → {label, r: rango, n: cuántas entradas la llevan}
+function indicePalabras() {
+  if (palabras) return palabras;
+  palabras = new Map();
+  const pon = (k, label, r) => { const e = palabras.get(k); if (!e) palabras.set(k, { label, r, n: 1 }); else { e.n++; if (r < e.r) { e.r = r; e.label = label; } } };
+  for (const e of DB.searchIndex) {
+    if (e.t === "gen" || e.t === "fam") pon(e.k, e.label, 0);
+    else if (e.t !== "imp") {   // las grafías de las obras no se proponen como palabra suelta
+      const [g, ep] = e.label.split(" ");
+      if (e.t === "syn") pon(norm(g), g, 2);   // género que hoy solo figura en sinónimos
+      if (ep && ep.length > 3) pon(norm(ep), ep, 3);
+    }
+  }
+  for (const e of DB.vernIndex) if (!e.k.includes(" ")) pon(e.k, e.label, 1);
+  return palabras;
+}
+export function parecidos(q, limit = 3) {
+  const nq = norm(q).replace(/\s+/g, " ");
+  if (nq.length < 4) return [];
+  const max = nq.length < 7 ? 1 : 2, hits = new Map();
+  const prueba = (k, label, r, n, e) => {
+    const d = distancia(nq, k, max);
+    if (d !== NO && !hits.has(k)) hits.set(k, { label, d, r, n, e });
+  };
+  if (!nq.includes(" ")) for (const [k, e] of indicePalabras()) prueba(k, e.label, e.r, e.n, { t: "dym", label: e.label });
+  else {
+    for (const e of DB.searchIndex) if (e.sp) prueba(e.k, e.label, e.t === "sp" ? 0 : 2, 1, e);
+    for (const e of DB.vernIndex) if (e.k.includes(" ")) prueba(e.k, e.label, 1, e.sps.length, { t: "vern", k: e.k, label: e.label, ...plantas(e) });
+  }
+  return [...hits.values()].sort((a, b) => a.d - b.d || a.r - b.r || b.n - a.n || a.label.localeCompare(b.label)).map((h) => h.e)
+    .filter((e, i, L) => !e.sp || L.findIndex((x) => x.sp === e.sp) === i).slice(0, limit);
 }
 
 // -- Registro de evidencias de una especie en un área -------------------------
@@ -435,6 +470,13 @@ export async function getFicha(sp) {
   return r;
 }
 export async function getFichas() { return loadJSON("fichas"); }
+// Áreas de estudio de las obras: zonas_web.json guarda cada polígono una vez; aquí se devuelve a cada área el suyo
+let zonasDB = null;
+export async function getZonas() {
+  const d = await loadJSON("zonas");
+  if (!zonasDB) zonasDB = { type: "FeatureCollection", features: d.areas.map(([properties, g]) => ({ type: "Feature", properties, geometry: d.geometrias[g] })) };
+  return zonasDB;
+}
 export async function getAreasGps() { return loadJSON("areasGps"); }
 export async function getEcoFlora() {
   const e = await loadJSON("ecoFlora");

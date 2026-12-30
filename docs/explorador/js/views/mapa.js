@@ -3,10 +3,10 @@
 //   carril de grupos | menú de capas/filtros | mapa | leyenda | panel de análisis
 // =============================================================================
 import { TECHO_ALTITUD_M, LAYERS, LAYER_GROUPS, ESFUERZO_VISTAS, BASEMAPS, DEFAULT_BASEMAP, STATES, CONS, CONS_ORDER, BIO_COLORS, EVIDENCE, EVIDENCE_BY_KEY, PAGE_SIZE, WORK_KEYS, EVIDENCE_GROUPS, NOMBRE_LLANO, VINCULOS_OBRA, DEFAULT_EV_KEYS, CHOR_DEFAULT_KEYS, COUNTED_KEYS, cuentaComoPresencia, REGIONES_PAISAJE, RESPALDO_NIVELES, INVASORAS, iucnDownloadDate, consLabel, consInk, csvCons, refName, citaEnTexto, REFS, ESEQUIBO } from "../config.js";
-import { DB, loadJSON, getEvidence, getGpsPoints, getCultivadas, getEjemplaresEtiqueta, getEcoFlora, getObras, getRespaldo, getInvasoras, nivelesRespaldo, nivelLabel, respSinContar, estatusOpciones, estatusLabel, leerFiltros, applyFilters, facetPools, FILTER_DEFAULTS, filtersActive, norm, multi, toggleValue, matchOne, taxonHref, vernCoincide } from "../store.js";
+import { DB, loadJSON, getZonas, getEvidence, getGpsPoints, getCultivadas, getEjemplaresEtiqueta, getEcoFlora, getObras, getRespaldo, getInvasoras, nivelesRespaldo, nivelLabel, respSinContar, estatusOpciones, estatusLabel, leerFiltros, applyFilters, facetPools, FILTER_DEFAULTS, filtersActive, norm, multi, toggleValue, matchOne, taxonHref, vernCoincide } from "../store.js";
 import { resolveArea, countEvidence, evidenceDef, matchEvidence, orderedKeys, presenceClass } from "../evidence.js";
 import { setQuery } from "../nav.js";
-import { $, $$, esc, fmt, pct, h, sciName, sciAuth, consBadge, evBadge, barList, stackBar, widget, fold, pager, downloadCSV, slug, toast, ICONS, loadVendor, mqPhone, mapTouchOptions, MAP_LOCALE, respaldoAyuda, notaSinContar, estatusAyuda, errorCarga } from "../ui.js";
+import { $, $$, esc, fmt, pct, h, sciName, sciAuth, consPills, evBadge, barList, stackBar, widget, fold, pager, downloadCSV, slug, toast, ICONS, loadVendor, mqPhone, mapTouchOptions, MAP_LOCALE, respaldoAyuda, notaSinContar, estatusAyuda, errorCarga } from "../ui.js";
 import { createAnalyzer } from "./mapa_analisis.js";
 import { obraDocumentaEstado } from "../analisis.js";
 import { perfilHTML, perfilBreve } from "../perfil.js";
@@ -315,7 +315,7 @@ const layerDef = (id) => LAYERS.find((l) => l.id === id);
 
 async function loadLayerGeo(L) {
   if (S.geo[L.id]) return S.geo[L.id];
-  const gj = await loadJSON(`layer_${L.id}`, L.path);
+  const gj = L.id === "zonas" ? await getZonas() : await loadJSON(`layer_${L.id}`, L.path);
   // Índice de feature estable (coincide con la clave usada por el pipeline).
   gj.features.forEach((f, i) => { f.properties = { ...(f.properties || {}), _i: i }; });
   S.geo[L.id] = gj;
@@ -1193,7 +1193,7 @@ function speciesList(sel) {
     <ol class="sp-list">${slice.map(({ sp, r }) => `
       <li>
         <div class="sp-main"><a href="${taxonHref(sp)}">${sciAuth(sp.name, sp.author)}</a> <span class="fam">${esc(sp.family)}</span></div>
-        <div class="sp-meta">${sp.bio === 0 ? '<span class="pill pill-end">Endémica</span>' : sp.bio >= 2 ? `<span class="pill pill-intro">${esc(DB.meta.bio_statuses[sp.bio].split(" /")[0])}</span>` : ""}${sp.lr !== "NE" ? consBadge(sp.lr, `${refName("libroRojo")}`, "LR") : ""}${sp.iu !== "NE" ? consBadge(sp.iu, "UICN", "UICN") : ""}</div>
+        <div class="sp-meta">${sp.bio === 0 ? '<span class="pill pill-end">Endémica</span>' : sp.bio >= 2 ? `<span class="pill pill-intro">${esc(DB.meta.bio_statuses[sp.bio].split(" /")[0])}</span>` : ""}${consPills(sp)}</div>
         ${o ? lineaObra(o, sp, r) : `<div class="sp-ev">${evBadges(r)}</div>
         <div class="sp-extra">Altitud: ${sp.altMin == null && sp.altMax == null ? "sin datos" : `${fmt(sp.altMin ?? sp.altMax)}–${fmt(sp.altMax ?? sp.altMin)} m`} · Fuentes: ${sp.src.map((i) => esc(DB.meta.fuentes[i])).join(", ")}</div>`}
       </li>`).join("")}</ol>

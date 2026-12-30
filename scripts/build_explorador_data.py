@@ -110,6 +110,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import zonas_web
 from territorio import AREAS_VENEZUELA, TOLERANCIA_FRONTERA_GRADOS  # noqa: E402  (territorio venezolano en TDWG: VEN + VNA)
 from flora_hash import sellar  # noqa: E402
 from traducir_wcvp import area_tdwg, bioma, forma_de_vida, tabla_tdwg  # noqa: E402
@@ -1676,6 +1677,7 @@ def main():
         build_evidence(states_full, flora, load_json(DATA / "fichas_detalle.json"), points)
     if "areas" in pasos:
         build_area_gps(points)
+        zonas_web.escribir()   # copia de las áreas de estudio que descarga la web
     if "wcvp" in pasos:
         build_wcvp(flora)
     if "catalogo" in pasos:

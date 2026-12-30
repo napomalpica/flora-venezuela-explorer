@@ -1,10 +1,10 @@
 // Catálogo de especies con facetas (conteos exactos, excluyendo la propia faceta).
-import { DB, facetPools, FILTER_DEFAULTS, getEvidence, getConservacion, getObras, getRespaldo, getInvasoras, nivelesRespaldo, nivelLabel, respSinContar, estatusOpciones, estatusLabel, leerFiltros, matchOne, multi, toggleValue, norm, taxonHref, coincidencia, parecidos, vernCoincide, vernPrincipal } from "../store.js";
+import { DB, applyFilters, facetPools, FILTER_DEFAULTS, getEvidence, getConservacion, getObras, getRespaldo, getInvasoras, nivelesRespaldo, nivelLabel, respSinContar, estatusOpciones, estatusLabel, leerFiltros, matchOne, multi, toggleValue, norm, taxonHref, coincidencia, parecidos, vernCoincide, vernPrincipal } from "../store.js";
 import { setQuery } from "../nav.js";
 import { evidenceDef } from "../evidence.js";
 import { estadosConPresencia } from "../analisis.js";
 import { CONS, CONS_ORDER, PAGE_SIZE, BIO_COLORS, STATE_LIST_KEYS, consLabel, csvCons, refName, RESPALDO_NIVELES, INVASORAS } from "../config.js";
-import { $, $$, esc, fmt, nEspecies, sciName, sciAuth, consBadge, evBadge, pager, downloadCSV, ICONS, debounce, mqCompact, respaldoAyuda, respaldoPill, notaSinContar, estatusAyuda } from "../ui.js";
+import { $, $$, esc, fmt, nEspecies, sciName, sciAuth, consPills, evBadge, pager, downloadCSV, ICONS, debounce, mqCompact, respaldoAyuda, respaldoPill, notaSinContar, estatusAyuda } from "../ui.js";
 
 let st = { f: FILTER_DEFAULTS(), page: 1, sort: "name", famQ: "", res: [], P: null };
 let root;
@@ -176,11 +176,13 @@ function drawResults() {
       ${res.length ? pager(st.page, pages) : `<p class="empty">No hay especies con esta combinación de filtros.</p>${sugerencias()}`}`;
 }
 
-// Sin resultados: nombres que se distinguen del buscado en una letra
+// Texto sin ningún resultado, ni quitando los demás filtros: nombres parecidos que sí los dan
 function sugerencias() {
-  const L = st.f.q ? parecidos(st.f.q) : [];
-  if (!L.length) return "";
-  return `<p>¿Quisiste decir ${L.map((e) => (e.sp && e.t !== "vern" ? `<a href="${taxonHref(e.sp)}">${sciName(e.label)}</a>` : `<a href="#/especies?q=${encodeURIComponent(e.label)}">${esc(e.label)}</a>`)).join(", ")}?</p>`;
+  if (!st.f.q || applyFilters({ ...FILTER_DEFAULTS(), q: st.f.q }, DB.todas).length) return "";
+  const con = (q) => ({ ...st.f, q });
+  const L = parecidos(st.f.q).filter((e) => applyFilters(con(e.label)).length);
+  const href = (e) => (e.sp && e.t !== "vern" ? taxonHref(e.sp) : `#/especies?${new URLSearchParams(Object.entries(con(e.label)).filter(([, v]) => v !== ""))}`);
+  return L.length ? `<p class="dym">¿Quisiste decir ${L.map((e) => `<a href="${href(e)}">${e.sp && e.t !== "vern" ? sciName(e.label) : esc(e.label)}</a>`).join(" o ")}?</p>` : "";
 }
 
 // Un nombre común no identifica una planta: se dice cuántas lo llevan
@@ -231,7 +233,7 @@ function row(s) {
   return `<li class="result">
     <div class="r-name"><a href="${taxonHref(s)}">${sciAuth(s.name, s.author)}</a>${vern ? ` <span class="vern">${vern}</span>` : ""}</div>
     <div class="r-meta"><a href="#/familia/${encodeURIComponent(s.family)}">${esc(s.family)}</a> · ${esc(s.habit)} · <span class="bio bio-${s.bio}">${esc(bio)}${INVASORAS[s.inv] ? ` › ${esc(estatusLabel(`${s.bio}.${s.inv}`))}` : ""}</span>${s.synCount ? ` · ${fmt(s.synCount)} sinónimo${s.synCount > 1 ? "s" : ""}` : ""}</div>
-    <div class="r-badges">${s.lr !== "NE" ? consBadge(s.lr, refName("libroRojo"), "LR") : ""}${s.iu !== "NE" ? consBadge(s.iu, "UICN", "UICN") : ""}${s.src.map((i) => evBadge(evidenceDef(`src${i}`))).join("")}${respaldoPill(s.resp)}</div>
+    <div class="r-badges">${consPills(s)}${s.src.map((i) => evBadge(evidenceDef(`src${i}`))).join("")}${respaldoPill(s.resp)}</div>
   </li>`;
 }
 

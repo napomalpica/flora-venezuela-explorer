@@ -23,12 +23,12 @@ export function setQuery(query, { replace = true } = {}) {
 // Autocompletado compartido (cabecera y portada)
 export function attachSuggest(input, box, { onPick } = {}) {
   let items = [], sel = -1, parecido = false;
-  const TYPE = { sp: "Especie", syn: "Sinónimo", imp: "Nombre usado en una publicación", vern: "Nombre común", gen: "Género", fam: "Familia" };
+  const TYPE = { sp: "Especie", syn: "Sinónimo", imp: "Nombre usado en una publicación", vern: "Nombre común", gen: "Género", fam: "Familia", dym: "Nombre parecido" };
   const go = (it) => {
     box.hidden = true;
     if (onPick) onPick(it);
     if (it.t === "fam") location.hash = `#/familia/${encodeURIComponent(it.label)}`;
-    else if (it.t === "vern" && !it.sp) location.hash = `#/especies?q=${encodeURIComponent(it.label)}`;   // lo llevan varias plantas
+    else if (it.t === "dym" || (it.t === "vern" && !it.sp)) location.hash = `#/especies?q=${encodeURIComponent(it.label)}`;   // lo llevan varias plantas
     else if (it.t === "gen") location.hash = `#/especies?genus=${encodeURIComponent(it.label)}`;
     else location.hash = taxonHref(it.sp);
     input.blur();
