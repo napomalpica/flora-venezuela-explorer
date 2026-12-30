@@ -273,6 +273,22 @@ OBRAS = {
         "con_autor": True,
         "especies": 8, "fuente_total": "Resultados: ocho especies de Cleome",
     },
+    "orquideoflorula_la_cuchilla_leopardi_2010": {
+        "cita": "Leopardi 2010, Tabla 1",
+        "con_autor": True,
+        "especies": 47, "fuente_total": "Resultados (p. 542): 47 especies",
+        "diferencia": "47 = 41 que cuentan + 4 que la obra solo da como afines («aff.») + Lockhartia sp. y Mormodes sp.",
+        "no_cuentan": {
+            "Cyrtopodium aff. willmorei": "la obra solo la da como afín",
+            "Epidendrum secundum": "la obra la da como «vel sp. aff.»",
+            "Epidendrum aff. siphonosepalum": "la obra solo la da como afín",
+            "Govenia utriculata": "la obra la da como «vel sp. aff.»",
+        },
+    },
+    "manglares_la_tortuga_del_monaco_2010": {
+        "cita": "Del Mónaco et al. 2010",
+        "especies": 4, "fuente_total": "Tabla 1 (p. 305) y praderas de Thalassia (p. 301): 3 mangles y 1 hierba marina",
+    },
     "orquideoflorula_araya_leopardi_2009": {
         "cita": "Leopardi et al. 2009",
         "con_autor": True,

@@ -52,6 +52,7 @@ from pathlib import Path
 import unicodedata
 
 import pymupdf
+from territorio import TECHO_ALTITUD_M  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 REG = ROOT / "data-fuentes" / "regionales"
@@ -870,12 +871,12 @@ def altitud(texto: str, punto_y_coma: bool = False):
     ml = (RE_ALT_LISTA_PC if punto_y_coma else RE_ALT_LISTA).search(texto)
     if ml:
         cifras = [int(x) for x in re.findall(r"\d{2,4}", ml.group(1))]
-        return (min(cifras), max(cifras)) if max(cifras) <= 5000 else ("", "")
+        return (min(cifras), max(cifras)) if max(cifras) <= TECHO_ALTITUD_M else ("", "")
     m = RE_ALT.search(texto) or RE_ALT_SIN_SNM.search(texto)
     if not m:
         return "", ""
     cifras = [int(g.replace(".", "")) for g in m.groups() if g]
-    return (min(cifras), max(cifras)) if max(cifras) <= 5000 else ("", "")
+    return (min(cifras), max(cifras)) if max(cifras) <= TECHO_ALTITUD_M else ("", "")
 
 
 # Siglas de los estados en Briceño & Morillo (2002, PDF pp. 4-5; 2006, p. 91). Una sigla incompleta solo se

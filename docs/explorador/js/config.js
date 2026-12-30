@@ -7,6 +7,9 @@
 // los datos reales: un tipo sin registros en el área no se muestra.
 // =============================================================================
 
+// Techo de altitud del país (m); el mismo valor que scripts/territorio.py → TECHO_ALTITUD_M (control C9)
+export const TECHO_ALTITUD_M = 5000;
+
 // Carpeta de datos del portal (docs/data). En la página publicada se redefine
 // con window.FLORA_PORTAL_DATA antes de cargar los módulos.
 export const PORTAL = (typeof window !== "undefined" && window.FLORA_PORTAL_DATA) || "../data/";

@@ -50,6 +50,7 @@ import pymupdf
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_web_data as bwd  # noqa: E402
 import extraer_listas_regionales as elr  # noqa: E402
+import indexar_pdfs_regionales  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 REG = ROOT / "data-fuentes" / "regionales"
@@ -209,6 +210,7 @@ def familias_transcripcion(id_obra: str) -> dict:
 
 
 def main():
+    indexar_pdfs_regionales.exigir_pdfs()   # sin el PDF, una grafía ya unida se separaría
     with (REG / "catalogo_obras.csv").open(encoding="utf-8-sig") as fh:
         obras = [o for o in csv.DictReader(fh) if (o.get("activo") or "SI").strip().upper() == "SI"]
     listas = []

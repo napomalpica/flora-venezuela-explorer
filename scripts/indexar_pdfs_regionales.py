@@ -88,6 +88,15 @@ def obra_files():
     return out
 
 
+def exigir_pdfs():
+    """Se detiene si falta en esta copia el PDF declarado de alguna obra: sin él, sus especies perderían la
+    página en la ficha y sus grafías quedarían sin unir, sin que nada lo avisara (2026-12-30)."""
+    faltan = [f"{obra}: {rel}" for obra, info in sorted(obra_files().items()) for rel in info["files"]
+              if not (REG / rel).exists()]
+    if faltan:
+        raise SystemExit("[ERROR] Faltan PDF declarados en catalogo_obras.csv u obras_complemento.csv:\n  " + "\n  ".join(faltan))
+
+
 def main():
     t0 = time.time()
     fichas = json.loads((ROOT / "docs" / "data" / "fichas_detalle.json").read_text(encoding="utf-8"))
@@ -99,6 +108,7 @@ def main():
                 if len(n.split()) >= 2:
                     cited[r["id"]][int(sid)].add(n)
 
+    exigir_pdfs()
     files_by_obra = obra_files()
     archivos, sp_out, resumen = [], defaultdict(list), {}
     for obra, info in sorted(files_by_obra.items()):
@@ -108,9 +118,6 @@ def main():
         ok_files = []
         for rel in info["files"]:
             p = REG / rel
-            if not p.exists():
-                print(f"  [falta] {obra}: {rel}")
-                continue
             fi = len(archivos)
             # Solo la obra: el nombre y la ruta de los PDF del autor no se publican (decisión del autor,
             # 2026-12-12: la web cita las obras, nunca da acceso a sus archivos)
@@ -127,9 +134,10 @@ def main():
         found = 0
         for sp, names in cited[obra].items():
             hits = []
-            pats = [re.compile(r"\b" + re.escape(norm(n)).replace(r"\ ", r"\s+") + r"\b") for n in names]
+            # «in» descarta antes las páginas sin el texto: mismo resultado que la expresión sola, mucho más rápido
+            pats = [(norm(n), re.compile(r"\b" + re.escape(norm(n)).replace(r"\ ", r"\s+") + r"\b")) for n in names]
             for fi, pno, txt in pages:
-                if any(pt.search(txt) for pt in pats):
+                if any(t in txt and pt.search(txt) for t, pt in pats):
                     hits.append([fi, pno])
                     if len(hits) >= MAX_PAGES_PER_SPECIES:
                         break
@@ -140,10 +148,10 @@ def main():
                 abrev = []
                 for n in names:
                     g, ep = norm(n).split()[:2]
-                    abrev.append((re.compile(r"\b" + re.escape(g) + r"\b"),
+                    abrev.append((g, ep, re.compile(r"\b" + re.escape(g) + r"\b"),
                                   re.compile(r"\b" + re.escape(g[0]) + r"\.\s*" + re.escape(ep) + r"\b")))
                 for fi, pno, txt in pages:
-                    if any(pa.search(txt) and pg.search(txt) for pg, pa in abrev):
+                    if any(ep in txt and g in txt and pa.search(txt) and pg.search(txt) for g, ep, pg, pa in abrev):
                         hits.append([fi, pno])
                         if len(hits) >= MAX_PAGES_PER_SPECIES:
                             break

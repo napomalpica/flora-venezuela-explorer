@@ -32,6 +32,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from territorio import TECHO_ALTITUD_M  # noqa: E402
 
 CODES = set("AM AN AP AR BA BO CA CO DA DE DF FA GU LA ME MI MO NE PO SU TA TR YA ZU DC".split())
 # binomio; admite híbrido («Catasetum x tapiriceps», «× »), «aff.»/«cf.» y la grafía alternativa
@@ -314,7 +315,7 @@ def _entrada(cab, texto, familia, pagina):
         "alt_max": alts[0][1] if alts else None,
         "alt_texto": alt_txt.strip(),
         # errata del libro: mínimo impreso mayor que el máximo, o más de 5.000 m (techo de Venezuela)
-        "alt_rara": bool(alts) and (alts[0][1] > 5000 or (len(nums) >= 2 and nums[0] > nums[1])),
+        "alt_rara": bool(alts) and (alts[0][1] > TECHO_ALTITUD_M or (len(nums) >= 2 and nums[0] > nums[1])),
         "endemica": bool(re.search(r"\bEnd[ée]mica\b", propio)),
         "estatus": _estatus(propio if siguiente else texto),
         "habito": bool(HABITO.search(propio if siguiente else texto)),

@@ -17,7 +17,8 @@ Dos fuentes de afirmaciones, cada una con su obra, página y año:
      Las demás frases (cultivada, nom. nud., inédita, error de escritura, «aquí tratada como»…) no
      cuestionan la presencia de la especie y no se usan.
   2. Revisiones taxonómicas: filas de data-curacion/protologos_ubicacion.csv con evidencia
-     «revisión: nombre mal aplicado en Venezuela» o «revisión: excluida de la flora de Venezuela».
+     «revisión: nombre mal aplicado en Venezuela», «revisión: excluida de la flora de Venezuela» o
+     «revisión: presencia dudosa en Venezuela» (clase «dudosa»: solo una nota).
   3. WCVP/POWO, solo los nombres que decide el autor (2026-12-29): una obra los cita en Venezuela y Kew
      los da únicamente en otra región del mundo (data-curacion/nombres_fuera_de_area.csv; clase
      «fuera_de_area»).
@@ -54,6 +55,7 @@ ANIO_CATALOGO = 2008
 EVIDENCIA_REVISION = {
     "revisión: nombre mal aplicado en Venezuela": "mal_aplicado",
     "revisión: excluida de la flora de Venezuela": "excluida",
+    "revisión: presencia dudosa en Venezuela": "dudosa",
 }
 # Clases de afirmación (las mismas en el Catálogo y en las revisiones); texto llano para la web en
 # config.js → NOMBRES_CUESTIONADOS

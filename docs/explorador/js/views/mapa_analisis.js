@@ -3,7 +3,7 @@
 //   menú «Analizar» (dibujar, subir archivo, selección rápida), herramienta de
 //   dibujo, capas de selección/hallazgos y widgets del informe territorial.
 // =============================================================================
-import { STATES, CONS, refFull, refName, refCite, refIn, consLabel } from "../config.js";
+import { TECHO_ALTITUD_M, STATES, CONS, refFull, refName, refCite, refIn, consLabel } from "../config.js";
 import { DB } from "../store.js";
 import { analyzeSelection, selectionSummary, territoryCatalog, municipioNombre, getCeldas, TERRITORY_TYPES, citaPagina, readUploadedFile, normalizeUpload, FULL_COVER_PCT, ESTUDIO_EN_ZONA_PCT, ESTUDIO_ROCE_PCT, ALT_BAND_M, BORDE_FORMACION_PCT } from "../analisis.js";
 import { altitudExtremos } from "../perfil.js";
@@ -282,8 +282,8 @@ export function createAnalyzer(ctx) {
 
   // Paso 2: recortes opcionales, adaptados a la zona elegida
   function refineHTML(z, sum) {
-    const [d0, d1] = sum.alt || [0, 5000];
-    const top = d1 >= 5000, maxV = top ? 4800 : d1;   // 4.800 = última franja: hasta la cumbre de la zona
+    const [d0, d1] = sum.alt || [0, TECHO_ALTITUD_M];
+    const top = d1 >= TECHO_ALTITUD_M, maxV = top ? 4800 : d1;   // 4.800 = última franja: hasta la cumbre de la zona
     const real = altitudExtremos(sum.altitud);
     const lo = z.alt?.[0] ?? d0, hi = z.alt ? (z.alt[1] == null ? maxV : z.alt[1]) : maxV;
     const lab = (v) => (top && v >= 4800 ? `${real.hi} m` : `${fmt(v)} m`);
@@ -452,7 +452,7 @@ export function createAnalyzer(ctx) {
     const km2 = fmt(Math.max(1, Math.round(b.omitidoM2 / 1e6)));
     const art = articuloPlural(b.name);   // «las sabanas abiertas», «los bosques nublados»
     // Con rango de la bibliografía, los tramos omitidos se nombran por las franjas que quedan (keptLo/keptHi)
-    const lo = b.keptLo ?? b.lo, hi = b.keptHi === undefined ? b.hi : (b.hi == null ? null : Math.min(b.keptHi, 5000));
+    const lo = b.keptLo ?? b.lo, hi = b.keptHi === undefined ? b.hi : (b.hi == null ? null : Math.min(b.keptHi, TECHO_ALTITUD_M));
     const tramos = [b.demLo < lo ? `por debajo de ${fmt(lo)} m` : "", hi != null && b.demHi > hi ? `por encima de ${fmt(hi)} m` : ""].filter(Boolean).join(" y ");
     const fuera = b.omitidoM2 > 0;
     if (b.modo === "bibliografia") {

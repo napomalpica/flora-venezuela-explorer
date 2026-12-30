@@ -461,6 +461,9 @@ def c9_claves_presencia() -> None:
     print("\n== C9 claves que no son presencia por estado: Python = config.js")
     import re
     t = (ROOT / "docs" / "explorador" / "js" / "config.js").read_text(encoding="utf-8")
+    from territorio import TECHO_ALTITUD_M
+    m = re.search(r"export const TECHO_ALTITUD_M = (\d+);", t)
+    check(bool(m) and int(m.group(1)) == TECHO_ALTITUD_M, f"techo de altitud: config.js = territorio.py ({TECHO_ALTITUD_M} m)")
     bloque = t.split("export const EVIDENCE = [", 1)[1].split("\n];", 1)[0]
     cfg = set()
     for m in re.finditer(r'key: "(\w+)"(.*?)(?=\n  \},|\Z)', bloque, re.S):
@@ -822,6 +825,21 @@ def c24_areas_estudio() -> None:
     texto = {o: json.dumps(d, ensure_ascii=False) for o, d in comp.items()}
     faltan = [k for k in pares if json.dumps(k[1], ensure_ascii=False)[1:-1] not in texto[k[0]]]
     check(bool(pares) and not faltan, f"lugares_por_especie.csv: {len(pares)} especies de {len(comp)} obras con su lugar" + (f"; nombres que la obra no tiene: {faltan[:5]}" if faltan else ""))
+    # El estado de cada lugar: uno de los de su obra, y su área toca ese estado (tolerancia: el dibujo de la capa)
+    from shapely.geometry import shape
+    with (ROOT / "data-fuentes" / "regionales" / "catalogo_obras.csv").open(encoding="utf-8-sig", newline="") as f:
+        de_obra = {r["id_obra"]: set(r["estados"].split()) for r in csv.DictReader(f)}
+    with (CUR / "lugares_obras.csv").open(encoding="utf-8-sig", newline="") as f:
+        lugares = [(r["id_obra"], r["lugar"], set(r["estados"].replace("?", "").split()))
+                   for r in csv.DictReader(x for x in f if not x.startswith("#"))]
+    ajenos = [f"{o}#{l}" for o, l, st in lugares if not st or not st <= de_obra.get(o, set())]
+    capa = json.loads((EXP / "estados.geojson").read_text(encoding="utf-8"))["features"]
+    estados = {f["properties"]["id"]: shape(f["geometry"]).buffer(0) for f in capa}
+    areas = {(f["properties"]["id_obra"], f["properties"].get("lugar")): shape(f["geometry"]) for f in zonas}
+    lejos = [f"{o}#{l}" for o, l, st in lugares if (o, l) in areas
+             and min((estados[s].distance(areas[o, l]) for s in st if s in estados), default=0) > 0.05]   # ~5 km
+    check(not ajenos and not lejos, f"lugares_obras.csv: {len(lugares)} lugares, cada uno en un estado de su obra y sobre él en el mapa"
+                                    + (f"; estado ajeno a la obra: {ajenos[:5]}; lejos de su estado: {lejos[:5]}" if ajenos or lejos else ""))
 
 
 def c25_formaciones() -> None:
@@ -910,6 +928,19 @@ def c27_catalogo_impreso() -> None:
     check(not dobles, "una sola corrección aplicada por fila del Excel" + (f"; repetidas {dobles[:5]}" if dobles else ""))
 
 
+def c28_paginas_obras() -> None:
+    """Ninguna obra pierde las páginas de sus especies: pasaba sin aviso si faltaba su PDF al regenerar (2026-12-30)."""
+    print("\n== C28 Páginas de las obras regionales (pdf_citas.json)")
+    resumen = json.loads((EXP / "pdf_citas.json").read_text(encoding="utf-8"))["meta"]["resumen"]
+    citadas = {str(x[0]) for sp in json.loads((EXP / "evidencia.json").read_text(encoding="utf-8"))["species"].values()
+               for x in sp.get("reg", [])}
+    with (ROOT / "data-fuentes" / "regionales" / "catalogo_obras.csv").open(encoding="utf-8-sig", newline="") as fh:
+        con_pdf = {r["id_obra"] for r in csv.DictReader(fh) if r["archivo_pdf"].strip()}
+    faltan = sorted((con_pdf & citadas) - set(resumen))
+    check(not faltan, f"{len(con_pdf & citadas)} obras con PDF declarado, todas indexadas por páginas"
+                      + (f"; faltan {faltan[:5]}" if faltan else ""))
+
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")   # la consola de Windows (cp1252) no tiene «−»
     c1_estructura()
@@ -940,6 +971,7 @@ def main() -> int:
     c25_formaciones()
     c26_conservacion()
     c27_catalogo_impreso()
+    c28_paginas_obras()
     print()
     if fallos:
         print(f"{len(fallos)} comprobaciones fallidas.")

@@ -397,7 +397,7 @@ function cuestionadaBlock(R, RN, obras, sp, P) {
     const cita = !texto ? "" : ` <span class="small muted">${obra === "catalogo" ? `Texto del libro: «${esc(texto)}».` : esc(texto)}</span>`;
     const autores = quien(obra, pag);   // «Funk et al. (2007) dicen»; «El Nuevo Catálogo…» y «Dorr (2014)», en singular
     const plural = obra !== "catalogo" && obra !== "wcvp" && / et al\b| & /.test(autores);
-    return `${esc(autores)} ${plural ? dice.replace(/^dice /, "dicen ").replace(/^no la acepta /, "no la aceptan ").replace(/^no acepta /, "no aceptan ") : dice}.${cita}`;
+    return `${esc(autores)} ${plural ? dice.replace(/^dice /, "dicen ").replace(/^no la acepta /, "no la aceptan ").replace(/^no acepta /, "no aceptan ").replace(/^considera /, "consideran ").replace(/^solo (la )?registra /, "solo $1registran ") : dice}.${cita}`;
   });
   const T = R.n === 4 ? RN.aviso : R.n === 1 ? CUESTIONADA_POWO : R.n === 3 && soloDuda ? REGISTRO_DUDOSO : CUESTIONADA_DOCUMENTADA;
   const post = R.qp?.length ? `${R.qp.length > 1 ? "Obras posteriores sí la citan" : "Una obra posterior sí la cita"} en Venezuela (${R.qp.map((x) => esc(ref(x))).join("; ")})` : "";

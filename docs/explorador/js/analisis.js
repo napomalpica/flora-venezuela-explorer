@@ -22,7 +22,7 @@
 // Requiere turf (vendor/turf.min.js, cargado bajo demanda: ui.js → loadVendor).
 // =============================================================================
 import { DB, loadJSON, getEvidence, getGpsPoints, getObras, getEcoFlora, getMunicipios, newRecord, addWork } from "./store.js";
-import { PORTAL, STATE_LIST_KEYS, PRESENCE_KEYS, STATE_CONFIRM_KEYS, CHOR_DEFAULT_KEYS } from "./config.js";
+import { PORTAL, TECHO_ALTITUD_M, STATE_LIST_KEYS, PRESENCE_KEYS, STATE_CONFIRM_KEYS, CHOR_DEFAULT_KEYS } from "./config.js";
 import { loadVendor } from "./ui.js";
 
 export const FULL_COVER_PCT = 98;
@@ -469,7 +469,7 @@ async function altitudReal(items, franjas, recortada = false) {
   let lo = Math.min(...rs.map((r) => r[0])), hi = alto[2], cumbre = alto[3] == null ? null : Z.meta.cumbres[alto[3]];
   if (recortada) {
     lo = Math.max(lo, franjas[0]);
-    if (franjas[1] < 5000 && franjas[1] < hi) { hi = franjas[1]; cumbre = null; }
+    if (franjas[1] < TECHO_ALTITUD_M && franjas[1] < hi) { hi = franjas[1]; cumbre = null; }
   }
   return { lo, hi, cumbre, med: rs.length === 1 && !recortada ? rs[0][1] : null, exacta: true };
 }
@@ -483,7 +483,7 @@ export async function selectionSummary(items) {
   let a = 0, lo = Infinity, hi = -Infinity;
   for (const [i, c] of cells) {
     const [, , a0, a1, e] = C.celdas[i];
-    a += c.area; lo = Math.min(lo, a0); hi = Math.max(hi, a1 >= 9999 ? 5000 : a1);
+    a += c.area; lo = Math.min(lo, a0); hi = Math.max(hi, a1 >= 9999 ? TECHO_ALTITUD_M : a1);
     fo.set(e, (fo.get(e) || 0) + c.area);
   }
   return {
@@ -506,11 +506,11 @@ async function perfilDeCeldas(cells, C) {
     const [, u, a0, a1, e] = C.celdas[i];
     const m2 = c.area;
     a += m2;
-    lo = Math.min(lo, a0); hi = Math.max(hi, a1 >= 9999 ? 5000 : a1);
+    lo = Math.min(lo, a0); hi = Math.max(hi, a1 >= 9999 ? TECHO_ALTITUD_M : a1);
     if (u) { up.set(u, (up.get(u) || 0) + m2); const r = upRegion.get(u); if (r) reg.set(r, (reg.get(r) || 0) + m2); }
     fo.set(e, (fo.get(e) || 0) + m2);
     const kb = `${a0}|${a1}`;
-    ban.set(kb, { a0, a1: a1 >= 9999 ? 5000 : a1, m2: (ban.get(kb)?.m2 || 0) + m2 });
+    ban.set(kb, { a0, a1: a1 >= 9999 ? TECHO_ALTITUD_M : a1, m2: (ban.get(kb)?.m2 || 0) + m2 });
   }
   const pct = (m2) => (a ? (m2 / a) * 100 : 0);
   const lista = (m, extra = () => ({})) => [...m].map(([name, m2]) => ({ name, m2, pct: pct(m2), ...extra(name) })).sort((x, y) => y.m2 - x.m2);
@@ -614,10 +614,10 @@ export async function analyzeSelection(sel, { onProgress = () => {} } = {}) {
     stA.set(s, (stA.get(s) || 0) + c.area);
     if (u) upA.set(u, (upA.get(u) || 0) + c.area);
     foA.set(e, (foA.get(e) || 0) + c.area);
-    demMin = Math.min(demMin, a0); demMax = Math.max(demMax, a1 >= 9999 ? 5000 : a1);
+    demMin = Math.min(demMin, a0); demMax = Math.max(demMax, a1 >= 9999 ? TECHO_ALTITUD_M : a1);
     if (c.overlap) overlap = true;
   }
-  if (!isFinite(demMin)) { demMin = 0; demMax = 5000; }
+  if (!isFinite(demMin)) { demMin = 0; demMax = TECHO_ALTITUD_M; }
   const pct = (a) => (areaM2 ? Math.min(100, (a / areaM2) * 100) : 0);
   const upRegion = new Map(); (await getPaisajes()).forEach((f) => upRegion.set(f.properties.unidad, f.properties.region));
   const states = [...stA].map(([s, a]) => ({ s, areaM2: a, pct: pct(a), cov: Math.min(100, (a / stateArea.get(s)) * 100) })).sort((a, b) => b.areaM2 - a.areaM2);
