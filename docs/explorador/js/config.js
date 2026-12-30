@@ -419,6 +419,8 @@ export const pieLicencias = (base = "") => `<p><b>Licencias.</b> Código: ${enla
 export const PROYECTO = {
   autores: "Malpica, N. H.",
   anio: "2026",
+  version: "1.0",   // la misma que CITATION.cff y los README (control C30)
+  doi: "",          // DOI de la versión en Zenodo, cuando exista (solo el identificador: 10.5281/zenodo.…)
   titulo: "Flora vascular de Venezuela: explorador botánico y geoespacial",
   repositorio: "https://github.com/napomalpica/flora-venezuela-explorer",
   sitio: "https://flora-venezuela-explorer.pages.dev",   // páginas para buscadores (scripts/paginas_buscadores.mjs)
@@ -434,9 +436,10 @@ export function enlacesAviso(nombre, url) {
   };
 }
 export const fechaConsulta = (d = new Date()) => d.toLocaleDateString("es-VE", { day: "numeric", month: "long", year: "numeric" });
-// «Malpica, N. H. 2026. Flora vascular de Venezuela: … Software y base de datos. https://… (consultado: 6 de diciembre de 2026).»
-export const citaProyecto = (fecha = fechaConsulta()) =>
-  `${PROYECTO.autores} ${PROYECTO.anio}. ${PROYECTO.titulo}. Software y base de datos. ${PROYECTO.repositorio} (consultado: ${fecha}).`;
+// «Malpica, N. H. 2026. Flora vascular de Venezuela: … Versión 1.0. Software y base de datos. https://…» (el DOI, si lo hay)
+export const citaVersion = () =>
+  `${PROYECTO.autores} ${PROYECTO.anio}. ${PROYECTO.titulo}. Versión ${PROYECTO.version}. Software y base de datos. ${PROYECTO.doi ? `https://doi.org/${PROYECTO.doi}` : PROYECTO.sitio}`;
+export const citaProyecto = (fecha = fechaConsulta()) => `${citaVersion()} (consultado: ${fecha}).`;
 // Ficha de una especie: «Malpica, N. H. 2026. Ficha de Aechmea fendleri Baker. En: Flora vascular … https://…/#/taxon/powo:… (consultado: …).»
 export const citaFicha = (nombre, url, fecha = fechaConsulta()) =>
   `${PROYECTO.autores} ${PROYECTO.anio}. Ficha de ${nombre.replace(/\.$/, "")}. En: ${PROYECTO.titulo}. ${url} (consultado: ${fecha}).`;

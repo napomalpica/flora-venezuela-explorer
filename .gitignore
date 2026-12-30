@@ -7,7 +7,7 @@
 #                  datos procesados que la web necesita para funcionar.
 #   NO se sube  -> datos originales de terceros (tienen sus propias licencias),
 #                  PDFs con derechos de autor, archivos pesados y temporales.
-# Los datos originales se describen en el README (sección "Cómo reproducir"),
+# Los datos originales se describen en guias/02_actualizar_los_datos.md,
 # para que cualquiera pueda descargarlos de su fuente oficial.
 # =============================================================================
 
@@ -74,22 +74,9 @@ desktop.ini
 data-fuentes/gis/dem/
 data-curacion/fuentes_protologos_por_conseguir.xlsx
 
-# Cachés de las auditorías de Antigravity (se conservan en local; al repositorio van informes, propuestas y scripts)
-data-curacion/propuestas_antigravity/auditoria_*/**/*.json
-data-curacion/propuestas_antigravity/auditoria_*/D_localidades/duplicados.csv
-# Artículos de terceros descargados por Antigravity: solo en local
-data-curacion/propuestas_antigravity/**/pdfs_abiertos/
-# Tareas 6 a 10 de Antigravity: cachés de consultas, textos de obras de terceros e imágenes, solo en local
-data-curacion/propuestas_antigravity/conflictos_2/**/*.json
-data-curacion/propuestas_antigravity/duplicados_v2/**/*.json
-data-curacion/propuestas_antigravity/invasoras/**/*.json
-data-curacion/propuestas_antigravity/invasoras_v2/**/*.json
-data-curacion/propuestas_antigravity/listo_para_integrar/**/*.json
-data-curacion/propuestas_antigravity/tipos_nivel2/**/*.json
-data-curacion/propuestas_antigravity/*/*.txt
-data-curacion/propuestas_antigravity/tipos_nivel2/ia_txt_cache/
-data-curacion/propuestas_antigravity/tipos_nivel2/imagenes_verificacion/
-data-curacion/propuestas_antigravity/localidades_herbarios/**/cache/
+# Material de trabajo de Antigravity (entregas, informes y cachés): solo en local desde la versión 1.0.
+# Lo publicado hasta entonces sigue en el historial de Git.
+data-curacion/propuestas_antigravity/
 
 # Tablas de una versión citable (scripts/exportar_version.mjs): se revisan en local antes de publicarlas
 publicacion/

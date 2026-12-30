@@ -98,7 +98,3 @@ No forman parte de los flujos: se ejecutan a mano cuando se revisa una fuente.
 | `citas.py` | Única definición del estilo de cita del proyecto (botánico, como *Acta Botanica Venezuelica* y *Ernstia*): autores, año sin paréntesis, revista abreviada según `data-curacion/abreviaturas_revistas.csv` (BPH-2 de IPNI, NLM o la propia revista, con su fuente) y `revisar()`, que detecta lo que no cumple el estilo. |
 | `citas_protologos.py` | Aplica a `protologos_ubicacion.csv` la cita de cada obra de `data-curacion/citas_protologos.csv` (cita anterior → cita nueva, completa o incompleta, y dónde se comprobó cada dato). `--comprobar` solo verifica. Después: `build_explorador_data.py --pasos evidencia`. |
 | `verificar_curacion.py` | Comprueba la curación manual sin datos de terceros: estructura de todos los CSV de `data-curacion/`, reglas de `altitud_obras.csv` y que `protologos.json` y la evidencia `pro`/`proQ` sean las de `protologos_ubicacion.csv` (reutiliza los lectores del pipeline), y el estilo de las citas (C4). Lo ejecuta GitHub Actions en cada push (`.github/workflows/verificar.yml`, guía 6). |
-
-## `_archivo/`
-
-Scripts de migraciones y arreglos puntuales ya aplicados. Se guardan como historial; **no se ejecutan** (ver [`_archivo/README.md`](_archivo/README.md)).

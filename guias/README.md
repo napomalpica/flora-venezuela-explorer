@@ -10,14 +10,15 @@ Procedimientos paso a paso, escritos para que los pueda seguir cualquier persona
 | [4 · Publicar y compartir la web](04_publicar_y_compartir.md) | Quieres que tus cambios salgan en la web, o compartir la dirección. |
 | [5 · Guardar los cambios con Git y GitHub](05_guardar_cambios_con_git.md) | Terminaste un cambio y quieres guardarlo en el historial y subirlo a GitHub. |
 | [6 · Verificación automática en GitHub](06_verificacion_automatica.md) | GitHub marca un commit con una cruz roja, o quieres saber qué se comprueba solo en cada cambio. |
+| [Método y fuentes](metodo_y_fuentes.md) | Quieres saber de dónde sale cada dato, qué reglas se aplican y las referencias completas. |
 | [Referencia técnica del explorador](explorador_tecnico.md) | Quieres saber qué archivo de datos genera cada script y qué lee cada módulo de la web. |
 
 ## Mapa del repositorio
 
 | Carpeta o archivo | Qué contiene | ¿Se edita a mano? |
 |---|---|---|
-| [`README.md`](../README.md) | Presentación del proyecto. | Sí |
-| [`CITATION.cff`](../CITATION.cff) | Cómo citar el proyecto (GitHub lo muestra en *Cite this repository*). | Solo si cambian los autores o el título |
+| [`README.md`](../README.md), [`README.en.md`](../README.en.md) | Presentación del proyecto, en español y en inglés. Las cifras deben coincidir con los datos (control C29). | Sí |
+| [`CITATION.cff`](../CITATION.cff) | Cómo citar el proyecto (GitHub lo muestra en *Cite this repository*). | Al publicar una versión, junto con `config.js → PROYECTO.version` |
 | `.github/capturas/` | Capturas de la web que muestra el README. | Al rehacer las capturas |
 | `guias/` | Estas guías. | Sí |
 | [`scripts/`](../scripts/README.md) | Programas en Python que generan los datos de la web. Su README explica qué hace cada uno. | Solo para cambiar el método |

@@ -289,6 +289,7 @@ export async function render(root, { query = {} } = {}) {
       <p>Los archivos de datos de esta web incluyen datos procesados de terceros (WCVP, GBIF, PteridoPortal, Lista Roja de la UICN, mapas del Geoportal de Provita, modelo de elevación SRTM del USGS y obras publicadas). Cada fuente conserva su licencia y sus condiciones de uso, y debe citarse como se indica en esta página. Todas las licencias están en la sección ${num("licencias")}.</p>
       <p><b>Cómo citar el explorador.</b></p>
       <p class="cita-bloque">${esc(citaProyecto())}</p>
+      <p>Las tablas de datos de cada versión se descargan en <a href="${REPO}/releases" target="_blank" rel="noopener">GitHub ↗</a>.</p>
       <p>Cada ficha de especie trae su propia cita, con su dirección permanente y la fecha de consulta. Si usas un dato concreto, cita también su fuente.</p>
     </section>
 

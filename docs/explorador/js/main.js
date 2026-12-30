@@ -10,7 +10,7 @@ import * as familias from "./views/familias.js";
 import * as fuentes from "./views/fuentes.js";
 import * as sinonimos from "./views/sinonimos.js";
 import * as muestreo from "./views/muestreo.js";
-import { pieLicencias } from "./config.js";
+import { PROYECTO, pieLicencias } from "./config.js";
 
 const ROUTES = { "": home, mapa, especies, taxon, familias, familia: familias, fuentes, sinonimos, muestreo };
 const noExiste = { render(root) { root.innerHTML = `<div class="page"><h1>Página no encontrada</h1><p>Esta dirección no existe en el explorador. <a href="#/">Ir a la portada</a> o <a href="#/especies">buscar una planta</a>.</p></div>`; } };
@@ -32,7 +32,7 @@ const stamp = () => { if (!keyOf()) history.replaceState({ ...(history.state || 
 function pintarPie(route) {
   const pie = $("#pie");
   if (!pie) return;
-  if (!pie.innerHTML) pie.innerHTML = pieLicencias();
+  if (!pie.innerHTML) pie.innerHTML = pieLicencias() + `<p>Versión ${PROYECTO.version}.</p>`;
   pie.hidden = route === "mapa";
 }
 

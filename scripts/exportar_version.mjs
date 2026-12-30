@@ -11,7 +11,8 @@
 // CC BY-NC; se cita su DOI), las capas de mapas de terceros (sin licencia de redistribución
 // conocida), y los textos y PDF de las obras.
 //
-// Uso:  node scripts/exportar_version.mjs 1.0
+// Uso:  node scripts/exportar_version.mjs 1.0           borrador para revisar
+//       node scripts/exportar_version.mjs 1.0 --final   la que se publica
 //       python scripts/verificar_version.py 1.0     comprueba las tablas contra los datos de la web
 // =============================================================================
 import fs from "node:fs";
@@ -19,7 +20,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-const VERSION = process.argv[2];
+const VERSION = process.argv[2], BORRADOR = !process.argv.includes("--final");
 if (!/^\d+\.\d+$/.test(VERSION || "")) { console.error("Uso: node scripts/exportar_version.mjs <versión>, p. ej. 1.0"); process.exit(1); }
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const EXP = path.join(RAIZ, "docs", "explorador");
@@ -36,6 +37,7 @@ const C = await imp("config.js");
 const S = await imp("store.js");
 const { obraDocumentaEstado } = await imp("analisis.js");
 const { DB } = S;
+if (VERSION !== C.PROYECTO.version) { console.error(`[ERROR] config.js → PROYECTO.version es ${C.PROYECTO.version}, no ${VERSION}`); process.exit(1); }
 await S.initCore();
 const [EV, OBRAS, PRO, INV, FICHAS, RESP] = await Promise.all([S.getEvidence(), S.getObras(), S.getProtologos(), S.getInvasoras(), S.getFichas(), S.getRespaldo()]);
 const leer = (f) => JSON.parse(fs.readFileSync(path.join(EXP, "data", f), "utf8"));
@@ -76,7 +78,8 @@ const TIPO = (k) => {
   const d = C.EVIDENCE_BY_KEY[k];
   return C.cuentaComoPresencia(k) ? "presencia" : d.cultivated ? "cultivada" : d.doubtful ? "dudosa" : "auditoria";
 };
-const dist = [], presencia = new Map(), cultivo = new Map();
+// Un estado cuenta como en la ficha: la obra que no dice en cuál de sus estados está la planta solo da un estado posible (CLAUDE.md, regla R25)
+const dist = [], presencia = new Map(), posible = new Map(), cultivo = new Map();
 for (const sp of especies) {
   const E = EV.raw.species[String(sp.id)] || {}, filas = [];
   const pon = (st, k, obra = "", propio = "", n = "") => filas.push([...de(sp), st, C.STATES[st], k, TIPO(k), obra, propio, n]);
@@ -94,7 +97,8 @@ for (const sp of especies) {
       if (!vistos.has(c)) { vistos.add(c); pon(st, k, idPro(r)); }
     }
   }
-  const pres = new Set(filas.filter((f) => f[5] === "presencia").map((f) => f[2]));
+  const pres = new Set(filas.filter((f) => f[5] === "presencia" && f[7] !== "no").map((f) => f[2]));
+  posible.set(sp.id, [...new Set(filas.filter((f) => f[7] === "no").map((f) => f[2]))].filter((s) => !pres.has(s)).sort());
   presencia.set(sp.id, [...pres].sort());
   cultivo.set(sp.id, [...new Set(filas.filter((f) => f[5] === "cultivada").map((f) => f[2]))].filter((s) => !pres.has(s)).sort());
   dist.push(...filas.sort((a, b) => orden(a[2] + a[4] + a[6], b[2] + b[4] + b[6])));
@@ -113,14 +117,14 @@ tabla("01_especies.csv", "Una fila por especie aceptada, con su estatus, conserv
   ["uicn", "Categoría en la Lista Roja de la UICN (NE = no evaluada)"], ["uicn_enlace", "Evaluación de la UICN"],
   ["nivel_respaldo", "Respaldo de la presencia en Venezuela, de 1 (mayor) a 4; ver LEEME"],
   ["cuenta_en_el_total", "«no» para las especies cuestionadas por la bibliografía (nivel 4)"],
-  ["estados_presencia", "Siglas de los estados con al menos una fuente de presencia (tabla 3)"],
-  ["n_estados_presencia", "Número de esos estados"], ["estados_solo_cultivada", "Estados donde solo consta como planta cultivada"],
+  ["estados_presencia", "Siglas de los estados con al menos una fuente de presencia que sitúa la planta en ellos (tabla 3)"],
+  ["n_estados_presencia", "Número de esos estados"], ["estados_posibles", "Estados que solo da una obra que abarca varios y no dice en cuál está la planta; no cuentan como presencia"], ["estados_solo_cultivada", "Estados donde solo consta como planta cultivada"],
   ["fuentes_nacionales", "Fuentes generales que registran la especie en Venezuela"],
   ["nombres_comunes_uicn", "Nombres comunes que registra la UICN; los de otras obras, en la tabla 7"],
 ], especies.map((sp) => [...de(sp), sp.author, sp.family, sp.genus, sp.clade, DB.meta.bio_statuses[sp.bio],
   DB.meta.cultivada_catalogo?.[sp.powoId]?.[0] || "", C.INVASORAS[sp.inv]?.label || "", sp.habit, FUENTE_FORMA[sp.habitSrc] || "", sp.altMin, sp.altMax,
   sp.lr, sp.iu, /^https?:/.test(sp.iuUrl) ? sp.iuUrl : "", sp.resp, siNo(sp.cuenta),
-  presencia.get(sp.id).join(" "), presencia.get(sp.id).length, cultivo.get(sp.id).join(" "),
+  presencia.get(sp.id).join(" "), presencia.get(sp.id).length, posible.get(sp.id).join(" "), cultivo.get(sp.id).join(" "),
   sp.src.map((i) => DB.meta.fuentesRaw[i]).join("; "), sp.vern]));
 
 // --- 2 a 11 ------------------------------------------------------------------
@@ -218,7 +222,7 @@ sus autores y deben citarse (11_bibliografia.csv):
 - Nuevo Catálogo (Hokche et al. 2008), Libro Rojo (Huérfano et al. 2020) y demás obras: solo datos,
   con su cita y su página. Los derechos de las obras son de sus autores y editores.
 `);
-escribir("LEEME.md", `# Flora vascular de Venezuela · datos, versión ${VERSION} (BORRADOR)
+escribir("LEEME.md", `# Flora vascular de Venezuela · datos, versión ${VERSION}${BORRADOR ? " (BORRADOR)" : ""}
 
 Qué plantas vasculares hay en Venezuela, en qué estados se han registrado y **qué fuente lo dice**. Son los datos del explorador ${C.PROYECTO.sitio}, en tablas CSV (UTF-8, separadas por comas).
 
@@ -243,12 +247,12 @@ ${Object.entries(CURACION).map(([a, d]) => `| \`${a}\` | ${d} |`).join("\n")}
 
 ## Cómo usar la distribución
 
-En \`03_distribucion.csv\` cada fila es lo que dice **una** fuente. Para saber dónde vive una planta silvestre, usa solo las filas con \`tipo\` = «presencia».
+En \`03_distribucion.csv\` cada fila es lo que dice **una** fuente. Para saber dónde vive una planta silvestre, usa las filas con \`tipo\` = «presencia» y deja fuera las que tienen \`obra_situa_en_el_estado\` = «no».
 
 - **cultivada**: la planta se cultiva en ese estado; no prueba que crezca sola.
 - **dudosa**: la obra la cita con «?».
 - **auditoria**: estado sin fuente identificada, que se muestra para no ocultarlo.
-- \`obra_situa_en_el_estado\` = «no»: la obra abarca varios estados y no dice en cuál está cada planta. La ficha y la tabla 1 las incluyen; el mapa del explorador no las cuenta si ninguna otra fuente da la especie en ese estado.
+- \`obra_situa_en_el_estado\` = «no»: la obra abarca varios estados y no dice en cuál está cada planta. Si ninguna otra fuente la da en ese estado, la tabla 1 lo pone en \`estados_posibles\`, no en \`estados_presencia\`, igual que la ficha y el mapa del explorador.
 
 Que una especie no tenga filas en un estado **no significa que falte allí**: puede no haberse buscado o no estar todavía en estas fuentes.
 
@@ -266,7 +270,7 @@ ${Object.entries(C.RESPALDO_NIVELES).filter(([n]) => DB.respConteos[n]).map(([n,
 
 ## Cómo citar
 
-> ${C.PROYECTO.autores} ${C.PROYECTO.anio}. Flora vascular de Venezuela: datos de distribución y fuentes. Versión ${VERSION}. Conjunto de datos. [DOI pendiente]
+> ${C.citaVersion()}${C.PROYECTO.doi || !BORRADOR ? "" : " [DOI pendiente]"}
 
 Si usas un dato concreto, cita también su fuente original. Licencia: CC BY 4.0, con las condiciones de \`LICENCIA.txt\`.
 

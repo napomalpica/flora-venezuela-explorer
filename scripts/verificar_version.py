@@ -73,11 +73,17 @@ n_gps = sum(int(r["n_registros"]) for r in T[3] if r["n_registros"])
 prueba("V2 registros con coordenadas", n_gps == sum(sum(e[k].values()) for e in ev["species"].values() for k in ("gg", "gp") if k in e), n_gps)
 pres, cult = {}, {}
 for r in T[3]:
-    (pres if r["tipo"] == "presencia" else cult if r["tipo"] == "cultivada" else {}).setdefault(r["powo_id"], set()).add(r["estado_sigla"])
+    (pres if r["tipo"] == "presencia" and r["obra_situa_en_el_estado"] != "no" else cult if r["tipo"] == "cultivada" else {}).setdefault(r["powo_id"], set()).add(r["estado_sigla"])
 prueba("V2 tipos esperados", {r["evidencia"]: r["tipo"] for r in T[3] if r["tipo"] != "presencia"} ==
        {"catQ": "dudosa", "proQ": "dudosa", "hgc": "cultivada", "hpc": "cultivada", "proC": "cultivada", "regc": "cultivada", "res": "auditoria"})
 prueba("V2 estados resumidos en la tabla 1", all(set(r["estados_presencia"].split()) == pres.get(p, set()) and
        set(r["estados_solo_cultivada"].split()) == cult.get(p, set()) - pres.get(p, set()) for p, r in esp.items()))
+
+posibles = {}
+for r in T[3]:
+    if r["obra_situa_en_el_estado"] == "no" and r["estado_sigla"] not in pres.get(r["powo_id"], set()):
+        posibles.setdefault(r["powo_id"], set()).add(r["estado_sigla"])
+prueba("V2 estados posibles, aparte de la presencia", all(set(r["estados_posibles"].split()) == posibles.get(p, set()) for p, r in esp.items()), f"{len(posibles)} especies")
 
 # V3 · Citas de obras y publicaciones
 prueba("V3 citas de obras regionales", len(T[4]) == sum(len(s.get("regionales") or []) for s in fichas["species"].values()), len(T[4]))

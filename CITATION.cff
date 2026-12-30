@@ -4,14 +4,15 @@ message: >-
   dato (Nuevo Catálogo, WCVP/POWO, GBIF, PteridoPortal, Libro Rojo de la Flora Venezolana,
   Lista Roja de la UICN, Libro Rojo de los Ecosistemas Terrestres y bibliografía regional),
   que la web indica en cada ficha y en «Fuentes y método».
-title: "Flora Vascular de Venezuela: explorador botánico y geoespacial"
+title: "Flora vascular de Venezuela: explorador botánico y geoespacial"
 type: software
+version: "1.0"
 authors:
   - given-names: Napoleón Hely
     family-names: Malpica
 repository-code: "https://github.com/napomalpica/flora-venezuela-explorer"
-url: "https://github.com/napomalpica/flora-venezuela-explorer"
-date-released: 2026-12-03
+url: "https://flora-venezuela-explorer.pages.dev"
+date-released: 2026-12-30
 abstract: >-
   Plataforma web para consultar qué plantas vasculares hay en Venezuela, dónde se han
   registrado y con qué evidencia. Reconcilia la taxonomía de las fuentes con la World
