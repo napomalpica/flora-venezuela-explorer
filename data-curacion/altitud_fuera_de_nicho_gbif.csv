@@ -1,5 +1,5 @@
 # Puntos de GBIF con una altitud incoherente con el resto de la especie (scripts/calidad_gbif.py, motivo altitud_fuera_de_nicho). Generado: solo se editan «decision» (mantener = el punto cuenta con normalidad) y «nota_revision».
-# Regla: especie con >= 6 puntos distintos; la franja DEM del punto queda a más de 1000 m de todos los demás y fuera del rango del Nuevo Catálogo ± 500 m. Puntos: 176.
+# Regla: especie con >= 6 puntos distintos; la franja DEM del punto queda a más de 1000 m de todos los demás y fuera del rango del Nuevo Catálogo ± 500 m. Puntos: 175.
 especie,lat,lon,altitud_franja,otros_min,otros_max,puntos_especie,catalogo_alt,registros,gbif_ids,decision,nota_revision
 Abrus precatorius,10.542,-66.88,2100,100,100,8,0-500,1,2268817702,,
 Abuta steyermarkii,0.817,-66.0,2300,100,1100,9,,1,1261469538,,
@@ -64,7 +64,7 @@ Geranium lindenianum,7.58,-72.33,1500,2700,3100,6,,1,1303602406,,
 Geranium stoloniferum,9.25,-72.083,100,1900,3100,13,2800-3500,1,1936631215,,
 Gonzalagunia cornifolia,8.75,-70.667,2500,100,900,12,100-700,3,2517736883 2515545199 2517754853,,
 Grindelia laciniata,9.2,-70.167,1500,100,300,6,,1,4603436215,,
-Guatteria foliosa,5.683,-65.35,1700,100,300,23,90-500,1,4603435637,mantener,"Auditoría de etiquetas, 2026-12-19: la etiqueta (1470 m) coincide con el relieve y queda a 970 m del rango conocido."
+Guatteria foliosa,5.683,-65.35,1700,100,300,22,90-500,1,4603435637,mantener,"Auditoría de etiquetas, 2026-12-19: la etiqueta (1470 m) coincide con el relieve y queda a 970 m del rango conocido."
 Guazuma ulmifolia,8.75,-70.667,2500,100,1100,126,50-1800,3,2517178885 2517676135 2517524441,,
 Gurania bignoniacea,0.817,-66.0,2300,100,1100,12,100-1000,1,4608020443,,
 Gustavia flagellata,0.844,-65.969,1900,100,500,10,100-600,3,667691066 667691068 667691067,,
@@ -105,7 +105,6 @@ Moronobea riparia,3.346,-65.603,1700,100,100,14,100-200,1,1144630985,,
 Mouriri grandiflora,3.346,-65.603,1700,100,300,20,0-400,1,1144634604,,
 Mucuna pruriens,8.75,-70.667,2500,100,300,9,50-200,3,2515800961 2515307091 2517638423,,
 Mucura globulifera,10.25,-66.417,100,1300,2700,6,1000-1950,2,1500159660 1500136288,,
-Muehlenbeckia tamnifolia,9.2,-71.9,100,1300,4100,29,1500-3500,1,2517533114,,
 Mycopteris amphidasyon,8.557,-70.993,4500,900,2100,7,,1,1883794219,,
 Myrcianthes myrsinoides,7.0,-67.167,100,1900,4500,8,2300-3600,1,1260580573,,
 Nautilocalyx pemphidius,0.82,-66.0,2300,100,500,15,130-1250,1,1321046815,,

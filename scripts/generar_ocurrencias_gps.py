@@ -277,11 +277,12 @@ def entradas_correcciones(cuenta, calidad, fuente="G"):
     coord_erronea (coordenada errónea comprobada con la etiqueta), estado_localidad (decisión «estado:XX») y
     ident_dudosa (identificación no creíble para el lugar de la etiqueta) y
     coord_aprox (coordenada aproximada: no cabe la altitud de la etiqueta en su círculo de incertidumbre;
-    una entrada por especie y fuente con el número de ejemplares)."""
+    una entrada por especie y fuente con el número de ejemplares) y coord_fuera (sin estado en la etiqueta y
+    con la coordenada a más de 10 km de todo estado)."""
     out = []
     for (tipo, k), n in sorted(cuenta.items(), key=lambda kv: (-kv[1], kv[0])):
-        if tipo == "coord_aprox":
-            out.append({"f": fuente, "t": "coord_aprox", "n": n})
+        if tipo in ("coord_aprox", "coord_fuera"):
+            out.append({"f": fuente, "t": tipo, "n": n})
             continue
         if tipo == "dudosa":
             x = calidad.dudosas[k]

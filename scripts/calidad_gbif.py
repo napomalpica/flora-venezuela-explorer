@@ -173,7 +173,7 @@ MARGEN_CUMBRE_M = 200.0        # cubre la diferencia entre la cota publicada y e
 MARGEN_CUMBRE_KM = 10.0        # cerros en el límite: Guaramacal (TR) para PO, Cerro Cerrón (LA) para FA
 NICHO_DECIMALES = 3            # punto distinto = coordenada a 3 decimales (~110 m), como ocurrencias_gps.json
 
-MOTIVOS = ("conflicto_estado", "cultivado", "incertidumbre", "altitud_discordante", "altitud_fuera_de_nicho",
+MOTIVOS = ("conflicto_estado", "coordenada_fuera", "cultivado", "incertidumbre", "altitud_discordante", "altitud_fuera_de_nicho",
            "coordenada_erronea", "identificacion_dudosa", "altitud_etiqueta_atipica", "altitud_sobre_cumbre")
 MOTIVOS_SOLO_ALTITUD = ("altitud_etiqueta_atipica", "altitud_sobre_cumbre")   # no impiden que el punto sea GPS
 DECISIONES = ("coordenada", "estado_declarado", "excluir")
@@ -236,7 +236,7 @@ RUTA_REDETERMINACIONES = os.path.join(BASE_DIR, "data-curacion", "redeterminacio
 # ejemplar, como un conflicto pendiente. `decision` = «mantener» lo anula.
 RUTA_DUDOSAS = os.path.join(BASE_DIR, "data-curacion", "identificaciones_dudosas_gbif.csv")
 RUTA_EXTRANJERAS = os.path.join(BASE_DIR, "data-curacion", "localidades_fuera_de_venezuela.csv")
-VERSION_REGLA = 10   # 10: altitud sobre la cumbre del estado y centro del país en grados enteros (2026-12-29); 7: centro del país con otros decimales (coordenadas_relleno, regla 4, 2026-12-24); 6: especie de la WCVP si GBIF une el nombre a otra (especies_gbif_wcvp.py, 2026-12-24); 5: tolerancia de 0,5 km en la costa y la frontera (2026-12-19); 4: franja del punto leída del SRTM (franjas_srtm.py, 2026-12-16); 3: coordenada aproximada y altitud de etiqueta atípica (B+D, 2026-12-12)
+VERSION_REGLA = 11   # 11: estado escrito en la localidad si falta en su campo y coordenada fuera del país (2026-12-30); 10: altitud sobre la cumbre del estado y centro del país en grados enteros (2026-12-29); 7: centro del país con otros decimales (coordenadas_relleno, regla 4, 2026-12-24); 6: especie de la WCVP si GBIF une el nombre a otra (especies_gbif_wcvp.py, 2026-12-24); 5: tolerancia de 0,5 km en la costa y la frontera (2026-12-19); 4: franja del punto leída del SRTM (franjas_srtm.py, 2026-12-16); 3: coordenada aproximada y altitud de etiqueta atípica (B+D, 2026-12-12)
 
 
 def _norm(texto):
@@ -254,11 +254,33 @@ def _norm_nombre(texto):
     return " ".join(str(texto or "").replace("×", "x ").lower().split())
 
 
+# «Estado Mérida: Dtto. Sucre…», «Edo. Lara», «Terr. Fed. Amazonas», «Distrito Federal: …» al leer la localidad
+_RX_ESTADO_LOCALIDAD = [
+    (re.compile(r"\b(?:estado|edo|state of|territorio federal|terr federal|terr fed|territorio|terr|t f)\s+"
+                + n.replace(" ", r"\s+") + r"\b"), s) for n, s in coordenadas_relleno.ESTADOS.items()] + [
+    (re.compile(r"\bdistrito federal\b"), "DF")]
+# La localidad describe un límite entre estados: no dice en cuál de los dos está
+_RX_LIMITE = re.compile(r"\b(?:limites?|limitrofes?|border|boundary|bound|frontera)\b")
+
+
+def estado_en_localidad(row):
+    """Sigla del único estado que la localidad nombra de forma explícita («Estado X», «Edo. X»), o None.
+
+    Varios herbarios (Naturalis, UC, FTG…) dejan vacío stateProvince y escriben el estado en la localidad: sin
+    leerlo, una coordenada en el mar, en otro estado o en otro país no se veía como conflicto (2026-12-30)."""
+    loc = _norm_loc(row.get("locality"))
+    if not loc or _RX_LIMITE.search(loc):
+        return None
+    hallados = {s for rx, s in _RX_ESTADO_LOCALIDAD if rx.search(loc)}
+    return hallados.pop() if len(hallados) == 1 else None
+
+
 def estado_declarado(row):
     """Sigla del estado que declara el registro, o None.
 
     Primero la regla de coordenadas_relleno (stateProvince o localidad solo administrativos); si no,
-    un único nombre de estado contenido en stateProvince («Amazonas, Venezuela»), o un alias de isla."""
+    un único nombre de estado contenido en stateProvince («Amazonas, Venezuela»), o un alias de isla; y si
+    stateProvince no dice ninguno, el que la localidad escribe de forma explícita (estado_en_localidad)."""
     e = coordenadas_relleno.estado_declarado(row)
     if e:
         return e
@@ -266,7 +288,7 @@ def estado_declarado(row):
         return None   # el estado del registro se dedujo del centro del país (regla 4)
     sp = _norm(row.get("stateProvince"))
     if not sp:
-        return None
+        return estado_en_localidad(row)
     hallados = {s for nombre, s in coordenadas_relleno.ESTADOS.items() if re.search(r"\b" + nombre + r"\b", sp)}
     if len(hallados) == 1:
         return hallados.pop()
@@ -274,6 +296,7 @@ def estado_declarado(row):
         for alias, s in ALIAS_ESTADO:
             if re.search(r"\b" + alias + r"\b", sp):
                 return s
+        return estado_en_localidad(row)
     return None
 
 
@@ -643,6 +666,9 @@ def _evaluar(ruta_zip, interno, ref, decisiones, decisiones_nicho, fuente="gbif"
                     g["elevs"].append(e)
                 if len(g["gbif"]) < 5:
                     g["gbif"].append(gid)
+        # Sin estado declarado y lejos de todo estado (mar abierto, Lago de Maracaibo, país vecino): no es el lugar
+        if not decl and ec is None and arbol.query_nearest(Point(lon, lat), max_distance=DISTANCIA_CONFLICTO_KM / KM_POR_GRADO).size == 0:
+            motivos.append("coordenada_fuera")
         cultivado = es_cultivado(row)
         if cultivado:
             motivos.append("cultivado")
@@ -661,7 +687,7 @@ def _evaluar(ruta_zip, interno, ref, decisiones, decisiones_nicho, fuente="gbif"
         if motivos:
             registros[gid] = [motivos + (["altitud_sobre_cumbre"] if imposible else []), grupo or ""]
 
-        limpio = not es_relleno and gid not in erroneas and not ({"cultivado", "incertidumbre", "altitud_discordante"} & set(motivos))
+        limpio = not es_relleno and gid not in erroneas and not ({"cultivado", "incertidumbre", "altitud_discordante", "coordenada_fuera"} & set(motivos))
         if limpio and not grupo and ec:
             if especie:
                 estados_especie[especie][ec] += 1
@@ -965,7 +991,7 @@ class Calidad:
             return None
         if "coordenada_erronea" in m:
             return self.erronea(row)["estado"]
-        if "incertidumbre" in m:
+        if "incertidumbre" in m or "coordenada_fuera" in m:
             return None
         if "conflicto_estado" in m:
             dec = self.decision(row)
@@ -1022,6 +1048,8 @@ class Calidad:
             out.append(("nicho", info[2]))
         if "altitud_discordante" in info[0]:
             out.append(("coord_aprox", ""))
+        if "coordenada_fuera" in info[0]:
+            out.append(("coord_fuera", ""))
         return out
 
 

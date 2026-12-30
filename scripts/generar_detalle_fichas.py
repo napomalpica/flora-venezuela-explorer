@@ -376,6 +376,8 @@ def scan_dwc_stream(text_stream, delimiter: str, exact_map, bino_map, target_dic
                 continue
         e_min = parse_elev_number(row.get("minimumElevationInMeters") or row.get("elevation"))
         e_max = parse_elev_number(row.get("maximumElevationInMeters") or row.get("elevation"))
+        if e_min is not None and e_max is not None and e_min > e_max:
+            e_min, e_max = e_max, e_min   # el registro trae los dos extremos invertidos (3500-3100 m)
         if e_min is not None:
             entry["alt_min"] = e_min if entry["alt_min"] is None else min(entry["alt_min"], e_min)
         if e_max is not None:

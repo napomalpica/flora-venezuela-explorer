@@ -1229,6 +1229,7 @@ export const CORRECCIONES_GBIF = {
     otro_pais: { label: "Fuera de Venezuela", efecto: "Figura en Venezuela por error: el ejemplar no se cuenta." },
     nicho: { label: "Punto a una altitud impropia de la especie", efecto: "El punto no se dibuja en el mapa; el ejemplar cuenta en ese estado solo si también lo dice su etiqueta." },
     coord_aprox: { label: "Coordenada aproximada", efecto: "La coordenada no marca el sitio exacto de la recolección, así que el punto no se dibuja en el mapa. Sí cuentan el estado y la altitud de la etiqueta." },
+    coord_fuera: { label: "Coordenada fuera de Venezuela", efecto: "El punto no se dibuja en el mapa ni da estado: la etiqueta no dice en qué estado se recolectó." },
     coord_erronea: { label: "Coordenada errónea", efecto: "El punto no se dibuja en el mapa; cuenta el estado de la localidad que dice la etiqueta." },
     ident_dudosa: { label: "Registro dudoso para el lugar", efecto: "No cuenta en ningún estado, ni en el mapa ni para la altitud, hasta que alguien revise el ejemplar en el herbario." },
     redeterminado: { label: "Identificación en duda", efecto: "Aquí conserva su nombre, pero conviene revisar el ejemplar antes de citar la especie para Venezuela." },

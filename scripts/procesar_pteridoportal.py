@@ -227,8 +227,10 @@ def main():
 
         cultivado = calidad_gbif.es_cultivado(row)
         st_raw = (row.get("stateProvince") or "").strip()
-        if st_raw:
-            sig = map_state(st_raw)
+        # Sin estado en su campo: el que la localidad escribe de forma explícita («Estado Mérida: …»)
+        en_loc = "" if st_raw else calidad_gbif.estado_en_localidad(row)
+        if st_raw or en_loc:
+            sig = map_state(st_raw) if st_raw else en_loc
             if sig:
                 sig_final = calidad.estado_etiqueta(row, sig)
                 if "conflicto_estado" in motivos:

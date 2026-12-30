@@ -202,7 +202,7 @@ export async function render(root, { args }) {
         ${correccionesBlock(corrDB?.species[String(sp.id)] || [], corrDB?.meta)}
         ${etiquetaBlock(ET, etqDB?.meta)}
         ${protologoBlock(P, !!R?.q)}
-        ${altitudeBySource(F, E, obras, P, ET, CN)}
+        ${altitudeBySource(F, E, obras, P, ET, CN, corrDB?.meta?.parametros)}
       </section>
 
       <section id="sec-global" class="t-sec">
@@ -701,6 +701,7 @@ function correccionesBlock(L, meta) {
   const segunCat = (e) => (e.cat ? ` ${esc(refCite("catalogo"))} la dan ${rango(e.cat[0], e.cat[1])}.` : "");
   const que = (e) => {
     if (e.t === "coord_aprox") return `${ej(e)}: la altitud de la etiqueta difiere en más de ${fmt(meta?.parametros?.max_dif_altitud_dem_m ?? 800)} m de la del terreno alrededor de su coordenada.`;
+    if (e.t === "coord_fuera") return `${ej(e)}: la coordenada cae a más de ${fmt(meta?.parametros?.distancia_conflicto_km ?? 10)} km de todo estado, en el mar, en el Lago de Maracaibo o en un país vecino.`;
     if (e.t === "coord_erronea") return `${ej(e)}, con la coordenada ${coord(e)}. ${e.nota ? esc(e.nota) : `Otros ejemplares del mismo colector, día y localidad están a ${fmt(e.km)} km, en ${est(e.estado)}.`}`;
     if (e.t === "otro_pais") return `${ej(e)}, recolectado${e.n === 1 ? "" : "s"} en ${esc(e.lugar)}, ${esc(e.pais)}.`;
     if (e.t === "ident_dudosa") return `${ej(e)}, con la coordenada ${coord(e)}. ${esc(e.nota)}`;
@@ -790,7 +791,18 @@ function protologoBlock(P, avisada) {
     </li>`; }).join("")}</ol>`;
 }
 
-function altitudeBySource(F, E, obras, P = [], ET = [], CN = []) {
+// Estados donde el Nuevo Catálogo cita la especie aunque la altitud mínima que imprime supere la del terreno de ese
+// estado (cumbre del SRTM + margen, correcciones_gbif.json → meta.parametros): se explica, no se corrige.
+function altitudFueraDelEstado(E, par) {
+  const min = E?.catAlt?.[0], C = par?.cumbres_estado_m;
+  if (min == null || !C) return "";
+  const L = (E.cat || []).filter((s) => C[s] != null && min > C[s] + (par.margen_cumbre_m ?? 200)).map((s) => STATES[s] || s);
+  if (!L.length) return "";
+  const donde = L.length > 1 ? `${L.slice(0, -1).join(", ")} y ${L.at(-1)}` : L[0];
+  return `El libro también cita la planta en ${donde}, donde el terreno no llega a esa altura: puede ser una errata del libro o que allí crezca más abajo. Los dos datos se muestran como están impresos.`;
+}
+
+function altitudeBySource(F, E, obras, P = [], ET = [], CN = [], par = null) {
   const rows = [];
   const fs = F.fuentes || {};
   // Altitud del Nuevo Catálogo (evidencia.json -> catAlt): es la que usa el analizador de áreas
@@ -798,7 +810,7 @@ function altitudeBySource(F, E, obras, P = [], ET = [], CN = []) {
   // Entre paréntesis, el libro da los extremos raros: se muestran tal como los imprime
   const impresas = (CN || []).filter((c) => c[4]);
   const literal = impresas.length ? `En el libro: ${impresas.map((c) => `«${c[4]}» (p. ${c[3]}${(CN || []).length > 1 ? `, ${c[0]}` : ""})`).join("; ")}. Entre paréntesis, las alturas poco frecuentes.` : "";
-  if (E?.catAlt) rows.push([refName("catalogo"), E.catAlt[0], E.catAlt[1], literal]);
+  if (E?.catAlt) rows.push([refName("catalogo"), E.catAlt[0], E.catAlt[1], [literal, altitudFueraDelEstado(E, par)].filter(Boolean).join(" ")]);
   else if (E?.altRef) {
     const [a0, a1, f, ids] = E.altRef;
     const de = f === "gbif" ? "los ejemplares de GBIF (al menos 2, comprobados con la altura del terreno)" : `estos estudios: ${(ids || []).map((id) => obraCite(obras, id)).join("; ")}`;

@@ -322,6 +322,16 @@ def c5_relleno_y_cumbres() -> None:
     malos = [p[:3] for p in pts if cr.centro_del_pais(p[1], p[2])]
     check(not malos, f"{len(pts)} puntos: ninguno a menos de {cr.RADIO_CENTRO_KM} km de los {len(cr.CENTROS_PAIS)} centros del país"
                      + (f"; {len(malos)}: {malos[:3]}" if malos else ""))
+    # Ningún punto en mar abierto, en el Lago de Maracaibo o en un país vecino (auditoría C-006, 2026-12-29)
+    import shapely
+    from shapely.geometry import shape
+    est = shapely.STRtree([shape(f["geometry"]) for f in json.loads((EXP / "estados.geojson").read_text(encoding="utf-8"))["features"]])
+    cult = json.loads((EXP / "ocurrencias_cultivadas.json").read_text(encoding="utf-8"))["points"]
+    P = shapely.points([(p[2], p[1]) for p in pts + cult])
+    cerca = set(est.query(P, predicate="dwithin", distance=calidad_gbif.DISTANCIA_CONFLICTO_KM / calidad_gbif.KM_POR_GRADO)[0].tolist())
+    lejos = [(pts + cult)[i][:3] for i in range(len(P)) if i not in cerca]
+    check(not lejos, f"{len(P)} puntos, cultivados incluidos: ninguno a más de {calidad_gbif.DISTANCIA_CONFLICTO_KM:g} km de todo estado"
+                     + (f"; {len(lejos)}: {lejos[:3]}" if lejos else ""))
     corr = json.loads((EXP / "correcciones_gbif.json").read_text(encoding="utf-8"))
     entradas = [e for l in corr["species"].values() for e in l if e["t"] == "alt_cumbre"]
     mal = [e for e in entradas if e["alt"] <= e["max"] + calidad_gbif.MARGEN_CUMBRE_M]
@@ -403,6 +413,13 @@ def c7_altitudes() -> None:
             if any(x is not None and not 0 <= x <= TECHO_ALTITUD_M for x in (r.get("alt_min"), r.get("alt_max"))):
                 altas.append((fl[int(sid)][3], r.get("id"), r.get("alt_min"), r.get("alt_max")))
     check(not altas, f"fichas_detalle.json: ninguna altitud fuera de 0–{TECHO_ALTITUD_M} m" + (f"; fuera: {altas[:5]}" if altas else ""))
+    # Un registro puede traer la mínima y la máxima invertidas (3500-3100 m; auditoría C-003, 2026-12-29)
+    inv = [r[3] for r in fl if r[13] is not None and r[14] is not None and r[13] > r[14]]
+    for sid, d in fd.items():
+        for v in [*(d.get("fuentes") or {}).values(), *(d.get("regionales") or [])]:
+            if isinstance(v, dict) and v.get("alt_min") is not None and v.get("alt_max") is not None and v["alt_min"] > v["alt_max"]:
+                inv.append(fl[int(sid)][3])
+    check(not inv, "ninguna altitud mínima mayor que la máxima" + (f"; invertidas: {inv[:5]}" if inv else ""))
 
     ev = json.loads((EXP / "evidencia.json").read_text(encoding="utf-8"))["species"]
     pro = json.loads((EXP / "protologos.json").read_text(encoding="utf-8"))["species"]
