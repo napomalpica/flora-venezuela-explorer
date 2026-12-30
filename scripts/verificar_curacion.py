@@ -944,6 +944,26 @@ def c28_paginas_obras() -> None:
                       + (f"; faltan {faltan[:5]}" if faltan else ""))
 
 
+def c29_readme() -> None:
+    """Las cifras del README (en inglés y en español) son las de los datos publicados."""
+    print("\n== C29 Cifras del README")
+    lee = lambda p: json.loads(p.read_text(encoding="utf-8"))
+    flora, resp = lee(ROOT / "docs" / "data" / "flora.json")["meta"], lee(EXP / "respaldo.json")["meta"]
+    gps, pro = lee(ROOT / "docs" / "data" / "ocurrencias_gps.json")["meta"], lee(EXP / "protologos.json")["meta"]
+    obras, n = len(lee(EXP / "obras.json")["obras"]), resp["conteos"]
+    en, es = (lambda v: f"{v:,}"), (lambda v: f"{v:,}".replace(",", "."))
+    txt = (ROOT / "README.md").read_text(encoding="utf-8")
+    esperado = [f"{en(resp['especies_contadas'])} species and {en(flora['total_synonyms'])} synonyms", f"Another {en(n['4'])} species",
+                f"{en(gps['gbif_rows'])} rows; {en(gps['gbif_matched'])} georeferenced", f"{en(gps['pterido_rows'])} rows; {en(gps['pterido_matched'])} georeferenced",
+                f"{obras} regional works", f"{pro['obras']} protologues and taxonomic revisions citing {pro['especies']} species ({pro['con_estado']} with a state)",
+                f"{en(gps['total_points'])} points, {en(gps['unique_species'])} species",
+                f"{es(resp['especies_contadas'])} especies aceptadas y {es(flora['total_synonyms'])} sinónimos", f"{obras} obras florísticas",
+                f"reconocida por POWO, {es(n['1'])};", f"fuera de POWO, {es(n['2'])};", f"sin corroborar, {es(n['3'])};", f"por la bibliografía, {es(n['4'])})"]
+    faltan = [t for t in esperado if t not in txt]
+    faltan += [f"nivel {k}: {en(n[k])}" for k in "1234" if not re.search(rf"^\| {k} \|.*\| {en(n[k])} \|\r?$", txt, re.M)]
+    check(not faltan, "el README da las mismas cifras que los datos" + (f"; debería decir: {faltan}" if faltan else ""))
+
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")   # la consola de Windows (cp1252) no tiene «−»
     c1_estructura()
@@ -975,6 +995,7 @@ def main() -> int:
     c26_conservacion()
     c27_catalogo_impreso()
     c28_paginas_obras()
+    c29_readme()
     print()
     if fallos:
         print(f"{len(fallos)} comprobaciones fallidas.")

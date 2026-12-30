@@ -13,7 +13,7 @@ import geopandas as gpd
 ROOT = Path(__file__).resolve().parent.parent
 SHP_PATH = ROOT / "data-fuentes" / "gis" / "ecosistemas" / "101231_Formaciones_vegetales_2010_WGS84.shp"
 OUT_PATH = ROOT / "docs" / "data" / "Altura_ecosistemas_estados_web.geojson"
-BAK_PATH = ROOT / "docs" / "data" / "Altura_ecosistemas_estados_web.geojson.bak"
+BAK_PATH = ROOT / "data-fuentes" / "_respaldos" / "Altura_ecosistemas_estados_web.geojson.bak"   # nunca en docs/, que se publica
 
 
 def detect_existing_key():
@@ -42,6 +42,7 @@ def main():
 
     # Respaldo de seguridad del archivo anterior
     if OUT_PATH.exists() and not BAK_PATH.exists():
+        BAK_PATH.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(OUT_PATH, BAK_PATH)
         print(f"[Respaldo creado] {BAK_PATH.name}")
 

@@ -16,7 +16,7 @@ Information on the Venezuelan flora is scattered across a printed national catal
 
 This project:
 
-1. **Compiles** those sources into a single list of accepted vascular plant species (19,399 species and 4,629 synonyms in the current build; `docs/explorador/data/respaldo.json → meta.especies_contadas`, `docs/data/flora.json → meta.total_synonyms`). Another 127 species whose presence in Venezuela is questioned by the literature keep their page but are left out of every total.
+1. **Compiles** those sources into a single list of accepted vascular plant species (19,409 species and 4,633 synonyms in the current build; `docs/explorador/data/respaldo.json → meta.especies_contadas`, `docs/data/flora.json → meta.total_synonyms`). Another 133 species whose presence in Venezuela is questioned by the literature keep their page but are left out of every total.
 2. **Reconciles scientific names** against the World Checklist of Vascular Plants (WCVP / POWO, Royal Botanic Gardens, Kew), so that a species recorded under different names in different sources is treated as one taxon.
 3. **Intersects records spatially** with states, protected areas, river basins, vegetation formations, landscape units and elevation.
 4. **Publishes the result** as a map-based website for botanists, students and the general public, where the origin of every figure is shown.
@@ -37,14 +37,14 @@ This project:
 |---|---|
 | Hokche, Berry & Huber (eds.) 2008, *Nuevo catálogo de la flora vascular de Venezuela* | National checklist: distribution by state, elevation, endemism. Transcribed manually by the author (2015–2020) and checked row by row against the printed PDF. |
 | WCVP / POWO (Govaerts et al. 2021; Govaerts 2026) | Taxonomic backbone, native/introduced status, world distribution, authorship. |
-| GBIF occurrence download ([10.15468/dl.ap459n](https://doi.org/10.15468/dl.ap459n)) | Herbarium specimens of Venezuela (312,247 rows; 215,500 georeferenced records of accepted species pass the quality rules and become GPS points). |
-| PteridoPortal (Rothfels et al. 2025) | Fern and lycophyte specimens (46,925 rows; 18,790 georeferenced records of accepted species after the quality rule). |
+| GBIF occurrence download ([10.15468/dl.ap459n](https://doi.org/10.15468/dl.ap459n)) | Herbarium specimens of Venezuela (312,163 rows; 224,496 georeferenced records of accepted species pass the quality rules and become GPS points). |
+| PteridoPortal (Rothfels et al. 2025) | Fern and lycophyte specimens (46,915 rows; 18,793 georeferenced records of accepted species after the quality rule). |
 | Huérfano, Fedón & Mostacero (eds.) 2020, *Libro rojo de la flora venezolana*, 2nd ed. | National threat categories and endemism marks (primary conservation source; 6,120 entries verified against the book). |
 | Llamozas et al. 2003, *Libro rojo de la flora venezolana* | Previous threat categories (2003 → 2020 history). |
 | IUCN Red List (version 2026-1) | Global threat categories. |
 | Provita & BGCI 2022 | Red list of endemic trees of Venezuela (CC BY 4.0). |
 | Rodríguez, Rojas-Suárez & Giraldo Hernández (eds.) 2010, *Libro rojo de los ecosistemas terrestres de Venezuela* | Vegetation formations: description, elevation range, national risk category, species named per formation. |
-| Regional floristic literature | 158 regional works (inventories, checklists, local floras) with their study areas; 190 protologues and taxonomic revisions citing 649 species (592 with a state). |
+| Regional floristic literature | 190 regional works (inventories, checklists, local floras) with their study areas; 232 protologues and taxonomic revisions citing 731 species (648 with a state). |
 | USGS EROS | SRTM digital elevation model, February 2000, 1 arc-second (30 m). |
 | Provita Geoportal | State boundaries, protected areas, river basins. |
 
@@ -74,9 +74,9 @@ Every species carries a support level for its presence in Venezuela ([`scripts/a
 | Level | Meaning | Species |
 |---|---|---|
 | 1 | Recognised for Venezuela by POWO/WCVP | 16,970 |
-| 2 | Documented in Venezuela by a Venezuelan publication and/or by herbarium material (≥ 2 specimens, ≥ 1 valid coordinate, native in a neighbouring country), but not by POWO | 1,390 |
-| 3 | Herbarium record not corroborated by any other source | 1,039 |
-| 4 | Questioned by the literature: a revision or the national catalogue says the name is misapplied in Venezuela or excludes the species, and no later work documents it | 127 |
+| 2 | Documented in Venezuela by a Venezuelan publication and/or by herbarium material (≥ 2 specimens, ≥ 1 valid coordinate, native in a neighbouring country), but not by POWO | 1,397 |
+| 3 | Herbarium record not corroborated by any other source | 1,042 |
+| 4 | Questioned by the literature: a revision or the national catalogue says the name is misapplied in Venezuela or excludes the species, and no later work documents it | 133 |
 
 Levels 1 to 3 are included in totals; level 4 species keep their page but are left out of every total. Levels 3 and 4 carry a warning on the species page. A control level 5 (outside its known range: not native to the Neotropics according to WCVP) currently has no species and is not shown.
 
@@ -92,7 +92,7 @@ The support level is independent of the **biogeographic status** (endemic, nativ
 
 ### Verification
 
-- `node scripts/verificar_analisis_areas.mjs` recomputes the area-analysis counts directly from the data (checks R1–R13) and checks that every derived file carries the same species-id stamp (`flora_hash`).
+- `node scripts/verificar_analisis_areas.mjs` recomputes the area-analysis counts directly from the data (checks R1–R25) and checks that every derived file carries the same species-id stamp (`flora_hash`).
 - `python scripts/verificar_curacion.py` checks the structure of the curation tables, elevation ranges of works, protologue records and citation style.
 - Both run on every push via GitHub Actions ([`.github/workflows/verificar.yml`](.github/workflows/verificar.yml)). The full pipeline is not run in CI because raw third-party data are not in the repository.
 
@@ -102,7 +102,7 @@ The support level is independent of the **biogeographic status** (endemic, nativ
 
 | Section | What it does |
 |---|---|
-| **Map** | Layers for species richness by state, GPS occurrences (172,635 points, 14,686 species), vegetation formations, landscape units, relief, protected areas, river basins and study areas of regional works. **Area analysis** for a state, formation, landscape unit, protected area, basin, elevation band, or a user-drawn or uploaded zone (KML, KMZ, GeoJSON, GPX, Shapefile), with optional elevation and formation filters. The report lists species with their evidence and generates a data-only description of landscape, vegetation and flora. |
+| **Map** | Layers for species richness by state, GPS occurrences (172,707 points, 14,704 species), vegetation formations, landscape units, relief, protected areas, river basins and study areas of regional works. **Area analysis** for a state, formation, landscape unit, protected area, basin, elevation band, or a user-drawn or uploaded zone (KML, KMZ, GeoJSON, GPX, Shapefile), with optional elevation and formation filters. The report lists species with their evidence and generates a data-only description of landscape, vegetation and flora. |
 | **Species** | Search and filter by name, synonym, genus, family, evidence source and support level; CSV export. |
 | **Taxon page** | Nomenclature (WCVP author and catalogue author shown separately), conservation status (national and IUCN), distribution by state broken down by source, world distribution from WCVP, published morphological description when available from GBIF (with work and licence), and the works that cite the species. Permanent link `#/taxon/powo:<id>` and a ready-made citation. |
 | **Families** | Browse the flora by family. |
@@ -110,7 +110,7 @@ The support level is independent of the **biogeographic status** (endemic, nativ
 
 <table>
 <tr>
-<td width="50%"><img src=".github/capturas/analisis_merida.webp" alt="Report for Mérida state: GPS records on the map and a description of landscape, vegetation and flora with sources"></td>
+<td width="50%"><img src=".github/capturas/analisis_merida.webp" alt="Report for Mérida state: GPS records on the map and the number of plants recorded, with their sources"></td>
 <td width="50%"><img src=".github/capturas/ficha_espeletia.webp" alt="Taxon page for Espeletia trujillensis: accepted name in WCVP, endemism with sources, national Red Book and IUCN categories, distribution map"></td>
 </tr>
 <tr>
@@ -267,11 +267,11 @@ Comments, corrections and new sources are welcome.
 
 ## Resumen en español
 
-**Flora Vascular de Venezuela** es una web estática y un flujo de datos para consultar **qué plantas vasculares hay en Venezuela, dónde se han registrado y con qué evidencia**. Reúne el *Nuevo Catálogo de la Flora Vascular de Venezuela* (Hokche et al. 2008), la WCVP/POWO (Kew), ejemplares de herbario de GBIF y PteridoPortal, el *Libro Rojo de la Flora Venezolana* (2003 y 2020), la Lista Roja de la UICN, el *Libro Rojo de los Ecosistemas Terrestres* (2010) y 158 obras florísticas regionales, además de protólogos y revisiones taxonómicas.
+**Flora Vascular de Venezuela** es una web estática y un flujo de datos para consultar **qué plantas vasculares hay en Venezuela, dónde se han registrado y con qué evidencia**. Reúne el *Nuevo Catálogo de la Flora Vascular de Venezuela* (Hokche et al. 2008), la WCVP/POWO (Kew), ejemplares de herbario de GBIF y PteridoPortal, el *Libro Rojo de la Flora Venezolana* (2003 y 2020), la Lista Roja de la UICN, el *Libro Rojo de los Ecosistemas Terrestres* (2010) y 190 obras florísticas regionales, además de protólogos y revisiones taxonómicas.
 
-- **Alcance:** 19.411 especies aceptadas y 4.629 sinónimos en la versión actual (`respaldo.json → meta.especies_contadas`, `flora.json → meta`), con nombres reconciliados contra WCVP/POWO. Territorio = áreas TDWG VEN + VNA.
+- **Alcance:** 19.409 especies aceptadas y 4.633 sinónimos en la versión actual (`respaldo.json → meta.especies_contadas`, `flora.json → meta`), con nombres reconciliados contra WCVP/POWO. Territorio = áreas TDWG VEN + VNA.
 - **Regla central:** cada fuente de evidencia se guarda, se cuenta y se muestra por separado. Un registro GPS no es una cita del Catálogo, ni un ejemplar sin coordenada, ni una cita bibliográfica. Lo «potencial» nunca cuenta como presencia, y lo «sin desglose» se muestra para poder auditarlo.
-- **Respaldo de la presencia:** cada especie tiene un nivel (1: reconocida por POWO, 16.970; 2: documentada en Venezuela fuera de POWO, 1.402; 3: registro de herbario sin corroborar, 1.039; 4: cuestionada por la bibliografía, 126). Las del nivel 4 conservan su ficha, pero no cuentan en ningún total.
+- **Respaldo de la presencia:** cada especie tiene un nivel (1: reconocida por POWO, 16.970; 2: documentada en Venezuela fuera de POWO, 1.397; 3: registro de herbario sin corroborar, 1.042; 4: cuestionada por la bibliografía, 133). Las del nivel 4 conservan su ficha, pero no cuentan en ningún total.
 - **Funciones:** mapa con capas (riqueza, GPS, formaciones vegetales, paisaje, relieve, áreas protegidas, cuencas, municipios); análisis de cualquier zona (estado, municipio, formación, franja de altitud o polígono propio en KML/KMZ/GeoJSON/GPX/Shapefile); fichas de especie con cada dato citado; exportación CSV.
 - **Tecnología:** pipeline en Python (pandas, Shapely, GeoPandas, PyMuPDF, rasterio); web en JavaScript sin compilación con MapLibre GL y Turf; publicada en Cloudflare Pages.
 - **Uso local:** `python actualizar_portal.py servidor` y abrir http://localhost:8000/explorador/. Las guías paso a paso están en [`guias/`](guias/README.md), en español.
