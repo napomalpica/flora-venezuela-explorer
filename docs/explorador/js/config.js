@@ -422,7 +422,7 @@ export const PROYECTO = {
   orcid: "0009-0003-0355-5570",
   anio: "2026",
   version: "1.0",   // la misma que CITATION.cff y los README (control C30)
-  doi: "",          // DOI de la versión en Zenodo, cuando exista (solo el identificador: 10.5281/zenodo.…)
+  doi: "10.5281/zenodo.25799282",          // DOI de la versión en Zenodo, cuando exista (solo el identificador: 10.5281/zenodo.…)
   titulo: "Flora vascular de Venezuela: explorador botánico y geoespacial",
   repositorio: "https://github.com/napomalpica/flora-venezuela-explorer",
   sitio: "https://flora-venezuela-explorer.pages.dev",   // páginas para buscadores (scripts/paginas_buscadores.mjs)

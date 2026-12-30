@@ -7,6 +7,7 @@ message: >-
 title: "Flora vascular de Venezuela: explorador botánico y geoespacial"
 type: software
 version: "1.0"
+doi: 10.5281/zenodo.25799282
 authors:
   - given-names: Napoleon
     family-names: Malpica

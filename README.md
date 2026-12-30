@@ -61,7 +61,7 @@ Las fuentes nunca se mezclan: que un catálogo cite una planta en un estado no e
 
 ## Cómo citar
 
-> Malpica, N. 2026. Flora vascular de Venezuela: explorador botánico y geoespacial. Versión 1.0. Software y base de datos. https://flora-venezuela-explorer.pages.dev
+> Malpica, N. 2026. Flora vascular de Venezuela: explorador botánico y geoespacial. Versión 1.0. Software y base de datos. https://doi.org/10.5281/zenodo.25799282
 
 Cada ficha trae su propia cita. Si usas un dato concreto, cita también la obra de la que sale.
 
