@@ -788,7 +788,7 @@ for (const [OID, CORTA] of [["flora_llanos_duno_2007", "Flora de los Llanos"], [
 
 // --- R23: buscador por nombre común
 {
-  const { search, applyFilters, FILTER_DEFAULTS, coincidencia, DB } = store;
+  const { search, parecidos, applyFilters, FILTER_DEFAULTS, coincidencia, DB } = store;
   const lista = (q) => applyFilters({ ...FILTER_DEFAULTS(), q }).map((s) => [coincidencia(s, q), s]).sort((a, b) => a[0][0] - b[0][0] || a[0][1] - b[0][1]).map((x) => x[1].name);
   for (const [q, sp] of [["Manaca", "Euterpe oleracea"], ["barehua", "Theobroma grandiflorum"], ["Manacas", "Euterpe oleracea"], ["moriche", "Mauritia flexuosa"], ["merey", "Anacardium occidentale"], ["guasimo", "Guazuma ulmifolia"]]) {
     const s = search(q, 10);
@@ -804,6 +804,13 @@ for (const [OID, CORTA] of [["flora_llanos_duno_2007", "Flora de los Llanos"], [
   }
   check(!mal, `R23 ${n - mal} de ${n} nombres comunes encuentran todas sus plantas`);
   check(search("Euterpe oleracea", 10)[0]?.sp?.name === "Euterpe oleracea" && search("arecaceae", 10)[0]?.t === "fam", "R23 un nombre científico o una familia siguen saliendo primero");
+  // Auditoría E-004 y E-011: plurales en «-es», nombres que solo imprime una obra y erratas de una letra
+  for (const [uno, varios] of [["frailejon", "frailejones"], ["araguaney", "araguaneyes"], ["roble", "robles"], ["tigre", "tigres"]]) {
+    const a = new Set(lista(uno)), b = lista(varios);
+    check(b.length > 0 && b.every((x) => a.has(x)), `R23 «${varios}» encuentra ${b.length} plantas, todas de «${uno}»`);
+  }
+  for (const [q, sp] of [["Mediocactus megalanthus", "Selenicereus megalanthus"], ["Pyrenoglyphis major", "Bactris major"]]) check(lista(q).join() === sp && search(q, 5)[0]?.sp?.name === sp, `R23 «${q}», nombre impreso en una obra → ${sp}`);
+  for (const [q, sp] of [["Cattleya mossie", "Cattleya mossiae"], ["Espeletia shultzii", "Espeletia schultzii"]]) check(!search(q, 5).length && parecidos(q)[0]?.sp?.name === sp, `R23 «${q}» → sugiere ${sp}`);
 }
 
 console.log(`\n${fails ? `${fails} comprobación(es) FALLIDA(S)` : "Todas las comprobaciones correctas"}.`);

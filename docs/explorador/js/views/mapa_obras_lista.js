@@ -7,7 +7,7 @@
 // Un estudio sin área de estudio en el mapa se lista, pero no se puede mostrar ni abrir.
 // =============================================================================
 import { STATES } from "../config.js";
-import { norm } from "../store.js";
+import { DB, norm } from "../store.js";
 import { $, $$, esc, fmt } from "../ui.js";
 
 // Filtros de dibujo de la capa (mapa.js → enableLayer); la lista solo añade qué obras se ven
@@ -36,7 +36,7 @@ export function createListaObras({ S, abrirObra, fitObras }) {
       <input type="search" class="facet-filter" id="obras-q" placeholder="Buscar autor, título, lugar o estado" value="${esc(S.obrasQ)}"/>
       <p class="small"><button type="button" class="link" data-obras-todas>Mostrar todos</button> · <button type="button" class="link" data-obras-ninguna>Ocultar todos</button></p>
       <ul class="eco-list obras-list">${L.map((o) => {
-        const n = S.evidence?.byObra.get(o.id_obra)?.size || 0;
+        const n = [...(S.evidence?.byObra.get(o.id_obra)?.keys() || [])].filter((id) => DB.byId.get(id)?.cuenta).length;
         const cls = [visible(o) ? "" : "off", o.tiene_poligono ? "" : "sin-area", o.id_obra === actual ? "on" : ""].filter(Boolean).join(" ");
         const nombre = `${esc(o.cita_corta)}<small>${esc(o.area_geografica || o.titulo)}</small>`;
         return `<li class="${cls}" data-obra-row="${esc(o.id_obra)}" data-q="${esc(textoDe(o))}">

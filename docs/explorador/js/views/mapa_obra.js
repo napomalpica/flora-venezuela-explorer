@@ -65,9 +65,9 @@ export function obraResumen({ area, o, ids, evMap, ev, obras, filteredIds, filtr
   const fuera = [...evMap.keys()].filter((id) => !DB.byId.get(id).cuenta && !filteredIds.has(id)).length;
   const cifras = widget(lugar ? "Las plantas que cita en este lugar" : "Las plantas que cita este estudio", `
     <p class="cifra"><b>${fmt(silv.length)}</b> ${plural(silv.length, "planta citada", "plantas citadas")}${filtro}</p>
-    <div class="cifra-dos"><div><b>${fmt(end)}</b><span>endémicas: solo viven en Venezuela</span></div><div><b>${fmt(ame)}</b><span>amenazadas, según el Libro Rojo o la UICN</span></div></div>
+    <div class="cifra-dos"><div><b>${fmt(end)}</b><span>${plural(end, "endémica: solo vive en Venezuela", "endémicas: solo viven en Venezuela")}</span></div><div><b>${fmt(ame)}</b><span>${plural(ame, "amenazada", "amenazadas")}, según el Libro Rojo o la UICN</span></div></div>
     ${solo ? `<p class="sentence"><b>${fmt(solo)}</b> ${plural(solo, "planta está citada", "plantas están citadas")} en algún estado donde ninguna otra fuente del explorador ${plural(solo, "la", "las")} registra: es lo que aporta este estudio.</p>` : ""}
-    ${cult ? `<p class="small muted">Cita además ${fmt(cult)} solo como ${plural(cult, "planta cultivada", "plantas cultivadas")}. No se ${plural(cult, "suma", "suman")}.</p>` : ""}
+    ${cult ? `<p class="small muted">Cita además ${fmt(cult)} solo como ${plural(cult, "planta cultivada", "plantas cultivadas")}. ${plural(cult, "No entra en esta cifra, pero sí", "No entran en esta cifra, pero sí")} en la lista, con su etiqueta.</p>` : ""}
     ${fuera ? `<p class="small muted">No se ${plural(fuera, "cuenta una especie", `cuentan ${fmt(fuera)} especies`)} que otras obras ponen en duda para Venezuela.</p>` : ""}
     <p class="filter-actions"><button type="button" class="btn-primary" data-tab-go="especies">Ver la lista de plantas (${fmt(ids.length)})</button></p>`,
     { info: "Solo cuenta las plantas que nombra este estudio, unidas a su nombre aceptado en POWO. Los registros de herbario y los demás estudios de la zona no entran aquí." });

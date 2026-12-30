@@ -1512,7 +1512,34 @@ def lenguas_de(textos) -> dict:
     return out
 
 
-def build_nombres_buscador(especies, flora):
+def nombres_impresos(especies, flora, pid_to_id):
+    """Binomios que imprimen las obras (regionales, Nuevo Catálogo, Pittier y las de nombres comunes) y que no son ni
+    el nombre aceptado ni un sinónimo de flora.json: otra combinación o una errata de la obra. [nombre, id, …]"""
+    norma = _sin_acentos
+    conocidos = {norma(s[3]) for s in flora["species"]} | {norma(x[0]) for x in flora["synonyms"]}
+    genero = re.compile(r"[A-Z][a-zë-]{3,}$")
+    quien = defaultdict(set)
+
+    def pon(impreso, sid):
+        p = re.sub(r"\s+[×x]\s+|\s*×\s*", " ", impreso or "").split()
+        if len(p) > 1 and genero.match(p[0]) and re.match(r"[a-zë-]{4,}$", p[1]) and norma(f"{p[0]} {p[1]}") not in conocidos:
+            quien[f"{p[0]} {p[1]}"].add(sid)
+
+    for f in sorted((ROOT / "data-fuentes" / "regionales" / "compilado").glob("*.json")):
+        for sp in load_json(f).get("species") or []:
+            if (sid := pid_to_id.get(sp.get("powoId"))) is not None:
+                for n in sp.get("origNames") or []:
+                    pon(n, sid)
+    for sid, filas in load_json(OUT / "catalogo_nombres.json")["species"].items():
+        for c in filas:
+            pon(c[0], int(sid))
+    for sid, filas in especies.items():
+        for fila in filas:
+            pon(fila[2], int(sid))
+    return [[n, *sorted(ids)] for n, ids in sorted(quien.items())]
+
+
+def build_nombres_buscador(especies, flora, pid_to_id):
     """nombres_buscador.json: índice inverso para el buscador, [nombre, [id, nº de fuentes, …]]. Los de la UICN
     no se repiten: ya van en flora.json (campo 18)."""
     grafias, quien = defaultdict(Counter), defaultdict(lambda: defaultdict(set))
@@ -1530,8 +1557,10 @@ def build_nombres_buscador(especies, flora):
     tildes = lambda n: sum(ord(c) > 127 for c in n)  # noqa: E731
     nombres = [[max(grafias[k].items(), key=lambda x: (x[1] * (3 if tildes(x[0]) else 1), x[0]))[0],
                 [v for sid, o in sorted(quien[k].items(), key=lambda x: (-len(x[1]), x[0])) for v in (sid, len(o))]] for k in sorted(quien)]
-    dump_json({"meta": {"campos": ["nombre", "id_especie, numero_de_fuentes, ..."]}, "nombres": nombres}, OUT / "nombres_buscador.json")
-    log(f"   buscador: {len(nombres):,} nombres comunes distintos")
+    impresos = nombres_impresos(especies, flora, pid_to_id)
+    dump_json({"meta": {"campos": ["nombre", "id_especie, numero_de_fuentes, ..."], "campos_impresos": ["nombre científico impreso en una obra, ni aceptado ni sinónimo", "id_especie, ..."]},
+               "nombres": nombres, "impresos": impresos}, OUT / "nombres_buscador.json")
+    log(f"   buscador: {len(nombres):,} nombres comunes distintos y {len(impresos):,} nombres científicos impresos en las obras")
 
 
 def build_nombres_comunes(flora):
@@ -1582,7 +1611,7 @@ def build_nombres_comunes(flora):
             out[str(next(iter(ids)))].append([oid, int(pagina) if str(pagina).isdigit() else pagina, taxon, vern, *resto])
         meta[oid] = {"cita": cita, "obra": obra, "alcance": alcance}
         log(f"   {oid}: {len(filas)} taxones con nombres comunes; {n_sin} sin especie")
-    build_nombres_buscador(out, flora)
+    build_nombres_buscador(out, flora, pid_to_id)
     entre = {m for filas in out.values() for f in filas for n in f[3] for m in re.findall(r"\(([^()]+)\)", n)}
     lenguas = lenguas_de(sorted(entre))
     con = {s for s, filas in out.items() for f in filas for n in f[3] for m in re.findall(r"\(([^()]+)\)", n) if m in lenguas}

@@ -137,7 +137,9 @@ export function speciesFromArg(arg) {
 // Clave de un nombre común: sin tildes, guiones ni apóstrofos («Pata e'vaca» = «pata e vaca»). La forma
 // sonora iguala además las grafías que suenan igual y el plural (manaka, manacas → manaca; guásimo → guasimo).
 export const clave = (s) => norm(s).replace(/\([^)]*\)/g, " ").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
-const sonora = (k) => k.split(" ").map((w) => (w.length > 4 ? w.replace(/([aeiou])s$/, "$1").replace(/([lnrdz])es$/, "$1") : w)
+// Se quita «-es» (frailejones → frailejon) y, para que coincida con su plural, también la «-e» final (tigre, tigres).
+const sonora = (k) => k.split(" ").map((w) => (w.length > 4 ? w.replace(/([lnrdzy])es?$/, "$1").replace(/([aeiou])s$/, "$1") : w)
+  .replace(/([aeou])y$/, "$1i")
   .replace(/ph/g, "f").replace(/ch/g, "ʃ").replace(/qu(?=[ei])|c(?![ei])|q/g, "k").replace(/z|c(?=[ei])/g, "s").replace(/v/g, "b")
   .replace(/ll/g, "y").replace(/^[gh]u(?=[aeio])/, "w").replace(/g(?=[ei])/g, "j").replace(/h/g, "").replace(/(.)\1/g, "$1")).join(" ");
 
@@ -154,6 +156,13 @@ function buildVernIndex(datos, flora) {
   };
   if (datos && (!flora.meta.flora_hash || datos.meta?.flora_hash === flora.meta.flora_hash)) {
     for (const [label, l] of datos.nombres) for (let i = 0; i < l.length; i += 2) if (DB.byId.has(l[i])) pon(label, DB.byId.get(l[i]), l[i + 1]);
+  }
+  // Nombres científicos tal como los imprimen las obras y que no son ni el aceptado ni un sinónimo de la WCVP
+  // (otra combinación, una errata de la obra): quien lee la obra llega a la ficha
+  DB.impresos = [];
+  if (datos?.meta?.flora_hash === flora.meta.flora_hash) for (const [label, ...ids] of datos.impresos || []) for (const id of ids) {
+    const sp = DB.byId.get(id), k = norm(label);
+    if (sp) { DB.impresos.push({ k, t: "imp", sp, label }); (sp._q.imp ||= []).push(k); }
   }
   for (const sp of DB.todas) for (const v of new Set((sp.vern || "").split(/[,;]/).map((x) => x.trim()))) if (v) pon(v, sp, 0.5);   // la UICN reúne nombres de varios países: pesa menos
   DB.vernIndex = [...m.values()].map((e) => ({ ...e, sps: [...e.sps].sort((a, b) => b[0].cuenta - a[0].cuenta || b[1] - a[1] || a[0].name.localeCompare(b[0].name)) }));
@@ -198,7 +207,7 @@ export function vernPrincipal(sp) {
 // Orden por coincidencia con el texto: nombre científico o común igual, luego el que empieza, luego el resto
 export function coincidencia(sp, q) {
   const nq = norm(q), v = vernCoincide(sp, q);
-  const nc = Math.min(nivel(sp._q.name, nq), nivel(sp._q.family, nq), ...sp.synonyms.map((s) => nivel(s._q, nq) + 0.5));
+  const nc = Math.min(nivel(sp._q.name, nq), nivel(sp._q.family, nq), ...sp.synonyms.map((s) => nivel(s._q, nq) + 0.5), ...(sp._q.imp || []).map((k) => nivel(k, nq) + 0.5));
   return [Math.min(nc, v ? v.n : NO), v ? -v.fuentes : 0];
 }
 
@@ -211,7 +220,7 @@ function buildSearchIndex() {
     const sp = DB.byId.get(s.accId);
     if (sp) idx.push({ k: s._q, t: "syn", sp, label: s.name });
   }
-  DB.searchIndex = idx;
+  DB.searchIndex = idx.concat(DB.impresos || []);
 }
 
 // Sugerencias del buscador. Se recorre todo el índice (nunca se corta por orden de llegada) y se ordena por
@@ -222,7 +231,7 @@ const plantas = (e) => {
   const l = e.sps.map((x) => x[0]), c = l.filter((s) => s.cuenta), sps = c.length ? c : l;
   return { sps, sp: sps.length === 1 ? sps[0] : null };
 };
-const RANGO = { vern: 0, fam: 1, gen: 2, sp: 3, syn: 4 };
+const RANGO = { vern: 0, fam: 1, gen: 2, sp: 3, syn: 4, imp: 5 };
 export function search(q, limit = 12) {
   const nq = norm(q), kq = clave(q), fq = sonora(kq);
   if (nq.length < 2) return [];
@@ -252,6 +261,25 @@ export function search(q, limit = 12) {
     out.push(e);
   }
   return out;
+}
+
+// ¿Se distinguen en una sola letra (cambiada, de más, de menos o dos vecinas invertidas)?
+function unaLetra(a, b) {
+  if (Math.abs(a.length - b.length) > 1 || a === b) return false;
+  let i = 0;
+  while (i < a.length && a[i] === b[i]) i++;
+  const x = a.slice(i), y = b.slice(i);
+  return x.slice(1) === y.slice(1) || x.slice(1) === y || x === y.slice(1) || (x[0] === y[1] && x[1] === y[0] && x.slice(2) === y.slice(2));
+}
+/** Cuando una búsqueda no da nada: nombres que se distinguen de lo escrito en una sola letra. */
+export function parecidos(q, limit = 5) {
+  const nq = norm(q).trim(), kq = clave(q);
+  if (nq.length < 5) return [];
+  const out = [], vistos = new Set();
+  const pon = (e) => { const id = e.sp ? e.sp.id : e.label; if (!vistos.has(id)) { vistos.add(id); out.push(e); } };
+  for (const e of DB.searchIndex) if (unaLetra(e.k, nq)) pon(e);
+  for (const e of DB.vernIndex) if (unaLetra(e.k, kq)) pon({ t: "vern", k: e.k, label: e.label, ...plantas(e) });
+  return out.sort((a, b) => (b.sp?.cuenta ?? 1) - (a.sp?.cuenta ?? 1)).slice(0, limit);
 }
 
 // -- Registro de evidencias de una especie en un área -------------------------
@@ -509,7 +537,7 @@ export function applyFilters(f, list = listaBase(f)) {
     if (resp && sp.resp != null && !resp.has(String(sp.resp))) return false;
     if (q) {
       const n = sp._q;
-      const hit = n.name.includes(q) || n.family.includes(q) || synHit.has(sp.id) || (kq && n.vern.some(([e]) => nivelVern(e, kq, fq) !== NO));
+      const hit = n.name.includes(q) || n.family.includes(q) || synHit.has(sp.id) || n.imp?.some((k) => k.includes(q)) || (kq && n.vern.some(([e]) => nivelVern(e, kq, fq) !== NO));
       if (!hit) return false;
     }
     return true;

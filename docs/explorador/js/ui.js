@@ -1,5 +1,5 @@
 // Utilidades de interfaz (sin dependencias).
-import { CONS, RESPALDO_NIVELES, INVASORAS, BIO_ESTATUS } from "./config.js";
+import { CONS, consInk, RESPALDO_NIVELES, INVASORAS, BIO_ESTATUS } from "./config.js";
 
 const NF = new Intl.NumberFormat("es-VE");
 export const fmt = (n) => (n == null || Number.isNaN(n) ? "—" : NF.format(n));
@@ -111,10 +111,18 @@ export function sciName(name) {
   }).join(" ");
 }
 
-export function consBadge(code, scheme) {
+/** Aviso cuando algo no se pudo cargar: casi siempre es la conexión. Abierta como archivo local, dice cómo servirla. */
+export function errorCarga(err) {
+  console.error(err);
+  const local = location.protocol === "file:";
+  const red = !navigator.onLine || /fetch|No se pudo cargar|NetworkError|Load failed/i.test(err?.message || "");   // los demás son fallos del programa
+  return `<div class="alert" role="alert"><strong>${local || red ? "No se pudieron cargar los datos." : "Esta página no se pudo mostrar."}</strong><p>${local ? "Abre el explorador desde un servidor web, no como un archivo suelto." : red ? "Comprueba tu conexión a internet y vuelve a intentarlo." : "Algo ha fallado al mostrar esta página. Prueba a cargarla otra vez."}</p>${local ? "" : `<button type="button" class="btn-primary" onclick="location.reload()">Reintentar</button>`}</div>`;
+}
+
+// «rotulo»: de quién es la categoría, donde no lo dice el texto de al lado (LR = Libro Rojo)
+export function consBadge(code, scheme, rotulo = "") {
   const c = CONS[code] || CONS.NE;
-  const dark = ["EX", "EW", "ER", "CR", "EN"].includes(code);
-  return `<span class="cons-badge" style="background:${c.color};color:${dark ? "#fff" : "#222"}" title="${esc(scheme)}: ${esc(c.label)}">${esc(code)}</span>`;
+  return `${rotulo ? `<small class="cons-de">${rotulo}</small>` : ""}<span class="cons-badge" style="background:${c.color};color:${consInk(code)}" title="${esc(scheme)}: ${esc(c.label)}">${esc(code)}</span>`;
 }
 
 // Respaldo de la presencia en Venezuela (config.js → RESPALDO_NIVELES): explicación desplegable de los

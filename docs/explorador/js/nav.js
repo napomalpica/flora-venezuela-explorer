@@ -1,5 +1,5 @@
 // Navegación compartida: lectura/escritura del hash y autocompletado.
-import { search, taxonHref } from "./store.js";
+import { search, parecidos, taxonHref } from "./store.js";
 import { esc, sciName, sciAuth, debounce } from "./ui.js";
 
 // Un enlace truncado («%» suelto) no debe detener la aplicación: se deja el trozo tal cual (auditoría H2)
@@ -22,8 +22,8 @@ export function setQuery(query, { replace = true } = {}) {
 
 // Autocompletado compartido (cabecera y portada)
 export function attachSuggest(input, box, { onPick } = {}) {
-  let items = [], sel = -1;
-  const TYPE = { sp: "Especie", syn: "Sinónimo", vern: "Nombre común", gen: "Género", fam: "Familia" };
+  let items = [], sel = -1, parecido = false;
+  const TYPE = { sp: "Especie", syn: "Sinónimo", imp: "Nombre usado en una publicación", vern: "Nombre común", gen: "Género", fam: "Familia" };
   const go = (it) => {
     box.hidden = true;
     if (onPick) onPick(it);
@@ -34,7 +34,7 @@ export function attachSuggest(input, box, { onPick } = {}) {
     input.blur();
   };
   // Un nombre común suele ser de varias plantas: el grupo dice cuántas y lleva a la lista; cada planta, a su ficha
-  const nombre = (it) => (it.de ? sciAuth(it.sp.name, it.sp.author) : it.t === "sp" ? sciAuth(it.label, it.sp.author) : it.t === "syn" ? sciName(it.label) : esc(it.label));
+  const nombre = (it) => (it.de ? sciAuth(it.sp.name, it.sp.author) : it.t === "sp" ? sciAuth(it.label, it.sp.author) : it.t === "syn" || it.t === "imp" ? sciName(it.label) : esc(it.label));
   const detalle = (it) => {
     if (it.de) return `${esc(it.label)} · ${esc(it.sp.family)}`;
     if (it.t === "vern" && !it.sp) return `Nombre común de ${it.sps.length} plantas: ${it.sps.slice(0, 2).map((s) => sciName(s.name)).join(", ")}${it.sps.length > 2 ? "…" : ""}`;
@@ -42,14 +42,14 @@ export function attachSuggest(input, box, { onPick } = {}) {
   };
   const draw = () => {
     if (!items.length) { box.hidden = true; return; }
-    box.innerHTML = items.map((it, i) => `<button type="button" class="sg${i === sel ? " sel" : ""}${it.de ? " sg-de" : ""}" data-i="${i}">
+    box.innerHTML = (parecido ? `<p class="sg-aviso">Ningún nombre igual. ¿Quisiste decir…?</p>` : "") + items.map((it, i) => `<button type="button" class="sg${i === sel ? " sel" : ""}${it.de ? " sg-de" : ""}" data-i="${i}">
       <span class="sg-name">${nombre(it)}</span>
       <span class="sg-meta">${detalle(it)}${it.sp && !it.sp.cuenta ? " · cuestionada, no se cuenta" : ""}</span></button>`).join("")
-      + `<button type="button" class="sg sg-all" data-all="1">Ver todos los resultados para «${esc(input.value)}»</button>`;
+      + (parecido ? "" : `<button type="button" class="sg sg-all" data-all="1">Ver todos los resultados para «${esc(input.value)}»</button>`);
     box.hidden = false;
   };
   // 150 ms sin teclear antes de buscar: no se recorre el índice en cada pulsación
-  const run = () => { items = search(input.value, 10); sel = -1; draw(); };
+  const run = () => { items = search(input.value, 10); parecido = !items.length; if (parecido) items = parecidos(input.value); sel = -1; draw(); };
   const runLater = debounce(run, 150);
   input.addEventListener("input", runLater);
   input.addEventListener("keydown", (e) => {

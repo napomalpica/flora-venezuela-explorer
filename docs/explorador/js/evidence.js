@@ -109,7 +109,7 @@ export function evidenceDef(key) {
     const raw = (DB.meta.fuentesRaw || [])[i] || name;
     const ref = NATIONAL_SOURCES[raw]?.ref;
     return {
-      key, short: NATIONAL_SOURCES[raw]?.short || name, label: name,
+      key, short: NATIONAL_SOURCES[raw]?.short || name, label: name, nota: NATIONAL_SOURCES[raw]?.nota,
       color: NATIONAL_SOURCE_COLORS[raw] || FALLBACK_PALETTE[i % FALLBACK_PALETTE.length],
       method: "Fuente con registro del taxón para Venezuela",
       desc: `El taxón figura para Venezuela en: ${name}.${ref ? " Referencia: " + refFull(ref, DB.meta) : ""}`,
@@ -156,16 +156,18 @@ export function countEvidence(evMap, speciesIds) {
  * Clase de presencia de un registro, derivada de config.js (campo presence y
  * marcas doubtful / audit / cultivated / inferred), de la más fuerte a la más débil
  * («dudoso» reúne los registros dudosos «?» y «Sin desglose»):
- *   "area" > "dudoso" > "cultivada" > "potencial" > "otra".
+ *   "area" > "potencial" > "dudoso" > "cultivada" > "otra".
+ * «Potencial» va antes que «dudoso» y «cultivada» porque la lista de la zona trae las posibles: así la suma de
+ * registradas y posibles es el número de la lista (auditoría E-003, 2026-12-30).
  * Cada especie cae en exactamente una clase: los totales por clase suman el total.
  */
-export const PRESENCE_CLASSES = ["area", "dudoso", "cultivada", "potencial", "otra"];
+export const PRESENCE_CLASSES = ["area", "potencial", "dudoso", "cultivada", "otra"];
 export function presenceClass(r) {
   let best = PRESENCE_CLASSES.length - 1;
   for (const k of r.keys) {
     const d = EVIDENCE_BY_KEY[k];
     if (!d) continue;
-    const c = d.presence ? 0 : d.doubtful || d.audit ? 1 : d.cultivated ? 2 : d.inferred ? 3 : 4;
+    const c = d.presence ? 0 : d.inferred ? 1 : d.doubtful || d.audit ? 2 : d.cultivated ? 3 : 4;
     if (c < best) best = c;
   }
   return PRESENCE_CLASSES[best];

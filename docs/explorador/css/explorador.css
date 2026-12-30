@@ -5,11 +5,11 @@
    ============================================================================= */
 :root {
   --green: #97bd3d;
-  --green-d: #6f9a24;
+  --green-d: #4d7110;
   --green-dd: #3e5f12;
   --ink: #333333;
   --ink-2: #555555;
-  --muted: #8a8a83;
+  --muted: #66665f;
   --line: #e5e5df;
   --bg: #f7f7f4;
   --panel: #ffffff;
@@ -180,7 +180,7 @@ body[data-route="mapa"] { overflow: hidden; }
 .layer-card { display: grid; grid-template-columns: 40px 1fr; gap: 8px; padding: 14px 16px; border-bottom: 1px solid #f0f0ea; }
 .layer-card h4 { font-size: 14px; margin: 0 0 4px; }
 .layer-card p { margin: 0 0 4px; font-size: 12.5px; color: var(--ink-2); }
-.layer-card .cite, .cite { font-size: 11.5px; color: var(--muted); font-style: italic; }
+.layer-card .cite, .cite { overflow-wrap: anywhere; font-size: 11.5px; color: var(--muted); font-style: italic; }
 .switch { position: relative; display: inline-block; width: 34px; height: 18px; margin-top: 2px; }
 .switch input { opacity: 0; width: 0; height: 0; }
 .switch span { position: absolute; inset: 0; background: #cfcfc8; border-radius: 10px; cursor: pointer; transition: .15s; }
@@ -362,8 +362,8 @@ body[data-route="mapa"] { overflow: hidden; }
 .vern-obras summary { cursor: pointer; color: var(--green-d); width: fit-content; }
 .vern-obras ul { margin: 6px 0 0; padding-left: 18px; max-height: 320px; overflow: auto; line-height: 1.55; }
 .taxon-tabs { border-top: 1px solid var(--line); position: sticky; top: var(--top); background: #fff; z-index: 10; }
-.taxon-tabs .page { display: flex; gap: 2px; overflow-x: auto; }
-.taxon-tabs a { padding: 12px 12px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); white-space: nowrap; border-bottom: 3px solid transparent; text-decoration: none; }
+.taxon-tabs .page { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: thin; }
+.taxon-tabs a { padding: 12px 9px; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); white-space: nowrap; border-bottom: 3px solid transparent; text-decoration: none; }
 .taxon-tabs a:hover { border-bottom-color: var(--green); color: var(--ink); }
 .taxon-body { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 32px; padding-top: 24px; padding-bottom: 60px; }
 .t-sec { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 24px; margin-bottom: 16px; scroll-margin-top: calc(var(--top) + 56px); }
@@ -386,7 +386,7 @@ body[data-route="mapa"] { overflow: hidden; }
 .cons-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .cons-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
 .cons-card h3 { margin-top: 0; font-size: 13px; }
-.cons-big { display: inline-flex; align-items: center; justify-content: center; min-width: 58px; height: 58px; border-radius: 50%; background: var(--c); color: #fff; font-size: 20px; font-weight: 600; text-shadow: 0 1px 1px rgba(0,0,0,.25); margin: 4px 0 8px; }
+.cons-big { display: inline-flex; align-items: center; justify-content: center; min-width: 58px; height: 58px; border-radius: 50%; background: var(--c); font-size: 20px; font-weight: 600; margin: 4px 0 8px; }
 .tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .tags li { background: #eef5dc; color: var(--green-dd); padding: 3px 10px; border-radius: 12px; font-size: 12.5px; }
 .tags-alt li { background: #f3ecf6; color: #5f3a74; }
@@ -534,7 +534,9 @@ body[data-route="mapa"] { overflow: hidden; }
 .list-filters input[type=number] { width: 100%; font: inherit; font-size: 12.5px; height: 28px; border: 1px solid var(--line); border-radius: 3px; padding: 0 6px; }
 .list-filters .chk { flex-direction: row; align-items: center; text-transform: none; letter-spacing: 0; font-size: 12px; color: var(--ink-2); }
 .list-filters .eco-box { grid-column: 1 / -1; }
-.list-filters .eco-box .facet-scroll { max-height: 120px; }
+.list-filters .eco-box .facet-scroll { max-height: 120px; margin-top: 4px; }
+.list-filters .eco-box .facet-scroll label { flex-direction: row; align-items: center; gap: 6px; padding: 2px 0; font-size: 12px; text-transform: none; letter-spacing: 0; color: var(--ink-2); }
+.list-filters .eco-box .facet-scroll input { flex: none; margin: 0; }
 .sp-extra { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
 @media (max-width: 900px) { .kpi-cards { grid-template-columns: 1fr 1fr; } }
 
@@ -924,7 +926,8 @@ abbr.hib { text-decoration: underline dotted; text-underline-offset: 2px; cursor
   .map-rail button { flex: 0 0 auto; min-width: 74px; min-height: 56px; padding: 8px 6px 6px; border-left: 0; border-bottom: 3px solid transparent; font-size: 9.5px; }
   .map-rail button svg { width: 20px; height: 20px; }
   .map-rail button.on { border-bottom-color: var(--green); }
-  .map-rail .rail-filter { margin-left: auto; border-top: 0; border-left: 1px solid #3d3d3d; }
+  /* «Filtrar plantas» queda siempre a la vista, aunque los demás menús se deslicen por debajo */
+  .map-rail .rail-filter { margin-left: auto; border-top: 0; border-left: 1px solid #3d3d3d; position: sticky; right: 0; background: var(--dark); z-index: 1; }
   .map-rail em { right: 8px; }
   .map-menu { position: fixed; top: var(--top); left: 0; right: 0; bottom: 0; width: auto; z-index: 70; box-shadow: none; overscroll-behavior: contain; }
   .map-wrap { height: 52svh; }
@@ -1075,3 +1078,27 @@ abbr.hib { text-decoration: underline dotted; text-underline-offset: 2px; cursor
 .pie p { max-width: 1140px; margin: 0 auto; font-size: 11.5px; line-height: 1.55; color: var(--muted); }
 .tabla-lic td:first-child { width: 34%; }
 .tabla-lic td:nth-child(2) { white-space: nowrap; }
+
+/* Accesibilidad (auditoría E-012): foco visible con teclado, texto solo para lectores de pantalla y salto al contenido */
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, [tabindex="0"]:focus-visible { outline: 2px solid var(--green-d); outline-offset: 2px; }
+.map-rail :focus-visible { outline-color: var(--green); outline-offset: -3px; }
+.hero :focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+#view:focus { outline: none; }
+.solo-lector { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.saltar { position: absolute; left: 12px; top: -60px; z-index: 200; padding: 8px 14px; background: #fff; color: var(--green-dd); border-radius: 0 0 4px 4px; box-shadow: var(--shadow); }
+.saltar:focus { top: 0; }
+.alert p { margin: 6px 0 12px; }
+
+/* De quién es la categoría de conservación en las listas (LR = Libro Rojo) */
+.cons-de { font-size: 10.5px; color: var(--ink-2); margin-right: 3px; }
+.cifra-de { margin: 10px 0 0; color: var(--ink-2); }
+.sg-aviso { margin: 0; padding: 8px 12px 4px; font-size: 12px; color: var(--ink-2); }
+
+/* Minimapa de la ficha: el rótulo de la Guayana Esequiba cabe entero */
+#taxon-map .esequibo-rotulo { font-size: 8px; line-height: 1.15; padding: 1px 3px; white-space: normal; width: 62px; }
+#taxon-map .esequibo-rotulo b { font-size: 9px; }
+
+/* Con un menú abierto, el aviso del mapa se centra en la parte que queda libre */
+@media (min-width: 1025px) {
+  .map-app:has(.map-menu:not([hidden])) .map-top { left: calc(50% + 160px); max-width: calc(100% - 400px); }
+}

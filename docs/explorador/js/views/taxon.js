@@ -4,7 +4,7 @@ import { DB, loadJSON, taxonHref, speciesFromArg, getFicha, getObras, getEcoFlor
 import { dibujarEsequibo } from "../esequibo.js";
 import { evidenceDef, orderedKeys } from "../evidence.js";
 import { obraDocumentaEstado } from "../analisis.js";
-import { STATES, CONS, BASEMAPS, EVIDENCE, REFS, refFull, STATE_LIST_KEYS, COUNTED_KEYS, AUDIT_KEYS, EVIDENCE_BY_KEY, cuentaComoPresencia, refName, refIn, refCite, refParen, citaEnTexto, notaPosterior, synStatus, RESPALDO_NIVELES, NOMBRES_CUESTIONADOS, CUESTIONADA_DOCUMENTADA, ENDEMISMO_DUDA, CUESTIONADA_POWO, REGISTRO_DUDOSO, INVASORAS, gradoInvasion, citaFicha, enlacesAviso, PROYECTO, CORRECCIONES_GBIF, ESTATUS_CULTIVADA, COLUMNA_FICHA, RESPALDO_MOTIVOS } from "../config.js";
+import { STATES, CONS, consInk, BASEMAPS, EVIDENCE, REFS, refFull, STATE_LIST_KEYS, COUNTED_KEYS, AUDIT_KEYS, EVIDENCE_BY_KEY, cuentaComoPresencia, refName, refIn, refCite, refParen, citaEnTexto, notaPosterior, synStatus, RESPALDO_NIVELES, NOMBRES_CUESTIONADOS, CUESTIONADA_DOCUMENTADA, ENDEMISMO_DUDA, CUESTIONADA_POWO, REGISTRO_DUDOSO, INVASORAS, gradoInvasion, citaFicha, enlacesAviso, PROYECTO, CORRECCIONES_GBIF, ESTATUS_CULTIVADA, COLUMNA_FICHA, RESPALDO_MOTIVOS } from "../config.js";
 import { $, $$, esc, safeUrl, fmt, nEspecies, sciName, sciAuth, consBadge, evBadge, toast, ICONS, loadVendor, mapTouchOptions, MAP_LOCALE } from "../ui.js";
 
 let miniMap = null;
@@ -123,6 +123,7 @@ export async function render(root, { args }) {
   ];
 
   const guayana = resumenGuayana(sp, F, rasgosDB, obras);
+  const altHTML = altitudeBySource(F, E, obras, P, ET, CN, corrDB?.meta?.parametros);
   root.innerHTML = `
   <div class="taxon-hero">
     <div class="page">
@@ -166,8 +167,8 @@ export async function render(root, { args }) {
           ${W?.hy ? `<dt>Origen híbrido</dt><dd>${esc(W.hy === "g" ? "Híbrido entre dos géneros" : "Híbrido entre dos especies")}${W.hf || W.hfg ? `: ${formulaHibrido(W.hf || W.hfg)}` : ""} <span class="muted">(${esc(refIn("wcvp"))}${!W.hf && W.hfg ? "; fórmula del género" : ""})</span><br><span class="muted">El signo «×» del nombre lo indica.</span></dd>` : ""}
           <dt>Forma de vida</dt><dd>${formaDeVida(sp, W)}</dd>
           ${W?.cl ? `<dt>Clima donde vive</dt><dd>${esc(W.cl.charAt(0).toUpperCase() + W.cl.slice(1))} <span class="muted">${esc(refParen("wcvp"))}</span></dd>` : ""}
-          <dt>Altitud</dt><dd>${altText(sp.altMin, sp.altMax)}${sp.altMin != null || sp.altMax != null ? ` <span class="muted">(reúne todas las fuentes; la de cada una, en «Altitud según cada fuente»)</span>` : ""}</dd>
-          ${sp.note ? `<dt>Aclaración</dt><dd>${esc(sp.note)}</dd>` : ""}
+          <dt>Altitud</dt><dd>${sp.altMin == null && sp.altMax == null && altHTML ? `<span class="muted">Las fuentes principales no la dan; la que dicen los estudios está en «Altitud según cada fuente»</span>` : altText(sp.altMin, sp.altMax)}${sp.altMin != null || sp.altMax != null ? ` <span class="muted">(reúne todas las fuentes; la de cada una, en «Altitud según cada fuente»)</span>` : ""}</dd>
+          ${sp.note ? `<dt>Aclaración</dt><dd>${sp.note.split(" | ").map((t) => `<p>${esc(t)}</p>`).join("")}</dd>` : ""}
         </dl>
       </section>
 
@@ -202,7 +203,7 @@ export async function render(root, { args }) {
         ${correccionesBlock(corrDB?.species[String(sp.id)] || [], corrDB?.meta)}
         ${etiquetaBlock(ET, etqDB?.meta)}
         ${protologoBlock(P, !!R?.q)}
-        ${altitudeBySource(F, E, obras, P, ET, CN, corrDB?.meta?.parametros)}
+        ${altHTML}
       </section>
 
       <section id="sec-global" class="t-sec">
@@ -215,7 +216,7 @@ export async function render(root, { args }) {
         <div class="cons-cards">
           <article class="cons-card">
             <h3>Libro Rojo de la Flora Venezolana</h3>
-            ${CONS[sp.lr]?.noCode ? `<p class="cons-none">${esc(CONS[sp.lr].label)}</p>` : `<div class="cons-big" style="--c:${CONS[sp.lr]?.color}">${esc(sp.lr)}</div>
+            ${CONS[sp.lr]?.noCode ? `<p class="cons-none">${esc(CONS[sp.lr].label)}</p>` : `<div class="cons-big" style="--c:${CONS[sp.lr]?.color};color:${consInk(sp.lr)}">${esc(sp.lr)}</div>
             <p>${esc(CONS[sp.lr]?.label || sp.lr)}</p>`}
             ${multiEval(sp) || (sp.lrExtra ? `<p class="muted">Categoría adicional: ${esc(sp.lrExtra)}</p>` : "")}
             ${sp.lrTrace ? `<p class="muted">${esc(sp.lrTrace)}</p>` : ""}
@@ -224,7 +225,7 @@ export async function render(root, { args }) {
           </article>
           <article class="cons-card">
             <h3>Lista Roja de la UICN</h3>
-            ${CONS[sp.iu]?.noCode ? `<p class="cons-none">${esc(CONS[sp.iu].label)}</p>` : `<div class="cons-big" style="--c:${CONS[sp.iu]?.color}">${esc(sp.iu)}</div>
+            ${CONS[sp.iu]?.noCode ? `<p class="cons-none">${esc(CONS[sp.iu].label)}</p>` : `<div class="cons-big" style="--c:${CONS[sp.iu]?.color};color:${consInk(sp.iu)}">${esc(sp.iu)}</div>
             <p>${esc(CONS[sp.iu]?.label || sp.iu)}</p>`}
             ${sp.iuAcc ? `<p class="muted">Evaluada como: <i>${esc(sp.iuAcc)}</i>${sp.iuTipo ? ` (${esc(sp.iuTipo.toLowerCase())} en UICN)` : ""}</p>` : ""}
             ${otrasUicn(sp)}
@@ -295,10 +296,8 @@ export async function render(root, { args }) {
         </div>
       </div>
       <div class="side-card facts-mini">
-        <div><b>${fmt(statesPres.length)}</b><span>estados</span></div>
-        <div><b>${fmt(Object.values(E.gg || {}).reduce((a, b) => a + b, 0) + Object.values(E.gp || {}).reduce((a, b) => a + b, 0))}</b><span>ejemplares con coordenadas</span></div>
-        <div><b>${fmt((F.regionales || []).length)}</b><span>floras y estudios</span></div>
-        <div><b>${fmt(sp.synonyms.length)}</b><span>sinónimos</span></div>
+        ${[[statesPres.length, "estado", "estados"], [[E.gg, E.gp].flatMap((x) => Object.values(x || {})).reduce((a, b) => a + b, 0), "ejemplar con coordenadas", "ejemplares con coordenadas"],
+          [(F.regionales || []).length, "flora o estudio", "floras y estudios"], [sp.synonyms.length, "sinónimo", "sinónimos"]].map(([n, uno, varios]) => `<div><b>${fmt(n)}</b><span>${n === 1 ? uno : varios}</span></div>`).join("")}
       </div>
       <a class="btn-primary block" href="#/mapa?q=${encodeURIComponent(sp.name)}${sp.cuenta ? "" : `&resp=${sp.resp}`}&capas=estados,gps">Abrir en el mapa</a>
     </aside>
@@ -787,7 +786,7 @@ function protologoBlock(P, avisada) {
       <p>${esc(cita)}${pags.length ? ` Página: ${esc(pags.join("; "))}.` : ""}${url ? ` <a href="${esc(url)}" target="_blank" rel="noopener">Enlace ↗</a>` : ""}</p>
       ${L.map(fila).join("")}
       ${notas.map((n) => `<p class="note">${esc(n)}</p>`).join("")}
-      ${unicos(L, "leido").length ? `<p class="muted small">Leído en: ${esc(unicos(L, "leido").join("; "))}</p>` : ""}
+      ${unicos(L, "leido").length ? `<p class="muted small">Leído en: ${esc(unicos(L, "leido").join("; ")).replace(/Plazi ([0-9A-F]{32})/g, `<a href="https://treatment.plazi.org/id/$1" target="_blank" rel="noopener">Plazi ↗</a>`)}</p>` : ""}
     </li>`; }).join("")}</ol>`;
 }
 
@@ -942,7 +941,7 @@ async function drawMap(ficha, matrix, spId, posibles) {
   miniMap = new maplibregl.Map({
     container: el, locale: MAP_LOCALE,
     style: { version: 8, sources: { base: { type: "raster", tiles: b.tiles, tileSize: 256, maxzoom: b.maxzoom || 18, attribution: b.attribution } }, layers: [{ id: "bg", type: "background", paint: { "background-color": "#e9ece4" } }, { id: "base", type: "raster", source: "base" }] },
-    bounds: [[-73.5, 0.6], [-58, 12.3]], fitBoundsOptions: { padding: 8 }, attributionControl: { compact: true },
+    bounds: [[-73.5, 0.6], [-57.2, 12.3]], fitBoundsOptions: { padding: 8 }, attributionControl: { compact: true },
     ...mapTouchOptions(),
   });
   miniMap.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
@@ -980,8 +979,9 @@ async function drawMap(ficha, matrix, spId, posibles) {
       const colCultP = EVIDENCE_BY_KEY.hpc?.color || "#c9a36b";
       miniMap.addLayer({ id: "pts", type: "circle", source: "pts", paint: { "circle-radius": 3.5, "circle-color": ["match", ["get", "src"], "P", "#138a72", "CG", colCult, "CP", colCultP, "E", "#fff", "#e8590c"], "circle-stroke-color": ["match", ["get", "src"], "E", colEtq, "#fff"], "circle-stroke-width": ["match", ["get", "src"], "E", 2.2, 1] } });
       const lg = document.getElementById("gps-legend");
-      const nGps = feats.length - cult.length - etq.length;
-      if (lg) lg.innerHTML = (nGps ? `<span class="dot" style="background:#e8590c"></span> GBIF · <span class="dot" style="background:#138a72"></span> PteridoPortal — ${fmt(nGps)} punto${nGps === 1 ? "" : "s"} de recolección` : "Ningún ejemplar con coordenadas.")
+      const nGps = feats.length - cult.length - etq.length, nP = ficha.gps.filter((g) => g[3] === "P").length, nG = nGps - nP;
+      const nEj = ficha.gps.reduce((a, g) => a + (g[4] || 1), 0);
+      if (lg) lg.innerHTML = (nGps ? `${[["#e8590c", "GBIF", nG], ["#138a72", "PteridoPortal", nP]].filter((x) => x[2]).map(([c, t]) => `<span class="dot" style="background:${c}"></span> ${t}`).join(" · ")}: ${fmt(nGps)} punto${nGps === 1 ? "" : "s"} de recolección${nEj > nGps ? `, con ${fmt(nEj)} ejemplares` : ""}` : "Ningún ejemplar con coordenadas.")
         + (cult.length ? `<br><span class="dot" style="background:${colCult}"></span> ${fmt(cult.length)} punto${cult.length === 1 ? "" : "s"} de plantas cultivadas (no cuentan como silvestres)` : "")
         + (etq.length ? `<br><span class="dot" style="background:#fff;border:2px solid ${colEtq}"></span> ${fmt(etq.length)} ejemplar${etq.length === 1 ? "" : "es"} sin coordenadas, situado${etq.length === 1 ? "" : "s"} por la localidad de su etiqueta (punto aproximado)` : "");
     } catch (err) { console.warn(err); }

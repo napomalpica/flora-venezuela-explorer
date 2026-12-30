@@ -1,6 +1,6 @@
 // Arranque y enrutador por hash: #/ruta/param?clave=valor
 import { initCore } from "./store.js";
-import { $, $$, esc, bindInfo, loadVendor } from "./ui.js";
+import { $, $$, bindInfo, loadVendor, errorCarga } from "./ui.js";
 import { parseHash, attachSuggest } from "./nav.js";
 import * as home from "./views/home.js";
 import * as mapa from "./views/mapa.js";
@@ -13,6 +13,7 @@ import * as muestreo from "./views/muestreo.js";
 import { pieLicencias } from "./config.js";
 
 const ROUTES = { "": home, mapa, especies, taxon, familias, familia: familias, fuentes, sinonimos, muestreo };
+const noExiste = { render(root) { root.innerHTML = `<div class="page"><h1>Página no encontrada</h1><p>Esta dirección no existe en el explorador. <a href="#/">Ir a la portada</a> o <a href="#/especies">buscar una planta</a>.</p></div>`; } };
 let current = null;
 const TITULO = document.title;
 
@@ -37,7 +38,7 @@ function pintarPie(route) {
 
 async function router() {
   const { route, args, query } = parseHash();
-  const view = ROUTES[route] || home;
+  const view = ROUTES[route] || noExiste;
   const root = $("#view");
   document.body.classList.remove("nav-open", "search-open");
   $("#nav-toggle")?.setAttribute("aria-expanded", "false");
@@ -69,8 +70,7 @@ async function router() {
     try {
       await view.render(root, { route, args, query });
     } catch (err) {
-      console.error(err);
-      root.innerHTML = `<div class="page"><div class="alert">Error al cargar la vista: ${esc(err.message)}</div></div>`;
+      root.innerHTML = `<div class="page">${errorCarga(err)}</div>`;
     }
   }
   if (current !== cur) return;   // otra navegación empezó mientras esta pintaba
@@ -116,12 +116,14 @@ function bindTopbar() {
 
 (async function boot() {
   bindTopbar();
+  // «#view» no es una ruta: el enlace para saltar al contenido solo mueve el foco
+  $("#saltar").addEventListener("click", (e) => { e.preventDefault(); $("#view").focus(); });
   // El mapa y la ficha necesitan MapLibre: si se entra directo a ellos, se descarga junto con el catálogo
   if (/^#\/(mapa|taxon)\b/.test(location.hash)) loadVendor("maplibre").catch(() => null);
   try {
     await initCore((m) => { const el = $("#boot-msg"); if (el) el.textContent = m; });
   } catch (err) {
-    $("#view").innerHTML = `<div class="page"><div class="alert"><strong>No se pudieron cargar los datos.</strong><br>${esc(err.message)}<br><br>Abre el explorador mediante un servidor web desde la carpeta <code>docs/</code> (por ejemplo <code>python -m http.server</code>) y visita <code>/explorador/</code>.</div></div>`;
+    $("#view").innerHTML = `<div class="page">${errorCarga(err)}</div>`;
     return;
   }
   attachSuggest($("#global-search"), $("#global-suggest"));

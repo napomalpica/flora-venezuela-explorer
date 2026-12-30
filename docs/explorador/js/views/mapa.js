@@ -6,7 +6,7 @@ import { TECHO_ALTITUD_M, LAYERS, LAYER_GROUPS, ESFUERZO_VISTAS, BASEMAPS, DEFAU
 import { DB, loadJSON, getEvidence, getGpsPoints, getCultivadas, getEjemplaresEtiqueta, getEcoFlora, getObras, getRespaldo, getInvasoras, nivelesRespaldo, nivelLabel, respSinContar, estatusOpciones, estatusLabel, leerFiltros, applyFilters, facetPools, FILTER_DEFAULTS, filtersActive, norm, multi, toggleValue, matchOne, taxonHref, vernCoincide } from "../store.js";
 import { resolveArea, countEvidence, evidenceDef, matchEvidence, orderedKeys, presenceClass } from "../evidence.js";
 import { setQuery } from "../nav.js";
-import { $, $$, esc, fmt, pct, h, sciName, sciAuth, consBadge, evBadge, barList, stackBar, widget, fold, pager, downloadCSV, slug, toast, ICONS, loadVendor, mqPhone, mapTouchOptions, MAP_LOCALE, respaldoAyuda, notaSinContar, estatusAyuda } from "../ui.js";
+import { $, $$, esc, fmt, pct, h, sciName, sciAuth, consBadge, evBadge, barList, stackBar, widget, fold, pager, downloadCSV, slug, toast, ICONS, loadVendor, mqPhone, mapTouchOptions, MAP_LOCALE, respaldoAyuda, notaSinContar, estatusAyuda, errorCarga } from "../ui.js";
 import { createAnalyzer } from "./mapa_analisis.js";
 import { obraDocumentaEstado } from "../analisis.js";
 import { perfilHTML, perfilBreve } from "../perfil.js";
@@ -79,6 +79,7 @@ export async function render(root, { query }) {
   S.root = root;
   readQuery(query);
   root.innerHTML = `
+  <h1 class="solo-lector">Mapa de la flora de Venezuela</h1>
   <div class="map-app">
     <nav class="map-rail" aria-label="Menú del mapa">
       ${LAYER_GROUPS.map((g) => `<button type="button" data-menu="${g.id}" title="${esc(g.label)}">${ICONS[g.icon]}<span>${esc(g.label)}</span></button>`).join("")}
@@ -113,7 +114,8 @@ export async function render(root, { query }) {
   ]);
   datos.catch(() => {});
   try { await loadVendor("maplibre"); } catch (err) {
-    $("#data-panel").innerHTML = `<div class="panel-pad"><div class="alert">${esc(err.message)}</div></div>`;
+    $("#map-loading").hidden = true;
+    $("#data-panel").innerHTML = `<div class="panel-pad">${errorCarga(err)}</div>`;
     return;
   }
   if (tok !== S.token) return;
@@ -130,7 +132,8 @@ export async function render(root, { query }) {
     if (tok !== S.token) return;
     S.geo.estados = estados; S.evidence = ev; S.ecoFlora = eco; S.obras = obras; S.formAlt = formAlt?.formaciones || {};
   } catch (err) {
-    $("#data-panel").innerHTML = `<div class="panel-pad"><div class="alert">${esc(err.message)}</div></div>`;
+    $("#map-loading").hidden = true;
+    $("#data-panel").innerHTML = `<div class="panel-pad">${errorCarga(err)}</div>`;
     return;
   }
   recomputeFiltered();
@@ -933,7 +936,8 @@ function cifrasWidget(base, nLista) {
         : base.some((id) => S.evMap.get(id).keys.has("mune")) ? "Un estudio o la etiqueta de un ejemplar dice que se encuentran aquí." : "Un estudio dice que se encuentran aquí.") : ""}
     </ul>
     ${c.potencial.length ? `<ul class="cifra-lista aparte">${fila("c-pot", c.potencial.length, plural(c.potencial.length, "posible, aparte", "posibles, aparte"), `Se citan ${deEstado} y viven a esta altitud, pero ninguna fuente las sitúa en esta zona.`)}</ul>` : ""}
-    <div class="cifra-dos"><div><b>${fmt(end)}</b><span>endémicas: solo viven en Venezuela</span></div><div><b>${fmt(ame)}</b><span>amenazadas, según el Libro Rojo o la UICN</span></div></div>
+    ${n ? `<p class="small cifra-de">Entre las ${fmt(n)} registradas hay:</p>` : ""}
+    <div class="cifra-dos"><div><b>${fmt(end)}</b><span>${plural(end, "endémica: solo vive en Venezuela", "endémicas: solo viven en Venezuela")}</span></div><div><b>${fmt(ame)}</b><span>${plural(ame, "amenazada", "amenazadas")}, según el Libro Rojo o la UICN</span></div></div>
     ${otras.length ? `<p class="small muted">Además hay ${otras.join(" y ")}. No se suman.</p>` : ""}
     <p class="filter-actions"><button type="button" class="btn-primary" data-tab-go="especies">Ver la lista de plantas (${fmt(nLista)})</button></p>`,
     { info: "«Planta» quiere decir especie de planta vascular: helechos, gimnospermas y plantas con flores. Cada especie se cuenta una sola vez. Las endémicas y las amenazadas se cuentan entre las plantas registradas. La lista incluye también las posibles, con su etiqueta." });
@@ -1025,7 +1029,7 @@ function fuentesWidget(ev, base, selN, { plegado = false } = {}) {
   const filas = (keys) => barList(keys.map((k) => {
     const d = evidenceDef(k), obras = d.works ? nObras(k, base) : 0;
     return { key: k, value: ev.count[k], color: d.color, sub: soloLink(k, ev.only[k] || 0), extra: obras ? obrasDeFuente(k, base) : "",
-      labelHtml: `<span title="${esc(d.desc)}">${esc(NOMBRE_LLANO[k] || d.label)}</span>${obras ? ` <small class="muted">· ${fmt(obras)} ${plural(obras, "obra", "obras")}</small>` : ""}` };
+      labelHtml: `<span title="${esc(d.desc)}">${esc(NOMBRE_LLANO[k] || d.label)}</span>${obras ? ` <small class="muted">· ${fmt(obras)} ${plural(obras, "obra", "obras")}</small>` : ""}${d.nota ? ` <small class="muted">· ${esc(d.nota)}</small>` : ""}` };
   }), { clickable: true, active: S.evSel, max: base.length, check: true });
   const grupo = (g) => {
     const keys = ev.present.filter((k) => g.nombres[k]);
@@ -1189,9 +1193,9 @@ function speciesList(sel) {
     <ol class="sp-list">${slice.map(({ sp, r }) => `
       <li>
         <div class="sp-main"><a href="${taxonHref(sp)}">${sciAuth(sp.name, sp.author)}</a> <span class="fam">${esc(sp.family)}</span></div>
-        <div class="sp-meta">${sp.bio === 0 ? '<span class="pill pill-end">Endémica</span>' : sp.bio >= 2 ? `<span class="pill pill-intro">${esc(DB.meta.bio_statuses[sp.bio].split(" /")[0])}</span>` : ""}${sp.lr !== "NE" ? consBadge(sp.lr, `${refName("libroRojo")}`) : ""}${sp.iu !== "NE" ? consBadge(sp.iu, "UICN") : ""}</div>
+        <div class="sp-meta">${sp.bio === 0 ? '<span class="pill pill-end">Endémica</span>' : sp.bio >= 2 ? `<span class="pill pill-intro">${esc(DB.meta.bio_statuses[sp.bio].split(" /")[0])}</span>` : ""}${sp.lr !== "NE" ? consBadge(sp.lr, `${refName("libroRojo")}`, "LR") : ""}${sp.iu !== "NE" ? consBadge(sp.iu, "UICN", "UICN") : ""}</div>
         ${o ? lineaObra(o, sp, r) : `<div class="sp-ev">${evBadges(r)}</div>
-        <div class="sp-extra">Altitud: ${sp.altMin == null && sp.altMax == null ? "sin datos" : `${fmt(sp.altMin ?? sp.altMax)}–${fmt(sp.altMax ?? sp.altMin)} m`} · Fuentes: ${sp.src.map((i) => esc(DB.meta.fuentes[i])).join(", ")} · LR: ${esc(sp.lr)} / UICN: ${esc(sp.iu)}</div>`}
+        <div class="sp-extra">Altitud: ${sp.altMin == null && sp.altMax == null ? "sin datos" : `${fmt(sp.altMin ?? sp.altMax)}–${fmt(sp.altMax ?? sp.altMin)} m`} · Fuentes: ${sp.src.map((i) => esc(DB.meta.fuentes[i])).join(", ")}</div>`}
       </li>`).join("")}</ol>
     ${pager(S.page, pages)}`;
   return widget(o ? "Plantas que cita el estudio" : "Lista de plantas", body);
@@ -1222,7 +1226,7 @@ function exportCSV(sel) {
   ]);
   const meta = [`# Área: ${S.area.name} (${S.area.type})`, `# Filtros: ${JSON.stringify(Object.fromEntries(Object.entries(S.filters).filter(([, v]) => v !== "")))}`, `# Evidencias seleccionadas: ${[...S.evSel].join(",") || "ninguna"} (modo ${modoEfectivo()})`];
   downloadCSV(`flora_${slug(S.area.name)}.csv`, header, out);
-  toast(`CSV exportado: ${fmt(out.length)} especies. ${meta[2].replace("# ", "")}`);
+  toast(`CSV descargado: ${fmt(out.length)} ${plural(out.length, "especie", "especies")}, las mismas de la lista.`);
 }
 
 function bindPanel(panel, sel) {
@@ -1530,7 +1534,7 @@ function renderLegend() {
     if (id === "estados" && S.chor) {
       const br = S.chor.br;
       const lo = [0, ...br];
-      body = `<div class="lg-metric"><select id="lg-metric">
+      body = `<div class="lg-metric"><select id="lg-metric" aria-label="Qué muestra el color de cada estado">
           ${[["total", "Todas las especies"], ["endemic", "Endémicas"], ["lr", "Amenazadas (Libro Rojo)"], ["iu", "Amenazadas (UICN)"]].map(([v, l]) => `<option value="${v}" ${S.metric === v ? "selected" : ""}>${l}</option>`).join("")}
         </select></div>
         <div class="ramp">${lo.map((b, i) => `<span style="background:${colorFor(b + (i ? 0 : 1), br)}" title="≥ ${fmt(b)}"></span>`).join("")}</div>

@@ -32,7 +32,7 @@ function drawIndex() {
     <header class="page-head"><h1>Familias</h1><p class="muted">${fmt(DB.families.size)} familias y ${fmt(DB.genera.size)} géneros con especies aceptadas en Venezuela según la ${refName("wcvp")}.</p>
       <div class="results-tools">
         <input type="search" id="fam-q" placeholder="Buscar familia" value="${esc(q)}"/>
-        <select id="fam-sort"><option value="n" ${sort === "n" ? "selected" : ""}>Más especies</option><option value="end" ${sort === "end" ? "selected" : ""}>Más endémicas</option><option value="az" ${sort === "az" ? "selected" : ""}>A–Z</option></select>
+        <select id="fam-sort" aria-label="Orden de las familias"><option value="n" ${sort === "n" ? "selected" : ""}>Más especies</option><option value="end" ${sort === "end" ? "selected" : ""}>Más endémicas</option><option value="az" ${sort === "az" ? "selected" : ""}>A–Z</option></select>
       </div></header>
     <div class="fam-grid">${vis.map((r) => `<a class="fam-card" href="#/familia/${encodeURIComponent(r.f)}">
       <h3>${esc(r.f)}</h3><p class="muted">${esc(r.clade)}</p>

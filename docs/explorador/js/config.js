@@ -447,7 +447,7 @@ export const citaFicha = (nombre, url, fecha = fechaConsulta()) =>
 // etiqueta original.
 export const NATIONAL_SOURCES = {
   "Nuevo Catálogo (2008)": { label: refName("catalogo"), short: refCite("catalogo"), ref: "catalogo" },
-  "WCVP / POWO (Kew)": { label: refName("wcvp"), short: `WCVP ${refParen("wcvp")}`, ref: "wcvp" },
+  "WCVP / POWO (Kew)": { label: refName("wcvp"), short: `WCVP ${refParen("wcvp")}`, ref: "wcvp", nota: "solo las nativas" },
   "GBIF (Herbario)": { label: `GBIF · especímenes de herbario ${refParen("gbif")}`, short: "GBIF · herbario", ref: "gbif" },
   "PteridoPortal (Herbario)": { label: `PteridoPortal · especímenes de herbario ${refParen("pterido")}`, short: "PteridoPortal · herbario", ref: "pterido" },
   // Especies que solo documenta una obra regional o una revisión, aprobadas por el autor
@@ -914,14 +914,14 @@ export const LAYERS = [
     id: "gps", group: "biodiversidad", type: "points", defaultOn: false,
     label: "Ocurrencias georreferenciadas",
     source: "gps",
-    citation: `${refCite("gbif")}; ${refCite("pterido")}. Coordenadas redondeadas a 3 decimales (ocurrencias_gps.json).`,
+    citation: `${refCite("gbif")}; ${refCite("pterido")}. Coordenadas redondeadas a 3 decimales.`,
     info: "Cada punto es una coordenada única (≈110 m) de un taxón; el tamaño refleja el nº de registros. Respeta los filtros taxonómicos.",
   },
   {
     id: "cultivadas", group: "biodiversidad", type: "points", defaultOn: false,
     label: "Ejemplares cultivados (GBIF y PteridoPortal)",
     source: "cultivadas",
-    citation: `${refCite("gbif")}; ${refCite("pterido")}. Ejemplares de plantas cultivadas (jardín botánico, vivero, arboreto, ejemplar vivo; scripts/calidad_gbif.py). Coordenadas redondeadas a 3 decimales (ocurrencias_cultivadas.json).`,
+    citation: `${refCite("gbif")}; ${refCite("pterido")}. Ejemplares de plantas cultivadas (jardín botánico, vivero, arboreto, ejemplar vivo). Coordenadas redondeadas a 3 decimales.`,
     info: "Dónde se ha recolectado cada especie como planta cultivada. No es presencia silvestre: estos puntos no cuentan en los análisis de área ni dan altitud. Respeta los filtros taxonómicos.",
   },
   {
@@ -963,7 +963,7 @@ export const LAYERS = [
     id: "zonas", group: "literatura", areaType: "zonas", selectable: true, defaultOn: false,
     label: "Áreas de estudio de obras regionales",
     path: PORTAL + "zonas_regionales.geojson", nameProp: "nombre", idProp: "id_obra",
-    citation: "Polígonos digitalizados del área de cada obra (zonas_regionales.geojson).",
+    citation: "El sitio de cada estudio sale de las coordenadas, el mapa o la localidad que da la propia publicación.",
     info: "Dónde se hizo cada estudio de plantas. Pulsa un área o un punto para ver la publicación y las plantas que cita.",
   },
 ];
@@ -1008,7 +1008,7 @@ export const CONS = {
   EW: { label: "Extinta en estado silvestre", color: "#542344", ink: "#fff" },
   ER: { label: "Extinta a nivel regional", color: "#6d28d9", ink: "#fff" },
   CR: { label: "En peligro crítico", color: "#d81e05", ink: "#fff" },
-  EN: { label: "En peligro", color: "#fc7f3f", ink: "#fff" },
+  EN: { label: "En peligro", color: "#fc7f3f" },
   VU: { label: "Vulnerable", color: "#e8c900" },
   NT: { label: "Casi amenazada", color: "#a7c62a" },
   LC: { label: "Preocupación menor", color: "#60c659" },
