@@ -45,6 +45,7 @@ ANP_GJ = DATA_DIR / "parques_nacionales.geojson"
 CUENCAS_GJ = DATA_DIR / "cuencas_hidrograficas.geojson"
 PAISAJES_GJ = ROOT / "docs" / "explorador" / "data" / "paisajes.geojson"
 ESTADOS_GJ = ROOT / "docs" / "explorador" / "data" / "estados.geojson"
+import zonas_web
 from territorio import TOLERANCIA_FRONTERA_KM   # ubicaciones impresas junto a un límite de estado (ubicacion_obras.csv)
 UBICACION_CSV = ROOT / "data-curacion" / "ubicacion_obras.csv"
 DEM_PAISAJE = ROOT / "data-fuentes" / "gis" / "dem" / "ModelodeElevacion_SRTM_interp_WGS84" / "ModelodeElevacion_SRTM_interp_WGS84.tif"
@@ -352,6 +353,7 @@ def main():
         print(f"\nActualizado {ZONAS_GJ.name}: +{added} polígonos oficiales ({replaced_pts} puntos reemplazados).")
     else:
         print("\nNo hubo polígonos nuevos que asignar automáticamente.")
+    zonas_web.escribir()   # la copia sin polígonos repetidos que descarga la web
 
 
 if __name__ == "__main__":

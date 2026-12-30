@@ -1,5 +1,5 @@
 // Navegación compartida: lectura/escritura del hash y autocompletado.
-import { search, taxonHref } from "./store.js";
+import { search, parecidos, taxonHref } from "./store.js";
 import { esc, sciName, sciAuth, debounce } from "./ui.js";
 
 // Un enlace truncado («%» suelto) no debe detener la aplicación: se deja el trozo tal cual (auditoría H2)
@@ -23,12 +23,12 @@ export function setQuery(query, { replace = true } = {}) {
 // Autocompletado compartido (cabecera y portada)
 export function attachSuggest(input, box, { onPick } = {}) {
   let items = [], sel = -1;
-  const TYPE = { sp: "Especie", syn: "Sinónimo", vern: "Nombre común", gen: "Género", fam: "Familia" };
+  const TYPE = { sp: "Especie", syn: "Sinónimo", vern: "Nombre común", gen: "Género", fam: "Familia", dym: "¿Quisiste decir…?" };
   const go = (it) => {
     box.hidden = true;
     if (onPick) onPick(it);
     if (it.t === "fam") location.hash = `#/familia/${encodeURIComponent(it.label)}`;
-    else if (it.t === "vern" && !it.sp) location.hash = `#/especies?q=${encodeURIComponent(it.label)}`;   // lo llevan varias plantas
+    else if (it.t === "dym" || (it.t === "vern" && !it.sp)) location.hash = `#/especies?q=${encodeURIComponent(it.label)}`;   // lo llevan varias plantas
     else if (it.t === "gen") location.hash = `#/especies?genus=${encodeURIComponent(it.label)}`;
     else location.hash = taxonHref(it.sp);
     input.blur();
@@ -49,7 +49,7 @@ export function attachSuggest(input, box, { onPick } = {}) {
     box.hidden = false;
   };
   // 150 ms sin teclear antes de buscar: no se recorre el índice en cada pulsación
-  const run = () => { items = search(input.value, 10); sel = -1; draw(); };
+  const run = () => { items = search(input.value, 10); if (!items.length) items = parecidos(input.value).map((label) => ({ t: "dym", label })); sel = -1; draw(); };
   const runLater = debounce(run, 150);
   input.addEventListener("input", runLater);
   input.addEventListener("keydown", (e) => {

@@ -254,6 +254,58 @@ export function search(q, limit = 12) {
   return out;
 }
 
+// «¿Quisiste decir…?»: nombres parecidos a un texto que no da ningún resultado (handroantus → Handroanthus).
+// Solo se proponen; nunca se busca otro nombre sin que el lector lo elija. Una palabra se compara con géneros,
+// familias, epítetos y nombres comunes; varias, con nombres completos. Hasta 1 letra de diferencia en textos
+// de 4 a 6 letras y hasta 2 en los más largos (cambiar dos letras vecinas de orden cuenta como una).
+function distancia(a, b, max) {
+  if (Math.abs(a.length - b.length) > max) return NO;
+  let p2 = [], p = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const c = [i];
+    let min = i;
+    for (let j = 1; j <= b.length; j++) {
+      c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) c[j] = Math.min(c[j], p2[j - 2] + 1);
+      if (c[j] < min) min = c[j];
+    }
+    if (min > max) return NO;
+    p2 = p; p = c;
+  }
+  return p[b.length] <= max ? p[b.length] : NO;
+}
+let palabras = null;   // palabra suelta → {label, r: rango, n: cuántas entradas la llevan}
+function indicePalabras() {
+  if (palabras) return palabras;
+  palabras = new Map();
+  const pon = (k, label, r) => { const e = palabras.get(k); if (!e) palabras.set(k, { label, r, n: 1 }); else { e.n++; if (r < e.r) { e.r = r; e.label = label; } } };
+  for (const e of DB.searchIndex) {
+    if (e.t === "gen" || e.t === "fam") pon(e.k, e.label, 0);
+    else {
+      const [g, ep] = e.label.split(" ");
+      if (e.t === "syn") pon(norm(g), g, 2);   // género que hoy solo figura en sinónimos
+      if (ep && ep.length > 3) pon(norm(ep), ep, 3);
+    }
+  }
+  for (const e of DB.vernIndex) if (!e.k.includes(" ")) pon(e.k, e.label, 1);
+  return palabras;
+}
+export function parecidos(q, limit = 3) {
+  const nq = norm(q).replace(/\s+/g, " ");
+  if (nq.length < 4) return [];
+  const max = nq.length < 7 ? 1 : 2, hits = new Map();
+  const prueba = (k, label, r, n) => {
+    const d = distancia(nq, k, max);
+    if (d !== NO && !hits.has(k)) hits.set(k, { label, d, r, n });
+  };
+  if (!nq.includes(" ")) for (const [k, e] of indicePalabras()) prueba(k, e.label, e.r, e.n);
+  else {
+    for (const e of DB.searchIndex) if (e.t === "sp" || e.t === "syn") prueba(e.k, e.label, e.t === "sp" ? 0 : 2, 1);
+    for (const e of DB.vernIndex) if (e.k.includes(" ")) prueba(e.k, e.label, 1, e.sps.length);
+  }
+  return [...hits.values()].sort((a, b) => a.d - b.d || a.r - b.r || b.n - a.n || a.label.localeCompare(b.label)).slice(0, limit).map((h) => h.label);
+}
+
 // -- Registro de evidencias de una especie en un área -------------------------
 // keys: claves de EVIDENCE presentes · n: nº de registros por clave (GPS) ·
 // obrasBy: obras que sustentan cada clave bibliográfica · obras: unión de obrasBy.
@@ -407,6 +459,13 @@ export async function getFicha(sp) {
   return r;
 }
 export async function getFichas() { return loadJSON("fichas"); }
+// Áreas de estudio de las obras: zonas_web.json guarda cada polígono una vez; aquí se devuelve a cada área el suyo
+let zonasDB = null;
+export async function getZonas() {
+  const d = await loadJSON("zonas");
+  if (!zonasDB) zonasDB = { type: "FeatureCollection", features: d.areas.map(([properties, g]) => ({ type: "Feature", properties, geometry: d.geometrias[g] })) };
+  return zonasDB;
+}
 export async function getAreasGps() { return loadJSON("areasGps"); }
 export async function getEcoFlora() {
   const e = await loadJSON("ecoFlora");

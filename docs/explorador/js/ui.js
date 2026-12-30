@@ -1,5 +1,5 @@
 // Utilidades de interfaz (sin dependencias).
-import { CONS, RESPALDO_NIVELES, INVASORAS, BIO_ESTATUS } from "./config.js";
+import { CONS, RESPALDO_NIVELES, INVASORAS, BIO_ESTATUS, refName } from "./config.js";
 
 const NF = new Intl.NumberFormat("es-VE");
 export const fmt = (n) => (n == null || Number.isNaN(n) ? "—" : NF.format(n));
@@ -116,6 +116,10 @@ export function consBadge(code, scheme) {
   const dark = ["EX", "EW", "ER", "CR", "EN"].includes(code);
   return `<span class="cons-badge" style="background:${c.color};color:${dark ? "#fff" : "#222"}" title="${esc(scheme)}: ${esc(c.label)}">${esc(code)}</span>`;
 }
+
+// Categorías de una especie, cada una con el nombre de su lista: una sigla sola no dice de cuál es
+export const consPills = (sp) => [[sp.lr, "Libro Rojo", refName("libroRojo")], [sp.iu, "UICN", refName("iucn")]]
+  .filter(([c]) => c !== "NE").map(([c, l, lista]) => `<span class="pill-c">${l} ${consBadge(c, lista)}</span>`).join("");
 
 // Respaldo de la presencia en Venezuela (config.js → RESPALDO_NIVELES): explicación desplegable de los
 // niveles para los selectores del catálogo y del mapa, y distintivo de los niveles con aviso.

@@ -800,6 +800,9 @@ def c24_areas_estudio() -> None:
     check(bool(zonas) and not huerfanas and not dobles,
           f"zonas_regionales.geojson: {len(zonas)} áreas de {len(en_mapa)} obras, cada obra con un único registro"
           + (f"; sin registro: {sorted(huerfanas)}; en dos sitios: {sorted(dobles)}" if huerfanas or dobles else ""))
+    import zonas_web
+    check(zonas_web.leer() == [{"type": "Feature", "properties": f["properties"], "geometry": f["geometry"]} for f in zonas],
+          "zonas_web.json (la copia que descarga la web) = zonas_regionales.geojson; si falla: python scripts/zonas_web.py")
     pares = lugares_obras.por_especie()   # se detiene si un lugar no existe o una fila se repite
     comp = {o: json.loads((ROOT / "data-fuentes" / "regionales" / "compilado" / f"{o}.json").read_text(encoding="utf-8")) for o in {k[0] for k in pares}}
     texto = {o: json.dumps(d, ensure_ascii=False) for o, d in comp.items()}

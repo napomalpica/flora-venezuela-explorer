@@ -1,10 +1,10 @@
 // Catálogo de especies con facetas (conteos exactos, excluyendo la propia faceta).
-import { DB, facetPools, FILTER_DEFAULTS, getEvidence, getConservacion, getObras, getRespaldo, getInvasoras, nivelesRespaldo, nivelLabel, respSinContar, estatusOpciones, estatusLabel, leerFiltros, matchOne, multi, toggleValue, norm, taxonHref, coincidencia, vernCoincide, vernPrincipal } from "../store.js";
+import { DB, applyFilters, parecidos, facetPools, FILTER_DEFAULTS, getEvidence, getConservacion, getObras, getRespaldo, getInvasoras, nivelesRespaldo, nivelLabel, respSinContar, estatusOpciones, estatusLabel, leerFiltros, matchOne, multi, toggleValue, norm, taxonHref, coincidencia, vernCoincide, vernPrincipal } from "../store.js";
 import { setQuery } from "../nav.js";
 import { evidenceDef } from "../evidence.js";
 import { estadosConPresencia } from "../analisis.js";
 import { CONS, CONS_ORDER, PAGE_SIZE, BIO_COLORS, STATE_LIST_KEYS, consLabel, csvCons, refName, RESPALDO_NIVELES, INVASORAS } from "../config.js";
-import { $, $$, esc, fmt, nEspecies, sciName, sciAuth, consBadge, evBadge, pager, downloadCSV, ICONS, debounce, mqCompact, respaldoAyuda, respaldoPill, notaSinContar, estatusAyuda } from "../ui.js";
+import { $, $$, esc, fmt, nEspecies, sciName, sciAuth, consPills, evBadge, pager, downloadCSV, ICONS, debounce, mqCompact, respaldoAyuda, respaldoPill, notaSinContar, estatusAyuda } from "../ui.js";
 
 let st = { f: FILTER_DEFAULTS(), page: 1, sort: "name", famQ: "", res: [], P: null };
 let root;
@@ -172,7 +172,14 @@ function drawResults() {
         </div>
       </header>
       <ol class="result-list">${slice.map(row).join("")}</ol>
-      ${res.length ? pager(st.page, pages) : `<p class="empty">No hay especies con esta combinación de filtros.</p>`}`;
+      ${res.length ? pager(st.page, pages) : `<p class="empty">No hay especies con esta combinación de filtros.</p>${quisisteDecir()}`}`;
+}
+
+// Texto sin ningún resultado, ni quitando los demás filtros: nombres parecidos que sí los dan
+function quisisteDecir() {
+  if (!st.f.q || applyFilters({ ...FILTER_DEFAULTS(), q: st.f.q }, DB.todas).length) return "";
+  const L = parecidos(st.f.q).filter((l) => applyFilters({ ...st.f, q: l }).length);
+  return L.length ? `<p class="dym">¿Quisiste decir ${L.map((l) => `<button type="button" class="link" data-dym="${esc(l)}">${esc(l)}</button>`).join(" o ")}?</p>` : "";
 }
 
 // Un nombre común no identifica una planta: se dice cuántas lo llevan
@@ -223,7 +230,7 @@ function row(s) {
   return `<li class="result">
     <div class="r-name"><a href="${taxonHref(s)}">${sciAuth(s.name, s.author)}</a>${vern ? ` <span class="vern">${vern}</span>` : ""}</div>
     <div class="r-meta"><a href="#/familia/${encodeURIComponent(s.family)}">${esc(s.family)}</a> · ${esc(s.habit)} · <span class="bio bio-${s.bio}">${esc(bio)}${INVASORAS[s.inv] ? ` › ${esc(estatusLabel(`${s.bio}.${s.inv}`))}` : ""}</span>${s.synCount ? ` · ${fmt(s.synCount)} sinónimo${s.synCount > 1 ? "s" : ""}` : ""}</div>
-    <div class="r-badges">${s.lr !== "NE" ? consBadge(s.lr, refName("libroRojo")) : ""}${s.iu !== "NE" ? consBadge(s.iu, "UICN") : ""}${s.src.map((i) => evBadge(evidenceDef(`src${i}`))).join("")}${respaldoPill(s.resp)}</div>
+    <div class="r-badges">${consPills(s)}${s.src.map((i) => evBadge(evidenceDef(`src${i}`))).join("")}${respaldoPill(s.resp)}</div>
   </li>`;
 }
 
@@ -247,6 +254,7 @@ function bind() {
     const b = e.target.closest("button, [data-close-filters]");
     if (!b) return;
     if (b.matches("[data-close-filters]")) { openFilters(false); return; }
+    if (b.dataset.dym) { st.f.q = b.dataset.dym; $("#fq", root).value = st.f.q; changed(); return; }
     if (b.id === "filters-open") { openFilters(true); return; }
     if (b.dataset.unset) {
       const k = b.dataset.unset;

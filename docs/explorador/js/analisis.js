@@ -21,7 +21,7 @@
 //
 // Requiere turf (vendor/turf.min.js, cargado bajo demanda: ui.js → loadVendor).
 // =============================================================================
-import { DB, loadJSON, getEvidence, getGpsPoints, getObras, getEcoFlora, getMunicipios, newRecord, addWork } from "./store.js";
+import { DB, loadJSON, getEvidence, getZonas, getGpsPoints, getObras, getEcoFlora, getMunicipios, newRecord, addWork } from "./store.js";
 import { PORTAL, STATE_LIST_KEYS, PRESENCE_KEYS, STATE_CONFIRM_KEYS, CHOR_DEFAULT_KEYS } from "./config.js";
 import { loadVendor } from "./ui.js";
 
@@ -243,7 +243,7 @@ let zonesCache = null;
 async function getZones() {
   if (zonesCache) return zonesCache;
   await loadVendor("turf");
-  const gj = await loadJSON("layer_zonas", PORTAL + "zonas_regionales.geojson");
+  const gj = await getZonas();
   for (const f of gj.features) { f._bbox = T().bbox(f); f._area = /Polygon/.test(f.geometry.type) ? safe(() => T().area(f), 0) : 0; }
   zonesCache = gj;
   return gj;
