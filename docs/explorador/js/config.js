@@ -1029,6 +1029,12 @@ export const BIO_ESTATUS = [
   { color: "#d9a21b", explica: "Llegó por acción humana y vive sin cultivo. Si una obra o el registro GRIIS dice cómo se comporta, figura en una de sus subcategorías." },
   { color: "#8a8a8a", explica: "En Venezuela solo se conoce sembrada." },
 ];
+// Rótulo de una especie cuestionada (nivel 4, no se cuenta): su presencia está en duda, así que no se dice si es
+// nativa o introducida (decisión del autor, 2026-12-30). No es un valor del estatus: flora.json no cambia.
+export const ESTATUS_SIN_CONFIRMAR = {
+  label: "Estatus sin confirmar",
+  explica: "Su presencia en Venezuela está en duda, así que no se puede decir si es nativa o introducida.",
+};
 export const BIO_COLORS = BIO_ESTATUS.map((e) => e.color);
 
 // Especie publicada después de la copia de la WCVP que usa el explorador (flora.json → meta.nombres_posteriores;

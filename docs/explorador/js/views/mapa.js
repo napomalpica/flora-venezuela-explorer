@@ -3,7 +3,7 @@
 //   carril de grupos | menú de capas/filtros | mapa | leyenda | panel de análisis
 // =============================================================================
 import { TECHO_ALTITUD_M, LAYERS, LAYER_GROUPS, ESFUERZO_VISTAS, BASEMAPS, DEFAULT_BASEMAP, STATES, CONS, CONS_ORDER, BIO_COLORS, EVIDENCE, EVIDENCE_BY_KEY, PAGE_SIZE, WORK_KEYS, EVIDENCE_GROUPS, NOMBRE_LLANO, VINCULOS_OBRA, DEFAULT_EV_KEYS, CHOR_DEFAULT_KEYS, COUNTED_KEYS, cuentaComoPresencia, REGIONES_PAISAJE, RESPALDO_NIVELES, INVASORAS, iucnDownloadDate, consLabel, consInk, csvCons, refName, citaEnTexto, REFS, ESEQUIBO } from "../config.js";
-import { DB, loadJSON, getEvidence, getGpsPoints, getCultivadas, getEjemplaresEtiqueta, getEcoFlora, getObras, getRespaldo, getInvasoras, nivelesRespaldo, nivelLabel, respSinContar, estatusOpciones, estatusLabel, leerFiltros, applyFilters, facetPools, FILTER_DEFAULTS, filtersActive, norm, multi, toggleValue, matchOne, taxonHref, vernCoincide } from "../store.js";
+import { DB, loadJSON, getEvidence, getGpsPoints, getCultivadas, getEjemplaresEtiqueta, getEcoFlora, getObras, getRespaldo, getInvasoras, nivelesRespaldo, nivelLabel, respSinContar, estatusOpciones, estatusDe, estatusLabel, leerFiltros, applyFilters, facetPools, FILTER_DEFAULTS, filtersActive, norm, multi, toggleValue, matchOne, taxonHref, vernCoincide } from "../store.js";
 import { resolveArea, countEvidence, evidenceDef, matchEvidence, orderedKeys, presenceClass } from "../evidence.js";
 import { setQuery } from "../nav.js";
 import { $, $$, esc, fmt, pct, h, sciName, sciAuth, consBadge, evBadge, barList, stackBar, widget, fold, pager, downloadCSV, slug, toast, ICONS, loadVendor, mqPhone, mapTouchOptions, MAP_LOCALE, respaldoAyuda, notaSinContar, estatusAyuda, errorCarga } from "../ui.js";
@@ -626,7 +626,7 @@ function highlight(area) {
   }
   // Estudios situados con un punto: el elegido, en negro; los de otras obras, atenuados
   if (S.map.getLayer("zonas-pt")) {
-    const z = area.layer === "zonas" ? area : null;
+    const z = area.layer === "zonas" && !area.sinArea ? area : null;
     S.map.setPaintProperty("zonas-pt", "circle-color", !z ? "#c8553d" : ["case", z.toda ? ["==", ["get", "id_obra"], z.props.id_obra] : ["==", ["id"], Number(z.id)], "#111", "#c8553d"]);
     for (const p of ["circle-opacity", "circle-stroke-opacity"]) S.map.setPaintProperty("zonas-pt", p, z ? ["case", ["==", ["get", "id_obra"], z.props.id_obra], 1, 0.3] : 1);
   }
@@ -643,6 +643,8 @@ function bboxOf(geom) {
   return [[x0, y0], [x1, y1]];
 }
 
+const bboxDe = (features) => bboxOf({ coordinates: features.map((f) => f.geometry.coordinates) });
+
 async function resolveAreaMeta(area) {
   // Completa nombre/props si el área viene de la URL
   if (area.type === "pais" || area.type === "custom") return area;
@@ -654,6 +656,13 @@ async function resolveAreaMeta(area) {
   if (!L) return { type: "pais", id: "VE", name: "Venezuela" };
   // Estudio publicado: «zonas:N:obra» es la obra entera, no solo el lugar N (mapa_obra.js)
   if (area.type === "zonas" && /:obra$/.test(area.id)) area = { ...area, id: area.id.replace(/:obra$/, ""), toda: true };
+  // Estudio sin área en el mapa: «zonas:<id_obra>». Se marcan los estados que abarca (decisión del autor, 2026-12-30)
+  const sinArea = area.type === "zonas" && S.obras.get(area.id);
+  if (sinArea && !sinArea.tiene_poligono) {
+    const sts = sinArea.estados_estudio || sinArea.estados || [];
+    return { ...area, layer: L.id, name: sinArea.cita_corta, props: { id_obra: sinArea.id_obra }, geom: null, toda: true,
+      sinArea: S.geo.estados.features.filter((f) => sts.includes(f.properties.id)) };
+  }
   const gj = await loadLayerGeo(L);
   const f = gj.features[Number(area.id)];
   if (!f) return { type: "pais", id: "VE", name: "Venezuela" };
@@ -699,6 +708,7 @@ async function selectArea(area, { fly = true, fromUrl = false, keepSel = false }
   highlight(area);
   AN.showSelection(area);
   if (fly && area.type === "custom") { const b = area.report.bbox; S.map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: 50, maxZoom: 12, duration: 700 }); }
+  else if (fly && area.sinArea?.length) S.map.fitBounds(bboxDe(area.sinArea), { padding: 40, maxZoom: 9, duration: 700 });
   else if (fly && area.toda) fitObras([area.props.id_obra]);
   else if (fly && area.geom) S.map.fitBounds(bboxOf(area.geom), { padding: { top: 40, bottom: 40, left: 40, right: 40 }, maxZoom: 9, duration: 700 });
   if (area.type === "pais" && fly) S.map.fitBounds([[-73.5, 0.5], [-58, 12.4]], { padding: 20, duration: 600 });
@@ -978,13 +988,13 @@ function nObras(k, base) {
 }
 
 /** Qué estudios hay detrás de una fuente bibliográfica, con sus plantas en el área; cada uno abre su ficha
- *  (mapa_obra.js) si tiene área de estudio en el mapa, o deja leer su cita completa. En las plantas posibles, los
+ *  (mapa_obra.js). En las plantas posibles, los
  *  estudios van separados según por qué no cuentan como hechos en la zona (config.js → VINCULOS_OBRA). */
 function obrasDeFuente(k, base) {
   const n = new Map();
   for (const id of base) for (const o of S.evMap.get(id)?.obrasBy?.[k] || []) n.set(o, (n.get(o) || 0) + 1);
   const rows = [...n].map(([id, v]) => ({ id, v, o: S.obras.get(id) })).sort((a, b) => b.v - a.v || (a.o?.cita_corta || a.id).localeCompare(b.o?.cita_corta || b.id, "es"));
-  const li = ({ id, v, o }) => `<li><div>${o?.tiene_poligono
+  const li = ({ id, v, o }) => `<li><div>${o
     ? `<button type="button" class="link" data-obra="${esc(id)}" title="Ver la ficha del estudio">${esc(o.cita_corta)}</button>`
     : `<b>${esc(o?.cita_corta || id)}</b>`} <small>${esc(o?.titulo || "")}</small></div><span>${plantas(v)}</span></li>`;
   const vinculo = new Map((EVIDENCE_BY_KEY[k]?.inferred && S.area.report?.works || []).map((w) => [w.id, w.vinculo]));
@@ -1000,17 +1010,15 @@ function obrasDeFuente(k, base) {
 async function abrirObra(id) {
   const gj = await loadLayerGeo(layerDef("zonas"));
   const i = gj.features.findIndex((f) => f.properties.id_obra === id);
-  if (i < 0) return;
+  if (i < 0) { if (S.obras.has(id)) await selectArea({ type: "zonas", id, layer: "zonas" }); return; }   // sin área: resolveAreaMeta
   await selectArea({ type: "zonas", id: `${i}${S.obras.get(id)?.lugares ? ":obra" : ""}`, layer: "zonas" });
 }
 
 /** Encuadra todos los lugares de unas obras (lista de estudios, obra entera). */
 function fitObras(ids) {
   const set = new Set(ids);
-  const bs = (S.geo.zonas?.features || []).filter((f) => set.has(f.properties.id_obra)).map((f) => bboxOf(f.geometry));
-  if (!bs.length) return;
-  const b = [[Math.min(...bs.map((x) => x[0][0])), Math.min(...bs.map((x) => x[0][1]))], [Math.max(...bs.map((x) => x[1][0])), Math.max(...bs.map((x) => x[1][1]))]];
-  S.map.fitBounds(b, { padding: 60, maxZoom: 10, duration: 700 });
+  const fs = (S.geo.zonas?.features || []).filter((f) => set.has(f.properties.id_obra));
+  if (fs.length) S.map.fitBounds(bboxDe(fs), { padding: 60, maxZoom: 10, duration: 700 });
 }
 
 /** «N solo están en esta fuente»: al pulsarlo, la lista muestra solo esas plantas. */
@@ -1193,7 +1201,7 @@ function speciesList(sel) {
     <ol class="sp-list">${slice.map(({ sp, r }) => `
       <li>
         <div class="sp-main"><a href="${taxonHref(sp)}">${sciAuth(sp.name, sp.author)}</a> <span class="fam">${esc(sp.family)}</span></div>
-        <div class="sp-meta">${sp.bio === 0 ? '<span class="pill pill-end">Endémica</span>' : sp.bio >= 2 ? `<span class="pill pill-intro">${esc(DB.meta.bio_statuses[sp.bio].split(" /")[0])}</span>` : ""}${sp.lr !== "NE" ? consBadge(sp.lr, `${refName("libroRojo")}`, "LR") : ""}${sp.iu !== "NE" ? consBadge(sp.iu, "UICN", "UICN") : ""}</div>
+        <div class="sp-meta">${sp.bio === 0 ? '<span class="pill pill-end">Endémica</span>' : sp.bio >= 2 || !sp.cuenta ? `<span class="pill pill-intro">${esc(estatusDe(sp).split(" /")[0])}</span>` : ""}${sp.lr !== "NE" ? consBadge(sp.lr, `${refName("libroRojo")}`, "LR") : ""}${sp.iu !== "NE" ? consBadge(sp.iu, "UICN", "UICN") : ""}</div>
         ${o ? lineaObra(o, sp, r) : `<div class="sp-ev">${evBadges(r)}</div>
         <div class="sp-extra">Altitud: ${sp.altMin == null && sp.altMax == null ? "sin datos" : `${fmt(sp.altMin ?? sp.altMax)}–${fmt(sp.altMax ?? sp.altMin)} m`} · Fuentes: ${sp.src.map((i) => esc(DB.meta.fuentes[i])).join(", ")}</div>`}
       </li>`).join("")}</ol>
@@ -1220,7 +1228,7 @@ function exportCSV(sel) {
   const workCols = present.filter((k) => WORK_KEYS.includes(k));
   const header = ["id", "nombre_aceptado", "autor_wcvp", "familia", "genero", "estatus_biogeografico", "libro_rojo_2020", "uicn", "alt_min_m", "alt_max_m", "fuentes_nacionales", "powo_id", "n_evidencias", ...present.map((k) => `ev_${k}`), "registros_gps_gbif", "registros_gps_pterido", ...workCols.map((k) => `obras_${k}`)];
   const out = rows.map(({ sp, r }) => [
-    sp.id, sp.name, sp.author, sp.family, sp.genus, DB.meta.bio_statuses[sp.bio], csvCons(sp.lr), csvCons(sp.iu), sp.altMin ?? "", sp.altMax ?? "", sp.src.map((i) => DB.meta.fuentes[i]).join(" | "), sp.powoId, r.keys.size,
+    sp.id, sp.name, sp.author, sp.family, sp.genus, estatusDe(sp), csvCons(sp.lr), csvCons(sp.iu), sp.altMin ?? "", sp.altMax ?? "", sp.src.map((i) => DB.meta.fuentes[i]).join(" | "), sp.powoId, r.keys.size,
     ...present.map((k) => (r.keys.has(k) ? 1 : 0)), r.n.gg || 0, r.n.gp || 0,
     ...workCols.map((k) => (r.obrasBy?.[k] || []).map((o) => S.obras.get(o)?.cita_completa || o).join(" | ")),
   ]);

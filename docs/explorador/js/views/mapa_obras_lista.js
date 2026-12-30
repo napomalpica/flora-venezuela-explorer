@@ -41,12 +41,12 @@ export function createListaObras({ S, abrirObra, fitObras }) {
         const nombre = `${esc(o.cita_corta)}<small>${esc(o.area_geografica || o.titulo)}</small>`;
         return `<li class="${cls}" data-obra-row="${esc(o.id_obra)}" data-q="${esc(textoDe(o))}">
           <label title="${o.tiene_poligono ? "Mostrar u ocultar en el mapa" : "Este estudio no tiene área en el mapa"}"><input type="checkbox" data-obra-vis="${esc(o.id_obra)}" ${visible(o) ? "checked" : ""} ${o.tiene_poligono ? "" : "disabled"}/></label>
-          ${o.tiene_poligono ? `<button type="button" class="link eco-go" data-obra-go="${esc(o.id_obra)}" title="${esc(o.titulo)}">${nombre}</button>` : `<span class="eco-go" title="${esc(o.titulo)}">${nombre}</span>`}
+          <button type="button" class="link eco-go" data-obra-go="${esc(o.id_obra)}" title="${esc(o.titulo)}">${nombre}</button>
           <small class="muted" title="Plantas que cita">${fmt(n)}</small>
           ${o.tiene_poligono ? `<button type="button" class="link eco-only" data-obra-solo="${esc(o.id_obra)}" title="Ver solo este estudio en el mapa">solo</button>` : "<span></span>"}
         </li>`;
       }).join("")}</ul>
-      <p class="small muted">Pulsa un nombre para ver el estudio y las plantas que cita; el número es el de plantas. En gris, los estudios que no tienen área en el mapa.</p>
+      <p class="small muted">Pulsa un nombre para ver el estudio y las plantas que cita; el número es el de plantas. En gris, los estudios que no tienen un sitio concreto en el mapa: al abrirlos se marcan los estados que abarcan.</p>
     </article>`;
   }
 

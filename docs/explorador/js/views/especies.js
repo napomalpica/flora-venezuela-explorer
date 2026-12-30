@@ -1,5 +1,5 @@
 // Catálogo de especies con facetas (conteos exactos, excluyendo la propia faceta).
-import { DB, facetPools, FILTER_DEFAULTS, getEvidence, getConservacion, getObras, getRespaldo, getInvasoras, nivelesRespaldo, nivelLabel, respSinContar, estatusOpciones, estatusLabel, leerFiltros, matchOne, multi, toggleValue, norm, taxonHref, coincidencia, parecidos, vernCoincide, vernPrincipal } from "../store.js";
+import { DB, facetPools, FILTER_DEFAULTS, getEvidence, getConservacion, getObras, getRespaldo, getInvasoras, nivelesRespaldo, nivelLabel, respSinContar, estatusOpciones, estatusDe, estatusLabel, leerFiltros, matchOne, multi, toggleValue, norm, taxonHref, coincidencia, parecidos, vernCoincide, vernPrincipal } from "../store.js";
 import { setQuery } from "../nav.js";
 import { evidenceDef } from "../evidence.js";
 import { estadosConPresencia } from "../analisis.js";
@@ -225,12 +225,12 @@ function chipLabel(k, v) {
 }
 
 function row(s) {
-  const bio = DB.meta.bio_statuses[s.bio];
+  const bio = estatusDe(s);
   const v = st.f.q ? vernCoincide(s, st.f.q) : null;     // el nombre común que coincide con lo buscado, no otro
   const vern = v ? `<b>${esc(v.label)}</b>` : esc(vernPrincipal(s));
   return `<li class="result">
     <div class="r-name"><a href="${taxonHref(s)}">${sciAuth(s.name, s.author)}</a>${vern ? ` <span class="vern">${vern}</span>` : ""}</div>
-    <div class="r-meta"><a href="#/familia/${encodeURIComponent(s.family)}">${esc(s.family)}</a> · ${esc(s.habit)} · <span class="bio bio-${s.bio}">${esc(bio)}${INVASORAS[s.inv] ? ` › ${esc(estatusLabel(`${s.bio}.${s.inv}`))}` : ""}</span>${s.synCount ? ` · ${fmt(s.synCount)} sinónimo${s.synCount > 1 ? "s" : ""}` : ""}</div>
+    <div class="r-meta"><a href="#/familia/${encodeURIComponent(s.family)}">${esc(s.family)}</a> · ${esc(s.habit)} · <span class="bio ${s.cuenta ? `bio-${s.bio}` : ""}">${esc(bio)}${s.cuenta && INVASORAS[s.inv] ? ` › ${esc(estatusLabel(`${s.bio}.${s.inv}`))}` : ""}</span>${s.synCount ? ` · ${fmt(s.synCount)} sinónimo${s.synCount > 1 ? "s" : ""}` : ""}</div>
     <div class="r-badges">${s.lr !== "NE" ? consBadge(s.lr, refName("libroRojo"), "LR") : ""}${s.iu !== "NE" ? consBadge(s.iu, "UICN", "UICN") : ""}${s.src.map((i) => evBadge(evidenceDef(`src${i}`))).join("")}${respaldoPill(s.resp)}</div>
   </li>`;
 }
@@ -291,7 +291,7 @@ async function exportCSV() {
         "arboles_endemicos_2022_categoria", "arboles_endemicos_2022_gbif_key"],
       res.map((s) => {
         const e = E(s), c = C(s), f = c.lrf || {}, h = c.lr03 || {}, a = c.arb || {};
-        return [s.id, s.name, s.author, s.family, s.genus, s.clade, s.habit, M.bio_statuses[s.bio], csvCons(s.lr), csvCons(s.iu), s.altMin ?? "", s.altMax ?? "", estadosConPresencia(s.id, ev, obras).join(" "), s.src.map((i) => M.fuentes[i]).join(" | "), s.powoId, s.synCount, RESPALDO_NIVELES[s.resp]?.label || "", griisCsv(M, s), ...invasoraCsv(s),
+        return [s.id, s.name, s.author, s.family, s.genus, s.clade, s.habit, estatusDe(s), csvCons(s.lr), csvCons(s.iu), s.altMin ?? "", s.altMax ?? "", estadosConPresencia(s.id, ev, obras).join(" "), s.src.map((i) => M.fuentes[i]).join(" | "), s.powoId, s.synCount, RESPALDO_NIVELES[s.resp]?.label || "", griisCsv(M, s), ...invasoraCsv(s),
           ...STATE_LIST_KEYS.map((k) => (e[k] || []).join(" ")), gpsSt(e.gg), gpsSt(e.gp),
           f.c || "", f.cr || "", f.p || "",
           h.t || "", h.c03 || "", h.c20 || "", h.n03 || "", h.arg || "", h.p || "",

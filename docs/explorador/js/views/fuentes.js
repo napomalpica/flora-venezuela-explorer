@@ -7,7 +7,7 @@
 // Las secciones se numeran solas (SECCIONES): las remisiones internas usan num(id).
 // =============================================================================
 import { DB, getEvidence, loadJSON, getPdfCitas, getObras, getProtologos, getRespaldo, getInvasoras, nivelesRespaldo, respSinContar, estatusOpciones, matchOne, taxonHref } from "../store.js";
-import { BIO_ESTATUS, EVIDENCE, LAYERS, STATES, REFS, CONS, RESPALDO_NIVELES, CUESTIONADA_POWO, INVASORAS, GRADOS_INVASION, refFull, refIn, refParen, refName, citaProyecto, ESEQUIBO, LICENCIAS, licenciaHTML, PROYECTO } from "../config.js";
+import { BIO_ESTATUS, ESTATUS_SIN_CONFIRMAR, EVIDENCE, LAYERS, STATES, REFS, CONS, RESPALDO_NIVELES, CUESTIONADA_POWO, INVASORAS, GRADOS_INVASION, refFull, refIn, refParen, refName, citaProyecto, ESEQUIBO, LICENCIAS, licenciaHTML, PROYECTO } from "../config.js";
 import { metodoHTML as metodoEsfuerzo } from "./mapa_esfuerzo.js";
 import { evidenceDef } from "../evidence.js";
 import { $, $$, esc, safeUrl, fmt, evBadge, downloadCSV, ICONS, notaSinContar } from "../ui.js";
@@ -255,7 +255,7 @@ export async function render(root, { query = {} } = {}) {
       <div class="results-tools"><button type="button" class="btn-ghost" id="obras-csv">${ICONS.download} Descargar tabla</button></div>
       <div class="table-wrap"><table class="data-table obras"><thead><tr><th>Obra</th><th>Estados</th><th>Especies</th><th>Nuevas</th><th>Área de estudio en el mapa</th></tr></thead><tbody>
         ${obras.map((o) => `<tr><td>${esc(o.cita_completa)}${o.cita_verificacion ? ` <span class="muted" title="Verificación: ${esc(o.cita_verificacion)}">ⓘ</span>` : o.cita_provisional ? ` <span class="note-inline">cita sin verificar</span>` : ""}${/Cita incompleta/.test(o.cita_verificacion || "") ? ` <span class="note-inline">Cita incompleta: falta el rango de páginas, que no se ha podido comprobar.</span>` : ""}${safeUrl(o.url) ? ` <a href="${esc(safeUrl(o.url))}" target="_blank" rel="noopener">↗</a>` : ""}</td>
-          <td>${(o.estados || []).map((s) => esc(STATES[s] || s)).join(", ")}</td><td>${fmt(o.n_en_base)}</td><td>${fmt(o.n_nuevas_para_portal)}</td><td>${o.tiene_poligono ? `<a href="#/mapa?capas=estados,zonas">Sí</a>` : "No"}</td></tr>`).join("")}
+          <td>${(o.estados || []).map((s) => esc(STATES[s] || s)).join(", ")}</td><td>${fmt(o.n_en_base)}</td><td>${fmt(o.n_nuevas_para_portal)}</td><td>${o.tiene_poligono ? `<a href="#/mapa?capas=estados,zonas">Sí</a>` : `No · <a href="#/mapa?capas=estados,zonas&area=zonas:${esc(o.id_obra)}">ver sus plantas</a>`}</td></tr>`).join("")}
       </tbody></table></div>
     </section>
 
@@ -342,6 +342,7 @@ function seccionEstatus({ M, invas, duda }) {
         ${estatusOpciones().map(([v, l, sub]) => `<tr${sub ? ' class="sub"' : ""}><td>${sub ? esc(l) : `<span class="sw" style="background:${BIO_ESTATUS[v].color}"></span> <b>${esc(l)}</b>`}</td><td class="small">${esc(sub ? INVASORAS[v.split(".")[1]].explica : BIO_ESTATUS[v].explica)}</td><td><a href="#/especies?bio=${v}">${fmt(n(v))}</a></td></tr>`).join("")}
       </tbody></table></div>
       <p class="small muted">Las subcategorías ya están contadas dentro de su estatus.</p>
+      <p><b>${esc(ESTATUS_SIN_CONFIRMAR.label)}.</b> Es lo que dice la ficha de las ${fmt(DB.cuestionadas.length)} especies que la bibliografía cuestiona y que no se cuentan. ${esc(ESTATUS_SIN_CONFIRMAR.explica)}</p>
       <p><b>Estatus y respaldo son preguntas distintas.</b> El estatus no dice si la presencia de la especie en Venezuela está bien documentada: eso lo dice el nivel de respaldo (sección ${num("respaldo")}). Una especie que POWO no registra en el país y que ninguna fuente da como introducida ni cultivada figura como nativa por defecto; si además su presencia está en duda, lo avisan su nivel de respaldo y su ficha.</p>
       <p><b>Endemismo.</b> Una especie es endémica de Venezuela cuando su distribución natural conocida está únicamente en el territorio venezolano (incluidas sus islas), según la WCVP/POWO. Si la WCVP la registra como nativa de otro país, no se presenta como endémica, aunque una obra nacional lo diga; la ficha explica la diferencia y cita la página de esa obra.</p>
       ${enDuda.length ? `<p><b>Endemismo en duda.</b> ${fmt(enDuda.length)} especies que POWO/WCVP da solo de Venezuela aparecen también en otro país en alguna de las obras leídas, entre ellas las listas nacionales de Colombia y Brasil (${fmt(duda.meta.solo_posible)}, solo como posibles). Siguen contando como endémicas, porque aquí manda POWO, y su ficha dice qué obra las cita fuera, dónde y en qué página.</p>
