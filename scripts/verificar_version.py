@@ -136,6 +136,27 @@ prueba("V5 sin coordenadas de ejemplares", not coord, coord or "")
 prueba("V5 sin rutas locales ni correos", not locales, locales or "")
 cols = {(r["archivo"], r["columna"]) for r in T[0]}
 prueba("V5 toda columna está en el diccionario", all((f.name, c) in cols for f in D.glob("*.csv") if not f.name.startswith("00_") for c in leer(f)[0]))
+
+# V6 · Tablas que se abren sin preparar nada y textos sin restos internos
+mal_cab, internos, espacios = [], [], []
+for f in sorted(D.rglob("*.csv")):
+    cab, fs = leer(f)
+    if cab[0].startswith("#") or len(set(cab)) != len(cab) or any(x and len(x) != len(cab) for x in fs):
+        mal_cab.append(f.name)
+    if f.parent == D and not f.name.startswith("00_"):
+        internos += [f.name for x in fs for v in x if re.search(r"puede anularla|dudas\.csv|Claude|Antigravity|[Dd]ecisión del autor", v)][:1]
+        espacios += [f.name for x in fs for v in x if v != v.strip() or "  " in v][:1]
+    origen = RAIZ / "data-curacion" / f.name
+    if f.parent.name == "correcciones":
+        crudo = [x for x in csv.reader(origen.read_text(encoding="utf-8-sig").splitlines(keepends=True))]
+        while crudo[0] and crudo[0][0].startswith("#"):
+            crudo.pop(0)
+        if [x for x in crudo if x] != [x for x in [cab, *fs] if x]:
+            mal_cab.append(f"{f.name} (distinta de la original)")
+prueba("V6 cabeceras y columnas", not mal_cab, mal_cab or "")
+prueba("V6 sin notas internas", not internos, internos or "")
+prueba("V6 sin espacios sobrantes", not espacios, espacios or "")
+prueba("V6 enlace a la UICN en toda especie evaluada", all((r["uicn"] != "NE") == r["uicn_enlace"].startswith("https://www.iucnredlist.org/species/") for r in T[1]))
 sumas = [x.split("  ", 1) for x in (D / "SHA256SUMS.txt").read_text(encoding="utf-8").splitlines()]
 prueba("V5 sumas SHA-256", all(hashlib.sha256((D / r).read_bytes()).hexdigest() == h for h, r in sumas), len(sumas))
 print("Todo correcto." if not fallos else f"{fallos} pruebas fallan.")

@@ -49,7 +49,7 @@ for (const [n, d] of Object.entries({ evidencia: EV.raw, protologos: PRO, invaso
 // --- Escritura ---------------------------------------------------------------
 const TABLAS = [];   // [archivo, descripción, [[columna, explicación]], n.º de filas]
 const celda = (v) => {
-  const t = v == null ? "" : String(v).replace(/\s*[\r\n]+\s*/g, " ").replace(/\uFFFD+/g, "[ilegible]");   // letras perdidas en la capa de texto de un PDF
+  const t = v == null ? "" : String(v).replace(/\s+/g, " ").trim().replace(/\uFFFD+/g, "[ilegible]");   // letras perdidas en la capa de texto de un PDF
   return /[",]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t;
 };
 fs.mkdirSync(path.join(SALIDA, "correcciones"), { recursive: true });
@@ -104,6 +104,8 @@ for (const sp of especies) {
   dist.push(...filas.sort((a, b) => orden(a[2] + a[4] + a[6], b[2] + b[4] + b[6])));
 }
 
+const familia = (f) => f.charAt(0) + f.slice(1).toLowerCase();   // «Fabaceae»
+
 // --- 1. Especies -------------------------------------------------------------
 const FUENTE_FORMA = ["Nuevo Catálogo (Hokche et al. 2008)", "WCVP", ""];
 tabla("01_especies.csv", "Una fila por especie aceptada, con su estatus, conservación y distribución resumida.", [...ID,
@@ -121,9 +123,9 @@ tabla("01_especies.csv", "Una fila por especie aceptada, con su estatus, conserv
   ["n_estados_presencia", "Número de esos estados"], ["estados_posibles", "Estados que solo da una obra que abarca varios y no dice en cuál está la planta; no cuentan como presencia"], ["estados_solo_cultivada", "Estados donde solo consta como planta cultivada"],
   ["fuentes_nacionales", "Fuentes generales que registran la especie en Venezuela"],
   ["nombres_comunes_uicn", "Nombres comunes que registra la UICN; los de otras obras, en la tabla 7"],
-], especies.map((sp) => [...de(sp), sp.author, sp.family, sp.genus, sp.clade, DB.meta.bio_statuses[sp.bio],
+], especies.map((sp) => [...de(sp), sp.author, familia(sp.family), sp.genus, sp.clade, DB.meta.bio_statuses[sp.bio],
   DB.meta.cultivada_catalogo?.[sp.powoId]?.[0] || "", C.INVASORAS[sp.inv]?.label || "", sp.habit, FUENTE_FORMA[sp.habitSrc] || "", sp.altMin, sp.altMax,
-  sp.lr, sp.iu, /^https?:/.test(sp.iuUrl) ? sp.iuUrl : "", sp.resp, siNo(sp.cuenta),
+  sp.lr, sp.iu, sp.iuUrl ? `https://www.iucnredlist.org/species/${sp.iuUrl}` : "", sp.resp, siNo(sp.cuenta),
   presencia.get(sp.id).join(" "), presencia.get(sp.id).length, posible.get(sp.id).join(" "), cultivo.get(sp.id).join(" "),
   sp.src.map((i) => DB.meta.fuentesRaw[i]).join("; "), sp.vern]));
 
@@ -137,8 +139,17 @@ tabla("03_distribucion.csv", "Una fila por especie, estado, fuente y obra. Las f
   ["obra_situa_en_el_estado", "Solo obras regionales: «no» = la obra abarca varios estados y ni su lista ni su área de estudio dicen en cuál está cada especie; usar con cautela"],
   ["n_registros", "Solo ejemplares con coordenadas: número de registros"]], dist);
 const lista = (l) => (l || []).join(" ");
+// Varias lecturas de una misma obra van unidas con « · »: cada lectura una vez, y el aviso de grafía u homónimo solo la primera.
+// Fuera las menciones a archivos internos.
+const notaObra = (n) => {
+  const vistas = new Set(), avisos = new Set();
+  return String(n || "").split(" · ").map((x) => x
+    .replace(/;? ?el autor puede anularla\.?/g, "").replace(/, ver dudas\.csv/g, "").replace(/excluida a dudas\.csv por innominada/g, "no se incluye por no tener nombre")
+    .replace(/\s*(?:Grafía de la obra|Homónimo): [\s\S]*$/, (a) => (avisos.has(a.trim()) ? "" : (avisos.add(a.trim()), a))).replace(/\.{2,}/g, ".").trim())
+    .filter((x) => x && !vistas.has(x) && vistas.add(x)).join(" · ");
+};
 const obrasSp = [];
-for (const sp of especies) for (const r of FICHAS.species[String(sp.id)]?.regionales || []) obrasSp.push([...de(sp), r.id, r.nombre_obra, lista(r.states), lista(r.states_cult), r.alt_min, r.alt_max, lista(r.lugares), r.notas]);
+for (const sp of especies) for (const r of FICHAS.species[String(sp.id)]?.regionales || []) obrasSp.push([...de(sp), r.id, r.nombre_obra, lista(r.states), lista(r.states_cult), r.alt_min, r.alt_max, lista(r.lugares), notaObra(r.notas)]);
 tabla("04_citas_obras_regionales.csv", "Qué dice cada obra regional de cada especie.", [...ID, ["id_referencia", "Obra (tabla 11)"], ["nombre_impreso", "Nombre tal como lo imprime la obra"],
   ["estados", "Estados de la especie según la obra (o los de la obra, si no los desglosa; ver tabla 3)"], ["estados_cultivada", "Estados donde la obra la da como cultivada"],
   ["altitud_min_m", "Altitud mínima que da la obra para la especie"], ["altitud_max_m", "Altitud máxima"], ["lugares", "Lugares de la obra donde la cita (tabla 6)"], ["nota", "Página y observaciones"]], obrasSp);
@@ -160,7 +171,7 @@ tabla("08_correcciones_herbario.csv", "Registros de GBIF y PteridoPortal corregi
   ["estado_declarado", "Estado de la etiqueta"], ["estado_de_la_coordenada", "Estado donde cae la coordenada"], ["institucion", "Sigla de la institución"], ["pistas", "Pruebas usadas para decidir"]], corr);
 const cues = [];
 for (const sp of especies) for (const [cl, , anio, p, t, n] of RESP.species[String(sp.id)]?.q || []) cues.push([...de(sp), sp.resp, siNo(sp.cuenta), C.NOMBRES_CUESTIONADOS[cl].tipo, anio, p, n, t]);
-tabla("09_nombres_cuestionados.csv", "Especies cuya presencia en Venezuela cuestiona alguna obra.", [...ID, ["nivel_respaldo", "Nivel final de la especie"], ["cuenta_en_el_total", "Si cuenta entre las especies de Venezuela"], ["que_dice_la_obra", "Sentido de la afirmación"], ["anio", "Año de la obra"], ["pagina", "Página"], ["nombre_en_la_obra", "Nombre cuestionado"], ["frase", "Frase de la obra"]], cues);
+tabla("09_nombres_cuestionados.csv", "Especies cuya presencia en Venezuela cuestiona alguna obra.", [...ID, ["nivel_respaldo", "Nivel final de la especie"], ["cuenta_en_el_total", "Si cuenta entre las especies de Venezuela"], ["que_dice_la_obra", "Sentido de la afirmación"], ["anio", "Año de la obra"], ["pagina", "Página"], ["nombre_en_la_obra", "Nombre cuestionado"], ["frase", "Frase de Hokche et al. (2008) o, en las demás obras, resumen de lo que dicen"]], cues);
 const inv = [];
 for (const sp of especies) for (const [o, p, term, g] of INV.species[String(sp.id)]?.o || []) inv.push([...de(sp), C.INVASORAS[sp.inv].label, INV.meta.obras[o]?.corta || o, INV.meta.obras[o]?.cita || "", p, term, g]);
 tabla("10_plantas_invasoras.csv", "Plantas citadas como invasoras o naturalizadas, con la obra que lo dice.", [...ID, ["clase", "Clase usada en el explorador"], ["obra", "Cita breve"], ["cita_completa", "Referencia"], ["pagina", "Página"], ["termino", "Término que usa la obra"], ["grado", "Grado de invasividad, si lo da"]], inv);
@@ -195,7 +206,12 @@ const CURACION = {
   "redeterminaciones_gbif.csv": "Ejemplares con otra identificación en un duplicado",
   "endemismo_paises_vecinos.csv": "Especies citadas también en las listas de Colombia y Brasil",
 };
-for (const f of Object.keys(CURACION)) fs.copyFileSync(path.join(RAIZ, "data-curacion", f), path.join(SALIDA, "correcciones", f));
+// Sin las líneas de comentario del principio, que impiden abrirlas como tabla, y con la misma codificación que las demás
+for (const f of Object.keys(CURACION)) {
+  const l = fs.readFileSync(path.join(RAIZ, "data-curacion", f), "utf8").replace(/^\uFEFF/, "").split(/\r?\n/);
+  while (l[0].startsWith("#") || l[0].startsWith('"#')) l.shift();
+  escribir(path.join("correcciones", f), `\ufeff${l.join("\r\n")}`);
+}
 
 // --- Diccionario, licencia y LEEME --------------------------------------------
 const fmt = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, ".");
@@ -233,13 +249,23 @@ Qué plantas vasculares hay en Venezuela, en qué estados se han registrado y **
 
 > ${C.ESEQUIBO.nota.replace(": aparece rayada en los mapas, sin datos", "")}
 
+Autor: ${C.PROYECTO.nombre} (https://orcid.org/${C.PROYECTO.orcid}). English summary: \`README_en.md\`.
+
+## Por dónde empezar
+
+- **Para consultar plantas:** \`01_especies.csv\`, o el libro de Excel que acompaña a estas tablas.
+- **Para saber quién dice que una planta está en un estado:** \`03_distribucion.csv\`; las obras se identifican en \`11_bibliografia.csv\`.
+- **Para entender una columna:** \`00_diccionario.csv\`.
+- La columna \`powo_id\` une todas las tablas.
+- Si Excel muestra todo en una sola columna, usa *Datos → Desde texto/CSV* y elige la coma como separador.
+
 ## Archivos
 
 | Archivo | Filas | Contenido |
 |---|---|---|
 ${TABLAS.map(([a, d, , n]) => `| \`${a}\` | ${fmt(n)} | ${d} |`).join("\n")}
 
-La carpeta \`correcciones/\` guarda las decisiones de curación, copiadas tal como se usan en el proyecto. «Excel» se refiere a la transcripción del Nuevo Catálogo hecha por el autor:
+La carpeta \`correcciones/\` guarda las decisiones de curación del proyecto. «Excel» se refiere a la transcripción del Nuevo Catálogo hecha por el autor:
 
 | Archivo | Contenido |
 |---|---|
@@ -260,8 +286,13 @@ Que una especie no tenga filas en un estado **no significa que falte allí**: pu
 
 ${Object.entries(C.RESPALDO_NIVELES).filter(([n]) => DB.respConteos[n]).map(([n, d]) => `${n}. **${d.label}** (${fmt(DB.respConteos[n])} especies). ${d.explica}`).join("\n")}
 
+## Cómo se hizo
+
+Los nombres de cada fuente se unieron a los aceptados por la WCVP con reglas fijas y revisión de los casos dudosos. Cada corrección lleva su fuente y su página. En la programación, la lectura de obras y la revisión de los datos se usaron asistentes de inteligencia artificial (Claude y Antigravity), bajo la dirección del autor, que decidió los criterios. Las tablas se comprobaron con programas que las comparan con los datos publicados en la web. El método completo está en ${C.PROYECTO.repositorio}/blob/main/guias/metodo_y_fuentes.md
+
 ## Limitaciones
 
+- Es una recopilación hecha por una sola persona; ningún comité externo la ha revisado todavía.
 - Los nombres de los ejemplares de herbario son los que publican GBIF y PteridoPortal; no se han revisado los ejemplares.
 - Los estados de GBIF salen de la coordenada, después de un control de calidad automático (\`08_correcciones_herbario.csv\`).
 - La cobertura bibliográfica es desigual: quedan volúmenes de la *Flora of the Venezuelan Guayana* y otras obras por incorporar.
@@ -275,6 +306,37 @@ ${Object.entries(C.RESPALDO_NIVELES).filter(([n]) => DB.respConteos[n]).map(([n,
 Si usas un dato concreto, cita también su fuente original. Licencia: CC BY 4.0, con las condiciones de \`LICENCIA.txt\`.
 
 Generado con \`scripts/exportar_version.mjs\` (${C.PROYECTO.repositorio}); sello de los datos: ${DB.meta.flora_hash}.
+`);
+const ing = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, ",");
+escribir("README_en.md", `# Flora vascular de Venezuela · data, version ${VERSION}${BORRADOR ? " (DRAFT)" : ""}
+
+Which vascular plants grow in Venezuela, in which states they have been recorded, and **which source says so**. These are the data behind the explorer ${C.PROYECTO.sitio}, as CSV tables (UTF-8, comma-separated). Column names and values are in Spanish; the full documentation is in \`LEEME.md\`.
+
+- **${ing(DB.species.length)} accepted species**, ${ing(porEstatus[0][1])} of them endemic to Venezuela according to POWO. Another ${ing(DB.cuestionadas.length)} species are flagged (\`cuenta_en_el_total\` = "no") because the literature questions their presence.
+- Taxonomy: World Checklist of Vascular Plants (WCVP/POWO). Territory: Venezuela, including the Venezuelan Antilles; the Guayana Esequiba is not covered.
+- The column \`powo_id\` links all tables.
+
+| File | Rows | Content |
+|---|---|---|
+${[["01_especies.csv", "One row per accepted species: status, conservation, elevation and states"], ["02_sinonimos.csv", "Synonyms used by the sources"], ["03_distribucion.csv", "One row per species, state, source and work"], ["04_citas_obras_regionales.csv", "What each regional work says about each species"], ["05_protologos_y_revisiones.csv", "Localities and specimens cited in protologues and taxonomic revisions"], ["06_lugares_de_obras.csv", "Places distinguished by some regional works"], ["07_nombres_comunes.csv", "Common and indigenous names, with their source"], ["08_correcciones_herbario.csv", "Corrected or doubtful herbarium records, without coordinates"], ["09_nombres_cuestionados.csv", "Species whose presence is questioned, and by which work"], ["10_plantas_invasoras.csv", "Invasive or naturalised plants, with the work that says so"], ["11_bibliografia.csv", "References"], ["12_estados.csv", "State codes"], ["13_evidencias.csv", "Evidence types used in table 3"], ["00_diccionario.csv", "Explanation of every column (in Spanish)"]].map(([a, d]) => `| \`${a}\` | ${ing(TABLAS.find((t) => t[0] === a)[3])} | ${d} |`).join("\n")}
+
+The folder \`correcciones/\` holds the curation decisions.
+
+## Using the distribution
+
+Each row of \`03_distribucion.csv\` is what **one** source says. For wild plants, use the rows with \`tipo\` = "presencia" and leave out those with \`obra_situa_en_el_estado\` = "no" (the work covers several states and does not say in which one the plant grows). \`cultivada\` = cultivated, \`dudosa\` = doubtful. The absence of a species from a state is **not** evidence that it does not grow there.
+
+## Please note
+
+- This is a compilation by a single author and has not yet been reviewed by an external committee. Herbarium specimens were not re-examined.
+- AI assistants (Claude and Antigravity) were used for programming, reading works and checking data, under the direction of the author, who set the criteria.
+- ${ing(DB.respConteos[3])} species are known only from herbarium records that no other source confirms (\`nivel_respaldo\` = 3).
+
+## Citation and licence
+
+> ${C.citaVersion()}${C.PROYECTO.doi || !BORRADOR ? "" : " [DOI pending]"}
+
+Please also cite the original source of any specific fact. The author's compilation and curation are CC BY 4.0; data from other sources keep their own licences (\`LICENCIA.txt\`).
 `);
 const todos = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? todos(path.join(d, e.name)) : [path.join(d, e.name)]));
 const archivos = todos(SALIDA).sort();
