@@ -49,6 +49,8 @@ definición de cada regla (altitud_obras.cargar, build_explorador_data.load_prot
       cada especie de flora.json.
   C19 nombres_posteriores_wcvp.csv (scripts/nombres_posteriores.py): especies publicadas después de la copia
       de la WCVP; nunca se atribuyen a ella.
+  C31 distribucion_powo_posterior.csv (scripts/powo_posterior.py): especies que POWO ya registra en Venezuela y
+      la copia de la WCVP no; nivel 1 de respaldo, con la fecha de la consulta.
   C21 descripciones de GBIF: ninguna obra excluida, cada hábitat en español, y enlaces a GBIF por clave; sin
       caracteres ilegibles en los textos publicados.
   C22 rasgos_fvg.csv (scripts/rasgos_fvg.py): solo el vocabulario propio en español, nunca frases de la obra;
@@ -702,6 +704,26 @@ def c19_nombres_posteriores() -> None:
     check(not malas, "ninguna se atribuye a la WCVP y su estatus es el de la obra" + (f": {malas}" if malas else ""))
 
 
+def c31_powo_posterior() -> None:
+    print("\n== C31 lo que POWO ya registra en Venezuela y la copia de la WCVP no (scripts/powo_posterior.py)")
+    import powo_posterior as pp
+    try:
+        filas = pp.leer()
+    except SystemExit as e:
+        check(False, str(e))
+        return
+    flora = json.loads((ROOT / "docs" / "data" / "flora.json").read_text(encoding="utf-8"))
+    wcvp = json.loads((EXP / "wcvp.json").read_text(encoding="utf-8"))["taxa"]
+    resp = json.loads((EXP / "respaldo.json").read_text(encoding="utf-8"))
+    esp = {str(s[19]): s for s in flora["species"]}
+    sobran = [r["nombre"] for p, r in filas.items() if p in esp and (wcvp.get(str(esp[p][0])) or {}).get("ven")]
+    check(not sobran, "ninguna fila sobra: la copia de la WCVP aún no las da en Venezuela" + (f": {sobran}" if sobran else ""))
+    malas = [r["nombre"] for p, r in filas.items() if p not in esp or esp[p][3] != r["nombre"]
+             or resp["species"].get(str(esp[p][0]), {}).get("n", 1) != 1
+             or resp["meta"].get("powo_posterior", {}).get(p) != pp.para_web(r)]
+    check(not malas, f"{len(filas)} publicadas con su fecha y en el nivel 1 de respaldo" + (f": {malas}" if malas else ""))
+
+
 def c20_endemismo_en_duda() -> None:
     print("\n== C20 endémicas según POWO que otras obras citan fuera del país (scripts/endemismo_en_duda.py)")
     import endemismo_en_duda as ed
@@ -1013,6 +1035,7 @@ def main() -> int:
     c28_paginas_obras()
     c29_readme()
     c30_version()
+    c31_powo_posterior()
     print()
     if fallos:
         print(f"{len(fallos)} comprobaciones fallidas.")

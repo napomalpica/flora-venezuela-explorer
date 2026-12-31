@@ -5,7 +5,7 @@ import { dibujarEsequibo } from "../esequibo.js";
 import { hayWebGL, svgEstados } from "../mapa_estatico.js";
 import { evidenceDef, orderedKeys } from "../evidence.js";
 import { obraDocumentaEstado } from "../analisis.js";
-import { STATES, ESTATUS_SIN_CONFIRMAR, CONS, consInk, BASEMAPS, EVIDENCE, REFS, refFull, STATE_LIST_KEYS, COUNTED_KEYS, AUDIT_KEYS, EVIDENCE_BY_KEY, cuentaComoPresencia, refName, refIn, refCite, refParen, citaEnTexto, notaPosterior, synStatus, RESPALDO_NIVELES, NOMBRES_CUESTIONADOS, CUESTIONADA_DOCUMENTADA, ENDEMISMO_DUDA, CUESTIONADA_POWO, REGISTRO_DUDOSO, INVASORAS, gradoInvasion, citaFicha, enlacesAviso, PROYECTO, CORRECCIONES_GBIF, ESTATUS_CULTIVADA, COLUMNA_FICHA, RESPALDO_MOTIVOS } from "../config.js";
+import { STATES, ESTATUS_SIN_CONFIRMAR, CONS, consInk, BASEMAPS, EVIDENCE, REFS, refFull, STATE_LIST_KEYS, COUNTED_KEYS, AUDIT_KEYS, EVIDENCE_BY_KEY, cuentaComoPresencia, refName, refIn, refCite, refParen, citaEnTexto, notaPosterior, notaPowoPosterior, synStatus, RESPALDO_NIVELES, NOMBRES_CUESTIONADOS, CUESTIONADA_DOCUMENTADA, ENDEMISMO_DUDA, CUESTIONADA_POWO, REGISTRO_DUDOSO, INVASORAS, gradoInvasion, citaFicha, enlacesAviso, PROYECTO, CORRECCIONES_GBIF, ESTATUS_CULTIVADA, COLUMNA_FICHA, RESPALDO_MOTIVOS } from "../config.js";
 import { $, $$, esc, safeUrl, fmt, nEspecies, sciName, sciAuth, consPills, evBadge, toast, ICONS, loadVendor, mapTouchOptions, MAP_LOCALE } from "../ui.js";
 
 let miniMap = null;
@@ -162,7 +162,7 @@ export async function render(root, { args }) {
         ${R?.q ? cuestionadaBlock(R, RN, obras, sp, P) : ""}
         <dl class="facts">
           <dt>Estatus biogeográfico</dt><dd>${esc(bioLabel)}${sp.cuenta ? "" : `<br><span class="small muted">${esc(ESTATUS_SIN_CONFIRMAR.explica)}</span>`}${CC ? `<br><span class="small">${esc(refIn("catalogo"))}${CC[1].length ? `, p. ${esc(CC[1].join(", "))}` : ""}: «${esc(CC[0])}».</span>` : ""}${endSources.length ? ` <span class="muted">(${endSources.map(esc).join("; ")})</span>` : ""}${NP ? `<br><span class="note">${esc(notaPosterior(NP, M.nombres_posteriores.wcvp_fecha))}</span>` : ""}${ED.length ? endemismoDudaBlock(ED) : notaFuera(sp, P)}${griisNota(G, sp, W)}${notaZonaCercana(sp, W, wcvp?.areas, M)}${sp.cuenta ? invasoraBlock(IV, invDB, sp) : ""}</dd>
-          ${RN ? `<dt>Respaldo de la presencia</dt><dd>${esc(RN.label)} <a class="small" href="#/especies?resp=${sp.resp}">(ver todas)</a><br><span class="small muted">${esc(respaldoTexto(RN, R, W))}</span></dd>` : ""}
+          ${RN ? `<dt>Respaldo de la presencia</dt><dd>${esc(RN.label)} <a class="small" href="#/especies?resp=${sp.resp}">(ver todas)</a><br><span class="small muted">${esc(respaldoTexto(RN, R, W, sp))}</span></dd>` : ""}
           <dt>Familia</dt><dd><a href="#/familia/${encodeURIComponent(sp.family)}">${esc(sp.family)}</a></dd>
           <dt>Género</dt><dd><a href="#/especies?genus=${encodeURIComponent(sp.genus)}"><i>${esc(sp.genus)}</i></a> (${nEspecies((DB.genera.get(sp.genus) || []).length)} en Venezuela${sp.cuenta ? "" : ", sin contar esta"})</dd>
           <dt>Grupo</dt><dd>${esc(sp.clade)}</dd>
@@ -211,7 +211,7 @@ export async function render(root, { args }) {
 
       <section id="sec-global" class="t-sec">
         <h2>Distribución global</h2>
-        ${W ? globalDist(W, wcvp.areas, sp) : NP ? `<p>${esc(notaPosterior(NP, M.nombres_posteriores.wcvp_fecha))}</p>` : `<p class="muted">La WCVP no da la distribución de esta especie.</p>`}
+        ${W ? globalDist(W, wcvp.areas, sp, M) : NP ? `<p>${esc(notaPosterior(NP, M.nombres_posteriores.wcvp_fecha))}</p>` : `<p class="muted">La WCVP no da la distribución de esta especie.</p>`}
       </section>
 
       <section id="sec-conservacion" class="t-sec">
@@ -363,7 +363,8 @@ function detalleEstudio(r, o, sp, obras, ev) {
 }
 
 // Por qué la especie tiene ese nivel de respaldo, en una frase (config.js → RESPALDO_NIVELES: ficha, fichaPor)
-function respaldoTexto(RN, R, W) {
+function respaldoTexto(RN, R, W, sp) {
+  if (sp.powoPost) return RN.explicaEspecie.replace("{estatus}", sp.powoPost.e === "n" ? "nativa en Venezuela" : "introducida en Venezuela");
   if (RN.explicaEspecie && estatusWcvp(W)) return RN.explicaEspecie.replace("{estatus}", estatusWcvp(W));
   return RN.fichaPor?.[R?.d] || RN.ficha || RN.explica;
 }
@@ -868,6 +869,7 @@ function griisNota(G, sp, W) {
 // POWO o que solo lo es lejos del país. Si su presencia está en duda (respaldo 3 o 4), remite al respaldo:
 // el estatus no lo mezcla (decisión del autor, 2026-12-20).
 function notaZonaCercana(sp, W, areas, M) {
+  if (sp.powoPost) return `<br><span class="note">${esc(notaPowoPosterior(sp.powoPost, M.nombres_posteriores.wcvp_fecha))}</span>`;
   const Z = M.zona_cercana;
   if (!W || !areas || !Z || sp.bio !== 1 || Object.keys(W.ven || {}).length) return "";
   const zona = new Set(Z.codigos);
@@ -887,7 +889,7 @@ function estatusWcvp(W) {
   return lista(V.map((c, i) => (i && W.ven[c] === W.ven[V[0]] ? donde(c) : `${es(c)} ${donde(c)}`)));
 }
 
-function globalDist(W, areas, sp) {
+function globalDist(W, areas, sp, M) {
   const group = (list) => {
     const byRegion = new Map();
     for (const item of list || []) {
@@ -901,8 +903,8 @@ function globalDist(W, areas, sp) {
   const venTxt = estatusWcvp(W);
   return `
     ${W.geo ? `<details class="small"><summary>Resumen de la WCVP, en inglés</summary>${esc(W.geo)}</details>` : ""}
-    ${venTxt ? `<p>Según la WCVP, es ${esc(venTxt)}.</p>` : `<p class="note">La WCVP no la registra en Venezuela.${sp.cuenta && sp.bio === 1 ? " Está aquí por las demás fuentes de esta ficha; como ninguna dice que sea introducida ni cultivada, figura como nativa." : ""}</p>`}
-    ${W.nat?.length ? `<h3>Nativa en ${fmt(W.nat.length)} ${W.nat.length === 1 ? "región" : "regiones"} del mundo</h3><ul class="dist-list">${group(W.nat)}</ul>` : ""}
+    ${sp.powoPost ? `<p class="note">${esc(notaPowoPosterior(sp.powoPost, M.nombres_posteriores.wcvp_fecha))} Áreas nativas según POWO: ${esc(lista(sp.powoPost.areas))}.</p>` : venTxt ? `<p>Según la WCVP, es ${esc(venTxt)}.</p>` : `<p class="note">La WCVP no la registra en Venezuela.${sp.cuenta && sp.bio === 1 ? " Está aquí por las demás fuentes de esta ficha; como ninguna dice que sea introducida ni cultivada, figura como nativa." : ""}</p>`}
+    ${W.nat?.length ? `<h3>Nativa en ${fmt(W.nat.length)} ${W.nat.length === 1 ? "región" : "regiones"} del mundo${sp.powoPost ? ", según la copia de la WCVP" : ""}</h3><ul class="dist-list">${group(W.nat)}</ul>` : ""}
     ${W.int?.length ? `<h3>Introducida en ${fmt(W.int.length)} ${W.int.length === 1 ? "región" : "regiones"} del mundo</h3><ul class="dist-list intro">${group(W.int)}</ul>` : ""}
     <p class="cite">Fuente: ${esc(refCite("wcvp"))}. Las regiones son las que usan los botánicos de todo el mundo (${esc(refIn("tdwg"))}); no siempre coinciden con países.</p>`;
 }

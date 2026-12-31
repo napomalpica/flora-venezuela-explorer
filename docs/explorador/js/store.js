@@ -404,7 +404,10 @@ export async function getRespaldo() {
       return null;
     }
     const def = R.meta?.nivel_por_defecto ?? 1;
-    for (const sp of DB.todas) sp.resp = R.species[String(sp.id)]?.n ?? def;
+    for (const sp of DB.todas) {
+      sp.resp = R.species[String(sp.id)]?.n ?? def;
+      sp.powoPost = R.meta?.powo_posterior?.[sp.powoId] || null;   // POWO ya la registra aquí; la copia de la WCVP, no
+    }
     DB.respConteos = R.meta?.conteos || null;
     R._aplicado = true;
   }

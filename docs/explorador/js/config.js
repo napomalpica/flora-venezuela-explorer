@@ -1129,6 +1129,9 @@ export const notaPosterior = (N, fechaWcvp) => `Especie publicada el ${fechaLarg
   ? `Figura como endémica porque esa obra solo la conoce de Venezuela («${N.frase}», p. ${N.p}); se revisará cuando POWO publique su distribución.`
   : `Según esa obra, vive también en ${N.otros}.`}`;
 
+// Especie que POWO ya registra en Venezuela y la copia de la WCVP del explorador todavía no (scripts/powo_posterior.py).
+export const notaPowoPosterior = (P, fechaWcvp) => `POWO la registra como ${P.e === "n" ? "nativa de" : "introducida en"} Venezuela (página consultada el ${fechaLarga(P.fecha)}). La copia de la WCVP que usa el explorador, del ${fechaLarga(fechaWcvp)}, todavía no lo recoge.`;
+
 // Estados: nombres y región (de ESTADOS_META del portal original).
 export const STATES = {
   AM: "Amazonas", AN: "Anzoátegui", AP: "Apure", AR: "Aragua", BA: "Barinas", BO: "Bolívar",

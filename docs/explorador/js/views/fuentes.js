@@ -108,7 +108,7 @@ export async function render(root, { query = {} } = {}) {
   // Especies que POWO registra en Venezuela y la bibliografía cuestiona (respaldo.json → n = 1 con q)
   const nPowoCuest = Object.values(resp?.species || {}).filter((r) => r.n === 1 && r.q).length;
   const iWcvp = (M.fuentesRaw || []).findIndex((f) => /WCVP/.test(f));
-  const nPowoNativas = iWcvp < 0 ? null : DB.species.filter((s) => s.src.includes(iWcvp)).length;
+  const nPowoNativas = iWcvp < 0 ? null : DB.species.filter((s) => s.src.includes(iWcvp) || s.powoPost?.e === "n").length;
   const RM = resp?.meta || {};
   const presencia = EVIDENCE.filter((e) => e.presence).length;
 

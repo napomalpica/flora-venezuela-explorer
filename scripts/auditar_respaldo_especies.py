@@ -56,6 +56,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import flora_hash as fh_mod  # noqa: E402
+import powo_posterior  # noqa: E402  (lo que POWO ya registra en Venezuela y la copia de la WCVP no)
 import nombres_cuestionados as nq  # noqa: E402
 import invasoras  # noqa: E402  (obras que citan exóticas en Venezuela)
 import leer_gbif  # noqa: E402  (lectura única de GBIF)
@@ -485,6 +486,12 @@ def main() -> None:
 
     registros = []
     ven_dudosas_wcvp = []
+    posteriores_powo = powo_posterior.leer()
+    ids_flora = {str(s[19]): s for s in spp}
+    for p, r in posteriores_powo.items():
+        if p not in ids_flora or ids_flora[p][3] != r["nombre"] or bio_statuses[ids_flora[p][23]].startswith("Endémica"):
+            sys.exit(f"[ERROR] distribucion_powo_posterior.csv: {r['nombre']} no está en flora.json o figura como endémica")
+    sobran_powo = []
     truncadas_excel = Counter()
     sin_conteo_gbif = []
     sin_conteo_pt = []
@@ -529,6 +536,10 @@ def main() -> None:
         # país vecino según la WCVP; las listas nacionales de Colombia y Brasil no se usan aquí: no
         # documentan la presencia en Venezuela (decisión del autor, 2026-12-08; solo notas de endemismo)
         nativa_vecino = bool(areas_conf & PAISES_VECINOS)
+        pp = posteriores_powo.get(pid)
+        if pp and (powo_nativa_ven or powo_introducida_ven):   # la copia de la WCVP ya la trae: manda ella
+            sobran_powo.append(pid)
+            pp = None
         estado_wcvp_ven = "n" if powo_nativa_ven else ("i" if powo_introducida_ven else "")
         en_neotropico = bool(areas_conf & region_neotropical) if areas_conf else None
         fuera_region = (en_neotropico is False)
@@ -565,8 +576,8 @@ def main() -> None:
         ctx = {
             "nombre": nombre,
             "bio_idx": bio_idx,
-            "powo_nativa_ven": powo_nativa_ven,
-            "powo_introducida_ven": powo_introducida_ven,
+            "powo_nativa_ven": powo_nativa_ven or bool(pp and pp["estatus_venezuela"] == "nativa"),
+            "powo_introducida_ven": powo_introducida_ven or bool(pp and pp["estatus_venezuela"] == "introducida"),
             "documentacion": documentacion,
             "herbario_suficiente": herbario_suficiente,
             "tiene_evidencia_estado": tiene_ev_pres,
@@ -581,6 +592,8 @@ def main() -> None:
         }
         niv = clasificar_nivel(ctx)
         motivo = construir_motivo(ctx, niv["num"], det_biblio)
+        if pp:
+            motivo += f" (página de POWO, {pp['fecha_consulta']}; la copia de la WCVP aún no)"
         if afirm and posteriores:
             cuestionadas_con_posterior.append((nombre, niv["num"], afirm, posteriores))
 
@@ -698,6 +711,8 @@ def main() -> None:
             "conteos": {str(n["num"]): por_nivel[n["num"]] for n in NIVELES_RESPALDO},
             "nivel_por_defecto": NIVEL_POR_DEFECTO,
             "niveles_aviso": list(NIVELES_AVISO),
+            # POWO ya las registra en Venezuela y la copia de la WCVP no (powo_posterior.py): powo_id → ficha
+            "powo_posterior": {p: powo_posterior.para_web(r) for p, r in posteriores_powo.items() if p not in sobran_powo},
             "niveles_sin_contar": list(NIVELES_SIN_CONTAR),
             "especies_contadas": sum(v for n, v in por_nivel.items() if n not in NIVELES_SIN_CONTAR),
             # Criterio del nivel 2 por herbario (lo cita «Fuentes y método»)
@@ -756,6 +771,9 @@ def main() -> None:
     print(f"  Suma de los niveles       : {suma:,} ({'OK' if suma == len(spp) else 'DIFIERE'})")
     print(f"  Nivel 1 POWO              : {por_nivel[1]:,} (nativas VEN/VNA = {n_powo_nat:,}; "
           f"fuente WCVP en flora.json = {n_src_wcvp:,} [{'OK' if n_powo_nat == n_src_wcvp else 'DIFIERE'}]; introducidas = {n_powo_int:,})")
+    print(f"  Nivel 1 por una consulta a POWO posterior a la copia de la WCVP: {len(posteriores_powo) - len(sobran_powo)}")
+    for p in sobran_powo:
+        print(f"[AVISO] {posteriores_powo[p]['nombre']}: la WCVP ya la registra en Venezuela; su fila de distribucion_powo_posterior.csv sobra")
     print(f"  Nota VEN/VNA dudosa (flag=2 en wcvp.json): {len(ven_dudosas_wcvp)}")
     for nom, pid, fnt, est, ar in ven_dudosas_wcvp:
         print(f"    * {nom} (powo={pid}) | {est} | {fnt} | areas=[{ar}]")
