@@ -1,3 +1,4 @@
 # Especies que POWO ya registra en Venezuela y la copia local de la WCVP todavía no (scripts/powo_posterior.py). Cada fila se consulta a mano en la página de POWO. Cuando la copia de la WCVP traiga a Venezuela, manda ella y la fila sobra. Áreas nativas separadas por «; », tal como las da POWO, en español.
 nombre,powo_id,estatus_venezuela,areas_nativas,resumen_powo,fecha_consulta,consultado_por,enlace
 Rubus acanthophyllos,734809-1,nativa,Bolivia; Colombia; Ecuador; Perú; Venezuela,W. South America to NW. Venezuela,2026-12-31,Napoleon Malpica,https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:734809-1
+Zornia microphylla,316435-2,nativa,Colombia; Cuba; República Dominicana; Guyana; Islas de Sotavento (Antillas Menores); Trinidad y Tobago; Venezuela; Islas de Barlovento (Antillas Menores),"Caribbean, Colombia to Guyana",2026-12-31,Napoleon Malpica,https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:316435-2
