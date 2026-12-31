@@ -13,6 +13,8 @@ export async function render(root) {
   const M = DB.meta;
   const bio = M.bio_statuses.map((label, i) => ({ label, value: S.filter((s) => s.bio === i).length, color: BIO_COLORS[i] }));
   const natives = bio[0].value + bio[1].value;
+  // Nativas que solo constan por ejemplares de herbario (nivel 3 de respaldo): la cifra de nativas las incluye y lo dice
+  const sinCorroborar = S.filter((s) => s.bio < 2 && s.resp === 3).length;
   const lrT = S.filter((s) => s.lrThreat).length;
   const iuT = S.filter((s) => s.iuThreat).length;
   const clades = M.clados.map((label, i) => ({ label, value: S.filter((s) => s.cladeIdx === i).length, color: ["#6c9a1f", "#2f6fb5", "#138a72", "#a8661c", "#8a4fa3", "#6b7280", "#4aa3a0"][i] || "#999" })).sort((a, b) => b.value - a.value);
@@ -53,7 +55,7 @@ export async function render(root) {
   <section class="page home-grid">
     <article class="card">
       <h2>Estatus biogeográfico</h2>
-      <p class="muted">De las ${fmt(S.length)} especies, ${fmt(natives)} son nativas (${pct(natives, S.length)}) y ${fmt(bio[0].value)} son endémicas del país (${pct(bio[0].value, S.length)}).</p>
+      <p class="muted">De las ${fmt(S.length)} especies, ${fmt(natives)} son nativas (${pct(natives, S.length)}) y ${fmt(bio[0].value)} son endémicas del país (${pct(bio[0].value, S.length)}).${sinCorroborar ? ` La cifra de nativas incluye <a href="#/especies?bio=0,1&resp=3">${fmt(sinCorroborar)} por confirmar</a>: solo constan por ejemplares de herbario que ninguna otra fuente corrobora.` : ""}</p>
       ${stackBar(bio)}
       ${DB.cuestionadas.length ? `<p class="small muted">${notaSinContar(DB.cuestionadas.length, `#/especies?resp=${respSinContar()}`)}</p>` : ""}
     </article>

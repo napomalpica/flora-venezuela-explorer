@@ -37,7 +37,7 @@ globalThis.fetch = async (url) => {
 };
 const imp = (f) => import(pathToFileURL(path.join(EXP, "js", f)).href);
 const { CONS, STATES, STATE_LIST_KEYS, COUNTED_KEYS, EVIDENCE_BY_KEY, ESTATUS_CULTIVADA, RESPALDO_NIVELES, CUESTIONADA_POWO,
-  PROYECTO, pieLicencias, ESEQUIBO, cuentaComoPresencia, refCite, refIn, refName, notaPosterior } = await imp("config.js");
+  PROYECTO, pieLicencias, pieCita, ESEQUIBO, cuentaComoPresencia, refCite, refIn, refName, notaPosterior } = await imp("config.js");
 const { DB, initCore, getRespaldo, getObras, taxonHref } = await imp("store.js");
 const { obraDocumentaEstado } = await imp("analisis.js");
 await initCore();
@@ -134,7 +134,7 @@ function pagina({ url, titulo, descripcion, migas, cuerpo, taxon }) {
 <nav class="migas" aria-label="Clasificación">${migas}</nav>
 ${cuerpo}
 </main>
-<footer><p>${esc(ESEQUIBO.nota)}</p><p>Datos y fuentes: <a href="/explorador/#/fuentes">Fuentes y método</a>. Cita: ${esc(PROYECTO.autores)} ${esc(PROYECTO.anio)}. ${esc(PROYECTO.titulo)}.</p>${pieLicencias("/explorador/")}</footer>
+<footer><p>${esc(ESEQUIBO.nota)}</p><p>Datos y fuentes: <a href="/explorador/#/fuentes">Fuentes y método</a>.</p>${pieCita()}${pieLicencias("/explorador/")}</footer>
 </body>
 </html>
 `;

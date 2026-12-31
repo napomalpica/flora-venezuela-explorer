@@ -3,7 +3,7 @@
 // panel de siempre. Al elegir un estado se ven sus plantas registradas y posibles, y se descarga su lista en Excel.
 // Los cálculos son los de mapa.js, que llegan en `ctx`.
 // =============================================================================
-import { ESEQUIBO, STATES } from "../config.js";
+import { ESEQUIBO, POSIBLES_ESTADO_ENTERO, STATES } from "../config.js";
 import { analyzeSelection } from "../analisis.js";
 import { presenceClass } from "../evidence.js";
 import { setQuery } from "../nav.js";
@@ -53,7 +53,7 @@ export async function renderSinWebGL(root, query, ctx) {
       for (const id of sel) { const k = presenceClass(S.evMap.get(id)); if (k in c) c[k]++; }
       ficha.innerHTML = `<h3>${esc(STATES[st])}</h3>
         <p class="cifra"><b>${fmt(c.area)}</b> ${c.area === 1 ? "planta registrada" : "plantas registradas"}</p>
-        ${c.potencial ? `<p><b>${fmt(c.potencial)}</b> posibles, sin confirmar</p>` : ""}
+        ${c.potencial ? `<p><b>${fmt(c.potencial)}</b> posibles, sin confirmar. ${POSIBLES_ESTADO_ENTERO}</p>` : ""}
         <p><button type="button" class="btn-primary" id="sg-excel">${ICONS.download} Descargar Excel</button></p>
         <p class="small muted">El Excel trae todas las plantas del estado y una hoja que explica cada columna.</p>`;
       $("#sg-excel", ficha).addEventListener("click", (e) => ctx.exportExcel(sel, e.currentTarget));

@@ -22,7 +22,7 @@
 // Requiere turf (vendor/turf.min.js, cargado bajo demanda: ui.js → loadVendor).
 // =============================================================================
 import { DB, loadJSON, getEvidence, getZonas, getGpsPoints, getObras, getEcoFlora, getMunicipios, newRecord, addWork } from "./store.js";
-import { PORTAL, TECHO_ALTITUD_M, STATE_LIST_KEYS, PRESENCE_KEYS, STATE_CONFIRM_KEYS, CHOR_DEFAULT_KEYS } from "./config.js";
+import { PORTAL, TECHO_ALTITUD_M, STATE_LIST_KEYS, COUNTED_KEYS, PRESENCE_KEYS, STATE_CONFIRM_KEYS, CHOR_DEFAULT_KEYS } from "./config.js";
 import { loadVendor } from "./ui.js";
 
 export const FULL_COVER_PCT = 98;
@@ -1083,7 +1083,11 @@ export async function evidenceFromReport(rep, { disabledWorks = new Set(), inclu
   for (const st of rep.fullStates) {
     for (const [sp, r0] of ev.byState.get(st) || []) {
       const r = rec(sp);
-      for (const k of r0.keys) if (STATE_LIST_KEYS.includes(k)) r.keys.add(k);
+      for (const k of r0.keys) {
+        if (STATE_LIST_KEYS.includes(k)) r.keys.add(k);
+        // Un punto a ≤ 0,5 km del borde dibujado (playas, islotes) es del estado, como en el mapa de riqueza (territorio.TOLERANCIA_FRONTERA_KM)
+        else if (COUNTED_KEYS.includes(k) && !r.keys.has(k)) { r.keys.add(k); r.n[k] = r0.n[k]; }
+      }
     }
   }
   // Nivel 4: proyección según el NUEVO CATÁLOGO (2008). Especies que el Catálogo

@@ -442,9 +442,14 @@ export const fechaConsulta = (d = new Date()) => d.toLocaleDateString("es-VE", {
 export const citaVersion = () =>
   `${PROYECTO.autores} ${PROYECTO.anio}. ${PROYECTO.titulo}. Versión ${PROYECTO.version}. Software y base de datos. ${PROYECTO.doi ? `https://doi.org/${PROYECTO.doi}` : PROYECTO.sitio}`;
 export const citaProyecto = (fecha = fechaConsulta()) => `${citaVersion()} (consultado: ${fecha}).`;
-// Ficha de una especie: «Malpica, N. 2026. Ficha de Aechmea fendleri Baker. En: Flora vascular … https://…/#/taxon/powo:… (consultado: …).»
+// Ficha de una especie: «Malpica, N. 2026. Ficha de Aechmea fendleri Baker. En: Flora vascular … Versión 1.0. https://doi.org/… Ficha: https://…/#/taxon/powo:… (consultado: …).»
 export const citaFicha = (nombre, url, fecha = fechaConsulta()) =>
-  `${PROYECTO.autores} ${PROYECTO.anio}. Ficha de ${nombre.replace(/\.$/, "")}. En: ${PROYECTO.titulo}. ${url} (consultado: ${fecha}).`;
+  `${PROYECTO.autores} ${PROYECTO.anio}. Ficha de ${nombre.replace(/\.$/, "")}. En: ${PROYECTO.titulo}. Versión ${PROYECTO.version}. ${PROYECTO.doi ? `https://doi.org/${PROYECTO.doi}. ` : ""}Ficha: ${url} (consultado: ${fecha}).`;
+// «Cómo citar» del pie, con el DOI enlazado: explorador y docs/plantas/
+export const pieCita = () => {
+  const u = PROYECTO.doi ? `https://doi.org/${PROYECTO.doi}` : PROYECTO.sitio;
+  return `<p><b>Cómo citar.</b> ${citaVersion().replace(u, `<a href="${u}">${u}</a>`)}</p>`;
+};
 
 // Etiquetas de las fuentes nacionales de flora.json (meta.fuentes). La clave es la
 // etiqueta tal como la escribe el pipeline; «label» se usa en leyendas y barras,
@@ -774,6 +779,8 @@ export const EVIDENCE_GROUPS = [
       catQ: `Dudosas («?») en el ${refName("catalogo")}`, proQ: "Dudosas («?») en otras publicaciones", res: "Sin fuente identificada",
       hgc: "Cultivadas · GBIF", hpc: "Cultivadas · PteridoPortal", proC: "Cultivadas · revisiones", regc: "Cultivadas · obras regionales" } },
 ];
+// Plantas posibles cuando la zona son estados enteros: solo las dan estudios repartidos entre varios estados
+export const POSIBLES_ESTADO_ENTERO = "Las citan estudios cuya área también ocupa otros estados y que no dicen en cuál de ellos crece cada planta.";
 // Por qué una obra solo da plantas posibles en una zona (analisis.js → works[].vinculo): títulos de su lista
 export const VINCULOS_OBRA = [
   ["parte", "Su área de estudio entra en la zona solo en parte"],

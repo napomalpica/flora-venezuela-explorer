@@ -46,6 +46,8 @@
 //   R22 Un estudio solo cuenta como hecho en la zona (rega) si al menos ESTUDIO_EN_ZONA_PCT % de su área está
 //       dentro (recálculo con Turf); si entra menos, son potenciales; si solo roza (ESTUDIO_ROCE_PCT), nada. Una obra que estudia otra
 //       región (páramos) se dice como tal, y nunca es presencia en un estado cubierto en parte.
+//   R27 Estado entero: los puntos GPS del panel son los de evidencia.json, también los que quedan a ≤ 0,5 km fuera del
+//       borde dibujado (el mapa de riqueza y el panel daban una especie de diferencia en Sucre y en Falcón).
 //   R21 Mapa de calor (js/calor.js): el número de cada lugar es el de especies distintas del filtro con un
 //       punto GPS a menos del radio (recálculo directo, por distancia de círculo máximo con Turf).
 //   R24 Formación como zona: solo cuentan los ejemplares con la formación clara en el mapa (gps_formacion);
@@ -728,6 +730,13 @@ for (const [OID, CORTA] of [["flora_llanos_duno_2007", "Flora de los Llanos"], [
   check(bo.works.find((w) => w.id === "caura_ven_rodriguez_2008")?.type === "rega", "R22 en Bolívar entero, el estudio del Caura está en la zona");
   const vinc = new Set(cfg.VINCULOS_OBRA.map(([v]) => v));
   check([r.rep, andes, bo].every((x) => x.works.every((w) => !w.potIds.length || vinc.has(w.vinculo))), "R22 toda obra con potenciales tiene su motivo en config.VINCULOS_OBRA");
+}
+
+// --- R27: puntos junto al borde de un estado entero
+for (const st of ["SU", "FA"]) {
+  const m = await ana.evidenceFromReport(await ana.analyzeSelection({ items: [{ tipo: "estado", id: st }], recorte: {} }));
+  const faltan = Object.entries(RAW).flatMap(([id, e]) => ["gg", "gp"].filter((k) => e[k]?.[st] && !m.get(Number(id))?.keys.has(k)).map((k) => `${FLORA.get(Number(id))?.[3]} ${k}`));
+  check(!faltan.length, `R27 ${st}: el panel tiene todos los puntos GPS del estado (${faltan.length}${faltan.length ? `, p. ej. ${faltan[0]}` : ""})`);
 }
 
 // --- R25: obras de varios estados sin desglose por especie (auditoría 2026-12-29)

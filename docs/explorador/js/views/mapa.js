@@ -2,7 +2,7 @@
 // Vista Mapa (inspirada en Global Forest Watch):
 //   carril de grupos | menú de capas/filtros | mapa | leyenda | panel de análisis
 // =============================================================================
-import { TECHO_ALTITUD_M, LAYERS, LAYER_GROUPS, ESFUERZO_VISTAS, BASEMAPS, DEFAULT_BASEMAP, STATES, CONS, CONS_ORDER, BIO_COLORS, EVIDENCE, EVIDENCE_BY_KEY, PAGE_SIZE, WORK_KEYS, EVIDENCE_GROUPS, NOMBRE_LLANO, VINCULOS_OBRA, DEFAULT_EV_KEYS, CHOR_DEFAULT_KEYS, COUNTED_KEYS, cuentaComoPresencia, REGIONES_PAISAJE, RESPALDO_NIVELES, INVASORAS, iucnDownloadDate, consLabel, consInk, refName, citaEnTexto, REFS, ESEQUIBO, PROYECTO, fechaConsulta } from "../config.js";
+import { TECHO_ALTITUD_M, LAYERS, LAYER_GROUPS, ESFUERZO_VISTAS, BASEMAPS, DEFAULT_BASEMAP, STATES, CONS, CONS_ORDER, BIO_COLORS, EVIDENCE, EVIDENCE_BY_KEY, PAGE_SIZE, WORK_KEYS, EVIDENCE_GROUPS, NOMBRE_LLANO, VINCULOS_OBRA, DEFAULT_EV_KEYS, CHOR_DEFAULT_KEYS, COUNTED_KEYS, cuentaComoPresencia, REGIONES_PAISAJE, RESPALDO_NIVELES, INVASORAS, iucnDownloadDate, consLabel, consInk, refName, citaEnTexto, REFS, ESEQUIBO, POSIBLES_ESTADO_ENTERO, PROYECTO, fechaConsulta } from "../config.js";
 import { DB, loadJSON, getZonas, getEvidence, getGpsPoints, getCultivadas, getEjemplaresEtiqueta, getEcoFlora, getObras, getRespaldo, getInvasoras, nivelesRespaldo, nivelLabel, respSinContar, estatusOpciones, estatusDe, estatusLabel, leerFiltros, applyFilters, facetPools, FILTER_DEFAULTS, filtersActive, norm, multi, toggleValue, matchOne, taxonHref, vernCoincide } from "../store.js";
 import { resolveArea, countEvidence, evidenceDef, matchEvidence, orderedKeys, presenceClass } from "../evidence.js";
 import { setQuery } from "../nav.js";
@@ -960,6 +960,7 @@ function cifrasWidget(base, nLista) {
   const end = sps.filter((s) => s.bio === 0).length, ame = sps.filter((s) => s.lrThreat || s.iuThreat).length;
   const rep = S.area.type === "custom" ? S.area.report : null;
   const deEstado = rep?.states.length === 1 ? `para ${STATES[rep.states[0].s]}` : "para los estados de la zona";
+  const estadosEnteros = rep?.states.length > 0 && rep.states.every((s) => rep.fullStates.includes(s.s));
   const fila = (clase, num, titulo, texto) => `<li><span class="sw ${clase}"></span><div><b>${fmt(num)}</b> ${titulo}<small>${esc(texto)}</small></div></li>`;
   const otras = [c.dudoso.length ? `${fmt(c.dudoso.length)} solo con un registro dudoso` : "", c.cultivada.length ? `${fmt(c.cultivada.length)} solo como ${plural(c.cultivada.length, "planta cultivada", "plantas cultivadas")}` : ""].filter(Boolean);
   return widget("Las plantas de esta zona", `
@@ -971,7 +972,7 @@ function cifrasWidget(base, nLista) {
       ${c.cita.length ? fila("c-cita", c.cita.length, plural(c.cita.length, "citada sin coordenadas", "citadas sin coordenadas"), rep?.fullStates.length ? `El ${refName("catalogo")}, la etiqueta de un ejemplar o un estudio dice que se encuentran aquí.`
         : base.some((id) => S.evMap.get(id).keys.has("mune")) ? "Un estudio o la etiqueta de un ejemplar dice que se encuentran aquí." : "Un estudio dice que se encuentran aquí.") : ""}
     </ul>
-    ${c.potencial.length ? `<ul class="cifra-lista aparte">${fila("c-pot", c.potencial.length, plural(c.potencial.length, "posible, aparte", "posibles, aparte"), `Se citan ${deEstado} y viven a esta altitud, pero ninguna fuente las sitúa en esta zona.`)}</ul>` : ""}
+    ${c.potencial.length ? `<ul class="cifra-lista aparte">${fila("c-pot", c.potencial.length, plural(c.potencial.length, "posible, aparte", "posibles, aparte"), estadosEnteros ? POSIBLES_ESTADO_ENTERO : `Se citan ${deEstado} y viven a esta altitud, pero ninguna fuente las sitúa en esta zona.`)}</ul>` : ""}
     ${n ? `<p class="small cifra-de">Entre las ${fmt(n)} registradas hay:</p>` : ""}
     <div class="cifra-dos"><div><b>${fmt(end)}</b><span>${plural(end, "endémica: solo vive en Venezuela", "endémicas: solo viven en Venezuela")}</span></div><div><b>${fmt(ame)}</b><span>${plural(ame, "amenazada", "amenazadas")}, según el Libro Rojo o la UICN</span></div></div>
     ${otras.length ? `<p class="small muted">Además hay ${otras.join(" y ")}. No se suman.</p>` : ""}
