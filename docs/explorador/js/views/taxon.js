@@ -2,6 +2,7 @@
 // distribución global WCVP, conservación, ecología, bibliografía y sinónimos.
 import { DB, estatusDe, loadJSON, taxonHref, speciesFromArg, getFicha, getObras, getEcoFlora, getRespaldo, getInvasoras, norm, clave } from "../store.js";
 import { dibujarEsequibo } from "../esequibo.js";
+import { hayWebGL, svgEstados } from "../mapa_estatico.js";
 import { evidenceDef, orderedKeys } from "../evidence.js";
 import { obraDocumentaEstado } from "../analisis.js";
 import { STATES, ESTATUS_SIN_CONFIRMAR, CONS, consInk, BASEMAPS, EVIDENCE, REFS, refFull, STATE_LIST_KEYS, COUNTED_KEYS, AUDIT_KEYS, EVIDENCE_BY_KEY, cuentaComoPresencia, refName, refIn, refCite, refParen, citaEnTexto, notaPosterior, synStatus, RESPALDO_NIVELES, NOMBRES_CUESTIONADOS, CUESTIONADA_DOCUMENTADA, ENDEMISMO_DUDA, CUESTIONADA_POWO, REGISTRO_DUDOSO, INVASORAS, gradoInvasion, citaFicha, enlacesAviso, PROYECTO, CORRECCIONES_GBIF, ESTATUS_CULTIVADA, COLUMNA_FICHA, RESPALDO_MOTIVOS } from "../config.js";
@@ -927,10 +928,25 @@ function ecologyBlock(sp, F, eco, obras, ambientes = "") {
   return ambientes + (parts.length ? parts.join("") + `<p class="cite">Tipos de vegetación y paisajes según ${esc(refCite("ecosistemas"))}.</p>` : ambientes ? "" : `<p class="muted">Las fuentes no dicen en qué ambiente crece.</p>`);
 }
 
+// Sin WebGL: los mismos estados, contornos y puntos en un SVG fijo
+async function mapaSencillo(el, fc, ficha, spId) {
+  const P = new Map(fc.features.map((f) => [f.properties.id, f.properties]));
+  const borde = (p) => (p.pos ? EVIDENCE_BY_KEY.reg.color : p.dud ? EVIDENCE_BY_KEY.catQ.color : p.cul ? EVIDENCE_BY_KEY.hgc.color : p.res ? "#8a8a8a" : "");
+  const etq = (ficha.ejemplaresEtiqueta?.species?.[String(spId)] || []).filter((e) => e.pt);
+  const puntos = [...ficha.gps.map(([, lat, lon, f]) => [lon, lat, f === "P" ? "#138a72" : "#e8590c"]), ...ficha.cultivadas.map(([, lat, lon]) => [lon, lat, EVIDENCE_BY_KEY.hgc.color]), ...etq.map((e) => [e.pt[1], e.pt[0], EVIDENCE_BY_KEY.het.color])];
+  const svg = await svgEstados({ puntos, etiqueta: "Mapa de Venezuela con los estados donde se ha registrado la planta",
+    estilo: (id) => { const p = P.get(id); return { color: EV_RAMP[Math.min(p.n, EV_RAMP.length - 1)], borde: borde(p), titulo: p.n ? `${fmt(p.n)} ${p.n === 1 ? "fuente" : "fuentes"}` : p.pos ? "podría crecer aquí, sin confirmar" : p.dud ? "registro dudoso" : p.cul ? "solo cultivada" : "sin registros" }; } });
+  if (!el.isConnected) return;
+  el.classList.add("sin-webgl");
+  el.innerHTML = `${svg}<p class="small muted">Mapa sencillo: este navegador no puede mostrar el interactivo. <a href="#/mapa">Por qué</a></p>`;
+  const lg = document.getElementById("gps-legend"), tipos = [["#e8590c", "GBIF", ficha.gps.some((g) => g[3] !== "P")], ["#138a72", "PteridoPortal", ficha.gps.some((g) => g[3] === "P")], [EVIDENCE_BY_KEY.hgc.color, "plantas cultivadas", ficha.cultivadas.length], [EVIDENCE_BY_KEY.het.color, "situado por su etiqueta (aproximado)", etq.length]];
+  if (lg) lg.innerHTML = tipos.filter((x) => x[2]).map(([c, t]) => `<span class="dot" style="background:${c}"></span> ${t}`).join(" · ");
+}
+
 async function drawMap(ficha, matrix, spId, posibles) {
   const [estados] = await Promise.all([loadJSON("estados"), loadVendor("maplibre").catch(() => null)]);
   const el = document.getElementById("taxon-map");
-  if (!el || !window.maplibregl || miniMap) return;
+  if (!el || miniMap || (!window.maplibregl && hayWebGL())) return;
   const fc = { type: "FeatureCollection", features: estados.features.map((f) => {
     // Solo cuentan las evidencias de presencia: no las de auditoría ni las dudosas
     const ks = matrix.has(f.properties.id) ? Object.keys(matrix.get(f.properties.id)) : [];
@@ -941,6 +957,7 @@ async function drawMap(ficha, matrix, spId, posibles) {
     return { ...f, properties: { ...f.properties, n, res: hasRes ? 1 : 0, pos: posibles.has(f.properties.id) ? 1 : 0, dud: hasDud ? 1 : 0, cul: hasCul ? 1 : 0 } };
   }) };
   const b = BASEMAPS.claro;
+  if (!hayWebGL()) { await mapaSencillo(el, fc, ficha, spId); return; }
   miniMap = new maplibregl.Map({
     container: el, locale: MAP_LOCALE,
     style: { version: 8, sources: { base: { type: "raster", tiles: b.tiles, tileSize: 256, maxzoom: b.maxzoom || 18, attribution: b.attribution } }, layers: [{ id: "bg", type: "background", paint: { "background-color": "#e9ece4" } }, { id: "base", type: "raster", source: "base" }] },

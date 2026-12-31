@@ -208,7 +208,16 @@ export function downloadCSV(filename, header, rows) {
     return /[",;\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
   };
   const csv = "﻿" + [header, ...rows].map((r) => r.map(q).join(",")).join("\n");
-  const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+  descargar(filename, new Blob([csv], { type: "text/csv;charset=utf-8" }));
+}
+
+/** Libro de Excel (xlsx.js) con las hojas ya preparadas. */
+export async function downloadXLSX(filename, hojas, meta) {
+  const [JSZip, { comprimirLibro }] = await Promise.all([loadVendor("jszip"), import("./xlsx.js")]);
+  descargar(filename, await comprimirLibro(JSZip, hojas, meta));
+}
+
+function descargar(filename, blob) {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = filename;

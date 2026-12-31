@@ -2,20 +2,21 @@
 // Vista Mapa (inspirada en Global Forest Watch):
 //   carril de grupos | menú de capas/filtros | mapa | leyenda | panel de análisis
 // =============================================================================
-import { TECHO_ALTITUD_M, LAYERS, LAYER_GROUPS, ESFUERZO_VISTAS, BASEMAPS, DEFAULT_BASEMAP, STATES, CONS, CONS_ORDER, BIO_COLORS, EVIDENCE, EVIDENCE_BY_KEY, PAGE_SIZE, WORK_KEYS, EVIDENCE_GROUPS, NOMBRE_LLANO, VINCULOS_OBRA, DEFAULT_EV_KEYS, CHOR_DEFAULT_KEYS, COUNTED_KEYS, cuentaComoPresencia, REGIONES_PAISAJE, RESPALDO_NIVELES, INVASORAS, iucnDownloadDate, consLabel, consInk, csvCons, refName, citaEnTexto, REFS, ESEQUIBO } from "../config.js";
+import { TECHO_ALTITUD_M, LAYERS, LAYER_GROUPS, ESFUERZO_VISTAS, BASEMAPS, DEFAULT_BASEMAP, STATES, CONS, CONS_ORDER, BIO_COLORS, EVIDENCE, EVIDENCE_BY_KEY, PAGE_SIZE, WORK_KEYS, EVIDENCE_GROUPS, NOMBRE_LLANO, VINCULOS_OBRA, DEFAULT_EV_KEYS, CHOR_DEFAULT_KEYS, COUNTED_KEYS, cuentaComoPresencia, REGIONES_PAISAJE, RESPALDO_NIVELES, INVASORAS, iucnDownloadDate, consLabel, consInk, refName, citaEnTexto, REFS, ESEQUIBO, PROYECTO, fechaConsulta } from "../config.js";
 import { DB, loadJSON, getZonas, getEvidence, getGpsPoints, getCultivadas, getEjemplaresEtiqueta, getEcoFlora, getObras, getRespaldo, getInvasoras, nivelesRespaldo, nivelLabel, respSinContar, estatusOpciones, estatusDe, estatusLabel, leerFiltros, applyFilters, facetPools, FILTER_DEFAULTS, filtersActive, norm, multi, toggleValue, matchOne, taxonHref, vernCoincide } from "../store.js";
 import { resolveArea, countEvidence, evidenceDef, matchEvidence, orderedKeys, presenceClass } from "../evidence.js";
 import { setQuery } from "../nav.js";
-import { $, $$, esc, fmt, pct, h, sciName, sciAuth, consPills, evBadge, barList, stackBar, widget, fold, pager, downloadCSV, slug, toast, ICONS, loadVendor, mqPhone, mapTouchOptions, MAP_LOCALE, respaldoAyuda, notaSinContar, estatusAyuda, errorCarga } from "../ui.js";
+import { $, $$, esc, fmt, pct, h, sciName, sciAuth, consPills, evBadge, barList, stackBar, widget, fold, pager, downloadXLSX, slug, toast, ICONS, loadVendor, mqPhone, mapTouchOptions, MAP_LOCALE, respaldoAyuda, notaSinContar, estatusAyuda, errorCarga } from "../ui.js";
 import { createAnalyzer } from "./mapa_analisis.js";
 import { obraDocumentaEstado } from "../analisis.js";
 import { perfilHTML, perfilBreve } from "../perfil.js";
 import { createRelief } from "./mapa_relieve.js";
 import { createEsfuerzo } from "./mapa_esfuerzo.js";
-import { obraHeader, obraResumen, lineaObra, csvObra, cargarFichas, fichasListas } from "./mapa_obra.js";
+import { obraHeader, obraResumen, lineaObra, excelObra, cargarFichas, fichasListas } from "./mapa_obra.js";
 import { createCalor } from "./mapa_calor.js";
 import { createListaObras } from "./mapa_obras_lista.js";
 import { dibujarEsequibo, bajarEsequibo } from "../esequibo.js";
+import { hayWebGL } from "../mapa_estatico.js";
 
 let AN = null;
 let REL = null;
@@ -119,7 +120,12 @@ export async function render(root, { query }) {
     return;
   }
   if (tok !== S.token) return;
-  initMap();
+  try { initMap(); } catch (err) {
+    S.map = null;
+    if (hayWebGL()) throw err;   // otro fallo: lo explica main.js
+    await sinWebGL(root, query, datos, tok);
+    return;
+  }
   AN = createAnalyzer({ S, selectArea, renderPanel, renderMenu, filterSentence });
   REL = createRelief({ S, writeQuery, renderLegend, renderMenu, disableLayer, analizarZona: (z) => AN.runZona(z) });
   REL.readQuery(query);
@@ -147,8 +153,27 @@ export async function render(root, { query }) {
   renderLegend();
 }
 
+// Sin WebGL no hay mapa interactivo: mapa por estados en SVG con las mismas cifras (mapa_sinwebgl.js)
+async function sinWebGL(root, query, datos, tok) {
+  const [estados, ev, eco, obras] = await datos;
+  if (tok !== S.token) return;
+  S.geo.estados = estados; S.evidence = ev; S.ecoFlora = eco; S.obras = obras;
+  S.sinWebGL = true;
+  recomputeFiltered();
+  const { renderSinWebGL } = await import("./mapa_sinwebgl.js");
+  if (tok !== S.token) return;
+  await renderSinWebGL(root, query, { S, RAMP, stateValues, breaks, colorFor, filterSentence, exportExcel,
+    async prepararZona(area) {   // deja la zona lista para exportExcel, con las fuentes marcadas por defecto
+      S.area = area; S.listQ = ""; S.altLo = S.altHi = ""; S.ecoSel = new Set(); S.evMode = "any"; S.sort = "name";
+      S.evMap = await resolveArea(area);
+      S.evSel = defaultEvSel();
+      return selectedSpecies(areaSpecies());
+    } });
+}
+
 // Navegación externa dentro de la misma vista (p. ej. un enlace #/mapa?area=...)
 export async function update({ query }) {
+  if (S.sinWebGL) { S.token++; readQuery(query); await sinWebGL(S.root, query, Promise.resolve([S.geo.estados, S.evidence, S.ecoFlora, S.obras]), S.token); return; }
   if (!S.map || !S.evidence) return;
   const prevArea = S.area;
   readQuery(query);
@@ -174,6 +199,7 @@ export async function update({ query }) {
 
 export function destroy() {
   S.token++;
+  S.sinWebGL = false;
   if (REL) REL.destroy();
   AN = null; REL = null; ESF = null; CALOR = null;   // se crean de nuevo con el mapa de la próxima visita
   if (S.offDocClick) S.offDocClick();
@@ -405,7 +431,7 @@ function applyEcoStyle() {
 }
 
 function sublayers(id) {
-  const ids = { estados: ["estados-fill", "estados-line", "estados-hl"], ecosistemas: ["ecosistemas-fill", "ecosistemas-line", "ecosistemas-hl"], paisajes: ["paisajes-fill", "paisajes-line", "paisajes-hl"], anp: ["anp-fill", "anp-line", "anp-hl"], cuencas: ["cuencas-fill", "cuencas-line", "cuencas-hl"], municipios: ["municipios-fill", "municipios-line", "municipios-hl"], esfuerzo: ["esfuerzo-fill", "esfuerzo-line", "esfuerzo-est", "esfuerzo-hl"], calor: ["calor-img", "calor-fill", "calor-line"], zonas: ["zonas-fill", "zonas-line", "zonas-pt", "zonas-hl"], gps: ["gps-pts"], cultivadas: ["cultivadas-pts"] }[id] || [];
+  const ids = { estados: ["estados-fill", "estados-line", "estados-hl"], ecosistemas: ["ecosistemas-fill", "ecosistemas-line", "ecosistemas-hl"], paisajes: ["paisajes-fill", "paisajes-line", "paisajes-hl"], anp: ["anp-fill", "anp-line", "anp-hl"], cuencas: ["cuencas-fill", "cuencas-line", "cuencas-hl"], municipios: ["municipios-fill", "municipios-line", "municipios-hl"], esfuerzo: ["esfuerzo-fill", "esfuerzo-trama", "esfuerzo-line", "esfuerzo-est", "esfuerzo-hl"], calor: ["calor-img", "calor-fill", "calor-line"], zonas: ["zonas-fill", "zonas-line", "zonas-pt", "zonas-hl"], gps: ["gps-pts"], cultivadas: ["cultivadas-pts"] }[id] || [];
   return ids.filter((l) => S.map && S.map.getLayer(l));
 }
 
@@ -1194,7 +1220,7 @@ function speciesList(sel) {
       <select id="list-sort" aria-label="Ordenar la lista por">
         ${[["name", "Nombre científico (A–Z)"], ["family", "Familia (A–Z)"], ["ev", "Registrada por más fuentes"], ["rec", "Más registros con coordenadas"]].slice(0, o ? 2 : 4).map(([v, l]) => `<option value="${v}" ${S.sort === v ? "selected" : ""}>${l}</option>`).join("")}
       </select></label>
-      <button type="button" class="btn-ghost" id="csv">${ICONS.download} CSV</button>
+      <button type="button" class="btn-ghost" id="excel">${ICONS.download} Descargar Excel</button>
     </div>
     ${o ? "" : listFilters()}
     <p class="muted small">${fmt(rows.length)} especies${S.listQ || S.altLo !== "" || S.altHi !== "" || S.ecoSel.size ? " (con filtros del listado)" : ""}.</p>
@@ -1221,20 +1247,31 @@ function listFilters() {
   </div>`;
 }
 
-function exportCSV(sel) {
-  const rows = speciesRows(sel), o = obraDeArea();
-  if (o) return csvObra(S.area, o, rows);
-  const present = orderedKeys(new Set(rows.flatMap(({ r }) => [...r.keys])));
-  const workCols = present.filter((k) => WORK_KEYS.includes(k));
-  const header = ["id", "nombre_aceptado", "autor_wcvp", "familia", "genero", "estatus_biogeografico", "libro_rojo_2020", "uicn", "alt_min_m", "alt_max_m", "fuentes_nacionales", "powo_id", "n_evidencias", ...present.map((k) => `ev_${k}`), "registros_gps_gbif", "registros_gps_pterido", ...workCols.map((k) => `obras_${k}`)];
-  const out = rows.map(({ sp, r }) => [
-    sp.id, sp.name, sp.author, sp.family, sp.genus, estatusDe(sp), csvCons(sp.lr), csvCons(sp.iu), sp.altMin ?? "", sp.altMax ?? "", sp.src.map((i) => DB.meta.fuentes[i]).join(" | "), sp.powoId, r.keys.size,
-    ...present.map((k) => (r.keys.has(k) ? 1 : 0)), r.n.gg || 0, r.n.gp || 0,
-    ...workCols.map((k) => (r.obrasBy?.[k] || []).map((o) => S.obras.get(o)?.cita_completa || o).join(" | ")),
-  ]);
-  const meta = [`# Área: ${S.area.name} (${S.area.type})`, `# Filtros: ${JSON.stringify(Object.fromEntries(Object.entries(S.filters).filter(([, v]) => v !== "")))}`, `# Evidencias seleccionadas: ${[...S.evSel].join(",") || "ninguna"} (modo ${modoEfectivo()})`];
-  downloadCSV(`flora_${slug(S.area.name)}.csv`, header, out);
-  toast(`CSV descargado: ${fmt(out.length)} ${plural(out.length, "especie", "especies")}, las mismas de la lista.`);
+// Excel de la lista: las mismas plantas que se ven, con una hoja que explica cada columna (excel_zona.js)
+async function exportExcel(sel, boton) {
+  const filas = speciesRows(sel), o = obraDeArea();
+  boton.disabled = true;
+  try {
+    if (o) await excelObra(S.area, o, filas);
+    else {
+      const { hojasZona } = await import("../excel_zona.js");
+      const texto = (h) => { const d = document.createElement("div"); d.innerHTML = h; return d.textContent.trim(); };
+      const a = S.area, filtro = texto(filterSentence()), modo = modoEfectivo();
+      const listado = [S.listQ && `nombre o familia con «${S.listQ}»`, (S.altLo !== "" || S.altHi !== "") && `altitud de la especie entre ${S.altLo || 0} y ${S.altHi || TECHO_ALTITUD_M} m`, S.ecoSel.size && `formación vegetal: ${[...S.ecoSel].join(", ")}`].filter(Boolean).join("; ");
+      const datos = [
+        ["Zona", a.name, location.href],
+        ...(a.report?.areaM2 ? [["Superficie", `${fmt(Math.round(a.report.areaM2 / 1e6))} km²`]] : []),
+        ["Fuentes elegidas", esSeleccionDefecto() ? "Las que vienen marcadas en la web." : `${[...S.evSel].map((k) => NOMBRE_LLANO[k] || evidenceDef(k).label).join("; ") || "ninguna"}${modo === "all" ? " (solo plantas que están en todas ellas)" : modo === "only" ? " (solo plantas que no tienen otra fuente)" : ""}`],
+        ["Filtros", [filtro && `Plantas ${filtro}`, listado].filter(Boolean).join("; ") || "Ninguno."],
+        ["Fecha de descarga", fechaConsulta()],
+      ];
+      await downloadXLSX(`flora_${slug(a.name)}.xlsx`, hojasZona({ area: { nombre: a.name, tipo: a.type }, filas, obras: S.obras, datos }), { titulo: `Plantas de ${a.name}`, autor: PROYECTO.nombre });
+    }
+    toast(`Excel descargado: ${fmt(filas.length)} ${plural(filas.length, "especie", "especies")}, las mismas de la lista. La hoja «Cómo leer» explica cada columna.`);
+  } catch (err) {
+    console.error(err);
+    toast("No se pudo crear el Excel. Comprueba tu conexión y vuelve a intentarlo.");
+  } finally { boton.disabled = false; }
 }
 
 function bindPanel(panel, sel) {
@@ -1300,7 +1337,7 @@ function bindPanel(panel, sel) {
   for (const [id, k] of [["#alt-lo", "altLo"], ["#alt-hi", "altHi"]]) $(id, panel)?.addEventListener("change", (e) => { S[k] = e.target.value; S.page = 1; renderPanel(); });
   $("#alt-keep", panel)?.addEventListener("change", (e) => { S.altKeepNo = e.target.checked; S.page = 1; renderPanel(); });
   $$("[data-eco]", panel).forEach((c) => c.addEventListener("change", () => { if (c.checked) S.ecoSel.add(c.dataset.eco); else S.ecoSel.delete(c.dataset.eco); S.page = 1; renderPanel(); }));
-  $("#csv", panel)?.addEventListener("click", () => exportCSV(sel));
+  $("#excel", panel)?.addEventListener("click", (e) => exportExcel(sel, e.currentTarget));
   $$(".pager button", panel).forEach((b) => b.addEventListener("click", () => { S.page = Number(b.dataset.page); renderPanel(); $("#panel-body").scrollTop = 0; }));
 }
 

@@ -954,11 +954,29 @@ abbr.hib { text-decoration: underline dotted; text-underline-offset: 2px; cursor
   .info-pop { width: min(290px, calc(100vw - 16px)); }
 }
 
+/* Mapa por estados en SVG, para navegadores sin WebGL (mapa_estatico.js) */
+.mapa-estatico { display: block; width: 100%; height: auto; }
+.mapa-estatico path { stroke: #fff; stroke-width: .8; stroke-linejoin: round; }
+.mapa-estatico path.sel { stroke: var(--accent-warm); stroke-width: 3; }
+.mapa-estatico path[data-estado] { cursor: pointer; }
+.mapa-estatico path[data-estado]:hover { fill-opacity: .7; }
+.mapa-estatico path.esequibo { stroke: #444; stroke-width: 1; stroke-dasharray: 4 3; }
+.mapa-estatico text { font-size: 11px; fill: #33352c; paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+.mapa-estatico circle { stroke: #fff; stroke-width: .7; }
+.taxon-map.sin-webgl { height: auto; padding: 8px 8px 0; }
+.taxon-map.sin-webgl p { margin: 6px 0; }
+.aviso-webgl { margin: 16px 0; padding: 14px 18px; border-left: 4px solid #d9a21b; background: #fff8e6; border-radius: var(--radius); }
+.aviso-webgl p { margin: 4px 0 8px; max-width: 75ch; }
+.sg-ramp { max-width: 340px; }
+.sinwebgl select { width: 100%; max-width: 320px; }
+
 /* Capa «Esfuerzo de muestreo» (mapa_esfuerzo.js) */
 .esf-vistas, .eco-sel .esf-vistas { display: flex; flex-wrap: wrap; gap: 4px; border: 0; overflow: visible; margin: 0 0 6px; }
 .esf-vistas button, .esf-vistas button:last-child { border: 1px solid #c9c9bd; background: #fff; border-radius: 12px; padding: 2px 9px; font-size: 11.5px; }
 .esf-vistas button.on { background: var(--green-d); border-color: var(--green-d); color: #fff; }
 .lg-items .esf-sq { border: 1px solid #b9b9ad; }
+.esf-trama { background-image: repeating-linear-gradient(45deg, rgba(40,45,30,.55) 0 1px, transparent 1px 4px); }
+.exp-mapa path.trama { stroke: none; pointer-events: none; }
 .esf-menu h4:not(:first-child) { margin-top: 16px; }
 .esf-nivel { display: inline-block; margin: 0 0 8px; padding: 5px 12px; border-radius: 14px; font-weight: 600; font-size: 14px; }
 .esf-obras { font-size: 12.5px; overflow-wrap: anywhere; }

@@ -794,6 +794,73 @@ for (const e of EVIDENCE) {
   if ((g.id === "aparte") === cuentaComoPresencia(e.key)) throw new Error(`config.js: «${e.key}» está en un grupo que no le corresponde`);
 }
 
+// Qué dice cada fuente, en una frase para un estudiante (hoja «Cómo leer» del Excel de una zona: excel_zona.js).
+// «La zona» es la que eligió el lector; las fuentes que solo dan el estado entran cuando la zona lo cubre entero.
+export const FUENTE_EXPLICADA = {
+  cat: "La obra de referencia de la flora del país dice que la planta vive en el estado.",
+  gg: "Ejemplares de herbario de GBIF con coordenadas que caen dentro de la zona.",
+  gp: "Ejemplares de herbario de PteridoPortal (helechos y afines) con coordenadas que caen dentro de la zona.",
+  hg: "Hay ejemplares de herbario de GBIF recolectados en el estado.",
+  hp: "Hay ejemplares de herbario de PteridoPortal cuya etiqueta nombra el estado.",
+  het: "Hay ejemplares de herbario sin coordenadas cuya etiqueta nombra el estado.",
+  mune: "La etiqueta de un ejemplar de herbario nombra el municipio.",
+  reg: "Floras, inventarios o estudios publicados que citan la planta.",
+  rega: "Estudios publicados cuyo lugar de trabajo está dentro de la zona, entero o al menos la mitad.",
+  regt: "Floras o estudios publicados que citan la planta en el estado, sin decir un lugar más preciso.",
+  rev: "Trabajos de especialistas sobre una familia o un género que citan la planta en el estado.",
+  pro: "La publicación donde se describió la especie, o una revisión de especialistas, cita ejemplares del estado.",
+  munb: "Una obra publicada sitúa la planta en el municipio.",
+  lrf: "La ficha de la planta en el Libro Rojo de la Flora Venezolana nombra el estado.",
+  arb: "La lista roja de los árboles endémicos de Venezuela da la planta en el estado.",
+  lre: "El Libro Rojo de los Ecosistemas nombra la planta al describir este tipo de vegetación.",
+  exo: "Una obra sobre plantas exóticas e invasoras cita la planta en Venezuela.",
+  pot: "Posible: la obra de referencia da la planta en un estado que la zona ocupa solo en parte, y su altitud es compatible con la de la zona.",
+  regp: "Posible: un estudio cita la planta en el estado, o en un lugar que entra en la zona en menos de la mitad, y su altitud es compatible.",
+  revp: "Posible: un trabajo de especialistas cita la planta en el estado, y su altitud es compatible con la de la zona.",
+  catQ: "La obra de referencia cita la planta en el estado con un signo de duda («?»).",
+  proQ: "La localidad que da una publicación puede estar en este estado o en uno vecino.",
+  res: "El estado figura en los datos de partida del proyecto, pero ninguna fuente lo confirma.",
+  hgc: "Hay ejemplares de GBIF de plantas sembradas (jardín, vivero, huerto) en el estado.",
+  hpc: "Hay ejemplares de PteridoPortal de plantas sembradas en el estado.",
+  proC: "Un trabajo de especialistas cita plantas sembradas en el estado.",
+  regc: "Un estudio publicado cita la planta como sembrada en el estado.",
+};
+for (const e of EVIDENCE) if (!FUENTE_EXPLICADA[e.key]) throw new Error(`config.js: falta «${e.key}» en FUENTE_EXPLICADA`);
+
+// Valores de la columna «¿Está en la zona?» del Excel, en el orden de la lista. La clase de cada planta sale de
+// evidence.js → presenceClass; aquí solo están su nombre, su color y su explicación.
+export const CLASES_EXCEL = {
+  registrada: {
+    label: "Registrada", color: "#c7e39a",
+    explica: "Presencia confirmada por al menos una fuente: hay ejemplares recolectados en la zona, o una publicación la cita en ella.",
+    explicaPais: "Al menos una fuente la registra en Venezuela.",
+    motivo: { coordenadas: "Hay ejemplares recolectados dentro de la zona, con coordenadas.", citada: "Al menos una fuente la da en la zona, sin coordenadas dentro de ella.", pais: "Al menos una fuente la registra en Venezuela." },
+    labelEstudio: "Citada", explicaEstudio: "El estudio la cita entre las plantas del lugar.",
+  },
+  posible: {
+    label: "Posible", color: "#ffe08a",
+    explica: "Potencial, sin confirmar: podría crecer en la zona, porque una fuente la da en el mismo estado o en un lugar que entra en ella solo en parte, y su altitud es compatible. Ninguna fuente la ha registrado dentro.",
+    motivo: "Las fuentes la dan en el estado o cerca, a una altitud compatible, pero ninguna la registra dentro de la zona.",
+  },
+  dudosa: {
+    label: "Dudosa", color: "#c3d5ec",
+    explica: "La única fuente que la da en la zona lo hace con dudas. No se cuenta como registrada.",
+    motivo: "La fuente que la cita tiene dudas de que esté aquí.",
+  },
+  cultivada: {
+    label: "Cultivada", color: "#e3c9a4",
+    explica: "Aquí solo consta como planta sembrada, por ejemplo en un jardín o un huerto. No crece sola, que se sepa.",
+    explicaPais: "En Venezuela solo se conoce sembrada.",
+    motivo: "Solo consta como planta sembrada.",
+    labelEstudio: "Cultivada", explicaEstudio: "El estudio la cita solo como planta sembrada.",
+  },
+  cuestionada: {
+    label: "En duda en el país", color: "#d8d8d0",
+    explica: "La presencia de esta planta en Venezuela está en duda. No se cuenta entre las especies del país.",
+    motivo: "Su presencia en Venezuela está en duda; la ficha explica por qué.",
+  },
+};
+
 // Grandes tipos de vegetación para la descripción de un área (perfil.js), según la clasificación de
 // las formaciones vegetales de Huber & Oliveira-Miranda (2010, pp. 44–53): 1–4 bosques, 5–7
 // arbustales (incluye los parameros, 5b), 8 herbazales (incluye las sabanas, 8a–b), 11 áreas
@@ -859,6 +926,12 @@ export const MUESTREO_MIN_TIERRA = 0.5;
 
 // Vistas de la capa «Esfuerzo de muestreo»: cada una muestra UN dato (campo `prop`), nunca una suma de fuentes.
 // cortes: inicio de cada clase a partir de la segunda; nulo = color y texto de los cuadros sin ese dato.
+// Cuadros rayados del «Resumen»: su nivel se debe a los estudios (esfuerzo.geojson → kb), no a las colectas
+export const NIVEL_POR_ESTUDIOS = {
+  label: "Rayado: el nivel se debe a los estudios",
+  nota: "Con sus colectas de herbario solas, el cuadro estaría en un nivel más bajo.",
+  corto: "por los estudios, no por las colectas",
+};
 export const ESFUERZO_VISTAS = [
   { id: "nivel", prop: "k", label: "Resumen", cortes: [1, 2, 3], colores: NIVELES_CONOCIMIENTO.map((n) => n.color), clases: NIVELES_CONOCIMIENTO.map((n) => n.label),
     nota: "Combina las colectas de herbario y los estudios publicados." },
@@ -1004,22 +1077,22 @@ export function consLabel(code) {
   return c.noCode ? c.label : `${code} · ${c.label}`;
 }
 
-// En exportaciones CSV se conserva el código oficial de la categoría, salvo
+// En las tablas CSV se conserva el código oficial de la categoría, salvo
 // «NE», que se escribe «No evaluada».
 export function csvCons(code) { return CONS[code]?.noCode ? CONS[code].label : code; }
 
 export const CONS_ORDER = ["EX", "EW", "ER", "CR", "EN", "VU", "NT", "LC", "DD", "NE"];
 export const CONS = {
-  EX: { label: "Extinta", color: "#111111", ink: "#fff" },
-  EW: { label: "Extinta en estado silvestre", color: "#542344", ink: "#fff" },
-  ER: { label: "Extinta a nivel regional", color: "#6d28d9", ink: "#fff" },
-  CR: { label: "En peligro crítico", color: "#d81e05", ink: "#fff" },
-  EN: { label: "En peligro", color: "#fc7f3f" },
-  VU: { label: "Vulnerable", color: "#e8c900" },
-  NT: { label: "Casi amenazada", color: "#a7c62a" },
-  LC: { label: "Preocupación menor", color: "#60c659" },
-  DD: { label: "Datos insuficientes", color: "#a3a39a" },
-  NE: { label: "No evaluada", color: "#e3e3dc", noCode: true },
+  EX: { label: "Extinta", explica: "Extinta: ya no queda ningún individuo vivo.", color: "#111111", ink: "#fff" },
+  EW: { label: "Extinta en estado silvestre", explica: "Extinta en estado silvestre: solo sobrevive cultivada o fuera de su área natural.", color: "#542344", ink: "#fff" },
+  ER: { label: "Extinta a nivel regional", explica: "Extinta a nivel regional: desapareció de Venezuela, pero vive en otros países.", color: "#6d28d9", ink: "#fff" },
+  CR: { label: "En peligro crítico", explica: "En peligro crítico: riesgo de extinción extremadamente alto. Amenazada.", color: "#d81e05", ink: "#fff" },
+  EN: { label: "En peligro", explica: "En peligro: riesgo de extinción muy alto. Amenazada.", color: "#fc7f3f" },
+  VU: { label: "Vulnerable", explica: "Vulnerable: riesgo de extinción alto. Amenazada.", color: "#e8c900" },
+  NT: { label: "Casi amenazada", explica: "Casi amenazada: está cerca de cumplir los criterios de amenaza.", color: "#a7c62a" },
+  LC: { label: "Preocupación menor", explica: "Preocupación menor: no está amenazada por ahora.", color: "#60c659" },
+  DD: { label: "Datos insuficientes", explica: "Datos insuficientes: falta información para saber si está amenazada.", color: "#a3a39a" },
+  NE: { label: "No evaluada", explica: "Nadie ha evaluado todavía su riesgo. No significa que esté a salvo.", color: "#e3e3dc", noCode: true },
 };
 // Color del texto sobre el color de una categoría (blanco en las oscuras)
 export const consInk = (code) => CONS[code]?.ink || "#222";
@@ -1076,6 +1149,7 @@ export const RESPALDO_NIVELES = {
   1: {
     color: "#6f9a24",   // diagrama de «Fuentes y método»
     label: "Reconocida por POWO",
+    sencillo: "La lista mundial de Kew (POWO) la registra en Venezuela.",   // hoja «Cómo leer» del Excel
     explica: "POWO (Plants of the World Online, Kew), la referencia taxonómica del portal, la registra en Venezuela.",
     // En la ficha, con el estatus de la especie según la WCVP (wcvp.json → ven), p. ej. «introducida en Venezuela»
     explicaEspecie: "POWO (Plants of the World Online, Kew) la registra como {estatus}.",
@@ -1083,6 +1157,7 @@ export const RESPALDO_NIVELES = {
   2: {
     color: "#97bd3d",   // diagrama de «Fuentes y método»
     label: "Documentada en Venezuela, fuera de POWO",
+    sencillo: "La lista mundial de Kew no la registra en Venezuela, pero sí obras sobre la flora del país o varios ejemplares de herbario.",   // hoja «Cómo leer» del Excel
     explica: "POWO no la registra en Venezuela, pero la documenta una obra venezolana (Hokche et al. 2008, obras regionales, protólogos, Libro Rojo) o el herbario: al menos 2 ejemplares, uno con coordenadas válidas, de una especie que POWO da nativa en un país vecino.",
     // En la ficha, según quién la documenta (respaldo.json → d)
     fichaPor: {
@@ -1094,6 +1169,7 @@ export const RESPALDO_NIVELES = {
   3: {
     color: "#d9a21b",   // diagrama de «Fuentes y método»
     label: "Registro de herbario sin corroborar",
+    sencillo: "Solo hay ejemplares de herbario y ninguna otra fuente los confirma. Conviene revisar su identificación.",   // hoja «Cómo leer» del Excel
     explica: "Solo la documentan ejemplares de herbario (GBIF o PteridoPortal) que no alcanzan el nivel 2: un único ejemplar, sin coordenadas válidas, de una especie que POWO no da nativa en ningún país vecino o con un registro que Hokche et al. (2008) dan como dudoso.",
     ficha: "Solo la respaldan ejemplares de herbario; lo explica el aviso de arriba.",
     aviso: {
@@ -1108,6 +1184,7 @@ export const RESPALDO_NIVELES = {
   4: {
     color: "#8e3b2a",   // diagrama de «Fuentes y método»
     label: "Cuestionada por la bibliografía",
+    sencillo: "Su presencia en Venezuela está en duda. No se cuenta entre las especies del país.",   // hoja «Cómo leer» del Excel
     explica: "POWO no la registra en Venezuela y Hokche et al. (2008) excluyen el nombre, o una revisión dice que está mal aplicado en el país o excluye la especie, o Kew solo la da en otra región del mundo y nada confirma la cita. Ninguna obra posterior la documenta en Venezuela. No cuenta en el total de especies.",
     ficha: "POWO no la registra en Venezuela y su presencia está en duda; lo explica el aviso de arriba. No se cuenta en el total de especies.",
     aviso: {

@@ -32,7 +32,7 @@ const stamp = () => { if (!keyOf()) history.replaceState({ ...(history.state || 
 function pintarPie(route) {
   const pie = $("#pie");
   if (!pie) return;
-  if (!pie.innerHTML) pie.innerHTML = pieLicencias() + `<p>Versión ${PROYECTO.version}.</p>`;
+  if (!pie.innerHTML) pie.innerHTML = pieLicencias() + `<p><a href="../plantas/">Todas las plantas por familia y género</a> · Versión ${PROYECTO.version}.</p>`;
   pie.hidden = route === "mapa";
 }
 

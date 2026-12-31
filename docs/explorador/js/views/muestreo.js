@@ -3,9 +3,10 @@
 // colectas de la capa «Esfuerzo de muestreo» (data/esfuerzo.geojson) y la tarjeta de la portada. Solo muestra datos:
 // no recomienda lugares ni da consejos de colecta (decisión del autor, 2026-12-19).
 // =============================================================================
-import { MUESTREO_MIN_TIERRA, NIVELES_CONOCIMIENTO, STATES } from "../config.js";
+import { MUESTREO_MIN_TIERRA, NIVELES_CONOCIMIENTO, NIVEL_POR_ESTUDIOS, STATES } from "../config.js";
 import { loadJSON, getObras } from "../store.js";
 import { setQuery } from "../nav.js";
+import { proyectar } from "../mapa_estatico.js";
 import { $, $$, esc, fmt, barList } from "../ui.js";
 
 const PRIMEROS = 12;
@@ -23,32 +24,20 @@ function ordenados(G) {
     .sort((a, b) => a.n / a.km2 - b.n / b.km2 || (a.y ?? 0) - (b.y ?? 0) || a.id - b.id);
 }
 
-/** Mapa en miniatura (SVG) con el nivel de cada cuadro. `sel`: ids resaltados. */
-function miniMapa(G, { sel = null, enlaces = false } = {}) {
-  const kx = Math.cos((7 * Math.PI) / 180), W = 640;
-  const polis = (g) => (g.type === "Polygon" ? [g.coordinates] : g.coordinates);
-  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
-  for (const f of G.features) for (const p of polis(f.geometry)) for (const [x, y] of p[0]) {
-    x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
-  }
-  const e = W / ((x1 - x0) * kx), H = Math.ceil((y1 - y0) * e);
-  const camino = (g) => polis(g).flat().map((an) => {
-    let d = "", previo = "";
-    for (const [x, y] of an) {
-      const pt = `${((x - x0) * kx * e).toFixed(1)} ${((y1 - y) * e).toFixed(1)}`;
-      if (pt !== previo) { d += `${d ? "L" : "M"}${pt}`; previo = pt; }
-    }
-    return `${d}Z`;
-  }).join("");
+/** Mapa en miniatura (SVG) con el nivel de cada cuadro. `sel`: ids resaltados; `trama`: raya los que deben su nivel a los estudios. */
+function miniMapa(G, { sel = null, enlaces = false, trama = false } = {}) {
+  const W = 640, { H, camino } = proyectar(G.features.map((f) => f.geometry), W);
   const piezas = G.features.map(({ geometry, properties: p }) => {
     const marca = sel?.has(p.id);
     const path = `<path d="${camino(geometry)}" fill="${NIVELES_CONOCIMIENTO[p.k].color}"${marca ? ' class="pri"' : ""}/>`;
     // Los enlaces del mapa repiten los de la lista: se dejan fuera del tabulador
     return [marca, enlaces ? `<a href="${enlace(p)}" tabindex="-1">${path.replace("/>", `><title>${esc(estados(p))}: ${esc(NIVELES_CONOCIMIENTO[p.k].label)}, ${fmt(p.n)} ${p.n === 1 ? "colecta" : "colectas"}</title></path>`)}</a>` : path];
   });
+  const rayados = trama ? `<path class="trama" d="${G.features.filter((f) => f.properties.kb).map((f) => camino(f.geometry)).join("")}" fill="url(#esf-raya)"/>` : "";
+  const def = trama ? `<defs><pattern id="esf-raya" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><path d="M1 0V6" style="stroke:#282d1e;stroke-opacity:.55;stroke-width:1"/></pattern></defs>` : "";
   // Los resaltados se dibujan al final para que su borde no quede tapado
-  const orden = [...piezas.filter(([m]) => !m), ...piezas.filter(([m]) => m)].map(([, s]) => s).join("");
-  return `<svg class="exp-mapa" viewBox="-2 -2 ${W + 4} ${H + 4}" role="img" aria-label="Mapa de Venezuela en cuadros de ${G.meta.lado_km} km, más oscuros cuanto más explorados">${orden}</svg>`;
+  const orden = [...piezas.filter(([m]) => !m), ...piezas.filter(([m]) => m)].map(([, s]) => s).join("") + rayados;
+  return `<svg class="exp-mapa" viewBox="-2 -2 ${W + 4} ${H + 4}" role="img" aria-label="Mapa de Venezuela en cuadros de ${G.meta.lado_km} km, más oscuros cuanto más explorados">${def}${orden}</svg>`;
 }
 
 const barras = (G) => barList(NIVELES_CONOCIMIENTO.map((n, i) => ({ label: n.label, value: G.meta.cuadros_por_nivel[i], color: n.color })), { total: G.features.length });
@@ -67,12 +56,21 @@ export async function tarjetaPortada(el) {
   el.hidden = false;
 }
 
-const tarjeta = (p) => `<li><a class="exp-cuadro" href="${enlace(p)}">
+// «2 estudios de un área mayor lo incluyen: Duno de Stefano et al. (2007), Aymard (2017)»
+function estudiosDe(p, obras) {
+  const cita = (L) => L.slice(0, 3).map(([id]) => obras.get(id)?.cita_corta || id).join(", ") + (L.length > 3 ? ` y ${fmt(L.length - 3)} más` : "");
+  const am = p.am.filter(([id]) => !p.ob.some(([o]) => o === id)), una = (L, a, b) => `${fmt(L.length)} ${L.length === 1 ? a : b}`;
+  return [p.ob.length ? `${una(p.ob, "estudio del lugar", "estudios del lugar")}: ${cita(p.ob)}` : "", am.length ? `${una(am, "estudio de un área mayor", "estudios de un área mayor")}: ${cita(am)}` : ""]
+    .filter(Boolean).join(". ") || "Ningún estudio en el explorador";
+}
+
+const tarjeta = (p, obras) => `<li><a class="exp-cuadro" href="${enlace(p)}">
     <h3>${esc(estados(p))}</h3>
     ${p.mun.length ? `<p class="small">${esc(p.mun.join(", "))}</p>` : ""}
     <p class="exp-dato"><b>${fmt(p.n)}</b> ${p.n === 1 ? "colecta" : "colectas"} en ${fmt(p.km2)} km²</p>
-    <p class="small muted">${p.y ? `Última colecta: ${p.y}` : "Sin colectas con coordenada fiable"}${p.b ? ` · ${fmt(p.b)} ${p.b === 1 ? "especie citada" : "especies citadas"} en estudios del lugar` : ""}</p>
-    <p class="small"><span class="sq esf-sq exp-sq" style="background:${NIVELES_CONOCIMIENTO[p.k].color}"></span>${esc(NIVELES_CONOCIMIENTO[p.k].label)}</p>
+    <p class="small muted">${p.y ? `Última colecta: ${p.y}` : "Sin colectas con coordenada fiable"}</p>
+    <p class="small muted">${esc(estudiosDe(p, obras))}</p>
+    <p class="small"><span class="sq esf-sq exp-sq${p.kb ? " esf-trama" : ""}" style="background-color:${NIVELES_CONOCIMIENTO[p.k].color}"></span>${esc(NIVELES_CONOCIMIENTO[p.k].label)}${p.kb ? ` (${esc(NIVEL_POR_ESTUDIOS.corto)})` : ""}</p>
   </a></li>`;
 
 const ORDENES = [["menos", "Menos muestreados"], ["mas", "Más muestreados"]];
@@ -103,6 +101,7 @@ export async function render(root, { query }) {
       <div><h2>El mapa</h2>
         <p>Cuanto más oscuro es el cuadro, más muestreado está. Toca uno para ver sus colectas y sus estudios. El borde rojo marca los de la lista de abajo.</p>
         ${barras(G)}
+        <p class="small"><span class="sq esf-sq exp-sq esf-trama"></span>${esc(NIVEL_POR_ESTUDIOS.label)} (${fmt(G.features.filter((f) => f.properties.kb).length)} cuadros). ${esc(NIVEL_POR_ESTUDIOS.nota)} Por eso un cuadro sin colectas puede tener un nivel más alto que otro con algunas.</p>
         <p><a class="btn-ghost" href="#/mapa?capas=esfuerzo">Abrir el mapa completo</a></p></div></section>
     <section><h2>Cuadros con más y con menos colectas</h2>
       <p>Ordenados por colectas de herbario para su superficie. No entran los trozos pequeños de costa y frontera.</p>
@@ -126,8 +125,8 @@ export async function render(root, { query }) {
   const pintar = () => {
     const L = estado ? todos.filter((p) => p.est.includes(estado)) : todos;
     const O = orden === "mas" ? [...L].reverse() : L, visibles = abierta ? O : O.slice(0, PRIMEROS);
-    $("#exp-mapa", root).innerHTML = miniMapa(G, { sel: new Set(abierta && !estado ? [] : visibles.map((p) => p.id)), enlaces: true });
-    $("#exp-lista", root).innerHTML = visibles.map((p) => tarjeta(p)).join("");
+    $("#exp-mapa", root).innerHTML = miniMapa(G, { sel: new Set(abierta && !estado ? [] : visibles.map((p) => p.id)), enlaces: true, trama: true });
+    $("#exp-lista", root).innerHTML = visibles.map((p) => tarjeta(p, obras)).join("");
     $$("[data-orden]", root).forEach((b) => { const on = b.dataset.orden === orden; b.classList.toggle("on", on); b.setAttribute("aria-checked", String(on)); });
     const mas = $("#exp-mas", root);
     mas.hidden = abierta || O.length <= PRIMEROS;

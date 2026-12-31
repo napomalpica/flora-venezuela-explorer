@@ -17,7 +17,7 @@ Es una web gratuita para botánicos, estudiantes y cualquier persona con curiosi
 - **Buscar una planta** por su nombre científico o común, y ver en qué estados se ha registrado, a qué altitud, si es endémica y si está amenazada.
 - **Explorar un lugar:** un estado, un municipio, un parque nacional, una cuenca o una zona que dibujes tú, y ver qué plantas se han registrado allí.
 - **Ver mapas** de vegetación, relieve, áreas protegidas y lugares donde falta explorar.
-- **Descargar listas** de plantas en CSV, que se abren con Excel.
+- **Descargar en Excel** las plantas de un lugar. El archivo dice cuáles están registradas y cuáles solo son posibles, y trae una hoja que explica cada columna.
 
 ## En cifras
 

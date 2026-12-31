@@ -68,7 +68,10 @@ js/config_mapa.js Mapas base (satélite con etiquetas por defecto) y configuraci
 js/dem.js        Decodificación de las teselas de elevación y protocolo «relieve://» para MapLibre
 js/store.js      Carga perezosa, decodificación de flora.json, índices y filtros taxonómicos
 js/evidence.js   Resolvers por tipo de área + contadores exactos (count / only / records)
-js/ui.js         Utilidades de interfaz (barras, insignias, CSV, popovers)
+js/ui.js         Utilidades de interfaz (barras, insignias, descargas, popovers)
+js/excel_zona.js Excel de una zona o de un estudio: hojas «Plantas», «Cómo leer» y «Estudios» (textos en config.js: CLASES_EXCEL y FUENTE_EXPLICADA)
+js/xlsx.js       Escritor mínimo de .xlsx sobre JSZip
+js/mapa_estatico.js Mapa por estados en SVG para navegadores sin WebGL (vista: views/mapa_sinwebgl.js; también en la ficha)
 js/nav.js        Hash ↔ estado y autocompletado
 js/analisis.js   Motor del analizador de áreas (4 niveles, recorte altitudinal por bandas DEM, lectura KML/KMZ/GeoJSON/GPX/Shapefile)
 js/views/*.js    Portada, mapa (+ mapa_analisis.js, mapa_relieve.js, mapa_esfuerzo.js, mapa_obra.js, mapa_obras_lista.js), catálogo, ficha de taxón, familias, fuentes
@@ -78,9 +81,10 @@ js/views/*.js    Portada, mapa (+ mapa_analisis.js, mapa_relieve.js, mapa_esfuer
 
 1. Generarla en el pipeline con una clave nueva (p. ej. `herb_local`) dentro de `evidencia.json` o `areas_gps.json`.
 2. Declararla en `EVIDENCE` (`js/config.js`): etiqueta, color, método, descripción, `scopes` y `presence` (`"area"` si documenta la presencia dentro del área, `"territorio"` si la documenta en el estado o región sin localizarla en el polígono, ausente si no es evidencia de presencia). `presence` decide qué evidencias excluyen la etiqueta «Potencial (Catálogo)» y cómo se reparte cada especie en el resumen. Si enlaza obras, `works: true`.
-3. Si es de ámbito estatal, añadir su clave al bucle de `getEvidence()` en `store.js`; si es de polígono, poblarla en el resolver correspondiente de `evidence.js`.
+3. Explicarla en una frase sencilla en `FUENTE_EXPLICADA` (`js/config.js`), para la hoja «Cómo leer» del Excel. Si falta, la web se detiene.
+4. Si es de ámbito estatal, añadir su clave al bucle de `getEvidence()` en `store.js`; si es de polígono, poblarla en el resolver correspondiente de `evidence.js`.
 
-Insignias, barras, filtros, leyendas, matriz de la ficha y exportación CSV se generan automáticamente. Un tipo sin registros en un área no se muestra.
+Insignias, barras, filtros, leyendas, matriz de la ficha y descargas se generan automáticamente. Un tipo sin registros en un área no se muestra.
 
 ## Reglas del analizador de áreas y verificación
 

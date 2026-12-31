@@ -4,10 +4,20 @@
 // se muestran siempre por separado; el «Resumen» dice qué nivel alcanza el cuadro con cualquiera de los dos.
 // Vistas, cortes y colores: config.js → ESFUERZO_VISTAS y NIVELES_CONOCIMIENTO.
 // =============================================================================
-import { ESFUERZO_VISTAS, NIVELES_CONOCIMIENTO, STATES, refName, refIn } from "../config.js";
+import { ESFUERZO_VISTAS, NIVELES_CONOCIMIENTO, NIVEL_POR_ESTUDIOS, STATES, refName, refIn } from "../config.js";
 import { $, $$, esc, fmt, pct, safeUrl, widget, barList, ICONS } from "../ui.js";
 
 const LINEA = "#8b8b7d";
+
+// Rayado de los cuadros cuyo nivel se debe a los estudios (el mismo de la leyenda: .esf-trama)
+function trama() {
+  const n = 16, c = document.createElement("canvas");
+  c.width = c.height = n;
+  const x = c.getContext("2d");
+  x.strokeStyle = "rgba(40,45,30,.55)"; x.lineWidth = 1.6;
+  for (const d of [-n, 0, n]) { x.beginPath(); x.moveTo(d, 0); x.lineTo(d + n, n); x.stroke(); }
+  return x.getImageData(0, 0, n, n);
+}
 
 export function createEsfuerzo(ctx) {
   const { S } = ctx;
@@ -28,6 +38,8 @@ export function createEsfuerzo(ctx) {
     for (const f of datos().features) f.properties.nombre = `Cuadro en ${enEstados(f.properties)}`;
     m.getSource("src-esfuerzo").setData(datos());
     m.addLayer({ id: "esfuerzo-fill", type: "fill", source: "src-esfuerzo", paint: { "fill-color": "#eee" } }, before);
+    if (!m.hasImage("esfuerzo-trama")) m.addImage("esfuerzo-trama", trama(), { pixelRatio: 2 });
+    m.addLayer({ id: "esfuerzo-trama", type: "fill", source: "src-esfuerzo", paint: { "fill-pattern": "esfuerzo-trama" } }, before);
     m.addLayer({ id: "esfuerzo-line", type: "line", source: "src-esfuerzo", paint: { "line-color": LINEA, "line-width": 0.4 } }, before);
     // Límites estatales sobre los cuadros, para orientarse (la capa de riqueza por estado se apaga)
     if (!m.getSource("src-esfuerzo-est")) m.addSource("src-esfuerzo-est", { type: "geojson", data: S.geo.estados });
@@ -39,6 +51,7 @@ export function createEsfuerzo(ctx) {
     const v = vista();
     const paso = ["step", ["get", v.prop], v.colores[0], ...v.cortes.flatMap((c, i) => [c, v.colores[i + 1]])];
     S.map.setPaintProperty("esfuerzo-fill", "fill-color", v.nulo ? ["case", ["==", ["typeof", ["get", v.prop]], "number"], paso, v.nulo.color] : paso);
+    S.map.setFilter("esfuerzo-trama", ["==", ["get", "kb"], v.id === "nivel" ? 1 : -1]);   // solo en el «Resumen»
   }
 
   // ---------------------------------------------------------------- vistas (leyenda y menú)
@@ -49,7 +62,8 @@ export function createEsfuerzo(ctx) {
     const v = vista();
     return `${selector()}<p class="lg-note">${esc(v.nota)}</p>
       <ul class="lg-items">${v.clases.map((l, i) => `<li><span class="sq esf-sq" style="background:${v.colores[i]}"></span>${esc(l)}</li>`).join("")}
-      ${v.nulo ? `<li><span class="sq esf-sq" style="background:${v.nulo.color}"></span>${esc(v.nulo.label)}</li>` : ""}</ul>`;
+      ${v.nulo ? `<li><span class="sq esf-sq" style="background:${v.nulo.color}"></span>${esc(v.nulo.label)}</li>` : ""}
+      ${v.id === "nivel" ? `<li><span class="sq esf-sq esf-trama"></span><span>${esc(NIVEL_POR_ESTUDIOS.label)}. ${esc(NIVEL_POR_ESTUDIOS.nota)}</span></li>` : ""}</ul>`;
   }
 
   function bindVistas(root) {
@@ -92,7 +106,7 @@ export function createEsfuerzo(ctx) {
   function resumenCuadro(i) {
     const p = cuadro(i);
     const v = vista(), k = clase(v, p[v.prop]);
-    return `${esc(k < 0 ? v.nulo.label : v.id === "nivel" ? v.clases[k] : `${v.label}: ${v.clases[k]}`)}<br>${fmt(p.n)} colectas · ${estudios(p)}`;
+    return `${esc(k < 0 ? v.nulo.label : v.id === "nivel" ? `${v.clases[k]}${p.kb ? ` (${NIVEL_POR_ESTUDIOS.corto})` : ""}` : `${v.label}: ${v.clases[k]}`)}<br>${fmt(p.n)} colectas · ${estudios(p)}`;
   }
 
   // Estudios del cuadro: los de un lugar suyo y los de un área mayor que lo incluye (p. ej. la cuenca del Caura)
@@ -131,7 +145,7 @@ export function createEsfuerzo(ctx) {
       <div class="panel-body" id="panel-body">
         <section class="widget"><div class="w-body">
           <p class="esf-nivel" style="background:${n.color};color:${claro ? "#1d2a14" : "#fff"}">${esc(n.label)}</p>
-          <p class="sentence">${esc(n.frase)}${p.kb ? " Alcanza este nivel por los estudios publicados, no por las colectas de herbario." : ""}</p>
+          <p class="sentence">${esc(n.frase)}${p.kb ? ` Alcanza este nivel ${NIVEL_POR_ESTUDIOS.corto}. ${NIVEL_POR_ESTUDIOS.nota}` : ""}</p>
         </div></section>
         ${widget("Colectas de herbario", p.n ? `
           <div class="kpi-row"><div><b>${fmt(p.n)}</b><span>colectas</span></div><div><b>${fmt(p.s)}</b><span>especies</span></div>

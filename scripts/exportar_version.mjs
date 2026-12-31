@@ -233,8 +233,14 @@ sus autores y deben citarse (11_bibliografia.csv):
 - Lista Roja de la UICN, versión ${IU.version}: copia publicada en GBIF con licencia CC BY 4.0
   (https://doi.org/${IU.doi}). No se usan logos ni marcas de la Lista Roja.
 - PteridoPortal: CC0.
-- GBIF: la descarga completa tiene licencia CC BY-NC 4.0. Aquí solo hay estados y recuentos por
-  especie; las coordenadas y los registros se obtienen en ${C.refFull("gbif").match(/https?:\S+/)[0]}
+- GBIF: la descarga (${C.refFull("gbif").match(/https?:\S+/)[0]}) reúne registros CC0, CC BY y
+  CC BY-NC, y se distribuye en conjunto con licencia CC BY-NC 4.0. La licencia CC BY 4.0 de esta
+  compilación NO cubre lo que procede de ella, que no se puede usar con fines comerciales:
+    · 03_distribucion.csv: filas con evidencia gg, hg, hgc o het (estados y recuentos por especie)
+    · 01_especies.csv: los estados y las altitudes que solo salen de esos ejemplares
+    · 07_nombres_comunes.csv: nombres tomados de etiquetas de herbario, con su ejemplar
+    · 08_correcciones_herbario.csv y las tablas de correcciones/ que citan ejemplares de GBIF
+  No se publican las coordenadas. La licencia de cada registro se consulta en GBIF.
 - Nuevo Catálogo (Hokche et al. 2008), Libro Rojo (Huérfano et al. 2020) y demás obras: solo datos,
   con su cita y su página. Los derechos de las obras son de sus autores y editores.
 `);
@@ -303,7 +309,7 @@ Los nombres de cada fuente se unieron a los aceptados por la WCVP con reglas fij
 
 > ${C.citaVersion()}${C.PROYECTO.doi || !BORRADOR ? "" : " [DOI pendiente]"}
 
-Si usas un dato concreto, cita también su fuente original. Licencia: CC BY 4.0, con las condiciones de \`LICENCIA.txt\`.
+Si usas un dato concreto, cita también su fuente original. Licencia de la compilación: CC BY 4.0. Los datos de otras fuentes conservan la suya; lo que procede de GBIF (CC BY-NC 4.0) no admite uso comercial. Detalle en \`LICENCIA.txt\`.
 
 Generado con \`scripts/exportar_version.mjs\` (${C.PROYECTO.repositorio}); sello de los datos: ${DB.meta.flora_hash}.
 `);
@@ -336,7 +342,7 @@ Each row of \`03_distribucion.csv\` is what **one** source says. For wild plants
 
 > ${C.citaVersion()}${C.PROYECTO.doi || !BORRADOR ? "" : " [DOI pending]"}
 
-Please also cite the original source of any specific fact. The author's compilation and curation are CC BY 4.0; data from other sources keep their own licences (\`LICENCIA.txt\`).
+Please also cite the original source of any specific fact. The author's compilation and curation are CC BY 4.0; data from other sources keep their own licences. Anything derived from the GBIF download (CC BY-NC 4.0) may not be used commercially; \`LICENCIA.txt\` lists the tables concerned.
 `);
 const todos = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? todos(path.join(d, e.name)) : [path.join(d, e.name)]));
 const archivos = todos(SALIDA).sort();

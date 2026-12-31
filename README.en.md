@@ -17,7 +17,7 @@ It is a free website for botanists, students and anyone who is curious. There is
 - **Look up a plant** by scientific or common name, and see the states where it has been recorded, its elevation, and whether it is endemic or threatened.
 - **Explore a place:** a state, a municipality, a national park, a river basin or an area you draw, and see which plants have been recorded there.
 - **View maps** of vegetation, relief, protected areas and places that remain under-explored.
-- **Download plant lists** as CSV files, which open in Excel.
+- **Download the plants of a place** as an Excel file. It shows which ones are recorded there and which are only possible, and one sheet explains every column (in Spanish).
 
 ## In figures
 

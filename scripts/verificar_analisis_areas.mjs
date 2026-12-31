@@ -762,6 +762,47 @@ for (const [OID, CORTA] of [["flora_llanos_duno_2007", "Flora de los Llanos"], [
   check(conPro.every(([id, e]) => { const s = new Set(ana.estadosConPresencia(id, ev, obras)); return ["pro", "het"].every((k) => (e[k] || []).every((x) => s.has(x))); }), `R25 CSV: incluye los estados de protólogos y etiquetas (${conPro.length} especies)`);
 }
 
+// --- R26: libro de Excel de una zona (excel_zona.js, xlsx.js): las mismas plantas de la lista, cada una con su
+// clase recalculada desde el papel de cada fuente en config.js, y todas las columnas y valores explicados.
+// XLSX_SALIDA=<carpeta> guarda los libros para abrirlos con Excel.
+{
+  const ex = await imp("excel_zona.js"), xl = await imp("xlsx.js");
+  const { createRequire } = await import("node:module");
+  const JSZip = createRequire(import.meta.url)(path.join(EXP, "vendor", "jszip.min.js"));
+  const obras = await store.getObras();
+  await store.getRespaldo();
+  const nivel = (keys) => { const E = [...keys].map((k) => cfg.EVIDENCE_BY_KEY[k]).filter(Boolean); return E.some((e) => e.presence) ? "Registrada" : E.some((e) => e.inferred) ? "Posible" : E.length && E.every((e) => e.cultivated) ? "Cultivada" : "Dudosa"; };
+  const v = (c) => (c && typeof c === "object" ? c.v : c);
+  const celdas = (f) => (Array.isArray(f) ? f : f.celdas);
+  const casos = [];
+  const estado = await evm.resolveArea({ type: "estado", id: "ME" });
+  casos.push(["Mérida", "estado", estado]);
+  const rep = await ana.analyzeSelection({ items: [{ tipo: "anp", id: "62" }], recorte: {} });
+  casos.push(["Parque Nacional Guaramacal", "custom", await ana.evidenceFromReport(rep)]);
+  casos.push(["Venezuela", "pais", await evm.resolveArea({ type: "pais", id: "VE" })]);
+  for (const [nombre, tipo, m] of casos) {
+    const filas = [...m.keys()].map((id) => ({ sp: store.DB.byId.get(id), r: m.get(id) })).filter(({ sp, r }) => sp?.cuenta && r.keys.size).sort((a, b) => a.sp.name.localeCompare(b.sp.name));
+    const hojas = ex.hojasZona({ area: { nombre, tipo }, filas, obras, datos: [["Zona", nombre]] });
+    const P = hojas[0].filas.map(celdas), cab = P[0].map(v), iC = cab.findIndex((t) => t.startsWith("¿Está en")), iF = cab.indexOf("Número de fuentes");
+    const porNombre = new Map(P.slice(1).map((f) => [`${v(f[0])}|${v(f[cab.indexOf("Código POWO")])}`, f]));
+    let mal = 0;
+    for (const { sp, r } of filas) {
+      const f = porNombre.get(`${sp.name}|${sp.powoId || ""}`) || porNombre.get(`${sp.name}|${sp.powoId}`);
+      const esp = tipo === "pais" ? (sp.bio === 3 ? "Cultivada" : "Registrada") : nivel(r.keys);
+      const azules = f && cab.filter((_, i) => hojas[0].filas[0].celdas[i].estilo.fondo === "#2b5580" && v(f[i]) !== "").length;
+      if (!f || v(f[iC]) !== esp || v(f[iF]) !== r.keys.size || azules !== r.keys.size) mal++;
+    }
+    const n = new Map(); for (const f of P.slice(1)) n.set(v(f[iC]), (n.get(v(f[iC])) || 0) + 1);
+    check(P.length - 1 === filas.length && !mal, `R26 Excel de ${nombre}: ${P.length - 1} plantas = lista, cada una con su clase y sus fuentes (${[...n].map(([k, x]) => `${k} ${x}`).join(", ")})`);
+    const L = hojas[1].filas.map(celdas), izq = new Set(L.map((f) => v(f?.[0])));
+    const usados = new Set([...cab, ...n.keys(), ...P.slice(1).flatMap((f) => ["¿Nativa o introducida?", "Respaldo en Venezuela"].map((c) => v(f[cab.indexOf(c)])))]);
+    check(hojas[1].nombre === "Cómo leer" && [...usados].every((t) => izq.has(t)) && L.every((f) => !f?.length || f.length === 1 || v(f[1]) || v(f[0]) === ""), `R26 «Cómo leer» de ${nombre} explica las ${cab.length} columnas y todos los valores`);
+    const zip = await xl.comprimirLibro(JSZip, hojas, { titulo: nombre, autor: "x" }, "nodebuffer");
+    if (process.env.XLSX_SALIDA) fs.writeFileSync(path.join(process.env.XLSX_SALIDA, `${nombre}.xlsx`), zip);
+    check(zip.length > 1000 && zip.length < 12e6, `R26 archivo de ${nombre}: ${(zip.length / 1e6).toFixed(2)} MB`);
+  }
+}
+
 // --- R21: mapa de calor, recálculo directo en lugares repartidos por la rejilla
 {
   const cal = await imp("calor.js"), R = cfg.CALOR.radioKm;

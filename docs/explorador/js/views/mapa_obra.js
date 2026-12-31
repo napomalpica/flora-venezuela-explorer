@@ -9,10 +9,10 @@
 // area.sinArea: estudio sin sitio en el mapa («zonas:<id_obra>»); son los estados que abarca, que se marcan.
 // area.toda = true: la obra entera, no solo el lugar pulsado («zonas:N:obra» en la dirección).
 // =============================================================================
-import { STATES, cuentaComoPresencia, precisionArea, citaEnTexto, csvCons } from "../config.js";
+import { STATES, cuentaComoPresencia, precisionArea, citaEnTexto, fechaConsulta, PROYECTO } from "../config.js";
 import { DB, estatusDe, getFichas } from "../store.js";
 import { obraDocumentaEstado } from "../analisis.js";
-import { esc, fmt, safeUrl, widget, downloadCSV, slug, toast, ICONS } from "../ui.js";
+import { esc, fmt, safeUrl, widget, downloadXLSX, slug, ICONS } from "../ui.js";
 
 const plural = (n, uno, varios) => (n === 1 ? uno : varios);
 const nombres = (sts) => sts.map((s) => STATES[s] || s).join(", ");
@@ -120,7 +120,7 @@ function datosWidget(area, o) {
   return widget("La publicación", `<dl class="desc-dl obra-dl">${filas.filter(([, v]) => v).map(([t, v]) => `<dt>${t}</dt><dd>${v}</dd>`).join("")}</dl>`);
 }
 
-// Lo que dice la obra de cada especie (fichas_detalle.json → regionales): se carga al abrir la lista o el CSV
+// Lo que dice la obra de cada especie (fichas_detalle.json → regionales): se carga al abrir la lista o descargar el Excel
 let fichas = null;
 export const fichasListas = () => fichas !== null;
 export async function cargarFichas() { if (!fichas) fichas = (await getFichas().catch(() => null)) || { species: {} }; }
@@ -138,14 +138,13 @@ export function lineaObra(o, sp, rec) {
   return `<div class="sp-extra">${partes.join(" · ")}</div>${r.notas ? `<details class="mas sp-nota"><summary>Página y notas</summary><p>${esc(r.notas)}</p></details>` : ""}`;
 }
 
-export async function csvObra(area, o, rows) {
-  await cargarFichas();
-  const header = ["id", "nombre_aceptado", "autor_wcvp", "familia", "estatus_biogeografico", "libro_rojo_2020", "uicn", "powo_id", "nombre_en_la_obra", "cultivada_segun_la_obra", "estados_segun_la_obra", "lugares_segun_la_obra", "alt_min_m_en_la_obra", "alt_max_m_en_la_obra", "pagina_y_notas", "obra"];
-  const out = rows.map(({ sp, r: rec }) => {
-    const r = filaDe(o.id_obra, sp.id) || {};
-    return [sp.id, sp.name, sp.author, sp.family, estatusDe(sp), csvCons(sp.lr), csvCons(sp.iu), sp.powoId, r.nombre_obra || "", rec.keys.has("reg") ? "no" : "si",
-      [...new Set([...(r.states || []), ...(r.states_cult || [])])].join(" "), (r.lugares || []).map((l) => o.lugares?.[l]?.nombre || l).join(" | "), r.alt_min ?? "", r.alt_max ?? "", r.notas || "", o.cita_completa];
-  });
-  downloadCSV(`flora_${slug(o.id_obra)}${area.toda || !area.props.lugar ? "" : `_${slug(area.name)}`}.csv`, header, out);
-  toast(`CSV exportado: ${fmt(out.length)} especies.`);
+/** Excel del estudio: solo lo que dice la obra, con la hoja que explica cada columna (excel_zona.js). */
+export async function excelObra(area, o, filas) {
+  const [{ hojasEstudio }] = await Promise.all([import("../excel_zona.js"), cargarFichas()]);
+  const lugar = area.toda || !area.props.lugar ? "" : area.name;
+  const nombre = `Plantas que cita ${o.cita_corta}${lugar ? `: ${lugar}` : ""}`;
+  const url = safeUrl(o.url);
+  const datos = [["Estudio", o.cita_completa, url && url !== "#" ? url : ""], ...(lugar ? [["Lugar", lugar]] : []), ["Estados", nombres(o.estados || [])], ["Fecha de descarga", fechaConsulta()],
+    ["Plantas en la lista", `${fmt(filas.length)} ${plural(filas.length, "especie", "especies")}, las mismas que muestra la web.`]];
+  await downloadXLSX(`flora_${slug(o.id_obra)}${lugar ? `_${slug(lugar)}` : ""}.xlsx`, hojasEstudio({ obra: o, nombre, filas, fila: (id) => filaDe(o.id_obra, id), datos }), { titulo: nombre, autor: PROYECTO.nombre });
 }
