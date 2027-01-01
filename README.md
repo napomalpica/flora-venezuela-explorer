@@ -23,7 +23,7 @@ Es una web gratuita para botánicos, estudiantes y cualquier persona con curiosi
 
 | | |
 |---|---|
-| Especies | **19.409** |
+| Especies | **19.408** |
 | Sinónimos | 4.633 |
 | Puntos en el mapa, de ejemplares de herbario | 172.707, de 14.704 especies |
 | Estudios de lugares y regiones | 190 |
@@ -56,7 +56,7 @@ Las fuentes nunca se mezclan: que un catálogo cite una planta en un estado no e
 
 - **Que una planta no aparezca en un lugar no significa que no esté allí.** Puede que nadie la haya buscado.
 - Hay 1.042 especies que solo constan por ejemplares de herbario que ninguna otra fuente confirma. Se cuentan, y su ficha lo avisa.
-- Otras 133 especies no se cuentan, porque la bibliografía pone en duda que estén en Venezuela. Conservan su ficha, con la explicación.
+- Otras 134 especies no se cuentan, porque la bibliografía pone en duda que estén en Venezuela. Conservan su ficha, con la explicación.
 - Es una recopilación de fuentes. No sustituye la opinión de un especialista.
 
 ## Cómo citar

@@ -1195,7 +1195,7 @@ export const RESPALDO_NIVELES = {
     color: "#8e3b2a",   // diagrama de «Fuentes y método»
     label: "Cuestionada por la bibliografía",
     sencillo: "Su presencia en Venezuela está en duda. No se cuenta entre las especies del país.",   // hoja «Cómo leer» del Excel
-    explica: "POWO no la registra en Venezuela y Hokche et al. (2008) excluyen el nombre, o una revisión dice que está mal aplicado en el país o excluye la especie, o Kew solo la da en otra región del mundo y nada confirma la cita. Ninguna obra posterior la documenta en Venezuela. No cuenta en el total de especies.",
+    explica: "POWO no la registra en Venezuela y Hokche et al. (2008) excluyen el nombre, o una revisión dice que está mal aplicado en el país o excluye la especie, o Kew solo la da en otra región del mundo y nada confirma la cita. Ninguna obra posterior la documenta en Venezuela (el Libro Rojo no basta, porque no es una revisión taxonómica). No cuenta en el total de especies.",
     ficha: "POWO no la registra en Venezuela y su presencia está en duda; lo explica el aviso de arriba. No se cuenta en el total de especies.",
     aviso: {
       short: "Cuestionada",

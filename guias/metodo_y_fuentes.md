@@ -67,9 +67,9 @@ Cada especie tiene un nivel ([`scripts/auditar_respaldo_especies.py`](../scripts
 | Nivel | Qué significa | Especies |
 |---|---|---|
 | 1 | POWO/WCVP la registra en Venezuela | 16.972 |
-| 2 | POWO no la registra, pero la documenta una obra venezolana, o el herbario con al menos 2 ejemplares, uno con coordenadas válidas, si es nativa en un país vecino | 1.395 |
+| 2 | POWO no la registra, pero la documenta una obra venezolana, o el herbario con al menos 2 ejemplares, uno con coordenadas válidas, si es nativa en un país vecino | 1.394 |
 | 3 | Solo consta por ejemplares de herbario que nadie más confirma | 1.042 |
-| 4 | La bibliografía la cuestiona: el nombre está mal aplicado en Venezuela o la especie se excluye, y ninguna obra posterior la documenta | 133 |
+| 4 | La bibliografía la cuestiona: el nombre está mal aplicado en Venezuela o la especie se excluye, y ninguna obra posterior la documenta (el Libro Rojo no basta: no es una revisión taxonómica) | 134 |
 
 La copia de la WCVP es del 4 de junio de 2026. Lo que POWO añade después se consulta a mano en su página y se anota con su fecha en [`distribucion_powo_posterior.csv`](../data-curacion/distribucion_powo_posterior.csv).
 

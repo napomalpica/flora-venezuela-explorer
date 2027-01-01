@@ -23,7 +23,7 @@ It is a free website for botanists, students and anyone who is curious. There is
 
 | | |
 |---|---|
-| Species | **19,409** |
+| Species | **19,408** |
 | Synonyms | 4,633 |
 | Points on the map, from herbarium specimens | 172,707, of 14,704 species |
 | Studies of places and regions | 190 |
@@ -45,7 +45,7 @@ Sources are never merged: a catalogue citing a plant for a state is not the same
 
 - **If a plant is not listed for a place, it does not mean it is absent.** Perhaps nobody has looked for it.
 - 1,042 species are known only from herbarium specimens that no other source confirms. They are counted, and their pages say so.
-- Another 133 species are not counted, because the literature questions their presence in Venezuela. They keep their page, with the explanation.
+- Another 134 species are not counted, because the literature questions their presence in Venezuela. They keep their page, with the explanation.
 - This is a compilation of sources. It does not replace the opinion of a specialist.
 
 ## How to cite

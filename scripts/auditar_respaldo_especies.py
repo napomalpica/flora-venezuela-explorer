@@ -80,6 +80,8 @@ GBIF_ZIP = ROOT / "data-fuentes" / "gbif_venezuela.zip"
 
 PROTOLOGOS_CSV = ROOT / "data-curacion" / "protologos_ubicacion.csv"
 OBRAS_JSON = ROOT / "docs" / "explorador" / "data" / "obras.json"
+# Obras que citan la especie sin revisar su taxonomía: no anulan una exclusión ni un nombre mal aplicado
+SIN_PESO_TAXONOMICO = (['ref', 'libroRojo'],)
 # Año de las fuentes venezolanas que no llevan cita propia (para la regla cronológica del nivel 4)
 ANIO_FUENTE = {"Catálogo 2008": 2008, "LR2020": 2020, "LR2020(ficha)": 2020, "ÁrbolesEndémicos": 2022, "LRE2010": 2010}
 OUT_CSV = ROOT / "data-curacion" / "auditoria_respaldo_especies.csv"
@@ -553,7 +555,8 @@ def main() -> None:
         en_biblio_ve = bool(det_biblio)
         # Regla cronológica (nivel 4): la exclusión del propio Catálogo no cuenta si el Catálogo también
         # acepta la especie (otro nombre suyo lleva a ella); una obra posterior a la última afirmación la
-        # vuelve a documentar
+        # vuelve a documentar. El Libro Rojo no es una revisión taxonómica: evalúa nombres ya aceptados, así que
+        # no anula una exclusión aunque sea posterior (SIN_PESO_TAXONOMICO; decisión del autor, 2027-01-01)
         afirm = [a for a in afirm_por_pid.get(pid, []) if not (a["obra"] == "catalogo" and 0 in srcs)]
         # Solo las afirmaciones firmes (excluida, mal aplicado) anulan a las obras y llevan al nivel 4; un
         # «registro dudoso» solo impide que el herbario baste para el nivel 2 (decisión del autor, 2026-12-12)
@@ -562,7 +565,8 @@ def main() -> None:
         if firmes:
             tope = max(a["anio"] for a in firmes)
             posteriores = [f for f in respaldos_fechados(srcs, e, lr_code, sp_id in lre_ids, pro_por_pid, pid, anio_obra)
-                           + [(c, a, ["cita", c]) for c, a in inv_por_pid.get(pid, [])] if f[1] > tope]
+                           + [(c, a, ["cita", c]) for c, a in inv_por_pid.get(pid, [])]
+                           if f[1] > tope and f[2] not in SIN_PESO_TAXONOMICO]
         cuestionada = bool(firmes) and not posteriores
         herbario_suficiente = (
             bio_idx != 3
