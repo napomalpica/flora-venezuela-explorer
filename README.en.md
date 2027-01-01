@@ -27,7 +27,7 @@ It is a free website for botanists, students and anyone who is curious. There is
 | Synonyms | 4,633 |
 | Points on the map, from herbarium specimens | 172,707, of 14,704 species |
 | Studies of places and regions | 190 |
-| Species descriptions and revisions of plant groups | 232 |
+| Species descriptions and revisions of plant groups | 233 |
 
 Only vascular plants are included: ferns, lycophytes, conifers and other gymnosperms, and flowering plants. The study does not cover the Guayana Esequiba, a territory claimed by Venezuela.
 

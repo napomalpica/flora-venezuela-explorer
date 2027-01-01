@@ -27,7 +27,7 @@ Es una web gratuita para botánicos, estudiantes y cualquier persona con curiosi
 | Sinónimos | 4.633 |
 | Puntos en el mapa, de ejemplares de herbario | 172.707, de 14.704 especies |
 | Estudios de lugares y regiones | 190 |
-| Descripciones de especies y revisiones de grupos | 232 |
+| Descripciones de especies y revisiones de grupos | 233 |
 
 Solo se incluyen plantas vasculares: helechos, licófitos, coníferas y otras gimnospermas, y plantas con flores. El estudio no incluye la Guayana Esequiba, territorio en reclamación por Venezuela.
 

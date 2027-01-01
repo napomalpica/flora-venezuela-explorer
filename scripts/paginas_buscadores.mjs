@@ -36,7 +36,7 @@ globalThis.fetch = async (url) => {
   return { ok: true, status: 200, json: async () => JSON.parse(fs.readFileSync(p, "utf8")) };
 };
 const imp = (f) => import(pathToFileURL(path.join(EXP, "js", f)).href);
-const { CONS, STATES, STATE_LIST_KEYS, COUNTED_KEYS, EVIDENCE_BY_KEY, ESTATUS_CULTIVADA, RESPALDO_NIVELES, CUESTIONADA_POWO,
+const { CONS, STATES, STATE_LIST_KEYS, COUNTED_KEYS, EVIDENCE_BY_KEY, ESTATUS_CULTIVADA, RESPALDO_NIVELES, CUESTIONADA_POWO, CUESTIONADA_DOCUMENTADA, REGISTRO_DUDOSO,
   PROYECTO, pieLicencias, pieCita, ESEQUIBO, cuentaComoPresencia, refCite, refIn, refName, notaPosterior } = await imp("config.js");
 const { DB, initCore, getRespaldo, getObras, taxonHref } = await imp("store.js");
 const { obraDocumentaEstado } = await imp("analisis.js");
@@ -101,7 +101,12 @@ const altitud = (sp) => {
 function avisos(sp) {
   const N = RESPALDO_NIVELES[sp.resp];
   if (N?.aviso) return `${N.aviso.titulo || N.label}. ${N.aviso.nota}`;
-  return RESP[String(sp.id)]?.q ? `${CUESTIONADA_POWO.titulo}. ${CUESTIONADA_POWO.nota}` : "";
+  // El texto depende del nivel, como en la ficha (taxon.js → cuestionadaBlock): «POWO sí la registra» solo vale en el 1
+  const R = RESP[String(sp.id)];
+  if (!R?.q) return "";
+  const soloDuda = R.q.every((a) => a[0] === "dudosa");
+  const T = (R.n ?? 1) === 1 ? CUESTIONADA_POWO : R.n === 3 && soloDuda ? REGISTRO_DUDOSO : CUESTIONADA_DOCUMENTADA;
+  return `${T.titulo}. ${T.nota}`;
 }
 const textoEstados = (sp) => {
   const { pres, cult } = estados(sp);

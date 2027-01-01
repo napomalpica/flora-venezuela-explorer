@@ -23,7 +23,7 @@ Detalle técnico del proyecto: de dónde sale cada dato, qué reglas se aplican 
 | Lista Roja de la UICN (versión 2026-1) | Categorías mundiales de amenaza. |
 | Provita & BGCI 2022 | Lista roja de los árboles endémicos de Venezuela. |
 | Rodríguez, Rojas-Suárez & Giraldo Hernández (eds.) 2010, *Libro Rojo de los Ecosistemas Terrestres de Venezuela* | Formaciones vegetales: descripción, altitud, riesgo y especies que nombra. |
-| Bibliografía regional y taxonómica | 190 obras regionales (inventarios, listas y floras locales) y 232 protólogos y revisiones que citan 731 especies (648 con estado). |
+| Bibliografía regional y taxonómica | 190 obras regionales (inventarios, listas y floras locales) y 233 protólogos y revisiones que citan 737 especies (652 con estado). |
 | USGS EROS | Modelo de elevación SRTM, febrero de 2000, 1″ (30 m). |
 | Geoportal de Provita | Límites de estados, áreas protegidas y cuencas. |
 | IGVSB 2016 | Límites de los municipios. |
